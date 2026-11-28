@@ -90,7 +90,8 @@ const theme = EditorView.theme({
   '.cm-scroller': { fontFamily: '"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace', lineHeight: '1.65' },
   '.cm-content': { padding: '8px 0', caretColor: 'var(--hce-cursor, #0a0a0a)' },
   '.cm-line': { padding: '0 14px 0 10px' },
-  '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--hce-gutter, #a1a1aa)' },
+  // Los números quedan fijos a la izquierda (CodeMirror los pega al desplazar de lado) y con fondo: el texto no se ve detrás.
+  '.cm-gutters': { backgroundColor: 'var(--hce-editor-bg, #fff)', border: 'none', borderRight: '1px solid var(--hce-gutter-line, transparent)', color: 'var(--hce-gutter, #a1a1aa)', zIndex: '3' },
   '.cm-lineNumbers .cm-gutterElement': { padding: '0 6px 0 12px', minWidth: '28px', cursor: 'pointer', fontVariantNumeric: 'tabular-nums' },
   '.cm-lineNumbers .cm-gutterElement:hover': { color: 'var(--hce-fg, #52525b)' },
   '.cm-activeLine': { backgroundColor: 'var(--hce-active, rgba(244,244,245,.65))' },
@@ -103,7 +104,7 @@ const theme = EditorView.theme({
   '.cm-foldPlaceholder': { backgroundColor: 'var(--hce-panel, #f4f4f5)', border: '1px solid var(--hce-line, #e4e4e7)', color: 'var(--hce-gutter, #71717a)', borderRadius: '4px', padding: '0 4px' },
   // Líneas resaltadas, como las «highlighted» del CodeBlock: fondo suave y barra a la izquierda.
   '.cm-line.hce-hl': { backgroundColor: 'var(--hce-hl-bg, rgba(59,130,246,.08))', boxShadow: 'inset 2px 0 0 var(--hce-hl-bar, #3b82f6)' },
-  '.cm-gutterElement.hce-hl-gutter': { color: 'var(--hce-hl-bar, #2563eb)', fontWeight: '600' },
+  '.cm-gutterElement.hce-hl-gutter': { color: 'var(--hce-hl-bar, #2563eb)', fontWeight: '600', backgroundImage: 'linear-gradient(var(--hce-hl-bg, rgba(59,130,246,.08)), var(--hce-hl-bg, rgba(59,130,246,.08)))' },
   '.cm-tooltip': { border: '1px solid var(--hce-line, #e4e4e7)', borderRadius: '8px', backgroundColor: 'var(--hce-surface, #fff)', color: 'var(--hce-fg, #18181b)', boxShadow: '0 12px 30px -12px rgba(9,9,11,.3)', overflow: 'hidden' },
   '.cm-tooltip-autocomplete ul li[aria-selected]': { backgroundColor: '#0a0a0a', color: '#fff' },
   '.cm-panels': { backgroundColor: 'var(--hce-panel, #fafafa)', color: 'var(--hce-fg, #18181b)' },

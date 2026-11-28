@@ -167,7 +167,7 @@ const shots = process.env.EDITOR_SHOTS;
     // 7) En la vista amplia también, con la vista previa al lado aunque haya líneas muy largas; la cabecera YAML («---», como en
     //    las skills) sale como tabla, igual que en GitHub, no como un título gigante.
     await clear();
-    await page.keyboard.insertText(`---\nname: route-and-base\ndescription: ${'Una descripción muy larga '.repeat(12)}\n---\n\n# Route and Base\n\n> [!IMPORTANT]\n> Antes de escribir código, enseña el plan.\n`);
+    await page.keyboard.insertText(`---\nname: route-and-base\ndescription: ${'Una descripción muy larga '.repeat(12)}\n---\n\n# Route and Base\n\n> [!IMPORTANT]\n> Antes de escribir código, enseña el plan.\n${'\nUn párrafo para que la vista previa tenga que desplazarse.\n'.repeat(40)}\n> [!TIP]\n> Final del documento.\n`);
     await card.locator('.hce-toolbar [data-tool="preview"]').click();
     await card.getByRole('button', { name: 'Vista amplia' }).click();
     const wide = page.locator('.hce-wide');
@@ -178,7 +178,20 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await wmd.locator('h1').first().textContent(), 'Route and Base', 'la cabecera no se vuelve título');
     const [wb, pb, eb] = [await wide.boundingBox(), await wmd.boundingBox(), await wide.locator('.hce-slot').boundingBox()];
     assert.ok(pb.width > 400 && pb.x + pb.width <= wb.x + wb.width + 1 && Math.abs(pb.width - eb.width) < 4, `la vista previa ocupa su mitad (${Math.round(pb.width)} px)`);
-    assert.equal(await wmd.locator('.hce-md-alert').evaluate(q => getComputedStyle(q).color), 'rgb(24, 24, 27)', 'el texto del aviso con su color, no gris');
+    assert.equal(await wmd.locator('.hce-md-alert').first().evaluate(q => getComputedStyle(q).color), 'rgb(24, 24, 27)', 'el texto del aviso con su color, no gris');
+    // La vista previa se desplaza dentro de su mitad y llega completa hasta el final (antes se cortaba abajo).
+    const fit = await wmd.evaluate(v => { v.scrollTop = v.scrollHeight; const last = v.lastElementChild.getBoundingClientRect(), box = v.getBoundingClientRect(), main = v.closest('.hce-content').getBoundingClientRect();
+      return { scrolls: v.scrollHeight > v.clientHeight, inside: box.bottom <= main.bottom + 1, lastSeen: last.bottom <= box.bottom + 1 }; });
+    assert.deepEqual(fit, { scrolls: true, inside: true, lastSeen: true }, 'la vista previa se ve completa hasta abajo');
+    // Los números de línea se quedan quietos y tapan el texto al desplazar de lado (no se ve el código detrás).
+    const gut = await page.evaluate(() => {
+      const root = document.querySelector('.hce-wide .hce-host').shadowRoot, sc = root.querySelector('.cm-scroller'), g = root.querySelector('.cm-gutters');
+      sc.scrollLeft = 400;
+      const r = g.getBoundingClientRect(), hit = root.elementFromPoint(r.left + r.width / 2, root.querySelector('.cm-line').getBoundingClientRect().top + 6);
+      return { moved: sc.scrollLeft > 0, stays: Math.abs(g.getBoundingClientRect().left - r.left) < 1, opaque: getComputedStyle(g).backgroundColor !== 'rgba(0, 0, 0, 0)', onTop: Boolean(hit?.closest('.cm-gutters')) };
+    });
+    assert.deepEqual(gut, { moved: true, stays: true, opaque: true, onTop: true }, 'números fijos y opacos');
+    if (shots) await page.screenshot({ path: path.join(shots, 'md-numeros.png') });
     if (shots) await page.screenshot({ path: path.join(shots, 'md-amplia.png') });
     await page.keyboard.press('Escape'); await wide.waitFor({ state: 'detached' });
     await card.locator('.hce-toolbar [data-tool="preview"]').click();

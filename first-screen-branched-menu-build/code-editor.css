@@ -127,12 +127,12 @@
 @media (prefers-reduced-motion: reduce) { .hce-picker { animation: none; } .hce-lang-chevron { transition: none; } }
 
 /* ── Colores del editor (claro y oscuro): variables que atraviesan el Shadow DOM de CodeMirror ───────────────────────────────── */
-.hce-block { --hce-fg: #18181b; --hce-gutter: #a1a1aa; --hce-cursor: #0a0a0a; --hce-active: rgba(244, 244, 245, .65); --hce-line: #e4e4e7; --hce-surface: #fff;
+.hce-block { --hce-editor-bg: #fff; --hce-gutter-line: transparent; --hce-fg: #18181b; --hce-gutter: #a1a1aa; --hce-cursor: #0a0a0a; --hce-active: rgba(244, 244, 245, .65); --hce-line: #e4e4e7; --hce-surface: #fff;
   --hce-panel: #fafafa; --hce-hl-bg: rgba(59, 130, 246, .08); --hce-hl-bar: #3b82f6;
   --hce-kw: #cf222e; --hce-str: #0a3069; --hce-num: #0550ae; --hce-com: #6e7781; --hce-fn: #8250df; --hce-type: #953800; --hce-prop: #0550ae; --hce-tag: #116329;
   --hce-var: #24292f; --hce-punct: #57606a; }
 /* Oscuro: paleta de github-dark sobre zinc-950. */
-.hce-block.is-dark { --hce-fg: #e6edf3; --hce-gutter: #6e7681; --hce-cursor: #e6edf3; --hce-active: rgba(110, 118, 129, .12); --hce-line: #27272a; --hce-surface: #18181b;
+.hce-block.is-dark { --hce-editor-bg: #0d0d0f; --hce-fg: #e6edf3; --hce-gutter: #6e7681; --hce-cursor: #e6edf3; --hce-active: rgba(110, 118, 129, .12); --hce-line: #27272a; --hce-surface: #18181b;
   --hce-panel: #111113; --hce-hl-bg: rgba(56, 139, 253, .14); --hce-hl-bar: #58a6ff;
   --hce-kw: #ff7b72; --hce-str: #a5d6ff; --hce-num: #79c0ff; --hce-com: #8b949e; --hce-fn: #d2a8ff; --hce-type: #ffa657; --hce-prop: #79c0ff; --hce-tag: #7ee787;
   --hce-var: #e6edf3; --hce-punct: #8b949e;
@@ -192,10 +192,12 @@
 /* ── Vista previa de Markdown (compacta: en lugar del editor; amplia: al lado) ─────────────────────────────────────────────── */
 .hce-content.is-preview .hce-slot { display: none; }
 /* minmax(0, 1fr): sin él, una línea de código larga ensancha la columna del editor y deja la vista previa sin sitio. */
-.hce-content.is-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* Una sola fila del alto disponible (minmax(0, 1fr)): sin ella la fila crecía con todo el Markdown y la vista previa se cortaba abajo
+   en lugar de desplazarse. */
+.hce-content.is-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .hce-content.is-split > * { min-width: 0; }
 .hce-content.is-split .hce-md { border-left: 1px solid var(--hce-line); }
-.hce-md { height: 100%; overflow: auto; padding: 14px 18px; color: var(--hce-fg); font: 13.5px/1.65 Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; }
+.hce-md { height: 100%; min-height: 0; overflow: auto; padding: 14px 18px 28px; color: var(--hce-fg); font: 13.5px/1.65 Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; }
 .hce-md > :first-child { margin-top: 0; }
 .hce-md h1, .hce-md h2, .hce-md h3 { margin: 1.1em 0 .45em; line-height: 1.25; letter-spacing: -.01em; }
 .hce-md h1 { font-size: 1.6em; padding-bottom: .25em; border-bottom: 1px solid var(--hce-line); }
@@ -278,7 +280,8 @@
 /* ── Explorador de archivos (FileTree de jalco-ui) y menú «Crear» (+) ──────────────────────────────────────────────────────── */
 .hce-main { display: flex; min-height: 0; }
 .hce-main > .hce-content { flex: 1; min-width: 0; }
-.hce-wide .hce-main { flex: 1; }
+.hce-wide .hce-main { flex: 1; min-height: 0; }
+.hce-wide .hce-content { overflow: hidden; }
 .hce-wide .hce-main > .hce-content { height: auto; }
 .hce-explorer { display: flex; flex: none; flex-direction: column; width: 216px; min-height: 0; height: 280px; border-right: 1px solid var(--hce-line); background: var(--hce-panel);
   animation: hce-explorer-in .18s cubic-bezier(.2, .8, .2, 1); }

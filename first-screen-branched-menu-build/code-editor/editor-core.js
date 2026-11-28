@@ -9,9 +9,9 @@ import {
 } from '@codemirror/view';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import {
-  foldGutter, foldKeymap, indentOnInput, bracketMatching, syntaxHighlighting, HighlightStyle, StreamLanguage, indentUnit,
+  foldGutter, foldKeymap, indentOnInput, bracketMatching, syntaxHighlighting, HighlightStyle, StreamLanguage, indentUnit, foldAll, unfoldAll,
 } from '@codemirror/language';
-import { searchKeymap, highlightSelectionMatches, search } from '@codemirror/search';
+import { searchKeymap, highlightSelectionMatches, search, openSearchPanel, gotoLine } from '@codemirror/search';
 import { autocompletion, completionKeymap, closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete';
 import { tags as t } from '@lezer/highlight';
 // Cada lenguaje se descarga solo cuando hace falta (un trozo aparte por gramática).
@@ -64,51 +64,51 @@ const LANGS = {
 
 // Colores (tokens zinc de la plataforma; la paleta de sintaxis sigue la de github-light, legible sobre blanco).
 const highlight = HighlightStyle.define([
-  { tag: [t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword, t.definitionKeyword], color: '#cf222e' },
-  { tag: [t.string, t.special(t.string), t.regexp], color: '#0a3069' },
-  { tag: [t.number, t.bool, t.null, t.atom], color: '#0550ae' },
-  { tag: [t.comment, t.lineComment, t.blockComment, t.docComment], color: '#6e7781', fontStyle: 'italic' },
-  { tag: [t.function(t.variableName), t.function(t.propertyName), t.definition(t.function(t.variableName))], color: '#8250df' },
-  { tag: [t.typeName, t.className, t.namespace, t.standard(t.typeName)], color: '#953800' },
-  { tag: [t.propertyName, t.attributeName], color: '#0550ae' },
-  { tag: [t.tagName, t.angleBracket], color: '#116329' },
-  { tag: [t.variableName, t.definition(t.variableName)], color: '#24292f' },
-  { tag: [t.operator, t.punctuation, t.separator, t.bracket], color: '#57606a' },
-  { tag: [t.heading], color: '#0550ae', fontWeight: '600' },
+  { tag: [t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword, t.definitionKeyword], color: 'var(--hce-kw, #cf222e)' },
+  { tag: [t.string, t.special(t.string), t.regexp], color: 'var(--hce-str, #0a3069)' },
+  { tag: [t.number, t.bool, t.null, t.atom], color: 'var(--hce-num, #0550ae)' },
+  { tag: [t.comment, t.lineComment, t.blockComment, t.docComment], color: 'var(--hce-com, #6e7781)', fontStyle: 'italic' },
+  { tag: [t.function(t.variableName), t.function(t.propertyName), t.definition(t.function(t.variableName))], color: 'var(--hce-fn, #8250df)' },
+  { tag: [t.typeName, t.className, t.namespace, t.standard(t.typeName)], color: 'var(--hce-type, #953800)' },
+  { tag: [t.propertyName, t.attributeName], color: 'var(--hce-prop, #0550ae)' },
+  { tag: [t.tagName, t.angleBracket], color: 'var(--hce-tag, #116329)' },
+  { tag: [t.variableName, t.definition(t.variableName)], color: 'var(--hce-var, #24292f)' },
+  { tag: [t.operator, t.punctuation, t.separator, t.bracket], color: 'var(--hce-punct, #57606a)' },
+  { tag: [t.heading], color: 'var(--hce-num, #0550ae)', fontWeight: '600' },
   { tag: [t.emphasis], fontStyle: 'italic' }, { tag: [t.strong], fontWeight: '600' },
-  { tag: [t.link, t.url], color: '#0a3069', textDecoration: 'underline' },
-  { tag: [t.meta, t.processingInstruction], color: '#6e7781' },
-  { tag: t.invalid, color: '#82071e' },
+  { tag: [t.link, t.url], color: 'var(--hce-str, #0a3069)', textDecoration: 'underline' },
+  { tag: [t.meta, t.processingInstruction], color: 'var(--hce-com, #6e7781)' },
+  { tag: t.invalid, color: 'var(--hce-kw, #82071e)' },
 ]);
 
 const theme = EditorView.theme({
-  '&': { height: '100%', fontSize: '12.5px', backgroundColor: 'transparent', color: '#18181b' },
+  '&': { height: '100%', fontSize: 'var(--hce-font-size, 12.5px)', backgroundColor: 'transparent', color: 'var(--hce-fg, #18181b)' },
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': { fontFamily: '"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace', lineHeight: '1.65' },
-  '.cm-content': { padding: '8px 0', caretColor: '#0a0a0a' },
+  '.cm-content': { padding: '8px 0', caretColor: 'var(--hce-cursor, #0a0a0a)' },
   '.cm-line': { padding: '0 14px 0 10px' },
-  '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: '#a1a1aa' },
+  '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--hce-gutter, #a1a1aa)' },
   '.cm-lineNumbers .cm-gutterElement': { padding: '0 6px 0 12px', minWidth: '28px', cursor: 'pointer', fontVariantNumeric: 'tabular-nums' },
-  '.cm-lineNumbers .cm-gutterElement:hover': { color: '#52525b' },
-  '.cm-activeLine': { backgroundColor: 'rgba(244,244,245,.65)' },
-  '.cm-activeLineGutter': { backgroundColor: 'transparent', color: '#18181b' },
+  '.cm-lineNumbers .cm-gutterElement:hover': { color: 'var(--hce-fg, #52525b)' },
+  '.cm-activeLine': { backgroundColor: 'var(--hce-active, rgba(244,244,245,.65))' },
+  '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--hce-fg, #18181b)' },
   '.cm-selectionBackground, &.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(59,130,246,.2) !important' },
-  '.cm-cursor': { borderLeftColor: '#0a0a0a', borderLeftWidth: '1.5px' },
+  '.cm-cursor': { borderLeftColor: 'var(--hce-cursor, #0a0a0a)', borderLeftWidth: '1.5px' },
   '.cm-matchingBracket': { backgroundColor: 'rgba(34,197,94,.18)', outline: '1px solid rgba(34,197,94,.4)' },
   '.cm-selectionMatch': { backgroundColor: 'rgba(250,204,21,.25)' },
   '.cm-foldGutter .cm-gutterElement': { padding: '0 4px', color: '#a1a1aa', cursor: 'pointer' },
-  '.cm-foldPlaceholder': { backgroundColor: '#f4f4f5', border: '1px solid #e4e4e7', color: '#71717a', borderRadius: '4px', padding: '0 4px' },
+  '.cm-foldPlaceholder': { backgroundColor: 'var(--hce-panel, #f4f4f5)', border: '1px solid var(--hce-line, #e4e4e7)', color: 'var(--hce-gutter, #71717a)', borderRadius: '4px', padding: '0 4px' },
   // Líneas resaltadas, como las «highlighted» del CodeBlock: fondo suave y barra a la izquierda.
-  '.cm-line.hce-hl': { backgroundColor: 'rgba(59,130,246,.08)', boxShadow: 'inset 2px 0 0 #3b82f6' },
-  '.cm-gutterElement.hce-hl-gutter': { color: '#2563eb', fontWeight: '600' },
-  '.cm-tooltip': { border: '1px solid #e4e4e7', borderRadius: '8px', backgroundColor: '#fff', boxShadow: '0 12px 30px -12px rgba(9,9,11,.3)', overflow: 'hidden' },
+  '.cm-line.hce-hl': { backgroundColor: 'var(--hce-hl-bg, rgba(59,130,246,.08))', boxShadow: 'inset 2px 0 0 var(--hce-hl-bar, #3b82f6)' },
+  '.cm-gutterElement.hce-hl-gutter': { color: 'var(--hce-hl-bar, #2563eb)', fontWeight: '600' },
+  '.cm-tooltip': { border: '1px solid var(--hce-line, #e4e4e7)', borderRadius: '8px', backgroundColor: 'var(--hce-surface, #fff)', color: 'var(--hce-fg, #18181b)', boxShadow: '0 12px 30px -12px rgba(9,9,11,.3)', overflow: 'hidden' },
   '.cm-tooltip-autocomplete ul li[aria-selected]': { backgroundColor: '#0a0a0a', color: '#fff' },
-  '.cm-panels': { backgroundColor: '#fafafa', color: '#18181b' },
-  '.cm-panels.cm-panels-bottom': { borderTop: '1px solid #e4e4e7' },
+  '.cm-panels': { backgroundColor: 'var(--hce-panel, #fafafa)', color: 'var(--hce-fg, #18181b)' },
+  '.cm-panels.cm-panels-bottom': { borderTop: '1px solid var(--hce-line, #e4e4e7)' },
   '.cm-search': { padding: '8px 10px', fontSize: '12px', display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' },
   '.cm-search input, .cm-search button': { fontFamily: 'inherit', fontSize: '12px', borderRadius: '6px' },
-  '.cm-textfield': { border: '1px solid #e4e4e7', padding: '4px 8px', backgroundColor: '#fff' },
-  '.cm-button': { border: '1px solid #e4e4e7', backgroundImage: 'none', backgroundColor: '#fff', padding: '4px 8px', cursor: 'pointer' },
+  '.cm-textfield': { border: '1px solid var(--hce-line, #e4e4e7)', padding: '4px 8px', backgroundColor: 'var(--hce-surface, #fff)', color: 'var(--hce-fg, #18181b)' },
+  '.cm-button': { border: '1px solid var(--hce-line, #e4e4e7)', backgroundImage: 'none', backgroundColor: 'var(--hce-surface, #fff)', color: 'var(--hce-fg, #18181b)', padding: '4px 8px', cursor: 'pointer' },
   '.cm-panel.cm-search [name=close]': { fontSize: '16px', padding: '0 6px' },
 });
 
@@ -199,6 +199,10 @@ export function mount(parent, opts) {
         search({ top: false }), syntaxHighlighting(highlight), theme, highlightedField, hlGutter,
         keymap.of([
           { key: 'Mod-s', preventDefault: true, run: () => { opts.onSave?.(); return true; } },
+          // Atajos del IDE: ejecutar, paleta de comandos y formatear (los de VS Code).
+          { key: 'Mod-Enter', preventDefault: true, run: () => { opts.onRun?.(); return true; } },
+          { key: 'Mod-Shift-p', preventDefault: true, run: () => { opts.onPalette?.(); return true; } },
+          { key: 'Shift-Alt-f', preventDefault: true, run: () => { opts.onFormat?.(); return true; } },
           ...closeBracketsKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, ...foldKeymap, ...completionKeymap, indentWithTab,
         ]),
         langC.of([]),
@@ -233,6 +237,18 @@ export function mount(parent, opts) {
     setLang: lang => applyLang(lang),
     setWrap: on => view.dispatch({ effects: wrapC.reconfigure(on ? EditorView.lineWrapping : []) }),
     getDoc: () => view.state.doc.toString(),
+    // Reemplaza todo el texto como una edición de la persona (Ctrl+Z la deshace), conservando el cursor en lo posible.
+    replaceAll(text) {
+      const head = Math.min(view.state.selection.main.head, text.length);
+      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text }, selection: { anchor: head }, userEvent: 'input.format', scrollIntoView: true });
+    },
+    // Mandos del editor para la barra de herramientas y la paleta de comandos.
+    command(name) {
+      const run = { search: openSearchPanel, gotoLine, foldAll, unfoldAll }[name];
+      if (!run) return false;
+      view.focus();
+      return run(view);
+    },
     focus: () => view.focus(),
     measure: () => view.requestMeasure(),
     destroy: () => view.destroy(),

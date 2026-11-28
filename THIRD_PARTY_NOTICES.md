@@ -383,3 +383,11 @@ THE SOFTWARE.
 - Source: https://www.kibo-ui.com/components/ticker (Kibo UI, by Hayden Bleasel). License: MIT.
 - Ported to plain JavaScript + CSS in `components/platform-intro.js` / `platform-intro.css` (no React on that page): round 28 px icon
   with border, medium-weight symbol, muted price, green change with its 12 px triangle path. The icon is the platform's own `favicon.svg`.
+- **Prettier** 3.10.1 — https://prettier.io. License: MIT, Copyright © James Long and contributors. Bundled (standalone + plugins) into
+  `components/code-editor/` chunks; formats code in the browser.
+- **marked** 18.3.0 — https://marked.js.org. License: MIT, Copyright (c) 2018+ MarkedJS, Copyright (c) 2011-2018 Christopher Jeffrey.
+- **DOMPurify** 3.5.0 — https://github.com/cure53/DOMPurify. License: Apache-2.0 OR MPL-2.0 (used under Apache-2.0), Copyright Cure53 and contributors.
+- **GitHub mark** (Octicon «mark-github») — https://github.com/primer/octicons. License: MIT, Copyright (c) GitHub Inc. Used only to
+  identify the GitHub integration (`code-editor/GitHubPanel.jsx`).
+- Language icons of the language picker are the platform's own Hashcod Command icons (`code-editor/language-icons.jsx`) and the same
+  Icons8 PNG links used by its blocks.

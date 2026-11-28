@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.17.0",
+  "version": "200.17.1",
   "channel": "stable",
-  "publishedAt": "2026-11-28T16:17:27Z",
+  "publishedAt": "2026-11-28T16:49:42Z",
   "history": [
+    {
+      "version": "200.17.1",
+      "channel": "stable",
+      "publishedAt": "2026-11-28T16:49:42Z",
+      "title": "La vista previa de Markdown no se veía",
+      "changes": [
+        "En la vista amplia del editor, la vista previa de Markdown quedaba fuera de la pantalla cuando había líneas largas: ahora ocupa su mitad.",
+        "La cabecera «---» de las skills y README se muestra como tabla, igual que en GitHub, y no como un título gigante.",
+        "El texto de los avisos (Nota, Importante…) se lee con su color."
+      ]
+    },
     {
       "version": "200.17.0",
       "channel": "stable",

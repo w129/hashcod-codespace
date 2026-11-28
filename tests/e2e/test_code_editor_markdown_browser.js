@@ -164,12 +164,24 @@ const shots = process.env.EDITOR_SHOTS;
     if (shots) await card.screenshot({ path: path.join(shots, 'md-vista-previa.png') });
     await card.locator('.hce-toolbar [data-tool="preview"]').click();
 
-    // 7) En la vista amplia también; y con otro lenguaje la barra se va y las comillas se quedan.
+    // 7) En la vista amplia también, con la vista previa al lado aunque haya líneas muy largas; la cabecera YAML («---», como en
+    //    las skills) sale como tabla, igual que en GitHub, no como un título gigante.
+    await clear();
+    await page.keyboard.insertText(`---\nname: route-and-base\ndescription: ${'Una descripción muy larga '.repeat(12)}\n---\n\n# Route and Base\n\n> [!IMPORTANT]\n> Antes de escribir código, enseña el plan.\n`);
+    await card.locator('.hce-toolbar [data-tool="preview"]').click();
     await card.getByRole('button', { name: 'Vista amplia' }).click();
     const wide = page.locator('.hce-wide');
     await wide.locator('.hce-mdbar').waitFor();
+    const wmd = wide.locator('.hce-md');
+    await wmd.locator('table.hce-md-frontmatter').waitFor({ timeout: 15000 });
+    assert.deepEqual(await wmd.locator('table.hce-md-frontmatter th').allTextContents(), ['name', 'description']);
+    assert.equal(await wmd.locator('h1').first().textContent(), 'Route and Base', 'la cabecera no se vuelve título');
+    const [wb, pb, eb] = [await wide.boundingBox(), await wmd.boundingBox(), await wide.locator('.hce-slot').boundingBox()];
+    assert.ok(pb.width > 400 && pb.x + pb.width <= wb.x + wb.width + 1 && Math.abs(pb.width - eb.width) < 4, `la vista previa ocupa su mitad (${Math.round(pb.width)} px)`);
+    assert.equal(await wmd.locator('.hce-md-alert').evaluate(q => getComputedStyle(q).color), 'rgb(24, 24, 27)', 'el texto del aviso con su color, no gris');
     if (shots) await page.screenshot({ path: path.join(shots, 'md-amplia.png') });
     await page.keyboard.press('Escape'); await wide.waitFor({ state: 'detached' });
+    await card.locator('.hce-toolbar [data-tool="preview"]').click();
     await card.locator('.hce-tab button', { hasText: 'route.ts' }).click();
     await bar.waitFor({ state: 'detached' });
     await editor.focus(); await page.keyboard.press('Control+End'); await typeIn('\nconst q = "x"');

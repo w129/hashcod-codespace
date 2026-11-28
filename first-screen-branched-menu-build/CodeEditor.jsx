@@ -22,7 +22,7 @@ import { readToken, readRepo } from './code-editor/github';
 import { makeZip } from './code-editor/zip';
 import './code-editor.css';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor6';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor7';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;

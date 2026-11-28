@@ -149,7 +149,21 @@
 /* Control de versiones arriba a la derecha (platform-intro.js › releaseBadge, docs/VERSIONS.md).
    ReleaseBadge de jalco-ui (ui.justinlevine.me, MIT): variante «outline» tamaño lg (h-9, px-4, gap-2.5, text-sm, rounded-md,
    borde + shadow-xs) y su disposición «card» (rounded-lg, p-4, gap-2.5) para el historial. */
-.hpi-release { position: absolute; top: var(--hpi-m); right: var(--hpi-m); z-index: 3; display: grid; justify-items: end;
+/* Fila de arriba a la derecha: el ticker de HSC y, a su derecha, la versión (cuyo historial se abre debajo de ella). */
+.hpi-topbar { position: absolute; top: var(--hpi-m); right: var(--hpi-m); z-index: 3; display: flex; align-items: flex-start; gap: 10px; }
+/* Ticker de Kibo UI (MIT): inline-flex items-center gap-1.5; icono size-7 rounded-full border bg-muted; símbolo font-medium; precio
+   text-muted-foreground; alza text-green-600 con triángulo de 12 px. Con borde y altura de la insignia de versión, para que se lean juntos. */
+.hpi-ticker { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 4px; border: 1px solid #e4e4e7; border-radius: 999px;
+  background: #fff; color: #0a0a0a; font: 500 14px/1 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(9, 9, 11, .05); }
+.hpi-ticker-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; overflow: hidden; border: 1px solid #e4e4e7; border-radius: 50%; background: #f4f4f5; }
+.hpi-ticker-icon img { display: block; width: 100%; height: 100%; }
+.hpi-ticker-symbol { font-weight: 500; letter-spacing: .01em; }
+.hpi-ticker-price { color: #71717a; font-variant-numeric: tabular-nums; }
+.hpi-ticker-change { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; }
+.hpi-ticker-change.is-up { color: #16a34a; }
+.hpi-ticker-change svg { width: 12px; height: 12px; flex: none; }
+.hpi-release { position: relative; display: grid; justify-items: end;
   font: 500 14px/1.4 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0a0a0a; }
 .hpi-release-badge { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 6px;
   background: #fff; color: #0a0a0a; font: inherit; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px rgba(9, 9, 11, .05);
@@ -163,7 +177,7 @@
 .hpi-release-pre, .hpi-release-stable { padding: 1px 4px; border-radius: 4px; font-size: 10px; font-weight: 600; line-height: 1.3; }
 .hpi-release-pre { background: rgba(245, 158, 11, .15); color: #d97706; }
 .hpi-release-stable { background: rgba(34, 197, 94, .14); color: #15803d; }
-.hpi-release-card { display: grid; gap: 10px; width: min(340px, calc(100vw - 2 * var(--hpi-m))); margin-top: 8px; padding: 16px; border: 1px solid #e4e4e7;
+.hpi-release-card { position: absolute; top: 100%; right: 0; display: grid; gap: 10px; width: min(340px, calc(100vw - 2 * var(--hpi-m))); margin-top: 8px; padding: 16px; border: 1px solid #e4e4e7;
   border-radius: 8px; background: #fff; text-align: left; box-shadow: 0 1px 2px rgba(9, 9, 11, .05), 0 18px 40px -18px rgba(9, 9, 11, .28);
   animation: hpi-release-in .18s ease; }
 .hpi-release-card[hidden] { display: none; }
@@ -184,6 +198,11 @@
 .hpi-release-older-date { color: #a1a1aa; font-size: 11px; white-space: nowrap; }
 @keyframes hpi-release-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (max-width: 650px) {
+  /* En móvil el logo ocupa el ancho de arriba: la fila va justo debajo de él. */
+  .hpi-topbar { top: calc(var(--hpi-m) + clamp(220px, 34vw, 640px) * 154 / 778 + 10px); gap: 6px; }
+  .hpi-ticker { gap: 4px; height: 28px; padding: 0 8px 0 2px; font-size: 12px; }
+  .hpi-ticker-icon { width: 22px; height: 22px; }
+  .hpi-ticker-price { display: none; }
   .hpi-release-badge { gap: 6px; height: 28px; padding: 0 10px; font-size: 12px; }
   .hpi-release-badge svg { width: 14px; height: 14px; }
   .hpi-release-divider, .hpi-release-date { display: none; }

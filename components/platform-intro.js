@@ -74,6 +74,35 @@
   logo.alt = 'Hashcod Codespace · PSOT · Registro de comprobación';
   root.appendChild(stage); root.appendChild(logo); root.appendChild(button);
 
+  // Arriba a la derecha: una fila con el ticker de HSC y, a su derecha, la versión de la plataforma.
+  var topbar = doc.createElement('div');
+  topbar.className = 'hpi-topbar';
+  root.appendChild(topbar);
+
+  // Ticker de HSC, adaptado sin framework del Ticker de Kibo UI (kibo-ui.com, MIT, por Hayden Bleasel): icono redondo de 28 px con
+  // borde (aquí el icono de la plataforma tal cual, favicon.svg), símbolo, precio en gris y el alza en verde con su triángulo.
+  (function ticker() {
+    var t = doc.createElement('div');
+    t.className = 'hpi-ticker';
+    t.setAttribute('role', 'group');
+    t.setAttribute('aria-label', 'HSC: 234.06, sube $34.02');
+    var icon = doc.createElement('span');
+    icon.className = 'hpi-ticker-icon';
+    var img = doc.createElement('img');
+    img.src = base + 'favicon.svg?v=10'; img.alt = ''; img.width = 28; img.height = 28; img.decoding = 'async'; img.draggable = false;
+    icon.appendChild(img);
+    var symbol = doc.createElement('span');
+    symbol.className = 'hpi-ticker-symbol'; symbol.textContent = 'HSC';
+    var price = doc.createElement('span');
+    price.className = 'hpi-ticker-price'; price.textContent = '234.06';
+    var change = doc.createElement('span');
+    change.className = 'hpi-ticker-change is-up';
+    change.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 22h-24l12-20z"/></svg>';
+    change.appendChild(doc.createTextNode('$34.02'));
+    t.appendChild(icon); t.appendChild(symbol); t.appendChild(price); t.appendChild(change);
+    topbar.appendChild(t);
+  })();
+
   // Control de versiones arriba a la derecha (docs/VERSIONS.md): la versión de la plataforma, que sube con cada cambio
   // (scripts/release-version.py → version.json; el servidor la deja en #hashcodRelease). Adaptación sin framework del ReleaseBadge
   // de jalco-ui (ui.justinlevine.me, MIT, por Justin Levine): insignia «inline» con su icono de etiqueta, el divisor y la fecha
@@ -166,7 +195,7 @@
       card.appendChild(ol);
     }
     wrap.appendChild(card);
-    root.appendChild(wrap);
+    topbar.appendChild(wrap);
 
     function setOpen(open) {
       card.hidden = !open;

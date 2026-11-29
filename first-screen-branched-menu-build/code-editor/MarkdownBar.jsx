@@ -4,6 +4,8 @@
 // de los editores de shadcn/ui (Minimal Tiptap, MIT) con los menús de Watermelon UI; la tabla se elige en una cuadrícula como en
 // Google Docs. Los mandos viven en el núcleo (code-editor/markdown-kit.js).
 import React from 'react';
+import { marked } from 'marked';
+import { markdownStats } from './markdown-stats.mjs';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   TextBoldIcon, TextItalicIcon, TextStrikethroughIcon, HighlighterIcon, CodeIcon, LeftToRightListBulletIcon, LeftToRightListNumberIcon,
@@ -65,7 +67,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc,
   const refs = { heading: React.useRef(null), table: React.useRef(null), alert: React.useRef(null), rules: React.useRef(null) };
   const close = refocus => { const k = open; setOpen(null); if (refocus && k) refs[k].current?.focus(); };
   const pick = (name, arg) => { setOpen(null); onCmd(name, arg); };
-  const words = React.useMemo(() => (doc.replace(/```[\s\S]*?```/g, ' ').match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length, [doc]);
+  const stats = React.useMemo(() => markdownStats(doc, source => marked.lexer(source, { gfm: true })), [doc]);
   const on = Object.values(rules).filter(Boolean).length;
 
   // Los botones no le quitan el foco al editor (la selección sigue ahí para aplicarle el formato).
@@ -106,7 +108,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc,
     <FolderSyncButton {...syncProps} markdown/>
     <button type="button" className={`hce-md-btn${copied ? ' is-done' : ''}`} data-md="copy" aria-label={copied ? 'Copiado' : 'Copiar'} title={copied ? 'Copiado' : 'Copiar'} onMouseDown={keep} onClick={onCopy}><Icon icon={copied ? Tick02Icon : Copy01Icon} /></button>
     <span className="hce-toolbar-spacer" />
-    <span className="hce-md-stats" title="Sin contar los bloques de código">{words} {words === 1 ? 'palabra' : 'palabras'} · {Math.max(1, Math.ceil(words / 200))} min de lectura</span>
+    <span className="hce-md-stats" title="Texto y bloques Trace, sin metadatos ni bloques de código. Lectura estimada: 200 palabras/min.">{stats.label}</span>
 
     {open === 'heading' && <Popover anchor={refs.heading} onClose={close} dark={dark} label="Estilo del texto" width={232}>
       {HEADINGS.map(h => <button key={h.n} type="button" role="menuitemradio" aria-checked={(f.heading || 0) === h.n} tabIndex={-1} className="hce-create-item hce-md-heading-item" data-heading={h.n} onClick={() => pick('heading', h.n)}>

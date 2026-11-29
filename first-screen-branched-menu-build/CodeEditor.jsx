@@ -24,6 +24,8 @@ import './code-editor.css';
 import MarkdownTracePicker, { TraceIcon } from './code-editor/MarkdownTracePicker';
 import { findMdTraces, legacyTraceMarkdown } from './code-editor/trace-markdown.mjs';
 import { normalizeTrace } from './code-editor/trace-model.mjs';
+import SavedFilesPanel, { CloudSaveGlyph } from './code-editor/SavedFilesPanel';
+import { cloudRequest, cloudSnapshot, newCloudId } from './code-editor/cloud-library';
 
 const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261129-markdown-trace3';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
@@ -121,6 +123,10 @@ export default function CodeEditor() {
   const [saved, setSaved] = React.useState('saved'); // saved | pending | full
   const [toast, setToast] = React.useState(null);
   const [renaming, setRenaming] = React.useState(false);
+  const [libraryOpen, setLibraryOpen] = React.useState(false);
+  const [cloudBusy, setCloudBusy] = React.useState({});
+  const cloudPending = React.useRef(new Set()), cloudIds = React.useRef(new Map());
+  const libraryInline = React.useRef(null), libraryWide = React.useRef(null);
   const [prefs, setPrefs] = React.useState(readPrefs);
   const [consoleOpen, setConsoleOpen] = React.useState(false);
   const [consoleLines, setConsoleLines] = React.useState([]);
@@ -152,7 +158,9 @@ export default function CodeEditor() {
     setSaved('pending');
     const t = setTimeout(() => {
       try {
-        const data = JSON.stringify({ files, active, wrap, folders });
+        // Account-owned files are restored from the server, never copied to browser-wide drafts.
+        const drafts = files.filter(f => !f.cloudId);
+        const data = JSON.stringify({ files: drafts, active: drafts.some(f => f.id === active) ? active : drafts[0]?.id, wrap, folders });
         if (data.length > 4.5 * 1024 * 1024) { setSaved('full'); return; }
         localStorage.setItem(STORE_KEY, data); setSaved('saved');
       } catch { setSaved('full'); }
@@ -229,8 +237,11 @@ export default function CodeEditor() {
     setRenaming(true);
     if (dir) expandTo(dir);
   };
-  const closeFile = id => {
+  const closeFile = (id, permanent = false) => {
     const idx = files.findIndex(f => f.id === id), closed = files[idx];
+    if (!closed) return;
+    if (!permanent && cloudPending.current.has(id)) { setToast({text:'El archivo se está guardando. Intenta cerrar cuando termine.'}); return; }
+    if (!permanent && closed.cloudId && closed.cloudSnapshot !== cloudSnapshot(closed) && !window.confirm('Hay cambios sin guardar en la cuenta. ¿Cerrar sin guardarlos?')) return;
     const rest = files.filter(f => f.id !== id);
     const list = rest.length ? rest : [{ id: uid(), name: 'sin-titulo-1.txt', doc: '', highlighted: [] }];
     setFiles(list);
@@ -241,7 +252,7 @@ export default function CodeEditor() {
       activeRef.current = next.id; setActive(next.id);
       if (editor.current) { editor.current.setDoc(next.doc, next.highlighted); editor.current.setLang(modeOf(next.name)); }
     }
-    if (closed.doc.trim() || closed.trace?.length) setToast({ text: `Cerraste «${baseName(closed.name)}».`, undo: closed, at: idx });
+    if (!permanent && (closed.doc.trim() || closed.trace?.length || closed.cloudId)) setToast({ text: `Cerraste «${baseName(closed.name)}».`, undo: closed, at: idx });
   };
   const undoClose = () => {
     const { undo, at } = toast; setToast(null);
@@ -275,6 +286,42 @@ export default function CodeEditor() {
     const stem = /^dockerfile$/i.test(base) ? 'main' : (base.includes('.') ? base.slice(0, base.lastIndexOf('.')) : base) || 'archivo';
     rename(next.id === 'dockerfile' ? `${dir}Dockerfile` : `${dir}${stem}.${next.ext}`);
   };
+  const saveCloud = async id => {
+    if (cloudPending.current.has(id)) return;
+    const f = filesRef.current.find(x=>x.id===id);
+    if (!f) return;
+    const snapshot = {...f,doc:id===activeRef.current?(editor.current?.getDoc()??f.doc):f.doc};
+    let cloudId = f.cloudId || cloudIds.current.get(id);
+    if (!cloudId) { cloudId = newCloudId(); cloudIds.current.set(id,cloudId); }
+    cloudPending.current.add(id); setCloudBusy(b=>({...b,[id]:true}));
+    try {
+      const data = await cloudRequest('POST',{action:'save',revision:f.cloudRevision||null,file:{id:cloudId,name:snapshot.name,doc:snapshot.doc,highlighted:snapshot.highlighted||[]}});
+      setFiles(list=>list.map(x=>x.id===id?{...x,cloudId,cloudRevision:data.file.revision,cloudSnapshot:cloudSnapshot(snapshot)}:x));
+      setToast({text:'Guardado en tu cuenta: '+baseName(snapshot.name)});
+    } catch(e) { setToast({text:e.message||'No se pudo guardar en la cuenta.'}); }
+    finally {cloudPending.current.delete(id);setCloudBusy(b=>({...b,[id]:false}));}
+  };
+  const openCloudFile = remote => {
+    const existing = filesRef.current.find(f=>f.cloudId===remote.id);
+    if (existing) { switchTo(existing.id); return true; }
+    if (filesRef.current.length >= MAX_FILES) {setToast({text:'Cierra una pestaña antes de abrir otro archivo.'});return false;}
+    if(filesRef.current.some(f=>f.name===remote.name)){setToast({text:'Ya hay una pestaña con ese nombre. Ciérrala antes de abrir la copia guardada.'});return false;}
+    const opened={id:uid(),name:remote.name,doc:remote.doc,highlighted:remote.highlighted||[],cloudId:remote.id,cloudRevision:remote.revision};
+    opened.cloudSnapshot=cloudSnapshot(opened);
+    setTracePicker(null);setRenaming(false);setFiles(list=>[...list,opened]);activeRef.current=opened.id;setActive(opened.id);
+    if(editor.current){editor.current.setDoc(opened.doc,opened.highlighted);editor.current.setLang(modeOf(opened.name));}
+    return true;
+  };
+  const deletedCloudFile = id => {
+    const opened=filesRef.current.find(f=>f.cloudId===id);
+    if(opened)closeFile(opened.id,true);
+    setToast({text:'Archivo eliminado de la cuenta.'});
+  };
+  React.useEffect(()=>{
+    const beforeUnload=e=>{if(filesRef.current.some(f=>f.cloudId&&f.cloudSnapshot!==cloudSnapshot(f))||cloudPending.current.size){e.preventDefault();e.returnValue='';}};
+    window.addEventListener('beforeunload',beforeUnload);return()=>window.removeEventListener('beforeunload',beforeUnload);
+  },[]);
+  React.useEffect(()=>{setLibraryOpen(false);},[expanded]);
   const toggleWrap = () => { const next = !wrap; setWrap(next); editor.current?.setWrap(next); };
   const copy = async () => {
     try { await navigator.clipboard.writeText(editor.current?.getDoc() ?? file.doc); setCopied(true); setTimeout(() => setCopied(false), 1800); }
@@ -572,6 +619,7 @@ export default function CodeEditor() {
   </div>;
   const tabsFor = wide => <div className="hce-tabs" role="tablist" aria-label="Archivos abiertos">
     {files.map(f => <div key={f.id} className="hce-tab" data-active={f.id === active || undefined}>
+      <button type="button" className={'hce-tab-save'+(cloudBusy[f.id]?' is-saving':f.cloudId&&f.cloudSnapshot===cloudSnapshot(f)?' is-cloud-saved':'')} disabled={!!cloudBusy[f.id]} aria-label={'Guardar en la plataforma: '+baseName(f.name)} title={cloudBusy[f.id]?'Guardando…':f.cloudId&&f.cloudSnapshot===cloudSnapshot(f)?'Guardado en tu cuenta':'Guardar en tu cuenta'} onClick={()=>saveCloud(f.id)}><CloudSaveGlyph kind={cloudBusy[f.id]?'loading':f.cloudId&&f.cloudSnapshot===cloudSnapshot(f)?'saved':'save'}/></button>
       {f.id === active && renaming === 'tab' && wide === expanded
         ? <input key={f.id} className="hce-tab-name-input" defaultValue={baseName(f.name)} aria-label="Renombrar pestaña" spellCheck={false} maxLength={120}
             ref={node => { if (node && !node.dataset.focused) { node.dataset.focused = '1'; node.focus(); const dot = node.value.lastIndexOf('.'); node.setSelectionRange(0, dot > 0 ? dot : node.value.length); } }}
@@ -586,13 +634,14 @@ export default function CodeEditor() {
     <button type="button" className="hce-tab-add" aria-label="Archivo nuevo" title="Archivo nuevo" onClick={() => newFile()}><Icon icon={PlusSignIcon} size={13} /></button>
     <button type="button" className="hce-tab-add" aria-label="Abrir archivos de tu equipo" title="Abrir archivos de tu equipo" onClick={() => fileInput.current?.click()}><Icon icon={Upload04Icon} size={13} /></button>
     <button type="button" className="hce-tab-add" aria-label="Insertar Trace en Markdown" title="Insertar Trace en Markdown" onClick={insertTrace}><TraceIcon size={14} /></button>
+    <button ref={wide?libraryWide:libraryInline} type="button" className="hce-tab-add" aria-label="Archivos guardados en la plataforma" title="Archivos guardados en la plataforma" aria-expanded={libraryOpen&&wide===expanded} onClick={()=>setLibraryOpen(v=>!v)}><CloudSaveGlyph kind="library" size={15}/></button>
     <input ref={fileInput} type="file" multiple hidden onChange={openLocal} />
   </div>;
   const footer = <div className="hce-status" aria-live="polite">
     <span>Ln {cursor.line}, Col {cursor.col}{cursor.sel ? ` · ${cursor.sel} sel.` : ''}{cursor.cursors > 1 ? ` · ${cursor.cursors} cursores` : ''}</span>
     <LanguagePicker value={lang} onChange={changeLang} />
     <span className="hce-status-lines">{status === 'ready' ? cursor.lines : lines.length} líneas</span>
-    <span className={`hce-saved is-${saved}`}>{saved === 'saved' ? 'Guardado' : saved === 'pending' ? 'Guardando…' : 'Sin espacio'}</span>
+    <span className={`hce-saved is-${saved}`}>{saved === 'saved' ? (file.cloudId ? (file.cloudSnapshot===cloudSnapshot(file)?'Guardado en cuenta':'Cambios sin guardar en cuenta') : 'Borrador local') : saved === 'pending' ? 'Guardando…' : 'Sin espacio'}</span>
   </div>;
   // Mientras llega el núcleo: el código tal cual, con sus números y líneas resaltadas (como el CodeBlock estático).
   const preview = status !== 'ready' && <pre className="hce-preview" aria-hidden={status === 'loading'} onClick={start}>
@@ -633,6 +682,7 @@ export default function CodeEditor() {
         {footer}
       </div>
     </div>, document.body)}
+    {libraryOpen && <SavedFilesPanel anchor={expanded?libraryWide:libraryInline} dark={prefs.dark} onClose={()=>setLibraryOpen(false)} onOpen={openCloudFile} onDelete={deletedCloudFile}/>}
     {tracePicker && <MarkdownTracePicker key={tracePicker.fileId+tracePicker.block.id+tracePicker.mode} anchor={traceAnchor} block={tracePicker.block} mode={tracePicker.mode} dark={prefs.dark} onClose={closeTracePicker} onSave={saveTracePicker} />}
     {createOpen && <CreateMenu anchor={expanded ? createBtnWide : createBtn} items={createItems} dark={prefs.dark} onClose={closeCreate} />}
     {(panel === 'github' || panel === 'gist') && <GitHubPanel files={[...files.map(f => (f.id === active ? { ...f, doc: docNow() } : f)), ...emptyList.map(d => ({ id: `keep-${d}`, name: `${d}/.gitkeep`, doc: '', keep: true }))]} file={{ ...file, doc: docNow() }}

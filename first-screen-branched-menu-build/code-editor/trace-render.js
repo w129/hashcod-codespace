@@ -17,7 +17,7 @@ export function renderTraceBlocks(box,mdParser,sanitize){
   const toggle=button('hmt-toggle',b.open?'Contraer bloque Trace':'Expandir bloque Trace','toggle',b.id);toggle.setAttribute('aria-expanded',String(b.open));
   const title=el('span','hmt-title');title.innerHTML=sanitize(mdParser.parseInline(b.title||'Nuevo bloque Trace'),{ALLOWED_TAGS:['strong','em','del','code','mark'],ALLOWED_ATTR:[]});toggle.append(title);
   const desc=el('span','hmt-desc');desc.innerHTML=sanitize(mdParser.parseInline(b.description.split('\n')[0]),{ALLOWED_TAGS:['strong','em','del','code','mark'],ALLOWED_ATTR:[]});if(b.description)toggle.append(desc);
-  if(b.code){const caret=el('span','hmt-caret',b.open?'⌄':'›');caret.setAttribute('aria-hidden','true');toggle.append(caret);}head.append(toggle);
+  if(b.code||b.description.includes('\n')){const caret=el('span','hmt-caret',b.open?'⌄':'›');caret.setAttribute('aria-hidden','true');toggle.append(caret);}head.append(toggle);
   const edit=button('hmt-edit','Editar contenido Trace','edit',b.id);edit.append(glyph('pencil'));head.append(edit);row.append(head);
   if(b.open&&b.code){
    const body=el('div','hmt-body');const pre=el('pre','hmt-code');const code=el('code');code.setAttribute('aria-label','Código '+b.language);

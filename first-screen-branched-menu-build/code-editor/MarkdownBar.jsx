@@ -61,6 +61,8 @@ function TableGrid({ onPick }) {
   </div>;
 }
 
+export function TokenizeRocketIcon(){return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14c-1 1-2 3-2 7 4 0 6-1 7-2m0-6L6 10l3-4h5m-1 13 3 3 4-3v-5M9 13c2-5 6-10 13-11 0 7-5 12-10 14Z"/><circle cx="16" cy="8" r="2"/></svg>;}
+
 export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc, onTrace, wrap, copied, onWrap, syncProps, onCopy, onTokenize, tokenizing }) {
   const f = formats || {};
   const [open, setOpen] = React.useState(null); // null | 'heading' | 'table' | 'alert' | 'rules'
@@ -107,7 +109,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc,
     <button type="button" className="hce-md-btn" data-md="wrap" aria-label="Ajustar líneas" title="Ajustar líneas" aria-pressed={wrap} onMouseDown={keep} onClick={onWrap}><Icon icon={TextWrapIcon} /></button>
     <FolderSyncButton {...syncProps} markdown/>
     <button type="button" className={`hce-md-btn${copied ? ' is-done' : ''}`} data-md="copy" aria-label={copied ? 'Copiado' : 'Copiar'} title={copied ? 'Copiado' : 'Copiar'} onMouseDown={keep} onClick={onCopy}><Icon icon={copied ? Tick02Icon : Copy01Icon} /></button>
-    <button type="button" className="hce-md-btn" data-md="tokenize" aria-label="Tokenizar archivo actual" title="Tokenizar archivo actual" disabled={tokenizing} aria-busy={Boolean(tokenizing)} onMouseDown={keep} onClick={onTokenize}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14c-1 1-2 3-2 7 4 0 6-1 7-2m0-6L6 10l3-4h5m-1 13 3 3 4-3v-5M9 13c2-5 6-10 13-11 0 7-5 12-10 14Z"/><circle cx="16" cy="8" r="2"/></svg></button>
+    <button type="button" className="hce-md-btn" data-md="tokenize" aria-label="Tokenizar archivo actual" title="Tokenizar archivo actual" disabled={tokenizing} aria-busy={Boolean(tokenizing)} onMouseDown={keep} onClick={onTokenize}><TokenizeRocketIcon /></button>
     <span className="hce-toolbar-spacer" />
     <span className="hce-md-stats" title="Texto y bloques Trace, sin metadatos ni bloques de código. Lectura estimada: 200 palabras/min.">{stats.label}</span>
 

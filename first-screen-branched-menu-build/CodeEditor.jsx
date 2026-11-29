@@ -192,7 +192,7 @@ export default function CodeEditor() {
         onChange: doc => setFiles(list => list.map(x => (x.id === activeRef.current ? { ...x, doc } : x))),
         onHighlight: highlighted => setFiles(list => list.map(x => (x.id === activeRef.current ? { ...x, highlighted } : x))),
         onCursor: setCursor,
-        onSave: () => setToast({ text: 'Guardado en este navegador.' }),
+        onSave: () => actions.current.save(),
         onRun: () => actions.current.run(),
         onPalette: () => actions.current.palette(),
         onFormat: () => actions.current.format(),
@@ -251,6 +251,7 @@ export default function CodeEditor() {
     const idx = files.findIndex(f => f.id === id), closed = files[idx];
     if (!closed) return;
     if (diskPending.current.has(id)) { setToast({text:'Espera a que termine el guardado del archivo.'}); return; }
+    if(syncAnchor.current?.dataset.tabId===id)setSyncMenu(false);
     diskHandles.current.delete(id);
     setDiskSaves(prev => {const next={...prev};delete next[id];return next;});
     const rest = files.filter(f => f.id !== id);
@@ -297,6 +298,7 @@ export default function CodeEditor() {
     const stem = /^dockerfile$/i.test(base) ? 'main' : (base.includes('.') ? base.slice(0, base.lastIndexOf('.')) : base) || 'archivo';
     rename(next.id === 'dockerfile' ? `${dir}Dockerfile` : `${dir}${stem}.${next.ext}`);
   };
+  React.useEffect(()=>{setSyncMenu(false);},[expanded]);
   const closeSyncMenu = focus => {setSyncMenu(false);if(focus)syncAnchor.current?.focus();};
   const chooseSyncFolder = async () => {
     if(!syncSupported||!syncReady||folderChangePending.current||folderWritePending.current||diskPending.current.size)return;
@@ -486,7 +488,7 @@ export default function CodeEditor() {
   const zoom = d => setPrefs(p => ({ ...p, fontSize: Math.min(18, Math.max(11, Math.round((p.fontSize + d) * 2) / 2)) }));
   const cmd = name => { if (!editor.current) { start(); setToast({ text: 'El editor se está cargando: inténtalo en un momento.' }); return; } editor.current.command(name); };
   const openGithub = tab => setPanel(tab === 'gist' ? 'gist' : 'github');
-  actions.current = { run: runCode, palette: () => setPanel('palette'), format: formatNow };
+  actions.current = { run: runCode, palette: () => setPanel('palette'), format: formatNow, save: () => syncFolder ? saveToComputer(activeRef.current) : setToast({text:'Guardado en este navegador.'}) };
   const createItems = [
     { id: 'file', group: 'Nuevo', label: 'Archivo nuevo', hint: 'En blanco; escribe su nombre y extensión', icon: <Icon icon={FileAddIcon} size={16} />, run: () => newFile() },
     { id: 'folder', group: 'Nuevo', label: 'Carpeta nueva', hint: 'Admite rutas como src/app', icon: <Icon icon={FolderAddIcon} size={16} />, run: () => startNewFolder() },

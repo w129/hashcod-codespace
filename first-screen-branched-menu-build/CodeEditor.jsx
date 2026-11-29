@@ -499,7 +499,7 @@ export default function CodeEditor() {
   }, [expanded]);
 
   const lines = file.doc.split('\n');
-  const tool = (id, icon, label, onClick, o = {}) => <button key={id} type="button" className={`hce-tool${o.accent ? ' hce-tool--accent' : ''}`} data-tool={id}
+  const tool = (id, icon, label, onClick, o = {}) => <button key={id} type="button" className={`hce-tool${o.accent ? ' hce-tool--accent' : ''}${o.done ? ' is-done' : ''}`} data-tool={id}
     aria-label={label} title={`${label}${o.keys ? ` (${o.keys})` : ''}`} aria-pressed={o.pressed} disabled={o.disabled} onClick={onClick}>
     {icon}<span className="hce-tool-label">{o.short || label}</span>{o.dot && <i className="hce-tool-dot" aria-hidden="true" />}</button>;
   const sep = k => <span key={k} className="hce-tool-sep" aria-hidden="true" />;
@@ -523,6 +523,10 @@ export default function CodeEditor() {
     {tool('goto', <Icon icon={Navigation01Icon} size={15} />, 'Ir a la línea', () => cmd('gotoLine'), { short: 'Ir a línea', keys: 'Ctrl+Alt+G' })}
     {tool('fold', <Icon icon={UnfoldLessIcon} size={15} />, 'Plegar todo', () => cmd('foldAll'), { short: 'Plegar' })}
     {tool('unfold', <Icon icon={UnfoldMoreIcon} size={15} />, 'Desplegar todo', () => cmd('unfoldAll'), { short: 'Desplegar' })}
+    {sep('file-actions')}
+    {tool('wrap', <Icon icon={TextWrapIcon} size={15} />, 'Ajustar líneas', toggleWrap, { pressed: wrap })}
+    {tool('download', <Icon icon={Download04Icon} size={15} />, 'Descargar', () => download(editor.current?.getDoc() ?? file.doc, baseName(file.name)))}
+    {tool('copy', <Icon icon={copied ? Tick02Icon : Copy01Icon} size={15} />, copied ? 'Copiado' : 'Copiar', copy, { done: copied })}
     {sep('s3')}
     {tool('console', <Icon icon={TerminalIcon} size={15} />, consoleOpen ? 'Ocultar la consola' : 'Mostrar la consola', () => setConsoleOpen(v => !v), { short: 'Consola', pressed: consoleOpen })}
     {tool('theme', <Icon icon={prefs.dark ? Sun03Icon : Moon02Icon} size={15} />, prefs.dark ? 'Tema claro' : 'Tema oscuro', () => setPrefs(p => ({ ...p, dark: !p.dark })), { short: prefs.dark ? 'Claro' : 'Oscuro', pressed: prefs.dark })}
@@ -587,9 +591,6 @@ export default function CodeEditor() {
         : <button type="button" className="hce-name" title="Cambiar el nombre (la extensión decide el lenguaje)" onClick={() => setRenaming(true)}>{file.name}</button>}
     </div>
     <div className="hce-actions">
-      <button type="button" className="hce-icon" aria-label="Ajustar líneas" title="Ajustar líneas" aria-pressed={wrap} onClick={toggleWrap}><Icon icon={TextWrapIcon} /></button>
-      <button type="button" className="hce-icon" aria-label="Descargar" title={`Descargar ${baseName(file.name)}`} onClick={() => download(editor.current?.getDoc() ?? file.doc, baseName(file.name))}><Icon icon={Download04Icon} /></button>
-      <button type="button" className={`hce-icon${copied ? ' is-done' : ''}`} aria-label={copied ? 'Copiado' : 'Copiar'} title="Copiar" onClick={copy}><Icon icon={copied ? Tick02Icon : Copy01Icon} /></button>
       <button type="button" className="hce-icon" aria-label={expanded ? 'Vista compacta' : 'Vista amplia'} title={expanded ? 'Vista compacta (Esc)' : 'Vista amplia'} onClick={() => setExpanded(v => !v)}><Icon icon={expanded ? ArrowShrink01Icon : ArrowExpand01Icon} /></button>
     </div>
   </div>;

@@ -82,7 +82,9 @@ const shots = process.env.EDITOR_SHOTS;
     await card.getByRole('button', { name: 'Copiado', exact: true }).waitFor();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(clip, /^import \{ streamText \} from "ai"/); assert.match(clip, /toUIMessageStreamResponse\(\)\n\}$/);
-    const [dl] = await Promise.all([page.waitForEvent('download'), card.getByRole('button', { name: 'Descargar', exact: true }).click()]);
+    await card.getByRole('button', {name:'Paleta de comandos',exact:true}).click();
+    await page.getByRole('combobox',{name:'Buscar comando'}).fill('Descargar el archivo');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('option',{name:'Descargar el archivo',exact:true}).click()]);
     assert.equal(dl.suggestedFilename(), 'route.ts');
     assert.equal(fs.readFileSync(await dl.path(), 'utf8'), clip);
 
@@ -108,6 +110,8 @@ const shots = process.env.EDITOR_SHOTS;
     await card.locator('.hce-name-input').fill('trace.md');
     await card.locator('.hce-name-input').press('Enter');
     await card.locator('.hce-mdbar').waitFor();
+    assert.equal(await card.locator('.hce-mdbar').getByRole('button',{name:'Carpeta de sincronización',exact:true}).count(),1);
+    assert.equal(await card.locator('.hce-mdbar').getByRole('button',{name:'Descargar',exact:true}).count(),0);
     await page.waitForFunction(() => !!document.querySelector('section.hce .hce-host')?.shadowRoot?.querySelector('.cm-content'));
     assert.equal(await card.locator('.hce-tabs').getByRole('button', {name:/Insertar (bloque )?Trace/}).count(), 0);
     const insertTrace = card.locator('.hce-mdbar').getByRole('button', {name:'Insertar bloque Trace',exact:true});
@@ -239,7 +243,7 @@ const shots = process.env.EDITOR_SHOTS;
     await page.reload({ waitUntil: 'domcontentloaded' });
     await card.scrollIntoViewIfNeeded();
     await card.locator('.hce-block[data-status="ready"] .cm-editor').waitFor({ timeout: 30000 });
-    assert.deepEqual(await card.locator('.hce-tab > button:first-child').allTextContents(), ['route.ts', 'hola.py', 'main.go']);
+    assert.deepEqual(await card.locator('.hce-tab > button[role="tab"]').allTextContents(), ['route.ts', 'hola.py', 'main.go']);
     await card.locator('.hce-tab button', { hasText: 'route.ts' }).click();
     assert.equal(await card.locator('.cm-line.hce-hl').count(), 6);
 

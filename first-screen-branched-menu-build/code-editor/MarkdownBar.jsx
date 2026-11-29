@@ -8,9 +8,10 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import {
   TextBoldIcon, TextItalicIcon, TextStrikethroughIcon, HighlighterIcon, CodeIcon, LeftToRightListBulletIcon, LeftToRightListNumberIcon,
   CheckListIcon, QuoteDownIcon, Link01Icon, Image01Icon, Table01Icon, SourceCodeIcon, SolidLine01Icon, Alert01Icon, ListViewIcon,
-  KeyboardIcon, HeadingIcon, TextWrapIcon, Download04Icon, Copy01Icon, Tick02Icon,
+  KeyboardIcon, HeadingIcon, TextWrapIcon, Copy01Icon, Tick02Icon,
 } from '@hugeicons/core-free-icons';
 import Popover from './Popover';
+import FolderSyncButton from './FolderSyncButton';
 import { TraceIcon } from './MarkdownTracePicker';
 
 const Icon = ({ icon, size = 15 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
@@ -58,7 +59,7 @@ function TableGrid({ onPick }) {
   </div>;
 }
 
-export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc, onTrace, wrap, copied, onWrap, onDownload, onCopy }) {
+export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc, onTrace, wrap, copied, onWrap, syncProps, onCopy }) {
   const f = formats || {};
   const [open, setOpen] = React.useState(null); // null | 'heading' | 'table' | 'alert' | 'rules'
   const refs = { heading: React.useRef(null), table: React.useRef(null), alert: React.useRef(null), rules: React.useRef(null) };
@@ -102,7 +103,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc,
     {menuBtn('rules', <><Icon icon={KeyboardIcon} size={14} /><span className="hce-md-btn-text">Controles</span><span className="hce-md-badge">{on}</span></>, `Controles de escritura (${on} de ${WRITING_RULES.length} activos)`, { cls: 'hce-md-btn--wide' })}
     {sep('file-actions')}
     <button type="button" className="hce-md-btn" data-md="wrap" aria-label="Ajustar líneas" title="Ajustar líneas" aria-pressed={wrap} onMouseDown={keep} onClick={onWrap}><Icon icon={TextWrapIcon} /></button>
-    <button type="button" className="hce-md-btn" data-md="download" aria-label="Descargar" title="Descargar archivo" onMouseDown={keep} onClick={onDownload}><Icon icon={Download04Icon} /></button>
+    <FolderSyncButton {...syncProps} markdown/>
     <button type="button" className={`hce-md-btn${copied ? ' is-done' : ''}`} data-md="copy" aria-label={copied ? 'Copiado' : 'Copiar'} title={copied ? 'Copiado' : 'Copiar'} onMouseDown={keep} onClick={onCopy}><Icon icon={copied ? Tick02Icon : Copy01Icon} /></button>
     <span className="hce-toolbar-spacer" />
     <span className="hce-md-stats" title="Sin contar los bloques de código">{words} {words === 1 ? 'palabra' : 'palabras'} · {Math.max(1, Math.ceil(words / 200))} min de lectura</span>

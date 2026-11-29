@@ -121,6 +121,8 @@ export default function CodeEditor() {
   const [status, setStatus] = React.useState('idle'); // idle | loading | ready | error
   const [cursor, setCursor] = React.useState({ line: 1, col: 1, sel: 0, lines: 1, cursors: 1 });
   const [copied, setCopied] = React.useState(false);
+  const [tokenizing,setTokenizing]=React.useState(false);
+  const tokenizingRef=React.useRef(false);
   const [diskSaves, setDiskSaves] = React.useState({});
   const diskHandles = React.useRef(new Map()), diskPending = React.useRef(new Set());
   const [syncFolder,setSyncFolder]=React.useState(null),[syncReady,setSyncReady]=React.useState(false);
@@ -340,6 +342,19 @@ export default function CodeEditor() {
   const copy = async () => {
     try { await navigator.clipboard.writeText(editor.current?.getDoc() ?? file.doc); setCopied(true); setTimeout(() => setCopied(false), 1800); }
     catch { setToast({ text: 'Tu navegador no dejó copiar: selecciona el texto y usa Ctrl+C.' }); }
+  };
+  const tokenizeCurrent = () => {
+    if(tokenizingRef.current)return;
+    const current=filesRef.current.find(f=>f.id===activeRef.current);
+    if(!current)return;
+    if(current.trace?.length){setToast({text:'Convierte primero los bloques Trace antiguos a Markdown.'});return;}
+    const source=editor.current?.getDoc()??current.doc;
+    const snapshot=new File([source],baseName(current.name),{type:'text/plain;charset=utf-8'});
+    tokenizingRef.current=true;setTokenizing(true);
+    const detail={file:snapshot,tokenize:true,accepted:false,done:()=>{tokenizingRef.current=false;setTokenizing(false);}};
+    window.dispatchEvent(new CustomEvent('hashcod:files-upload',{detail}));
+    if(!detail.accepted){detail.done();setToast({text:detail.reason||'Tokenización requiere Files y una cuenta con acceso Pro. Abre la plataforma con tu cuenta.'});return;}
+    setExpanded(false);
   };
   const openLocal = async e => {
     const list = [...(e.target.files || [])]; e.target.value = '';
@@ -622,7 +637,7 @@ export default function CodeEditor() {
     </div>
   </div>;
   const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
-  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} doc={file.doc} />;
+  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} doc={file.doc} />;
   const header = <div className="hce-header">
     <div className="hce-title">
       <Icon icon={FileCodeIcon} />

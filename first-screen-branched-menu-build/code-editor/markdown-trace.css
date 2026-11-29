@@ -7,8 +7,8 @@
 .hmt-icon,.hmt-edit,.hmt-toggle{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}
 .hmt-icon,.hmt-edit{display:grid;place-items:center;flex:none;width:23px;height:25px;border-radius:5px}
 .hmt-icon:hover,.hmt-edit:hover{background:var(--hce-active)}
-.hmt-toggle{display:flex;align-items:baseline;flex:0 1 auto;min-width:0;gap:6px;flex-wrap:wrap;text-align:left}
-.hmt-title{overflow-wrap:anywhere}.hmt-desc{color:var(--hce-gutter);overflow-wrap:anywhere;font-size:.94em}.hmt-caret{font-size:17px;line-height:1}.hmt-edit{margin-left:auto;opacity:0;color:var(--hce-gutter)}
+.hmt-toggle{display:flex;align-items:center;flex:0 1 auto;min-width:0;gap:6px;flex-wrap:wrap;text-align:left}
+.hmt-title{overflow-wrap:anywhere}.hmt-desc{color:var(--hce-gutter);overflow-wrap:anywhere;font-size:.94em}.hmt-caret{display:block;flex:0 0 14px;width:14px;height:14px;align-self:center;opacity:.8;transform-origin:center;transition:transform .15s ease,opacity .15s ease}.hmt-toggle[aria-expanded=true] .hmt-caret{transform:rotate(90deg)}.hmt-toggle:hover .hmt-caret,.hmt-toggle:focus-visible .hmt-caret{opacity:1}@media(prefers-reduced-motion:reduce){.hmt-caret{transition:none}}.hmt-edit{margin-left:auto;opacity:0;color:var(--hce-gutter)}
 .hmt-head:hover .hmt-edit,.hmt-head:focus-within .hmt-edit{opacity:1}
 @media(hover:none){.hmt-edit{opacity:1}}
 .hmt-icon:focus-visible,.hmt-edit:focus-visible,.hmt-toggle:focus-visible{outline:2px solid var(--hmt-color);outline-offset:2px}

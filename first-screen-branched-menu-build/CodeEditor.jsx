@@ -21,7 +21,7 @@ import MarkdownBar, { DEFAULT_RULES } from './code-editor/MarkdownBar';
 import { readToken, readRepo } from './code-editor/github';
 import { makeZip } from './code-editor/zip';
 import './code-editor.css';
-import MarkdownTracePicker, { TraceIcon } from './code-editor/MarkdownTracePicker';
+import MarkdownTracePicker from './code-editor/MarkdownTracePicker';
 import { findMdTraces, legacyTraceMarkdown } from './code-editor/trace-markdown.mjs';
 import { normalizeTrace } from './code-editor/trace-model.mjs';
 import { saveLocalFile } from './code-editor/local-save.mjs';
@@ -609,7 +609,6 @@ export default function CodeEditor() {
     </div>)}
     <button type="button" className="hce-tab-add" aria-label="Archivo nuevo" title="Archivo nuevo" onClick={() => newFile()}><Icon icon={PlusSignIcon} size={13} /></button>
     <button type="button" className="hce-tab-add" aria-label="Abrir archivos de tu equipo" title="Abrir archivos de tu equipo" onClick={() => fileInput.current?.click()}><Icon icon={Upload04Icon} size={13} /></button>
-    <button type="button" className="hce-tab-add" aria-label="Insertar Trace en Markdown" title="Insertar Trace en Markdown" onClick={insertTrace}><TraceIcon size={14} /></button>
     <input ref={fileInput} type="file" multiple hidden onChange={openLocal} />
   </div>;
   const footer = <div className="hce-status" aria-live="polite">

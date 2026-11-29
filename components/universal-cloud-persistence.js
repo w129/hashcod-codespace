@@ -24,6 +24,8 @@ var state={
 function sensitiveKey(key){
   var k=String(key||'').toLowerCase();
   if(!k||k===META_KEY||k.indexOf('__hashcod_cloud_')===0)return true;
+  // Code editor drafts must not be copied into the universal/shared workspace; explicit saves use an account-private endpoint.
+  if(k==='hashcodcodeeditor')return true;
   if(/(?:^|[_:\-.])(auth|token|secret|password|passwd|private|credential|dilithium|webauthn|csrf|nonce|challenge|turnstile|session|jwt|oauth|supabase|api[_-]?key|access[_-]?code|crypto|certified|certificate|validated)(?:$|[_:\-.])/i.test(k))return true;
   // Runtime/network caches are reproducible and should not overwrite user work on another device.
   if(/(?:^|[_:\-.])(cache|telemetry|orbit|satellite|ephemeris|rate[_-]?limit|debug|temporary|temp|tmp)(?:$|[_:\-.])/i.test(k))return true;

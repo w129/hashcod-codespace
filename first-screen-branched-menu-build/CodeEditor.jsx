@@ -25,6 +25,8 @@ import MarkdownTracePicker, { TraceIcon } from './code-editor/MarkdownTracePicke
 import { findMdTraces, legacyTraceMarkdown } from './code-editor/trace-markdown.mjs';
 import { normalizeTrace } from './code-editor/trace-model.mjs';
 import { saveLocalFile } from './code-editor/local-save.mjs';
+import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
+import Popover from './code-editor/Popover';
 
 const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261129-markdown-trace3';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
@@ -121,6 +123,19 @@ export default function CodeEditor() {
   const [copied, setCopied] = React.useState(false);
   const [diskSaves, setDiskSaves] = React.useState({});
   const diskHandles = React.useRef(new Map()), diskPending = React.useRef(new Set());
+  const [syncFolder,setSyncFolder] = React.useState(null);
+  const [syncReady,setSyncReady] = React.useState(false);
+  const [syncBusy,setSyncBusy] = React.useState(false);
+  const [syncMenu,setSyncMenu] = React.useState(false);
+  const [syncPersistent,setSyncPersistent] = React.useState(true);
+  const syncAnchor=React.useRef(null), folderChangePending=React.useRef(false), folderWritePending=React.useRef(false);
+  const syncSupported=typeof window!=='undefined'&&typeof window.showDirectoryPicker==='function';
+  React.useEffect(()=>{
+    let live=true;
+    if(!syncSupported){setSyncReady(true);return;}
+    folderPreference('get').then(handle=>{if(live&&handle?.kind==='directory')setSyncFolder(handle);}).catch(()=>{if(live)setSyncPersistent(false);}).finally(()=>{if(live)setSyncReady(true);});
+    return()=>{live=false;};
+  },[syncSupported]);
   const [saved, setSaved] = React.useState('saved'); // saved | pending | full
   const [toast, setToast] = React.useState(null);
   const [renaming, setRenaming] = React.useState(false);
@@ -177,7 +192,7 @@ export default function CodeEditor() {
         onChange: doc => setFiles(list => list.map(x => (x.id === activeRef.current ? { ...x, doc } : x))),
         onHighlight: highlighted => setFiles(list => list.map(x => (x.id === activeRef.current ? { ...x, highlighted } : x))),
         onCursor: setCursor,
-        onSave: () => setToast({ text: 'Guardado en este navegador.' }),
+        onSave: () => actions.current.save(),
         onRun: () => actions.current.run(),
         onPalette: () => actions.current.palette(),
         onFormat: () => actions.current.format(),
@@ -236,6 +251,7 @@ export default function CodeEditor() {
     const idx = files.findIndex(f => f.id === id), closed = files[idx];
     if (!closed) return;
     if (diskPending.current.has(id)) { setToast({text:'Espera a que termine el guardado del archivo.'}); return; }
+    if(syncAnchor.current?.dataset.tabId===id)setSyncMenu(false);
     diskHandles.current.delete(id);
     setDiskSaves(prev => {const next={...prev};delete next[id];return next;});
     const rest = files.filter(f => f.id !== id);
@@ -282,21 +298,52 @@ export default function CodeEditor() {
     const stem = /^dockerfile$/i.test(base) ? 'main' : (base.includes('.') ? base.slice(0, base.lastIndexOf('.')) : base) || 'archivo';
     rename(next.id === 'dockerfile' ? `${dir}Dockerfile` : `${dir}${stem}.${next.ext}`);
   };
+  React.useEffect(()=>{setSyncMenu(false);},[expanded]);
+  const closeSyncMenu = focus => {setSyncMenu(false);if(focus)syncAnchor.current?.focus();};
+  const chooseSyncFolder = async () => {
+    if(!syncSupported||!syncReady||folderChangePending.current||folderWritePending.current||diskPending.current.size)return;
+    folderChangePending.current=true;setSyncBusy(true);
+    try{
+      const selected=await window.showDirectoryPicker({mode:'readwrite',id:'hashcod-editor-save-folder'});
+      if(selected?.kind!=='directory')throw new Error('Invalid directory');
+      setSyncFolder(selected);diskHandles.current.clear();setDiskSaves({});
+      try{await folderPreference('put',selected);setSyncPersistent(true);}
+      catch{setSyncPersistent(false);}
+      setToast({text:'Carpeta de guardado vinculada: '+selected.name});
+    }catch(e){if(e?.name!=='AbortError')setToast({text:'No se pudo vincular la carpeta. Revisa los permisos del navegador.'});}
+    finally{folderChangePending.current=false;setSyncBusy(false);}
+  };
+  const unlinkSyncFolder = async () => {
+    if(folderChangePending.current||folderWritePending.current||diskPending.current.size)return;
+    folderChangePending.current=true;setSyncBusy(true);
+    try{
+      // Do not pretend a persistent link was removed if deletion fails.
+      await folderPreference('delete');
+      setSyncFolder(null);setSyncPersistent(true);diskHandles.current.clear();setDiskSaves({});
+      setToast({text:'Carpeta desvinculada. Tus archivos no se han eliminado.'});
+    }catch{setToast({text:'No se pudo quitar la configuración local. Inténtalo de nuevo.'});}
+    finally{folderChangePending.current=false;setSyncBusy(false);}
+  };
   const saveToComputer = async id => {
-    if(diskPending.current.has(id))return;
+    if(diskPending.current.has(id)||folderChangePending.current)return;
+    if(!syncReady){setToast({text:'Todavía se está recuperando la carpeta local.'});return;}
+    if(syncFolder&&folderWritePending.current){setToast({text:'Espera a que termine el otro guardado.'});return;}
     const f=filesRef.current.find(x=>x.id===id);
     if(!f)return;
     if(f.trace?.length){setToast({text:'Convierte los bloques Trace antiguos al Markdown con el lápiz antes de guardar.'});return;}
     const name=baseName(f.name),doc=id===activeRef.current?(editor.current?.getDoc()??f.doc):f.doc;
+    const folder=syncFolder;
+    if(folder)folderWritePending.current=true;
     diskPending.current.add(id);setDiskSaves(prev=>({...prev,[id]:{...prev[id],busy:true}}));
     try{
-      const result=await saveLocalFile({name,doc,previous:diskHandles.current.get(id),picker:typeof window.showSaveFilePicker==='function'?window.showSaveFilePicker.bind(window):null,download});
+      const result=folder?await saveInFolder({directory:folder,name:f.name,doc}):await saveLocalFile({name,doc,previous:diskHandles.current.get(id),picker:typeof window.showSaveFilePicker==='function'?window.showSaveFilePicker.bind(window):null,download});
       if(result.status==='saved'){
-        diskHandles.current.set(id,result);setDiskSaves(prev=>({...prev,[id]:{busy:false,name,doc}}));
-        setToast({text:'Guardado en tu computador: '+result.handle.name});
+        if(!folder)diskHandles.current.set(id,result);setDiskSaves(prev=>({...prev,[id]:{busy:false,name:f.name,doc}}));
+        setToast({text:folder?'Sincronizado: '+folder.name+'/'+f.name:'Guardado en tu computador: '+result.handle.name});
+      }else if(result.status==='permission-denied'){setToast({text:'Autoriza la carpeta de sincronización para guardar. No se creó otra copia.'});
       }else if(result.status==='download')setToast({text:'Descarga iniciada: '+name+'. Revisa tus descargas.'});
     }catch(e){setToast({text:'No se pudo guardar el archivo. Revisa los permisos y vuelve a intentarlo.'});}
-    finally{diskPending.current.delete(id);setDiskSaves(prev=>({...prev,[id]:{...prev[id],busy:false}}));}
+    finally{if(folder)folderWritePending.current=false;diskPending.current.delete(id);setDiskSaves(prev=>({...prev,[id]:{...prev[id],busy:false}}));}
   };
   const toggleWrap = () => { const next = !wrap; setWrap(next); editor.current?.setWrap(next); };
   const copy = async () => {
@@ -441,7 +488,7 @@ export default function CodeEditor() {
   const zoom = d => setPrefs(p => ({ ...p, fontSize: Math.min(18, Math.max(11, Math.round((p.fontSize + d) * 2) / 2)) }));
   const cmd = name => { if (!editor.current) { start(); setToast({ text: 'El editor se está cargando: inténtalo en un momento.' }); return; } editor.current.command(name); };
   const openGithub = tab => setPanel(tab === 'gist' ? 'gist' : 'github');
-  actions.current = { run: runCode, palette: () => setPanel('palette'), format: formatNow };
+  actions.current = { run: runCode, palette: () => setPanel('palette'), format: formatNow, save: () => syncFolder ? saveToComputer(activeRef.current) : setToast({text:'Guardado en este navegador.'}) };
   const createItems = [
     { id: 'file', group: 'Nuevo', label: 'Archivo nuevo', hint: 'En blanco; escribe su nombre y extensión', icon: <Icon icon={FileAddIcon} size={16} />, run: () => newFile() },
     { id: 'folder', group: 'Nuevo', label: 'Carpeta nueva', hint: 'Admite rutas como src/app', icon: <Icon icon={FolderAddIcon} size={16} />, run: () => startNewFolder() },
@@ -595,7 +642,8 @@ export default function CodeEditor() {
   </div>;
   const tabsFor = wide => <div className="hce-tabs" role="tablist" aria-label="Archivos abiertos">
     {files.map(f => <div key={f.id} className="hce-tab" data-active={f.id === active || undefined}>
-      <button type="button" className={`hce-tab-save${diskSaves[f.id]?.busy ? " is-saving" : diskSaves[f.id]?.name === baseName(f.name) && diskSaves[f.id]?.doc === f.doc ? " is-disk-saved" : ""}`} aria-label={`Guardar en el computador: ${baseName(f.name)}`} title={diskSaves[f.id]?.busy ? "Guardando…" : "Guardar en el computador"} disabled={!!diskSaves[f.id]?.busy} onClick={()=>saveToComputer(f.id)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1Zm3 0v7h10V3M7 21v-7h10v7"/></svg></button>
+      <button type="button" className={`hce-tab-save${diskSaves[f.id]?.busy ? " is-saving" : diskSaves[f.id]?.name === f.name && diskSaves[f.id]?.doc === f.doc ? " is-disk-saved" : ""}`} aria-label={`Guardar en el computador: ${baseName(f.name)}`} title={diskSaves[f.id]?.busy ? "Guardando…" : "Guardar en el computador"} disabled={!!diskSaves[f.id]?.busy||!syncReady||syncBusy} onClick={()=>saveToComputer(f.id)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1Zm3 0v7h10V3M7 21v-7h10v7"/></svg></button>
+      <button type="button" className={'hce-tab-sync'+(syncFolder?' is-linked':'')} aria-label={`Carpeta de sincronización: ${baseName(f.name)}`} title={syncFolder?'Carpeta vinculada: '+syncFolder.name:'Configurar carpeta de sincronización'} aria-haspopup="menu" aria-expanded={syncMenu&&wide===expanded&&syncAnchor.current?.dataset.tabId===f.id} data-tab-id={f.id} disabled={!syncReady||syncBusy} onClick={e=>{const same=syncAnchor.current===e.currentTarget;syncAnchor.current=e.currentTarget;setSyncMenu(v=>same?!v:true);}}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-13.7-5.7L3 8m0-5v5h5m-4 5a8 8 0 0 0 13.7 5.7L21 16m0 5v-5h-5"/></svg></button>
       {f.id === active && renaming === 'tab' && wide === expanded
         ? <input key={f.id} className="hce-tab-name-input" defaultValue={baseName(f.name)} aria-label="Renombrar pestaña" spellCheck={false} maxLength={120}
             ref={node => { if (node && !node.dataset.focused) { node.dataset.focused = '1'; node.focus(); const dot = node.value.lastIndexOf('.'); node.setSelectionRange(0, dot > 0 ? dot : node.value.length); } }}
@@ -657,6 +705,16 @@ export default function CodeEditor() {
         {footer}
       </div>
     </div>, document.body)}
+    {syncMenu && <Popover anchor={syncAnchor} onClose={closeSyncMenu} dark={prefs.dark} width={290} label="Carpeta de sincronización" className="hce-sync-menu">
+      <div className="hce-sync-heading">Carpeta de sincronización</div>
+      <div className="hce-sync-status"><strong>{syncFolder?.name||'Sin carpeta vinculada'}</strong><small>{syncFolder?'Todos los archivos se guardarán en esta carpeta.':'Selecciona una carpeta de tu computador.'}</small></div>
+      {!syncSupported?<p role="status">Este navegador no permite vincular carpetas. El guardado individual sigue disponible.</p>:<>
+        {!syncPersistent&&<p role="status">La configuración no se pudo recordar. Puede que debas elegir la carpeta de nuevo.</p>}
+        <button type="button" role="menuitem" disabled={syncBusy||!!Object.values(diskSaves).find(s=>s.busy)} onClick={chooseSyncFolder}><Icon icon={Folder01Icon} />{syncBusy?'Procesando…':syncFolder?'Cambiar carpeta':'Elegir carpeta'}</button>
+        {syncFolder&&<button type="button" role="menuitem" disabled={syncBusy||!!Object.values(diskSaves).find(s=>s.busy)} onClick={unlinkSyncFolder}><Icon icon={Cancel01Icon} />Desvincular carpeta</button>}
+      </>}
+      <small className="hce-sync-note">Al pulsar Guardar se reemplaza el archivo de la misma ruta. No se envía a la nube.</small>
+    </Popover>}
     {tracePicker && <MarkdownTracePicker key={tracePicker.fileId+tracePicker.block.id+tracePicker.mode} anchor={traceAnchor} block={tracePicker.block} mode={tracePicker.mode} dark={prefs.dark} onClose={closeTracePicker} onSave={saveTracePicker} />}
     {createOpen && <CreateMenu anchor={expanded ? createBtnWide : createBtn} items={createItems} dark={prefs.dark} onClose={closeCreate} />}
     {(panel === 'github' || panel === 'gist') && <GitHubPanel files={[...files.map(f => (f.id === active ? { ...f, doc: docNow() } : f)), ...emptyList.map(d => ({ id: `keep-${d}`, name: `${d}/.gitkeep`, doc: '', keep: true }))]} file={{ ...file, doc: docNow() }}

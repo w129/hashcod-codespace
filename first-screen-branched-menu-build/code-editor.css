@@ -461,3 +461,13 @@
 .hce-tab-save:hover{background:#f4f4f5;color:#18181b}.hce-tab-save.is-disk-saved{color:#15803d}.hce-tab-save.is-saving{opacity:.5;cursor:wait}
 .hce-block.is-dark .hce-tab-save{color:#a1a1aa}.hce-block.is-dark .hce-tab-save:hover{background:#27272a;color:#fafafa}.hce-block.is-dark .hce-tab-save.is-disk-saved{color:#4ade80}
 .hce-tab > button[role="tab"]{padding-left:3px}.hce-tab{max-width:185px}.hce-wide .hce-tab{max-width:245px}
+
+/* Local folder sync, beside each tab's disk save action. */
+.hce-tab-sync{display:grid;place-items:center;flex:none;width:21px;height:24px;margin:0;padding:0;border:0;border-radius:5px;background:transparent;color:#71717a;cursor:pointer}
+.hce-tab-sync:hover,.hce-tab-sync[aria-expanded=true]{background:#f4f4f5;color:#18181b}
+.hce-tab-sync.is-linked{color:#15803d}.hce-tab-sync:disabled,.hce-tab-save:disabled{opacity:.5;cursor:wait}
+.hce-block.is-dark .hce-tab-sync{color:#a1a1aa}.hce-block.is-dark .hce-tab-sync:hover,.hce-block.is-dark .hce-tab-sync[aria-expanded=true]{background:#27272a;color:#fafafa}.hce-block.is-dark .hce-tab-sync.is-linked{color:#4ade80}
+.hce-tab{max-width:206px}.hce-wide .hce-tab{max-width:266px}
+.hce-sync-menu{padding:8px;gap:5px}.hce-sync-heading{font-weight:650;padding:3px 5px;font-size:12px}.hce-sync-status{display:grid;gap:3px;padding:8px;border:1px solid #e4e4e7;border-radius:6px;overflow-wrap:anywhere}.hce-sync-status small,.hce-sync-note,.hce-sync-menu p{font-size:11px;line-height:1.45;color:#71717a}.hce-sync-note,.hce-sync-menu p{padding:4px 5px;margin:0}
+.hce-sync-menu button[role=menuitem]{display:flex;align-items:center;gap:7px;width:100%;border:0;border-radius:5px;padding:7px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}.hce-sync-menu button[role=menuitem]:hover,.hce-sync-menu button[role=menuitem]:focus-visible{background:#f4f4f5}.hce-sync-menu button:disabled{opacity:.5;cursor:wait}
+.hce-sync-menu.is-dark .hce-sync-status{border-color:#3f3f46}.hce-sync-menu.is-dark small,.hce-sync-menu.is-dark p{color:#a1a1aa}.hce-sync-menu.is-dark button[role=menuitem]:hover,.hce-sync-menu.is-dark button[role=menuitem]:focus-visible{background:#27272a}

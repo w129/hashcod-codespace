@@ -523,10 +523,12 @@ export default function CodeEditor() {
     {tool('goto', <Icon icon={Navigation01Icon} size={15} />, 'Ir a la línea', () => cmd('gotoLine'), { short: 'Ir a línea', keys: 'Ctrl+Alt+G' })}
     {tool('fold', <Icon icon={UnfoldLessIcon} size={15} />, 'Plegar todo', () => cmd('foldAll'), { short: 'Plegar' })}
     {tool('unfold', <Icon icon={UnfoldMoreIcon} size={15} />, 'Desplegar todo', () => cmd('unfoldAll'), { short: 'Desplegar' })}
-    {sep('file-actions')}
-    {tool('wrap', <Icon icon={TextWrapIcon} size={15} />, 'Ajustar líneas', toggleWrap, { pressed: wrap })}
-    {tool('download', <Icon icon={Download04Icon} size={15} />, 'Descargar', () => download(editor.current?.getDoc() ?? file.doc, baseName(file.name)))}
-    {tool('copy', <Icon icon={copied ? Tick02Icon : Copy01Icon} size={15} />, copied ? 'Copiado' : 'Copiar', copy, { done: copied })}
+    {!isMd && <>
+      {sep('file-actions')}
+      {tool('wrap', <Icon icon={TextWrapIcon} size={15} />, 'Ajustar líneas', toggleWrap, { pressed: wrap })}
+      {tool('download', <Icon icon={Download04Icon} size={15} />, 'Descargar', () => download(editor.current?.getDoc() ?? file.doc, baseName(file.name)))}
+      {tool('copy', <Icon icon={copied ? Tick02Icon : Copy01Icon} size={15} />, copied ? 'Copiado' : 'Copiar', copy, { done: copied })}
+    </>}
     {sep('s3')}
     {tool('console', <Icon icon={TerminalIcon} size={15} />, consoleOpen ? 'Ocultar la consola' : 'Mostrar la consola', () => setConsoleOpen(v => !v), { short: 'Consola', pressed: consoleOpen })}
     {tool('theme', <Icon icon={prefs.dark ? Sun03Icon : Moon02Icon} size={15} />, prefs.dark ? 'Tema claro' : 'Tema oscuro', () => setPrefs(p => ({ ...p, dark: !p.dark })), { short: prefs.dark ? 'Claro' : 'Oscuro', pressed: prefs.dark })}
@@ -581,7 +583,7 @@ export default function CodeEditor() {
     </div>
   </div>;
   const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
-  const mdBar = isMd && <MarkdownBar onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} doc={file.doc} />;
+  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} onDownload={() => download(editor.current?.getDoc() ?? file.doc, baseName(file.name))} onCopy={copy} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} doc={file.doc} />;
   const header = <div className="hce-header">
     <div className="hce-title">
       <Icon icon={FileCodeIcon} />

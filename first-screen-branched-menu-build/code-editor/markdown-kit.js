@@ -1,3 +1,4 @@
+import { serializeMdTrace, findMdTraces, editMdTrace } from './trace-markdown.mjs';
 // Markdown en el editor de código (docs/CODE_EDITOR.md): GFM (tablas, tachado, tareas) más «==resaltado==», los mandos de la barra
 // de Markdown (negrita, cursiva, tachado, resaltar, código, títulos, listas, cita, enlace, imagen, tabla, bloque de código, aviso,
 // línea, índice), sus atajos, qué formato hay donde está el cursor (para encender los botones) y los «controles de escritura»:
@@ -265,6 +266,24 @@ export function runMarkdown(view, name, arg) {
   else if (name === 'table') ok = table(view, arg);
   else if (name === 'hr') ok = block(view, '---');
   else if (name === 'alert') ok = alert(view, arg);
+  else if (name === 'trace') {
+    const doc = view.state.doc.toString(), pos = view.state.selection.main.to;
+    const text = typeof arg?.text === 'string' ? arg.text : serializeMdTrace(arg || {});
+    const inside = findMdTraces(doc).find(t => pos >= t.from && pos <= t.to);
+    if (inside) {
+      view.dispatch({ changes:{from:inside.to,insert:'\n\n'+text+'\n'}, selection:{anchor:inside.to+2+text.length}, scrollIntoView:true,userEvent:'input.format' }); ok=true;
+    } else if (inCode(view.state,pos)) return false;
+    else {
+      const titleAt = text.indexOf('\n',text.indexOf('\n')+1)+1;
+      const titleEnd = text.indexOf('\n',titleAt);
+      ok = block(view,text,titleAt,titleEnd<0?titleAt:titleEnd);
+    }
+  }
+  else if (name === 'traceUpdate') {
+    const change=editMdTrace(view.state.doc.toString(),arg?.id,arg?.patch||{});
+    if (!change) return false;
+    view.dispatch({changes:change,userEvent:'input.format'}); return true;
+  }
   else if (name === 'toc') ok = toc(view);
   else if (name === 'toggleTask') return toggleTask(view, Number(arg));
   else return false;

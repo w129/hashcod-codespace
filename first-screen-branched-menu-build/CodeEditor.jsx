@@ -235,6 +235,7 @@ export default function CodeEditor() {
     const list = rest.length ? rest : [{ id: uid(), name: 'sin-titulo-1.txt', doc: '', highlighted: [] }];
     setFiles(list);
     if (id === active) {
+      setRenaming(false);
       setTracePicker(null);
       const next = list[Math.min(idx, list.length - 1)];
       activeRef.current = next.id; setActive(next.id);
@@ -252,8 +253,19 @@ export default function CodeEditor() {
     const name = cleanName(value);
     setRenaming(false);
     if (!name || name === file.name) return;
+    if (files.some(f => f.id !== active && f.name === name)) { setToast({ text: 'Ya existe un archivo con ese nombre.' }); return; }
     setFiles(list => list.map(f => (f.id === active ? { ...f, name } : f)));
     editor.current?.setLang(modeOf(name));
+  };
+  const renameTab = value => {
+    const leaf = cleanName(value);
+    if (!leaf || leaf === '.' || leaf === '..' || leaf.includes('/')) {
+      setRenaming(false);
+      setToast({ text: 'Escribe un nombre de archivo válido, sin rutas.' });
+      return;
+    }
+    const dir = file.name.slice(0, file.name.lastIndexOf('/') + 1);
+    rename(dir + leaf);
   };
   // Elegir un lenguaje cambia la extensión del archivo (es lo que decide el lenguaje, también al recargar o descargar).
   const changeLang = id => {
@@ -545,7 +557,7 @@ export default function CodeEditor() {
   const header = <div className="hce-header">
     <div className="hce-title">
       <Icon icon={FileCodeIcon} />
-      {renaming
+      {renaming === true
         ? <input className="hce-name-input" defaultValue={file.name} autoFocus aria-label="Nombre del archivo" spellCheck={false}
             onBlur={e => rename(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.currentTarget.blur(); setTimeout(() => editor.current?.focus(), 0); } if (e.key === 'Escape') setRenaming(false); }} />
         : <button type="button" className="hce-name" title="Cambiar el nombre (la extensión decide el lenguaje)" onClick={() => setRenaming(true)}>{file.name}</button>}
@@ -557,9 +569,17 @@ export default function CodeEditor() {
       <button type="button" className="hce-icon" aria-label={expanded ? 'Vista compacta' : 'Vista amplia'} title={expanded ? 'Vista compacta (Esc)' : 'Vista amplia'} onClick={() => setExpanded(v => !v)}><Icon icon={expanded ? ArrowShrink01Icon : ArrowExpand01Icon} /></button>
     </div>
   </div>;
-  const tabs = <div className="hce-tabs" role="tablist" aria-label="Archivos abiertos">
+  const tabsFor = wide => <div className="hce-tabs" role="tablist" aria-label="Archivos abiertos">
     {files.map(f => <div key={f.id} className="hce-tab" data-active={f.id === active || undefined}>
-      <button type="button" role="tab" aria-selected={f.id === active} title={f.name} onClick={() => switchTo(f.id)} onDoubleClick={() => setRenaming(true)}>{baseName(f.name)}</button>
+      {f.id === active && renaming === 'tab' && wide === expanded
+        ? <input key={f.id} className="hce-tab-name-input" defaultValue={baseName(f.name)} aria-label="Renombrar pestaña" spellCheck={false} maxLength={120}
+            ref={node => { if (node && !node.dataset.focused) { node.dataset.focused = '1'; node.focus(); const dot = node.value.lastIndexOf('.'); node.setSelectionRange(0, dot > 0 ? dot : node.value.length); } }}
+            onBlur={e => { if (e.currentTarget.dataset.cancelled !== '1') renameTab(e.currentTarget.value); }}
+            onKeyDown={e => {
+              if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); e.currentTarget.blur(); }
+              if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); e.currentTarget.dataset.cancelled = '1'; setRenaming(false); }
+            }} />
+        : <button type="button" role="tab" aria-selected={f.id === active} title={f.id === active ? f.name + ' · Pulsar para renombrar' : f.name} onClick={() => { if (f.id === active) setRenaming('tab'); else switchTo(f.id); }} onKeyDown={e => { if (e.key === 'F2' && f.id === active) { e.preventDefault(); setRenaming('tab'); } }}>{baseName(f.name)}</button>}
       <button type="button" className="hce-tab-close" aria-label={`Cerrar ${baseName(f.name)}`} onClick={() => closeFile(f.id)}><Icon icon={Cancel01Icon} size={11} /></button>
     </div>)}
     <button type="button" className="hce-tab-add" aria-label="Archivo nuevo" title="Archivo nuevo" onClick={() => newFile()}><Icon icon={PlusSignIcon} size={13} /></button>
@@ -585,7 +605,7 @@ export default function CodeEditor() {
     </div>
     <div className={`hce-block${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} data-status={status} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
       {toolbarFor(false)}
-      {tabs}
+      {tabsFor(false)}
       {mdBar}
       {header}
       <Main>
@@ -604,7 +624,7 @@ export default function CodeEditor() {
     {expanded && createPortal(<div className="hce-wide-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setExpanded(false); }}>
       <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`Editor de código: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
         {toolbarFor(true)}
-        {tabs}
+        {tabsFor(true)}
         {mdBar}
         {header}
         <Main>{explorerPanel}<div className={`hce-content${mdPreview && isMd ? ' is-split' : ''}`}><div ref={slotWide} className="hce-slot" />{previewPane}{preview}</div></Main>

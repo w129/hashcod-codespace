@@ -21,10 +21,11 @@ import MarkdownBar, { DEFAULT_RULES } from './code-editor/MarkdownBar';
 import { readToken, readRepo } from './code-editor/github';
 import { makeZip } from './code-editor/zip';
 import './code-editor.css';
-import TraceEditor, { TraceGlyph } from './code-editor/TraceEditor';
+import MarkdownTracePicker, { TraceIcon } from './code-editor/MarkdownTracePicker';
+import { findMdTraces, legacyTraceMarkdown } from './code-editor/trace-markdown.mjs';
 import { normalizeTrace } from './code-editor/trace-model.mjs';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor8';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261129-markdown-trace1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -89,7 +90,7 @@ function download(value, filename) {
 
 // Explorador + código. Si no hay ancho para los dos lado a lado (la tarjeta de la página de comienzo es angosta, o el móvil), el
 // explorador va encima: se mide el ancho real, no el de la ventana.
-function Main({ children, traceHidden = false }) {
+function Main({ children }) {
   const ref = React.useRef(null), [narrow, setNarrow] = React.useState(false);
   React.useLayoutEffect(() => {
     const el = ref.current; if (!el) return undefined;
@@ -99,7 +100,7 @@ function Main({ children, traceHidden = false }) {
     const ro = new ResizeObserver(check); ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  return <div ref={ref} className={`hce-main${narrow ? ' is-narrow' : ''}${traceHidden ? ' hce-trace-hidden' : ''}`} hidden={traceHidden}>{children}</div>;
+  return <div ref={ref} className={`hce-main${narrow ? ' is-narrow' : ''}`}>{children}</div>;
 }
 
 export default function CodeEditor() {
@@ -112,7 +113,8 @@ export default function CodeEditor() {
   const [createOpen, setCreateOpen] = React.useState(false);
   const [mdFormats, setMdFormats] = React.useState(null); // formatos donde está el cursor (null: el archivo no es Markdown)
   const [expanded, setExpanded] = React.useState(false);
-  const [traceOpen, setTraceOpen] = React.useState(false);
+  const [tracePicker, setTracePicker] = React.useState(null);
+  const traceAnchor = React.useRef(null);
   const [status, setStatus] = React.useState('idle'); // idle | loading | ready | error
   const [cursor, setCursor] = React.useState({ line: 1, col: 1, sel: 0, lines: 1, cursors: 1 });
   const [copied, setCopied] = React.useState(false);
@@ -142,8 +144,8 @@ export default function CodeEditor() {
     const slot = expanded ? slotWide.current : slotInline.current;
     if (slot && host.current && host.current.parentNode !== slot) slot.appendChild(host.current);
     editor.current?.measure();
-    if (expanded && !traceOpen) setTimeout(() => editor.current?.focus(), 30);
-  }, [expanded, status, traceOpen]);
+    if (expanded) setTimeout(() => editor.current?.focus(), 30);
+  }, [expanded, status, mdPreview]);
 
   // Guardado automático (medio segundo después de escribir), solo en este navegador.
   React.useEffect(() => {
@@ -193,7 +195,7 @@ export default function CodeEditor() {
   React.useEffect(() => () => { editor.current?.destroy(); editor.current = null; }, []);
 
   const switchTo = id => {
-    setTraceOpen(false);
+    setTracePicker(null);
     const f = files.find(x => x.id === id); if (!f || id === active) return;
     activeRef.current = id; setActive(id); setRenaming(false);
     if (editor.current) { editor.current.setDoc(f.doc, f.highlighted); editor.current.setLang(modeOf(f.name)); }
@@ -204,7 +206,7 @@ export default function CodeEditor() {
       setToast({ text: `Máximo ${MAX_FILES} archivos abiertos: ${list.length > 1 ? `esto crea ${list.length}, ` : ''}cierra ${files.length + list.length - MAX_FILES === 1 ? 'uno' : files.length + list.length - MAX_FILES} antes.` });
       return null;
     }
-    setTraceOpen(false);
+    setTracePicker(null);
     const made = list.map(x => ({ id: uid(), name: x.name, doc: x.doc || '', highlighted: [] })), f = made[0];
     setFiles(l => [...l, ...made]); activeRef.current = f.id; setActive(f.id); setRenaming(false);
     if (editor.current) { editor.current.setDoc(f.doc, []); editor.current.setLang(modeOf(f.name)); if (focus) setTimeout(() => editor.current?.focus(), 0); }
@@ -233,7 +235,7 @@ export default function CodeEditor() {
     const list = rest.length ? rest : [{ id: uid(), name: 'sin-titulo-1.txt', doc: '', highlighted: [] }];
     setFiles(list);
     if (id === active) {
-      setTraceOpen(false);
+      setTracePicker(null);
       const next = list[Math.min(idx, list.length - 1)];
       activeRef.current = next.id; setActive(next.id);
       if (editor.current) { editor.current.setDoc(next.doc, next.highlighted); editor.current.setLang(modeOf(next.name)); }
@@ -325,8 +327,35 @@ export default function CodeEditor() {
     const ok = editor.current.markdown(name, arg);
     if (!ok && name === 'toc') setToast({ text: 'Para el índice, primero agrega títulos (# Título).' });
   };
+  const insertTrace = () => {
+    if (lang.id !== 'markdown') { setToast({text:'Trace se inserta en archivos Markdown (.md).'}); return; }
+    if (!editor.current) { start(); setToast({text:'El editor está cargando; vuelve a pulsar el lápiz.'}); return; }
+    const legacy = file.trace || [];
+    const fresh = {id:'trace-'+uid(),title:'Nuevo bloque Trace',language:'typescript',code:'// Escribe tu código aquí'};
+    const ok = editor.current.markdown('trace',legacy.length?{text:legacyTraceMarkdown(legacy)}:fresh);
+    if (!ok) { setToast({text:'Selecciona una línea fuera de un bloque de código o espera a que cargue Markdown.'}); return; }
+    if (legacy.length) setFiles(list=>list.map(f=>f.id===file.id?{...f,trace:[]}:f));
+    if (!expanded) setMdPreview(false);
+  };
+  const closeTracePicker = focus => {setTracePicker(null);if(focus)traceAnchor.current?.focus();};
+  const saveTracePicker = patch => {
+    if (!tracePicker || tracePicker.fileId!==file.id) return;
+    const ok = editor.current?.markdown('traceUpdate',{id:tracePicker.block.id,patch});
+    setTracePicker(null);
+    if (!ok) setToast({text:'El bloque cambió o su identificador está duplicado. Revisa el Markdown.'});
+  };
+  React.useEffect(()=>{setTracePicker(null);},[active,expanded,mdPreview]);
   // Vista previa: los enlaces del índice bajan a su título dentro de la vista; las casillas de tarea se marcan de verdad en el texto.
   const onPreviewClick = e => {
+    const trace = e.target.closest('button[data-trace-action][data-trace-id]');
+    if(trace){
+      e.preventDefault();
+      const matches=findMdTraces(editor.current?.getDoc() ?? file.doc).filter(t=>t.block.id===trace.dataset.traceId);
+      if(matches.length!==1){setToast({text:'No se encontró un bloque Trace único en el Markdown.'});return;}
+      const b=matches[0].block, action=trace.dataset.traceAction;
+      if(action==='toggle'){editor.current?.markdown('traceUpdate',{id:b.id,patch:{open:!b.open}});return;}
+      if(action==='icon'||action==='edit'){traceAnchor.current=trace;setTracePicker({mode:action,block:b,fileId:file.id});return;}
+    }
     const box = e.target.closest('input.hce-md-task');
     if (box) { e.preventDefault(); if (editor.current) editor.current.markdown('toggleTask', Number(box.dataset.task)); return; }
     const a = e.target.closest('a[href^="#"]');
@@ -512,7 +541,7 @@ export default function CodeEditor() {
     </div>
   </div>;
   const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
-  const mdBar = isMd && <MarkdownBar formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} doc={file.doc} />;
+  const mdBar = isMd && <MarkdownBar onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} doc={file.doc} />;
   const header = <div className="hce-header">
     <div className="hce-title">
       <Icon icon={FileCodeIcon} />
@@ -535,13 +564,9 @@ export default function CodeEditor() {
     </div>)}
     <button type="button" className="hce-tab-add" aria-label="Archivo nuevo" title="Archivo nuevo" onClick={() => newFile()}><Icon icon={PlusSignIcon} size={13} /></button>
     <button type="button" className="hce-tab-add" aria-label="Abrir archivos de tu equipo" title="Abrir archivos de tu equipo" onClick={() => fileInput.current?.click()}><Icon icon={Upload04Icon} size={13} /></button>
-    <button type="button" className="hce-tab-add" aria-label="Trace Editor" title="Trace Editor" aria-pressed={traceOpen} onClick={() => setTraceOpen(v => !v)}><TraceGlyph size={14} /></button>
+    <button type="button" className="hce-tab-add" aria-label="Insertar Trace en Markdown" title="Insertar Trace en Markdown" onClick={insertTrace}><TraceIcon size={14} /></button>
     <input ref={fileInput} type="file" multiple hidden onChange={openLocal} />
   </div>;
-  const tracePanel = traceOpen && <TraceEditor key={file.id} blocks={file.trace || []} loadCore={loadCore}
-    onChange={update => setFiles(list => list.map(f => f.id === file.id ? { ...f, trace: normalizeTrace(update(f.trace || [])) } : f))}
-    onClose={() => setTraceOpen(false)} expanded={expanded} onExpand={() => setExpanded(v => !v)}
-    onDownload={value => download(value, baseName(file.name) + '.trace.md')} saved={saved} />;
   const footer = <div className="hce-status" aria-live="polite">
     <span>Ln {cursor.line}, Col {cursor.col}{cursor.sel ? ` · ${cursor.sel} sel.` : ''}{cursor.cursors > 1 ? ` · ${cursor.cursors} cursores` : ''}</span>
     <LanguagePicker value={lang} onChange={changeLang} />
@@ -559,12 +584,11 @@ export default function CodeEditor() {
       <span className="hce-hint"><Icon icon={Search01Icon} size={11} />Ctrl+F busca · clic en un número resalta la línea</span>
     </div>
     <div className={`hce-block${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} data-status={status} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
-      {!traceOpen && toolbarFor(false)}
+      {toolbarFor(false)}
       {tabs}
-      {traceOpen && !expanded && tracePanel}
-      {!traceOpen && mdBar}
-      {!traceOpen && header}
-      <Main traceHidden={traceOpen && !expanded}>
+      {mdBar}
+      {header}
+      <Main>
         {!expanded && explorerPanel}
         <div className={`hce-content${mdPreview && isMd && !expanded ? ' is-preview' : ''}`}>
           {!expanded && <div ref={slotInline} className="hce-slot" />}
@@ -574,21 +598,21 @@ export default function CodeEditor() {
           {status === 'error' && <div className="hce-error" role="alert">No se pudo cargar el editor. <button type="button" className="hce-link" onClick={() => { setStatus('idle'); setTimeout(start, 0); }}>Reintentar</button></div>}
         </div>
       </Main>
-      {!expanded && !traceOpen && consolePanel}
-      {!traceOpen && footer}
+      {!expanded && consolePanel}
+      {footer}
     </div>
     {expanded && createPortal(<div className="hce-wide-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setExpanded(false); }}>
       <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`Editor de código: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
-        {!traceOpen && toolbarFor(true)}
+        {toolbarFor(true)}
         {tabs}
-        {tracePanel}
-        {!traceOpen && mdBar}
-        {!traceOpen && header}
-        <Main traceHidden={traceOpen}>{explorerPanel}<div className={`hce-content${mdPreview && isMd ? ' is-split' : ''}`}><div ref={slotWide} className="hce-slot" />{previewPane}{preview}</div></Main>
-        {!traceOpen && consolePanel}
-        {!traceOpen && footer}
+        {mdBar}
+        {header}
+        <Main>{explorerPanel}<div className={`hce-content${mdPreview && isMd ? ' is-split' : ''}`}><div ref={slotWide} className="hce-slot" />{previewPane}{preview}</div></Main>
+        {consolePanel}
+        {footer}
       </div>
     </div>, document.body)}
+    {tracePicker && <MarkdownTracePicker key={tracePicker.fileId+tracePicker.block.id+tracePicker.mode} anchor={traceAnchor} block={tracePicker.block} mode={tracePicker.mode} dark={prefs.dark} onClose={closeTracePicker} onSave={saveTracePicker} />}
     {createOpen && <CreateMenu anchor={expanded ? createBtnWide : createBtn} items={createItems} dark={prefs.dark} onClose={closeCreate} />}
     {(panel === 'github' || panel === 'gist') && <GitHubPanel files={[...files.map(f => (f.id === active ? { ...f, doc: docNow() } : f)), ...emptyList.map(d => ({ id: `keep-${d}`, name: `${d}/.gitkeep`, doc: '', keep: true }))]} file={{ ...file, doc: docNow() }}
       initialTab={panel === 'gist' ? 'gist' : 'repo'} onClose={() => { setPanel(null); setGhLinked(Boolean(readToken())); }} onToast={text => setToast({ text })} />}

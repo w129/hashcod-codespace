@@ -233,11 +233,12 @@ export default function CodeEditor() {
     const list = rest.length ? rest : [{ id: uid(), name: 'sin-titulo-1.txt', doc: '', highlighted: [] }];
     setFiles(list);
     if (id === active) {
+      setTraceOpen(false);
       const next = list[Math.min(idx, list.length - 1)];
       activeRef.current = next.id; setActive(next.id);
       if (editor.current) { editor.current.setDoc(next.doc, next.highlighted); editor.current.setLang(modeOf(next.name)); }
     }
-    if (closed.doc.trim()) setToast({ text: `Cerraste «${baseName(closed.name)}».`, undo: closed, at: idx });
+    if (closed.doc.trim() || closed.trace?.length) setToast({ text: `Cerraste «${baseName(closed.name)}».`, undo: closed, at: idx });
   };
   const undoClose = () => {
     const { undo, at } = toast; setToast(null);
@@ -538,7 +539,7 @@ export default function CodeEditor() {
     <input ref={fileInput} type="file" multiple hidden onChange={openLocal} />
   </div>;
   const tracePanel = traceOpen && <TraceEditor key={file.id} blocks={file.trace || []} loadCore={loadCore}
-    onChange={trace => setFiles(list => list.map(f => f.id === file.id ? { ...f, trace: normalizeTrace(trace) } : f))}
+    onChange={update => setFiles(list => list.map(f => f.id === file.id ? { ...f, trace: normalizeTrace(update(f.trace || [])) } : f))}
     onClose={() => setTraceOpen(false)} expanded={expanded} onExpand={() => setExpanded(v => !v)}
     onDownload={value => download(value, baseName(file.name) + '.trace.md')} saved={saved} />;
   const footer = <div className="hce-status" aria-live="polite">

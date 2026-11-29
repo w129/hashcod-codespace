@@ -86,6 +86,34 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(dl.suggestedFilename(), 'route.ts');
     assert.equal(fs.readFileSync(await dl.path(), 'utf8'), clip);
 
+    // Trace: el lápiz se encuentra después de subir archivos; el documento original no se altera.
+    const traceButton = card.getByRole('button', { name: 'Trace Editor', exact: true });
+    await traceButton.click();
+    const trace = card.locator('.htrace');
+    await trace.getByRole('button', { name: 'Añadir bloque', exact: true }).click();
+    await trace.getByRole('textbox', { name: 'Título del bloque' }).fill('Revisión de middleware');
+    await trace.getByRole('textbox', { name: 'Texto del bloque' }).fill('Descripción de la modificación');
+    await trace.getByRole('checkbox', { name: 'Diff' }).check();
+    const traceCode = trace.locator('.htrace-code-host .cm-content');
+    await traceCode.waitFor({ timeout: 15000 });
+    await traceCode.click();
+    await page.keyboard.insertText('-const a = 1;\n+const a = 2;');
+    await trace.getByRole('button', { name: 'Vista previa', exact: true }).click();
+    assert.equal(await trace.locator('.htrace-code-line.added').textContent(), '+const a = 2;');
+    assert.equal(await trace.locator('.htrace-code-line.removed').textContent(), '-const a = 1;');
+    await trace.getByRole('button', { name: /Revisión de middleware/ }).click();
+    assert.equal(await trace.locator('.htrace-code').count(), 0);
+    await trace.getByRole('button', { name: /Revisión de middleware/ }).click();
+    await page.waitForFunction(() => {
+      const d = JSON.parse(localStorage.getItem('hashcodCodeEditor') || '{}');
+      return d.files?.find(f => f.id === d.active)?.trace?.[0]?.code === '-const a = 1;\n+const a = 2;';
+    });
+    await trace.getByRole('button', { name: 'Cerrar Trace Editor' }).click();
+    assert.match(await cm.textContent(), /import \{ streamText \} from "ai"/);
+    await traceButton.click();
+    assert.equal(await trace.getByRole('textbox', { name: 'Título del bloque' }).inputValue(), 'Revisión de middleware');
+    await trace.getByRole('button', { name: 'Cerrar Trace Editor' }).click();
+
     // 5) Archivo nuevo, renombrado a Python: su gramática se descarga aparte y colorea.
     await card.getByRole('button', { name: 'Archivo nuevo', exact: true }).click();
     const rename = card.locator('.hce-name-input');

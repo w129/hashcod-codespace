@@ -86,33 +86,49 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(dl.suggestedFilename(), 'route.ts');
     assert.equal(fs.readFileSync(await dl.path(), 'utf8'), clip);
 
-    // Trace: el lápiz se encuentra después de subir archivos; el documento original no se altera.
-    const traceButton = card.getByRole('button', { name: 'Trace Editor', exact: true });
-    await traceButton.click();
-    const trace = card.locator('.htrace');
-    await trace.getByRole('button', { name: 'Añadir bloque', exact: true }).click();
-    await trace.getByRole('textbox', { name: 'Título del bloque' }).fill('Revisión de middleware');
-    await trace.getByRole('textbox', { name: 'Texto del bloque' }).fill('Descripción de la modificación');
-    await trace.getByRole('checkbox', { name: 'Diff' }).check();
-    const traceCode = trace.locator('.htrace-code-host .cm-content');
-    await traceCode.waitFor({ timeout: 15000 });
-    await traceCode.click();
-    await page.keyboard.insertText('-const a = 1;\n+const a = 2;');
-    await trace.getByRole('button', { name: 'Vista previa', exact: true }).click();
-    assert.equal(await trace.locator('.htrace-code-line.added').textContent(), '+const a = 2;');
-    assert.equal(await trace.locator('.htrace-code-line.removed').textContent(), '-const a = 1;');
-    await trace.getByRole('button', { name: /Revisión de middleware/ }).click();
-    assert.equal(await trace.locator('.htrace-code').count(), 0);
-    await trace.getByRole('button', { name: /Revisión de middleware/ }).click();
-    await page.waitForFunction(() => {
-      const d = JSON.parse(localStorage.getItem('hashcodCodeEditor') || '{}');
-      return d.files?.find(f => f.id === d.active)?.trace?.[0]?.code === '-const a = 1;\n+const a = 2;';
+    // Trace es parte del .md: inserción, edición, icono/color, plegado y exportación.
+    await card.getByRole('button', { name: 'Archivo nuevo', exact: true }).click();
+    await card.locator('.hce-name-input').fill('trace.md');
+    await card.locator('.hce-name-input').press('Enter');
+    await card.locator('.hce-mdbar').waitFor();
+    await page.waitForFunction(() => !!document.querySelector('section.hce .hce-host')?.shadowRoot?.querySelector('.cm-content'));
+    const insertTrace = card.getByRole('button', {name:'Insertar Trace en Markdown',exact:true});
+    for(let i=0;i<8;i++){
+      await insertTrace.click();
+      if((await cm.textContent()).includes('hashcod-trace')) break;
+      await page.waitForTimeout(300);
+    }
+    assert.match(await cm.textContent(),/hashcod-trace/);
+    await card.getByRole('button',{name:'Vista previa de Markdown',exact:true}).click();
+    const traceRow=card.locator('.hmt-row');
+    await traceRow.waitFor({timeout:15000});
+    await traceRow.getByRole('button',{name:'Editar contenido Trace'}).focus();
+    await traceRow.getByRole('button',{name:'Editar contenido Trace'}).click();
+    const editTrace=page.getByRole('dialog',{name:'Editar bloque Trace'});
+    await editTrace.getByLabel('Título (Markdown)').fill('**Revisión**');
+    await editTrace.getByLabel('Texto (Markdown)').fill('Descripción');
+    await editTrace.getByLabel('Código',{exact:true}).fill('-const a = 1;\n+const a = 2;');
+    await editTrace.getByLabel('Mostrar diferencias (+ / −)').check();
+    await editTrace.getByRole('button',{name:'Aplicar'}).click();
+    await traceRow.locator('.hmt-line.is-added').waitFor();
+    assert.equal(await traceRow.locator('.hmt-line.is-removed').textContent(),'-const a = 1;');
+    await traceRow.getByRole('button',{name:'Cambiar icono y color'}).click();
+    const traceIcon=page.getByRole('dialog',{name:'Cambiar icono y color'});
+    await traceIcon.getByRole('button',{name:'Terminal',exact:true}).click();
+    await traceIcon.getByRole('button',{name:'Rojo',exact:true}).click();
+    await traceIcon.getByRole('button',{name:'Aplicar'}).click();
+    await traceRow.locator('xpath=self::*[contains(@class,"hmt-color-red")]').waitFor();
+    await traceRow.getByRole('button',{name:'Contraer bloque Trace'}).click();
+    await traceRow.getByRole('button',{name:'Expandir bloque Trace'}).waitFor();
+    await page.waitForFunction(()=>{
+      const d=JSON.parse(localStorage.getItem('hashcodCodeEditor')||'{}');
+      const doc=d.files?.find(f=>f.name==='trace.md')?.doc||'';
+      return doc.includes('"icon":"terminal"')&&doc.includes('"color":"red"')&&doc.includes('**Revisión**')&&doc.includes('+const a = 2;');
     });
-    await trace.getByRole('button', { name: 'Cerrar Trace Editor' }).click();
+    await card.getByRole('button',{name:'Vista previa de Markdown',exact:true}).click();
+    await card.getByRole('button',{name:'Cerrar trace.md',exact:true}).click();
+    await card.getByRole('tab',{name:'route.ts',exact:true}).click();
     assert.match(await cm.textContent(), /import \{ streamText \} from "ai"/);
-    await traceButton.click();
-    assert.equal(await trace.getByRole('textbox', { name: 'Título del bloque' }).inputValue(), 'Revisión de middleware');
-    await trace.getByRole('button', { name: 'Cerrar Trace Editor' }).click();
 
     // 5) Archivo nuevo, renombrado a Python: su gramática se descarga aparte y colorea.
     await card.getByRole('button', { name: 'Archivo nuevo', exact: true }).click();

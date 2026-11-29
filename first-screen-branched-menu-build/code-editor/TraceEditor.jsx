@@ -40,7 +40,7 @@ function TraceCodeInput({ block, change, loadCore }) {
         onChange: value => {
           const text = value.slice(0,TRACE_CODE_LIMIT);
           latest.current.change({ code:text });
-          if (value !== text) api.current?.setDoc(text, []);
+          if (value !== text) queueMicrotask(() => { if (api.current?.getDoc() === value) api.current.setDoc(text, []); });
         } });
       setReady(true);
       api.current.measure();
@@ -62,13 +62,13 @@ function CodePreview({ block, copy }) {
 }
 export default function TraceEditor({ blocks, onChange, onClose, expanded, onExpand, loadCore, onDownload, saved }) {
   const [preview,setPreview] = React.useState(false), [notice,setNotice] = React.useState('');
-  const update = (id, data) => onChange(blocks.map(b => b.id === id ? {...b,...data} : b));
+  const update = (id, data) => onChange(current => current.map(b => b.id === id ? {...b,...data} : b));
   const move = (index, direction) => {
     const next = blocks.slice(), target=index+direction;
     if (target<0 || target>=next.length) return;
-    [next[index],next[target]]=[next[target],next[index]]; onChange(next);
+    [next[index],next[target]]=[next[target],next[index]]; onChange(() => next);
   };
-  const add = () => { if (blocks.length < TRACE_LIMIT) { setPreview(false); onChange([...blocks,newTraceBlock(uid())]); } };
+  const add = () => { if (blocks.length < TRACE_LIMIT) { setPreview(false); onChange(current => current.length < TRACE_LIMIT ? [...current,newTraceBlock(uid())] : current); } };
   const copy = async value => { try { await navigator.clipboard.writeText(value); setNotice('Copiado'); } catch { setNotice('No se pudo copiar; puedes descargar el documento.'); } };
   return <section className="htrace" aria-label="Trace Editor">
     <div className="htrace-header">
@@ -91,7 +91,7 @@ export default function TraceEditor({ blocks, onChange, onClose, expanded, onExp
               {b.status!=='normal' && <span className="htrace-state">{labels[b.status]}</span>}
               <TraceGlyph name={b.open?'down':'right'} size={13}/>
             </button>
-            {!preview && <div className="htrace-order">{action('up','Subir bloque '+(i+1),()=>move(i,-1),i===0)}{action('down','Bajar bloque '+(i+1),()=>move(i,1),i===blocks.length-1)}{action('trash','Eliminar bloque '+(i+1),()=>onChange(blocks.filter(x=>x.id!==b.id)))}</div>}
+            {!preview && <div className="htrace-order">{action('up','Subir bloque '+(i+1),()=>move(i,-1),i===0)}{action('down','Bajar bloque '+(i+1),()=>move(i,1),i===blocks.length-1)}{action('trash','Eliminar bloque '+(i+1),()=>onChange(current=>current.filter(x=>x.id!==b.id)))}</div>}
           </div>
           {b.open && <div className="htrace-content">
             {preview ? <>{b.description && <p className="htrace-detail">{b.description}</p>}{b.code && <CodePreview block={b} copy={copy}/>}</> : <>

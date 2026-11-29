@@ -58,9 +58,12 @@ const readFolders = d => (Array.isArray(d?.folders) ? [...new Set(d.folders.filt
 function readStore() {
   try {
     const d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-    if (d && Array.isArray(d.files) && d.files.length && d.files.every(f => typeof f.name === 'string' && typeof f.doc === 'string')) {
-      return { files: d.files.slice(0, MAX_FILES).map(f => ({ id: f.id || uid(), name: f.name, doc: f.doc, highlighted: Array.isArray(f.highlighted) ? f.highlighted.filter(Number.isInteger) : [], trace: normalizeTrace(f.trace) })),
-        active: d.active, wrap: Boolean(d.wrap), folders: readFolders(d) };
+    if (d && Array.isArray(d.files) && d.files.every(f => typeof f.name === 'string' && typeof f.doc === 'string')) {
+      const drafts = d.files.slice(0, MAX_FILES).map(f => ({ id: f.id || uid(), name: f.name, doc: f.doc, highlighted: Array.isArray(f.highlighted) ? f.highlighted.filter(Number.isInteger) : [], trace: normalizeTrace(f.trace) }));
+      const cloudTabs = Array.isArray(d.cloudTabs) ? [...new Set(d.cloudTabs.filter(id=>typeof id==='string'&&/^[a-f0-9]{32}$/.test(id)))].slice(0,MAX_FILES) : [];
+      const placeholder = drafts.length ? null : uid();
+      return { files: drafts.length ? drafts : [{id:placeholder,name:'sin-titulo-1.txt',doc:'',highlighted:[]}],
+        active: drafts.length ? d.active : placeholder, wrap: Boolean(d.wrap), folders: readFolders(d), cloudTabs, activeCloud:d.activeCloud, placeholder };
     }
   } catch { /* sin almacenamiento o datos rotos: se empieza de cero */ }
   const id = uid();
@@ -124,6 +127,7 @@ export default function CodeEditor() {
   const [toast, setToast] = React.useState(null);
   const [renaming, setRenaming] = React.useState(false);
   const [libraryOpen, setLibraryOpen] = React.useState(false);
+  const [restoringCloud, setRestoringCloud] = React.useState(Boolean(initial.cloudTabs?.length));
   const [cloudBusy, setCloudBusy] = React.useState({});
   const cloudPending = React.useRef(new Set()), cloudIds = React.useRef(new Map());
   const libraryInline = React.useRef(null), libraryWide = React.useRef(null);
@@ -155,18 +159,19 @@ export default function CodeEditor() {
 
   // Guardado automático (medio segundo después de escribir), solo en este navegador.
   React.useEffect(() => {
+    if (restoringCloud) return undefined;
     setSaved('pending');
     const t = setTimeout(() => {
       try {
         // Account-owned files are restored from the server, never copied to browser-wide drafts.
         const drafts = files.filter(f => !f.cloudId);
-        const data = JSON.stringify({ files: drafts, active: drafts.some(f => f.id === active) ? active : drafts[0]?.id, wrap, folders });
+        const data = JSON.stringify({ files: drafts, active: drafts.some(f => f.id === active) ? active : drafts[0]?.id, wrap, folders, cloudTabs:files.filter(f=>f.cloudId).map(f=>f.cloudId), activeCloud:files.find(f=>f.id===active)?.cloudId });
         if (data.length > 4.5 * 1024 * 1024) { setSaved('full'); return; }
         localStorage.setItem(STORE_KEY, data); setSaved('saved');
       } catch { setSaved('full'); }
     }, 450);
     return () => clearTimeout(t);
-  }, [files, active, wrap, folders]);
+  }, [files, active, wrap, folders, restoringCloud]);
 
   React.useEffect(() => { if (!toast) return undefined; const t = setTimeout(() => setToast(null), toast.undo ? 6000 : 2600); return () => clearTimeout(t); }, [toast]);
 
@@ -291,6 +296,7 @@ export default function CodeEditor() {
     const f = filesRef.current.find(x=>x.id===id);
     if (!f) return;
     const snapshot = {...f,doc:id===activeRef.current?(editor.current?.getDoc()??f.doc):f.doc};
+    if (f.trace?.length) {setToast({text:'Convierte primero los bloques Trace antiguos al Markdown con el botón de lápiz para guardarlos completos.'});return;}
     let cloudId = f.cloudId || cloudIds.current.get(id);
     if (!cloudId) { cloudId = newCloudId(); cloudIds.current.set(id,cloudId); }
     cloudPending.current.add(id); setCloudBusy(b=>({...b,[id]:true}));
@@ -312,6 +318,32 @@ export default function CodeEditor() {
     if(editor.current){editor.current.setDoc(opened.doc,opened.highlighted);editor.current.setLang(modeOf(opened.name));}
     return true;
   };
+  // Restore previously open saved tabs by their opaque IDs; the API still checks the account on every read.
+  React.useEffect(()=>{
+    if(!initial.cloudTabs?.length)return undefined;
+    let live=true;
+    Promise.all(initial.cloudTabs.map(id=>cloudRequest('GET',null,id).then(d=>d.file).catch(()=>null))).then(remote=>{
+      if(!live)return;
+      const current=filesRef.current;
+      const placeholder=current.length===1&&current[0].id===initial.placeholder&&current[0].doc===''&&current[0].name==='sin-titulo-1.txt';
+      const keep=placeholder?[]:current;
+      const additions=[];
+      for(const f of remote.filter(Boolean)){
+        if(keep.length+additions.length>=MAX_FILES||[...keep,...additions].some(x=>x.cloudId===f.id||x.name===f.name))continue;
+        const opened={id:uid(),name:f.name,doc:f.doc,highlighted:f.highlighted||[],cloudId:f.id,cloudRevision:f.revision};
+        opened.cloudSnapshot=cloudSnapshot(opened);additions.push(opened);
+      }
+      if(additions.length){
+        const next=[...keep,...additions];setFiles(next);
+        if(placeholder||(activeRef.current===initial.active&&initial.activeCloud&&current.find(x=>x.id===activeRef.current)?.doc===initial.files.find(x=>x.id===initial.active)?.doc)){
+          const selected=additions.find(x=>x.cloudId===initial.activeCloud)||additions[0];activeRef.current=selected.id;setActive(selected.id);
+          if(editor.current){editor.current.setDoc(selected.doc,selected.highlighted);editor.current.setLang(modeOf(selected.name));}
+        }
+      }
+      setRestoringCloud(false);
+    }).catch(()=>{if(live)setRestoringCloud(false);});
+    return()=>{live=false;};
+  },[initial]);
   const deletedCloudFile = id => {
     const opened=filesRef.current.find(f=>f.cloudId===id);
     if(opened)closeFile(opened.id,true);

@@ -464,3 +464,5 @@
 
 /* Keep moved file actions compact in both editor sizes. */
 .hce-tool:is([data-tool="wrap"],[data-tool="download"],[data-tool="copy"]){width:28px;justify-content:center;padding:0}.hce-wide .hce-tool:is([data-tool="wrap"],[data-tool="download"],[data-tool="copy"]) .hce-tool-label{display:none}.hce-tool.is-done{color:#16a34a}.hce-block.is-dark .hce-tool.is-done{color:#4ade80}
+
+.hce-md-btn.is-done{color:#16a34a}.hce-block.is-dark .hce-md-btn.is-done{color:#4ade80}

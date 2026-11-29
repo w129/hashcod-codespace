@@ -10,12 +10,14 @@ const states={normal:'Normal',running:'En curso',success:'Correcto',error:'Error
 export default function MarkdownTracePicker({anchor,block,mode,onClose,onSave,dark}) {
  const [draft,setDraft]=React.useState(block),[query,setQuery]=React.useState('');
  const change=(key,value)=>setDraft(d=>({...d,[key]:value}));
- const matching=Object.entries(TRACE_ICONS).filter(([k,[label]])=>(k+' '+label).toLowerCase().includes(query.toLowerCase()));
+ const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const matching=Object.entries(TRACE_ICONS).filter(([k,[label]])=>normalize(k+' '+label).includes(normalize(query.trim())));
  const tab=e=>{if(e.key!=='Tab')return;const all=[...e.currentTarget.querySelectorAll('button:not(:disabled),input,textarea,select')];if(!all.length)return;const at=all.indexOf(document.activeElement);e.preventDefault();all[(at+(e.shiftKey?-1:1)+all.length)%all.length]?.focus();};
  return <Popover anchor={anchor} onClose={onClose} dark={dark} width={mode==='edit'?440:300} role="dialog" label={mode==='edit'?'Editar bloque Trace':'Cambiar icono y color'} className="hmt-picker" focusFirst={mode==='edit'?'input':'input[type=search]'} onKeyDown={tab}>
   <div className="hmt-picker-head"><strong>{mode==='edit'?'Editar bloque Trace':'Icono y color'}</strong><button type="button" aria-label="Cerrar selector" onClick={()=>onClose(true)}>×</button></div>
   {mode==='icon'?<>
-    <input type="search" className="hmt-search" placeholder="Buscar icono..." aria-label="Buscar icono" value={query} onChange={e=>setQuery(e.target.value)}/>
+    <input type="search" className="hmt-search" placeholder="Buscar entre 130 iconos..." aria-label="Buscar icono" value={query} onChange={e=>setQuery(e.target.value)}/>
+    <p className="hmt-catalog-count" aria-live="polite">{matching.length} de {Object.keys(TRACE_ICONS).length} iconos</p>
     <div className="hmt-icon-grid">{matching.map(([name,[label]])=><button type="button" key={name} title={label} aria-label={label} aria-pressed={draft.icon===name} className={'hmt-color-'+draft.color} onClick={()=>change('icon',name)}><TraceIcon name={name}/></button>)}</div>
     {!matching.length&&<p className="hmt-empty">No se encontraron iconos.</p>}
     <p className="hmt-picker-label">Color de la línea</p>

@@ -249,8 +249,9 @@ export default function CodeEditor() {
     activeRef.current = undo.id; setActive(undo.id);
     if (editor.current) { editor.current.setDoc(undo.doc, undo.highlighted); editor.current.setLang(modeOf(undo.name)); }
   };
-  const rename = value => {
-    const name = cleanName(value);
+  const rename = (value, prefix = '') => {
+    const leaf = cleanName(value);
+    const name = leaf ? prefix + leaf : '';
     setRenaming(false);
     if (!name || name === file.name) return;
     if (files.some(f => f.id !== active && f.name === name)) { setToast({ text: 'Ya existe un archivo con ese nombre.' }); return; }
@@ -265,7 +266,7 @@ export default function CodeEditor() {
       return;
     }
     const dir = file.name.slice(0, file.name.lastIndexOf('/') + 1);
-    rename(dir + leaf);
+    rename(leaf, dir);
   };
   // Elegir un lenguaje cambia la extensión del archivo (es lo que decide el lenguaje, también al recargar o descargar).
   const changeLang = id => {

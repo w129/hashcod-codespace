@@ -17,7 +17,7 @@ import GitHubPanel, { GitHubMark } from './code-editor/GitHubPanel';
 import CommandPalette from './code-editor/CommandPalette';
 import FileTree, { buildTree, FileBadge, FolderIcon } from './code-editor/FileTree';
 import CreateMenu, { TEMPLATES } from './code-editor/CreateMenu';
-import MarkdownBar, { DEFAULT_RULES } from './code-editor/MarkdownBar';
+import MarkdownBar, { DEFAULT_RULES, TokenizeRocketIcon } from './code-editor/MarkdownBar';
 import { readToken, readRepo } from './code-editor/github';
 import { makeZip } from './code-editor/zip';
 import './code-editor.css';
@@ -582,6 +582,7 @@ export default function CodeEditor() {
       {tool('wrap', <Icon icon={TextWrapIcon} size={15} />, 'Ajustar líneas', toggleWrap, { pressed: wrap })}
       <FolderSyncButton {...syncProps}/>
       {tool('copy', <Icon icon={copied ? Tick02Icon : Copy01Icon} size={15} />, copied ? 'Copiado' : 'Copiar', copy, { done: copied })}
+      {tool('tokenize', <TokenizeRocketIcon />, 'Tokenizar archivo actual', tokenizeCurrent, { disabled: tokenizing })}
     </>}
     {sep('s3')}
     {tool('console', <Icon icon={TerminalIcon} size={15} />, consoleOpen ? 'Ocultar la consola' : 'Mostrar la consola', () => setConsoleOpen(v => !v), { short: 'Consola', pressed: consoleOpen })}

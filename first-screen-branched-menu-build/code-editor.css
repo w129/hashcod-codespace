@@ -466,3 +466,8 @@
 .hce-tool:is([data-tool="wrap"],[data-tool="download"],[data-tool="copy"]){width:28px;justify-content:center;padding:0}.hce-wide .hce-tool:is([data-tool="wrap"],[data-tool="download"],[data-tool="copy"]) .hce-tool-label{display:none}.hce-tool.is-done{color:#16a34a}.hce-block.is-dark .hce-tool.is-done{color:#4ade80}
 
 .hce-md-btn.is-done{color:#16a34a}.hce-block.is-dark .hce-md-btn.is-done{color:#4ade80}
+
+/* Folder sync uses the same geometry as neighboring toolbar actions. */
+.hce-folder-sync{flex:none}.hce-tool.hce-folder-sync{width:28px;justify-content:center;padding:0}.hce-folder-sync.is-linked{color:#15803d}.hce-block.is-dark .hce-folder-sync.is-linked{color:#4ade80}
+.hce-sync-menu{padding:8px;gap:5px}.hce-sync-heading{font-weight:650;padding:3px 5px;font-size:12px}.hce-sync-status{display:grid;gap:3px;padding:8px;border:1px solid #e4e4e7;border-radius:6px;overflow-wrap:anywhere}.hce-sync-status small,.hce-sync-note,.hce-sync-menu p{font-size:11px;line-height:1.45;color:#71717a}.hce-sync-note,.hce-sync-menu p{padding:4px 5px;margin:0}
+.hce-sync-menu button[role=menuitem]{display:flex;align-items:center;width:100%;border:0;border-radius:5px;padding:7px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}.hce-sync-menu button[role=menuitem]:hover,.hce-sync-menu button[role=menuitem]:focus-visible{background:#f4f4f5}.hce-sync-menu button:disabled{opacity:.5;cursor:wait}.hce-sync-menu.is-dark .hce-sync-status{border-color:#3f3f46}.hce-sync-menu.is-dark small,.hce-sync-menu.is-dark p{color:#a1a1aa}.hce-sync-menu.is-dark button[role=menuitem]:hover,.hce-sync-menu.is-dark button[role=menuitem]:focus-visible{background:#27272a}

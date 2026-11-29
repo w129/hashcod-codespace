@@ -109,7 +109,9 @@ const shots = process.env.EDITOR_SHOTS;
     await card.locator('.hce-name-input').press('Enter');
     await card.locator('.hce-mdbar').waitFor();
     await page.waitForFunction(() => !!document.querySelector('section.hce .hce-host')?.shadowRoot?.querySelector('.cm-content'));
-    const insertTrace = card.getByRole('button', {name:'Insertar Trace en Markdown',exact:true});
+    assert.equal(await card.locator('.hce-tabs').getByRole('button', {name:/Insertar (bloque )?Trace/}).count(), 0);
+    const insertTrace = card.locator('.hce-mdbar').getByRole('button', {name:'Insertar bloque Trace',exact:true});
+    assert.equal(await insertTrace.count(), 1);
     for(let i=0;i<8;i++){
       await insertTrace.click();
       if((await cm.textContent()).includes('hashcod-trace')) break;

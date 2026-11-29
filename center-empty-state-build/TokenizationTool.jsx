@@ -28,10 +28,12 @@ function bytes(size) { return size < 1048576 ? `${(size / 1024).toFixed(1)} KB` 
 // (Negocio > Solicitudes de tokenización), it opens the requests area by itself — the server unlocks it with the
 // area key kept in Railway (action `open`), so the administrator never types it; the server also refuses
 // auth/list/update to anyone without the administrator credential (hashcod-tokenization.php).
-export default function TokenizationTool({ files = [], loading = false, onRefresh, onClose, admin = false }) {
-  const [view, setView] = useState(admin ? 'opening' : 'files'), [closedReason, setClosedReason] = useState(''), [selected, setSelected] = useState(null);
+export default function TokenizationTool({ files = [], loading = false, onRefresh, onClose, admin = false, initialFile = null, initialCode = '', onInitialCodeUsed }) {
+  const preselected = !admin && initialFile?.cloud === true ? initialFile : null;
+  const [view, setView] = useState(admin ? 'opening' : preselected ? 'contact' : 'files'), [closedReason, setClosedReason] = useState(''), [selected, setSelected] = useState(preselected);
   const [dniFile, setDniFile] = useState(null);
-  const [code, setCode] = useState(''), [key, setKey] = useState('');
+  const [code, setCode] = useState(preselected ? initialCode : ''), [key, setKey] = useState('');
+  useEffect(()=>{if(preselected && initialCode)onInitialCodeUsed?.();},[]);
   const [rows, setRows] = useState([]), [offset, setOffset] = useState(0), [more, setMore] = useState(false), [search, setSearch] = useState('');
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [submitted, setSubmitted] = useState(new Set());
@@ -149,9 +151,9 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
         window.dispatchEvent(new CustomEvent('hashcod:requests-changed'));
       }); }}>
         <div className="htk-form-body"><p className="htk-selected"><span className="htk-file-mark">↗</span><span>{selected.name}<small>{bytes(selected.size)}</small></span></p>
-          <p className="htk-muted">Selecciona el xu.dni de tu cuenta e introduce el código TOTP del archivo.</p>
+          <p className="htk-muted">Selecciona el xu.dni de tu cuenta y verifica el código del archivo. Si vienes del editor, el código generado ya está cargado.</p>
           <label htmlFor="htk-dni">Tu xu.dni</label><input data-autofocus id="htk-dni" type="file" accept=".dni,application/json" required disabled={busy} onChange={event => setDniFile(event.target.files?.[0] ?? null)} />
-          <label htmlFor="htk-code">Código TOTP del archivo</label><input id="htk-code" type="password" autoComplete="off" required maxLength={128} disabled={busy} value={code} onChange={e => setCode(e.target.value)} />
+          <label htmlFor="htk-code">Código de acceso del archivo</label><input id="htk-code" type="password" autoComplete="off" required maxLength={128} disabled={busy} value={code} onChange={e => setCode(e.target.value)} />
           <details className="htk-ai" open={ai.aiUse !== 'none'}>
             <summary>¿Se creó con IA? <small>Opcional: ayuda a preparar la constancia con su procedencia.</small></summary>
             <label htmlFor="htk-ai-use">Uso de IA</label>

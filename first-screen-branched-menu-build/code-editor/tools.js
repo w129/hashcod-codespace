@@ -1,3 +1,4 @@
+import { renderTraceBlocks } from './trace-render';
 // Herramientas del editor que viven en el núcleo diferido (components/code-editor/): formatear con Prettier (MIT), vista previa de
 // Markdown con marked (MIT) saneada con DOMPurify (Apache-2.0/MPL-2.0) y ejecutar JavaScript en un worker aparte, con su consola.
 
@@ -115,6 +116,7 @@ export async function renderMarkdown(md) {
     s.closest('li')?.classList.add('hce-md-task-item');
     s.replaceWith(cb);
   });
+  renderTraceBlocks(box, md2, (html, options) => DOMPurify.sanitize(html, options));
   return box.innerHTML;
 }
 

@@ -11,6 +11,7 @@ import {
   KeyboardIcon, HeadingIcon,
 } from '@hugeicons/core-free-icons';
 import Popover from './Popover';
+import { TraceIcon } from './MarkdownTracePicker';
 
 const Icon = ({ icon, size = 15 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
 
@@ -57,7 +58,7 @@ function TableGrid({ onPick }) {
   </div>;
 }
 
-export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc }) {
+export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc, onTrace }) {
   const f = formats || {};
   const [open, setOpen] = React.useState(null); // null | 'heading' | 'table' | 'alert' | 'rules'
   const refs = { heading: React.useRef(null), table: React.useRef(null), alert: React.useRef(null), rules: React.useRef(null) };
@@ -93,6 +94,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc 
     {btn('image', <Icon icon={Image01Icon} />, 'Imagen')}
     {menuBtn('table', <Icon icon={Table01Icon} />, 'Tabla', { popup: 'dialog' })}
     {btn('codeblock', <Icon icon={SourceCodeIcon} />, 'Bloque de código', { pressed: f.codeblock })}
+    <button type="button" className="hce-md-btn" title="Insertar bloque Trace" aria-label="Insertar bloque Trace" onMouseDown={keep} onClick={onTrace}><TraceIcon size={15}/></button>
     {btn('hr', <Icon icon={SolidLine01Icon} />, 'Línea horizontal')}
     {menuBtn('alert', <Icon icon={Alert01Icon} />, 'Aviso (nota, consejo, advertencia…)')}
     {btn('toc', <Icon icon={ListViewIcon} />, 'Insertar índice de títulos')}

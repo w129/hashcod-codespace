@@ -86,6 +86,23 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(dl.suggestedFilename(), 'route.ts');
     assert.equal(fs.readFileSync(await dl.path(), 'utf8'), clip);
 
+    // Renombrar la pestaña activa in situ: conserva carpeta y documento; Escape cancela.
+    const originalTab = card.getByRole('tab', {name:'route.ts', exact:true});
+    await originalTab.click();
+    const tabName = card.getByRole('textbox', {name:'Renombrar pestaña'});
+    await tabName.fill('route-renamed.ts');
+    await tabName.press('Enter');
+    assert.equal(await card.locator('.hce-name').textContent(), 'app/api/chat/route-renamed.ts');
+    assert.match(await cm.textContent(), /import \{ streamText \} from "ai"/);
+    await card.getByRole('tab',{name:'route-renamed.ts',exact:true}).click();
+    await tabName.fill('cancelado.ts');
+    await tabName.press('Escape');
+    assert.equal(await card.locator('.hce-name').textContent(), 'app/api/chat/route-renamed.ts');
+    await card.getByRole('tab',{name:'route-renamed.ts',exact:true}).click();
+    await tabName.fill('route.ts');
+    await tabName.press('Enter');
+    assert.equal(await card.locator('.hce-name').textContent(), 'app/api/chat/route.ts');
+
     // Trace es parte del .md: inserción, edición, icono/color, plegado y exportación.
     await card.getByRole('button', { name: 'Archivo nuevo', exact: true }).click();
     await card.locator('.hce-name-input').fill('trace.md');
@@ -127,7 +144,6 @@ const shots = process.env.EDITOR_SHOTS;
     });
     await card.getByRole('button',{name:'Vista previa de Markdown',exact:true}).click();
     await card.getByRole('button',{name:'Cerrar trace.md',exact:true}).click();
-    await card.getByRole('tab',{name:'route.ts',exact:true}).click();
     assert.match(await cm.textContent(), /import \{ streamText \} from "ai"/);
 
     // 5) Archivo nuevo, renombrado a Python: su gramática se descarga aparte y colorea.

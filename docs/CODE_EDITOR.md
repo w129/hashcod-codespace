@@ -71,3 +71,7 @@ CSP no bloquea aunque el documento traiga nonces de otra respuesta (pasa al entr
 desarmado, con los números encima del código), y ningún CSS de la plataforma lo afecta. La prueba reproduce ese caso.
 
 Pruebas: `node tests/e2e/test_code_editor_browser.js`, `node tests/e2e/test_code_editor_tools_browser.js` `node tests/e2e/test_code_editor_files_browser.js` y `node tests/e2e/test_code_editor_markdown_browser.js` (con `npm run build` hecho en `first-screen-branched-menu-build`).
+
+## Guardar en el computador
+
+El disquete a la izquierda de cada pestaña guarda el contenido exacto del archivo en UTF-8, incluido el Markdown Trace. En navegadores compatibles usa el selector nativo de archivos; puede reutilizar el destino autorizado mientras la pestaña está abierta. Si el selector no está disponible, inicia una descarga normal. Cancelar no escribe ni descarga. El estado verde solo confirma una escritura nativa completada; la descarga no certifica su finalización. Cerrar el editor no elimina el archivo físico. Los borradores automáticos siguen en el navegador y se excluyen de la sincronización universal. No se crea una biblioteca en el servidor ni se requiere una cuenta para este guardado. Los archivos locales no se sincronizan entre dispositivos; el usuario controla su respaldo.

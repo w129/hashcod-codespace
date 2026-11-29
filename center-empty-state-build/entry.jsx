@@ -1776,6 +1776,7 @@ function fileVaultMerge(localRows, cloudRows) {
 }
 
 function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
+  const [editorTokenization,setEditorTokenization]=useState(null);
   const [open, setOpen] = useState(false);
   const [files, setFiles] = useState([]);
   const [loadingFiles, setLoadingFiles] = useState(true);
@@ -1996,7 +1997,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, uploading]);
 
-  const saveFiles = async (incoming) => {
+  const saveFiles = async (incoming, tokenize = false) => {
     const queue = Array.from(incoming || []).filter(file => file && typeof file.name === "string");
     if (!queue.length || uploading || uploadInFlight.current) return false;
     const api = window.HashcodFileVaultTotp;
@@ -2015,13 +2016,19 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         if (!setup) continue;
         setActiveName(file.name);
         setProgress(0);
-        const result = await transfer.upload(file, fileVaultNewId(), setup.code,
+        const id=fileVaultNewId();
+        const result = await transfer.upload(file, id, setup.code,
           (loaded, total) => setProgress(total > 0 ? 100 * loaded / total : 0), undefined, setup.priceUsdCents);
         setNotice(result.file?.cloud === false
           ? "Saved with code protection on this device. Cloud sync is unavailable."
           : "File stored in cloud.");
         stored += 1;
         await refresh();
+        if(tokenize){
+          if(result?.ok===true && result.file?.cloud===true && result.file.id===id){
+            setEditorTokenization({file:result.file,code:setup.code});
+          }else{setNotice('No se envió la solicitud: el archivo necesita quedar guardado en la nube.');}
+        }
       }
     } catch (error) {
       setNotice(error.message || "Could not save this file. Check device storage and try again.");
@@ -2034,7 +2041,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     }
     return stored > 0;
   };
-  latestUpload.current = { saveFiles, uploading };
+  latestUpload.current = { saveFiles, uploading, tokenizationOpen:tokenizationOpen||Boolean(editorTokenization) };
 
   // Other tools hand a ready file to Files (e.g. the location capture): the normal upload flow runs — platform code,
   // uploader contact, cloud upload. The sender learns synchronously whether Files took it.
@@ -2045,9 +2052,10 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       if (!(detail.file instanceof File) || !current) return;
       if (current.uploading || uploadInFlight.current) { detail.reason = "Files está subiendo otro archivo. Espera a que termine y vuelve a intentarlo."; return; }
       if (typeof window.HashcodFileVaultTotp?.requestSetup !== "function" || typeof window.HashcodFileVaultFastUpload?.upload !== "function") { detail.reason = "Files aún no está listo. Recarga la plataforma y vuelve a intentarlo."; return; }
+      if(detail.tokenize===true&&current.tokenizationOpen){detail.reason='Cierra la solicitud de tokenización que ya está abierta.';return;}
       detail.accepted = true;
       document.getElementById("d5FileVault")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      void current.saveFiles([detail.file]);
+      void current.saveFiles([detail.file],detail.tokenize===true).finally(()=>{if(typeof detail.done==='function')detail.done();});
     };
     window.addEventListener("hashcod:files-upload", onUpload);
     return () => window.removeEventListener("hashcod:files-upload", onUpload);
@@ -2510,7 +2518,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {analysisLibraryOpen && <AnalysisLibrary onClose={() => setAnalysisLibraryOpen(false)} />}
       {magpieOpen && <MagpieTool onClose={() => setMagpieOpen(false)} />}
       {markdownOpen && <MarkdownLibrary onClose={() => setMarkdownOpen(false)} />}
-      {tokenizationOpen && <TokenizationTool files={files} loading={loadingFiles} onRefresh={refresh} onClose={onCloseTokenization} />}
+      {editorTokenization ? <TokenizationTool files={files.some(f=>f.id===editorTokenization.file.id)?files:[editorTokenization.file,...files]} loading={loadingFiles} onRefresh={refresh} initialFile={editorTokenization.file} initialCode={editorTokenization.code} onInitialCodeUsed={()=>setEditorTokenization(current=>current?{...current,code:''}:null)} onClose={()=>{setEditorTokenization(null);onCloseTokenization();}} /> : tokenizationOpen && <TokenizationTool files={files} loading={loadingFiles} onRefresh={refresh} onClose={onCloseTokenization} />}
     </>
   );
 }

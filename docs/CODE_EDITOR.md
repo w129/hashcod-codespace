@@ -71,3 +71,7 @@ CSP no bloquea aunque el documento traiga nonces de otra respuesta (pasa al entr
 desarmado, con los números encima del código), y ningún CSS de la plataforma lo afecta. La prueba reproduce ese caso.
 
 Pruebas: `node tests/e2e/test_code_editor_browser.js`, `node tests/e2e/test_code_editor_tools_browser.js` `node tests/e2e/test_code_editor_files_browser.js` y `node tests/e2e/test_code_editor_markdown_browser.js` (con `npm run build` hecho en `first-screen-branched-menu-build`).
+
+## Archivos guardados en la cuenta
+
+El botón de disquete de cada pestaña guarda una copia en PostgreSQL mediante `GET/POST /api/code-editor-library`, usando la sesión firmada de la cuenta permanente (no una identidad enviada por el cliente). Se confirma el estado verde solo después de la respuesta del servidor. La biblioteca junto a las pestañas abre o elimina copias explícitamente; cerrar una pestaña no borra su copia. Los IDs de pestañas guardadas se recuerdan localmente para reabrirlas, pero no se sincroniza su contenido al espacio compartido. Las modificaciones posteriores necesitan volver a pulsar Guardar; se avisa antes de cerrar con cambios pendientes. Cada actualización verifica la revisión para prevenir sobrescrituras concurrentes. Límite: 60 archivos, 512 KiB por archivo, 8 MiB de JSON por cuenta. Sin expiración automática; si el almacén compartido no responde no hay falso guardado local. Requiere cuenta permanente y acceso activo. Prueba del modelo: `php tests/security/test-code-editor-library.php`.

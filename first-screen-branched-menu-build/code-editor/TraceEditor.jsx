@@ -26,7 +26,7 @@ export function TraceGlyph({ name = 'edit', size = 15 }) {
 const labels = { normal:'Normal', running:'En curso', success:'Correcto', error:'Error', edit:'Edición', search:'Búsqueda', terminal:'Terminal' };
 const action = (name, label, onClick, disabled=false) => <button type="button" className="htrace-icon" title={label} aria-label={label} onClick={onClick} disabled={disabled}><TraceGlyph name={name}/></button>;
 const uid = () => globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2);
-const modes = { text:'txt', typescript:'ts', javascript:'js', python:'py', bash:'sh', json:'json', html:'html', css:'css', sql:'sql', c:'c', cpp:'cpp', java:'java', rust:'rs', go:'go', php:'php', yaml:'yaml', markdown:'md', diff:'diff' };
+const modes = { text:'txt', typescript:'ts', javascript:'js', python:'py', bash:'sh', json:'json', html:'html', css:'css', sql:'sql', c:'c', cpp:'cpp', java:'java', rust:'rs', go:'go', php:'php', yaml:'yaml', markdown:'md', diff:'txt' };
 function TraceCodeInput({ block, change, loadCore }) {
   const host = React.useRef(null), api = React.useRef(null), latest = React.useRef({ block, change });
   latest.current = { block, change };
@@ -43,6 +43,7 @@ function TraceCodeInput({ block, change, loadCore }) {
           if (value !== text) api.current?.setDoc(text, []);
         } });
       setReady(true);
+      api.current.measure();
     }).catch(() => {});
     return () => { cancelled = true; api.current?.destroy(); api.current = null; };
   }, [loadCore]);

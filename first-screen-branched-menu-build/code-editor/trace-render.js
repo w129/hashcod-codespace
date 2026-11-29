@@ -2,6 +2,7 @@ import { TRACE_ICONS, parseTraceBody } from './trace-markdown.mjs';
 const NS='http://www.w3.org/2000/svg';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 function glyph(icon){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('width','17');s.setAttribute('height','17');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.7');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');const p=document.createElementNS(NS,'path');p.setAttribute('d',TRACE_ICONS[icon][1]);s.append(p);return s;}
+function chevron(){const s=document.createElementNS(NS,'svg');s.setAttribute('class','hmt-caret');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('width','14');s.setAttribute('height','14');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','2');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');const p=document.createElementNS(NS,'path');p.setAttribute('d','m9 18 6-6-6-6');s.append(p);return s;}
 function button(cls,label,action,id){const b=el('button',cls);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.dataset.traceAction=action;b.dataset.traceId=id;return b;}
 function highlight(line,target){
  const pattern=/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/.*$|\b(?:export|const|let|var|function|return|import|from|class|def|if|else|async|await|public|static|new|true|false|null)\b|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$]*(?=\s*:))/g;
@@ -17,7 +18,7 @@ export function renderTraceBlocks(box,mdParser,sanitize){
   const toggle=button('hmt-toggle',b.open?'Contraer bloque Trace':'Expandir bloque Trace','toggle',b.id);toggle.setAttribute('aria-expanded',String(b.open));
   const title=el('span','hmt-title');title.innerHTML=sanitize(mdParser.parseInline(b.title||'Nuevo bloque Trace'),{ALLOWED_TAGS:['strong','em','del','code','mark'],ALLOWED_ATTR:[]});toggle.append(title);
   const desc=el('span','hmt-desc');desc.innerHTML=sanitize(mdParser.parseInline(b.description.split('\n')[0]),{ALLOWED_TAGS:['strong','em','del','code','mark'],ALLOWED_ATTR:[]});if(b.description)toggle.append(desc);
-  if(b.code||b.description.includes('\n')){const caret=el('span','hmt-caret',b.open?'⌄':'›');caret.setAttribute('aria-hidden','true');toggle.append(caret);}head.append(toggle);
+  if(b.code||b.description.includes('\n')){toggle.append(chevron());}head.append(toggle);
   const edit=button('hmt-edit','Editar contenido Trace','edit',b.id);edit.append(glyph('pencil'));head.append(edit);row.append(head);
   if(b.open&&b.code){
    const body=el('div','hmt-body');const pre=el('pre','hmt-code');const code=el('code');code.setAttribute('aria-label','Código '+b.language);

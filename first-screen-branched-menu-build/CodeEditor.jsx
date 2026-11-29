@@ -25,7 +25,7 @@ import MarkdownTracePicker, { TraceIcon } from './code-editor/MarkdownTracePicke
 import { findMdTraces, legacyTraceMarkdown } from './code-editor/trace-markdown.mjs';
 import { normalizeTrace } from './code-editor/trace-model.mjs';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261129-markdown-trace1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261129-markdown-trace2';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;

@@ -47,6 +47,17 @@ const shots = process.env.EDITOR_SHOTS;
     const clear = async () => { await editor.focus(); await page.keyboard.press('Control+A'); await page.keyboard.press('Delete'); };
     const typeIn = text => page.keyboard.type(text, { delay: 8 });
 
+    // The transfer viewer uses exactly the editor's renderer in read-only mode.
+    const renderCheck=await page.evaluate(async()=>{
+      const {core}=await import('/components/code-editor/bundle-entry.js?v=20261129-markdown-container-view1');
+      const trace='~~~hashcod-trace\n{"id":"test","icon":"terminal","color":"red","status":"error","language":"diff","open":false,"diff":true}\n**Trace**\nDetalle\n---code---\n-old\n+new\n~~~';
+      const md='# Documento\n\n- [x] Tarea\n\n| A | B |\n|---|---|\n| Uno | Dos |\n\n'+trace+'\n\n<img src="x" onerror="alert(1)"><span data-trace-action="toggle">texto</span>';
+      const render=async opts=>{const box=document.createElement('div');box.innerHTML=await core.tools.renderMarkdown(md,opts);return box;};
+      const view=await render({readOnly:true}), edit=await render({});
+      return {title:view.querySelector('h1')?.textContent,table:!!view.querySelector('table'),task:view.querySelector('input[type=checkbox]')?.disabled,trace:!!view.querySelector('.hmt-row.hmt-color-red'),icon:!!view.querySelector('.hmt-icon svg'),folded:view.querySelector('.hmt-body')?.hidden,added:!!view.querySelector('.hmt-line.is-added'),removed:!!view.querySelector('.hmt-line.is-removed'),editControls:view.querySelectorAll('[data-trace-action="edit"],[data-trace-action="icon"]').length,editorControls:edit.querySelectorAll('[data-trace-action="edit"]').length,unsafe:!!view.querySelector('[onerror],script,span[data-trace-action]')};
+    });
+    assert.deepEqual(renderCheck,{title:'Documento',table:true,task:true,trace:true,icon:true,folded:true,added:true,removed:true,editControls:0,editorControls:1,unsafe:false});
+
     // 1) Solo con Markdown, y debajo de las pestañas (antes del nombre del archivo).
     assert.equal(await bar.count(), 0, 'route.ts no es Markdown');
     await card.getByRole('button', { name: 'Archivo nuevo', exact: true }).click();

@@ -28,7 +28,7 @@ import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261129-markdown-container-view1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261130-markdown-python1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -437,6 +437,10 @@ export default function CodeEditor() {
   const mdCmd = (name, arg) => {
     if (!editor.current) { start(); setToast({ text: 'El editor se está cargando: inténtalo en un momento.' }); return; }
     const ok = editor.current.markdown(name, arg);
+    if(name==='python-block'){
+      if(ok){if(!expanded)setMdPreview(false);}
+      else setToast({text:'Selecciona una línea fuera de un bloque de código para insertar Python.'});
+    }
     if (!ok && name === 'toc') setToast({ text: 'Para el índice, primero agrega títulos (# Título).' });
   };
   const insertTrace = () => {

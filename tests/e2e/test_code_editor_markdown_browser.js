@@ -67,6 +67,33 @@ const shots = process.env.EDITOR_SHOTS;
     assert.ok(tabsBox.y + tabsBox.height <= barBox.y + 1 && barBox.y + barBox.height <= headBox.y + 1, 'debajo de la tablilla de pestañas');
     assert.equal(await md('heading').textContent(), 'Párrafo');
 
+    // The toolbar stays a single row with a usable horizontal scrollbar in narrow layouts.
+    await bar.evaluate(el => { el.style.maxWidth = '240px'; el.scrollLeft = 0; });
+    try {
+      const geometry = await bar.evaluate(el => {
+        const s = getComputedStyle(el);
+        return { overflow: el.scrollWidth > el.clientWidth, wrap: s.flexWrap, overflowX: s.overflowX,
+          mask: s.maskImage, scrollbar: getComputedStyle(el, '::-webkit-scrollbar').height,
+          hidden: s.scrollbarWidth === 'none' };
+      });
+      assert.deepEqual(geometry, { overflow: true, wrap: 'nowrap', overflowX: 'auto', mask: 'none', scrollbar: '5px', hidden: false });
+      await bar.focus();
+      await bar.press('ArrowRight');
+      assert.ok(await bar.evaluate(el => el.scrollLeft > 0));
+      await bar.press('End');
+      assert.ok(await bar.evaluate(el => el.scrollLeft + el.clientWidth >= el.scrollWidth - 1));
+      const last = await md('export-html').boundingBox(), visibleBar = await bar.boundingBox();
+      assert.ok(last.x >= visibleBar.x && last.x + last.width <= visibleBar.x + visibleBar.width + 1);
+      await bar.press('Home');
+      assert.equal(await bar.evaluate(el => el.scrollLeft), 0);
+      await md('heading').click();
+      await pop.getByRole('menuitemradio').first().waitFor();
+      await page.keyboard.press('Escape');
+    } finally {
+      await bar.evaluate(el => { el.style.removeProperty('max-width'); el.scrollLeft = 0; });
+      await editor.focus();
+    }
+
     // Dedicated Python block: source, cursor and undo.
     await md('python-block').click();
     assert.equal(await doc(), '```python\n\n```');

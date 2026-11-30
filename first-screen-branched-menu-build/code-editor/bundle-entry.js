@@ -3,4 +3,6 @@
 import { mount, LANGUAGES } from './editor-core';
 import { formatCode, renderMarkdown, runJavaScript, FORMAT_LANGS } from './tools';
 
-export const core = Object.freeze({ mount, LANGUAGES, tools: Object.freeze({ formatCode, renderMarkdown, runJavaScript, FORMAT_LANGS }) });
+import { countDocumentTokens } from './document-tokens.mjs';
+
+export const core = Object.freeze({ mount, LANGUAGES, tools: Object.freeze({ formatCode, renderMarkdown, runJavaScript, FORMAT_LANGS, countDocumentTokens }) });

@@ -108,6 +108,32 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await page.locator('.hce-png-capture').count(),0);
     await clear();
 
+    // Export a standalone HTML document and verify its native disclosure and embedded styles.
+    await clear();
+    await editor.focus();
+    const htmlSource='# Documento HTML\n\nTexto **seleccionable**.\n\n~~~python\nh = 2\n~~~\n\n~~~hashcod-trace\n{"id":"htmltest","icon":"terminal","color":"red","status":"error","language":"python","open":false}\nTrace de prueba\nDetalle\n---code---\nh = 2\n~~~';
+    await page.keyboard.insertText(htmlSource);
+    const [htmlDownload]=await Promise.all([page.waitForEvent('download',{timeout:60000}),md('export-html').click()]);
+    assert.equal(htmlDownload.suggestedFilename(),'notas.html');
+    const htmlFile=fs.readFileSync(await htmlDownload.path(),'utf8');
+    assert.ok(htmlFile.startsWith('<!doctype html>'));
+    assert.ok(htmlFile.includes('.hmt-color-black'));
+    const standalone=await ctx.newPage();
+    try {
+      await standalone.setContent(htmlFile);
+      assert.equal(await standalone.locator('h1').textContent(),'Documento HTML');
+      assert.equal(await standalone.locator('strong').first().textContent(),'seleccionable');
+      assert.equal(await standalone.locator('.hce-language-head svg').count(),2);
+      const trace=standalone.locator('details.hce-export-trace');
+      assert.equal(await trace.evaluate(el=>el.open),false);
+      await trace.locator('summary').click();
+      assert.equal(await trace.evaluate(el=>el.open),true);
+      assert.ok(await trace.locator('.hmt-body').isVisible());
+      assert.equal(await standalone.locator('script').count(),0);
+      assert.equal(await standalone.locator('.hce-toolbar,.hce-mdbar').count(),0);
+    } finally { await standalone.close(); }
+    await clear();
+
     // 2) Negrita y resaltado: sobre la selección, se ponen y se quitan; el botón se enciende donde está el formato.
     await editor.focus(); await typeIn('hola mundo');
     for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowLeft');

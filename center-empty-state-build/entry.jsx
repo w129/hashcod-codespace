@@ -1849,7 +1849,9 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [designSystemOpen, setDesignSystemOpen] = useState(false);
   const [openFilmOpen, setOpenFilmOpen] = useState(false);
   const [nodesOpen, setNodesOpen] = useState(false);
-  const [sendOpen, setSendOpen] = useState(null); // null = closed, else { code } ('' when opened from the Toolbook)
+  const [sendOpen, setSendOpen] = useState(null); // null = closed, else { code, markdownOnly?, file? }
+  const sendOpenRef=useRef(null);
+  sendOpenRef.current=sendOpen;
   const [backendOpen, setBackendOpen] = useState(false);
   const [drawdbOpen, setDrawdbOpen] = useState(false);
   const [packOpen, setPackOpen] = useState(false);
@@ -1914,7 +1916,19 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   // Hashcod Send (Toolbook slot 5-2): opened from the Toolbook, or from a shared link /#hashcod-send=CODE
   // (the sender's QR), which opens straight into Recibir with that code filled in.
   useEffect(() => {
-    const openSend = event => setSendOpen({ code: typeof event.detail?.code === "string" ? event.detail.code : "" });
+    const openSend = event => {
+      const detail=event.detail;
+      if(detail?.markdownOnly===true){
+        if(!(detail.file instanceof File)||! /\.(md|markdown)$/i.test(detail.file.name)){detail.reason='Selecciona un documento Markdown válido.';return;}
+        if(sendOpenRef.current){detail.reason='Cierra primero la ventana de envío abierta.';return;}
+        const next={code:'',markdownOnly:true,file:detail.file};
+        sendOpenRef.current=next;setSendOpen(next);detail.accepted=true;
+        recordToolUse('5-2');
+        return;
+      }
+      if(sendOpenRef.current)return;
+      const next={code:typeof detail?.code==='string'?detail.code:''};sendOpenRef.current=next;setSendOpen(next);
+    };
     const fromHash = () => {
       const match = new RegExp(`^#${SEND_LINK_PARAM}=([A-Za-z0-9-]{6,7})$`).exec(window.location.hash);
       if (!match) return;
@@ -2494,7 +2508,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {designSystemOpen && <DesignSystemTool onClose={() => setDesignSystemOpen(false)} />}
       {openFilmOpen && <OpenFilmTool onClose={() => setOpenFilmOpen(false)} />}
       {nodesOpen && <NodesTool onClose={() => setNodesOpen(false)} />}
-      {sendOpen && <HashcodSendTool key={sendOpen.code} initialCode={sendOpen.code} onClose={() => setSendOpen(null)} />}
+      {sendOpen && <HashcodSendTool key={(sendOpen.markdownOnly?'markdown:':'files:')+sendOpen.code} initialCode={sendOpen.code} markdownOnly={Boolean(sendOpen.markdownOnly)} initialFile={sendOpen.file} onClose={() => {sendOpenRef.current=null;setSendOpen(null);}} />}
       {piOpen && <PiTool onClose={() => setPiOpen(false)} />}
       {bashOpen && <BashTool onClose={() => setBashOpen(false)} />}
       {builderOpen && <BuilderTool onClose={() => setBuilderOpen(false)} />}

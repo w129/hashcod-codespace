@@ -6,6 +6,7 @@ import HashcodSendIcon from './HashcodSendIcon';
 import { Progress } from './animate-ui/progress-radix';
 import { API, MAX_FILES, MAX_FILE, MAX_TOTAL, UploadAborted, uploadPackage, deletePackage, filesFromDrop, filesFromInput } from './hashcod-send/upload.js';
 import CodeViewer from './hashcod-send/CodeViewer.jsx';
+import MarkdownViewer, { MARKDOWN_VIEW_MAX } from './hashcod-send/MarkdownViewer.jsx';
 import PdfViewer from './hashcod-send/PdfViewer.jsx';
 import { CodeViewIcon, PdfViewIcon } from './hashcod-send/icons.jsx';
 import { NoteButton, NotePreview, NoteEditor, NoteReader, noteSeen } from './hashcod-send/notes.jsx';
@@ -155,6 +156,7 @@ const markdownPackage = pkg => Array.isArray(pkg?.files) && pkg.files.length > 0
 
 function SendPanel({ onShowCode, markdownOnly=false, initialFile=null }) {
   const [files, setFiles] = useState(() => markdownOnly && initialFile instanceof File && isMarkdownName(initialFile.name) && initialFile.size<=MAX_FILE ? [{ id:'editor-markdown',file:initialFile,path:'',previewUrl:'' }] : []);
+  const [localPreview,setLocalPreview]=useState(null);
   const [note, setNote] = useState('');
   const [dragging, setDragging] = useState(false);
   const [phase, setPhase] = useState('pick'); // pick | uploading
@@ -292,6 +294,7 @@ function SendPanel({ onShowCode, markdownOnly=false, initialFile=null }) {
           {files.map(f => <motion.li key={f.id} layout={files.length <= 40} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .16 }} className="hsd-row">
             {f.previewUrl ? <img className="hsd-thumb" src={f.previewUrl} alt="" /> : <FileMark name={f.file.name} type={f.file.type} />}
             <span className="hsd-row-text"><span className="hsd-row-name">{f.file.name}</span><span className="hsd-row-size">{f.path ? `${f.path}, ` : ''}{formatBytes(f.file.size)}</span></span>
+            {markdownOnly&&<button type="button" className="hsd-view-btn" disabled={f.file.size>MARKDOWN_VIEW_MAX} onClick={()=>setLocalPreview(f.file)} aria-label={'Visualizar '+f.file.name}><CodeViewIcon/><span>Visualizar</span></button>}
             <button type="button" className="hsd-icon-btn" onClick={() => removeFile(f.id)} aria-label={`Quitar ${f.file.name}`}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>
@@ -314,6 +317,7 @@ function SendPanel({ onShowCode, markdownOnly=false, initialFile=null }) {
         Enviar y obtener código
       </button>
     </div>
+    {localPreview&&<MarkdownViewer file={localPreview} sourceFile={localPreview} onClose={()=>setLocalPreview(null)}/>}
   </div>;
 }
 
@@ -461,6 +465,7 @@ function Preview({ code, file, onClose }) {
 }
 
 function ViewerButton({ file, onOpen }) {
+  if (file.viewer==='code'&&isMarkdownName(file.name)) return <button type="button" className="hsd-view-btn" disabled={!file.uploaded} onClick={()=>onOpen(file)} aria-label={'Visualizar '+file.name} title="Visualizar documento Markdown"><CodeViewIcon/><span>Visualizar</span></button>;
   if (file.viewer === 'code') return <button type="button" className="hsd-view-btn" disabled={!file.uploaded} onClick={() => onOpen(file)} aria-label={`Ver código de ${file.name}`} title="Ver código">
     <CodeViewIcon /><span>Ver código</span>
   </button>;
@@ -499,6 +504,8 @@ function ReceivePanel({ initialCode, markdownOnly=false }) {
       if (shownCode.current !== data.package.code) { setPreview(null); setViewer(null); setReadingNote(false); setSeenNote(noteSeen(data.package.code)); }
       shownCode.current = data.package.code;
       setState({ status: 'ready', error: '', pkg: data.package });
+      const only=data.package.files.length===1?data.package.files[0]:null;
+      if(!silent&&markdownOnly&&only?.uploaded&&only.viewer==='code'&&isMarkdownName(only.name))setViewer(only);
     } catch (e) {
       if (silent && e?.status !== 404) return;
       shownCode.current = '';
@@ -592,7 +599,7 @@ function ReceivePanel({ initialCode, markdownOnly=false }) {
     </section>}
     {pkg && readingNote && <NoteReader code={pkg.code} note={pkg.note || ''} updatedAt={pkg.noteUpdatedAt} revision={pkg.noteRevision}
       onClose={() => { setReadingNote(false); setSeenNote(pkg.noteRevision); }} />}
-    {pkg && viewer?.viewer === 'code' && <CodeViewer file={viewer} src={fileUrl(pkg.code, viewer.index, 'text')} downloadHref={fileUrl(pkg.code, viewer.index, 'attachment')} onClose={() => setViewer(null)} />}
+    {pkg && viewer?.viewer === 'code' && (isMarkdownName(viewer.name) ? <MarkdownViewer file={viewer} src={fileUrl(pkg.code, viewer.index, 'text')} downloadHref={fileUrl(pkg.code, viewer.index, 'attachment')} onClose={() => setViewer(null)} /> : <CodeViewer file={viewer} src={fileUrl(pkg.code, viewer.index, 'text')} downloadHref={fileUrl(pkg.code, viewer.index, 'attachment')} onClose={() => setViewer(null)} />)}
     {pkg && viewer?.viewer === 'pdf' && <PdfViewer file={viewer} src={fileUrl(pkg.code, viewer.index, 'inline')} downloadHref={fileUrl(pkg.code, viewer.index, 'attachment')} onClose={() => setViewer(null)} />}
 
     {!pkg && state.status !== 'error' && <p className="hsd-muted hsd-hint">El código aparece en el dispositivo que envía, debajo del QR. Mayúsculas y guion son opcionales.</p>}
@@ -645,7 +652,7 @@ export default function HashcodSendTool({ onClose, initialCode = '', markdownOnl
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}>
       <header className="htk-header">
         <div className="htk-title-group"><span className="htk-mark"><HashcodSendIcon /></span>
-          <div><h2 id="hsd-title">{markdownOnly?"Markdown Container":"Enviar archivos"}</h2><p className="hsd-subtitle">{markdownOnly?"Enviar y recibir Markdown entre dispositivos.":"De un dispositivo a otro, con un código."}</p></div></div>
+          <div><h2 id="hsd-title">{markdownOnly?"Markdown Container":"Enviar archivos"}</h2><p className="hsd-subtitle">{markdownOnly?"Enviar y recibir documentos Markdown con su visualización.":"De un dispositivo a otro, con un código."}</p></div></div>
         <button className="htk-icon-button" type="button" aria-label="Cerrar" onClick={onClose}>×</button>
       </header>
       <div className="hsd-tabs" role="tablist" aria-label="Modo" data-active={tab} onKeyDown={onTabKey}>

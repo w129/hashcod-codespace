@@ -7,10 +7,10 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "@mlc-ai/web-llm": "0.2.86",
-    "v86": "0.5.471"
+    "@mlc-ai/web-llm": "0.2.89",
+    "v86": "0.5.476"
   },
   "devDependencies": {
-    "esbuild": "0.25.5"
+    "esbuild": "0.28.2"
   }
 }

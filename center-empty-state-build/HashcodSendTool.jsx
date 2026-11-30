@@ -150,8 +150,11 @@ function ProgressBar({ value, label }) {
 
 // ---- send ------------------------------------------------------------------------------------------
 
-function SendPanel({ onShowCode }) {
-  const [files, setFiles] = useState([]);
+const isMarkdownName = name => typeof name === 'string' && /\.(md|markdown)$/i.test(name);
+const markdownPackage = pkg => Array.isArray(pkg?.files) && pkg.files.length > 0 && pkg.files.every(f => isMarkdownName(f.name));
+
+function SendPanel({ onShowCode, markdownOnly=false, initialFile=null }) {
+  const [files, setFiles] = useState(() => markdownOnly && initialFile instanceof File && isMarkdownName(initialFile.name) && initialFile.size<=MAX_FILE ? [{ id:'editor-markdown',file:initialFile,path:'',previewUrl:'' }] : []);
   const [note, setNote] = useState('');
   const [dragging, setDragging] = useState(false);
   const [phase, setPhase] = useState('pick'); // pick | uploading
@@ -173,6 +176,7 @@ function SendPanel({ onShowCode }) {
     let size = next.reduce((sum, f) => sum + f.file.size, 0);
     let previews = next.filter(f => f.previewUrl).length;
     for (const { file, path } of items) {
+      if(markdownOnly&&!isMarkdownName(file.name)){rejected.push('solo se admiten documentos .md y .markdown');continue;}
       if (next.length >= MAX_FILES) { rejected.push(`máximo ${MAX_FILES} archivos por paquete`); break; }
       if (file.size > MAX_FILE) { rejected.push(`«${file.name}» supera 2 GB`); continue; }
       if (next.some(f => f.file.name === file.name && f.path === path && f.file.size === file.size && f.file.lastModified === file.lastModified)) continue;
@@ -184,7 +188,7 @@ function SendPanel({ onShowCode }) {
     }
     setError(rejected.length ? `No se agregó: ${[...new Set(rejected)].slice(0, 4).join(', ')}.` : '');
     setFiles(next);
-  }, []);
+  }, [markdownOnly]);
 
   // Paste files straight into the panel (screenshots, copied files).
   useEffect(() => {
@@ -202,7 +206,8 @@ function SendPanel({ onShowCode }) {
   const clearAll = () => { files.forEach(f => f.previewUrl && URL.revokeObjectURL(f.previewUrl)); setFiles([]); setError(''); };
 
   async function send() {
-    if (!files.length) return;
+    if (!files.length || controllerRef.current) return;
+    if(markdownOnly&&!files.every(f=>isMarkdownName(f.file.name))){setError('Solo se admiten documentos Markdown.');return;}
     const controller = {};
     controllerRef.current = controller;
     samples.current = [];
@@ -221,7 +226,7 @@ function SendPanel({ onShowCode }) {
           setProgress({ sent, total, index, retrying, rate });
         },
       });
-      const entry = { code: result.code, ownerToken: result.ownerToken, expiresAt: result.expiresAt, count: files.length, totalBytes: total, names: files.slice(0, 3).map(f => f.file.name) };
+      const entry = { code: result.code, ownerToken: result.ownerToken, expiresAt: result.expiresAt, count: files.length, totalBytes: total, names: files.slice(0, 3).map(f => f.file.name), markdownOnly:files.every(f=>isMarkdownName(f.file.name)) };
       writeRecent([entry, ...readRecent().filter(r => r.code !== entry.code)]);
       files.forEach(f => f.previewUrl && URL.revokeObjectURL(f.previewUrl));
       setFiles([]); setNote(''); setPhase('pick');
@@ -266,12 +271,12 @@ function SendPanel({ onShowCode }) {
       onDrop={async e => { e.preventDefault(); setDragging(false); addItems(await filesFromDrop(e.dataTransfer)); }}>
       <span className="hsd-drop-icon" aria-hidden="true"><HashcodSendIcon /></span>
       <span className="hsd-drop-text">
-        <span className="hsd-drop-title">{files.length ? 'Agregar más' : 'Arrastra archivos o carpetas aquí'}</span>
-        {!files.length && <span className="hsd-drop-sub">Cualquier tipo de archivo: hasta {MAX_FILES} por paquete, 2 GB cada uno y 5 GB en total. También puedes pegarlos.</span>}
+        <span className="hsd-drop-title">{files.length ? 'Agregar más' : markdownOnly ? 'Arrastra documentos Markdown aquí' : 'Arrastra archivos o carpetas aquí'}</span>
+        {!files.length && <span className="hsd-drop-sub">{markdownOnly?'Solo archivos .md y .markdown.':'Cualquier tipo de archivo:'} Hasta {MAX_FILES} por paquete, 2 GB cada uno y 5 GB en total. También puedes pegarlos.</span>}
       </span>
       <span className="hsd-drop-buttons">
         <label className="htk-button hsd-pick">
-          <input type="file" multiple className="htk-sr-only" onChange={e => { addItems(filesFromInput(e.target.files)); e.target.value = ''; }} />
+          <input type="file" multiple accept={markdownOnly?".md,.markdown":undefined} className="htk-sr-only" onChange={e => { addItems(filesFromInput(e.target.files)); e.target.value = ''; }} />
           Elegir archivos
         </label>
         <label className="htk-button hsd-pick">
@@ -298,7 +303,7 @@ function SendPanel({ onShowCode }) {
         <span>{formatBytes(total)} de 5 GB<button type="button" className="hsd-link-btn" onClick={clearAll}>Quitar todo</button></span>
       </div>
       <label className="hsd-field"><span>Mensaje para quien recibe (opcional)</span>
-        <input type="text" value={note} maxLength={280} onChange={e => setNote(e.target.value)} placeholder="Por ejemplo: fotos del viaje" />
+        <input type="text" value={note} maxLength={280} onChange={e => setNote(e.target.value)} placeholder={markdownOnly?"Por ejemplo: documentación del proyecto":"Por ejemplo: fotos del viaje"} />
       </label>
     </>}
 
@@ -468,7 +473,7 @@ function ViewerButton({ file, onOpen }) {
   return null;
 }
 
-function ReceivePanel({ initialCode }) {
+function ReceivePanel({ initialCode, markdownOnly=false }) {
   const [code, setCode] = useState(cleanCode(initialCode));
   const [state, setState] = useState({ status: 'idle', error: '', pkg: null });
   const [preview, setPreview] = useState(null);
@@ -490,6 +495,7 @@ function ReceivePanel({ initialCode }) {
     if (!silent) setState(s => ({ ...s, status: 'loading', error: '' }));
     try {
       const data = await api(`${API}?action=open&code=${clean}`);
+      if(markdownOnly&&!markdownPackage(data.package)){shownCode.current='';setPreview(null);setViewer(null);setReadingNote(false);setState({status:'error',error:'Este paquete incluye archivos que no son Markdown. Ábrelo en Enviar archivos del Toolbook.',pkg:null});return;}
       if (shownCode.current !== data.package.code) { setPreview(null); setViewer(null); setReadingNote(false); setSeenNote(noteSeen(data.package.code)); }
       shownCode.current = data.package.code;
       setState({ status: 'ready', error: '', pkg: data.package });
@@ -499,7 +505,7 @@ function ReceivePanel({ initialCode }) {
       setPreview(null); setViewer(null); setReadingNote(false);
       setState({ status: 'error', error: e?.message || 'No se pudo abrir el paquete.', pkg: null });
     }
-  }, [code]);
+  }, [code,markdownOnly]);
 
   useEffect(() => { if (cleanCode(initialCode).length === CODE_LEN) open(initialCode); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -593,14 +599,15 @@ function ReceivePanel({ initialCode }) {
   </div>;
 }
 
-function RecentList({ onOpen }) {
+function RecentList({ onOpen, markdownOnly=false }) {
   const [items, setItems] = useState(readRecent);
   const now = useNow(60000);
   useEffect(() => { setItems(readRecent()); }, [now]);
-  if (!items.length) return null;
+  const visible=markdownOnly?items.filter(item=>item.markdownOnly===true):items;
+  if (!visible.length) return null;
   return <section className="hsd-recent" aria-labelledby="hsd-recent-title">
     <h3 id="hsd-recent-title">Tus envíos de las últimas 24 horas</h3>
-    <ul>{items.map(item => <li key={item.code}>
+    <ul>{visible.map(item => <li key={item.code}>
       <button type="button" className="hsd-recent-row" onClick={() => onOpen(item)}>
         <span className="hsd-recent-code">{item.code}</span>
         <span className="hsd-recent-names">{item.names?.join(', ')}{item.count > (item.names?.length || 0) ? ` y ${item.count - item.names.length} más` : ''}</span>
@@ -612,10 +619,11 @@ function RecentList({ onOpen }) {
 
 // ---- shell -----------------------------------------------------------------------------------------
 
-export default function HashcodSendTool({ onClose, initialCode = '' }) {
+export default function HashcodSendTool({ onClose, initialCode = '', markdownOnly=false, initialFile=null }) {
   const reduce = useReducedMotion();
   const [tab, setTab] = useState(initialCode ? 'receive' : 'send');
   const [sent, setSent] = useState(null);
+  const [prefill,setPrefill]=useState(initialFile);
   const tabs = useMemo(() => [['send', 'Enviar'], ['receive', 'Recibir']], []);
 
   useEffect(() => {
@@ -637,7 +645,7 @@ export default function HashcodSendTool({ onClose, initialCode = '' }) {
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}>
       <header className="htk-header">
         <div className="htk-title-group"><span className="htk-mark"><HashcodSendIcon /></span>
-          <div><h2 id="hsd-title">Enviar archivos</h2><p className="hsd-subtitle">De un dispositivo a otro, con un código.</p></div></div>
+          <div><h2 id="hsd-title">{markdownOnly?"Markdown Container":"Enviar archivos"}</h2><p className="hsd-subtitle">{markdownOnly?"Enviar y recibir Markdown entre dispositivos.":"De un dispositivo a otro, con un código."}</p></div></div>
         <button className="htk-icon-button" type="button" aria-label="Cerrar" onClick={onClose}>×</button>
       </header>
       <div className="hsd-tabs" role="tablist" aria-label="Modo" data-active={tab} onKeyDown={onTabKey}>
@@ -649,12 +657,12 @@ export default function HashcodSendTool({ onClose, initialCode = '' }) {
       <div className="htk-scroll hsd-scroll">
         <div role="tabpanel" id="hsd-panel-send" aria-labelledby="hsd-tab-send" hidden={tab !== 'send'}>
           {sent ? <SentCard entry={sent} onBack={() => setSent(null)} /> : <>
-            <SendPanel onShowCode={setSent} />
-            <RecentList onOpen={setSent} />
+            <SendPanel markdownOnly={markdownOnly} initialFile={prefill} onShowCode={entry=>{setPrefill(null);setSent(entry);}} />
+            <RecentList markdownOnly={markdownOnly} onOpen={entry=>{setPrefill(null);setSent(entry);}} />
           </>}
         </div>
         <div role="tabpanel" id="hsd-panel-receive" aria-labelledby="hsd-tab-receive" hidden={tab !== 'receive'}>
-          <ReceivePanel initialCode={initialCode} />
+          <ReceivePanel initialCode={initialCode} markdownOnly={markdownOnly} />
         </div>
       </div>
       <footer className="htk-footer"><span className="htk-muted">

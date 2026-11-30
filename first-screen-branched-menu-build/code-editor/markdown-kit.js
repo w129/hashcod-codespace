@@ -263,10 +263,10 @@ export function runMarkdown(view, name, arg) {
   else if (name === 'link') ok = link(view, false);
   else if (name === 'image') ok = link(view, true);
   else if (name === 'codeblock') ok = codeBlock(view, arg || '');
-  else if (name === 'python-block' || name === 'java-block') {
+  else if (name === 'python-block' || name === 'java-block' || name === 'c-block') {
     const {state}=view, pos=state.selection.main.to;
     if(inCode(state,pos))return false;
-    const lang=name==='java-block'?'java':'python';
+    const lang=name==='c-block'?'c':name==='java-block'?'java':'python';
     ok=block(view,'```'+lang+'\n\n```',4+lang.length);
   }
   else if (name === 'table') ok = table(view, arg);

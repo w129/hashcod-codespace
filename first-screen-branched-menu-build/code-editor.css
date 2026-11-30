@@ -488,3 +488,7 @@
 .hce-pdf-capture .hce-md table{display:table;table-layout:fixed;width:100%;max-width:100%;overflow:visible}.hce-pdf-capture .hce-md td,.hce-pdf-capture .hce-md th{white-space:normal;overflow-wrap:anywhere}
 .hce-pdf-capture .hce-md img{max-width:100%;max-height:1000px;object-fit:contain;height:auto}.hce-pdf-capture [hidden]{display:none!important}
 .hce-md-btn[data-md="export-pdf"]:disabled{opacity:.5;cursor:wait}
+
+/* PNG is one continuous document preview; restore the preview padding. */
+.hce-png-capture>.hce-md{padding:14px 18px 28px}
+.hce-md-btn[data-md="export-png"]:disabled{opacity:.5;cursor:wait}

@@ -161,6 +161,27 @@ const shots = process.env.EDITOR_SHOTS;
     } finally { await standalone.close(); }
     await clear();
 
+    // JSON exports source and logical blocks, rather than the rendered preview.
+    await clear();
+    await editor.focus();
+    const jsonSource='# Documento JSON\n\n~~~python\nh = 2\n~~~\n\n- [x] Tarea\n\n~~~hashcod-trace\n{"id":"json-test","icon":"terminal","color":"red","language":"python","open":false}\nTrace\nDetalle\n---code---\nh = 2\n~~~';
+    await page.keyboard.insertText(jsonSource);
+    const [jsonDownload]=await Promise.all([page.waitForEvent('download',{timeout:60000}),md('export-json').click()]);
+    assert.equal(jsonDownload.suggestedFilename(),'notas.json');
+    const data=JSON.parse(fs.readFileSync(await jsonDownload.path(),'utf8'));
+    assert.equal(data.source,jsonSource);
+    assert.equal(data.version,1);
+    assert.equal(data.format,'markdown');
+    assert.equal(data.blocks.find(b=>b.type==='heading').text,'Documento JSON');
+    assert.equal(data.blocks.find(b=>b.type==='code').language,'python');
+    assert.equal(data.blocks.find(b=>b.type==='code').text,'h = 2');
+    assert.equal(data.blocks.find(b=>b.type==='list').items[0].checked,true);
+    const jsonTrace=data.blocks.find(b=>b.type==='trace');
+    assert.equal(jsonTrace.color,'red');
+    assert.equal(jsonTrace.open,false);
+    assert.equal(jsonTrace.code,'h = 2');
+    await clear();
+
     // 2) Negrita y resaltado: sobre la selección, se ponen y se quitan; el botón se enciende donde está el formato.
     await editor.focus(); await typeIn('hola mundo');
     for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowLeft');

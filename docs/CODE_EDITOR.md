@@ -9,16 +9,12 @@ del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el c�
   paréntesis, plegado, varios cursores (Alt+clic), selección en bloque, sangría con Tab (Esc y luego Tab sale del editor).
 - **Buscar y reemplazar** con Ctrl+F (en español), ir a una línea con Ctrl+Alt+G.
 - **Resaltar líneas**: clic en el número de línea (como las líneas «highlighted» del CodeBlock); siguen a su texto al editar.
-- **Lenguaje**: abajo, en la barra de estado, se toca el lenguaje y sube una barra con los 58 lenguajes de Hashcod Command (más YAML,
-  XML y Texto), con los mismos iconos de sus bloques: los 6 principales en SVG, los demás en PNG de Icons8 y los modernos con su
-  insignia de dos letras. Tiene buscador, el actual marcado, flechas, Enter y Esc. Elegir uno cambia la extensión del archivo
-  (`code-editor/languages.js` toma la lista de `center-empty-state-build/hatch-extra-languages-data.js`, la misma de los bloques;
-  `code-editor/LanguagePicker.jsx`). Los que no tienen gramática propia en CodeMirror usan la más parecida o se ven como texto.
+- **HFM**: el SVG original de Hashcod Flavored Markdown identifica el editor al inicio de la barra superior y en la barra de estado. El indicador es fijo y no abre un selector. La extensión del archivo sigue determinando automáticamente su gramática; los bloques de código Python, Java y C en Markdown se conservan.
 - **Archivos**: pestañas (hasta 12), archivo nuevo, abrir archivos de tu equipo (texto, hasta 1 MB), renombrar con clic en el
-  nombre (la extensión decide el lenguaje) o elegir el lenguaje en la barra de estado, cerrar con «Deshacer».
+  nombre (la extensión decide el lenguaje), cerrar con «Deshacer».
 - **Descargar** el archivo y **copiar** su texto exacto. **Vista amplia** (el mismo editor, con su historial) y Esc para volver.
 - **Guardado automático** en este navegador (`localStorage`), Ctrl+S lo confirma. Barra de estado: línea, columna, selección,
-  cursores, lenguaje, líneas y estado del guardado.
+  cursores, identidad HFM, líneas y estado del guardado.
 
 ## Barra de herramientas (arriba)
 

@@ -11,8 +11,8 @@ import {
   Moon02Icon, Sun03Icon, ZoomInAreaIcon, ZoomOutAreaIcon, TerminalIcon, FileZipIcon, CommandIcon, Share08Icon, Delete02Icon,
   Folder01Icon, FolderAddIcon, FileAddIcon, TextBoldIcon, HighlighterIcon, Table01Icon, ListViewIcon,
 } from '@hugeicons/core-free-icons';
-import { LANGUAGE_BY_ID, languageOf, modeOf } from './code-editor/languages';
-import LanguagePicker from './code-editor/LanguagePicker';
+import { languageOf, modeOf } from './code-editor/languages';
+import HfmIcon from './code-editor/HfmIcon';
 import GitHubPanel, { GitHubMark } from './code-editor/GitHubPanel';
 import CommandPalette from './code-editor/CommandPalette';
 import FileTree, { buildTree, FileBadge, FolderIcon } from './code-editor/FileTree';
@@ -304,13 +304,7 @@ export default function CodeEditor() {
     const dir = file.name.slice(0, file.name.lastIndexOf('/') + 1);
     rename(leaf, dir);
   };
-  // Elegir un lenguaje cambia la extensión del archivo (es lo que decide el lenguaje, también al recargar o descargar).
-  const changeLang = id => {
-    const next = LANGUAGE_BY_ID[id]; if (!next) return;
-    const slash = file.name.lastIndexOf('/'), dir = file.name.slice(0, slash + 1), base = file.name.slice(slash + 1);
-    const stem = /^dockerfile$/i.test(base) ? 'main' : (base.includes('.') ? base.slice(0, base.lastIndexOf('.')) : base) || 'archivo';
-    rename(next.id === 'dockerfile' ? `${dir}Dockerfile` : `${dir}${stem}.${next.ext}`);
-  };
+
   const chooseSyncFolder=async()=>{
     if(!syncSupported||!syncReadyRef.current||syncLock.current||diskPending.current.size)return;
     syncLock.current=true;setSyncBusy(true);
@@ -500,7 +494,7 @@ export default function CodeEditor() {
   const docNow = () => editor.current?.getDoc() ?? file.doc;
   const needCore = async () => { if (!editor.current) start(); return loadCore(); };
   const runCode = async () => {
-    if (lang.id !== 'javascript') { setToast({ text: 'Ejecutar funciona con JavaScript (.js): elige JavaScript abajo, en el lenguaje.' }); return; }
+    if (lang.id !== 'javascript') { setToast({ text: 'Ejecutar funciona con JavaScript (.js): abre o renombra un archivo con extensión .js.' }); return; }
     if (runState?.status === 'running') return;
     setConsoleOpen(true); setConsoleLines([]); setRunState({ status: 'running' });
     const core = await needCore();
@@ -519,7 +513,7 @@ export default function CodeEditor() {
     finally { setFormatting(false); }
   };
   const togglePreview = () => {
-    if (!mdPreview && lang.id !== 'markdown') { setToast({ text: 'La vista previa es para Markdown (.md): elige Markdown abajo, en el lenguaje.' }); return; }
+    if (!mdPreview && lang.id !== 'markdown') { setToast({ text: 'La vista previa es para Markdown (.md): abre o renombra un archivo con extensión .md.' }); return; }
     setMdPreview(v => !v);
   };
   React.useEffect(() => {
@@ -603,6 +597,8 @@ export default function CodeEditor() {
   // La barra se pinta en la tarjeta y en la vista amplia: cada una con su botón (+), para que el menú se abra debajo del que se tocó.
   const syncProps={folder:syncFolder,ready:syncReady,busy:syncBusy||Object.values(diskSaves).some(s=>s.busy),persistent:syncPersistent,supported:syncSupported,dark:prefs.dark,onChoose:chooseSyncFolder,onUnlink:unlinkSyncFolder};
   const toolbarFor = wide => <div className="hce-toolbar" role="toolbar" aria-label="Herramientas del editor" onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'p') { e.preventDefault(); setPanel('palette'); } }}>
+    <span className="hce-hfm-brand" title="Hashcod Flavored Markdown (HFM)" role="img" aria-label="Hashcod Flavored Markdown (HFM)"><HfmIcon/></span>
+    {sep('hfm-brand')}
     <button ref={wide ? createBtnWide : createBtn} type="button" className="hce-tool hce-tool--create" data-tool="create" aria-label="Crear" title="Crear: archivo, carpeta, plantillas…"
       aria-haspopup="menu" aria-expanded={createOpen && wide === expanded} onClick={() => setCreateOpen(v => !v)}>
       <Icon icon={PlusSignIcon} size={15} /><span className="hce-tool-label">Crear</span>
@@ -717,7 +713,7 @@ export default function CodeEditor() {
   </div>;
   const footer = <div className="hce-status" aria-live="polite">
     <span>Ln {cursor.line}, Col {cursor.col}{cursor.sel ? ` · ${cursor.sel} sel.` : ''}{cursor.cursors > 1 ? ` · ${cursor.cursors} cursores` : ''}</span>
-    <LanguagePicker value={lang} onChange={changeLang} />
+    <span className="hce-hfm-status" title="Hashcod Flavored Markdown (HFM)" aria-label="Hashcod Flavored Markdown (HFM)"><HfmIcon/><span>HFM</span></span>
     <span className="hce-status-lines">{status === 'ready' ? cursor.lines : lines.length} líneas</span>
     <span className={`hce-saved is-${saved}`}>{saved === 'saved' ? 'Guardado' : saved === 'pending' ? 'Guardando…' : 'Sin espacio'}</span>
   </div>;

@@ -509,3 +509,11 @@
 .hce-md-btn[data-md="export-html"]:disabled{opacity:.5;cursor:wait}
 
 .hce-md-btn[data-md="export-json"]:disabled{opacity:.5;cursor:wait}
+
+/* Fixed HFM identity, shared by compact and expanded editor. */
+.hce-hfm-brand{display:inline-flex;flex:none;align-items:center;justify-content:center;width:48px;height:28px;margin:0 2px 0 1px;color:#18181b;user-select:none}
+.hce-hfm-brand svg{display:block;width:43px;height:16px;flex:none}
+.hce-hfm-status{display:inline-flex;flex:none;align-items:center;gap:5px;white-space:nowrap;color:#52525b;font:500 10.5px/1 Inter,ui-sans-serif,-apple-system,"Segoe UI",sans-serif;user-select:none}
+.hce-hfm-status svg{display:block;width:28px;height:11px;flex:none}
+.hce-block.is-dark .hce-hfm-brand{color:#f4f4f5}.hce-block.is-dark .hce-hfm-status{color:#a1a1aa}
+@media(max-width:480px){.hce-hfm-brand{width:39px}.hce-hfm-brand svg{width:35px;height:14px}}

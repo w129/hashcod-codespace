@@ -70,3 +70,7 @@ code. Same Toolbook access rules as every other tool (Pro, free month or invited
 - `php tests/test_hashcod_send.php` — codes, limits, folder paths, chunk rules (alignment, ahead-of-offset
   refusal with resume point, idempotent re-send, exact remainder), multi-part reads and ranges, viewers,
   expiry and delete. Passes with any php.ini upload limit.
+
+## Markdown Container (editor)
+
+El icono suministrado por el propietario, situado inmediatamente después del cohete en la barra Markdown, abre el mismo `HashcodSendTool` en modo Markdown. Precarga una instantánea UTF-8 del documento activo (incluye Trace y cambios no guardados); no se sube hasta pulsar «Enviar y obtener código». Los selectores, arrastre y pegado aceptan solo extensiones `.md` y `.markdown`. Recibir valida que todos los archivos del paquete tengan una de esas extensiones; los paquetes mixtos siguen disponibles en Enviar archivos del Toolbook. La restricción de extensión es de interfaz, no una nueva política de seguridad del servidor. El backend, límites, códigos, enlaces, QR, notas, caducidad, acceso Toolbook y registro RaaS `5-2` son los existentes. El receptor puede ver el código y descargar los archivos originales. Prueba de integración del modelo: `node tests/e2e/test_editor_markdown_send.cjs`.

@@ -28,7 +28,7 @@ import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261129-markdown-trace3';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261129-document-tokens1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -154,6 +154,19 @@ export default function CodeEditor() {
   filesRef.current = files; activeRef.current = active;
   const file = files.find(f => f.id === active) || files[0];
   const lang = languageOf(file.name);
+  const [tokenResult,setTokenResult] = React.useState(null);
+  React.useEffect(()=>{
+    if(lang.id!=='markdown'||!file.doc||status!=='ready')return undefined;
+    let live=true;
+    const timer=setTimeout(()=>{
+      loadCore().then(core=>core.tools.countDocumentTokens(file.doc)).then(count=>{
+        if(live)setTokenResult({id:file.id,doc:file.doc,count});
+      }).catch(()=>{if(live)setTokenResult({id:file.id,doc:file.doc,error:true});});
+    },120);
+    return()=>{live=false;clearTimeout(timer);};
+  },[file.id,file.doc,lang.id,status]);
+  const tokenCount = !file.doc ? 0 : tokenResult?.id===file.id&&tokenResult.doc===file.doc ? tokenResult.count : undefined;
+  const tokenError = Boolean(file.doc&&(status==='error'||(tokenResult?.id===file.id&&tokenResult.doc===file.doc&&tokenResult.error)));
 
   // El nodo del editor es uno solo: se mueve entre la tarjeta y la vista amplia sin perder el deshacer ni el cursor.
   if (!host.current && typeof document !== 'undefined') { host.current = document.createElement('div'); host.current.className = 'hce-host'; }
@@ -648,7 +661,7 @@ export default function CodeEditor() {
     </div>
   </div>;
   const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
-  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} doc={file.doc} />;
+  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} tokenCount={tokenCount} tokenError={tokenError} />;
   const header = <div className="hce-header">
     <div className="hce-title">
       <Icon icon={FileCodeIcon} />

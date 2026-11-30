@@ -366,10 +366,23 @@
 }
 
 /* ── Barra de Markdown (debajo de las pestañas, solo en archivos .md) ──────────────────────────────────────────────────────────── */
-.hce-mdbar { display: flex; align-items: center; gap: 1px; min-height: 34px; padding: 3px 6px; overflow-x: auto; border-bottom: 1px solid var(--hce-line); background: var(--hce-surface);
-  scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent);
+.hce-mdbar { display: flex; flex: none; flex-wrap: nowrap; align-items: center; gap: 1px; min-width: 0; min-height: 34px; max-width: 100%; box-sizing: border-box; padding: 3px 6px; overflow-x: auto; overflow-y: hidden; border-bottom: 1px solid var(--hce-line); background: var(--hce-surface);
+  --hce-md-scroll-track: #f4f4f5; --hce-md-scroll-thumb: #a1a1aa; --hce-md-scroll-hover: #71717a;
+  scrollbar-width: thin; scrollbar-color: var(--hce-md-scroll-thumb) var(--hce-md-scroll-track);
   animation: hce-create-down .16s cubic-bezier(.2, .8, .2, 1); }
-.hce-mdbar::-webkit-scrollbar { display: none; }
+.hce-mdbar > * { flex-shrink: 0; }
+.hce-mdbar > .hce-toolbar-spacer { flex: 1 0 8px; }
+.hce-block.is-dark .hce-mdbar { --hce-md-scroll-track: #1f1f23; --hce-md-scroll-thumb: #52525b; --hce-md-scroll-hover: #a1a1aa; }
+/* Chromium and Safari: a precise 5px scrollbar; Firefox uses the native thin size. */
+@supports selector(::-webkit-scrollbar) {
+  .hce-mdbar { scrollbar-width: auto; scrollbar-color: auto; }
+  .hce-mdbar::-webkit-scrollbar { height: 5px; }
+  .hce-mdbar::-webkit-scrollbar-track { background: var(--hce-md-scroll-track); border-radius: 999px; margin-inline: 6px; }
+  .hce-mdbar::-webkit-scrollbar-thumb { background: var(--hce-md-scroll-thumb); border-radius: 999px; }
+  .hce-mdbar::-webkit-scrollbar-thumb:hover { background: var(--hce-md-scroll-hover); }
+}
+.hce-mdbar:focus-visible { outline: 1px solid var(--hce-md-scroll-thumb); outline-offset: -1px; }
+@media (forced-colors: active) { .hce-mdbar { scrollbar-color: auto; } .hce-mdbar::-webkit-scrollbar-thumb { background: ButtonText; } .hce-mdbar::-webkit-scrollbar-track { background: Canvas; } }
 .hce-md-btn { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 4px; min-width: 26px; height: 26px; padding: 0 5px;
   border: 1px solid transparent; border-radius: 6px; background: none; color: #52525b; font: 500 11.5px/1 Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
   white-space: nowrap; cursor: pointer; transition: background-color .12s ease, color .12s ease, border-color .12s ease; }

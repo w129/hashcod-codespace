@@ -394,3 +394,6 @@ THE SOFTWARE.
   identify the GitHub integration (`code-editor/GitHubPanel.jsx`).
 - Language icons of the language picker are the platform's own Hashcod Command icons (`code-editor/language-icons.jsx`) and the same
   Icons8 PNG links used by its blocks.
+
+## Document token counter
+- **gpt-tokenizer** 3.4.0 (MIT; Bazyli Brzoska), https://github.com/niieani/gpt-tokenizer — local BPE document token count using `o200k_base`; bundled as a lazy-loaded editor chunk. See package LICENSE for terms.

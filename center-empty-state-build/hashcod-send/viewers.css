@@ -97,3 +97,9 @@
   .hsv-spinner { animation-duration: 2.4s; }
   .hsv-btn, .hsv-icon { transition: none; }
 }
+
+/* Markdown Container uses the editor's own typography, Trace styles and theme variables. */
+.hsv-body>.hsv-markdown.hce-block{flex:1;min-height:0;width:100%;height:auto;border:0;border-radius:0;background:var(--hce-editor-bg)}
+.hsv-markdown>.hce-md{flex:1;min-height:0;height:auto;width:100%;padding:24px clamp(16px,4vw,48px) 36px;overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+.hsv-markdown .hmt-icon{cursor:default}.hsv-markdown .hmt-icon:hover{background:none}.hsv-markdown [hidden]{display:none!important}.hsv-markdown .hce-md-task{cursor:default}.hsv-markdown .hce-md img{height:auto}.hsv-markdown .hce-md table{max-width:100%}
+@media(max-width:480px){.hsv-markdown>.hce-md{padding:14px 12px 24px}.hsv-actions .hsv-btn{padding:0 7px;font-size:11px}}

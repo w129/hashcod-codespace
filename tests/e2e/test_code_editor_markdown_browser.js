@@ -67,6 +67,15 @@ const shots = process.env.EDITOR_SHOTS;
     assert.ok(tabsBox.y + tabsBox.height <= barBox.y + 1 && barBox.y + barBox.height <= headBox.y + 1, 'debajo de la tablilla de pestañas');
     assert.equal(await md('heading').textContent(), 'Párrafo');
 
+    // Dedicated Python block: source, cursor and undo.
+    await md('python-block').click();
+    assert.equal(await doc(), '```python\n\n```');
+    await page.keyboard.insertText('print("hola")');
+    assert.equal(await doc(), '```python\nprint("hola")\n```');
+    await md('python-block').click();
+    assert.equal(await doc(), '```python\nprint("hola")\n```');
+    await clear();
+
     // 2) Negrita y resaltado: sobre la selección, se ponen y se quitan; el botón se enciende donde está el formato.
     await editor.focus(); await typeIn('hola mundo');
     for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowLeft');

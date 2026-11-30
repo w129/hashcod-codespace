@@ -28,7 +28,7 @@ import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261130-markdown-html1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261130-markdown-json1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -390,9 +390,9 @@ export default function CodeEditor() {
     exportInFlight.current=true;setExportingFormat(format);
     try{
       const core=await loadCore();
-      const result=await (format==='html'?core.tools.exportMarkdownHtml(snapshot):format==='png'?core.tools.exportMarkdownPng(snapshot):core.tools.exportMarkdownPdf(snapshot));
+      const result=await (format==='json'?core.tools.exportMarkdownJson(snapshot):format==='html'?core.tools.exportMarkdownHtml(snapshot):format==='png'?core.tools.exportMarkdownPng(snapshot):core.tools.exportMarkdownPdf(snapshot));
       download(result.blob,result.filename);
-      setToast({text:format==='html'?'HTML preparado: '+result.filename:format==='png'?'PNG preparado: '+result.filename+' · '+result.width+' × '+result.height+' px':'PDF preparado: '+result.filename+' · '+result.pages+' pág.'});
+      setToast({text:format==='json'?'JSON preparado: '+result.filename:format==='html'?'HTML preparado: '+result.filename:format==='png'?'PNG preparado: '+result.filename+' · '+result.width+' × '+result.height+' px':'PDF preparado: '+result.filename+' · '+result.pages+' pág.'});
     }catch(error){setToast({text:error?.message||'No se pudo generar el '+format.toUpperCase()+'.'});}
     finally{exportInFlight.current=false;setExportingFormat(null);}
   };
@@ -682,7 +682,7 @@ export default function CodeEditor() {
     </div>
   </div>;
   const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
-  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
+  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
   const tokenLabel = tokenError ? 'Tokens no disponibles' : tokenCount === undefined ? 'Calculando tokens…' : `${tokenCount.toLocaleString('es-DO')} ${tokenCount === 1 ? 'token' : 'tokens'}`;
   const header = <div className="hce-header">
     <div className="hce-title">

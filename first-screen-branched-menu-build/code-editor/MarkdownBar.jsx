@@ -17,6 +17,7 @@ import MarkdownPythonIcon from './MarkdownPythonIcon';
 import MarkdownJavaIcon from './MarkdownJavaIcon';
 import MarkdownCIcon from './MarkdownCIcon';
 import MarkdownPDFIcon from './MarkdownPDFIcon';
+import MarkdownPNGIcon from './MarkdownPNGIcon';
 import { TraceIcon } from './MarkdownTracePicker';
 
 const Icon = ({ icon, size = 15 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
@@ -66,7 +67,7 @@ function TableGrid({ onPick }) {
 
 export function TokenizeRocketIcon(){return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14c-1 1-2 3-2 7 4 0 6-1 7-2m0-6L6 10l3-4h5m-1 13 3 3 4-3v-5M9 13c2-5 6-10 13-11 0 7-5 12-10 14Z"/><circle cx="16" cy="8" r="2"/></svg>;}
 
-export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, tokenCount, tokenError, onTrace, wrap, copied, onWrap, syncProps, onCopy, onTokenize, tokenizing, onSendMarkdown, onExportPdf, exportingPdf }) {
+export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, tokenCount, tokenError, onTrace, wrap, copied, onWrap, syncProps, onCopy, onTokenize, tokenizing, onSendMarkdown, onExportPdf, exportingPdf, onExportPng, exportingPng }) {
   const f = formats || {};
   const [open, setOpen] = React.useState(null); // null | 'heading' | 'table' | 'alert' | 'rules'
   const refs = { heading: React.useRef(null), table: React.useRef(null), alert: React.useRef(null), rules: React.useRef(null) };
@@ -117,7 +118,8 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, toke
     {btn('python-block', <MarkdownPythonIcon />, 'Insertar bloque Python')}
     {btn('java-block', <MarkdownJavaIcon />, 'Insertar bloque Java')}
     {btn('c-block', <MarkdownCIcon />, 'Insertar bloque C')}
-    <button type="button" className="hce-md-btn" data-md="export-pdf" aria-label="Descargar visualización en PDF" title={exportingPdf?'Generando PDF…':'Descargar visualización en PDF'} disabled={exportingPdf} aria-busy={Boolean(exportingPdf)} onMouseDown={keep} onClick={onExportPdf}><MarkdownPDFIcon /></button>
+    <button type="button" className="hce-md-btn" data-md="export-pdf" aria-label="Descargar visualización en PDF" title={exportingPdf?'Generando PDF…':'Descargar visualización en PDF'} disabled={exportingPdf||exportingPng} aria-busy={Boolean(exportingPdf)} onMouseDown={keep} onClick={onExportPdf}><MarkdownPDFIcon /></button>
+    <button type="button" className="hce-md-btn" data-md="export-png" aria-label="Descargar visualización en PNG" title={exportingPng?'Generando PNG…':'Descargar visualización en PNG'} disabled={exportingPdf||exportingPng} aria-busy={Boolean(exportingPng)} onMouseDown={keep} onClick={onExportPng}><MarkdownPNGIcon /></button>
     <span className="hce-toolbar-spacer" />
     <span className="hce-md-stats" title="Tokens del documento completo (o200k_base), calculados localmente" aria-label={tokenLabel}>{tokenLabel}</span>
 

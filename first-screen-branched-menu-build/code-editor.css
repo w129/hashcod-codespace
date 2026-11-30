@@ -507,3 +507,5 @@
 .hce-md-btn[data-md="export-png"]:disabled{opacity:.5;cursor:wait}
 
 .hce-md-btn[data-md="export-html"]:disabled{opacity:.5;cursor:wait}
+
+.hce-md-btn[data-md="export-json"]:disabled{opacity:.5;cursor:wait}

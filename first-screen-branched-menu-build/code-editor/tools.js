@@ -76,7 +76,7 @@ const ALERTS = { NOTE: 'Nota', TIP: 'Consejo', IMPORTANT: 'Importante', WARNING:
  * Markdown → HTML saneado (sin scripts, sin manejadores, enlaces externos en pestaña nueva). Además, como en GitHub: anclas en los
  * títulos (las del índice que inserta el editor), avisos «> [!NOTE]» y casillas de tarea (data-task = su orden en el documento).
  */
-export async function renderMarkdown(md) {
+export async function renderMarkdown(md, {readOnly=false} = {}) {
   const [md2, { default: DOMPurify }, { slugger }] = await Promise.all([parser(), import('dompurify'), import('./md-slug.js')]);
   // Cabecera YAML («---» al principio, como en las skills y en muchos README): GitHub la muestra como tabla, no como título.
   const fm = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/.exec(md);
@@ -92,6 +92,10 @@ export async function renderMarkdown(md) {
     if (a.getAttribute('href').startsWith('#')) return;
     a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
   });
+  if(readOnly){
+    // Strip user-supplied control markers before trusted Trace controls are constructed.
+    box.querySelectorAll('[data-trace-action],[data-trace-id],[data-trace-block]').forEach(node=>{for(const attr of ['data-trace-action','data-trace-id','data-trace-block'])node.removeAttribute(attr);});
+  }
   if (fm) box.prepend(frontMatter(fm[1]));
   const slug = slugger();
   box.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => { h.id = `hce-md-${slug(h.textContent)}`; });
@@ -112,11 +116,12 @@ export async function renderMarkdown(md) {
     const cb = document.createElement('input');
     cb.type = 'checkbox'; cb.className = 'hce-md-task'; cb.dataset.task = String(i); cb.checked = s.hasAttribute('data-checked');
     if (cb.checked) cb.setAttribute('checked', ''); // el atributo: el HTML se pasa como texto y la propiedad sola se perdería
+    if(readOnly)cb.disabled=true;
     cb.setAttribute('aria-label', cb.checked ? 'Tarea hecha: desmarcar' : 'Tarea pendiente: marcar');
     s.closest('li')?.classList.add('hce-md-task-item');
     s.replaceWith(cb);
   });
-  renderTraceBlocks(box, md2, (html, options) => DOMPurify.sanitize(html, options));
+  renderTraceBlocks(box, md2, (html, options) => DOMPurify.sanitize(html, options), {readOnly});
   return box.innerHTML;
 }
 

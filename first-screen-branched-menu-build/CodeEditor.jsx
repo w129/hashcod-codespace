@@ -28,7 +28,7 @@ import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261130-markdown-c1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261130-code-language-headers1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;

@@ -28,7 +28,7 @@ import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261130-code-language-headers1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261130-markdown-pdf1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -121,6 +121,8 @@ export default function CodeEditor() {
   const [status, setStatus] = React.useState('idle'); // idle | loading | ready | error
   const [cursor, setCursor] = React.useState({ line: 1, col: 1, sel: 0, lines: 1, cursors: 1 });
   const [copied, setCopied] = React.useState(false);
+  const [exportingPdf,setExportingPdf]=React.useState(false);
+  const pdfInFlight=React.useRef(false);
   const [tokenizing,setTokenizing]=React.useState(false);
   const tokenizingRef=React.useRef(false);
   const [diskSaves, setDiskSaves] = React.useState({});
@@ -378,6 +380,21 @@ export default function CodeEditor() {
     window.dispatchEvent(new CustomEvent('hashcod:send-open',{detail}));
     if(!detail.accepted){setToast({text:detail.reason||'Enviar Markdown requiere acceso a Toolbook.'});return;}
     setExpanded(false);
+  };
+  const exportPdf = async () => {
+    if(pdfInFlight.current)return;
+    const current=filesRef.current.find(f=>f.id===activeRef.current);
+    if(!current||!(/\.(md|markdown)$/i.test(current.name)))return;
+    if(current.trace?.length){setToast({text:'Convierte primero los bloques Trace antiguos a Markdown.'});return;}
+    const snapshot={doc:editor.current?.getDoc()??current.doc,name:baseName(current.name),dark:prefs.dark};
+    pdfInFlight.current=true;setExportingPdf(true);
+    try{
+      const core=await loadCore();
+      const result=await core.tools.exportMarkdownPdf(snapshot);
+      download(result.blob,result.filename);
+      setToast({text:'PDF preparado: '+result.filename+' · '+result.pages+' pág.'});
+    }catch(error){setToast({text:error?.message||'No se pudo generar el PDF.'});}
+    finally{pdfInFlight.current=false;setExportingPdf(false);}
   };
   const openLocal = async e => {
     const list = [...(e.target.files || [])]; e.target.value = '';
@@ -665,7 +682,7 @@ export default function CodeEditor() {
     </div>
   </div>;
   const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
-  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} tokenCount={tokenCount} tokenError={tokenError} />;
+  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onExportPdf={exportPdf} exportingPdf={exportingPdf} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} tokenCount={tokenCount} tokenError={tokenError} />;
   const header = <div className="hce-header">
     <div className="hce-title">
       <Icon icon={FileCodeIcon} />

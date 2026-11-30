@@ -479,3 +479,12 @@
 .hce-md .hce-language-block>pre{margin:0;border:0;border-radius:0;background:transparent;overflow:auto;min-width:0}
 .hce-md .hmt-body>.hce-language-block{margin:0;border-radius:11px}
 @media(max-width:480px){.hce-md .hce-language-head{padding:5px 10px}}
+
+/* Off-screen full-document layout for local PDF generation; never clips the editor viewport. */
+.hce-block.hce-pdf-capture{position:fixed!important;left:-10000px!important;top:0!important;width:704px!important;min-width:704px!important;max-width:704px!important;height:auto!important;max-height:none!important;overflow:visible!important;border:0!important;border-radius:0!important;box-shadow:none!important;pointer-events:none;background:var(--hce-editor-bg);box-sizing:border-box}
+.hce-pdf-capture>.hce-md{display:flow-root;box-sizing:border-box;width:704px;height:auto;max-height:none;min-height:0;padding:0;overflow:visible;overflow-wrap:anywhere;background:var(--hce-editor-bg)}
+.hce-pdf-capture .hce-md pre,.hce-pdf-capture .hmt-code{max-height:none;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
+.hce-pdf-capture .hmt-code code{width:auto;min-width:0}.hce-pdf-capture .hmt-line{white-space:pre-wrap;overflow-wrap:anywhere}
+.hce-pdf-capture .hce-md table{display:table;table-layout:fixed;width:100%;max-width:100%;overflow:visible}.hce-pdf-capture .hce-md td,.hce-pdf-capture .hce-md th{white-space:normal;overflow-wrap:anywhere}
+.hce-pdf-capture .hce-md img{max-width:100%;max-height:1000px;object-fit:contain;height:auto}.hce-pdf-capture [hidden]{display:none!important}
+.hce-md-btn[data-md="export-pdf"]:disabled{opacity:.5;cursor:wait}

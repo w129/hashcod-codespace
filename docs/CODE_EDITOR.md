@@ -49,7 +49,7 @@ del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el c�
 | **Índice** | Inserta la lista de títulos con enlaces; en la vista previa bajan al título. |
 | **Controles** | Controles de escritura, cada uno con su interruptor (se recuerdan): `"` → ñ (Ñ con Bloq Mayús o en palabras en mayúsculas), `--` → —, `...` → …, `<<`/`>>` → «», `(c)`/`(r)`/`(tm)` → ©®™ y ¿/¡ al cerrar la pregunta. Nunca actúan dentro del código ni de un enlace, y Ctrl+Z justo después devuelve lo tecleado. |
 
-A la derecha, las palabras y los minutos de lectura (sin contar el código). En la vista previa las casillas de tarea se pueden marcar
+A la derecha, el número de tokens BPE del documento activo completo (`o200k_base`), incluido código, sintaxis Markdown y Trace. Se calcula localmente, sin enviar el texto a un proveedor de IA. El contador se actualiza al editar y muestra cero en documentos vacíos. Prueba: `node first-screen-branched-menu-build/code-editor/document-tokens.test.mjs`. En la vista previa las casillas de tarea se pueden marcar
 y cambian el texto de verdad. Todo esto vive en el núcleo (`code-editor/markdown-kit.js`); la barra es `code-editor/MarkdownBar.jsx`.
 
 Las herramientas pesadas (Prettier, marked, DOMPurify) viven en el núcleo diferido y cada una se descarga solo al usarla.

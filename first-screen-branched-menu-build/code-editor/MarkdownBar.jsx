@@ -15,6 +15,7 @@ import FolderSyncButton from './FolderSyncButton';
 import MarkdownContainerIcon from './MarkdownContainerIcon';
 import MarkdownPythonIcon from './MarkdownPythonIcon';
 import MarkdownJavaIcon from './MarkdownJavaIcon';
+import MarkdownCIcon from './MarkdownCIcon';
 import { TraceIcon } from './MarkdownTracePicker';
 
 const Icon = ({ icon, size = 15 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
@@ -114,6 +115,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, toke
     <button type="button" className="hce-md-btn" data-md="send-markdown" aria-label="Enviar Markdown" title="Enviar y recibir Markdown entre dispositivos" onMouseDown={keep} onClick={onSendMarkdown}><MarkdownContainerIcon /></button>
     {btn('python-block', <MarkdownPythonIcon />, 'Insertar bloque Python')}
     {btn('java-block', <MarkdownJavaIcon />, 'Insertar bloque Java')}
+    {btn('c-block', <MarkdownCIcon />, 'Insertar bloque C')}
     <span className="hce-toolbar-spacer" />
     <span className="hce-md-stats" title="Tokens del documento completo (o200k_base), calculados localmente" aria-label={tokenLabel}>{tokenLabel}</span>
 

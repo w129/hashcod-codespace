@@ -95,6 +95,19 @@ const shots = process.env.EDITOR_SHOTS;
     });
     assert.deepEqual(languageHeaders,{labels:['Código Python','Código Java','Código C'],icons:3,code:['h = 2','h = 2','h = 2','h = 2']});
 
+    // PNG download is the whole rendered document, not a screenshot of the viewport.
+    await clear();
+    await editor.focus();
+    await page.keyboard.insertText('# Documento PNG\n\n~~~python\nh = 2\n~~~\n\n'+Array.from({length:60},(_,i)=>'Párrafo '+(i+1)).join('\n\n'));
+    const [pngDownload]=await Promise.all([page.waitForEvent('download',{timeout:60000}),md('export-png').click()]);
+    assert.equal(pngDownload.suggestedFilename(),'notas.png');
+    const pngBytes=fs.readFileSync(await pngDownload.path());
+    assert.equal(pngBytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+    assert.equal(pngBytes.readUInt32BE(16),1408);
+    assert.ok(pngBytes.readUInt32BE(20)>1800,'must include content beyond viewport');
+    assert.equal(await page.locator('.hce-png-capture').count(),0);
+    await clear();
+
     // 2) Negrita y resaltado: sobre la selección, se ponen y se quitan; el botón se enciende donde está el formato.
     await editor.focus(); await typeIn('hola mundo');
     for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowLeft');

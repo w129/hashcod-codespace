@@ -492,3 +492,5 @@
 /* PNG is one continuous document preview; restore the preview padding. */
 .hce-png-capture>.hce-md{padding:14px 18px 28px}
 .hce-md-btn[data-md="export-png"]:disabled{opacity:.5;cursor:wait}
+
+.hce-md-btn[data-md="export-html"]:disabled{opacity:.5;cursor:wait}

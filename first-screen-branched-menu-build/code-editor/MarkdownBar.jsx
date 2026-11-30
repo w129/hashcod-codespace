@@ -85,7 +85,17 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTr
   const sep = k => <span key={k} className="hce-tool-sep" aria-hidden="true" />;
   const headingLabel = f.heading ? `Título ${f.heading}` : 'Párrafo';
 
-  return <div className="hce-mdbar" role="toolbar" aria-label="Formato de Markdown">
+  const scrollKeys = e => {
+    if (e.target !== e.currentTarget || e.altKey || e.ctrlKey || e.metaKey) return;
+    const bar = e.currentTarget;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault(); bar.scrollLeft += e.key === 'ArrowLeft' ? -80 : 80;
+    } else if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault(); bar.scrollLeft = e.key === 'Home' ? 0 : bar.scrollWidth;
+    }
+  };
+
+  return <div className="hce-mdbar" role="toolbar" aria-label="Formato de Markdown" aria-orientation="horizontal" tabIndex={0} onKeyDown={scrollKeys}>
     {menuBtn('heading', <><Icon icon={HeadingIcon} size={14} /><span className="hce-md-btn-text">{headingLabel}</span></>, `Estilo del texto: ${headingLabel}`, { cls: 'hce-md-btn--wide' })}
     {sep('m1')}
     {btn('bold', <Icon icon={TextBoldIcon} />, 'Negrita', { keys: 'Ctrl+B', pressed: f.bold })}

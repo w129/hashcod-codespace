@@ -15,7 +15,8 @@ export default function MarkdownViewer({file,src,sourceFile,downloadHref,onClose
  const [state,setState]=useState({status:'loading',html:'',error:''});
  const [dark,setDark]=useState(false);
  const container=useRef(null);
- const close=useCallback(()=>onClose(),[onClose]);
+ const onCloseRef=useRef(onClose);onCloseRef.current=onClose;
+ const close=useCallback(()=>onCloseRef.current(),[]);
  useEffect(()=>{
   let live=true;const abort=new AbortController();
   setState({status:'loading',html:'',error:''});

@@ -76,6 +76,15 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await doc(), '```python\nprint("hola")\n```');
     await clear();
 
+    // Dedicated Java block: source, cursor and nested insertion guard.
+    await md('java-block').click();
+    assert.equal(await doc(), '```java\n\n```');
+    await page.keyboard.insertText('System.out.println("hola");');
+    assert.equal(await doc(), '```java\nSystem.out.println("hola");\n```');
+    await md('java-block').click();
+    assert.equal(await doc(), '```java\nSystem.out.println("hola");\n```');
+    await clear();
+
     // 2) Negrita y resaltado: sobre la selección, se ponen y se quitan; el botón se enciende donde está el formato.
     await editor.focus(); await typeIn('hola mundo');
     for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowLeft');

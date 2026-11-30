@@ -1,4 +1,5 @@
 import { renderTraceBlocks } from './trace-render';
+import { decorateCodeBlocks } from './code-language-headers';
 // Herramientas del editor que viven en el núcleo diferido (components/code-editor/): formatear con Prettier (MIT), vista previa de
 // Markdown con marked (MIT) saneada con DOMPurify (Apache-2.0/MPL-2.0) y ejecutar JavaScript en un worker aparte, con su consola.
 
@@ -122,6 +123,7 @@ export async function renderMarkdown(md, {readOnly=false} = {}) {
     s.replaceWith(cb);
   });
   renderTraceBlocks(box, md2, (html, options) => DOMPurify.sanitize(html, options), {readOnly});
+  decorateCodeBlocks(box);
   return box.innerHTML;
 }
 

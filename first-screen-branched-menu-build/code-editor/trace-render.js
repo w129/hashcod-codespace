@@ -21,7 +21,7 @@ export function renderTraceBlocks(box,mdParser,sanitize,{readOnly=false}={}){
   if(b.code||b.description.includes('\n')){toggle.append(chevron());}head.append(toggle);
   if(!readOnly){const edit=button('hmt-edit','Editar contenido Trace','edit',b.id);edit.append(glyph('pencil'));head.append(edit);}row.append(head);
   if((b.open||readOnly)&&b.code){
-   const body=el('div','hmt-body');if(readOnly&&!b.open)body.hidden=true;const pre=el('pre','hmt-code');const code=el('code');code.setAttribute('aria-label','Código '+b.language);
+   const body=el('div','hmt-body');if(readOnly&&!b.open)body.hidden=true;const pre=el('pre','hmt-code');const code=el('code');code.setAttribute('aria-label','Código '+b.language);if(['python','java','c'].includes(b.language))code.classList.add('language-'+b.language);
    for(const line of b.code.split('\n')){
     const type=b.diff&&line.startsWith('+')&&!line.startsWith('+++')?'added':b.diff&&line.startsWith('-')&&!line.startsWith('---')?'removed':b.status==='error'&&/\berror\b/i.test(line)?'error':'';
     const item=el('span','hmt-line'+(type?' is-'+type:''));if(['bash','text','diff'].includes(b.language))item.textContent=line||' ';else highlight(line,item);code.append(item);

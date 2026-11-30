@@ -85,6 +85,16 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await doc(), '```java\nSystem.out.println("hola");\n```');
     await clear();
 
+    // Rendered language headers use the original toolbar icons and preserve code text.
+    const languageHeaders=await page.evaluate(async()=>{
+      const {core}=await import('/components/code-editor/bundle-entry.js?v=20261130-code-language-headers1');
+      const source=['python','java','c','js'].map(lang=>'~~~'+lang+'\nh = 2\n~~~').join('\n\n');
+      const box=document.createElement('div');
+      box.innerHTML=await core.tools.renderMarkdown(source,{readOnly:true});
+      return {labels:[...box.querySelectorAll('.hce-language-head')].map(n=>n.getAttribute('aria-label')),icons:box.querySelectorAll('.hce-language-head svg').length,code:[...box.querySelectorAll('pre > code')].map(n=>n.textContent.trim())};
+    });
+    assert.deepEqual(languageHeaders,{labels:['Código Python','Código Java','Código C'],icons:3,code:['h = 2','h = 2','h = 2','h = 2']});
+
     // 2) Negrita y resaltado: sobre la selección, se ponen y se quitan; el botón se enciende donde está el formato.
     await editor.focus(); await typeIn('hola mundo');
     for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowLeft');

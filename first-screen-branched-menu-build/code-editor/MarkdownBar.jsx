@@ -4,8 +4,6 @@
 // de los editores de shadcn/ui (Minimal Tiptap, MIT) con los menús de Watermelon UI; la tabla se elige en una cuadrícula como en
 // Google Docs. Los mandos viven en el núcleo (code-editor/markdown-kit.js).
 import React from 'react';
-import { marked } from 'marked';
-import { markdownStats } from './markdown-stats.mjs';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   TextBoldIcon, TextItalicIcon, TextStrikethroughIcon, HighlighterIcon, CodeIcon, LeftToRightListBulletIcon, LeftToRightListNumberIcon,
@@ -64,13 +62,13 @@ function TableGrid({ onPick }) {
 
 export function TokenizeRocketIcon(){return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14c-1 1-2 3-2 7 4 0 6-1 7-2m0-6L6 10l3-4h5m-1 13 3 3 4-3v-5M9 13c2-5 6-10 13-11 0 7-5 12-10 14Z"/><circle cx="16" cy="8" r="2"/></svg>;}
 
-export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc, onTrace, wrap, copied, onWrap, syncProps, onCopy, onTokenize, tokenizing, onSendMarkdown }) {
+export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, tokenCount, tokenError, onTrace, wrap, copied, onWrap, syncProps, onCopy, onTokenize, tokenizing, onSendMarkdown }) {
   const f = formats || {};
   const [open, setOpen] = React.useState(null); // null | 'heading' | 'table' | 'alert' | 'rules'
   const refs = { heading: React.useRef(null), table: React.useRef(null), alert: React.useRef(null), rules: React.useRef(null) };
   const close = refocus => { const k = open; setOpen(null); if (refocus && k) refs[k].current?.focus(); };
   const pick = (name, arg) => { setOpen(null); onCmd(name, arg); };
-  const stats = React.useMemo(() => markdownStats(doc, source => marked.lexer(source, { gfm: true })), [doc]);
+  const tokenLabel = tokenError ? 'Tokens no disponibles' : tokenCount === undefined ? 'Calculando tokens…' : `${tokenCount.toLocaleString('es-DO')} ${tokenCount === 1 ? 'token' : 'tokens'}`;
   const on = Object.values(rules).filter(Boolean).length;
 
   // Los botones no le quitan el foco al editor (la selección sigue ahí para aplicarle el formato).
@@ -113,7 +111,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc,
     <button type="button" className="hce-md-btn" data-md="tokenize" aria-label="Tokenizar archivo actual" title="Tokenizar archivo actual" disabled={tokenizing} aria-busy={Boolean(tokenizing)} onMouseDown={keep} onClick={onTokenize}><TokenizeRocketIcon /></button>
     <button type="button" className="hce-md-btn" data-md="send-markdown" aria-label="Enviar Markdown" title="Enviar y recibir Markdown entre dispositivos" onMouseDown={keep} onClick={onSendMarkdown}><MarkdownContainerIcon /></button>
     <span className="hce-toolbar-spacer" />
-    <span className="hce-md-stats" title="Texto y bloques Trace, sin metadatos ni bloques de código. Lectura estimada: 200 palabras/min.">{stats.label}</span>
+    <span className="hce-md-stats" title="Tokens del documento completo (o200k_base), calculados localmente" aria-label={tokenLabel}>{tokenLabel}</span>
 
     {open === 'heading' && <Popover anchor={refs.heading} onClose={close} dark={dark} label="Estilo del texto" width={232}>
       {HEADINGS.map(h => <button key={h.n} type="button" role="menuitemradio" aria-checked={(f.heading || 0) === h.n} tabIndex={-1} className="hce-create-item hce-md-heading-item" data-heading={h.n} onClick={() => pick('heading', h.n)}>

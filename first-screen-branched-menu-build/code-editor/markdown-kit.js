@@ -263,6 +263,11 @@ export function runMarkdown(view, name, arg) {
   else if (name === 'link') ok = link(view, false);
   else if (name === 'image') ok = link(view, true);
   else if (name === 'codeblock') ok = codeBlock(view, arg || '');
+  else if (name === 'python-block') {
+    const {state}=view, pos=state.selection.main.to;
+    if(inCode(state,pos))return false;
+    ok=block(view,'```python\n\n```',10);
+  }
   else if (name === 'table') ok = table(view, arg);
   else if (name === 'hr') ok = block(view, '---');
   else if (name === 'alert') ok = alert(view, arg);

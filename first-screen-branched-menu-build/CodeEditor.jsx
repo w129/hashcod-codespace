@@ -356,6 +356,16 @@ export default function CodeEditor() {
     if(!detail.accepted){detail.done();setToast({text:detail.reason||'Tokenización requiere Files y una cuenta con acceso Pro. Abre la plataforma con tu cuenta.'});return;}
     setExpanded(false);
   };
+  const sendMarkdown = () => {
+    const current=filesRef.current.find(f=>f.id===activeRef.current);
+    if(!current||!(/\.(md|markdown)$/i.test(current.name)))return;
+    if(current.trace?.length){setToast({text:'Convierte primero los bloques Trace antiguos a Markdown.'});return;}
+    const snapshot=new File([editor.current?.getDoc()??current.doc],baseName(current.name),{type:'text/markdown'});
+    const detail={markdownOnly:true,file:snapshot,accepted:false};
+    window.dispatchEvent(new CustomEvent('hashcod:send-open',{detail}));
+    if(!detail.accepted){setToast({text:detail.reason||'Enviar Markdown requiere acceso a Toolbook.'});return;}
+    setExpanded(false);
+  };
   const openLocal = async e => {
     const list = [...(e.target.files || [])]; e.target.value = '';
     for (const f of list) {
@@ -638,7 +648,7 @@ export default function CodeEditor() {
     </div>
   </div>;
   const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
-  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} doc={file.doc} />;
+  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} doc={file.doc} />;
   const header = <div className="hce-header">
     <div className="hce-title">
       <Icon icon={FileCodeIcon} />

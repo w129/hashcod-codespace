@@ -1,3 +1,4 @@
+import {diagramToolbar} from './diagram-toolbar.mjs';
 import {DIAGRAM_STYLES,diagramStyle} from './diagram-styles.mjs';
 // HFM native graph directive. Compatible with the node-link JSON exported by Graphify.
 // Independent implementation; see docs/CODE_EDITOR.md for upstream design references.
@@ -8,12 +9,15 @@ const clean=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
 function idOf(v){return typeof v==='string'||Number.isSafeInteger(v)?String(v):'';}
 // HFM source syntax is an alternative to Graphify node-link JSON.
 export const DIAGRAM_SOURCE='node inicio "Inicio" start\nnode proceso "Validación"\nnode fin "Resultado" end\n\ninicio -> proceso\nproceso -> fin';
-const sourceShapes=new Set(['step','start','end','decision']);
+export const DIAGRAM_SHAPES=['step','start','end','decision','circle','database','document','note'];
+const sourceShapes=new Set(DIAGRAM_SHAPES);
+export const validDiagramColor=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)?value.toLowerCase():'';
+const coord=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=12000?Math.round(v):null;
 function parseSource(body){
  const nodes=[],links=[];let title='Diagrama',style='original';
  for(const [i,raw] of body.split(/\r?\n/).entries()){
   const line=raw.trim();if(!line||line.startsWith('#'))continue;
-  const n=/^node\s+([A-Za-z_][A-Za-z0-9_.-]{0,63})\s+("(?:[^"\\]|\\.)*")(?:\s+(step|start|end|decision))?$/.exec(line);
+  const n=/^node\s+([A-Za-z_][A-Za-z0-9_.-]{0,63})\s+("(?:[^"\\]|\\.)*")(?:\s+(step|start|end|decision|circle|database|document|note))?$/.exec(line);
   const e=/^([A-Za-z_][A-Za-z0-9_.-]{0,63})\s*->\s*([A-Za-z_][A-Za-z0-9_.-]{0,63})(?:\s+("(?:[^"\\]|\\.)*"))?$/.exec(line);
   const t=/^title\s+(".*")$/.exec(line),theme=/^style\s+(".*")$/.exec(line);
   try{
@@ -28,9 +32,13 @@ function parseSource(body){
  return {title,directed:true,nodes,links,style};
 }
 
-export function parseDiagram(source){
+export function rawDiagram(source){
  requireValue(typeof source==='string'&&source.length<=262144&&new TextEncoder().encode(source).length<=262144,'El diagrama supera 256 KiB de texto.');
  let raw;if(source.trim().startsWith('{')){try{raw=JSON.parse(source);}catch{throw Error('JSON inválido. Revisa comas, comillas y llaves.');}}else raw=parseSource(source);
+ return raw;
+}
+export function parseDiagram(source){
+ const raw=rawDiagram(source);
  requireValue(raw&&Array.isArray(raw.nodes)&&Array.isArray(raw.links??raw.edges),'Define las listas nodes y links (o edges).');
  const links=raw.links??raw.edges;
  requireValue(raw.nodes.length>0&&raw.nodes.length<=MAX_NODES,'El diagrama admite de 1 a 48 nodos.');
@@ -39,7 +47,7 @@ export function parseDiagram(source){
  const nodes=raw.nodes.map((n,i)=>{
   requireValue(n&&typeof n==='object','Nodo inválido.');
   const id=idOf(n.id);requireValue(id.length>0&&id.length<=160&&!ids.has(id),'Identificador vacío, largo o duplicado: nodo '+(i+1));ids.add(id);
-  return {id,label:clean(n.label,100)||id.slice(0,100),detail:clean(n.detail,80),community:clean(n.community_name,60)||idOf(n.community).slice(0,60),accent:n.accent===true,shape:sourceShapes.has(n.shape)?n.shape:'step'};
+  return {id,label:clean(n.label,100)||id.slice(0,100),detail:clean(n.detail,80),community:clean(n.community_name,60)||idOf(n.community).slice(0,60),accent:n.accent===true,shape:sourceShapes.has(n.shape)?n.shape:'step',...(validDiagramColor(n.color)?{color:validDiagramColor(n.color)}:{}),...(coord(n.x)!==null&&coord(n.y)!==null?{x:coord(n.x),y:coord(n.y)}:{})};
  });
  const edges=links.map((e,i)=>{
   requireValue(e&&typeof e==='object','Conexión inválida.');
@@ -47,7 +55,7 @@ export function parseDiagram(source){
   requireValue(ids.has(source)&&ids.has(target),'Conexión '+(i+1)+' apunta a un nodo inexistente.');
   return {source,target,relation:clean(e.relation??e.label,64),confidence:clean(e.confidence,30)};
  });
- return {title:clean(raw.title,100)||'Diagrama',directed:raw.directed!==false,nodes,links:edges,style:diagramStyle(raw.style)};
+ return {title:clean(raw.title,100)||'Diagrama',directed:raw.directed!==false,nodes,links:edges,style:diagramStyle(raw.style),...(raw.layout==='horizontal'||raw.layout==='manual'?{layout:raw.layout}:{})};
 }
 // Assign breadth-first layers from roots, then cover disconnected/cyclic components.
 // Chunk wide layers into rows to preserve legible node sizes in the editor.
@@ -67,18 +75,31 @@ export function layoutDiagram(graph){
  const outside=graph.links.some(e=>Math.abs(positions.get(e.source).row-positions.get(e.target).row)>1||positions.get(e.target).row<positions.get(e.source).row);
  const width=mainWidth+2*pad+(outside?100:0);
  const height=pad*2+(rows.length-1)*stepY+nodeHeight+(outside||graph.links.some(e=>positions.get(e.source).row===positions.get(e.target).row)?52:0);
+ if(graph.layout==='horizontal'||graph.layout==='manual'){
+  const manual=graph.layout==='manual';
+  for(const n of graph.nodes){const p=positions.get(n.id);if(manual&&n.x!==undefined){p.x=n.x+32;p.y=n.y+32;}else if(!manual){const x=p.x;p.x=(p.y-pad)*1.8+pad;p.y=(x-pad)*.64+pad;}}
+  const w=Math.max(...Array.from(positions.values(),p=>p.x+p.w))+64;
+  const h=Math.max(...Array.from(positions.values(),p=>p.y+p.h))+64;
+  return {width:w,height:h,positions,channel:w-20,free:true};
+ }
  return {width,height,positions,channel:pad+mainWidth+26};
 }
 const NS='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs={},label){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(label!==undefined)n.textContent=label;return n;}
 function element(tag,cls,label){const n=document.createElement(tag);n.className=cls;if(label!==undefined)n.textContent=label;return n;}
 // Orthogonal connectors keep the flow readable and avoid passing through intermediate nodes.
-export function routeDiagramEdge(a,b,channel,index=0){
+export function routeDiagramEdge(a,b,channel,index=0,free=false){
  const ax=a.x+a.w/2,bx=b.x+b.w/2,ay=a.y+a.h,by=b.y;
  const lane=index%4*6;
  if(a===b){
   const portY=a.shape==='decision'?ay-18*a.h/a.w:ay;
   return [[ax-18,portY],[ax-18,ay+28+lane],[ax+18,ay+28+lane],[ax+18,portY]];
+ }
+ if(free){
+  const ac=[ax,a.y+a.h/2],bc=[bx,b.y+b.h/2],dx=bc[0]-ac[0],dy=bc[1]-ac[1];
+  if(!dx&&!dy)return [[ax,ay],[ax,ay+25],[bx+20,ay+25],[bx+20,ay]];
+  const clip=(p,x,y)=>{const cx=p.x+p.w/2,cy=p.y+p.h/2;const xx=Math.abs(x)/(p.w/2),yy=Math.abs(y)/(p.h/2);const t=1/(p.shape==='decision'?xx+yy:p.shape==='circle'?Math.hypot(xx,yy):Math.max(xx,yy));return [cx+x*t,cy+y*t];};
+  return [clip(a,dx,dy),clip(b,-dx,-dy)];
  }
  if(b.row===a.row+1){
   const middle=ay+(by-ay)/2+(index%5-2)*5;
@@ -116,7 +137,8 @@ export function makeDiagram(graph,control=null){
  }
  head.append(element('strong','hce-diagram-title',graph.title),meta);fig.append(head);
  const viewport=element('div','hce-diagram-canvas');
- const {width,height,positions,channel}=layoutDiagram(graph);
+ if(control)fig.append(diagramToolbar());
+ const {width,height,positions,channel,free}=layoutDiagram(graph);
  const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,width,height,role:'img','aria-label':graph.title,class:'hce-diagram-svg'+(width>420?' is-wide':''),style:'max-width:'+width+'px'});
  svg.append(svgEl('title',{},graph.title));
  svg.append(svgEl('desc',{},graph.nodes.map(n=>n.id+': '+n.label).join('; ')+'. '+graph.links.map(e=>e.source+' → '+e.target+(e.relation?' ('+e.relation+')':'')).join('; ')));
@@ -125,7 +147,8 @@ export function makeDiagram(graph,control=null){
   const a=positions.get(e.source),b=positions.get(e.target);
   const group=svgEl('g',{class:'hce-diagram-edge'});
   group.append(svgEl('title',{},e.source+' → '+e.target+(e.relation?' · '+e.relation:'')+(e.confidence?' · '+e.confidence:'')));
-  const points=routeDiagramEdge(a,b,channel,index).filter((p,i,all)=>!i||p[0]!==all[i-1][0]||p[1]!==all[i-1][1]);
+  const points=routeDiagramEdge(a,b,channel,index,free).filter((p,i,all)=>!i||p[0]!==all[i-1][0]||p[1]!==all[i-1][1]);
+  if(points.length<2)continue;
   const end=points[points.length-1],prev=points[points.length-2];
   group.append(svgEl('path',{d:points.map((p,i)=>(i?'L ':'M ')+p.join(' ')).join(' '),fill:'none',stroke:'#52525b','stroke-width':1.6,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':e.confidence==='INFERRED'?'5 4':'none'}));
   if(graph.directed){const theta=Math.atan2(end[1]-prev[1],end[0]-prev[0]),len=9;const x1=end[0]-len*Math.cos(theta-.48),y1=end[1]-len*Math.sin(theta-.48),x2=end[0]-len*Math.cos(theta+.48),y2=end[1]-len*Math.sin(theta+.48);group.append(svgEl('path',{d:'M '+x1+' '+y1+' L '+end[0]+' '+end[1]+' L '+x2+' '+y2,fill:'none',stroke:'#52525b','stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'}));}
@@ -141,8 +164,13 @@ export function makeDiagram(graph,control=null){
  for(const n of graph.nodes){
   const p=positions.get(n.id),g=svgEl('g',{class:'hce-diagram-node is-'+n.shape+(n.accent?' is-accent':'')});
   g.append(svgEl('title',{},[n.label,n.detail,n.community].filter(Boolean).join(' · ')));
+  if(control){g.setAttribute('data-hfm-node',n.id);g.setAttribute('data-node-x',String(p.x));g.setAttribute('data-node-y',String(p.y));g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Editar '+n.label);}
   const style={class:'hce-diagram-shape',fill:'#ffffff',stroke:'#52525b','stroke-width':n.accent||n.shape==='end'?1.8:1.2};
-  if(n.shape==='decision')g.append(svgEl('polygon',{...style,points:[[p.x+p.w/2,p.y],[p.x+p.w,p.y+p.h/2],[p.x+p.w/2,p.y+p.h],[p.x,p.y+p.h/2]].map(v=>v.join(',')).join(' ')}));
+  if(n.color){g.setAttribute('data-node-color','custom');const rgb=n.color.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);g.setAttribute('style','--hfm-node-fill:'+n.color+';--hfm-node-text:'+(rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#111111':'#ffffff'));}
+  if(n.shape==='circle')g.append(svgEl('ellipse',{...style,cx:p.x+p.w/2,cy:p.y+p.h/2,rx:p.w/2,ry:p.h/2}));
+  else if(n.shape==='database')g.append(svgEl('path',{...style,d:'M '+p.x+' '+(p.y+14)+' Q '+(p.x+p.w/2)+' '+(p.y-14)+' '+(p.x+p.w)+' '+(p.y+14)+' V '+(p.y+p.h-14)+' Q '+(p.x+p.w/2)+' '+(p.y+p.h+14)+' '+p.x+' '+(p.y+p.h-14)+' Z M '+p.x+' '+(p.y+14)+' Q '+(p.x+p.w/2)+' '+(p.y+42)+' '+(p.x+p.w)+' '+(p.y+14)}));
+  else if(n.shape==='document'||n.shape==='note')g.append(svgEl('path',{...style,d:'M '+p.x+' '+p.y+' H '+(p.x+p.w-22)+' L '+(p.x+p.w)+' '+(p.y+22)+' V '+(p.y+p.h)+' H '+p.x+' Z M '+(p.x+p.w-22)+' '+p.y+' V '+(p.y+22)+' H '+(p.x+p.w)}));
+  else if(n.shape==='decision')g.append(svgEl('polygon',{...style,points:[[p.x+p.w/2,p.y],[p.x+p.w,p.y+p.h/2],[p.x+p.w/2,p.y+p.h],[p.x,p.y+p.h/2]].map(v=>v.join(',')).join(' ')}));
   else if(theme==='sketch'&&n.shape==='step'){
    const x=p.x,y=p.y,w=p.w,h=p.h;
    g.append(svgEl('path',{...style,d:'M '+(x+4)+' '+(y+2)+' Q '+(x+w/2)+' '+(y-3)+' '+(x+w-4)+' '+(y+2)+' Q '+(x+w+3)+' '+(y+h/2)+' '+(x+w-2)+' '+(y+h-3)+' Q '+(x+w/2)+' '+(y+h+2)+' '+(x+3)+' '+(y+h-1)+' Q '+(x-3)+' '+(y+h/2)+' '+(x+4)+' '+(y+2)+' Z'}));

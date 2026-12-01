@@ -49,7 +49,7 @@ async function withRenderedDocument({doc,dark=false,renderMarkdown,png=false},ca
  host.append(root);document.body.append(host);
  try{
   // Freeze computed diagram paint into the SVG so raster exporters retain the active theme.
-  for(const node of root.querySelectorAll('.hce-diagram-svg rect,.hce-diagram-svg line,.hce-diagram-svg path,.hce-diagram-svg text')){
+  for(const node of root.querySelectorAll('.hce-diagram-svg rect,.hce-diagram-svg polygon,.hce-diagram-svg line,.hce-diagram-svg path,.hce-diagram-svg text')){
    const style=getComputedStyle(node);
    for(const prop of ['fill','stroke'])if(style[prop])node.setAttribute(prop,style[prop]);
   }

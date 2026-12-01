@@ -10,7 +10,7 @@ async function open(){
  document.getElementById('hfm-name').textContent=doc.name;
  root.classList.toggle('is-dark',doc.dark===true);
  document.body.classList.toggle('is-dark',doc.dark===true);
- const {core}=await import('/components/code-editor/bundle-entry.js?v=20261130-hfm-diagrams1');
+ const {core}=await import('/components/code-editor/bundle-entry.js?v=20261201-hfm-graphify-source1');
  article.innerHTML=await core.tools.renderMarkdown(doc.doc,{readOnly:true});
  article.addEventListener('click',e=>{
   const toggle=e.target.closest('button.hmt-toggle[data-trace-action="toggle"]');

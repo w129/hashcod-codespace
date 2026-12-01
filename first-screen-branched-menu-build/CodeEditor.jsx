@@ -22,13 +22,15 @@ import { readToken, readRepo } from './code-editor/github';
 import { makeZip } from './code-editor/zip';
 import './code-editor.css';
 import MarkdownTracePicker from './code-editor/MarkdownTracePicker';
+import DiagramEditorPanel from './code-editor/DiagramEditorPanel';
+import {parseDiagram,DIAGRAM_SHAPES} from './code-editor/hfm-diagram.mjs';
 import { findMdTraces, legacyTraceMarkdown } from './code-editor/trace-markdown.mjs';
 import { normalizeTrace } from './code-editor/trace-model.mjs';
 import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261201-hfm-diagram-styles1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261201-hfm-visual-diagram1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -147,6 +149,8 @@ export default function CodeEditor() {
   const [mdPreview, setMdPreview] = React.useState(false);
   const [previewHtml, setPreviewHtml] = React.useState('');
   const diagramPreviewSource=React.useRef(null);
+  const [diagramPanel,setDiagramPanel]=React.useState(null);
+  const diagramAnchor=React.useRef(null),diagramDrag=React.useRef(null),diagramDragUntil=React.useRef(0);
   const [panel, setPanel] = React.useState(null); // null | 'github' | 'gist' | 'palette'
   const [formatting, setFormatting] = React.useState(false);
   const [ghLinked, setGhLinked] = React.useState(() => Boolean(readToken()));
@@ -495,7 +499,63 @@ export default function CodeEditor() {
     const ok=editor.current?.markdown('diagramStyle',{source,index:Number(index),total:Number(total),style});
     if(!ok){select.value=current;setToast({text:'No se pudo localizar el bloque de diagrama. Reabre la vista previa o cambia style en la fuente.'});}
   };
+  const diagramContext = target => {
+    const fig=target.closest('figure.hce-diagram'),select=fig?.querySelector('select.hce-diagram-style-select[data-hfm-diagram-source]');
+    const snap=diagramPreviewSource.current;
+    if(!select||!snap||snap.id!==activeRef.current||snap.doc!==editor.current?.getDoc())return null;
+    return {source:select.dataset.hfmDiagramSource,index:Number(select.dataset.hfmDiagramIndex),total:Number(select.dataset.hfmDiagramTotal),fileId:snap.id,doc:snap.doc};
+  };
+  const commitDiagram = (ctx,op) => {
+    if(!ctx||ctx.fileId!==activeRef.current||ctx.doc!==editor.current?.getDoc())return false;
+    const {source,index,total}=ctx;
+    const ok=editor.current?.markdown('diagramVisual',{source,index,total,op});
+    if(ok)setDiagramPanel(null);
+    return Boolean(ok);
+  };
+  const closeDiagram = focus => {setDiagramPanel(null);if(focus&&diagramAnchor.current?.isConnected)diagramAnchor.current.focus();};
+  const openDiagram = (target,action,nodeId) => {
+    const ctx=diagramContext(target);
+    if(!ctx){setToast({text:'Actualiza la vista previa antes de editar el diagrama.'});return;}
+    const shape=DIAGRAM_SHAPES.includes(action)?action:null;
+    try{diagramAnchor.current=target;setDiagramPanel({...ctx,graph:parseDiagram(ctx.source),action:shape?'add':action,shape,nodeId});}
+    catch(error){setToast({text:error.message});}
+  };
+  const svgPoint=(svg,e)=>{const matrix=svg.getScreenCTM();if(!matrix)return null;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(matrix.inverse());};
+  const onDiagramDown=e=>{
+    const node=e.target.closest('[data-hfm-node]');
+    if(!node||e.button!==0||!e.isPrimary||!node.ownerSVGElement)return;
+    const ctx=diagramContext(node),p=svgPoint(node.ownerSVGElement,e);if(!ctx||!p)return;
+    diagramDrag.current={node,svg:node.ownerSVGElement,ctx,id:node.dataset.hfmNode,x:Number(node.dataset.nodeX),y:Number(node.dataset.nodeY),p,dx:0,dy:0,pointer:e.pointerId,moved:false};
+    node.setPointerCapture(e.pointerId);
+  };
+  const onDiagramMove=e=>{
+    const d=diagramDrag.current;if(!d||d.pointer!==e.pointerId)return;
+    const p=svgPoint(d.svg,e);if(!p)return;
+    d.dx=p.x-d.p.x;d.dy=p.y-d.p.y;
+    if(Math.hypot(d.dx,d.dy)>5)d.moved=true;
+    if(d.moved){d.node.setAttribute('transform','translate('+d.dx+' '+d.dy+')');d.node.classList.add('is-dragging');}
+  };
+  const finishDiagramDrag=(e,cancel=false)=>{
+    const d=diagramDrag.current;if(!d||d.pointer!==e.pointerId)return;
+    diagramDrag.current=null;d.node.removeAttribute('transform');d.node.classList.remove('is-dragging');
+    if(d.node.hasPointerCapture(e.pointerId))d.node.releasePointerCapture(e.pointerId);
+    if(d.moved){diagramDragUntil.current=performance.now()+500;
+      if(!cancel)try{if(!commitDiagram(d.ctx,{action:'move',id:d.id,x:d.x+d.dx-32,y:d.y+d.dy-32}))setToast({text:'El documento cambió. Intenta mover la figura de nuevo.'});}catch(error){setToast({text:error.message});}
+    }
+  };
+  const onDiagramKey=e=>{
+    const node=e.target.closest('[data-hfm-node]');if(!node)return;
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();openDiagram(node,'edit',node.dataset.hfmNode);}
+    else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+      e.preventDefault();const ctx=diagramContext(node),step=e.shiftKey?40:10;
+      try{commitDiagram(ctx,{action:'move',id:node.dataset.hfmNode,x:Number(node.dataset.nodeX)-32+(e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0),y:Number(node.dataset.nodeY)-32+(e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0)});}catch(error){setToast({text:error.message});}
+    }
+  };
   const onPreviewClick = e => {
+    const tool=e.target.closest('button[data-hfm-diagram-action]');
+    if(tool){e.preventDefault();openDiagram(tool,tool.dataset.hfmDiagramAction);return;}
+    const diagramNode=e.target.closest('[data-hfm-node]');
+    if(diagramNode){if(performance.now()>=diagramDragUntil.current)openDiagram(diagramNode,'edit',diagramNode.dataset.hfmNode);return;}
     const trace = e.target.closest('button[data-trace-action][data-trace-id]');
     if(trace){
       e.preventDefault();
@@ -700,7 +760,7 @@ export default function CodeEditor() {
       {consoleLines.map((l, i) => <pre key={i} className={`hce-console-line is-${l.type}`}><span>{l.t} ms</span>{l.text}</pre>)}
     </div>
   </div>;
-  const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} onInput={onPreviewInput} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
+  const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} onInput={onPreviewInput} onPointerDown={onDiagramDown} onPointerMove={onDiagramMove} onPointerUp={e=>finishDiagramDrag(e)} onPointerCancel={e=>finishDiagramDrag(e,true)} onLostPointerCapture={e=>finishDiagramDrag(e,true)} onKeyDown={onDiagramKey} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
   const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} qrFileId={file.id} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
   const tokenLabel = tokenError ? 'Tokens no disponibles' : tokenCount === undefined ? 'Calculando tokens…' : `${tokenCount.toLocaleString('es-DO')} ${tokenCount === 1 ? 'token' : 'tokens'}`;
   const header = <div className="hce-header">
@@ -779,6 +839,7 @@ export default function CodeEditor() {
         {footer}
       </div>
     </div>, document.body)}
+    {diagramPanel && diagramPanel.fileId===file.id && mdPreview && <DiagramEditorPanel key={diagramPanel.source+diagramPanel.index+diagramPanel.action+diagramPanel.nodeId} anchor={diagramAnchor} dark={prefs.dark} graph={diagramPanel.graph} action={diagramPanel.action} shape={diagramPanel.shape} nodeId={diagramPanel.nodeId} onClose={closeDiagram} onSave={op=>commitDiagram(diagramPanel,op)} />}
     {tracePicker && <MarkdownTracePicker key={tracePicker.fileId+tracePicker.block.id+tracePicker.mode} anchor={traceAnchor} block={tracePicker.block} mode={tracePicker.mode} dark={prefs.dark} onClose={closeTracePicker} onSave={saveTracePicker} />}
     {createOpen && <CreateMenu anchor={expanded ? createBtnWide : createBtn} items={createItems} dark={prefs.dark} onClose={closeCreate} />}
     {(panel === 'github' || panel === 'gist') && <GitHubPanel files={[...files.map(f => (f.id === active ? { ...f, doc: docNow() } : f)), ...emptyList.map(d => ({ id: `keep-${d}`, name: `${d}/.gitkeep`, doc: '', keep: true }))]} file={{ ...file, doc: docNow() }}

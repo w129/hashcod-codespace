@@ -57,49 +57,84 @@ export function layoutDiagram(graph){
  visit(ids.filter(id=>degree.get(id)===0),0);
  for(const id of ids)if(!rank.has(id))visit([id],layers.length);
  const rows=[];for(const layer of layers){if(!layer)continue;for(let i=0;i<layer.length;i+=3)rows.push(layer.slice(i,i+3));}
- const width=720,nodeWidth=192,nodeHeight=66,gap=32,stepY=116,positions=new Map();
- rows.forEach((row,i)=>{const left=(width-row.length*nodeWidth-(row.length-1)*gap)/2;row.forEach((id,j)=>positions.set(id,{x:left+j*(nodeWidth+gap),y:25+i*stepY,w:nodeWidth,h:nodeHeight,shape:graph.nodes.find(n=>n.id===id).shape}));});
- return {width,height:Math.max(116,rows.length*stepY),positions};
+ const nodeWidth=232,nodeHeight=92,gap=58,stepY=166,pad=32,positions=new Map();
+ const maxCols=Math.max(1,...rows.map(row=>row.length));
+ const mainWidth=maxCols*nodeWidth+(maxCols-1)*gap;
+ rows.forEach((row,i)=>{const left=pad+(mainWidth-row.length*nodeWidth-(row.length-1)*gap)/2;row.forEach((id,j)=>positions.set(id,{x:left+j*(nodeWidth+gap),y:pad+i*stepY,w:nodeWidth,h:nodeHeight,row:i,shape:graph.nodes.find(n=>n.id===id).shape}));});
+ // Reserve a dedicated outside channel for backward and long-distance edges.
+ const outside=graph.links.some(e=>Math.abs(positions.get(e.source).row-positions.get(e.target).row)>1||positions.get(e.target).row<positions.get(e.source).row);
+ const width=mainWidth+2*pad+(outside?100:0);
+ const height=pad*2+(rows.length-1)*stepY+nodeHeight+(graph.links.some(e=>positions.get(e.source).row===positions.get(e.target).row)?52:0);
+ return {width,height,positions,channel:pad+mainWidth+26};
 }
 const NS='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs={},label){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(label!==undefined)n.textContent=label;return n;}
 function element(tag,cls,label){const n=document.createElement(tag);n.className=cls;if(label!==undefined)n.textContent=label;return n;}
-function clip(a,b){const cx=a.x+a.w/2,cy=a.y+a.h/2,dx=b.x+b.w/2-cx,dy=b.y+b.h/2-cy;const xx=Math.abs(dx)/(a.w/2),yy=Math.abs(dy)/(a.h/2);const t=1/(a.shape==='decision'?xx+yy:Math.max(xx,yy));return {x:cx+dx*t,y:cy+dy*t};}
-function wrapLabel(value,max=23){const chars=Array.from(value);const lines=[];while(chars.length&&lines.length<3){let s=chars.splice(0,max).join('');if(chars.length&&lines.length===2)s=s.slice(0,-1)+'…';lines.push(s);}return lines;}
+// Orthogonal connectors keep the flow readable and avoid passing through intermediate nodes.
+export function routeDiagramEdge(a,b,channel,index=0){
+ const ax=a.x+a.w/2,bx=b.x+b.w/2,ay=a.y+a.h,by=b.y;
+ const lane=index%4*6;
+ if(a===b){
+  return [[ax-18,ay],[ax-18,ay+28+lane],[ax+18,ay+28+lane],[ax+18,ay]];
+ }
+ if(b.row===a.row+1){
+  const middle=ay+(by-ay)/2+(index%5-2)*5;
+  return [[ax,ay],[ax,middle],[bx,middle],[bx,by]];
+ }
+ if(a.row===b.row){
+  const y=ay+25+lane;
+  return [[ax,ay],[ax,y],[bx,y],[bx,b.y+b.h]];
+ }
+ const x=channel+lane*3;
+ return [[ax,ay],[ax,ay+22+lane],[x,ay+22+lane],[x,by-22-lane],[bx,by-22-lane],[bx,by]];
+}
+function wrapLabel(value,max=23,maxLines=3){
+ const lines=[];let line='';
+ for(const word of value.split(/\s+/)){
+  let rest=Array.from(word);
+  if(line&&Array.from(line).length+1+rest.length>max){lines.push(line);line='';}
+  while(rest.length>max){lines.push(rest.splice(0,max).join(''));}
+  if(rest.length)line+=(line?' ':'')+rest.join('');
+ }
+ if(line)lines.push(line);
+ if(lines.length>maxLines){const visible=lines.slice(0,maxLines);visible[maxLines-1]=Array.from(visible[maxLines-1]).slice(0,max-1).join('')+'…';return visible;}
+ return lines;
+}
 export function makeDiagram(graph){
  const fig=element('figure','hce-diagram'),head=element('figcaption','hce-diagram-head');
  head.append(element('strong','hce-diagram-title',graph.title),element('span','hce-diagram-meta',graph.nodes.length+' nodos · '+graph.links.length+' conexiones'));fig.append(head);
  const viewport=element('div','hce-diagram-canvas');
- const {width,height,positions}=layoutDiagram(graph);
- const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,width,height,role:'img','aria-label':graph.title,class:'hce-diagram-svg'});
+ const {width,height,positions,channel}=layoutDiagram(graph);
+ const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,width,height,role:'img','aria-label':graph.title,class:'hce-diagram-svg'+(width>420?' is-wide':'')});
  svg.append(svgEl('title',{},graph.title));
  svg.append(svgEl('desc',{},graph.nodes.map(n=>n.id+': '+n.label).join('; ')+'. '+graph.links.map(e=>e.source+' → '+e.target+(e.relation?' ('+e.relation+')':'')).join('; ')));
  // Draw relations before nodes. All user-provided data becomes text, never markup.
- for(const e of graph.links){
+ for(const [index,e] of graph.links.entries()){
   const a=positions.get(e.source),b=positions.get(e.target);
   const group=svgEl('g',{class:'hce-diagram-edge'});
   group.append(svgEl('title',{},e.source+' → '+e.target+(e.relation?' · '+e.relation:'')+(e.confidence?' · '+e.confidence:'')));
-  let start,end,mid;
-  if(e.source===e.target){
-   start={x:a.x+a.w-36,y:a.y};end={x:a.x+a.w-8,y:a.y};mid={x:a.x+a.w-22,y:a.y-12};
-   group.append(svgEl('path',{d:'M '+start.x+' '+start.y+' C '+start.x+' '+(a.y-22)+' '+(end.x+20)+' '+(a.y-22)+' '+end.x+' '+end.y,fill:'none',stroke:'#71717a','stroke-width':1.5,'stroke-dasharray':e.confidence==='INFERRED'?'5 4':'none'}));
-  }else{
-   start=clip(a,b);end=clip(b,a);mid={x:(start.x+end.x)/2,y:(start.y+end.y)/2};
-   group.append(svgEl('line',{x1:start.x,y1:start.y,x2:end.x,y2:end.y,stroke:'#71717a','stroke-width':1.5,'stroke-dasharray':e.confidence==='INFERRED'?'5 4':'none'}));
+  const points=routeDiagramEdge(a,b,channel,index).filter((p,i,all)=>!i||p[0]!==all[i-1][0]||p[1]!==all[i-1][1]);
+  const end=points[points.length-1],prev=points[points.length-2];
+  group.append(svgEl('path',{d:points.map((p,i)=>(i?'L ':'M ')+p.join(' ')).join(' '),fill:'none',stroke:'#52525b','stroke-width':1.6,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':e.confidence==='INFERRED'?'5 4':'none'}));
+  if(graph.directed){const theta=Math.atan2(end[1]-prev[1],end[0]-prev[0]),len=9;const x1=end[0]-len*Math.cos(theta-.48),y1=end[1]-len*Math.sin(theta-.48),x2=end[0]-len*Math.cos(theta+.48),y2=end[1]-len*Math.sin(theta+.48);group.append(svgEl('path',{d:'M '+x1+' '+y1+' L '+end[0]+' '+end[1]+' L '+x2+' '+y2,fill:'none',stroke:'#52525b','stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'}));}
+  if(e.relation&&graph.links.length<=20){
+   let segment=[points[0],points[1]];
+   for(let i=1;i<points.length;i++)if(Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1])>Math.hypot(segment[1][0]-segment[0][0],segment[1][1]-segment[0][1]))segment=[points[i-1],points[i]];
+   const [p,q]=segment,x=(p[0]+q[0])/2,y=(p[1]+q[1])/2,vertical=p[0]===q[0];
+   const lines=wrapLabel(e.relation,22,2);
+   lines.forEach((line,i)=>group.append(svgEl('text',{x:vertical?Math.min(width-8,x+10):x,y:y-5+i*13,'text-anchor':vertical?'start':'middle','font-size':11,'font-weight':500,fill:'#52525b',stroke:'#ffffff','stroke-width':5,'stroke-linejoin':'round','paint-order':'stroke fill',class:'hce-diagram-edge-label'},line)));
   }
-  if(graph.directed){const theta=e.source===e.target?Math.PI/2:Math.atan2(end.y-start.y,end.x-start.x),len=8;const x1=end.x-len*Math.cos(theta-.48),y1=end.y-len*Math.sin(theta-.48),x2=end.x-len*Math.cos(theta+.48),y2=end.y-len*Math.sin(theta+.48);group.append(svgEl('path',{d:'M '+x1+' '+y1+' L '+end.x+' '+end.y+' L '+x2+' '+y2,fill:'none',stroke:'#71717a','stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'}));}
-  if(e.relation&&graph.links.length<=20&&e.source!==e.target)group.append(svgEl('text',{x:mid.x,y:mid.y-5,'text-anchor':'middle','font-size':11,fill:'#52525b',class:'hce-diagram-edge-label'},e.relation.slice(0,23)));
   svg.append(group);
  }
  for(const n of graph.nodes){
-  const p=positions.get(n.id),g=svgEl('g',{class:'hce-diagram-node'+(n.accent?' is-accent':'')});
+  const p=positions.get(n.id),g=svgEl('g',{class:'hce-diagram-node is-'+n.shape+(n.accent?' is-accent':'')});
   g.append(svgEl('title',{},[n.label,n.detail,n.community].filter(Boolean).join(' · ')));
-  const style={class:'hce-diagram-shape',fill:'#fafafa',stroke:'#71717a','stroke-width':n.accent?2:1.2};
+  const style={class:'hce-diagram-shape',fill:'#ffffff',stroke:'#52525b','stroke-width':n.accent||n.shape==='end'?1.8:1.2};
   if(n.shape==='decision')g.append(svgEl('polygon',{...style,points:[[p.x+p.w/2,p.y],[p.x+p.w,p.y+p.h/2],[p.x+p.w/2,p.y+p.h],[p.x,p.y+p.h/2]].map(v=>v.join(',')).join(' ')}));
-  else g.append(svgEl('rect',{...style,x:p.x,y:p.y,width:p.w,height:p.h,rx:n.shape==='step'?7:28}));
-  const lines=wrapLabel(n.label,n.shape==='decision'?12:23),first=p.y+p.h/2-(lines.length-1)*7+(n.detail||n.community?-4:4);
-  lines.forEach((line,i)=>g.append(svgEl('text',{x:p.x+p.w/2,y:first+i*14,'text-anchor':'middle','font-size':n.shape==='decision'?10:12,'font-weight':600,fill:'#18181b',class:'hce-diagram-label'},line)));
-  if(lines.length<3&&(n.detail||n.community))g.append(svgEl('text',{x:p.x+p.w/2,y:p.y+p.h-9,'text-anchor':'middle','font-size':10,fill:'#52525b',class:'hce-diagram-detail'},(n.detail||n.community).slice(0,27)));
+  else g.append(svgEl('rect',{...style,x:p.x,y:p.y,width:p.w,height:p.h,rx:n.shape==='step'?9:p.h/2}));
+  const lines=wrapLabel(n.label,n.shape==='decision'?15:24,n.shape==='decision'?2:3),hasDetail=Boolean(n.detail||n.community)&&n.shape!=='decision'&&lines.length<3,first=p.y+p.h/2-(lines.length-1)*8+(hasDetail?-4:5);
+  lines.forEach((line,i)=>g.append(svgEl('text',{x:p.x+p.w/2,y:first+i*16,'text-anchor':'middle','font-size':n.shape==='decision'?12:14,'font-weight':600,fill:'#18181b',class:'hce-diagram-label'},line)));
+  if(hasDetail)g.append(svgEl('text',{x:p.x+p.w/2,y:p.y+p.h-9,'text-anchor':'middle','font-size':10,fill:'#52525b',class:'hce-diagram-detail'},(n.detail||n.community).slice(0,27)));
   svg.append(g);
  }
  viewport.append(svg);fig.append(viewport);

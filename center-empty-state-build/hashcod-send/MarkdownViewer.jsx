@@ -5,7 +5,7 @@ import './viewers.css';
 
 export const MARKDOWN_VIEW_MAX=5*1024*1024;
 // Use the same deployed renderer and CSS as the editor, not a second Markdown implementation.
-const CORE_URL='/components/code-editor/bundle-entry.js?v=20261201-hfm-repo1';
+const CORE_URL='/components/code-editor/bundle-entry.js?v=20261201-hfm-qr1';
 async function renderDocument(text){
  const {core}=await import(/* @vite-ignore */ CORE_URL);
  return core.tools.renderMarkdown(text,{readOnly:true});

@@ -28,6 +28,7 @@ if ($bootstrapSyncPath === '/api/vpn-gate') vpnGateStatusApi();
 if (str_starts_with($bootstrapSyncPath, '/servidor/') || $bootstrapSyncPath === '/denunciar') { require_once __DIR__ . '/hashcod-nodes-install.php'; hnodesInstallServe($bootstrapSyncPath); }
 if (($vpnGateBlock = vpnGateBlocks($bootstrapSyncPath)) !== null) vpnGateRespond($vpnGateBlock, $bootstrapSyncPath);
 // QR de cuenta: la página que abre el escaneo (pública; pide iniciar sesión con el xu.dni para validar). account-qr-page.php
+if ($bootstrapSyncPath === '/hfm/preview') { require __DIR__ . '/hfm-qr-page.php'; exit; }
 if ($bootstrapSyncPath === '/validar') { require_once __DIR__ . '/account-qr-page.php'; accountQrPageServe(); }
 // The platform manual (PDF, public): opened from the «Manual» button and the end of the guided tour.
 if ($bootstrapSyncPath === '/manual.pdf') {
@@ -196,6 +197,11 @@ if ($bootstrapSyncPath === '/api/hashcod-file-code') {
     // Platform-generated file codes for Files uploads; checks Files access itself.
     $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
     require __DIR__ . '/hashcod-file-code-api.php';
+    exit;
+}
+if ($bootstrapSyncPath === '/api/hfm-qr') {
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/hfm-qr-api.php';
     exit;
 }
 if ($bootstrapSyncPath === '/api/hashcod-send') {

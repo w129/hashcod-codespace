@@ -50,6 +50,15 @@ async function withRenderedDocument({doc,dark=false,renderMarkdown,png=false},ca
  try{
   await prepareImages(root);
   if(document.fonts?.ready)await deadline(document.fonts.ready,5000,'Las fuentes no se cargaron a tiempo.').catch(()=>{});
+  // SVG images serialized by html2canvas need explicit computed theme colors.
+  for(const svg of root.querySelectorAll('.hce-diagram-svg')){
+   for(const el of svg.querySelectorAll('rect,polygon,polyline,text')){
+    const computed=getComputedStyle(el);
+    for(const key of ['fill','stroke','stroke-width'])el.setAttribute(key,computed.getPropertyValue(key));
+   }
+   const rect=svg.getBoundingClientRect();
+   svg.setAttribute('width',String(rect.width));svg.setAttribute('height',String(rect.height));
+  }
   return await capture(root);
  }finally{host.remove();}
 }

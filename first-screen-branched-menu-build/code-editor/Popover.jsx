@@ -5,7 +5,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 
-export default function Popover({ anchor, onClose, dark, width = 288, className = '', role = 'menu', label, children, onKeyDown, focusFirst = '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemcheckbox"], [role="menuitemradio"][aria-checked="true"], [role="gridcell"]' }) {
+export default function Popover({ anchor, onClose, dark, width = 288, className = '', role = 'menu', label, children, onKeyDown, keepTab=false, focusFirst = '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemcheckbox"], [role="menuitemradio"][aria-checked="true"], [role="gridcell"]' }) {
   const panel = React.useRef(null);
   const [pos, setPos] = React.useState(null);
   const place = React.useCallback(() => {
@@ -31,6 +31,7 @@ export default function Popover({ anchor, onClose, dark, width = 288, className 
     const i = all.indexOf(document.activeElement);
     const go = j => { e.preventDefault(); all[(j + all.length) % all.length]?.focus(); };
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(true); }
+    else if (e.key === 'Tab' && keepTab) { const fields=[...panel.current.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled)')]; const i=fields.indexOf(document.activeElement); if(fields.length&&(e.shiftKey?i<=0:i===fields.length-1)){e.preventDefault();fields[e.shiftKey?fields.length-1:0].focus();} }
     else if (e.key === 'Tab') onClose(false);
     else if (!all.length || i < 0 && !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
     else if (e.key === 'ArrowDown') go(i + 1);

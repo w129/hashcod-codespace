@@ -6,7 +6,7 @@ function requireValue(ok,message){if(!ok)throw Error(message);}
 const clean=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
 function idOf(v){return typeof v==='string'||Number.isSafeInteger(v)?String(v):'';}
 export function parseDiagram(source){
- requireValue(typeof source==='string'&&source.length<=262144,'El diagrama supera 256 KiB de texto.');
+ requireValue(typeof source==='string'&&source.length<=262144&&new TextEncoder().encode(source).length<=262144,'El diagrama supera 256 KiB de texto.');
  let raw;try{raw=JSON.parse(source);}catch{throw Error('JSON inválido. Revisa comas, comillas y llaves.');}
  requireValue(raw&&Array.isArray(raw.nodes)&&Array.isArray(raw.links??raw.edges),'Define las listas nodes y links (o edges).');
  const links=raw.links??raw.edges;
@@ -52,6 +52,7 @@ export function makeDiagram(graph){
  const {width,height,positions}=layoutDiagram(graph);
  const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,width,height,role:'img','aria-label':graph.title,class:'hce-diagram-svg'});
  svg.append(svgEl('title',{},graph.title));
+ svg.append(svgEl('desc',{},graph.nodes.map(n=>n.id+': '+n.label).join('; ')+'. '+graph.links.map(e=>e.source+' → '+e.target+(e.relation?' ('+e.relation+')':'')).join('; ')));
  // Draw relations before nodes. All user-provided data becomes text, never markup.
  for(const e of graph.links){
   const a=positions.get(e.source),b=positions.get(e.target);
@@ -83,8 +84,9 @@ export function makeDiagram(graph){
  return fig;
 }
 export function decorateDiagrams(root){
- for(const code of [...root.querySelectorAll('pre > code.language-hashcod-diagram')]){
-  try{code.parentElement.replaceWith(makeDiagram(parseDiagram(code.textContent)));}
+ const blocks=[...root.querySelectorAll('pre > code.language-hashcod-diagram')];
+ for(const [index,code] of blocks.entries()){
+  try{if(index>=24)throw Error('Máximo de 24 diagramas renderizados por documento.');code.parentElement.replaceWith(makeDiagram(parseDiagram(code.textContent)));}
   catch(error){const panel=element('div','hce-diagram hce-diagram-error','Diagrama: '+error.message);panel.setAttribute('role','status');code.parentElement.before(panel);}
  }
 }

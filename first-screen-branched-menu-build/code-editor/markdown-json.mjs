@@ -1,4 +1,5 @@
 import { parseTraceBody } from './trace-markdown.mjs';
+import { parseRepoLink } from './repo-card.mjs';
 
 // Versioned, source-first JSON. The original document is authoritative and lossless.
 // Blocks expose logical Markdown structure, not rendered HTML or executable code.
@@ -16,6 +17,7 @@ function node(t,depth){
  if(t.type==='code'){
   const language=String(t.lang||'').trim();
   const text=String(t.text??'');
+  if(language==='hashcod-repo'){const ref=parseRepoLink(text);if(ref)return {type:'repository',...ref};}
   if(language==='hashcod-trace'){
    const trace=parseTraceBody(text.replace(/\r\n?/g,'\n'));
    if(trace)return {type:'trace',...trace};

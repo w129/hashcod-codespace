@@ -25,7 +25,7 @@ function normalized(nodes,links,title='',directed=true){
  return {title:title?label(title,100,'Título'):'',directed:directed!==false,nodes:ns,links:es};
 }
 export function parseDiagram(source){
- if(typeof source!=='string'||source.length>MAX_INPUT)throw Error('El diagrama supera el límite de 64 KiB de texto.');
+ if(typeof source!=='string'||new TextEncoder().encode(source).length>MAX_INPUT)throw Error('El diagrama supera el límite de 64 KiB de texto.');
  const body=source.trim();
  if(body.startsWith('{')){
   let data;try{data=JSON.parse(body);}catch{throw Error('JSON de Graphify inválido.');}
@@ -60,7 +60,7 @@ export function layoutDiagram(graph){
  const grouped=new Map();
  for(const n of graph.nodes){const rank=ranks.get(n.id);if(!grouped.has(rank))grouped.set(rank,[]);grouped.get(rank).push(n);}
  const rows=[];for(const rank of [...grouped.keys()].sort((a,b)=>a-b)){const list=grouped.get(rank);for(let i=0;i<list.length;i+=3)rows.push(list.slice(i,i+3));}
- const W=204,H=100,GAP=60,ROW=190,PAD=28;
+ const W=204,H=100,GAP=60,ROW=190,PAD=64;
  const cols=Math.max(...rows.map(row=>row.length)),mainWidth=cols*W+(cols-1)*GAP;
  const nodes=rows.flatMap((row,r)=>row.map((n,i)=>({...n,row:r,x:PAD+(mainWidth-(row.length*W+(row.length-1)*GAP))/2+i*(W+GAP),y:PAD+r*ROW,w:W,h:H})));
  const byId=new Map(nodes.map(n=>[n.id,n]));
@@ -126,7 +126,7 @@ export function diagramSvg(graph){
   const lines=wrap(n.label,n.shape==='decision'?16:24);
   // For lengthy decision labels the full title remains accessible; render smaller text.
   const size=n.shape==='decision'?10:13,spacing=n.shape==='decision'?11:15;
-  lines.forEach((s,i)=>{svg+=txt(cx,cy-(lines.length-1)*spacing/2+4+i*spacing,s,'hce-diagram-text',size);});
+  svg+='<g><title>'+escape(n.label)+'</title>';lines.forEach((s,i)=>{svg+=txt(cx,cy-(lines.length-1)*spacing/2+4+i*spacing,s,'hce-diagram-text',size);});svg+='</g>';
  }
  return svg+'</svg>';
 }

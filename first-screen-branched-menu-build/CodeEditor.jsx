@@ -150,7 +150,7 @@ export default function CodeEditor() {
   const [previewHtml, setPreviewHtml] = React.useState('');
   const diagramPreviewSource=React.useRef(null);
   const [diagramPanel,setDiagramPanel]=React.useState(null);
-  const diagramAnchor=React.useRef(null),diagramDrag=React.useRef(null),diagramDragUntil=React.useRef(0);
+  const diagramAnchor=React.useRef(null),diagramDrag=React.useRef(null),diagramDragUntil=React.useRef(0),diagramSelected=React.useRef(null);
   const [panel, setPanel] = React.useState(null); // null | 'github' | 'gist' | 'palette'
   const [formatting, setFormatting] = React.useState(false);
   const [ghLinked, setGhLinked] = React.useState(() => Boolean(readToken()));
@@ -517,6 +517,9 @@ export default function CodeEditor() {
     const ctx=diagramContext(target);
     if(!ctx){setToast({text:'Actualiza la vista previa antes de editar el diagrama.'});return;}
     const shape=DIAGRAM_SHAPES.includes(action)?action:null;
+    const selected=diagramSelected.current;
+    if(nodeId)diagramSelected.current={source:ctx.source,index:ctx.index,fileId:ctx.fileId,nodeId};
+    else if(selected?.source===ctx.source&&selected.index===ctx.index&&selected.fileId===ctx.fileId)nodeId=selected.nodeId;
     try{diagramAnchor.current=target;setDiagramPanel({...ctx,graph:parseDiagram(ctx.source),action:shape?'add':action,shape,nodeId});}
     catch(error){setToast({text:error.message});}
   };
@@ -525,6 +528,7 @@ export default function CodeEditor() {
     const node=e.target.closest('[data-hfm-node]');
     if(!node||e.button!==0||!e.isPrimary||!node.ownerSVGElement)return;
     const ctx=diagramContext(node),p=svgPoint(node.ownerSVGElement,e);if(!ctx||!p)return;
+    diagramSelected.current={source:ctx.source,index:ctx.index,fileId:ctx.fileId,nodeId:node.dataset.hfmNode};
     diagramDrag.current={node,svg:node.ownerSVGElement,ctx,id:node.dataset.hfmNode,x:Number(node.dataset.nodeX),y:Number(node.dataset.nodeY),p,dx:0,dy:0,pointer:e.pointerId,moved:false};
     node.setPointerCapture(e.pointerId);
   };
@@ -606,6 +610,7 @@ export default function CodeEditor() {
     return () => { live = false; clearTimeout(t); };
   }, [mdPreview, file.id, file.doc, lang.id]); // eslint-disable-line react-hooks/exhaustive-deps
   React.useEffect(() => { if (mdPreview && lang.id !== 'markdown') setMdPreview(false); }, [lang.id, mdPreview]);
+  React.useEffect(()=>{setDiagramPanel(null);diagramSelected.current=null;},[file.id,mdPreview]);
   const zipAll = () => {
     const name = (readRepo()?.full_name.split('/')[1] || files.map(f => f.name.split('/')[0]).find(d => d && !d.includes('.')) || 'hashcod-proyecto') + '.zip';
     download(makeZip(files.map(f => (f.id === active ? { ...f, doc: docNow() } : f)), new Date(), emptyList), name);

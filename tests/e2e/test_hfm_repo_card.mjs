@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {parseRepoLink,repoData} from '../../first-screen-branched-menu-build/code-editor/repo-card.mjs';
+assert.deepEqual(parseRepoLink('https://github.com/vercel/next.js.git'),{owner:'vercel',repo:'next.js',url:'https://github.com/vercel/next.js'});
+for(const url of ['https://github.com.evil.test/a/b','https://github.com/a/b/tree/main','https://github.com/a/..','https://github.com/a/b?token=x','http://github.com/a/b','https://github.com/owner/repository'])assert.equal(parseRepoLink(url),null);
+let calls=0;
+const ref=parseRepoLink('https://github.com/shadcn-ui/ui');
+const mock=async(url,options)=>{calls++;assert.equal(url,'https://api.github.com/repos/shadcn-ui/ui');assert.equal(options.credentials,'omit');return {ok:true,json:async()=>({full_name:'shadcn-ui/ui',description:'Example',language:'TypeScript',stargazers_count:42,forks_count:0,license:{spdx_id:'MIT'},topics:['ui']})};};
+const [a,b]=await Promise.all([repoData(ref,mock),repoData(ref,mock)]);
+assert.equal(calls,1);assert.deepEqual(a,b);assert.equal(a.stars,42);assert.equal(a.forks,0);assert.equal(a.license,'MIT');
+assert.equal(await repoData(parseRepoLink('https://github.com/test/missing'),async()=>({ok:false})),null);
+assert.equal(await repoData(parseRepoLink('https://github.com/test/private'),async()=>({ok:true,json:async()=>({full_name:'test/private',private:true})})),null);
+console.log('HFM RepoCard model tests passed.');

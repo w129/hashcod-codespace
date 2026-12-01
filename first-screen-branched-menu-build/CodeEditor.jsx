@@ -146,6 +146,7 @@ export default function CodeEditor() {
   const [runState, setRunState] = React.useState(null); // null | {status:'running'} | {status, ms}
   const [mdPreview, setMdPreview] = React.useState(false);
   const [previewHtml, setPreviewHtml] = React.useState('');
+  const diagramPreviewSource=React.useRef(null);
   const [panel, setPanel] = React.useState(null); // null | 'github' | 'gist' | 'palette'
   const [formatting, setFormatting] = React.useState(false);
   const [ghLinked, setGhLinked] = React.useState(() => Boolean(readToken()));
@@ -489,6 +490,8 @@ export default function CodeEditor() {
     const {hfmDiagramSource:source,hfmDiagramIndex:index,hfmDiagramTotal:total,hfmDiagramCurrent:current}=select.dataset;
     const style=select.value;
     if(style===current)return;
+    const snapshot=diagramPreviewSource.current;
+    if(!snapshot||snapshot.id!==activeRef.current||snapshot.doc!==editor.current?.getDoc()){select.value=current;return;}
     const ok=editor.current?.markdown('diagramStyle',{source,index:Number(index),total:Number(total),style});
     if(!ok){select.value=current;setToast({text:'No se pudo localizar el bloque de diagrama. Reabre la vista previa o cambia style en la fuente.'});}
   };
@@ -538,9 +541,10 @@ export default function CodeEditor() {
   React.useEffect(() => {
     if (!mdPreview || lang.id !== 'markdown') return undefined;
     let live = true;
-    const t = setTimeout(() => { needCore().then(core => core.tools.renderMarkdown(file.doc)).then(html => { if (live) setPreviewHtml(html); }).catch(() => {}); }, 200);
+    diagramPreviewSource.current=null;
+    const t = setTimeout(() => { needCore().then(core => core.tools.renderMarkdown(file.doc)).then(html => { if (live) {diagramPreviewSource.current={id:file.id,doc:file.doc};setPreviewHtml(html);} }).catch(() => {}); }, 200);
     return () => { live = false; clearTimeout(t); };
-  }, [mdPreview, file.doc, lang.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mdPreview, file.id, file.doc, lang.id]); // eslint-disable-line react-hooks/exhaustive-deps
   React.useEffect(() => { if (mdPreview && lang.id !== 'markdown') setMdPreview(false); }, [lang.id, mdPreview]);
   const zipAll = () => {
     const name = (readRepo()?.full_name.split('/')[1] || files.map(f => f.name.split('/')[0]).find(d => d && !d.includes('.')) || 'hashcod-proyecto') + '.zip';

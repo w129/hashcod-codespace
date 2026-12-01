@@ -28,7 +28,7 @@ import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261201-hfm-repo1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261201-hfm-qr1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -365,6 +365,14 @@ export default function CodeEditor() {
     if(!detail.accepted){detail.done();setToast({text:detail.reason||'Tokenización requiere Files y una cuenta con acceso Pro. Abre la plataforma con tu cuenta.'});return;}
     setExpanded(false);
   };
+  const qrSnapshot = () => {
+    const current=filesRef.current.find(f=>f.id===activeRef.current);
+    if(!current||!(/\.(md|markdown)$/i.test(current.name)))return null;
+    if(current.trace?.length){setToast({text:'Convierte primero los bloques Trace antiguos a Markdown.'});return null;}
+    const doc=editor.current?.getDoc()??current.doc;
+    if(new Blob([doc]).size>262144){setToast({text:'El QR admite documentos de hasta 256 KiB.'});return null;}
+    return {name:baseName(current.name),doc,dark:prefs.dark};
+  };
   const sendMarkdown = () => {
     const current=filesRef.current.find(f=>f.id===activeRef.current);
     if(!current||!(/\.(md|markdown)$/i.test(current.name)))return;
@@ -679,7 +687,7 @@ export default function CodeEditor() {
     </div>
   </div>;
   const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
-  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
+  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
   const tokenLabel = tokenError ? 'Tokens no disponibles' : tokenCount === undefined ? 'Calculando tokens…' : `${tokenCount.toLocaleString('es-DO')} ${tokenCount === 1 ? 'token' : 'tokens'}`;
   const header = <div className="hce-header">
     <div className="hce-title">

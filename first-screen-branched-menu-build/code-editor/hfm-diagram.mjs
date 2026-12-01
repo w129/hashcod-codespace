@@ -105,7 +105,7 @@ export function makeDiagram(graph){
  head.append(element('strong','hce-diagram-title',graph.title),element('span','hce-diagram-meta',graph.nodes.length+' nodos · '+graph.links.length+' conexiones'));fig.append(head);
  const viewport=element('div','hce-diagram-canvas');
  const {width,height,positions,channel}=layoutDiagram(graph);
- const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,width,height,role:'img','aria-label':graph.title,class:'hce-diagram-svg'+(width>420?' is-wide':'')});
+ const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,width,height,role:'img','aria-label':graph.title,class:'hce-diagram-svg'+(width>420?' is-wide':''),style:'max-width:'+width+'px'});
  svg.append(svgEl('title',{},graph.title));
  svg.append(svgEl('desc',{},graph.nodes.map(n=>n.id+': '+n.label).join('; ')+'. '+graph.links.map(e=>e.source+' → '+e.target+(e.relation?' ('+e.relation+')':'')).join('; ')));
  // Draw relations before nodes. All user-provided data becomes text, never markup.
@@ -121,8 +121,8 @@ export function makeDiagram(graph){
    let segment=[points[0],points[1]];
    for(let i=1;i<points.length;i++)if(Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1])>Math.hypot(segment[1][0]-segment[0][0],segment[1][1]-segment[0][1]))segment=[points[i-1],points[i]];
    const [p,q]=segment,x=(p[0]+q[0])/2,y=(p[1]+q[1])/2,vertical=p[0]===q[0];
-   const lines=wrapLabel(e.relation,22,2);
-   lines.forEach((line,i)=>group.append(svgEl('text',{x:vertical?Math.min(width-8,x+10):x,y:y-5+i*13,'text-anchor':vertical?'start':'middle','font-size':11,'font-weight':500,fill:'#52525b',stroke:'#ffffff','stroke-width':5,'stroke-linejoin':'round','paint-order':'stroke fill',class:'hce-diagram-edge-label'},line)));
+   const lines=wrapLabel(e.relation,vertical?14:22,2);
+   lines.forEach((line,i)=>group.append(svgEl('text',{x:vertical?(x>width/2?x-10:x+10):x,y:y-5+i*13,'text-anchor':vertical?(x>width/2?'end':'start'):'middle','font-size':11,'font-weight':500,fill:'#52525b',stroke:'#ffffff','stroke-width':5,'stroke-linejoin':'round','paint-order':'stroke fill',class:'hce-diagram-edge-label'},line)));
   }
   svg.append(group);
  }

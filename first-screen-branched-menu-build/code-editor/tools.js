@@ -126,7 +126,9 @@ export async function renderMarkdown(md, {readOnly=false} = {}) {
   });
   renderTraceBlocks(box, md2, (html, options) => DOMPurify.sanitize(html, options), {readOnly});
   decorateCodeBlocks(box);
-  decorateDiagrams(box);
+  // Trusted selectors are generated only after sanitization.
+  box.querySelectorAll('[data-hfm-diagram-source]').forEach(n=>n.removeAttribute('data-hfm-diagram-source'));
+  decorateDiagrams(box,{readOnly});
   await decorateRepoCards(box);
   return box.innerHTML;
 }

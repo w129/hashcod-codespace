@@ -1,3 +1,4 @@
+import {DIAGRAM_STYLES,diagramStyle} from './diagram-styles.mjs';
 // HFM native graph directive. Compatible with the node-link JSON exported by Graphify.
 // Independent implementation; see docs/CODE_EDITOR.md for upstream design references.
 export const DIAGRAM_EXAMPLE=JSON.stringify({title:'Diagrama',directed:true,nodes:[{id:'a',label:'Inicio'},{id:'b',label:'Proceso'},{id:'c',label:'Resultado'}],links:[{source:'a',target:'b',relation:'inicia'},{source:'b',target:'c',relation:'genera'}]},null,2);
@@ -9,21 +10,22 @@ function idOf(v){return typeof v==='string'||Number.isSafeInteger(v)?String(v):'
 export const DIAGRAM_SOURCE='node inicio "Inicio" start\nnode proceso "Validación"\nnode fin "Resultado" end\n\ninicio -> proceso\nproceso -> fin';
 const sourceShapes=new Set(['step','start','end','decision']);
 function parseSource(body){
- const nodes=[],links=[];let title='Diagrama';
+ const nodes=[],links=[];let title='Diagrama',style='original';
  for(const [i,raw] of body.split(/\r?\n/).entries()){
   const line=raw.trim();if(!line||line.startsWith('#'))continue;
   const n=/^node\s+([A-Za-z_][A-Za-z0-9_.-]{0,63})\s+("(?:[^"\\]|\\.)*")(?:\s+(step|start|end|decision))?$/.exec(line);
   const e=/^([A-Za-z_][A-Za-z0-9_.-]{0,63})\s*->\s*([A-Za-z_][A-Za-z0-9_.-]{0,63})(?:\s+("(?:[^"\\]|\\.)*"))?$/.exec(line);
-  const t=/^title\s+(".*")$/.exec(line);
+  const t=/^title\s+(".*")$/.exec(line),theme=/^style\s+(".*")$/.exec(line);
   try{
    if(n)nodes.push({id:n[1],label:JSON.parse(n[2]),shape:n[3]||'step'});
    else if(e)links.push({source:e[1],target:e[2],relation:e[3]?JSON.parse(e[3]):''});
    else if(t)title=JSON.parse(t[1]);
+   else if(theme)style=diagramStyle(JSON.parse(theme[1]));
    else throw Error('usa node ID "Texto" o ID -> ID "Relación".');
   }catch(error){throw Error('Línea '+(i+1)+': '+error.message);}
   requireValue(nodes.length<=MAX_NODES&&links.length<=MAX_LINKS,'Demasiados nodos o conexiones.');
  }
- return {title,directed:true,nodes,links};
+ return {title,directed:true,nodes,links,style};
 }
 
 export function parseDiagram(source){
@@ -45,7 +47,7 @@ export function parseDiagram(source){
   requireValue(ids.has(source)&&ids.has(target),'Conexión '+(i+1)+' apunta a un nodo inexistente.');
   return {source,target,relation:clean(e.relation??e.label,64),confidence:clean(e.confidence,30)};
  });
- return {title:clean(raw.title,100)||'Diagrama',directed:raw.directed!==false,nodes,links:edges};
+ return {title:clean(raw.title,100)||'Diagrama',directed:raw.directed!==false,nodes,links:edges,style:diagramStyle(raw.style)};
 }
 // Assign breadth-first layers from roots, then cover disconnected/cyclic components.
 // Chunk wide layers into rows to preserve legible node sizes in the editor.
@@ -102,9 +104,17 @@ function wrapLabel(value,max=23,maxLines=3){
  if(lines.length>maxLines){const visible=lines.slice(0,maxLines);visible[maxLines-1]=Array.from(visible[maxLines-1]).slice(0,max-1).join('')+'…';return visible;}
  return lines;
 }
-export function makeDiagram(graph){
+export function makeDiagram(graph,control=null){
  const fig=element('figure','hce-diagram'),head=element('figcaption','hce-diagram-head');
- head.append(element('strong','hce-diagram-title',graph.title),element('span','hce-diagram-meta',graph.nodes.length+' nodos · '+graph.links.length+' conexiones'));fig.append(head);
+  const theme=diagramStyle(graph.style);fig.setAttribute('data-diagram-style',theme);
+ const meta=element('div','hce-diagram-actions');
+ meta.append(element('span','hce-diagram-meta',graph.nodes.length+' nodos · '+graph.links.length+' conexiones'));
+ if(control){
+  const select=element('select','hce-diagram-style-select');select.setAttribute('aria-label','Estilo del diagrama');
+  for(const [id,label] of DIAGRAM_STYLES){const option=element('option','',label);option.setAttribute('value',id);if(id===theme)option.setAttribute('selected','');select.append(option);}
+  select.setAttribute('data-hfm-diagram-source',control.source);select.setAttribute('data-hfm-diagram-index',String(control.index));select.setAttribute('data-hfm-diagram-total',String(control.total));select.setAttribute('data-hfm-diagram-current',theme);meta.append(select);
+ }
+ head.append(element('strong','hce-diagram-title',graph.title),meta);fig.append(head);
  const viewport=element('div','hce-diagram-canvas');
  const {width,height,positions,channel}=layoutDiagram(graph);
  const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,width,height,role:'img','aria-label':graph.title,class:'hce-diagram-svg'+(width>420?' is-wide':''),style:'max-width:'+width+'px'});
@@ -133,7 +143,13 @@ export function makeDiagram(graph){
   g.append(svgEl('title',{},[n.label,n.detail,n.community].filter(Boolean).join(' · ')));
   const style={class:'hce-diagram-shape',fill:'#ffffff',stroke:'#52525b','stroke-width':n.accent||n.shape==='end'?1.8:1.2};
   if(n.shape==='decision')g.append(svgEl('polygon',{...style,points:[[p.x+p.w/2,p.y],[p.x+p.w,p.y+p.h/2],[p.x+p.w/2,p.y+p.h],[p.x,p.y+p.h/2]].map(v=>v.join(',')).join(' ')}));
-  else g.append(svgEl('rect',{...style,x:p.x,y:p.y,width:p.w,height:p.h,rx:n.shape==='step'?9:p.h/2}));
+  else if(theme==='sketch'&&n.shape==='step'){
+   const x=p.x,y=p.y,w=p.w,h=p.h;
+   g.append(svgEl('path',{...style,d:'M '+(x+4)+' '+(y+2)+' Q '+(x+w/2)+' '+(y-3)+' '+(x+w-4)+' '+(y+2)+' Q '+(x+w+3)+' '+(y+h/2)+' '+(x+w-2)+' '+(y+h-3)+' Q '+(x+w/2)+' '+(y+h+2)+' '+(x+3)+' '+(y+h-1)+' Q '+(x-3)+' '+(y+h/2)+' '+(x+4)+' '+(y+2)+' Z'}));
+  }else g.append(svgEl('rect',{...style,x:p.x,y:p.y,width:p.w,height:p.h,rx:n.shape==='step'?({flow:8,workflow:15,technical:2,beam:15}[theme]||9):p.h/2}));
+  if(theme==='flow'||theme==='workflow'){
+   for(const y of [p.y,p.y+p.h])g.append(svgEl('circle',{cx:p.x+p.w/2,cy:y,r:4.5,fill:'#ffffff',stroke:'#52525b','stroke-width':1.3,class:'hce-diagram-port'}));
+  }
   const lines=wrapLabel(n.label,n.shape==='decision'?15:24,n.shape==='decision'?2:3),hasDetail=Boolean(n.detail||n.community)&&lines.length<3,first=p.y+p.h/2-(lines.length-1)*8+(hasDetail?-4:5);
   lines.forEach((line,i)=>g.append(svgEl('text',{x:p.x+p.w/2,y:first+i*16,'text-anchor':'middle','font-size':n.shape==='decision'?12:14,'font-weight':600,fill:'#18181b',class:'hce-diagram-label'},line)));
   if(hasDetail)g.append(svgEl('text',{x:p.x+p.w/2,y:n.shape==='decision'?p.y+p.h/2+20:p.y+p.h-12,'text-anchor':'middle','font-size':10,fill:'#52525b',class:'hce-diagram-detail'},(n.detail||n.community).slice(0,n.shape==='decision'?16:27)));
@@ -143,10 +159,11 @@ export function makeDiagram(graph){
  if(graph.links.some(e=>e.confidence==='INFERRED'))fig.append(element('div','hce-diagram-legend','Línea discontinua: relación inferida'));
  return fig;
 }
-export function decorateDiagrams(root){
+export function decorateDiagrams(root,{readOnly=true}={}){
  const blocks=[...root.querySelectorAll('pre > code.language-hashcod-diagram')];
+ const totals=new Map(),seen=new Map();for(const code of blocks){const key=code.textContent.trim();totals.set(key,(totals.get(key)||0)+1);}
  for(const [index,code] of blocks.entries()){
-  try{if(index>=24)throw Error('Máximo de 24 diagramas renderizados por documento.');code.parentElement.replaceWith(makeDiagram(parseDiagram(code.textContent)));}
+  try{if(index>=24)throw Error('Máximo de 24 diagramas renderizados por documento.');const source=code.textContent,key=source.trim(),occurrence=seen.get(key)||0;seen.set(key,occurrence+1);code.parentElement.replaceWith(makeDiagram(parseDiagram(source),readOnly?null:{source,index:occurrence,total:totals.get(key)}));}
   catch(error){const panel=element('div','hce-diagram hce-diagram-error','Diagrama: '+error.message);panel.setAttribute('role','status');code.parentElement.before(panel);}
  }
 }

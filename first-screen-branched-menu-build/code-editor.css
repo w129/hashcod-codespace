@@ -543,3 +543,27 @@
 .hce-diagram-edge-label{stroke:var(--hfm-diagram-paper);paint-order:stroke fill}.hce-diagram-edge>path,.hce-block.is-dark .hce-diagram-edge>path{stroke:var(--hfm-diagram-muted)}
 .hce-diagram-legend{padding:10px 16px}.hce-pdf-capture .hce-diagram-svg.is-wide,.hce-png-capture .hce-diagram-svg.is-wide{min-width:0}
 @media(max-width:480px){.hce-diagram-head{padding:10px 12px}.hce-diagram-canvas{padding:8px}}
+
+/* Selectable HFM-native visual profiles, inspired by open-source diagram UI references. */
+.hce-diagram-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.hce-diagram-style-select{max-width:175px;height:28px;padding:0 6px;border:1px solid var(--hce-line);border-radius:6px;color:var(--hce-fg);background:var(--hce-panel);font:500 11px system-ui,sans-serif;cursor:pointer}
+.hce-diagram-style-select:focus-visible{outline:2px solid #71717a;outline-offset:2px}
+.hce-md .hce-diagram[data-diagram-style="flow"]{--hfm-diagram-paper:#fff;--hfm-diagram-panel:#fff;--hfm-diagram-ink:#18181b;--hfm-diagram-muted:#52525b;--hfm-diagram-accent:#f4f4f5}
+.hce-md .hce-diagram[data-diagram-style="workflow"]{--hfm-diagram-paper:#f8fafc;--hfm-diagram-panel:#eaf0f8;--hfm-diagram-ink:#1e293b;--hfm-diagram-muted:#475569;--hfm-diagram-accent:#dbe5f2}
+.hce-md .hce-diagram[data-diagram-style="technical"]{--hfm-diagram-paper:#f7faff;--hfm-diagram-panel:#e8f0ff;--hfm-diagram-ink:#183762;--hfm-diagram-muted:#365d9b;--hfm-diagram-accent:#d7e6ff}
+.hce-md .hce-diagram[data-diagram-style="sketch"]{--hfm-diagram-paper:#fffcf2;--hfm-diagram-panel:#fff4d9;--hfm-diagram-ink:#49381f;--hfm-diagram-muted:#765b35;--hfm-diagram-accent:#f7e9c5}
+.hce-md .hce-diagram[data-diagram-style="beam"]{--hfm-diagram-paper:#17171a;--hfm-diagram-panel:#242429;--hfm-diagram-ink:#fafafa;--hfm-diagram-muted:#b4b4bd;--hfm-diagram-accent:#34343c}
+.hce-block.is-dark .hce-md .hce-diagram[data-diagram-style="flow"]{--hfm-diagram-paper:#151518;--hfm-diagram-panel:#1e1e22;--hfm-diagram-ink:#fafafa;--hfm-diagram-muted:#a1a1aa;--hfm-diagram-accent:#303036}
+.hce-block.is-dark .hce-md .hce-diagram[data-diagram-style="workflow"]{--hfm-diagram-paper:#17212f;--hfm-diagram-panel:#25354a;--hfm-diagram-ink:#f1f5f9;--hfm-diagram-muted:#bac9df;--hfm-diagram-accent:#334760}
+.hce-block.is-dark .hce-md .hce-diagram[data-diagram-style="technical"]{--hfm-diagram-paper:#131f34;--hfm-diagram-panel:#1d3252;--hfm-diagram-ink:#e8f0ff;--hfm-diagram-muted:#a3c5f8;--hfm-diagram-accent:#29496d}
+.hce-block.is-dark .hce-md .hce-diagram[data-diagram-style="sketch"]{--hfm-diagram-paper:#29241b;--hfm-diagram-panel:#3a3123;--hfm-diagram-ink:#fff5df;--hfm-diagram-muted:#d2b88f;--hfm-diagram-accent:#51422d}
+.hce-md .hce-diagram[data-diagram-style]{color:var(--hfm-diagram-ink)}
+.hce-md .hce-diagram[data-diagram-style] .hce-diagram-meta,.hce-md .hce-diagram[data-diagram-style] .hce-diagram-legend{color:var(--hfm-diagram-muted)}
+.hce-diagram[data-diagram-style="flow"] .hce-diagram-canvas{background-image:radial-gradient(var(--hfm-diagram-muted) .55px,transparent .55px);background-size:18px 18px}
+.hce-diagram[data-diagram-style="technical"] .hce-diagram-canvas{background-image:linear-gradient(#7892b41a 1px,transparent 1px),linear-gradient(90deg,#7892b41a 1px,transparent 1px);background-size:20px 20px}
+.hce-diagram[data-diagram-style="workflow"] .hce-diagram-node>.hce-diagram-shape{stroke-width:1.8}
+.hce-diagram[data-diagram-style="sketch"] .hce-diagram-node>.hce-diagram-shape{stroke-width:1.8;stroke-linejoin:round}
+.hce-diagram[data-diagram-style="beam"] .hce-diagram-edge>path{stroke-width:2.8}
+.hce-diagram[data-diagram-style="beam"] .hce-diagram-node>.hce-diagram-shape{stroke-width:1.6}
+.hce-diagram-port{fill:var(--hfm-diagram-paper);stroke:var(--hfm-diagram-muted)}
+@media(max-width:480px){.hce-diagram-actions{justify-content:flex-start;gap:6px}.hce-diagram-style-select{max-width:145px}}

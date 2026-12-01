@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {DIAGRAM_EXAMPLE,parseDiagram,layoutDiagram,makeDiagram,decorateDiagrams} from '../../first-screen-branched-menu-build/code-editor/hfm-diagram.mjs';
+import {DIAGRAM_SOURCE,DIAGRAM_EXAMPLE,parseDiagram,layoutDiagram,makeDiagram,decorateDiagrams} from '../../first-screen-branched-menu-build/code-editor/hfm-diagram.mjs';
 const sample=parseDiagram(DIAGRAM_EXAMPLE);
 assert.equal(sample.nodes.length,3);
 assert.equal(sample.links.length,2);
@@ -27,3 +27,12 @@ assert.equal(replaced.tag,'figure');
 let error;decorateDiagrams({querySelectorAll:()=>[{textContent:'bad',parentElement:{before:n=>error=n}}]});
 assert.equal(error.attrs.role,'status');
 console.log('HFM diagram regression checks passed.');
+
+const sourceGraph=parseDiagram(DIAGRAM_SOURCE);
+assert.equal(sourceGraph.nodes.length,3);
+assert.equal(sourceGraph.nodes[0].shape,'start');
+assert.equal(sourceGraph.nodes[2].shape,'end');
+const decisionGraph=parseDiagram('node a "¿Correcto?" decision\nnode b "Fin" end\na -> b "Sí"');
+assert.equal(decisionGraph.links[0].relation,'Sí');
+assert.ok(walk(makeDiagram(decisionGraph)).some(n=>n.tag==='polygon'));
+assert.throws(()=>parseDiagram('node a "A"\na -> b'));

@@ -269,6 +269,11 @@ export function runMarkdown(view, name, arg) {
     const lang=name==='c-block'?'c':name==='java-block'?'java':'python';
     ok=block(view,'```'+lang+'\n\n```',4+lang.length);
   }
+  else if(name==='repo-card'){
+    if(inCode(view.state,view.state.selection.main.to))return false;
+    const prefix='~~~hashcod-repo\n',url='https://github.com/owner/repository';
+    ok=block(view,prefix+url+'\n~~~',prefix.length,prefix.length+url.length);
+  }
   else if (name === 'table') ok = table(view, arg);
   else if (name === 'hr') ok = block(view, '---');
   else if (name === 'alert') ok = alert(view, arg);

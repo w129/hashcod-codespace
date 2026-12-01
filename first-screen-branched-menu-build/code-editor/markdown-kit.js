@@ -1,3 +1,4 @@
+import {editDiagramStyle} from './diagram-styles.mjs';
 import { DIAGRAM_SOURCE } from './hfm-diagram.mjs';
 import { serializeMdTrace, findMdTraces, editMdTrace } from './trace-markdown.mjs';
 // Markdown en el editor de código (docs/CODE_EDITOR.md): GFM (tablas, tachado, tareas) más «==resaltado==», los mandos de la barra
@@ -296,6 +297,11 @@ export function runMarkdown(view, name, arg) {
       const titleEnd = text.indexOf('\n',titleAt);
       ok = block(view,text,titleAt,titleEnd<0?titleAt:titleEnd);
     }
+  }
+  else if(name==='diagramStyle'){
+    const change=editDiagramStyle(view.state.doc.toString(),arg);
+    if(!change)return false;
+    view.dispatch({changes:change,userEvent:'input.format'});return true;
   }
   else if (name === 'traceUpdate') {
     const change=editMdTrace(view.state.doc.toString(),arg?.id,arg?.patch||{});

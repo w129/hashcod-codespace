@@ -1,3 +1,4 @@
+import { DIAGRAM_EXAMPLE } from './hfm-diagram.mjs';
 import { serializeMdTrace, findMdTraces, editMdTrace } from './trace-markdown.mjs';
 // Markdown en el editor de código (docs/CODE_EDITOR.md): GFM (tablas, tachado, tareas) más «==resaltado==», los mandos de la barra
 // de Markdown (negrita, cursiva, tachado, resaltar, código, títulos, listas, cita, enlace, imagen, tabla, bloque de código, aviso,
@@ -273,6 +274,12 @@ export function runMarkdown(view, name, arg) {
     if(inCode(view.state,view.state.selection.main.to))return false;
     const prefix='~~~hashcod-repo\n',url='https://github.com/owner/repository';
     ok=block(view,prefix+url+'\n~~~',prefix.length,prefix.length+url.length);
+  }
+  else if(name==='diagram-block'){
+    if(inCode(view.state,view.state.selection.main.to))return false;
+    const prefix='~~~hashcod-diagram\n';
+    const titleAt=DIAGRAM_EXAMPLE.indexOf('"Diagrama"')+1;
+    ok=block(view,prefix+DIAGRAM_EXAMPLE+'\n~~~',prefix.length+titleAt,prefix.length+titleAt+'Diagrama'.length);
   }
   else if (name === 'table') ok = table(view, arg);
   else if (name === 'hr') ok = block(view, '---');

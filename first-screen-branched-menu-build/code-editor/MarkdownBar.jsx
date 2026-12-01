@@ -22,6 +22,7 @@ import MarkdownHTMLIcon from './MarkdownHTMLIcon';
 import MarkdownJSONIcon from './MarkdownJSONIcon';
 import MarkdownGitHubIcon from './MarkdownGitHubIcon';
 import MarkdownQrButton from './MarkdownQrButton';
+import MarkdownGraphifyIcon from './MarkdownGraphifyIcon';
 import { TraceIcon } from './MarkdownTracePicker';
 
 const Icon = ({ icon, size = 15 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
@@ -137,6 +138,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTr
     <button type="button" className="hce-md-btn" data-md="export-json" aria-label="Descargar fuente Markdown en JSON" title={exportingJson?'Generando JSON…':'Descargar fuente Markdown en JSON'} disabled={exportingPdf||exportingPng||exportingHtml||exportingJson} aria-busy={Boolean(exportingJson)} onMouseDown={keep} onClick={onExportJson}><MarkdownJSONIcon /></button>
     {btn('repo-card', <MarkdownGitHubIcon />, 'Insertar repositorio de GitHub')}
     <MarkdownQrButton key={qrFileId} dark={dark} onSnapshot={onQrSnapshot}/>
+    {btn('diagram-block', <MarkdownGraphifyIcon />, 'Insertar diagrama Graphify')}
     <span className="hce-toolbar-spacer" />
 
     {open === 'heading' && <Popover anchor={refs.heading} onClose={close} dark={dark} label="Estilo del texto" width={232}>

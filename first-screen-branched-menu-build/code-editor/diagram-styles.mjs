@@ -5,8 +5,8 @@ export const DIAGRAM_STYLES=Object.freeze([
 ].map(pair=>Object.freeze(pair)));
 export const diagramStyle=value=>DIAGRAM_STYLES.some(([id])=>id===value)?value:'original';
 const normalized=body=>String(body).replace(/\r\n?/g,'\n').trim();
-export function editDiagramStyle(doc,{source,index,total,style}={}){
- if(typeof doc!=='string'||typeof source!=='string'||!DIAGRAM_STYLES.some(([id])=>id===style)||!Number.isSafeInteger(index)||!Number.isSafeInteger(total))return null;
+export function locateDiagram(doc,{source,index,total}={}){
+ if(typeof doc!=='string'||typeof source!=='string'||!Number.isSafeInteger(index)||!Number.isSafeInteger(total))return null;
  const rows=doc.match(/[^\n]*\n|[^\n]+$/g)||[],matches=[];
  let offset=0,fence=null;
  for(const row of rows){
@@ -25,7 +25,12 @@ export function editDiagramStyle(doc,{source,index,total,style}={}){
  }
  const candidates=matches.filter(m=>normalized(m.body)===normalized(source));
  if(candidates.length!==total||index<0||index>=total)return null;
- const match=candidates[index],nl=match.body.includes('\r\n')?'\r\n':'\n';
+ return candidates[index];
+}
+export function editDiagramStyle(doc,args={}){
+ const {style}=args;if(!DIAGRAM_STYLES.some(([id])=>id===style))return null;
+ const match=locateDiagram(doc,args);if(!match)return null;
+ const nl=match.body.includes('\r\n')?'\r\n':'\n';
  let body;
  if(match.body.trimStart().startsWith('{')){
   let data;try{data=JSON.parse(match.body);}catch{return null;}

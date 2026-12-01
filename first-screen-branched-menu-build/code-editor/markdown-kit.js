@@ -1,3 +1,4 @@
+import {editVisualDiagram} from './diagram-edit.mjs';
 import {editDiagramStyle} from './diagram-styles.mjs';
 import { DIAGRAM_SOURCE } from './hfm-diagram.mjs';
 import { serializeMdTrace, findMdTraces, editMdTrace } from './trace-markdown.mjs';
@@ -297,6 +298,11 @@ export function runMarkdown(view, name, arg) {
       const titleEnd = text.indexOf('\n',titleAt);
       ok = block(view,text,titleAt,titleEnd<0?titleAt:titleEnd);
     }
+  }
+  else if(name==='diagramVisual'){
+    const change=editVisualDiagram(view.state.doc.toString(),arg);
+    if(!change)return false;
+    view.dispatch({changes:change,userEvent:'input.format'});return true;
   }
   else if(name==='diagramStyle'){
     const change=editDiagramStyle(view.state.doc.toString(),arg);

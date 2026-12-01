@@ -28,7 +28,7 @@ import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261201-hfm-graphify-design2';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261201-hfm-diagram-styles1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -483,6 +483,15 @@ export default function CodeEditor() {
   };
   React.useEffect(()=>{setTracePicker(null);},[active,expanded,mdPreview]);
   // Vista previa: los enlaces del índice bajan a su título dentro de la vista; las casillas de tarea se marcan de verdad en el texto.
+  const onPreviewInput = e => {
+    const select=e.target.closest('select.hce-diagram-style-select[data-hfm-diagram-source]');
+    if(!select||!e.currentTarget.contains(select))return;
+    const {hfmDiagramSource:source,hfmDiagramIndex:index,hfmDiagramTotal:total,hfmDiagramCurrent:current}=select.dataset;
+    const style=select.value;
+    if(style===current)return;
+    const ok=editor.current?.markdown('diagramStyle',{source,index:Number(index),total:Number(total),style});
+    if(!ok){select.value=current;setToast({text:'No se pudo localizar el bloque de diagrama. Reabre la vista previa o cambia style en la fuente.'});}
+  };
   const onPreviewClick = e => {
     const trace = e.target.closest('button[data-trace-action][data-trace-id]');
     if(trace){
@@ -687,7 +696,7 @@ export default function CodeEditor() {
       {consoleLines.map((l, i) => <pre key={i} className={`hce-console-line is-${l.type}`}><span>{l.t} ms</span>{l.text}</pre>)}
     </div>
   </div>;
-  const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
+  const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} onInput={onPreviewInput} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
   const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} qrFileId={file.id} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
   const tokenLabel = tokenError ? 'Tokens no disponibles' : tokenCount === undefined ? 'Calculando tokens…' : `${tokenCount.toLocaleString('es-DO')} ${tokenCount === 1 ? 'token' : 'tokens'}`;
   const header = <div className="hce-header">

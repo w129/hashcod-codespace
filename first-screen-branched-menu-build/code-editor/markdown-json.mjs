@@ -1,3 +1,4 @@
+import { parseDiagram } from './diagram.mjs';
 import { parseTraceBody } from './trace-markdown.mjs';
 import { parseRepoLink } from './repo-card.mjs';
 
@@ -17,6 +18,7 @@ function node(t,depth){
  if(t.type==='code'){
   const language=String(t.lang||'').trim();
   const text=String(t.text??'');
+  if(language==='hashcod-diagram'){try{return {type:'diagram',...parseDiagram(text)};}catch{/* retain invalid source as code */}}
   if(language==='hashcod-repo'){const ref=parseRepoLink(text);if(ref)return {type:'repository',...ref};}
   if(language==='hashcod-trace'){
    const trace=parseTraceBody(text.replace(/\r\n?/g,'\n'));

@@ -75,7 +75,8 @@ export function routeDiagramEdge(a,b,channel,index=0){
  const ax=a.x+a.w/2,bx=b.x+b.w/2,ay=a.y+a.h,by=b.y;
  const lane=index%4*6;
  if(a===b){
-  return [[ax-18,ay],[ax-18,ay+28+lane],[ax+18,ay+28+lane],[ax+18,ay]];
+  const portY=a.shape==='decision'?ay-18*a.h/a.w:ay;
+  return [[ax-18,portY],[ax-18,ay+28+lane],[ax+18,ay+28+lane],[ax+18,portY]];
  }
  if(b.row===a.row+1){
   const middle=ay+(by-ay)/2+(index%5-2)*5;
@@ -86,7 +87,8 @@ export function routeDiagramEdge(a,b,channel,index=0){
   return [[ax,ay],[ax,y],[bx,y],[bx,b.y+b.h]];
  }
  const x=channel+lane*3;
- return [[ax,ay],[ax,ay+22+lane],[x,ay+22+lane],[x,by-22-lane],[bx,by-22-lane],[bx,by]];
+ const enter=Math.max(8,by-22-lane);
+ return [[ax,ay],[ax,ay+22+lane],[x,ay+22+lane],[x,enter],[bx,enter],[bx,by]];
 }
 function wrapLabel(value,max=23,maxLines=3){
  const lines=[];let line='';
@@ -132,9 +134,9 @@ export function makeDiagram(graph){
   const style={class:'hce-diagram-shape',fill:'#ffffff',stroke:'#52525b','stroke-width':n.accent||n.shape==='end'?1.8:1.2};
   if(n.shape==='decision')g.append(svgEl('polygon',{...style,points:[[p.x+p.w/2,p.y],[p.x+p.w,p.y+p.h/2],[p.x+p.w/2,p.y+p.h],[p.x,p.y+p.h/2]].map(v=>v.join(',')).join(' ')}));
   else g.append(svgEl('rect',{...style,x:p.x,y:p.y,width:p.w,height:p.h,rx:n.shape==='step'?9:p.h/2}));
-  const lines=wrapLabel(n.label,n.shape==='decision'?15:24,n.shape==='decision'?2:3),hasDetail=Boolean(n.detail||n.community)&&n.shape!=='decision'&&lines.length<3,first=p.y+p.h/2-(lines.length-1)*8+(hasDetail?-4:5);
+  const lines=wrapLabel(n.label,n.shape==='decision'?15:24,n.shape==='decision'?2:3),hasDetail=Boolean(n.detail||n.community)&&lines.length<3,first=p.y+p.h/2-(lines.length-1)*8+(hasDetail?-4:5);
   lines.forEach((line,i)=>g.append(svgEl('text',{x:p.x+p.w/2,y:first+i*16,'text-anchor':'middle','font-size':n.shape==='decision'?12:14,'font-weight':600,fill:'#18181b',class:'hce-diagram-label'},line)));
-  if(hasDetail)g.append(svgEl('text',{x:p.x+p.w/2,y:p.y+p.h-9,'text-anchor':'middle','font-size':10,fill:'#52525b',class:'hce-diagram-detail'},(n.detail||n.community).slice(0,27)));
+  if(hasDetail)g.append(svgEl('text',{x:p.x+p.w/2,y:n.shape==='decision'?p.y+p.h/2+20:p.y+p.h-12,'text-anchor':'middle','font-size':10,fill:'#52525b',class:'hce-diagram-detail'},(n.detail||n.community).slice(0,n.shape==='decision'?16:27)));
   svg.append(g);
  }
  viewport.append(svg);fig.append(viewport);

@@ -20,7 +20,7 @@ import MarkdownPDFIcon from './MarkdownPDFIcon';
 import MarkdownPNGIcon from './MarkdownPNGIcon';
 import MarkdownHTMLIcon from './MarkdownHTMLIcon';
 import MarkdownJSONIcon from './MarkdownJSONIcon';
-import { GitHubMark } from './GitHubPanel';
+import MarkdownGitHubIcon from './MarkdownGitHubIcon';
 import { TraceIcon } from './MarkdownTracePicker';
 
 const Icon = ({ icon, size = 15 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
@@ -134,7 +134,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTr
     <button type="button" className="hce-md-btn" data-md="export-png" aria-label="Descargar visualización en PNG" title={exportingPng?'Generando PNG…':'Descargar visualización en PNG'} disabled={exportingPdf||exportingPng||exportingHtml||exportingJson} aria-busy={Boolean(exportingPng)} onMouseDown={keep} onClick={onExportPng}><MarkdownPNGIcon /></button>
     <button type="button" className="hce-md-btn" data-md="export-html" aria-label="Descargar visualización en HTML" title={exportingHtml?'Generando HTML…':'Descargar visualización en HTML'} disabled={exportingPdf||exportingPng||exportingHtml||exportingJson} aria-busy={Boolean(exportingHtml)} onMouseDown={keep} onClick={onExportHtml}><MarkdownHTMLIcon /></button>
     <button type="button" className="hce-md-btn" data-md="export-json" aria-label="Descargar fuente Markdown en JSON" title={exportingJson?'Generando JSON…':'Descargar fuente Markdown en JSON'} disabled={exportingPdf||exportingPng||exportingHtml||exportingJson} aria-busy={Boolean(exportingJson)} onMouseDown={keep} onClick={onExportJson}><MarkdownJSONIcon /></button>
-    {btn('repo-card', <span className="hce-repo-toolbar-icon" aria-hidden="true"><svg width="19" height="13" viewBox="0 0 24 16"><rect width="24" height="16" rx="3" fill="currentColor"/><path d="M4 12V4l4 4 4-4v8m6-8v7m-3-3 3 3 3-3" fill="none" stroke="var(--hce-surface)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"/></svg><GitHubMark size={14}/></span>, 'Insertar repositorio de GitHub')}
+    {btn('repo-card', <MarkdownGitHubIcon />, 'Insertar repositorio de GitHub')}
     <span className="hce-toolbar-spacer" />
 
     {open === 'heading' && <Popover anchor={refs.heading} onClose={close} dark={dark} label="Estilo del texto" width={232}>

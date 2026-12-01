@@ -38,6 +38,6 @@ El **panda** camina siguiendo el ratón y, mientras trabajas, informa de lo que 
 
 ## Ratón de teclado
 
-Si no tienes ratón, la plataforma dibuja un **teclado a mano** bajo la mascota: con flechas puedes mover un puntero por bloques y hacer clic (**F2** lo activa). Hay botones de avance continuo; un doble toque en una flecha mantiene el movimiento hasta que pulses *Parar*.
+Si no tienes ratón, la plataforma dibuja un **teclado a mano** bajo la mascota: con flechas puedes mover un puntero por bloques y hacer clic (**F2** lo activa). Pulsa **Espacio** o el botón central para hacer clic con el puntero. Enter conserva su función normal y no activa el botón central. Hay botones de avance continuo; un doble toque en una flecha mantiene el movimiento hasta que pulses *Parar*.
 
-![Teclado dibujado a mano con flechas y la ayuda «Flechas: mover · Enter: clic»](img/captura-teclado-raton.png)
+![Teclado dibujado a mano con flechas (captura de la versión anterior)](img/captura-teclado-raton.png)

@@ -5,7 +5,7 @@
  *
  *   □ □ □ □ □      4 cuadritos = avance continuo ↑ ↓ ← →  (se encienden con DOBLE TOQUE de esa flecha y siguen solos);  5.º = parar
  *       ^
- *     < O >        O = clic (Enter o Espacio)
+ *     < O >        O = clic (Espacio o botón dibujado; Enter conserva su función normal)
  *       v
  *
  * F2 activa / desactiva el mouse (o cualquier tecla dibujada, con ratón o dedo). Activo, las flechas no escriben ni desplazan; nunca actúa dentro de
@@ -187,7 +187,7 @@ function setActive(on){
   active=!!on;root.setAttribute('data-active',active?'true':'false');
   cell.hidden=cursor.hidden=!active;
   if(!active){stopAuto();say('F2: activar mouse');}
-  else{clamp();place();say('Flechas: mover · Enter: clic');}
+  else{clamp();place();say('Flechas: mover · Espacio: clic');}
   root.setAttribute('aria-label','Mouse de teclado, '+(active?'activado':'desactivado'));
 }
 function editable(t){
@@ -208,7 +208,7 @@ function onKey(e){
     if(e.repeat){if(auto<0){flashKey(name);step(name);}}else press(name);
     return;
   }
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)clickAtPointer();return;}
+  if(e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)clickAtPointer();return;}
   if(e.key==='x'||e.key==='X'||(e.key==='Escape'&&auto>=0)){e.preventDefault();stopAuto();flashKey('stop');}
 }
 
@@ -232,7 +232,9 @@ function build(){
     k.addEventListener('click',function(){if(!active){setActive(true);flashKey(n);return;}press(n);});
     keys[n]=k;
   });
-  var center=makeKey('center','Clic en el puntero','circle');keys.center=center;
+  var center=makeKey('center','Clic en el puntero (Espacio)','circle');keys.center=center;
+  // Enter no activa este control, ni siquiera cuando quedó enfocado por un clic.
+  center.addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault();});
   center.addEventListener('click',function(){if(!active){setActive(true);return;}clickAtPointer();});
   [null,keys.up,null,keys.left,center,keys.right,null,keys.down,null].forEach(function(k){
     if(k)pad.appendChild(k);else{var s=doc.createElement('span');s.className='hkm-gap';s.setAttribute('aria-hidden','true');pad.appendChild(s);}

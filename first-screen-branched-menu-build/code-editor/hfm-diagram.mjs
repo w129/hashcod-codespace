@@ -139,7 +139,7 @@ export function makeDiagram(graph,control=null){
  const viewport=element('div','hce-diagram-canvas');
  if(control)fig.append(diagramToolbar());
  const {width,height,positions,channel,free}=layoutDiagram(graph);
- const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,width,height,role:'img','aria-label':graph.title,class:'hce-diagram-svg'+(width>420?' is-wide':''),style:'max-width:'+width+'px'});
+ const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,width,height,role:control?'group':'img','aria-label':graph.title,class:'hce-diagram-svg'+(width>420?' is-wide':''),style:'max-width:'+width+'px'});
  svg.append(svgEl('title',{},graph.title));
  svg.append(svgEl('desc',{},graph.nodes.map(n=>n.id+': '+n.label).join('; ')+'. '+graph.links.map(e=>e.source+' → '+e.target+(e.relation?' ('+e.relation+')':'')).join('; ')));
  // Draw relations before nodes. All user-provided data becomes text, never markup.
@@ -169,7 +169,8 @@ export function makeDiagram(graph,control=null){
   if(n.color){g.setAttribute('data-node-color','custom');const rgb=n.color.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);g.setAttribute('style','--hfm-node-fill:'+n.color+';--hfm-node-text:'+(rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#111111':'#ffffff'));}
   if(n.shape==='circle')g.append(svgEl('ellipse',{...style,cx:p.x+p.w/2,cy:p.y+p.h/2,rx:p.w/2,ry:p.h/2}));
   else if(n.shape==='database')g.append(svgEl('path',{...style,d:'M '+p.x+' '+(p.y+14)+' Q '+(p.x+p.w/2)+' '+(p.y-14)+' '+(p.x+p.w)+' '+(p.y+14)+' V '+(p.y+p.h-14)+' Q '+(p.x+p.w/2)+' '+(p.y+p.h+14)+' '+p.x+' '+(p.y+p.h-14)+' Z M '+p.x+' '+(p.y+14)+' Q '+(p.x+p.w/2)+' '+(p.y+42)+' '+(p.x+p.w)+' '+(p.y+14)}));
-  else if(n.shape==='document'||n.shape==='note')g.append(svgEl('path',{...style,d:'M '+p.x+' '+p.y+' H '+(p.x+p.w-22)+' L '+(p.x+p.w)+' '+(p.y+22)+' V '+(p.y+p.h)+' H '+p.x+' Z M '+(p.x+p.w-22)+' '+p.y+' V '+(p.y+22)+' H '+(p.x+p.w)}));
+  else if(n.shape==='note')g.append(svgEl('path',{...style,d:'M '+p.x+' '+p.y+' H '+(p.x+p.w)+' V '+(p.y+p.h-22)+' L '+(p.x+p.w-22)+' '+(p.y+p.h)+' H '+p.x+' Z M '+(p.x+p.w-22)+' '+(p.y+p.h)+' V '+(p.y+p.h-22)+' H '+(p.x+p.w)}));
+  else if(n.shape==='document')g.append(svgEl('path',{...style,d:'M '+p.x+' '+p.y+' H '+(p.x+p.w-22)+' L '+(p.x+p.w)+' '+(p.y+22)+' V '+(p.y+p.h)+' H '+p.x+' Z M '+(p.x+p.w-22)+' '+p.y+' V '+(p.y+22)+' H '+(p.x+p.w)}));
   else if(n.shape==='decision')g.append(svgEl('polygon',{...style,points:[[p.x+p.w/2,p.y],[p.x+p.w,p.y+p.h/2],[p.x+p.w/2,p.y+p.h],[p.x,p.y+p.h/2]].map(v=>v.join(',')).join(' ')}));
   else if(theme==='sketch'&&n.shape==='step'){
    const x=p.x,y=p.y,w=p.w,h=p.h;

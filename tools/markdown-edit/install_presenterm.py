@@ -1,9 +1,13 @@
 """Install the original Rust presenterm release after verifying its SHA256."""
 import hashlib
+import http.client
 import io
 import platform
+import secrets
+import time
 from pathlib import Path
 import tarfile
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -14,13 +18,48 @@ ASSETS = {
     ("Windows", "AMD64"): ("x86_64-pc-windows-msvc.zip", "301bc9111db499cb79fb305048b1aad56d3fe91b2c713396fed60ec0c1d2c90c"),
 }
 
+MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024
+MAX_ATTEMPTS = 5
+RETRY_HTTP = {401, 403, 408, 429, 500, 502, 503, 504, 618}
+
+def download_release(url, digest):
+    """Request a fresh signed redirect on each attempt, never reuse its URL."""
+    for attempt in range(MAX_ATTEMPTS):
+        # GitHub release redirects can be cached past their JWT expiry.
+        fresh_url = f"{url}?download_nonce={secrets.token_hex(12)}"
+        request = urllib.request.Request(fresh_url, headers={
+            "User-Agent": "Hashcod-Presenterm-Installer/1.0",
+            "Cache-Control": "no-cache, no-store, max-age=0",
+            "Pragma": "no-cache",
+        })
+        try:
+            with urllib.request.urlopen(request, timeout=90) as response:
+                data = response.read(MAX_DOWNLOAD_BYTES + 1)
+        except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead) as error:
+            if isinstance(error, urllib.error.HTTPError):
+                if error.code not in RETRY_HTTP:
+                    raise
+                reason = f"HTTP {error.code}"
+                error.close()
+            else:
+                reason = type(error).__name__
+            if attempt == MAX_ATTEMPTS - 1:
+                raise RuntimeError(f"Presenterm download failed after {MAX_ATTEMPTS} attempts ({reason})") from None
+            delay = 2 ** attempt
+            print(f"Presenterm download attempt {attempt + 1} failed ({reason}); retrying with a fresh URL in {delay}s", flush=True)
+            time.sleep(delay)
+            continue
+        if len(data) > MAX_DOWNLOAD_BYTES:
+            raise RuntimeError("presenterm release exceeds download size limit")
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise RuntimeError("presenterm release checksum mismatch")
+        return data
+    raise RuntimeError("Presenterm download failed")
+
 def install():
     suffix, digest = ASSETS[(platform.system(), platform.machine())]
     url = f"https://github.com/mfontanini/presenterm/releases/download/v{VERSION}/presenterm-{VERSION}-{suffix}"
-    with urllib.request.urlopen(url, timeout=90) as response:
-        data = response.read(20 * 1024 * 1024 + 1)
-    if hashlib.sha256(data).hexdigest() != digest:
-        raise RuntimeError("presenterm release checksum mismatch")
+    data = download_release(url, digest)
     name = "presenterm.exe" if suffix.endswith(".zip") else "presenterm"
     if suffix.endswith(".zip"):
         with zipfile.ZipFile(io.BytesIO(data)) as archive:

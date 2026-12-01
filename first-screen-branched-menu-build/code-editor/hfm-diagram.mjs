@@ -64,7 +64,7 @@ export function layoutDiagram(graph){
  // Reserve a dedicated outside channel for backward and long-distance edges.
  const outside=graph.links.some(e=>Math.abs(positions.get(e.source).row-positions.get(e.target).row)>1||positions.get(e.target).row<positions.get(e.source).row);
  const width=mainWidth+2*pad+(outside?100:0);
- const height=pad*2+(rows.length-1)*stepY+nodeHeight+(graph.links.some(e=>positions.get(e.source).row===positions.get(e.target).row)?52:0);
+ const height=pad*2+(rows.length-1)*stepY+nodeHeight+(outside||graph.links.some(e=>positions.get(e.source).row===positions.get(e.target).row)?52:0);
  return {width,height,positions,channel:pad+mainWidth+26};
 }
 const NS='http://www.w3.org/2000/svg';

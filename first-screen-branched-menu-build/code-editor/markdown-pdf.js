@@ -48,6 +48,11 @@ async function withRenderedDocument({doc,dark=false,renderMarkdown,png=false},ca
  const root=document.createElement('div');root.className='hce-md';root.innerHTML=html;
  host.append(root);document.body.append(host);
  try{
+  // Freeze computed diagram paint into the SVG so raster exporters retain the active theme.
+  for(const node of root.querySelectorAll('.hce-diagram-svg rect,.hce-diagram-svg line,.hce-diagram-svg path,.hce-diagram-svg text')){
+   const style=getComputedStyle(node);
+   for(const prop of ['fill','stroke'])if(style[prop])node.setAttribute(prop,style[prop]);
+  }
   await prepareImages(root);
   if(document.fonts?.ready)await deadline(document.fonts.ready,5000,'Las fuentes no se cargaron a tiempo.').catch(()=>{});
   return await capture(root);

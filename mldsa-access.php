@@ -312,7 +312,7 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     $walkerCss=entryAssetUrl($base,'components/page-mascot-walker.css?v=20261010-walker1');
     $walkerJs=entryAssetUrl($base,'components/page-mascot-walker.js?v=20261010-walker1');
     $keyMouseCss=entryAssetUrl($base,'components/keyboard-mouse.css?v=20261013-kbmouse1');
-    $keyMouseJs=entryAssetUrl($base,'components/keyboard-mouse.js?v=20261013-kbmouse1');
+    $keyMouseJs=entryAssetUrl($base,'components/keyboard-mouse.js?v=20261201-kbmouse2');
     $introCss=entryAssetUrl($base,'components/platform-intro.css?v=20261128-ticker1');
     $introJs=entryAssetUrl($base,'components/platform-intro.js?v=20261128-ticker1');
     $vpnJs=entryAssetUrl($base,'components/vpn-gate.js?v=20261101-1');

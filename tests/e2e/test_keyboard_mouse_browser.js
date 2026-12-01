@@ -87,10 +87,21 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
     // --- the circle = click, exactly where the pointer is
     await page.evaluate(() => { const p = window.HashcodKeyMouse.status(); const b = document.getElementById('kmTarget'); b.style.left = (p.x - 18) + 'px'; b.style.top = (p.y - 18) + 'px'; });
+    await page.evaluate(() => document.activeElement.blur());
     await page.keyboard.press('Enter');
-    const clicks = await page.evaluate(() => window.__clicks); assert.equal(clicks.length, 1, 'Enter clicks what is under the pointer'); const p2 = await status(); assert(Math.abs(clicks[0][0] - p2.x) <= 1 && Math.abs(clicks[0][1] - p2.y) <= 1, 'at the pointer position');
+    assert.equal((await page.evaluate(() => window.__clicks)).length, 0, 'Enter is not a virtual click');
+    assert.equal(await page.locator('.hkm-key[data-key="center"]').evaluate(e => e.classList.contains('is-down')), false, 'Enter does not flash O');
+    await page.keyboard.press('Space');
+    const clicks = await page.evaluate(() => window.__clicks); assert.equal(clicks.length, 1, 'Space clicks what is under the pointer'); const p2 = await status(); assert(Math.abs(clicks[0][0] - p2.x) <= 1 && Math.abs(clicks[0][1] - p2.y) <= 1, 'at the pointer position');
     assert(await page.locator('.hkm-key[data-key="center"]').evaluate(e => e.classList.contains('is-down')), 'the O shades when it clicks');
     await page.locator('.hkm-key[data-key="center"]').click(); assert.equal((await page.evaluate(() => window.__clicks)).length, 2, 'the drawn O clicks too');
+    await page.locator('.hkm-key[data-key="center"]').focus();
+    await page.keyboard.press('Enter');
+    assert.equal((await page.evaluate(() => window.__clicks)).length, 2, 'Enter does not activate focused O');
+    await page.locator('#kmTarget').focus();
+    await page.keyboard.press('Enter');
+    assert.equal((await page.evaluate(() => window.__clicks)).length, 3, 'ordinary focused button keeps native Enter');
+    assert.match(await page.locator('.hkm-cap').textContent(), /Espacio: clic/);
 
     // --- text fields keep their own arrows; Escape leaves the field
     await page.evaluate(() => { const i = document.createElement('input'); i.id = 'kmInput'; i.value = 'abc'; i.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:2147483000'; document.body.appendChild(i); i.focus(); i.setSelectionRange(3, 3); });

@@ -6,8 +6,9 @@
  * Hashcod Command llega hasta la línea, se le limita el ancho (sigue centrada y se reparte en dos renglones, como ya hace) para que
  * empiece después de la barra. Logos originales de cada marca (SVG de LobeHub Icons, MIT, en components/ai-orbit/).
  * Patrón de dock vertical de Watermelon UI / Magic UI adaptado: cápsula, botones redondos, nombre a la derecha al pasar o enfocar,
- * flechas para recorrerlos. Todavía no abren nada: al elegir uno queda marcado y se avisa con «hashcod:ai-orbit» (detail: {id,
- * name, selected}). Si la pantalla es baja, los botones se achican; si aun así no caben, la barra no aparece. */
+ * flechas para recorrerlos. Al tocar uno se abre su chat (first-screen-branched-menu-build/ai-chat/AiChat.jsx, docs/AI_CHAT.md):
+ * se avisa con «hashcod:ai-orbit» (detail: {id, name, selected}) y el chat responde con «hashcod:ai-chat» (detail: {open}) para
+ * marcar el botón de la IA abierta. Si la pantalla es baja, los botones se achican; si aun así no caben, la barra no aparece. */
 if(window.__hashcodAiOrbit)return;
 window.__hashcodAiOrbit=true;
 
@@ -64,12 +65,18 @@ function show(ai,btn){
   tip.classList.add('is-visible');
 }
 
-function choose(ai,btn){
-  selected=selected&&selected.id===ai.id?null:ai;
-  buttons.forEach(function(b){b.setAttribute('aria-pressed',String(!!selected&&b===btn));});
-  show(ai,btn);
-  try{window.dispatchEvent(new CustomEvent('hashcod:ai-orbit',{detail:{id:ai.id,name:ai.name,selected:!!selected}}));}catch(_){}
+function mark(id){
+  selected=null;
+  AIS.forEach(function(a){if(a.id===id)selected=a;});
+  buttons.forEach(function(b){b.setAttribute('aria-pressed',String(!!selected&&b.getAttribute('data-ai')===selected.id));});
 }
+function choose(ai,btn){
+  mark(ai.id);
+  show(ai,btn);
+  try{window.dispatchEvent(new CustomEvent('hashcod:ai-orbit',{detail:{id:ai.id,name:ai.name,selected:true}}));}catch(_){}
+}
+/* El chat avisa cuál está abierto (o ninguno, al cerrarse). */
+window.addEventListener('hashcod:ai-chat',function(e){if(!buttons.length)return;mark(e.detail&&e.detail.open);tip.classList.remove('is-visible');});
 
 /* ↑/↓ (y ←/→), Inicio/Fin recorren la barra; un solo botón en el orden de tabulación. */
 function onKey(e){

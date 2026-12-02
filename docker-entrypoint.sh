@@ -108,6 +108,20 @@ if [ -n "${HASHCOD_MINIRED_DB_MOVE_FROM:-}" ] && [ -n "${HASHCOD_MINIRED_DATABAS
   fi
 fi
 
+# Relevo del chat de IA (ai-relay/, docs/AI_CHAT.md): solo en 127.0.0.1:8095; Caddy le pasa /api/ai-chat/*. Va aparte de PHP para
+# que una respuesta larga de una IA no detenga la plataforma. Antes de cada petición pregunta a PHP (/api/ai-chat-gate) por la sesión.
+if [ -x /usr/local/bin/hashcod-ai-relay ]; then
+  if [ "$(id -u)" = "0" ]; then air_run="gosu l8user"; else air_run=""; fi
+  (
+    while true; do
+      AI_RELAY_GATE=http://127.0.0.1:8001/api/ai-chat-gate $air_run /usr/local/bin/hashcod-ai-relay -addr 127.0.0.1:8095
+      echo "[l8] ai-relay exited ($?); restarting in 3s"
+      sleep 3
+    done
+  ) >/tmp/l8-ai-relay.log 2>&1 &
+  echo "[l8] ai-relay on 127.0.0.1:8095 (/api/ai-chat/)"
+fi
+
 # OpencriptG (opencriptg-web/, docs/OPENCRIPTG_ADMIN.md): el programa de escritorio en modo web, solo en 127.0.0.1:8090.
 # Caddy lo sirve en /admin/opencriptg/ únicamente a administradores (forward_auth → /api/admin/opencriptg-gate).
 # Sus datos viven en data_storage/opencriptg. Sin Railway Volume, scripts/opencriptg-backup.php los restaura al arrancar desde el

@@ -172,6 +172,12 @@ if ($bootstrapSyncPath === '/api/speedtest') {
     require __DIR__ . '/speedtest-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/ai-chat-gate') {
+    // Chat de IA de la barra de la página de comienzo: el relevo (ai-relay/, en Go) pregunta aquí si la visita tiene sesión.
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/ai-chat-gate.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/platform-journal') {
     // Bitácora diaria (debajo de Actividad): solo lectura, con el mismo visitante o la cuenta con sesión. platform-journal-api.php
     $_SERVER['REQUEST_URI'] = '/api/admin-device/status';

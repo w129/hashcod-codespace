@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.20.2",
+  "version": "200.21.0",
   "channel": "stable",
-  "publishedAt": "2026-12-02T17:09:02Z",
+  "publishedAt": "2026-12-02T17:46:26Z",
   "history": [
+    {
+      "version": "200.21.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T17:46:26Z",
+      "title": "Chat de IA en cada botón de la barra",
+      "changes": [
+        "Al tocar una IA de la barra se abre su chat con su color, clave propia en tu navegador y respuestas en vivo",
+        "Relevo de Hashcod en Go para Claude, ChatGPT, Gemini, Mistral, DeepSeek, Grok, Meta AI, Perplexity, Qwen y Copilot (GitHub Models)",
+        "Agente con los archivos del editor de código: lee solo y crea o cambia solo con tu aprobación, viendo las diferencias",
+        "Selector de modelo con la lista real del proveedor, medidor de contexto y fuentes, adaptados de KokonutUI"
+      ]
+    },
     {
       "version": "200.20.2",
       "channel": "stable",

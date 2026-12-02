@@ -407,3 +407,10 @@ THE SOFTWARE.
   qwen, copilot) and shown by `components/ai-orbit.js`. Checked to contain only drawing (no scripts, handlers or external links).
 - The logos themselves are trademarks of their owners (Anthropic, OpenAI, Google, Mistral AI, DeepSeek, xAI, Meta, Perplexity AI,
   Alibaba Cloud, Microsoft); they are used only to identify each service.
+
+## KokonutUI (chat de IA)
+
+- Source: https://kokonutui.com (github.com/kokonut-labs/kokonutui). License: MIT.
+- The AI chat (`first-screen-branched-menu-build/ai-chat/`) adapts the patterns of its AI components — AI Input Selector, AI Model
+  Selector, AI Context Meter, AI State Loading, AI Tool Calls, AI Tool Approval, AI Diff Review and AI Inline Citations — to the
+  platform's own React + CSS (no Tailwind, no `motion`), with Spanish copy, dark mode and reduced motion. No source file was copied.

@@ -58,6 +58,13 @@ RUN CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-s -w" -o /out/ha
 
 # OpencriptG (opencriptg-web/): el programa de escritorio OpencriptG en modo web. Corre en 127.0.0.1:8090 dentro del contenedor y
 # Caddy lo sirve en /admin/opencriptg/ solo a administradores (forward_auth a PHP); además pide el code de acceso de OpencriptG.
+# Relevo del chat de IA (ai-relay/, docs/AI_CHAT.md): solo la biblioteca estándar de Go; sus pruebas deben pasar para construirlo.
+FROM mirror.gcr.io/library/golang:1.24-alpine AS ai-relay-builder
+ENV GOTOOLCHAIN=local CGO_ENABLED=0
+WORKDIR /src
+COPY ai-relay/ ./
+RUN go vet ./... && go test ./... && go build -trimpath -ldflags="-s -w" -o /out/hashcod-ai-relay . && test -s /out/hashcod-ai-relay
+
 FROM mirror.gcr.io/library/golang:1.26-alpine AS opencriptg-builder
 ENV GOTOOLCHAIN=local CGO_ENABLED=0
 WORKDIR /src
@@ -132,6 +139,7 @@ RUN chmod 0755 /usr/local/bin/hashcod-file-vault-totp
 COPY --from=caddy-builder /usr/bin/caddy /usr/local/bin/caddy
 RUN chmod +x /usr/local/bin/caddy
 COPY --from=opencriptg-builder /out/opencriptg-server /usr/local/bin/opencriptg-server
+COPY --from=ai-relay-builder /out/hashcod-ai-relay /usr/local/bin/hashcod-ai-relay
 # «hashcod ver» de Hashcod Command: el conversor a Markdown de OpencriptG como programa aparte (hashcod-file-text.php).
 COPY --from=opencriptg-builder /out/hashcod-docmd /usr/local/bin/hashcod-docmd
 # Motores opcionales del Convertidor de archivos de OpencriptG (audio/vídeo, documentos, imágenes, PostScript).

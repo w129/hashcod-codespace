@@ -412,6 +412,25 @@ http://:{$PORT:8000} {
 		}
 	}
 
+	# Chat de IA (ai-relay/, docs/AI_CHAT.md): respuestas en vivo (SSE) sin comprimir ni acumular. El relevo, en Go, pregunta a PHP
+	# por la sesión (/api/ai-chat-gate) con los mismos metadatos privados que Caddy le pone a PHP (y que reemplazan los del visitante).
+	handle /api/ai-chat/* {
+		header Cache-Control "no-store, private"
+		header X-Robots-Tag "noindex, nofollow"
+		reverse_proxy 127.0.0.1:8095 {
+			header_up X-L8-Railway-Proto {http.request.header.X-Forwarded-Proto}
+			header_up X-L8-Railway-Real-Ip {http.request.header.X-Real-IP}
+			header_up -X-L8-Railway-Request-Id
+			header_up X-L8-Railway-Request-Id {http.request.header.X-Railway-Request-Id}
+			header_up X-L8-Render-Cf-Ip {http.request.header.CF-Connecting-IP}
+			flush_interval -1
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 150s
+			}
+		}
+	}
+
 	# Plataforma PHP dinámica.
 	handle {
 		encode zstd gzip

@@ -30,9 +30,10 @@ import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 import TitleIconPicker from './code-editor/TitleIconPicker';
+import { registerEditor } from './ai-chat/editor-bridge';
 import { readFrontMatter, titleIcon, AFRICAN_TREE } from './code-editor/title-icons.mjs';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-titleicon5';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-aichat1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -73,7 +74,7 @@ function readStore() {
 }
 
 let corePromise = null;
-function loadCore() {
+export function loadCore() {
   corePromise = corePromise || import(/* @vite-ignore */ CORE_URL).then(m => m.core).catch(e => { corePromise = null; throw e; });
   return corePromise;
 }
@@ -320,6 +321,29 @@ export default function CodeEditor() {
     return f;
   };
   const addFile = (name, doc = '', focus = true) => addFiles([{ name, doc }], focus);
+  // Chat de IA (ai-chat/): el agente trabaja con estos mismos archivos. Leer da el texto actual (también lo no guardado del archivo
+  // abierto); escribir pasa por el estado del editor (con su deshacer si es el archivo abierto) y por su guardado de siempre.
+  const docOf = f => (f.id === activeRef.current && editor.current ? editor.current.getDoc() : f.doc);
+  const aiWriteRef = React.useRef(null);
+  aiWriteRef.current = (rawName, content) => {
+    const name = cleanDir(rawName);
+    if (!name) throw new Error('El nombre del archivo no es válido.');
+    if (content.length > MAX_FILE) throw new Error('El archivo pasa de 512 KB.');
+    const f = filesRef.current.find(x => x.name === name);
+    if (!f) {
+      if (filesRef.current.length >= MAX_FILES) throw new Error(`El editor ya tiene ${MAX_FILES} archivos abiertos: cierra uno para crear otro.`);
+      addFile(name, content, false);
+      return 'created';
+    }
+    if (f.id === activeRef.current && editor.current) editor.current.replaceAll(content);
+    else setFiles(list => list.map(x => (x.id === f.id ? { ...x, doc: content } : x)));
+    return 'updated';
+  };
+  React.useEffect(() => registerEditor({
+    list: () => filesRef.current.map(f => ({ name: f.name, lines: docOf(f).split('\n').length, active: f.id === activeRef.current })),
+    read: name => { const f = filesRef.current.find(x => x.name === name); if (!f) throw new Error(`No existe «${name}».`); return docOf(f); },
+    write: (name, content) => aiWriteRef.current(name, content),
+  }), []); // eslint-disable-line react-hooks/exhaustive-deps
   // Un nombre que no choque con los abiertos: «README.md» → «README-2.md», «.gitignore» → «.gitignore-2».
   const freeName = (name, taken = files.map(f => f.name)) => {
     if (!taken.includes(name)) return name;

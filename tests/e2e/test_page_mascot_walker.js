@@ -62,7 +62,7 @@ const settle = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.waitForFunction(() => document.getElementById('hashcodPageMascotDock').classList.contains('is-walker'));
     await page.waitForFunction(() => document.getElementById('hashcodPageMascotDock').classList.contains('is-walking'));
     assert.equal(await page.locator('#hashcodPageMascotDock').evaluate(n => getComputedStyle(n).pointerEvents), 'none', 'it must not intercept clicks while walking');
-    assert.match(await page.locator('.hashcod-walker-chip').textContent(), /frontend/);
+    assert.equal(await page.locator('.hashcod-walker-chip').count(), 0, 'sin letrero sobre el panda');
     await page.waitForFunction(() => !document.getElementById('hashcodPageMascotDock').classList.contains('is-walking'), null, { timeout: 8000 });
     const arrived = await center(page), distance = Math.hypot(arrived.x - 640, arrived.y - 420);
     assert(arrived.x !== home.x || arrived.y !== home.y, 'the panda left its corner');
@@ -82,11 +82,12 @@ const settle = ms => new Promise(resolve => setTimeout(resolve, ms));
     // 2. Backend work started by a click: it walks to the control, reports the request and celebrates.
     await page.evaluate(() => { const b = document.createElement('button'); b.id = 'probe'; b.textContent = 'Probar backend'; b.style.cssText = 'position:fixed;left:820px;top:640px;z-index:2147483000'; b.addEventListener('click', () => window.__probe = fetch('/api/slow').then(r => r.status)); document.body.appendChild(b); });
     await page.locator('#probe').click();
-    await page.waitForFunction(() => /backend · GET \/api\/slow/.test(document.querySelector('.hashcod-walker-chip').textContent), null, { timeout: 4000 });
+    await page.waitForFunction(() => /backend · GET \/api\/slow/.test(window.HashcodMascotWalker.status().note || ''), null, { timeout: 4000 });
     assert.equal(await page.locator('#hashcodPageMascotDock').getAttribute('data-walker-mode'), 'backend');
     await page.waitForFunction(() => { const r = document.getElementById('hashcodPageMascotDock').getBoundingClientRect(), b = document.getElementById('probe').getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - (b.left + b.width / 2), r.top + r.height / 2 - (b.top + b.height / 2)) < 260; }, null, { timeout: 5000 });
     assert.equal(await page.evaluate(() => window.__probe), 200, 'the observed request is untouched and still resolves for the page');
-    await page.waitForFunction(() => /backend · listo/.test(document.querySelector('.hashcod-walker-chip').textContent), null, { timeout: 3000 });
+    await page.waitForFunction(() => /backend · listo/.test(window.HashcodMascotWalker.status().note || ''), null, { timeout: 3000 });
+    assert.equal(await page.locator('.hashcod-walker-chip').count(), 0, 'tampoco con trabajo del backend: ningún letrero');
     assert.equal(await page.locator('#hashcodPageMascotDock').getAttribute('data-walker-mode'), 'frontend');
 
     // 3. Failures are reported; fast and cross-origin calls are not narrated.
@@ -94,7 +95,7 @@ const settle = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(await page.evaluate(() => window.__err), 500);
     await page.evaluate(() => fetch('/api/quick').then(r => r.status));
     await settle(500);
-    assert.doesNotMatch(await page.locator('.hashcod-walker-chip').textContent(), /quick/, 'sub-250ms requests are not narrated');
+    assert.doesNotMatch(await page.evaluate(() => window.HashcodMascotWalker.status().note || ''), /quick/, 'sub-250ms requests are not narrated');
     await page.evaluate(() => fetch('/components/page-mascot-walker.css').then(r => r.status));
     assert.deepEqual(errors, []);
 

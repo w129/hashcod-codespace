@@ -3,7 +3,7 @@
 /* Page mascot walker.
  * The panda leaves its corner and walks after the mouse at walking pace (frontend). When the page talks to
  * the server (a same-origin /api request or a *.php controller) it goes to the control that started the work
- * and reports it (backend). Like agenttrail, it only illustrates activity it actually observes and leaves a
+ * and reports it (backend) through its mode, trail color and reactions, with no label over it. Like agenttrail, it only illustrates activity it actually observes and leaves a
  * dotted trail behind it; it never invents work. The trail styling is adapted from agenttrail (MIT,
  * (c) 2026 Kelly Sun): dashed round-capped polyline, 55% opacity. */
 if(window.__hashcodMascotWalkerLoaded)return;
@@ -12,7 +12,7 @@ window.__hashcodMascotWalkerLoaded=true;
 var STORE_KEY='hashcod-mascot-walker';
 var MAX_SPEED=330,ACCEL=7,STRIDE=40,ARRIVE=5,MARGIN=10;
 var TRAIL_POINTS=40,TRAIL_STEP=14,TRAIL_LIFE=2400;
-var SLEEP_AFTER=14000,CHIP_HOLD=1100,BACKEND_AFTER=250,BACKEND_CAP=6500,GESTURE_MS=1200;
+var SLEEP_AFTER=14000,BACKEND_AFTER=250,BACKEND_CAP=6500,GESTURE_MS=1200;
 var COLORS={frontend:'#141413',backend:'#f09a2f'};
 
 var fine=!!(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches);
@@ -23,11 +23,11 @@ function store(value){try{window.localStorage.setItem(STORE_KEY,value);}catch(_)
 var enabled=stored()!=='off';
 
 var root=null,button=null,size=128;
-var chip=null,chipDot=null,chipText=null,trailSvg=null,trailLine=null,shadow=null;
+var trailSvg=null,trailLine=null,shadow=null,lastNote=null;
 var pos={x:0,y:0},vel=0,phase=0,home={x:0,y:0};
 var pointer=null,pointerAt=0,walking=false,raf=0,last=0,engaged=false;
 var points=[],lastPoint=null;
-var mode='frontend',chipTimer=0,sleepy=false;
+var mode='frontend',sleepy=false;
 var pending={},pendingCount=0,nextToken=1,errorFlash=false;
 var gesture={el:null,at:0},sleepTimer=0;
 var work=null; /* {x,y} of the control that started the pending backend work */
@@ -44,20 +44,12 @@ function build(){
   shadow.className='hashcod-walker-shadow';
   shadow.setAttribute('aria-hidden','true');
   root.appendChild(shadow);
-  chip=document.createElement('div');
-  chip.className='hashcod-walker-chip';
-  chip.setAttribute('aria-hidden','true');
-  chipDot=document.createElement('i');
-  chipText=document.createElement('span');
-  chip.appendChild(chipDot);chip.appendChild(chipText);
-  document.body.appendChild(chip);
   var ns='http://www.w3.org/2000/svg';
   trailSvg=document.createElementNS(ns,'svg');
   trailSvg.setAttribute('class','hashcod-walker-trail');
   trailSvg.setAttribute('aria-hidden','true');
   trailLine=document.createElementNS(ns,'polyline');
   trailLine.setAttribute('stroke',COLORS.frontend);
-  chip.style.setProperty('--walker-color',COLORS.frontend);
   trailSvg.appendChild(trailLine);
   document.body.appendChild(trailSvg);
   return true;
@@ -99,26 +91,11 @@ function setMode(next){
   if(mode===next)return;
   mode=next;
   root.setAttribute('data-walker-mode',mode);
-  chip.style.setProperty('--walker-color',COLORS[mode]);
   trailLine.setAttribute('stroke',COLORS[mode]);
 }
 
-function say(text,tone,hold){
-  chipText.textContent=text;
-  chip.setAttribute('data-tone',tone||mode);
-  chip.style.setProperty('--walker-color',tone==='ok'?'#16a34a':tone==='error'?'#dc2626':COLORS[mode]);
-  chip.classList.add('is-visible');
-  window.clearTimeout(chipTimer);
-  if(hold)chipTimer=window.setTimeout(function(){chip.classList.remove('is-visible');},hold);
-}
-
-function placeChip(){
-  if(!chip.classList.contains('is-visible'))return;
-  var v=viewport(),w=chip.offsetWidth||90;
-  var x=clamp(pos.x-w/2,6,v.w-w-6),y=pos.y-size*.5-26;
-  if(y<6)y=pos.y+size*.5+4;
-  chip.style.transform='translate3d('+Math.round(x)+'px,'+Math.round(y)+'px,0)';
-}
+/* Sin letrero sobre el panda (lo pidió el dueño): lo que observa solo queda anotado para status() y las pruebas. */
+function say(text,tone){lastNote={text:text,tone:tone||mode,at:now()};}
 
 function react(name,ms){
   var api=window.HashcodPageMascot;
@@ -147,7 +124,6 @@ function draw(){
     trailLine.setAttribute('points',points.map(function(p){return Math.round(p.x)+','+Math.round(p.y);}).join(' '));
     trailLine.style.opacity=String(clamp(.55*(1-(t-points[0].t)/TRAIL_LIFE)+.15,0,.55));
   }else trailLine.removeAttribute('points');
-  placeChip();
 }
 
 function frame(ts){
@@ -171,7 +147,6 @@ function frame(ts){
   draw();
   var idle=!walking&&pendingCount===0;
   if(!idle||points.length>1||Math.abs(vel)>.5)kick();
-  else if(chip.classList.contains('is-visible'))kick();
 }
 
 function kick(){if(!raf&&engaged)raf=window.requestAnimationFrame(frame);}
@@ -201,7 +176,7 @@ function onMove(event){
   },SLEEP_AFTER);
   if(!engaged)engage();
   if(pendingCount===0&&mode!=='frontend')setMode('frontend');
-  if(pendingCount===0&&!walking)say('frontend','frontend',CHIP_HOLD);
+  if(pendingCount===0&&!walking)say('frontend','frontend');
   kick();
 }
 
@@ -240,7 +215,7 @@ function beginWork(info){
     item.shown=true;
     setMode('backend');
     sleepy=false;
-    say('backend \u00b7 '+info.method+' '+info.path,'backend',0);
+    say('backend \u00b7 '+info.method+' '+info.path,'backend');
     if(item.rect&&!reduced&&fine)work=workTarget(item.rect);
     kick();
   },BACKEND_AFTER);
@@ -258,10 +233,10 @@ function endWork(token,ok,silent){
   if(!item.shown||!enabled||!engaged)return;
   if(silent)ok=true;
   setMode('frontend');
-  if(ok){say('backend \u00b7 listo','ok',CHIP_HOLD);react('sparkle',900);}
+  if(ok){say('backend \u00b7 listo','ok');react('sparkle',900);}
   else{
     errorFlash=true;
-    say('backend \u00b7 error','error',CHIP_HOLD*1.6);
+    say('backend \u00b7 error','error');
     react('surprised',1200);
     window.setTimeout(function(){errorFlash=false;},1300);
   }
@@ -291,7 +266,7 @@ function toggle(next){
   if(!next){
     root.classList.remove('is-walker','is-walking');
     root.style.removeProperty('--wx');root.style.removeProperty('--wy');
-    button.style.transform='';chip.classList.remove('is-visible');
+    button.style.transform='';
     trailLine.removeAttribute('points');points=[];lastPoint=null;engaged=false;walking=false;vel=0;
     if(raf){window.cancelAnimationFrame(raf);raf=0;}
   }else if(pointer)onMove({clientX:pointer.x,clientY:pointer.y});
@@ -326,6 +301,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.HashcodMascotWalker=Object.freeze({
   enable:function(){toggle(true);},
   disable:function(){toggle(false);},
-  status:function(){return {enabled:enabled,engaged:engaged,walking:walking,mode:mode,pending:pendingCount,walkingSupported:fine&&!reduced};}
+  status:function(){return {enabled:enabled,engaged:engaged,walking:walking,mode:mode,pending:pendingCount,walkingSupported:fine&&!reduced,note:lastNote&&lastNote.text};}
 });
 })();

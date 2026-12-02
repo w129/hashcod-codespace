@@ -309,8 +309,8 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     $uiSoundsJs=htmlspecialchars($base.'components/ui-interaction-sounds.js?v=20261006-ui-sounds1',ENT_QUOTES,'UTF-8');
     $mascotCss=htmlspecialchars($base.'components/page-mascot-panda.css?v=20261010-panda3',ENT_QUOTES,'UTF-8');
     $mascotJs=htmlspecialchars($base.'components/page-mascot-panda.js?v=20261010-panda3',ENT_QUOTES,'UTF-8');
-    $walkerCss=entryAssetUrl($base,'components/page-mascot-walker.css?v=20261010-walker1');
-    $walkerJs=entryAssetUrl($base,'components/page-mascot-walker.js?v=20261010-walker1');
+    $walkerCss=entryAssetUrl($base,'components/page-mascot-walker.css?v=20261128-walker2');
+    $walkerJs=entryAssetUrl($base,'components/page-mascot-walker.js?v=20261128-walker2');
     $keyMouseCss=entryAssetUrl($base,'components/keyboard-mouse.css?v=20261013-kbmouse1');
     $keyMouseJs=entryAssetUrl($base,'components/keyboard-mouse.js?v=20261013-kbmouse1');
     $introCss=entryAssetUrl($base,'components/platform-intro.css?v=20261128-ticker1');

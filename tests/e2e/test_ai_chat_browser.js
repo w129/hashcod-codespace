@@ -165,6 +165,16 @@ const waitFor = async (url, ms = 20000) => { const end = Date.now() + ms; for (;
     assert.equal(await chat.locator('.hai-meter span').textContent(), '10%');
     assert.equal(await chat.locator('.hai-send').getAttribute('aria-label'), 'Enviar');
     if (shots) await page.screenshot({ path: path.join(shots, 'ia-hecho.png') });
+    // La ventana es siempre clara, también con el sistema en oscuro (decisión del dueño, 2026-12-02).
+    await page.emulateMedia({ colorScheme: 'dark' });
+    const look = await chat.evaluate(n => { const c = s => getComputedStyle(n.querySelector(s)); return {
+      win: getComputedStyle(n).backgroundColor, text: getComputedStyle(n).color, scheme: getComputedStyle(n).colorScheme,
+      box: c('.hai-compose-box>textarea').backgroundColor, step: c('.hai-step').backgroundColor, diff: c('.hai-diff').backgroundColor,
+      md: c('.hai-md').color, backdrop: getComputedStyle(n.parentElement).backgroundColor }; });
+    assert.deepEqual(look, { win: 'rgb(255, 255, 255)', text: 'rgb(24, 24, 27)', scheme: 'light', box: 'rgb(255, 255, 255)', step: 'rgb(250, 250, 250)',
+      diff: 'rgb(255, 255, 255)', md: 'rgb(24, 24, 27)', backdrop: 'rgba(250, 250, 250, 0.55)' }, 'ventana clara con el sistema en oscuro');
+    if (shots) await page.screenshot({ path: path.join(shots, 'ia-clara-sistema-oscuro.png') });
+    await page.emulateMedia({ colorScheme: 'light' });
 
     // Otro mensaje: quiere crear un archivo y la persona lo rechaza: no se crea, y la IA lo sabe.
     await box.fill('Crea un archivo de notas');

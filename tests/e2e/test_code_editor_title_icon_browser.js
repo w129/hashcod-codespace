@@ -80,14 +80,15 @@ const shots = process.env.EDITOR_SHOTS;
     assert.deepEqual(await picker.locator('.hce-ti-cell').evaluateAll(c => c.map(b => b.dataset.icon)), ['rocket']);
     await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter');
     await picker.waitFor({ state: 'detached' });
-    await toast('Icono «Cohete» a la derecha del título.');
+    await toast('Icono «Cohete» al final de la fila del título.');
     assert.equal(await doc(), '---\nName: Execution of a new process\nIUSK: NSK021226\nicon: rocket\n---\n\n# Proceso\n');
-    // En el editor, a la derecha del título (línea 2) y en negro (el color del texto).
+    // En el editor, al final de la fila del título (línea 2, pegado al borde derecho), a 18 px y en negro (el color del texto).
     await widget.waitFor();
     const [wb, l2b] = [await widget.boundingBox(), await lineBox(2)];
     assert.equal(await widget.getAttribute('data-icon'), 'rocket');
     assert.ok(Math.abs((wb.y + wb.height / 2) - (l2b.y + l2b.height / 2)) < 6, 'en la línea del título');
-    assert.ok(wb.x > l2b.x + 150, 'a la derecha del texto del título');
+    assert.ok(l2b.x + l2b.width - (wb.x + wb.width) < 16, `al final de la fila (a ${Math.round(l2b.x + l2b.width - wb.x - wb.width)} px del borde)`);
+    assert.equal(await widget.locator('svg').getAttribute('width'), '18', 'tamaño predeterminado');
     assert.equal(await widget.locator('path').first().getAttribute('stroke'), 'currentColor');
     assert.equal(await widget.evaluate(w => getComputedStyle(w).color), 'rgb(24, 24, 27)');
     assert.equal(await trigger.getAttribute('aria-label'), 'Cambiar el icono del título');
@@ -106,6 +107,24 @@ const shots = process.env.EDITOR_SHOTS;
     await editor.focus(); await page.keyboard.press('Control+Z');
     await page.waitForFunction(() => document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.hce-title-icon')?.dataset.icon === 'rocket');
 
+    // 3b) Tamaño: deslizador y −/+; se ve al momento en el editor (la fila crece si hace falta), se guarda como icon-size y vuelve a 18.
+    await trigger.click(); await picker.waitFor();
+    const range = picker.locator('.hce-ti-size input[type="range"]');
+    assert.equal(await range.inputValue(), '18');
+    await range.fill('32');
+    await page.waitForFunction(() => /\nicon-size: 32\n/.test([...document.querySelector('section.hce .hce-host').shadowRoot.querySelectorAll('.cm-line')].map(l => l.textContent).join('\n')));
+    assert.equal(await picker.locator('.hce-ti-size-value').textContent(), '32 px');
+    assert.equal(await picker.locator('.hce-ti-size-preview svg').getAttribute('width'), '32', 'la muestra a su tamaño real');
+    await picker.getByRole('button', { name: 'Más pequeño' }).click();
+    await page.waitForFunction(() => document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.hce-title-icon svg')?.getAttribute('width') === '30');
+    const [big, line2] = [await widget.boundingBox(), await lineBox(2)];
+    assert.ok(line2.height >= 36, `la fila del título crece para el icono (${line2.height} px)`);
+    assert.ok(big.y >= line2.y - 1 && big.y + big.height <= line2.y + line2.height + 1, 'el icono cabe en su fila');
+    assert.ok(line2.x + line2.width - (big.x + big.width) < 16, 'sigue al final de la fila');
+    if (shots) await page.screenshot({ path: path.join(shots, 'titulo-icono-tamano.png'), clip: { x: (await trigger.boundingBox()).x - 60, y: line2.y - 60, width: 900, height: 480 } });
+    await page.keyboard.press('Escape'); await picker.waitFor({ state: 'detached' });
+    assert.match(await doc(), /\nicon: rocket\nicon-color: "#D44C47"\nicon-size: 30\n---\n/);
+
     // 4) Vista previa: la cabecera sigue como tabla (sin columnas de icono) y el icono va a la derecha del título, con su color.
     await card.locator('.hce-toolbar [data-tool="preview"]').click();
     const view = card.locator('.hce-md');
@@ -117,6 +136,7 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal((await cell.textContent()).trim(), 'Execution of a new process');
     assert.equal(await vicon.getAttribute('data-icon'), 'rocket');
     assert.equal(await vicon.locator('path').first().getAttribute('stroke'), '#D44C47');
+    assert.equal(await vicon.locator('svg').getAttribute('width'), '30', 'el mismo tamaño en la vista previa');
     const [last, ib, row] = [await view.locator('table.hce-md-frontmatter tbody td:not(.hce-md-fm-iconcell)').last().boundingBox(), await vicon.boundingBox(), await view.locator('table.hce-md-frontmatter tbody tr').boundingBox()];
     assert.ok(ib.x >= last.x + last.width + 4, 'a la derecha, fuera del recuadro de la tabla');
     assert.ok(Math.abs((ib.y + ib.height / 2) - (row.y + row.height / 2)) < 3, 'centrado con la fila del título');

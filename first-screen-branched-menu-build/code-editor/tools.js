@@ -63,7 +63,7 @@ function frontMatter(yaml) {
   for (const line of yaml.split(/\r?\n/)) {
     if (!line.trim() || /^\s*#/.test(line)) continue;
     const m = /^([A-Za-z0-9_.-]+):\s*(.*)$/.exec(line);
-    if (m && /^icon(-color)?$/i.test(m[1])) continue;
+    if (m && /^icon(-color|-size)?$/i.test(m[1])) continue;
     if (m) pairs.push([m[1], m[2].replace(/^(["'])(.*)\1$/, '$2')]);
     else if (pairs.length && /^\s+\S/.test(line)) pairs[pairs.length - 1][1] += ` ${line.trim().replace(/^-\s+/, '· ')}`;
     else simple = false;
@@ -78,7 +78,8 @@ function frontMatter(yaml) {
     th.setAttribute('aria-hidden', 'true');
     icon.dataset.icon = fmInfo.icon;
     icon.title = 'Icono del título';
-    icon.append(titleIconSvg(document, fmInfo.icon, fmInfo.color, 18));
+    icon.dataset.size = String(fmInfo.size);
+    icon.append(titleIconSvg(document, fmInfo.icon, fmInfo.color, fmInfo.size));
     td.append(icon); head.append(th); body.append(td);
   }
   table.append(el('thead'), el('tbody'));

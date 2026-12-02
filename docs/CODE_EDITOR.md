@@ -36,7 +36,9 @@ del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el c�
 
 Cuando un Markdown empieza con una cabecera `---` … `---`, junto al número de la línea del título sale un botón con un árbol
 africano. Al tocarlo se abre a su derecha una ventanita con unos 100 iconos lineales por grupos, un buscador en español y 10 colores
-(negro, el predeterminado). El icono elegido queda **a la derecha del título**, en el editor y en la vista previa. También se abre
+(negro, el predeterminado) y el **tamaño** (de 14 a 48 px, con −/+ y deslizador, se ve al momento). El icono queda **al final de la fila
+del título**: en el editor, pegado al borde derecho de esa línea (la línea crece si el icono es grande); en la vista previa, fuera de la
+tabla de la cabecera, al final de esa fila. También se abre
 tocando el icono ya puesto, o desde la paleta (`Icono del título…`). Ctrl+Z lo deshace y «Quitar» lo borra.
 
 El título es la clave `title` de la cabecera o, si no hay, la primera. Se guarda en la propia cabecera, así el archivo sigue siendo
@@ -47,10 +49,11 @@ portable:
 Name: Execution of a new process
 icon: rocket
 icon-color: "#D44C47"   # sin esta línea: negro
+icon-size: 28           # sin esta línea: 18 px
 ---
 ```
 
-En la vista previa, `icon` e `icon-color` no salen como columnas. Código: `code-editor/title-icons.mjs` (catálogo y cabecera),
+En la vista previa, `icon`, `icon-color` e `icon-size` no salen como columnas. Código: `code-editor/title-icons.mjs` (catálogo y cabecera),
 `code-editor/TitleIconPicker.jsx` (ventanita) y `markdown-kit.js` (botón e icono en el editor). Prueba:
 `node tests/e2e/test_code_editor_title_icon_browser.js`.
 

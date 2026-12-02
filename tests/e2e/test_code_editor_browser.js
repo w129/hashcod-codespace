@@ -43,6 +43,8 @@ const shots = process.env.EDITOR_SHOTS;
     const card = page.locator('section.hce');
     await card.waitFor({ timeout: 30000 });
     const block = card.locator('.hce-block');
+    assert.equal(await card.locator('.v-calendar-example__eyebrow').textContent(), 'Editor de skills', 'el editor se llama «Editor de skills» (decisión del dueño, 2026-12-02)');
+    assert.equal(await card.getAttribute('aria-label'), 'Editor de skills');
     await card.scrollIntoViewIfNeeded();
     await card.locator('.hce-block[data-status="ready"] .cm-editor').waitFor({ timeout: 30000 });
     assert.ok(coreRequests.some(u => u.includes('bundle-entry.js')), 'el núcleo se cargó al aparecer');

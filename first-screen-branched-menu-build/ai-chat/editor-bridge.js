@@ -4,6 +4,6 @@ let api = null;
 export function registerEditor(next) { api = next; return () => { if (api === next) api = null; }; }
 export const editorReady = () => Boolean(api);
 export function editor() {
-  if (!api) throw new Error('El editor de código no está abierto en esta página.');
+  if (!api) throw new Error('El editor de skills no está abierto en esta página.');
   return api;
 }

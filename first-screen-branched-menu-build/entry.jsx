@@ -416,7 +416,7 @@ function mountBranchedMenu() {
   node.dataset.reactMounted = 'true';
   window.HashcodFirstScreenBranchedMenu = Object.freeze({
     mounted: true,
-    version: '20261202-light1'
+    version: '20261202-skills1'
   });
   return true;
 }

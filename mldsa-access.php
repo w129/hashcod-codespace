@@ -315,8 +315,8 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     $keyMouseJs=entryAssetUrl($base,'components/keyboard-mouse.js?v=20261201-kbmouse2');
     $introCss=entryAssetUrl($base,'components/platform-intro.css?v=20261128-ticker1');
     $introJs=entryAssetUrl($base,'components/platform-intro.js?v=20261128-ticker1');
-    $aiOrbitCss=entryAssetUrl($base,'components/ai-orbit.css?v=20261202-orbit1');
-    $aiOrbitJs=entryAssetUrl($base,'components/ai-orbit.js?v=20261202-orbit1');
+    $aiOrbitCss=entryAssetUrl($base,'components/ai-orbit.css?v=20261202-orbit2');
+    $aiOrbitJs=entryAssetUrl($base,'components/ai-orbit.js?v=20261202-orbit2');
     $vpnJs=entryAssetUrl($base,'components/vpn-gate.js?v=20261101-1');
     $promptStudioCss=htmlspecialchars($base.'components/text-editor-prompt-studio.css?v=20260930-promptstudio1',ENT_QUOTES,'UTF-8');
     $promptStudioJs=htmlspecialchars($base.'components/text-editor-prompt-studio.js?v=20260930-promptstudio1',ENT_QUOTES,'UTF-8');

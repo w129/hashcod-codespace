@@ -2528,8 +2528,9 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {analysisLibraryOpen && <AnalysisLibrary onClose={() => setAnalysisLibraryOpen(false)} />}
       {markdownOpen && <MarkdownLibrary onClose={() => setMarkdownOpen(false)} />}
       {/* Paginador: PdfCraft (cualquier período activo) y Hashcod Craft (Pro o asignado). El servidor decide; la ventana explica una negativa. */}
-      {pdfcraftOpen && <PdfcraftTool onClose={() => setPdfcraftOpen(false)} />}
-      {craftPagerOpen && <WordcraftTool onClose={() => setCraftPagerOpen(false)} />}
+      {/* RaaS (2026-12-02): PdfCraft US$0.80 and Hashcod Craft US$3.00 per use, charged only once the server lets the tool open. */}
+      {pdfcraftOpen && <PdfcraftTool onOpened={() => recordToolUse('m-pdfcraft')} onClose={() => setPdfcraftOpen(false)} />}
+      {craftPagerOpen && <WordcraftTool onOpened={() => recordToolUse('3-2')} onClose={() => setCraftPagerOpen(false)} />}
       {editorTokenization ? <TokenizationTool files={files.some(f=>f.id===editorTokenization.file.id)?files:[editorTokenization.file,...files]} loading={loadingFiles} onRefresh={refresh} initialFile={editorTokenization.file} initialCode={editorTokenization.code} onInitialCodeUsed={()=>setEditorTokenization(current=>current?{...current,code:''}:null)} onClose={()=>{setEditorTokenization(null);onCloseTokenization();}} /> : tokenizationOpen && <TokenizationTool files={files} loading={loadingFiles} onRefresh={refresh} onClose={onCloseTokenization} />}
     </>
   );

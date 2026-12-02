@@ -146,7 +146,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
             <span className="hco-extra-name"><strong>{x.label}</strong><small>{x.detail}</small></span>
             <span className="hco-extra-price">{x.price}{x.priceNote && <small>{x.priceNote}</small>}</span></div>; })}
         </section>
-        <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>Cada herramienta tiene su precio por uso, según lo que cuesta servirla: de US${RAAS_RANGE.min.toFixed(2)} (las que funcionan en tu navegador) a US${RAAS_RANGE.max.toFixed(2)} (varias IA, máquinas o nubes)</li><li>Cada uso queda en tu bitácora diaria con su importe; Files, Buzón y Manual no se cobran</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp y el asesor renueva tu acceso</li></ul></div>
+        <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>Cada herramienta tiene su precio por uso, según lo que cuesta servirla: de US${RAAS_RANGE.min.toFixed(2)} (las que funcionan en tu navegador) a US${RAAS_RANGE.max.toFixed(2)} (Hashcod Craft)</li><li>Cada uso queda en tu bitácora diaria con su importe; Files, Buzón y Manual no se cobran</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp y el asesor renueva tu acceso</li></ul></div>
         <CodecPreview />
         <CheckoutFaq />
         <div className="hco-summary-footer"><span>Sin cuota fija</span><span aria-hidden="true">·</span><span>Confirmación directa por WhatsApp</span></div>

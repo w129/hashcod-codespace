@@ -11,7 +11,7 @@ import './checkout-faq.css';
 const ITEMS = [
   {
     title: '¿Qué recibo al pagar Hashcod Pro?',
-    content: 'Acceso a la Toolbook, permiso de IA, uso de las herramientas, Hashcod Craft y la primera tokenización. Hashcod Pro funciona solo con RaaS (pago por uso): no hay cuota fija; cada herramienta tiene su precio por uso, de US$0.15 a US$1.49, y al cerrar el mes pagas solo lo que usaste.',
+    content: 'Acceso a la Toolbook, permiso de IA, uso de las herramientas, Hashcod Craft y la primera tokenización. Hashcod Pro funciona solo con RaaS (pago por uso): no hay cuota fija; cada herramienta tiene su precio por uso, de US$0.15 a US$3.00 (Hashcod Craft; PdfCraft US$0.80), y al cerrar el mes pagas solo lo que usaste.',
   },
   {
     title: '¿Cuánto pago si todavía no uso nada?',

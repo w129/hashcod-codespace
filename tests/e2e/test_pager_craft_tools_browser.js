@@ -93,6 +93,11 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
     await pdfFrame.waitFor({ timeout: 15000 });
     const frame = P.page.frameLocator('#d5PdfcraftTool iframe');
     await frame.locator('canvas#pdfcraft').waitFor();
+    // RaaS real (/api/platform-raas, platform-raas-lib.php): abrir PdfCraft cuesta US$0.80 y queda anotado una sola vez.
+    const raas = page => page.evaluate(() => fetch('/api/platform-raas', { credentials: 'same-origin', cache: 'no-store', headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(r => r.json()));
+    const line = async (page, key) => { const d = await raas(page); return (d.items || []).find(i => i.key === key) || null; };
+    const charged = async (page, key, count) => { const end = Date.now() + 10000; let l; while (Date.now() < end) { l = await line(page, key); if ((l?.count || 0) >= count) return l; await page.waitForTimeout(200); } return l; };
+    assert.deepEqual(await charged(P.page, 'm-pdfcraft', 1), { key: 'm-pdfcraft', label: 'PdfCraft', count: 1, price: 0.8, usd: 0.8 }, 'abrir PdfCraft cobra US$0.80');
     // La app arrancó cuando dibuja su barra (el lienzo deja de estar en blanco).
     const painted = async () => { const png = await P.page.screenshot({ clip: { x: 0, y: 0, width: 400, height: 80 } }); return png.length; };
     const blank = await painted();
@@ -130,6 +135,9 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
     await P.page.waitForFunction(() => { const fr = document.querySelector('#d5WordcraftTool iframe'); return fr && fr.contentDocument && !fr.contentDocument.getElementById('wordcraft_loading'); }, null, { timeout: 120000 });
     if (shots) await P.page.screenshot({ path: path.join(shots, 'craft-pro.png') });
     await P.page.locator('#d5WordcraftTool .hwc-frame-close').click();
+    assert.deepEqual(await charged(P.page, '3-2', 1), { key: '3-2', label: 'Hashcod Craft', count: 1, price: 3, usd: 3 }, 'usar Hashcod Craft cobra US$3.00');
+    assert.equal((await line(P.page, 'm-pdfcraft')).count, 1, 'usar PdfCraft (abrir y guardar un PDF) se cobró una sola vez');
+    assert.equal((await raas(P.page)).totalUsd, 3.8, 'total del mes: 0.80 + 3.00');
 
     // 4) Sin Hashcod Pro (mes de prueba): PdfCraft abre igual; Hashcod Craft explica que viene con Pro.
     const F = await open(FREE_C);
@@ -138,11 +146,15 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
     assert.equal(await F.page.locator('#d5WordcraftTool [role="alert"]').textContent({ timeout: 15000 }), 'Hashcod Craft viene con Hashcod Pro. Activa Pro en tu cuenta para usarlo.');
     assert.equal(await F.page.locator('#d5WordcraftTool iframe').count(), 0);
     if (shots) await F.page.screenshot({ path: path.join(shots, 'craft-sin-pro.png') });
+    await F.page.waitForTimeout(1500);
+    assert.equal(await line(F.page, '3-2'), null, 'el aviso «viene con Hashcod Pro» no cobra nada');
     await F.page.locator('#d5WordcraftTool .hwc-frame-close').click();
     await F.pager.getByRole('button', { name: 'Página 1', exact: true }).click();
     await F.page.locator('#d5PdfcraftTrigger').click();
     await F.page.locator('#d5PdfcraftTool iframe').waitFor({ timeout: 15000 });
-    console.log('Paginador: PdfCraft (página 1) abre un PDF real y guardar lo descarga; Hashcod Craft (página 2) abre con Hashcod Pro sin asignación y sin Pro explica que viene con Pro; servidor, CSP y candados reales.');
+    assert.equal((await charged(F.page, 'm-pdfcraft', 1)).count, 1, 'PdfCraft también se cobra en el mes de prueba');
+    assert.equal((await raas(F.page)).totalUsd, 0.8);
+    console.log('Paginador: PdfCraft (página 1) abre un PDF real y guardar lo descarga; Hashcod Craft (página 2) abre con Hashcod Pro sin asignación y sin Pro explica que viene con Pro; RaaS real: PdfCraft US$0.80 y Craft US$3.00 al abrirse, el aviso no cobra; servidor, CSP y candados reales.');
   } finally {
     await browser?.close(); for (const s of servers) await s.close?.(); fs.rmSync(tmp, { recursive: true, force: true });
   }

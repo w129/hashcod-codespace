@@ -31,6 +31,7 @@ import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 import TitleIconPicker from './code-editor/TitleIconPicker';
 import { registerEditor } from './ai-chat/editor-bridge';
+import { recordSkillsEditorUse } from './lib/platform-raas';
 import { readFrontMatter, titleIcon, AFRICAN_TREE } from './code-editor/title-icons.mjs';
 
 const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-skills1';
@@ -305,7 +306,7 @@ export default function CodeEditor() {
       const f = filesRef.current.find(x => x.id === activeRef.current) || filesRef.current[0];
       editor.current = core.mount(host.current, {
         doc: f.doc, lang: modeOf(f.name), wrap, highlighted: f.highlighted,
-        onChange: doc => setFiles(list => list.map(x => (x.id === activeRef.current ? { ...x, doc } : x))),
+        onChange: doc => { recordSkillsEditorUse(); setFiles(list => list.map(x => (x.id === activeRef.current ? { ...x, doc } : x))); },
         onHighlight: highlighted => setFiles(list => list.map(x => (x.id === activeRef.current ? { ...x, highlighted } : x))),
         onCursor: setCursor,
         onSave: () => actions.current.save(),

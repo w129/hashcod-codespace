@@ -66,6 +66,7 @@ cobra una sola vez (`raas-client.js`). El checkout (pestaña RaaS) cobra el deta
 | Correo (Mailflare) | `m-mail` | US$0.15 |
 | Sherlock | `m-sherlock` | US$0.59 |
 | Hashcod Cloud Services | `m-cloud-services` | US$1.19 |
+| Editor de skills | `m-skills` | US$1.00 (una vez por pestaña, en el primer cambio real de un archivo) |
 
 El resumen RaaS del mes multiplica los usos por el precio actual de cada herramienta; la bitácora guarda el importe exacto de cada uso
 en el momento en que ocurrió.

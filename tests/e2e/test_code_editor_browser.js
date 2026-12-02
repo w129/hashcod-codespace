@@ -57,10 +57,16 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await card.locator('.hce-hfm-status').textContent(), 'HFM');
     if (shots) { await page.waitForTimeout(400); await card.screenshot({ path: path.join(shots, 'editor-tarjeta.png') }); }
 
+    // RaaS (decisión del dueño, 2026-12-02): verlo no cobra; el primer cambio real cobra US$1.00 una sola vez por pestaña.
+    const raasSkills = () => page.evaluate(() => fetch('/api/platform-raas', { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(r => r.json()))
+      .then(r => { assert.equal(r.ok, true); return r.items.find(i => i.key === 'm-skills') || null; });
+    assert.equal(await raasSkills(), null, 'abrir la página y ver el editor no cobra');
     // 2) Escribir, deshacer, varias líneas; clic en un número resalta la línea.
     await cm.click(); await page.keyboard.press('Control+End');
     await page.keyboard.type('\n// probado en Hashcod');
     assert.match(await cm.textContent(), /probado en Hashcod/);
+    await page.waitForFunction(() => sessionStorage.getItem('hashcodRaasCharged:m-skills') === '1', null, { timeout: 10000 });
+    assert.deepEqual(await raasSkills(), { key: 'm-skills', label: 'Editor de skills', count: 1, price: 1, usd: 1 }, 'el primer cambio cobra US$1.00');
     assert.match(await card.locator('.hce-status').textContent(), /Ln 14, Col 22/);
     await page.keyboard.press('Control+z');
     await page.waitForFunction(() => !/probado en Hashcod/.test(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-content').textContent));
@@ -227,6 +233,10 @@ const shots = process.env.EDITOR_SHOTS;
     assert.deepEqual(await card.locator('.hce-tab > button[role="tab"]').allTextContents(), ['route.ts', 'hola.py', 'main.go']);
     await card.locator('.hce-tab button', { hasText: 'route.ts' }).click();
     assert.equal(await card.locator('.cm-line.hce-hl').count(), 6);
+    // Cambiar más (en la vista normal y en la amplia) y recargar la misma pestaña no vuelve a cobrar el Editor de skills.
+    await cm.click(); await page.keyboard.press('Control+End'); await page.keyboard.type('\n// otra vez'); await page.keyboard.press('Control+z');
+    await page.waitForFunction(() => !/otra vez/.test(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-content').textContent));
+    assert.equal((await raasSkills()).count, 1, 'una vez por pestaña, aunque se siga usando o se recargue');
 
     // 8b) Como en producción al entrar por el candado: el documento trae nonces que no coinciden con la cabecera CSP. Los scripts
     //     cargan igual ('self'), pero un <style> con ese nonce quedaría bloqueado. El editor tiene que verse bien igual.

@@ -23,6 +23,7 @@ const RAAS_TTL = 95 * 86400;       // a little over 3 months, so a key never out
  *   0.35–0.59  usan el servidor (procesar, guardar, publicar, buscar)
  *   0.69–0.99  IA, entrenamiento o firma con sello de tiempo
  *   1.19–1.49  varias IA a la vez, máquinas o nubes emuladas
+ *   1.00       Editor de skills (decisión del dueño, 2026-12-02)
  * Files, Buzón y Manual son la base de la plataforma: no se cobran ni se anotan.
  * Claves: las del Toolbook (ToolbookPanel.jsx, «1-1»…) y las de la barra de herramientas (data-raas en entry.jsx, «m-…»).
  * @return array<string, array{0:string,1:float}> clave => [nombre, precio]
@@ -40,6 +41,7 @@ function raasCatalog(): array {
         'm-apk' => ['ApkStart', 0.15], 'm-jupyter' => ['Jupyter MFA', 0.39], 'm-forms' => ['Formularios PSOT', 0.20],
         'm-seal' => ['Constancias de activos', 0.99], 'm-cloudroom' => ['Cloudroom', 1.49], 'm-ubuntu' => ['Ubuntu Server', 0.59],
         'm-mail' => ['Correo (Mailflare)', 0.15], 'm-sherlock' => ['Sherlock', 0.59], 'm-cloud-services' => ['Hashcod Cloud Services', 1.19],
+        'm-skills' => ['Editor de skills', 1.00],   // una vez por pestaña, en el primer cambio real (lib/platform-raas.js)
     ];
 }
 /** clave => nombre (compatibilidad con quien solo necesita los nombres). */

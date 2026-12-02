@@ -33,7 +33,7 @@ import TitleIconPicker from './code-editor/TitleIconPicker';
 import { registerEditor } from './ai-chat/editor-bridge';
 import { readFrontMatter, titleIcon, AFRICAN_TREE } from './code-editor/title-icons.mjs';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-light1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-skills1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -945,9 +945,9 @@ export default function CodeEditor() {
     {lines.slice(0, 400).map((l, i) => <span key={i} className={`hce-preview-line${file.highlighted.includes(i + 1) ? ' is-hl' : ''}`}><i>{i + 1}</i>{l || ' '}</span>)}
   </pre>;
 
-  return <section ref={card} className="v-calendar-example hce" aria-label="Editor de código">
+  return <section ref={card} className="v-calendar-example hce" aria-label="Editor de skills">
     <div className="hce-intro">
-      <span className="v-calendar-example__eyebrow">Editor de código</span>
+      <span className="v-calendar-example__eyebrow">Editor de skills</span>
       <span className="hce-hint"><Icon icon={Search01Icon} size={11} />Ctrl+F busca · clic en un número resalta la línea</span>
     </div>
     <div className={`hce-block${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} data-status={status} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
@@ -969,7 +969,7 @@ export default function CodeEditor() {
       {footer}
     </div>
     {expanded && createPortal(<div className="hce-wide-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setExpanded(false); }}>
-      <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`Editor de código: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
+      <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`Editor de skills: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
         {toolbarFor(true)}
         {tabsFor(true)}
         {mdBar}

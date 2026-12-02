@@ -1,4 +1,6 @@
-# Editor de código (debajo de la bitácora)
+# Editor de skills (debajo de la bitácora)
+
+En pantalla se llama «Editor de skills» (decisión del dueño, 2026-12-02); el código y este documento conservan el nombre técnico «editor de código» (`CodeEditor.jsx`, `hce-*`).
 
 Un editor de código de verdad en la pantalla principal, con la forma del CodeBlock de shadcn/ui: cabecera con el icono y el nombre
 del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el código con números de línea y líneas resaltadas.

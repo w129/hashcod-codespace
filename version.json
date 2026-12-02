@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.21.3",
+  "version": "200.22.0",
   "channel": "stable",
-  "publishedAt": "2026-12-02T19:45:23Z",
+  "publishedAt": "2026-12-02T19:49:15Z",
   "history": [
+    {
+      "version": "200.22.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T19:49:15Z",
+      "title": "Editor de skills en RaaS",
+      "changes": [
+        "Usar el Editor de skills suma US$1.00 al cobro por uso (RaaS): una vez por pestaña, en el primer cambio real de un archivo, y queda en la bitácora"
+      ]
+    },
     {
       "version": "200.21.3",
       "channel": "stable",

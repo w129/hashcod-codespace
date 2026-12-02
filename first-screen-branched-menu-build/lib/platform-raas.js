@@ -17,3 +17,26 @@ export async function fetchRaasSummary() {
     return null;
   }
 }
+
+/*
+ * RaaS del Editor de skills (clave «m-skills», US$1.00 en raasCatalog): se cobra una vez por pestaña, en el primer cambio
+ * que la persona hace de verdad en un archivo (escribir, pegar, formatear). Verlo o abrir la vista amplia no cobra; recargar la
+ * misma pestaña tampoco (sessionStorage). Si la red falla, ese uso no se cobra y el siguiente cambio lo vuelve a intentar.
+ */
+const SKILLS_KEY = 'm-skills', SKILLS_FLAG = 'hashcodRaasCharged:m-skills';
+let skillsState = '';   // '' | 'sending' | 'done'
+export function recordSkillsEditorUse() {
+  if (skillsState) return;
+  try { if (sessionStorage.getItem(SKILLS_FLAG)) { skillsState = 'done'; return; } } catch { /* sin almacenamiento: vale la marca en memoria */ }
+  skillsState = 'sending';
+  fetch('/api/platform-raas', {
+    method: 'POST', credentials: 'same-origin', cache: 'no-store',
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+    body: JSON.stringify({ button: SKILLS_KEY }),
+  }).then(response => {
+    if (!response.ok) { skillsState = ''; return; }
+    skillsState = 'done';
+    try { sessionStorage.setItem(SKILLS_FLAG, '1'); } catch { /* sin almacenamiento */ }
+    window.dispatchEvent(new CustomEvent('hashcod:raas-recorded', { detail: { button: SKILLS_KEY } }));
+  }).catch(() => { skillsState = ''; });
+}

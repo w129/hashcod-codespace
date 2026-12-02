@@ -100,6 +100,12 @@ const theme = EditorView.theme({
   '.cm-cursor': { borderLeftColor: 'var(--hce-cursor, #0a0a0a)', borderLeftWidth: '1.5px' },
   '.cm-matchingBracket': { backgroundColor: 'rgba(34,197,94,.18)', outline: '1px solid rgba(34,197,94,.4)' },
   '.cm-selectionMatch': { backgroundColor: 'rgba(250,204,21,.25)' },
+  '.hce-ti-gutter .cm-gutterElement': { display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 1px' },
+  '.hce-ti-btn': { display: 'grid', placeItems: 'center', width: '18px', height: '18px', padding: '0', border: '0', borderRadius: '5px', background: 'none', color: 'var(--hce-gutter, #a1a1aa)', cursor: 'pointer' },
+  '.hce-ti-btn:hover, .hce-ti-btn.is-set': { color: 'var(--hce-fg, #18181b)' },
+  '.hce-ti-btn:hover': { backgroundColor: 'var(--hce-active, rgba(244,244,245,.9))' },
+  '.hce-title-icon': { display: 'inline-flex', verticalAlign: '-2px', marginLeft: '8px', color: 'var(--hce-fg, #18181b)', cursor: 'pointer', borderRadius: '4px' },
+  '.hce-title-icon:hover': { backgroundColor: 'var(--hce-active, rgba(244,244,245,.9))' },
   '.cm-foldGutter .cm-gutterElement': { padding: '0 4px', color: '#a1a1aa', cursor: 'pointer' },
   '.cm-foldPlaceholder': { backgroundColor: 'var(--hce-panel, #f4f4f5)', border: '1px solid var(--hce-line, #e4e4e7)', color: 'var(--hce-gutter, #71717a)', borderRadius: '4px', padding: '0 4px' },
   // Líneas resaltadas, como las «highlighted» del CodeBlock: fondo suave y barra a la izquierda.
@@ -165,7 +171,7 @@ const hlGutter = gutterLineClass.compute([highlightedField], state => {
  * opts: { doc, lang, wrap, highlighted:number[], onChange(doc), onCursor({line,col,sel,lines}), onHighlight(number[]), onSave() }
  */
 export function mount(parent, opts) {
-  const langC = new Compartment(), wrapC = new Compartment(), readOnlyC = new Compartment();
+  const langC = new Compartment(), wrapC = new Compartment(), readOnlyC = new Compartment(), titleGutterC = new Compartment();
   const emitCursor = view => {
     const sel = view.state.selection.main, line = view.state.doc.lineAt(sel.head);
     opts.onCursor?.({ line: line.number, col: sel.head - line.from + 1, sel: Math.abs(sel.to - sel.from), lines: view.state.doc.lines, cursors: view.state.selection.ranges.length });
@@ -196,6 +202,8 @@ export function mount(parent, opts) {
       extensions: [
         EditorState.phrases.of(PHRASES),
         lineNumbers({ domEventHandlers: { mousedown: (v, block) => toggleLine(v, v.state.doc.lineAt(block.from).number) } }),
+        // Columna del botón del icono del título (solo en Markdown con cabecera «---»; sin marca no ocupa ancho).
+        titleGutterC.of([]),
         foldGutter({ markerDOM: open => { const s = document.createElement('span'); s.textContent = open ? '▾' : '▸'; s.title = open ? 'Plegar' : 'Desplegar'; return s; } }),
         highlightActiveLineGutter(), highlightSpecialChars(), history(), drawSelection(), dropCursor(),
         EditorState.allowMultipleSelections.of(true), indentOnInput(), indentUnit.of('  '), bracketMatching(), closeBrackets(),
@@ -224,11 +232,15 @@ export function mount(parent, opts) {
   // El resaltado llega cuando se descarga su gramática; si mientras tanto se cambia de lenguaje, gana el último.
   let langSeq = 0, mdSeq = 0, mdRules = { ...(opts.mdRules || {}) };
   // Cada carga de Markdown trae su aviso de formatos; el «ya no es Markdown» (null) solo cuenta si es de la carga vigente.
-  const ctx = { markdown: kit => { const id = ++mdSeq; return kit.markdownExtension({ getRules: () => mdRules, onFormats: f => { if (f === null && id !== mdSeq) return; opts.onMarkdown?.(f); } }); } };
+  const onTitleIcon = el => opts.onTitleIcon?.(el);
+  const ctx = { markdown: kit => { const id = ++mdSeq; return kit.markdownExtension({ getRules: () => mdRules, onTitleIcon, onFormats: f => { if (f === null && id !== mdSeq) return; opts.onMarkdown?.(f); } }); } };
   const applyLang = lang => {
     const seq = ++langSeq;
-    return (LANGS[lang] || LANGS.txt)(ctx).then(ext => { if (seq === langSeq) view.dispatch({ effects: langC.reconfigure(ext) }); })
-      .catch(() => { if (seq === langSeq) view.dispatch({ effects: langC.reconfigure([]) }); });
+    return (LANGS[lang] || LANGS.txt)(ctx).then(ext => {
+      if (seq !== langSeq) return;
+      const gutterExt = lang === 'md' && mdKit ? mdKit.titleIconGutter(onTitleIcon) : [];
+      view.dispatch({ effects: [langC.reconfigure(ext), titleGutterC.reconfigure(gutterExt)] });
+    }).catch(() => { if (seq === langSeq) view.dispatch({ effects: [langC.reconfigure([]), titleGutterC.reconfigure([])] }); });
   };
   const ready = applyLang(opts.lang);
 
@@ -259,6 +271,9 @@ export function mount(parent, opts) {
     // Barra de Markdown: negrita, títulos, listas, tabla, índice… (false si el archivo no es Markdown o no cambió nada).
     markdown: (name, arg) => (mdKit ? mdKit.runMarkdown(view, name, arg) : false),
     setMdRules: rules => { mdRules = { ...rules }; },
+    // Icono del título (cabecera «---»): ponerlo o quitarlo (id null), y el botón del canal de números para abrir la ventanita.
+    setTitleIcon: (id, color) => (mdKit ? mdKit.setTitleIcon(view, id, color) : false),
+    titleIconAnchor: () => view.dom.querySelector('.hce-ti-btn') || view.dom.querySelector('.hce-title-icon'),
     focus: () => view.focus(),
     measure: () => view.requestMeasure(),
     destroy: () => view.destroy(),

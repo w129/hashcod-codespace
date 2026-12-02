@@ -29,8 +29,10 @@ import { normalizeTrace } from './code-editor/trace-model.mjs';
 import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
+import TitleIconPicker from './code-editor/TitleIconPicker';
+import { readFrontMatter, titleIcon, AFRICAN_TREE } from './code-editor/title-icons.mjs';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261201-hfm-visual-diagram1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-titleicon1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -180,8 +182,11 @@ export default function CodeEditor() {
   const [folders, setFolders] = React.useState(initial.folders);
   const [newFolder, setNewFolder] = React.useState(null); // null | {parent} mientras se escribe el nombre de una carpeta nueva
   const [createOpen, setCreateOpen] = React.useState(false);
+  const [titleIconAt, setTitleIconAt] = React.useState(null); // botón (o icono) junto al que se abre la ventanita de iconos del título
   const [mdFormats, setMdFormats] = React.useState(null); // formatos donde está el cursor (null: el archivo no es Markdown)
   const [expanded, setExpanded] = React.useState(false);
+  // La ventanita de iconos del título se cierra al cambiar de archivo o de vista.
+  React.useEffect(() => { setTitleIconAt(null); }, [active, expanded]);
   const [tracePicker, setTracePicker] = React.useState(null);
   const traceAnchor = React.useRef(null);
   const [status, setStatus] = React.useState('idle'); // idle | loading | ready | error
@@ -280,6 +285,7 @@ export default function CodeEditor() {
         onPalette: () => actions.current.palette(),
         onFormat: () => actions.current.format(),
         onMarkdown: setMdFormats,
+        onTitleIcon: el => setTitleIconAt(cur => (cur === el ? null : el)),
         mdRules: prefsRef.current?.mdRules,
       });
       setStatus('ready');
@@ -707,6 +713,8 @@ export default function CodeEditor() {
       { id: 'md-bold', group: 'Markdown', label: 'Negrita', icon: <Icon icon={TextBoldIcon} />, keys: 'Ctrl+B', run: () => mdCmd('bold') },
       { id: 'md-highlight', group: 'Markdown', label: 'Resaltar texto', icon: <Icon icon={HighlighterIcon} />, keys: 'Ctrl+Shift+H', run: () => mdCmd('highlight'), keywords: 'marcar subrayar' },
       { id: 'md-table', group: 'Markdown', label: 'Insertar tabla', icon: <Icon icon={Table01Icon} />, run: () => mdCmd('table', { cols: 3, rows: 2 }) },
+      ...(readFrontMatter(file.doc)?.title ? [{ id: 'md-title-icon', group: 'Markdown', label: 'Icono del título…', icon: <Icon icon={AFRICAN_TREE} />, keywords: 'notion cabecera emoji símbolo',
+        run: () => { const el = editor.current?.titleIconAnchor(); if (el) setTitleIconAt(el); else setToast({ text: 'El editor se está cargando: inténtalo en un momento.' }); } }] : []),
       { id: 'md-toc', group: 'Markdown', label: 'Insertar índice de títulos', icon: <Icon icon={ListViewIcon} />, run: () => mdCmd('toc'), keywords: 'contenido tabla de contenidos' },
     ] : []),
     { id: 'search', group: 'Editar', label: 'Buscar y reemplazar', icon: <Icon icon={SearchReplaceIcon} />, keys: 'Ctrl+F', run: () => cmd('search') },
@@ -915,6 +923,14 @@ export default function CodeEditor() {
     </div>, document.body)}
     {diagramPanel && diagramPanel.fileId===file.id && mdPreview && <DiagramEditorPanel key={diagramPanel.source+diagramPanel.index+diagramPanel.action+diagramPanel.nodeId} anchor={diagramAnchor} dark={prefs.dark} graph={diagramPanel.graph} action={diagramPanel.action} shape={diagramPanel.shape} nodeId={diagramPanel.nodeId} onClose={closeDiagram} onSave={op=>commitDiagram(diagramPanel,op)} />}
     {tracePicker && <MarkdownTracePicker key={tracePicker.fileId+tracePicker.block.id+tracePicker.mode} anchor={traceAnchor} block={tracePicker.block} mode={tracePicker.mode} dark={prefs.dark} onClose={closeTracePicker} onSave={saveTracePicker} />}
+    {titleIconAt && isMd && (() => {
+      const fm = readFrontMatter(file.doc);
+      if (!fm?.title) return null;
+      const done = refocus => { setTitleIconAt(null); if (refocus) setTimeout(() => editor.current?.focus(), 0); };
+      return <TitleIconPicker anchorEl={titleIconAt} current={{ icon: fm.icon, color: fm.color }} dark={prefs.dark} onClose={done}
+        onPick={(id, color, close) => { editor.current?.setTitleIcon(id, color); if (close) { done(true); setToast({ text: `Icono «${titleIcon(id)?.name || id}» a la derecha del título.` }); } }}
+        onRemove={() => { editor.current?.setTitleIcon(null, null); done(true); setToast({ text: 'Se quitó el icono del título.' }); }} />;
+    })()}
     {createOpen && <CreateMenu anchor={expanded ? createBtnWide : createBtn} items={createItems} dark={prefs.dark} onClose={closeCreate} />}
     {(panel === 'github' || panel === 'gist') && <GitHubPanel files={[...files.map(f => (f.id === active ? { ...f, doc: docNow() } : f)), ...emptyList.map(d => ({ id: `keep-${d}`, name: `${d}/.gitkeep`, doc: '', keep: true }))]} file={{ ...file, doc: docNow() }}
       initialTab={panel === 'gist' ? 'gist' : 'repo'} onClose={() => { setPanel(null); setGhLinked(Boolean(readToken())); }} onToast={text => setToast({ text })} />}

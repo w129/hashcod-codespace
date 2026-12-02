@@ -2,6 +2,7 @@ import { renderTraceBlocks } from './trace-render';
 import { decorateCodeBlocks } from './code-language-headers';
 import { decorateRepoCards } from './repo-card.mjs';
 import { decorateDiagrams } from './hfm-diagram.mjs';
+import { readFrontMatter, titleIconSvg } from './title-icons.mjs';
 // Herramientas del editor que viven en el núcleo diferido (components/code-editor/): formatear con Prettier (MIT), vista previa de
 // Markdown con marked (MIT) saneada con DOMPurify (Apache-2.0/MPL-2.0) y ejecutar JavaScript en un worker aparte, con su consola.
 
@@ -55,11 +56,14 @@ async function parser() {
 
 /** La cabecera YAML como tabla (clave arriba, valor abajo, como GitHub); si no es «clave: valor» simple, como bloque de código. */
 function frontMatter(yaml) {
+  // El icono del título («icon» / «icon-color») no es una columna: va a la derecha del título, como en el editor.
+  const fmInfo = readFrontMatter(`---\n${yaml}\n---`);
   const pairs = [];
   let simple = true;
   for (const line of yaml.split(/\r?\n/)) {
     if (!line.trim() || /^\s*#/.test(line)) continue;
     const m = /^([A-Za-z0-9_.-]+):\s*(.*)$/.exec(line);
+    if (m && /^icon(-color)?$/i.test(m[1])) continue;
     if (m) pairs.push([m[1], m[2].replace(/^(["'])(.*)\1$/, '$2')]);
     else if (pairs.length && /^\s+\S/.test(line)) pairs[pairs.length - 1][1] += ` ${line.trim().replace(/^-\s+/, '· ')}`;
     else simple = false;
@@ -67,7 +71,17 @@ function frontMatter(yaml) {
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
   if (!simple || !pairs.length) { const pre = el('pre', undefined, 'hce-md-frontmatter-raw'); pre.append(el('code', yaml)); return pre; }
   const table = el('table', undefined, 'hce-md-frontmatter'), head = el('tr'), body = el('tr');
-  for (const [k, v] of pairs) { head.append(el('th', k)); body.append(el('td', v)); }
+  for (const [k, v] of pairs) {
+    head.append(el('th', k));
+    const td = el('td', v);
+    if (fmInfo?.icon && fmInfo.title?.key === k) {
+      const icon = el('span', undefined, 'hce-md-title-icon');
+      icon.dataset.icon = fmInfo.icon;
+      icon.append(titleIconSvg(document, fmInfo.icon, fmInfo.color, 16));
+      td.classList.add('hce-md-has-icon'); td.append(icon);
+    }
+    body.append(td);
+  }
   table.append(el('thead'), el('tbody'));
   table.tHead.append(head); table.tBodies[0].append(body);
   return table;

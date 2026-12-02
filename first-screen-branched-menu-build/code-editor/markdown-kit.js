@@ -9,8 +9,9 @@ import { serializeMdTrace, findMdTraces, editMdTrace } from './trace-markdown.mj
 // historial: Ctrl+Z justo después devuelve lo que se tecleó. Nunca tocan el código (bloques, `código`, enlaces).
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { syntaxTree, ensureSyntaxTree, syntaxHighlighting, HighlightStyle } from '@codemirror/language';
-import { EditorView, ViewPlugin, keymap } from '@codemirror/view';
-import { EditorSelection, Prec } from '@codemirror/state';
+import { EditorView, ViewPlugin, keymap, Decoration, WidgetType, GutterMarker, gutter } from '@codemirror/view';
+import { EditorSelection, Prec, StateField, RangeSet } from '@codemirror/state';
+import { readFrontMatter, titleIconEdits, titleIcon, titleIconSvg } from './title-icons.mjs';
 import { isolateHistory } from '@codemirror/commands';
 import { Tag, tags as t } from '@lezer/highlight';
 import { slugger } from './md-slug';
@@ -392,7 +393,75 @@ const markdownKeymap = Prec.high(keymap.of([
   ...[0, 1, 2, 3, 4, 5, 6].map(n => ({ key: `Mod-Alt-${n}`, run: view => runMarkdown(view, 'heading', n), preventDefault: true })),
 ]));
 
+// ── Icono del título (cabecera «---»): botón en el canal de números, icono a la derecha del título ───────────────────────────────
+class TitleIconWidget extends WidgetType {
+  constructor(id, color) { super(); this.id = id; this.color = color; }
+  eq(o) { return o.id === this.id && o.color === this.color; }
+  toDOM(view) {
+    const s = view.dom.ownerDocument.createElement('span');
+    s.className = 'hce-title-icon';
+    s.title = `Icono del título: ${titleIcon(this.id)?.name || this.id} (tócalo para cambiarlo)`;
+    s.dataset.icon = this.id;
+    if (this.color) s.dataset.color = this.color;
+    s.append(titleIconSvg(view.dom.ownerDocument, this.id, this.color, 15));
+    return s;
+  }
+  ignoreEvent() { return false; }
+}
+const titleIconField = StateField.define({
+  create: state => titleIconDeco(state),
+  update: (deco, tr) => (tr.docChanged ? titleIconDeco(tr.state) : deco),
+  provide: f => EditorView.decorations.from(f),
+});
+function titleIconDeco(state) {
+  const fm = readFrontMatter(state.sliceDoc(0, Math.min(state.doc.length, 20000)));
+  if (!fm?.icon || !fm.title) return Decoration.none;
+  return Decoration.set([Decoration.widget({ widget: new TitleIconWidget(fm.icon, fm.color), side: 1 }).range(state.doc.line(fm.title.line).to)]);
+}
+class TitleIconTrigger extends GutterMarker {
+  constructor(set) { super(); this.set = set; }
+  eq(o) { return o.set === this.set; }
+  toDOM(view) {
+    const d = view.dom.ownerDocument, b = d.createElement('button');
+    b.type = 'button'; b.className = `hce-ti-btn${this.set ? ' is-set' : ''}`;
+    b.title = this.set ? 'Cambiar el icono del título' : 'Poner un icono al título';
+    b.setAttribute('aria-label', b.title);
+    b.append(titleIconSvg(d, 'african-tree', null, 13));
+    return b;
+  }
+}
+/** El botón (árbol africano) junto al número del título de la cabecera «---»; al tocarlo, onOpen(botón). Va en su propia columna. */
+export function titleIconGutter(onOpen) {
+  const open = el => { onOpen?.(el); return true; };
+  return gutter({
+    class: 'hce-ti-gutter',
+    markers: view => {
+      const fm = readFrontMatter(view.state.sliceDoc(0, Math.min(view.state.doc.length, 20000)));
+      return fm?.title ? RangeSet.of([new TitleIconTrigger(Boolean(fm.icon)).range(view.state.doc.line(fm.title.line).from)]) : RangeSet.empty;
+    },
+    lineMarkerChange: u => u.docChanged,
+    domEventHandlers: { mousedown: (view, line, e) => { const b = e.target.closest?.('.hce-ti-btn'); if (!b) return false; e.preventDefault(); return open(b); } },
+  });
+}
+const titleIconClicks = onOpen => EditorView.domEventHandlers({
+  mousedown(e) { const s = e.target.closest?.('.hce-title-icon'); if (!s) return false; e.preventDefault(); onOpen?.(s); return true; },
+});
+/** Pone (o quita, con id null) el icono del título en la cabecera; Ctrl+Z lo deshace. false si no hay cabecera «---». */
+export function setTitleIcon(view, id, color) {
+  const plan = titleIconEdits(view.state.doc.toString(), id, color);
+  if (!plan) return false;
+  const { doc } = view.state, changes = [];
+  for (const { line, text } of plan.edits) {
+    const l = doc.line(line);
+    changes.push(text === null ? { from: l.from, to: Math.min(doc.length, l.to + 1) } : { from: l.from, to: l.to, insert: text });
+  }
+  if (plan.add.length) changes.push({ from: doc.line(plan.closeLine).from, insert: `${plan.add.join('\n')}\n` });
+  if (!changes.length) return false;
+  view.dispatch({ changes, userEvent: 'input.format' });
+  return true;
+}
+
 /** Todo lo de Markdown para el editor: gramática GFM con resaltado, atajos, controles y aviso de formatos. */
-export function markdownExtension({ getRules, onFormats }) {
-  return [markdown({ base: markdownLanguage, extensions: [Highlight] }), syntaxHighlighting(mdStyle), markdownKeymap, rulesExtension(getRules), reporter(onFormats)];
+export function markdownExtension({ getRules, onFormats, onTitleIcon }) {
+  return [markdown({ base: markdownLanguage, extensions: [Highlight] }), syntaxHighlighting(mdStyle), markdownKeymap, rulesExtension(getRules), reporter(onFormats), titleIconField, titleIconClicks(onTitleIcon)];
 }

@@ -112,6 +112,8 @@ Hashcod Codespace mounts the supplied BranchedMenu as an isolated React island f
 - Icon renderer: `@hugeicons/react`
 - Icon data: `@hugeicons/core-free-icons`
 - Hugeicons license: MIT
+- The code editor's title icons (`first-screen-branched-menu-build/code-editor/title-icons.mjs`) use ~100 Hugeicons free line icons;
+  the «african-tree» trigger icon is the pulsoicon SVG supplied by the owner.
 - Integration: the native Toolbook screen creates a dedicated mount point; the React island is built with esbuild and receives an always-loaded copy of the supplied BranchedMenu CSS as a rendering fail-safe.
 
 

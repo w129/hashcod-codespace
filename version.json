@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.20.1",
+  "version": "200.20.2",
   "channel": "stable",
-  "publishedAt": "2026-12-02T17:03:14Z",
+  "publishedAt": "2026-12-02T17:09:02Z",
   "history": [
+    {
+      "version": "200.20.2",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T17:09:02Z",
+      "title": "Barra de IA desde arriba, a la altura de los logos",
+      "changes": [
+        "Los botones de las IA empiezan arriba, a la altura de los logos de Hashcod Codespace y OpencriptG, y bajan centrados sobre la línea de división.",
+        "La fila de Hashcod Command empieza después de la barra para no taparse."
+      ]
+    },
     {
       "version": "200.20.1",
       "channel": "stable",

@@ -23,29 +23,6 @@
   transform:translateX(-50%);
 }
 #hashcodPageMascotDock.is-walker .hashcod-walker-shadow{opacity:.28}
-.hashcod-walker-chip{
-  position:fixed;
-  top:0;
-  left:0;
-  z-index:89;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  max-width:min(280px,calc(100vw - 12px));
-  padding:3px 9px;
-  border:1px solid #e2e8f0;
-  border-radius:999px;
-  background:rgba(255,255,255,.94);
-  color:#0f172a;
-  font:500 11px/1.5 'IBM Plex Mono',ui-monospace,monospace;
-  white-space:nowrap;
-  pointer-events:none;
-  opacity:0;
-  transition:opacity .18s ease;
-}
-.hashcod-walker-chip.is-visible{opacity:1}
-.hashcod-walker-chip span{overflow:hidden;text-overflow:ellipsis}
-.hashcod-walker-chip i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--walker-color,#141413)}
 .hashcod-walker-trail{
   position:fixed;
   inset:0;
@@ -63,8 +40,6 @@
   stroke-linejoin:round;
   stroke-dasharray:1 7;
 }
-@media(max-width:720px){.hashcod-walker-chip{font-size:10px}}
 @media(prefers-reduced-motion:reduce){
-  .hashcod-walker-chip{transition:none}
   #hashcodPageMascotDock.is-walker{will-change:auto}
 }

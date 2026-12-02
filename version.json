@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.22.0",
+  "version": "200.23.0",
   "channel": "stable",
-  "publishedAt": "2026-12-02T19:49:15Z",
+  "publishedAt": "2026-12-02T20:40:25Z",
   "history": [
+    {
+      "version": "200.23.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T20:40:25Z",
+      "title": "Pestaña con icono blanco y hora en vivo",
+      "changes": [
+        "La pestaña del navegador muestra el icono de Hashcod en blanco y sin fondo",
+        "El título de la pestaña lleva « | » y la hora local en vivo (horas, minutos y segundos)"
+      ]
+    },
     {
       "version": "200.22.0",
       "channel": "stable",

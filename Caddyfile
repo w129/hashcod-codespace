@@ -108,10 +108,10 @@ http://:{$PORT:8000} {
 		}
 	}
 
-	# Favicon oficial de Hashcod para Chrome y navegadores que piden /favicon.ico.
+	# Favicon de la pestaña para Chrome y navegadores que piden /favicon.ico: el monitor en blanco y sin fondo (favicon-tab.svg).
 	handle /favicon.ico {
 		root * /var/www/html
-		rewrite * /favicon.svg
+		rewrite * /favicon-tab.svg
 		header Content-Type "image/svg+xml; charset=utf-8"
 		header Cache-Control "no-store, max-age=0, must-revalidate"
 		header -ETag

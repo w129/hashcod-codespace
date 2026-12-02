@@ -75,8 +75,8 @@ if (!headers_sent()) {
     <link rel="canonical" href="https://hashcodcodespace.dev/">
     <script>window.L8_BASE_PATH = <?php echo json_encode($L8_BASE, JSON_UNESCAPED_SLASHES); ?>;</script>
     <base href="<?php echo htmlspecialchars($L8_BASE, ENT_QUOTES, 'UTF-8'); ?>">
-    <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
-    <link rel="shortcut icon" href="favicon.svg?v=10" type="image/svg+xml">
+    <link rel="icon" href="favicon-tab.svg?v=1" type="image/svg+xml">
+    <link rel="shortcut icon" href="favicon-tab.svg?v=1" type="image/svg+xml">
     <link rel="apple-touch-icon" href="favicon.svg?v=10">
     <meta name="application-name" content="Hashcod codespace">
 <link rel="stylesheet" href="<?php echo htmlspecialchars($L8_BASE, ENT_QUOTES, 'UTF-8'); ?>components/durable-objects.css?v=2026.1">

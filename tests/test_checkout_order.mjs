@@ -1,97 +1,54 @@
 import assert from 'node:assert/strict';
-import { AFFILIATE_PARTNERS, checkoutOrder, parseOrderMessage, partnerDiscount } from '../center-empty-state-build/checkout-data.js';
+import { AFFILIATE_PARTNERS, checkoutOrder, parseOrderMessage, SEPARATE_EXTRAS } from '../center-empty-state-build/checkout-data.js';
+import * as checkout from '../center-empty-state-build/checkout-data.js';
 const realNow = Date.now; Date.now = () => Date.parse('2027-01-15T12:00:00Z');   // precios normales (sin Black Friday)
-const RAILWAY = AFFILIATE_PARTNERS.find(p => p.key === 'railway'), MONDAY = AFFILIATE_PARTNERS.find(p => p.key === 'monday'), ELEVENLABS = AFFILIATE_PARTNERS.find(p => p.key === 'elevenlabs'), HIGGSFIELD = AFFILIATE_PARTNERS.find(p => p.key === 'higgsfield');
-const ELEVENLABS_PRO = ELEVENLABS.plans.find(p => p.key === 'pro');
+
+// RaaS es el único plan desde el 2 de diciembre de 2026: los planes fijos Mensual (US$20) y Anual (US$192) ya no existen.
+assert.equal(checkout.PLAN_PRICES, undefined, 'no fixed plan prices are exported any more');
+assert.equal(checkout.partnerDiscount, undefined, 'partner discounts went away with the fixed plans');
+assert.deepEqual(SEPARATE_EXTRAS.map(x => x.key), ['psot', 'jupyter'], 'only PSOT and Jupyter MFA are sold apart');
+assert.ok(AFFILIATE_PARTNERS.every(p => p.url.startsWith('https://') && !('discount' in p) && !('plans' in p)), 'partner links stay, without discounts');
 
 const reference = '11111111-1111-4111-8111-111111111111';
-for (const [yearly, expected] of [[false, 20], [true, 192]]) {
-  for (const rd of [true, false]) {
-    const order = checkoutOrder({ yearly, rd, cedula: '00112345673', fiscal: true, reference });
-    assert.equal(order.total, expected, 'All included benefits must share the selected subscription price');
-    assert.equal(order.amount, `US$${expected}.00`);
-    assert.equal(order.valid, true);
-    const message = new URL(order.href).searchParams.get('text');
-    assert.match(message, /Primera tokenización: incluida/);
-    // the PSOT certificate, Jupyter MFA and Hashcod Craft are sold apart: never «included» in the Pro order
-    assert.doesNotMatch(message, /PSOT|Jupyter MFA|Hashcod Craft/);
-    assert.match(message, new RegExp(`Total: US\\$${expected}\\.00`));
-    assert.doesNotMatch(message, /RD\$|2,000|aparte|variables/);
-    assert.equal(message.includes('Cédula: 001-1234567-3'), rd);
-    assert.match(message, /Comprobante fiscal: Sí/);
-    assert.deepEqual(parseOrderMessage(message), { reference, plan: yearly ? 'yearly' : 'monthly', partners: {} });
+const usage = { month: '2027-01', rate: 0.67, totalClicks: 4, totalUsd: 2.46, items: [
+  { key: '1-1', label: 'Cuaderno de IA', count: 2, price: 0.79, usd: 1.58 },
+  { key: 'm-sherlock', label: 'Sherlock', count: 1, price: 0.59, usd: 0.59 },
+  { key: '1-4', label: 'drawDB', count: 1, price: 0.29, usd: 0.29 } ] };   // el resumen del servidor (/api/platform-raas)
+for (const rd of [true, false]) {
+  // Con consumo: se paga lo usado, herramienta por herramienta.
+  const order = checkoutOrder({ raas: usage, rd, cedula: '00112345673', fiscal: true, reference });
+  assert.equal(order.total, 2.46); assert.equal(order.amount, 'US$2.46'); assert.equal(order.valid, true); assert.equal(order.activation, false);
+  const message = new URL(order.href).searchParams.get('text');
+  assert.match(message, /^Hola, quiero pagar mi consumo de Hashcod RaaS \(pago por uso\)\.\nPlan: RaaS \(pago por uso\)\nMes: 2027-01/);
+  assert.match(message, /Cuaderno de IA: 2 × US\$0\.79 = US\$1\.58\nSherlock: 1 × US\$0\.59 = US\$0\.59\ndrawDB: 1 × US\$0\.29 = US\$0\.29\nTotal de acciones: 4\nTotal: US\$2\.46/);
+  assert.doesNotMatch(message, /Mensual|Anual|US\$20\b|US\$192|Suscripción|Descuento|PSOT|Jupyter MFA/);
+  assert.equal(message.includes('Cédula: 001-1234567-3'), rd);
+  assert.match(message, /Comprobante fiscal: Sí/);
+  assert.deepEqual(parseOrderMessage(message), { reference, plan: 'monthly', raas: true }, 'a RaaS order grants the 30-day access period');
+
+  // Sin consumo: el pedido pide ACTIVAR Hashcod Pro con RaaS, por US$0.00 (antes no se podía pedir nada sin un plan fijo).
+  for (const empty of [null, { month: '2027-01', rate: 0.67, items: [], totalClicks: 0, totalUsd: 0 }]) {
+    const start = checkoutOrder({ raas: empty, rd, cedula: '00112345673', reference });
+    assert.equal(start.valid, true); assert.equal(start.activation, true); assert.equal(start.amount, 'US$0.00');
+    const text = new URL(start.href).searchParams.get('text');
+    assert.match(text, /^Hola, quiero activar Hashcod Pro con RaaS \(pago por uso\)\.\nPlan: RaaS \(pago por uso\)/);
+    assert.match(text, /Total de acciones: 0\nTotal: US\$0\.00/);
+    assert.match(text, new RegExp(`Referencia de activación: ${reference}`));
+    assert.deepEqual(parseOrderMessage(text), { reference, plan: 'monthly', raas: true });
   }
 }
-
-// Affiliate discounts: only a REQUEST (no partner offers an API to confirm a signup), written into the message for the advisor to verify before
-// issuing the code. Railway is flat; ElevenLabs is tiered by plan (its commission scales with what the referral actually pays). More than one
-// partner stacks with no cap: each partner's commission is independent of what Hashcod charges here.
-{
-  const plain = checkoutOrder({ reference, rd: false });
-  assert.deepEqual(plain.partners, {});
-  const discounted = checkoutOrder({ reference, rd: false, partners: { railway: true } });
-  assert.deepEqual(discounted.partners, { railway: true });
-  assert.equal(discounted.total, 20 * (1 - RAILWAY.discount));
-  assert.equal(discounted.amount, 'US$17.00');
-  assert.equal(discounted.planAmount, 'US$20.00', 'the itemised Hashcod Pro line keeps the full price; only the total is discounted');
-  const message = new URL(discounted.href).searchParams.get('text');
-  assert.match(message, /Descuento Railway \(15%\): solicitado, pendiente de verificar en el panel de referidos de Railway \(Earnings\)/);
-  assert.match(message, /Total: US\$17\.00/);
-  assert.deepEqual(parseOrderMessage(message).partners, { railway: true });
-  const yearlyDiscounted = checkoutOrder({ reference, rd: false, yearly: true, partners: { railway: true } });
-  assert.equal(yearlyDiscounted.amount, 'US$163.20', 'the discount also applies to the yearly plan, after the annual 20%');
-  assert.deepEqual(parseOrderMessage('Plan: Mensual').partners, {}, 'no mention of any discount means none was requested');
-
-  // ElevenLabs: the discount depends on the plan chosen. Free gives 0% (no commission on it, so it does not count as "active").
-  const free = checkoutOrder({ reference, rd: false, partners: { elevenlabs: 'free' } });
-  assert.equal(free.total, 20); assert.deepEqual(free.partners, {}, 'Free carries no discount and is not reported as an active partner');
-  const pro = checkoutOrder({ reference, rd: false, partners: { elevenlabs: 'pro' } });
-  assert.equal(partnerDiscount(ELEVENLABS, 'pro'), ELEVENLABS_PRO.discount);
-  assert.equal(pro.total, 20 * (1 - ELEVENLABS_PRO.discount));
-  const proMessage = new URL(pro.href).searchParams.get('text');
-  assert.match(proMessage, new RegExp(`Descuento ElevenLabs Pro · US\\$99/mes \\(${ELEVENLABS_PRO.discount * 100}%\\): solicitado, pendiente de verificar en el panel de afiliados de ElevenLabs \\(PartnerStack\\)`));
-  assert.deepEqual(parseOrderMessage(proMessage).partners, { elevenlabs: 'pro' });
-  assert.equal(checkoutOrder({ reference, rd: false, partners: { elevenlabs: 'not-a-real-plan' } }).total, 20, 'an unknown plan key is ignored, never discounted');
-
-  const both = checkoutOrder({ reference, rd: false, partners: { railway: true, elevenlabs: 'creator' } });
-  const ELEVENLABS_CREATOR = ELEVENLABS.plans.find(p => p.key === 'creator');
-  assert.equal(both.total, 20 * (1 - (RAILWAY.discount + ELEVENLABS_CREATOR.discount)), 'two partners stack');
-  const bothMessage = new URL(both.href).searchParams.get('text');
-  assert.match(bothMessage, /Descuento Railway/); assert.match(bothMessage, /Descuento ElevenLabs Creator/);
-  assert.deepEqual(parseOrderMessage(bothMessage).partners, { railway: true, elevenlabs: 'creator' });
-  // Railway + ElevenLabs Business: 15% + 40% = 55%, with no cap to limit it.
-  const uncapped = checkoutOrder({ reference, rd: false, partners: { railway: true, elevenlabs: 'business' } });
-  const ELEVENLABS_BUSINESS = ELEVENLABS.plans.find(p => p.key === 'business');
-  assert.equal(uncapped.total, 20 * (1 - (RAILWAY.discount + ELEVENLABS_BUSINESS.discount)));
-  assert.equal(uncapped.amount, 'US$9.00');
-
-  // monday.com: flat 15%, same shape as Railway, stacks with the others.
-  const monday = checkoutOrder({ reference, rd: false, partners: { monday: true } });
-  assert.equal(monday.total, 20 * (1 - MONDAY.discount));
-  assert.equal(monday.amount, 'US$17.00');
-  assert.match(new URL(monday.href).searchParams.get('text'), /Descuento monday\.com \(15%\): solicitado, pendiente de verificar en el panel de afiliados de monday\.com/);
-  assert.deepEqual(parseOrderMessage(new URL(monday.href).searchParams.get('text')).partners, { monday: true });
-  // All three at once: 15% + 15% + 20% (Pro) = 50%, no cap involved, matches the sum exactly.
-  const three = checkoutOrder({ reference, rd: false, partners: { railway: true, monday: true, elevenlabs: 'pro' } });
-  assert.equal(three.total, 10, '15% + 15% + 20% = 50%, the plain sum with no cap');
-
-  // Higgsfield: flat 10% (Bronze tier, the owner's confirmed starting rate), same shape as Railway/monday.com, stacks with the others.
-  const higgsfield = checkoutOrder({ reference, rd: false, partners: { higgsfield: true } });
-  assert.equal(higgsfield.total, 20 * (1 - HIGGSFIELD.discount));
-  assert.equal(higgsfield.amount, 'US$18.00');
-  assert.match(new URL(higgsfield.href).searchParams.get('text'), /Descuento Higgsfield AI \(10%\): solicitado, pendiente de verificar en el panel de afiliados de Higgsfield AI/);
-  assert.deepEqual(parseOrderMessage(new URL(higgsfield.href).searchParams.get('text')).partners, { higgsfield: true });
-  // All four at once: 15% + 15% + 20% + 10% = 60%, no cap.
-  const four = checkoutOrder({ reference, rd: false, partners: { railway: true, monday: true, elevenlabs: 'pro', higgsfield: true } });
-  assert.equal(four.total, 8, '15% + 15% + 20% + 10% = 60%, the plain sum with no cap');
-}
+// Pedidos antiguos pegados en el panel de pagos: Mensual da 30 días y Anual 365; uno de RaaS sin la línea «Plan:» también son 30 días.
+assert.equal(parseOrderMessage(`Plan: Mensual\nReferencia de activación: ${reference}`).plan, 'monthly');
+assert.equal(parseOrderMessage(`Plan: Anual\nReferencia de activación: ${reference}`).plan, 'yearly');
+assert.deepEqual(parseOrderMessage(`Hola, quiero pagar mi consumo de Hashcod RaaS (pago por uso).\nReferencia de activación: ${reference}`), { reference, plan: 'monthly', raas: true });
+assert.deepEqual(parseOrderMessage('hola'), { reference: '', plan: '', raas: false });
 for (const cedula of ['', '0011234567']) {
-  const order = checkoutOrder({ cedula });
+  const order = checkoutOrder({ cedula, raas: usage });
   assert.equal(order.valid, false);
   assert.equal(order.href, undefined, 'Incomplete RD identity must still block the WhatsApp draft');
 }
 assert.equal(checkoutOrder({ rd: false }).valid, true);
-console.log('Checkout order: bundled monthly/yearly totals, included benefits, identity privacy/validation and activation reference OK');
+console.log('Checkout order: RaaS as the only plan (pay what you used, or activate for US$0.00), old orders still parsed, identity privacy/validation and activation reference OK');
 
 // Cédula dominicana: dígito verificador de la JCE y resultado del servidor (DGII) en el pedido.
 import { cedulaChecksumOk } from '../center-empty-state-build/checkout-data.js';
@@ -116,14 +73,11 @@ const during = Date.parse('2026-11-27T15:00:00Z'), lastMinute = Date.parse('2026
 const ref = '11111111-2222-3333-4444-555555555555';
 assert.ok(activePromo(during) && activePromo(lastMinute), 'activa durante el Black Friday y hasta las 23:59 del lunes en RD');
 assert.equal(activePromo(after), null, 'termina sola el 1 de diciembre a las 00:00 en RD');
-assert.equal(checkoutOrder({ rd: false, reference: ref, now: during }).total, 10, 'mensual: US$20 → US$10');
-assert.equal(checkoutOrder({ rd: false, reference: ref, yearly: true, now: during }).total, 96, 'anual: US$192 → US$96');
-assert.equal(checkoutOrder({ rd: false, reference: ref, now: after }).total, 20, 'después vuelve a US$20');
-const bfRailway = checkoutOrder({ rd: false, reference: ref, partners: { railway: true }, now: during });
-assert.equal(bfRailway.total, 8.5, 'el descuento de socio se aplica sobre el precio rebajado: 20 × 0,5 × 0,85');
-const bfMsg = decodeURIComponent(checkoutOrder({ rd: false, reference: ref, now: during }).href);
-assert.ok(bfMsg.includes('Black Friday: −50% (hasta el lunes 30 de noviembre)') && bfMsg.includes('Total: US$10.00'), 'el pedido de WhatsApp indica la promoción y el total rebajado');
-const raasBf = checkoutOrder({ rd: false, reference: ref, now: during, raas: { month: '2026-11', rate: 0.67, items: [{ key: 'x', label: 'X', count: 10, usd: 6.7 }], totalClicks: 10, totalUsd: 6.7 } });
-assert.equal(raasBf.total, 3.35, 'RaaS: también −50 %');
+const bfOrder = checkoutOrder({ rd: false, reference: ref, now: during, raas: { month: '2026-11', rate: 0.67, items: [{ key: 'x', label: 'X', count: 10, price: 0.67, usd: 6.7 }], totalClicks: 10, totalUsd: 6.7 } });
+assert.equal(bfOrder.total, 3.35, 'RaaS: −50 % durante el Black Friday');
+const bfMsg = decodeURIComponent(bfOrder.href);
+assert.ok(bfMsg.includes('Black Friday: −50% (hasta el lunes 30 de noviembre)') && bfMsg.includes('Total: US$3.35'), 'el pedido de WhatsApp indica la promoción y el total rebajado');
+assert.equal(checkoutOrder({ rd: false, reference: ref, now: after, raas: { month: '2026-12', rate: 0.67, items: [{ key: 'x', label: 'X', count: 10, price: 0.67, usd: 6.7 }], totalClicks: 10, totalUsd: 6.7 } }).total, 6.7, 'después, precio normal');
+assert.ok(!decodeURIComponent(checkoutOrder({ rd: false, reference: ref, now: during }).href).includes('Black Friday'), 'una activación sin consumo no menciona la promoción');
 Date.now = realNow;
 console.log('Black Friday: −50 % correcto.');

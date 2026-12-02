@@ -30,9 +30,10 @@ body.hco-open { overflow: hidden !important; }
 .hco-railway-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; font-size: 13px; color: #334155; }
 .hco-railway-plan select { min-height: 32px; padding: 0 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a; font: inherit; }
 .hco-railway-note { margin: 0; font-size: 12.5px; color: #64748b; }
-.hco-billing { display: flex; align-self: flex-start; padding: 4px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; gap: 4px; }
-.hco-billing button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: transparent; color: #64748b; font-weight: 500; }
-.hco-billing button[aria-pressed="true"] { background: #fff; color: #0f172a; box-shadow: 0 1px 2px #0f172a14; }
+/* Único plan (RaaS): ocupa el lugar del antiguo selector Mensual/Anual/RaaS, con su mismo fondo, borde y radio. */
+.hco-plan-only { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 12px 14px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; color: #475569; font-size: 14px; line-height: 1.45; }
+.hco-plan-only strong { color: #0f172a; font-weight: 600; }
+.hco-plan-only .hco-plan-dot { flex: 0 0 8px; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px #16a34a26; }
 .hco-totals { border-top: 1px solid #e2e8f0; }
 .hco-totals > div { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; }
 .hco-totals > div:not(:last-child) { border-bottom: 1px solid #e2e8f0; }

@@ -1,5 +1,7 @@
 # Magpie in Hashcod
 
+> **2026-12-02:** at the owner's request Magpie no longer has a page in the tool pager (it keeps only PdfCraft and Hashcod Craft), so the window below has no button on the start screen. The server side (`magpie-app.php`, Open Design) and `MagpieTool.jsx` stay in the repository.
+
 The first page of the tool pager opens **Magpie**, with its original icon. The window connects to a personal Magpie web server and displays that server's actual interface and backend. Providers, accounts, models, routing, usage, library and plugins remain Magpie features; Hashcod does not simulate them. A new connection must be configured before these pages can be used.
 
 Reference source: https://github.com/yetone/magpie/tree/822f2b30427a4fac55d265335e3be326b486e279 (MIT). The independent runtime recipe pins that revision. A user can connect another compatible Magpie web version; future upstream compatibility must be verified when updating it.

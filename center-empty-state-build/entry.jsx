@@ -32,7 +32,6 @@ import AnalysisLibrary from './AnalysisLibrary';
 import AnalysisIcon from './AnalysisIcon';
 import ToolIconPager from './ToolIconPager';
 import MarkdownLibrary from './MarkdownLibrary';
-import MagpieTool from './MagpieTool';
 import WebMCPStatus from './WebMCPStatus';
 import SessionAlert from './SessionAlert';
 import HashcodCloudTool from './HashcodCloudTool';
@@ -75,8 +74,6 @@ import OcrTool from './OcrTool';
 import WordcraftTool, { warmWordcraft } from './WordcraftTool';
 import PdfcraftTool from './PdfcraftTool';
 import StorageQuota from './StorageQuota';
-import TortoiseButton from './TortoiseButton';
-import StirlingRing from './StirlingRing';
 import SealIcon from './SealIcon';
 import SkillChat from './SkillChat';
 import SkillEditorIcon from './skill-chat/SkillEditorIcon';
@@ -1864,7 +1861,6 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [cloudServicesOpen, setCloudServicesOpen] = useState(false);
   const [hinFactoryOpen, setHinFactoryOpen] = useState(false);
   const [analysisLibraryOpen, setAnalysisLibraryOpen] = useState(false);
-  const [magpieOpen, setMagpieOpen] = useState(false);
   const [markdownOpen, setMarkdownOpen] = useState(false);
   const [pdfcraftOpen, setPdfcraftOpen] = useState(false);
   const [craftPagerOpen, setCraftPagerOpen] = useState(false);
@@ -2316,7 +2312,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {FILE_VAULT_SHARED && <StorageQuota active={open} />}
       <div className="hashcod-empty-state-actions-row hashcod-paged-actions-row">
       {actions}
-      <ToolIconPager onOpenPdfcraft={() => setPdfcraftOpen(true)} pdfcraftOpen={pdfcraftOpen} onOpenCraft={() => { warmWordcraft(); setCraftPagerOpen(true); }} craftOpen={craftPagerOpen} onOpenMagpie={() => setMagpieOpen(true)} magpieOpen={magpieOpen} onOpenMarkdown={() => setMarkdownOpen(true)} markdownOpen={markdownOpen} />
+      <ToolIconPager onOpenPdfcraft={() => setPdfcraftOpen(true)} pdfcraftOpen={pdfcraftOpen} onOpenCraft={() => { warmWordcraft(); setCraftPagerOpen(true); }} craftOpen={craftPagerOpen} />
       <div className="hashcod-paged-actions-row__tools">
       <button
         id="d5FileVaultTrigger"
@@ -2493,11 +2489,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <SherlockIcon />
       </button>
       <button id="d5CloudServicesTrigger" data-raas="m-cloud-services" className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger" type="button" aria-label="Hashcod Cloud Services" aria-haspopup="dialog" aria-expanded={cloudServicesOpen ? "true" : "false"} title="Hashcod Cloud Services: AWS, Azure y Google Cloud" onClick={() => setCloudServicesOpen(true)}><CloudServicesIcon /></button>
-      <TortoiseButton />
       </div>
-      <StirlingRing onPublish={file => saveFiles([file])}>
-        <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
-      </StirlingRing>
+      <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
       {notice && !open && <p className="hfv-explorer-notice" role="status">{notice}</p>}
       {preview && <FilePreview file={preview.file} blob={preview.blob} onClose={() => setPreview(null)} onDownload={downloadFile} onDelete={deleteFile} />}
       {modal}
@@ -2533,7 +2526,6 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {pdfToolOpen && <PdfExtractTool onPublish={file => saveFiles([file])} onClose={() => setPdfToolOpen(false)} />}
       {hinFactoryOpen && <HinFactoryTool onClose={() => setHinFactoryOpen(false)} />}
       {analysisLibraryOpen && <AnalysisLibrary onClose={() => setAnalysisLibraryOpen(false)} />}
-      {magpieOpen && <MagpieTool onClose={() => setMagpieOpen(false)} />}
       {markdownOpen && <MarkdownLibrary onClose={() => setMarkdownOpen(false)} />}
       {/* Paginador: PdfCraft (cualquier período activo) y Hashcod Craft (Pro o asignado). El servidor decide; la ventana explica una negativa. */}
       {pdfcraftOpen && <PdfcraftTool onClose={() => setPdfcraftOpen(false)} />}

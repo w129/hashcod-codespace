@@ -60,14 +60,13 @@ function httpsFront(target) {
         await page.goto(a.url + '/', { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('#d5MailflareTrigger', { timeout: 30000 });
         if (name === 'down') {
-          const [u, m, t] = await Promise.all(['#d5UbuntuTrigger', '#d5MailflareTrigger', '.hashcod-tortoise'].map(s => page.locator(s).first().boundingBox()));
-          // with Jupyter first there are ten items: desktop, one line of buttons (the Tortoise wraps below); phone, two lines of five,
+          const [u, m] = await Promise.all(['#d5UbuntuTrigger', '#d5MailflareTrigger'].map(s => page.locator(s).first().boundingBox()));
+          // with Jupyter first: desktop, one line of buttons; phone, two lines,
           // Ubuntu opening the second one and Mailflare right of it. Either way Mailflare sits right of Ubuntu on the same line.
           assert(Math.abs(u.y - m.y) < 4 && m.x > u.x, 'the Mailflare button sits right of Ubuntu, same row: ' + JSON.stringify([u, m]));
           assert.equal(await page.evaluate(() => document.querySelector('#d5UbuntuTrigger').nextElementSibling.id), 'd5MailflareTrigger', 'Mailflare comes right after Ubuntu');
           await page.screenshot({ path: path.join(shots, `mailflare-row-${width}.png`), clip: { x: Math.max(0, u.x - 260), y: m.y - 30, width: Math.min(width - Math.max(0, u.x - 260), 520), height: 110 } });
-          assert.equal(await page.evaluate(() => { const row = document.querySelector('.hashcod-forms-row'); return row.lastElementChild.contains(document.querySelector('.hashcod-tortoise')); }), true, 'the Tortoise still closes the row');
-          assert(t.y + t.height / 2 >= m.y + m.height / 2 - 12, 'the Tortoise is on the same line as Mailflare or below it: ' + JSON.stringify([m, t]));
+          assert.equal(await page.locator('.hashcod-tortoise, .hsr-trigger').count(), 0, 'the Tortoise and the Stirling PDF ring were removed (2026-12-02)');
           assert(m.x + m.width <= width, 'the row fits the screen');
           assert.equal(await page.locator('#d5MailflareTrigger img[src="/assets/mailflare/mailflare-icon-96.png"]').count(), 1, "Mailflare's own logo");
           assert.equal((await ctx.request.get(a.url + '/assets/mailflare/mailflare-icon-96.png')).status(), 200, 'the logo is served');

@@ -296,8 +296,6 @@ jobs:
           HASHCOD_TEST_POSTGRES_URL=postgres://postgres:subscription-ci-only@127.0.0.1:5432/builder_test node tests/e2e/test_builder_postgres.cjs
           PGPASSWORD=subscription-ci-only psql -h 127.0.0.1 -U postgres -c 'create database builder_review_test'
           HASHCOD_TEST_POSTGRES_URL=postgres://postgres:subscription-ci-only@127.0.0.1:5432/builder_review_test node tests/e2e/test_builder_review_postgres.cjs
-          node tests/test_tortoise_machine.mjs
-          node tests/e2e/test_tortoise_button_ui.js
           node tests/e2e/test_platform_period.js
           node tests/e2e/test_tokenization_edge.js
           node tests/e2e/test_tokenization_ui.js

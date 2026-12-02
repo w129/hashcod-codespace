@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.24.1",
+  "version": "200.24.2",
   "channel": "stable",
-  "publishedAt": "2026-12-02T22:20:58Z",
+  "publishedAt": "2026-12-02T22:34:02Z",
   "history": [
+    {
+      "version": "200.24.2",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T22:34:02Z",
+      "title": "Paginador con PdfCraft y Hashcod Craft",
+      "changes": [
+        "El paginador del Toolbook queda solo con las páginas 1 (PdfCraft) y 2 (Hashcod Craft): se quitan las páginas 3, 4 y 5",
+        "Se quitan de la pantalla de inicio la Tortuga y el anillo de Stirling PDF sobre Files; Files sigue en su sitio"
+      ]
+    },
     {
       "version": "200.24.1",
       "channel": "stable",

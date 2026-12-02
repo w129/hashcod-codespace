@@ -1,5 +1,7 @@
 # Stirling PDF Core in Files
 
+> **2026-12-02:** at the owner's request the Stirling PDF ring above Files was removed from the start screen; Files keeps its panel. `StirlingRing.jsx` stays for `center-empty-state-build/tests/test_pdf_launch.py` and the PDF Launch backend.
+
 Hashcod hosts the original browser editor in `core` mode from Stirling PDF v3.5.0, commit `588b7992061b52f88c4c0b9ab3509f72b9c43111`. The build verifies the upstream archive, excludes engine, proprietary, desktop, cloud, SaaS and processor source directories before compiling, and retains upstream license and third-party notices. Only the static output is shipped.
 
 The launcher sits between the tortoise and Files. It opens `https://apps.p.hashcodcodespace.dev/` on the already reserved apps project hostname. Caddy serves only the static editor and fixed configuration responses from a dedicated root. The app has no processing backend, no platform cookies or PHP routes on this host, and its frame ancestor policy is limited to Hashcod and the desktop loopback. The parent uses a sandboxed credentialless iframe to isolate browser document storage. Chromium browsers supporting credentialless are required; non-supporting browsers display a compatibility message.

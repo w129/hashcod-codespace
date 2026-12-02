@@ -22,7 +22,9 @@ function l8CacheHasApcu(): bool {
     if ($available !== null) {
         return $available;
     }
-    $available = extension_loaded('apcu') && (
+    // php-cgi (SAPI cgi-fcgi) usually runs one process per request, so APCu starts empty every time: counters (rate limits,
+    // per-key quotas) would always read 1. There the sharded files are the cache that persists. php -S, FPM and CLI keep APCu.
+    $available = extension_loaded('apcu') && PHP_SAPI !== 'cgi-fcgi' && (
         (PHP_SAPI === 'cli' && (bool)ini_get('apc.enable_cli')) ||
         (PHP_SAPI !== 'cli' && (bool)ini_get('apc.enabled'))
     );

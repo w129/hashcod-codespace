@@ -8,6 +8,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
 const { trustedTls, httpsPhp } = require('./lib/https-front');
+const { proAccountService } = require('./lib/pro-accounts');
 const tls = trustedTls();
 const { chromium } = require('playwright');
 
@@ -30,6 +31,9 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
       RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40), APP_ENV: 'test', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'),
       // «Mis servidores» with https addresses (no Cloudflare call is made by these routes), servers in local files
       CLOUDFLARE_API_TOKEN: 'test-token', CLOUDFLARE_ACCOUNT_ID: 'a'.repeat(32), CLOUDFLARE_ZONE_ID: 'b'.repeat(32), HASHCOD_STATE_DATABASE_URL: '' };
+    // Hashcod Pro comes from the account's grant on the server (lib/pro-accounts.js): Ana has one.
+    const pro = await proAccountService({ tls, uids: ['11111111-2222-4333-8444-555555555555'] });
+    servers.push(pro.server); Object.assign(env, pro.env);
     const app = await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls });
     servers.push(app);
     const base = app.url, host = base.replace('https://', '');

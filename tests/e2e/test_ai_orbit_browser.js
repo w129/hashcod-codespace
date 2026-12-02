@@ -62,7 +62,7 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
       const box = s => document.querySelector(s).getBoundingClientRect();
       const st = box('#d5FirstBranchedMenuStage'), row = box('.hashcod-empty-state-actions-row'), bar = box('.hc-ai-orbit'), logo = box('#d5BrandHero img');
       const items = [...document.querySelectorAll('.hc-ai-orbit__item')].map(b => b.getBoundingClientRect());
-      return { line: st.right, logoTop: logo.top, row: { l: row.left, t: row.top, b: row.bottom }, bar: { l: bar.left, r: bar.right, t: bar.top, b: bar.bottom }, xs: items.map(r => r.left + r.width / 2), ys: items.map(r => r.top), ws: items.map(r => r.width), hs: items.map(r => r.height), vh: innerHeight };
+      return { line: st.right, logoTop: logo.top, row: { l: row.left, r: row.right, t: row.top, b: row.bottom }, bar: { l: bar.left, r: bar.right, t: bar.top, b: bar.bottom }, xs: items.map(r => r.left + r.width / 2), ys: items.map(r => r.top), ws: items.map(r => r.width), hs: items.map(r => r.height), vh: innerHeight };
     });
     assert.ok(Math.max(...geo.xs) - Math.min(...geo.xs) < 1, 'todos en la misma columna (vertical)');
     assert.ok(geo.ys.every((y, i) => i === 0 || y > geo.ys[i - 1] + geo.hs[i - 1]), 'uno debajo de otro, en orden, sin encimarse');
@@ -70,6 +70,11 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
     assert.ok(Math.abs((geo.bar.l + geo.bar.r) / 2 - geo.line) < 2, `centrada en la línea de división (${Math.round((geo.bar.l + geo.bar.r) / 2)} vs ${Math.round(geo.line)})`);
     assert.ok(Math.abs(geo.bar.t - geo.logoTop) < 2, `empieza arriba, a la altura de los logos (${Math.round(geo.bar.t)} vs ${Math.round(geo.logoTop)})`);
     assert.ok(geo.row.l >= geo.bar.r + 8, `la fila de Hashcod Command empieza después de la barra (${Math.round(geo.row.l)} vs ${Math.round(geo.bar.r)})`);
+    // y a 1440 sigue en un solo renglón, como sin la barra: se corre lo justo a la derecha en vez de partirse (antes bajaban 4 iconos).
+    const rowLines = await page.evaluate(() => new Set([...document.querySelector('.hashcod-empty-state-actions-row').children].filter(k => k.getBoundingClientRect().width).map(k => { const b = k.getBoundingClientRect(); return Math.round((b.top + b.bottom) / 2 / 8); })).size);
+    assert.equal(rowLines, 1, 'a 1440 la fila de Hashcod Command va en un renglón');
+    const kb = await page.evaluate(() => { const k = document.querySelector('.hkm'); return k ? k.getBoundingClientRect().left : Infinity; });
+    assert.ok(geo.row.r <= kb, `y no llega a la columna de la derecha (${Math.round(geo.row.r)} vs ${Math.round(kb)})`);
     assert.ok(geo.bar.b <= geo.vh, 'cabe en la pantalla');
 
     // 2) Pasar el ratón o enfocar muestra el nombre a la derecha del botón; las flechas recorren la barra.

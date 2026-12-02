@@ -9,6 +9,7 @@ const https = require('node:https'), tlsMod = require('node:tls');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
 const { trustedTls, httpsPhp } = require('./lib/https-front');
+const { proAccountService } = require('./lib/pro-accounts');
 const tls = trustedTls();
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cst-projects-'));
@@ -29,6 +30,9 @@ const ADMIN_IP = '38.196.115.4';
     const env = { HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
       HASHCOD_TSA_URL: tsa.url + '/', HASHCOD_TSA2_URL: 'off', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), HASHCOD_OTS_CALENDARS: 'off', HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev',
       RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40), APP_ENV: 'test', HASHCOD_PROJECT_MAX_FILE_BYTES: '200', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
+    // Hashcod Pro comes from the account's grant on the server (lib/pro-accounts.js): Ana and the other account have one; the free account does not.
+    const pro = await proAccountService({ tls, uids: ['11111111-2222-4333-8444-555555555555', '99999999-2222-4333-8444-555555555555'] });
+    servers.push(pro.server); Object.assign(env, pro.env);
     const app = await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls });
     servers.push(app);
     const base = app.url, host = base.replace('https://', '');
@@ -43,7 +47,7 @@ const ADMIN_IP = '38.196.115.4';
       `hashcod_auth_v1=${seal({ kind: 'auth-v1', host, uid, email, exp, ca: 0, ep: 0 })}`].join('; ');
     const ANA = cookieFor('11111111-2222-4333-8444-555555555555', 'ana@example.com');
     const OTHER = cookieFor('99999999-2222-4333-8444-555555555555', 'otra@example.com');
-    const FREE = cookieFor('11111111-2222-4333-8444-555555555555', 'ana@example.com', false);
+    const FREE = cookieFor('77777777-2222-4333-8444-555555555555', 'libre@example.com', false);   // an account without a Pro grant
     const api = (p, { cookie = ANA, origin = base, json, raw, method } = {}) => fetch(base + p, { method: method || (json || raw ? 'POST' : 'GET'),
       headers: { Cookie: cookie, Origin: origin, ...(json ? { 'Content-Type': 'application/json' } : {}), ...(raw !== undefined ? { 'Content-Type': 'application/octet-stream' } : {}) },
       body: json ? JSON.stringify(json) : raw });
@@ -131,7 +135,7 @@ const ADMIN_IP = '38.196.115.4';
     assert.deepEqual(j.project, { url: 'https://mi-web.p.hashcodcodespace.dev', slug: 'mi-web' }, 'the public JSON names the hosted project');
     let html = await (await fetch(`${base}/verify/${site}`)).text();
     assert(html.includes('<section class="cv-project"') && html.includes('href="https://mi-web.p.hashcodcodespace.dev/" target="_blank" rel="noopener noreferrer">Ver proyecto ↗</a>'), 'the verification page links «Ver proyecto ↗»');
-    assert(!/<script(?![^>]*\bsrc=)/.test(html.split('<section class="cv-project"')[1].split('</section>')[0]), 'no inline script in the card (strict CSP)');
+    assert(!/<script(?![^>]*\bsrc=)/.test(html.split('aria-labelledby="cv-project-title"')[1].split('</section>')[0]), 'no inline script in the card (strict CSP)');
     j = await (await api('/api/constancia/mine/projects')).json();
     assert(j.ok && j.projects.length === 1 && j.projects[0].slug === 'mi-web' && j.domain === 'p.hashcodcodespace.dev' && j.limits.perAccount === 3, 'listed with domain and limits');
     assert.equal((await (await api('/api/constancia/mine/projects', { cookie: OTHER })).json()).projects.length, 0, 'another account sees no projects');
@@ -180,7 +184,7 @@ const ADMIN_IP = '38.196.115.4';
     r = await api('/api/constancia/mine/projects', { json: { action: 'unpublish', number: site } });
     assert.equal((await r.json()).project.status, 'draft', 'unpublished');
     assert.equal((await visit('mi-web', '/')).status, 404, 'an unpublished project is no longer served');
-    assert(!(await (await fetch(`${base}/verify/${site}`)).text()).includes('cv-project') && !('project' in (await (await fetch(`${base}/api/constancia/public/${site}`)).json())), 'once unpublished, the verification no longer shows it');
+    assert(!(await (await fetch(`${base}/verify/${site}`)).text()).includes('cv-project-title') && !('project' in (await (await fetch(`${base}/api/constancia/public/${site}`)).json())), 'once unpublished, the verification no longer shows it (the «Proyecto alojado» card; the HSC card shares its style)');
     r = await api('/api/constancia/mine/projects', { json: { action: 'delete', number: single } });
     assert((await r.json()).project === null, 'deleted');
     console.log('Constancia projects (HTTPS): create, verified uploads, limits, publish, served from its isolated origin, reported, taken down (451) and restored, list, revoke, unpublish, delete OK');

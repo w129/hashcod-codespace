@@ -93,11 +93,11 @@
 }
 
 /* Lenguaje en la barra de estado: se toca y sube la barra con todos los lenguajes de Hashcod Command (code-editor/LanguagePicker.jsx). */
-.hce-lang-btn { display: inline-flex; align-items: center; gap: 5px; height: 20px; margin: -2px 0; padding: 0 5px 0 3px; border: 1px solid transparent; border-radius: 6px;
+.hce-lang-btn, .hce-kbd-btn { display: inline-flex; align-items: center; gap: 5px; height: 20px; margin: -2px 0; padding: 0 5px 0 3px; border: 1px solid transparent; border-radius: 6px;
   background: transparent; color: #52525b; font: 500 10.5px/1 Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
-.hce-lang-btn:hover, .hce-lang-btn[aria-expanded="true"] { border-color: #e4e4e7; background: #fff; color: #0a0a0a; }
-.hce-lang-btn:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 1px; }
-.hce-lang-btn .hce-lang-icon { width: 14px; height: 14px; }
+.hce-lang-btn:hover, .hce-kbd-btn:hover, .hce-lang-btn[aria-expanded="true"] { border-color: #e4e4e7; background: #fff; color: #0a0a0a; }
+.hce-lang-btn:focus-visible, .hce-kbd-btn:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 1px; }
+.hce-lang-btn .hce-lang-icon, .hce-kbd-btn .hce-lang-icon { width: 14px; height: 14px; }
 .hce-lang-chevron { width: 10px; height: 10px; opacity: .6; transition: transform .15s ease; }
 .hce-lang-btn[aria-expanded="true"] .hce-lang-chevron { transform: rotate(180deg); }
 .hce-lang-icon { display: inline-grid; flex: none; place-items: center; width: 18px; height: 18px; object-fit: contain; }
@@ -142,9 +142,9 @@
 .hce-block.is-dark .hce-header { border-color: #27272a; color: #a1a1aa; }
 .hce-block.is-dark .hce-name { color: #d4d4d8; }
 .hce-block.is-dark .hce-name:hover, .hce-block.is-dark .hce-icon:hover, .hce-block.is-dark .hce-tool:hover:not(:disabled), .hce-block.is-dark .hce-tab-add:hover,
-.hce-block.is-dark .hce-tab-close:hover, .hce-block.is-dark .hce-lang-btn:hover, .hce-block.is-dark .hce-lang-btn[aria-expanded="true"] { background: #1f1f23; color: #fafafa; border-color: #2e2e33; }
+.hce-block.is-dark .hce-tab-close:hover, .hce-block.is-dark .hce-lang-btn:hover, .hce-block.is-dark .hce-kbd-btn:hover, .hce-block.is-dark .hce-lang-btn[aria-expanded="true"] { background: #1f1f23; color: #fafafa; border-color: #2e2e33; }
 .hce-block.is-dark .hce-preview { color: #d4d4d8; }
-.hce-block.is-dark .hce-lang-btn, .hce-block.is-dark .hce-status { color: #a1a1aa; }
+.hce-block.is-dark .hce-lang-btn, .hce-block.is-dark .hce-kbd-btn, .hce-block.is-dark .hce-status { color: #a1a1aa; }
 .hce-block.is-dark .hce-tool[aria-pressed="true"] { background: #1f1f23; color: #fafafa; }
 
 /* ── Barra de herramientas del IDE (encima de las pestañas) ─────────────────────────────────────────────────────────────────── */
@@ -276,6 +276,9 @@
 @media (prefers-reduced-motion: reduce) { .hce-modal, .hce-palette, .hce-modal-backdrop { animation: none; } .hce-progress i { animation-duration: 2s; } }
 /* En la vista amplia: nombre en las herramientas principales; las secundarias solo con icono (y su tooltip), para que quepa la barra. */
 .hce-wide .hce-tool:is([data-tool="goto"], [data-tool="fold"], [data-tool="unfold"], [data-tool="theme"], [data-tool="zoomout"], [data-tool="zoomin"]) .hce-tool-label { display: none; }
+/* Not enough room for every name (see fitToolbar in CodeEditor.jsx): first the secondary tools lose theirs, then all but «Crear». */
+.hce-wide .hce-toolbar.is-tight .hce-tool:not(:is([data-tool="create"], [data-tool="files"], [data-tool="github"], [data-tool="run"])) .hce-tool-label,
+.hce-wide .hce-toolbar.is-icons .hce-tool:not([data-tool="create"]) .hce-tool-label { display: none; }
 
 /* ── Explorador de archivos (FileTree de jalco-ui) y menú «Crear» (+) ──────────────────────────────────────────────────────── */
 .hce-main { display: flex; min-height: 0; }

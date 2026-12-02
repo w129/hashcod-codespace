@@ -162,7 +162,7 @@ const shots = process.env.EDITOR_SHOTS;
     // 6) Abrir desde el árbol, plegar y teclado (→ abre, ← cierra, ↑/↓, Inicio).
     await row('app/api/chat/route.ts').click();
     assert.match(await doc(), /streamText/);
-    assert.equal(await card.locator('.hce-tab[data-active] button').first().textContent(), 'route.ts');
+    assert.equal(await card.locator('.hce-tab[data-active] [role="tab"]').textContent(), 'route.ts');   // the name (the tab also has its save and close buttons)
     await row('app').click();
     assert.equal(await tree().locator('[data-path="app"]').getAttribute('aria-expanded'), 'false');
     assert.equal(await row('app/api/chat/route.ts').count(), 0);
@@ -216,6 +216,8 @@ const shots = process.env.EDITOR_SHOTS;
     await card.getByRole('button', { name: 'Vista amplia' }).click();
     const wide = page.locator('.hce-wide');
     await wide.locator('.hce-explorer [role="tree"]').waitFor();
+    // measure after the opening animations (the explorer slides in)
+    await wide.evaluate(w => Promise.all(w.getAnimations({ subtree: true }).filter(a => Number.isFinite(a.effect?.getComputedTiming?.().endTime)).map(a => a.finished.catch(() => {}))));
     const [wex, wcontent] = [await wide.locator('.hce-explorer').boundingBox(), await wide.locator('.hce-content').boundingBox()];
     assert.ok(wex.x + wex.width <= wcontent.x + 1 && Math.abs(wex.y - wcontent.y) < 2 && wcontent.width > 800, 'en la vista amplia, a la izquierda del código');
     await wide.locator('[data-tool="create"]').click(); await menu.waitFor();

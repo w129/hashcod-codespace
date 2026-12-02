@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.21.0",
+  "version": "200.21.1",
   "channel": "stable",
-  "publishedAt": "2026-12-02T17:46:26Z",
+  "publishedAt": "2026-12-02T18:50:29Z",
   "history": [
+    {
+      "version": "200.21.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T18:50:29Z",
+      "title": "Pruebas en verde y fila de Hashcod Command en un renglón",
+      "changes": [
+        "La fila de Hashcod Command ya no se parte con la barra de IA: se corre lo justo a la derecha",
+        "Editor: el teclado ES/EN respeta el carácter que ya da el sistema, la ventanita de Trace abre siempre y la barra amplia cabe entera",
+        "Exportar Markdown a PNG/PDF sin bloqueos de la CSP",
+        "Límites por clave y por minuto funcionan también con php-cgi; pruebas de constancias y de sesión de administrador al día"
+      ]
+    },
     {
       "version": "200.21.0",
       "channel": "stable",

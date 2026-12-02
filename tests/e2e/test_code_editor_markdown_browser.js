@@ -313,7 +313,9 @@ const shots = process.env.EDITOR_SHOTS;
     const gut = await page.evaluate(() => {
       const root = document.querySelector('.hce-wide .hce-host').shadowRoot, sc = root.querySelector('.cm-scroller'), g = root.querySelector('.cm-gutters');
       sc.scrollLeft = 400;
-      const r = g.getBoundingClientRect(), hit = root.elementFromPoint(r.left + r.width / 2, root.querySelector('.cm-line').getBoundingClientRect().top + 6);
+      // a line in view (the editor follows the preview's scroll, so the first line may be far above)
+      const view = sc.getBoundingClientRect(), line = [...root.querySelectorAll('.cm-line')].find(l => { const b = l.getBoundingClientRect(); return b.top >= view.top && b.bottom <= view.bottom; });
+      const r = g.getBoundingClientRect(), hit = root.elementFromPoint(r.left + r.width / 2, line.getBoundingClientRect().top + 6);
       return { moved: sc.scrollLeft > 0, stays: Math.abs(g.getBoundingClientRect().left - r.left) < 1, opaque: getComputedStyle(g).backgroundColor !== 'rgba(0, 0, 0, 0)', onTop: Boolean(hit?.closest('.cm-gutters')) };
     });
     assert.deepEqual(gut, { moved: true, stays: true, opaque: true, onTop: true }, 'números fijos y opacos');

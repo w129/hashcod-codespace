@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const { spawn, execFileSync } = require('node:child_process');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), https = require('node:https');
 const { trustedTls, httpsPhp, phpTlsArgs } = require('./lib/https-front');
+const { proAccountService } = require('./lib/pro-accounts');
 const tls = trustedTls();   // HTTPS only, also in tests: every local server below is HTTPS (php-cgi behind a local HTTPS server)
 const runAsync = require('node:util').promisify(require('node:child_process').execFile);   // never *Sync towards our own servers (same process)
 const root = path.resolve(__dirname, '../..');
@@ -23,6 +24,8 @@ const servers = [];   // started at the top of the test: OTS calendar, TSA and t
 const startServers = async () => servers.push(
   await httpsPhp({ script: path.join(root, 'tests/fixtures/ots-calendar.php'), cwd: path.join(root, 'tests/fixtures'), env: { ...env, OTS_STATE: otsState }, tls, port: otsPort }),
   await httpsPhp({ script: path.join(root, 'tests/fixtures/local-tsa.php'), cwd: tsaDir, env, tls, port: tsaPort }),
+  // Hashcod Pro comes from the account's grant on the server (lib/pro-accounts.js): the owner account has one.
+  await proAccountService({ tls, uids: ['11111111-2222-4333-8444-555555555555'] }).then(pro => (Object.assign(env, pro.env), pro.server)),
   await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls, port: appPort }));
 const base = `https://127.0.0.1:${appPort}`;
 // The platform's per-IP API limiter answers 429 when this test hits it fast from 127.0.0.1: wait as told and retry.

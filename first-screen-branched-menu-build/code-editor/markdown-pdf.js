@@ -5,6 +5,16 @@ function deadline(promise, ms, message){
  let timer;
  return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),ms);})]).finally(()=>clearTimeout(timer));
 }
+// html2canvas builds its copy of the page with this document's createElement and adds a <style> of its own (it hides the
+// ::before/::after it repaints); once the copy is placed in its iframe, which inherits the page's CSP, that style is blocked and the
+// pseudo-elements would show twice. During a capture, <style> elements get the page's own nonce, so the CSP stays strict.
+async function withStyleNonce(run){
+ const nonce=document.querySelector('script[nonce],style[nonce],link[nonce]')?.nonce||'';
+ if(!nonce)return run();
+ const own=Object.prototype.hasOwnProperty.call(document,'createElement'),previous=document.createElement;
+ document.createElement=function(tag,options){const el=previous.call(this,tag,options);if(String(tag).toLowerCase()==='style')el.nonce=nonce;return el;};
+ try{return await run();}finally{if(own)document.createElement=previous;else delete document.createElement;}
+}
 async function prepareImages(root){
  const images=[...root.querySelectorAll('img')].filter(img=>!img.closest('[hidden]'));
  await Promise.all(images.map(async img=>{
@@ -72,7 +82,7 @@ export async function exportMarkdownPdf({doc,name,dark=false,renderMarkdown}){
   const color=dark?rgb(13/255,13/255,15/255):rgb(1,1,1);
   // Capture individual pages rather than allocate one extremely tall canvas.
   for(const slice of slices){
-   const canvas=await html2canvas(root,{x:0,y:slice.top,width:cssWidth,height:slice.height,scale:2,backgroundColor:background,useCORS:true,allowTaint:false,logging:false,imageTimeout:12000,removeContainer:true});
+   const canvas=await withStyleNonce(()=>html2canvas(root,{x:0,y:slice.top,width:cssWidth,height:slice.height,scale:2,backgroundColor:background,useCORS:true,allowTaint:false,logging:false,imageTimeout:12000,removeContainer:true}));
    try{
     const image=await pdf.embedPng(await pngBytes(canvas));
     const page=pdf.addPage([width,height]);
@@ -91,7 +101,7 @@ export async function exportMarkdownPng({doc,name,dark=false,renderMarkdown}){
  return withRenderedDocument({doc,dark,renderMarkdown,png:true},async root=>{
   const bounds=root.getBoundingClientRect();
   const plan=pngCapturePlan(Math.max(bounds.width,root.scrollWidth),Math.max(bounds.height,root.scrollHeight));
-  const canvas=await html2canvas(root,{x:0,y:0,width:plan.width,height:plan.height,scale:plan.scale,backgroundColor:dark?'#0d0d0f':'#ffffff',useCORS:true,allowTaint:false,logging:false,imageTimeout:12000,removeContainer:true});
+  const canvas=await withStyleNonce(()=>html2canvas(root,{x:0,y:0,width:plan.width,height:plan.height,scale:plan.scale,backgroundColor:dark?'#0d0d0f':'#ffffff',useCORS:true,allowTaint:false,logging:false,imageTimeout:12000,removeContainer:true}));
   try{
    if(canvas.width!==plan.pixelWidth||canvas.height!==plan.pixelHeight)throw Error('El navegador no pudo capturar el documento completo.');
    return {filename:pngFileName(name),blob:await pngBlob(canvas),width:canvas.width,height:canvas.height};

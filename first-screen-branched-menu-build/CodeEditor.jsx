@@ -33,7 +33,7 @@ import TitleIconPicker from './code-editor/TitleIconPicker';
 import { registerEditor } from './ai-chat/editor-bridge';
 import { readFrontMatter, titleIcon, AFRICAN_TREE } from './code-editor/title-icons.mjs';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-aichat1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-ci1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -101,6 +101,16 @@ function keyboardCharacter(event, layout) {
   }
   return (layout === 'es' ? es : en)[event.code]?.[event.shiftKey ? 1 : 0] ?? null;
 }
+// The character the system already produced fits this physical key in the chosen layout (any Shift/AltGr state): then it is the
+// right one and nothing needs remapping. This covers events whose Shift flag does not match the character they carry (on-screen
+// keyboards, remote desktops, automation), which would otherwise be recomputed without Shift (`"` → `'`, `A` → `a`).
+function keyAgreesWithLayout(event, layout) {
+  const key = event.key;
+  if (typeof key !== 'string' || [...key].length !== 1) return false;
+  if (/^Key[A-Z]$/.test(event.code)) return key.toUpperCase() === event.code.slice(3);
+  if (layout === 'es' && event.code === 'Semicolon') return key === 'ñ' || key === 'Ñ';
+  return Boolean((layout === 'es' ? es : en)[event.code]?.includes(key));
+}
 function accentText(accent, char) {
   const marks = {'´':'\u0301','¨':'\u0308','`':'\u0300','^':'\u0302','~':'\u0303'};
   if (char === ' ' || char === accent) return accent;
@@ -111,9 +121,9 @@ function accentText(accent, char) {
   return accent + char;
 }
 function KeyboardLayoutPicker({ value, onChange }) {
-  return <label className="hce-lang-btn" title="Distribución del teclado dentro del editor">
+  return <label className="hce-kbd-btn" title="Distribución del teclado dentro del editor">
     <svg className="hce-lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M7 15.5h10"/></svg>
-    <select className="hce-lang-btn" aria-label="Idioma del teclado" value={value} onChange={e=>onChange(e.target.value)}><option value="es" aria-label="Español Latinoamérica">ES</option><option value="en" aria-label="English US">EN</option></select>
+    <select className="hce-kbd-btn" aria-label="Idioma del teclado" value={value} onChange={e=>onChange(e.target.value)}><option value="es" aria-label="Español Latinoamérica">ES</option><option value="en" aria-label="English US">EN</option></select>
   </label>;
 }
 function bindKeyboardLayout(view, layout) {
@@ -130,7 +140,7 @@ function bindKeyboardLayout(view, layout) {
     }
     const wasPending = pending;
     const dead = layout === 'es' && ['´','¨','`','^','~'].includes(char) && ['BracketLeft','BracketRight','Backslash','Quote'].includes(event.code);
-    if (!wasPending && !dead && char === event.key) return; // Dejar que CodeMirror procese la entrada nativa y sus extensiones.
+    if (!wasPending && !dead && (char === event.key || keyAgreesWithLayout(event, layout))) return; // Dejar que CodeMirror procese la entrada nativa y sus extensiones.
     event.preventDefault(); event.stopImmediatePropagation();
     if (dead && !wasPending) { pending = char; return; }
     const insert = wasPending ? accentText(wasPending, char) : char;
@@ -141,6 +151,23 @@ function bindKeyboardLayout(view, layout) {
   const node = view.contentDOM;
   node.addEventListener('keydown', down, true); node.addEventListener('blur', clear);
   return () => { node.removeEventListener('keydown', down, true); node.removeEventListener('blur', clear); };
+}
+
+// The wide view shows each tool's name. When the bar is wider than the window, the names of the secondary tools go first (is-tight),
+// then all but «Crear» (is-icons): the whole bar stays in one row and every tool keeps its full name as tooltip and accessible name.
+function fitToolbar(el) {
+  el.classList.remove('is-tight', 'is-icons');
+  const over = () => el.scrollWidth > el.clientWidth + 1;
+  if (over()) { el.classList.add('is-tight'); if (over()) el.classList.add('is-icons'); }
+}
+function watchToolbarFit(el) {
+  if (!el || el.__hceFit) return;
+  el.__hceFit = true;
+  const run = () => fitToolbar(el);
+  run();
+  if ('ResizeObserver' in window) new ResizeObserver(run).observe(el);
+  new MutationObserver(run).observe(el, { childList: true, subtree: true, characterData: true });   // a label changed («Ejecutando…»), a tool came or went
+  document.fonts?.ready?.then(run);
 }
 
 function readPrefs() {
@@ -665,7 +692,14 @@ export default function CodeEditor() {
       if(matches.length!==1){setToast({text:'No se encontró un bloque Trace único en el Markdown.'});return;}
       const b=matches[0].block, action=trace.dataset.traceAction;
       if(action==='toggle'){editor.current?.markdown('traceUpdate',{id:b.id,patch:{open:!b.open}});return;}
-      if(action==='icon'||action==='edit'){traceAnchor.current=trace;setTracePicker({mode:action,block:b,fileId:file.id});return;}
+      if(action==='icon'||action==='edit'){
+        // The preview redraws its buttons right after this click: the window follows the redrawn button (same block and action),
+        // or stays where the click was.
+        const root=trace.getRootNode(), sel=`button[data-trace-action="${CSS.escape(action)}"][data-trace-id="${CSS.escape(b.id)}"]`, at=trace.getBoundingClientRect();
+        const live=()=>trace.isConnected?trace:root.querySelector?.(sel);
+        traceAnchor.current={isConnected:true,getBoundingClientRect:()=>live()?.getBoundingClientRect()??at,focus:()=>live()?.focus()};
+        setTracePicker({mode:action,block:b,fileId:file.id});return;
+      }
     }
     const box = e.target.closest('input.hce-md-task');
     if (box) { e.preventDefault(); if (editor.current) editor.current.markdown('toggleTask', Number(box.dataset.task)); return; }
@@ -784,7 +818,7 @@ export default function CodeEditor() {
   const sep = k => <span key={k} className="hce-tool-sep" aria-hidden="true" />;
   // La barra se pinta en la tarjeta y en la vista amplia: cada una con su botón (+), para que el menú se abra debajo del que se tocó.
   const syncProps={folder:syncFolder,ready:syncReady,busy:syncBusy||Object.values(diskSaves).some(s=>s.busy),persistent:syncPersistent,supported:syncSupported,dark:prefs.dark,onChoose:chooseSyncFolder,onUnlink:unlinkSyncFolder};
-  const toolbarFor = wide => <div className="hce-toolbar" role="toolbar" aria-label="Herramientas del editor" onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'p') { e.preventDefault(); setPanel('palette'); } }}>
+  const toolbarFor = wide => <div ref={watchToolbarFit} className="hce-toolbar" role="toolbar" aria-label="Herramientas del editor" onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'p') { e.preventDefault(); setPanel('palette'); } }}>
     <span className="hce-hfm-brand" title="Hashcod Flavored Markdown (HFM)" role="img" aria-label="Hashcod Flavored Markdown (HFM)"><HfmIcon/></span>
     {sep('hfm-brand')}
     <button ref={wide ? createBtnWide : createBtn} type="button" className="hce-tool hce-tool--create" data-tool="create" aria-label="Crear" title="Crear: archivo, carpeta, plantillas…"
@@ -810,7 +844,7 @@ export default function CodeEditor() {
       {tool('wrap', <Icon icon={TextWrapIcon} size={15} />, 'Ajustar líneas', toggleWrap, { pressed: wrap })}
       <FolderSyncButton {...syncProps}/>
       {tool('copy', <Icon icon={copied ? Tick02Icon : Copy01Icon} size={15} />, copied ? 'Copiado' : 'Copiar', copy, { done: copied })}
-      {tool('tokenize', <TokenizeRocketIcon />, 'Tokenizar archivo actual', tokenizeCurrent, { disabled: tokenizing })}
+      {tool('tokenize', <TokenizeRocketIcon />, 'Tokenizar archivo actual', tokenizeCurrent, { short: 'Tokenizar', disabled: tokenizing })}
     </>}
     {sep('s3')}
     {tool('console', <Icon icon={TerminalIcon} size={15} />, consoleOpen ? 'Ocultar la consola' : 'Mostrar la consola', () => setConsoleOpen(v => !v), { short: 'Consola', pressed: consoleOpen })}

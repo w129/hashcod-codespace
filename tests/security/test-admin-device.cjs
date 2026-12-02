@@ -70,7 +70,7 @@ assert(server.includes("count($keyCells) !== 1"), 'server must require exactly o
 assert(server.includes("hash('sha256', $normalized)"), 'server must recompute CODEKEY1');
 assert(server.includes("hash('sha256', adminCanonicalJson($canonical))"), 'server must recompute JUPYTER1');
 assert(server.includes("ADMIN_CODEKEY_SCHEME . '|' . $codekey . '|' . $jupyter"), 'server must recompute combined fingerprint');
-assert(server.includes("const ADMIN_SESSION_TTL = 3600;") && server.includes("'admin_until'] = time() + ADMIN_SESSION_TTL"), 'the administrative session lasts one hour (owner decision, 2026-11-11)');
+assert(server.includes("const ADMIN_SESSION_TTL = 86400;") && server.includes("'admin_until'] = time() + ADMIN_SESSION_TTL"), 'the administrative session lasts 24 hours (owner decision, 2026-11-21; was one hour since 2026-11-11)');
 assert(server.includes("max(60, min(ADMIN_SESSION_TTL, $ttl))"), 'a ticket can never outlive the session length');
 assert(server.includes("function adminIssueTicket(string $ip, int $ttl = ADMIN_SESSION_TTL, string $via = 'codekey'): string"), 'stateless ticket issuer missing');
 assert(server.includes("function adminTicketValid(string $ticket, string $ip): bool"), 'stateless CodeKey ticket verifier missing');

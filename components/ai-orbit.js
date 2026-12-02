@@ -92,7 +92,7 @@ function onKey(e){
   buttons[i].setAttribute('tabindex','-1');buttons[next].setAttribute('tabindex','0');buttons[next].focus();
 }
 
-function hide(){root.setAttribute('data-ready','false');tip.classList.remove('is-visible');document.body.classList.remove('hc-ai-rail-on');document.documentElement.style.removeProperty('--hc-ai-row-max');}
+function hide(){root.setAttribute('data-ready','false');tip.classList.remove('is-visible');document.body.classList.remove('hc-ai-rail-on');document.documentElement.style.removeProperty('--hc-ai-row-max');document.documentElement.style.removeProperty('--hc-ai-row-shift');}
 
 /* Sobre la línea de división (el borde derecho del panel del menú, su barra de desplazamiento), centrada en ella, desde la altura de
    los logos de arriba hacia abajo. */
@@ -114,13 +114,21 @@ function place(){
   root.style.top=Math.round(top)+'px';
   root.setAttribute('data-ready','true');
   document.body.classList.add('hc-ai-rail-on');
-  /* La fila de Hashcod Command va centrada en el contenido: si llegaría a la barra, se le limita el ancho (sigue centrada). */
+  /* La fila de Hashcod Command va centrada en el contenido. Si llegaría a la barra, primero se corre a la derecha lo justo (sigue en un
+     renglón) mientras quepa antes de la columna de la derecha (el mouse de teclado); solo si no cabe se le limita el ancho y se reparte
+     en dos renglones, centrada. */
   var row=document.querySelector('.hashcod-empty-state-actions-row');
   if(row){
+    var css=document.documentElement.style;
     /* Se mide a su ancho natural solo cuando cambia el ancho de la ventana (así no rebota entre una medida y otra). */
-    if(window.innerWidth!==lastVW){document.documentElement.style.removeProperty('--hc-ai-row-max');lastVW=window.innerWidth;}
-    var r=row.getBoundingClientRect(),safe=left+width+ROW_GAP,center=r.left+r.width/2;
-    if(r.width&&r.left<safe-.5)document.documentElement.style.setProperty('--hc-ai-row-max',Math.floor(2*(center-safe))+'px');
+    if(window.innerWidth!==lastVW){css.removeProperty('--hc-ai-row-max');css.removeProperty('--hc-ai-row-shift');lastVW=window.innerWidth;}
+    var shifted=parseFloat(css.getPropertyValue('--hc-ai-row-shift'))||0;
+    var r=row.getBoundingClientRect(),safe=left+width+ROW_GAP,nl=r.left-shifted,nr=r.right-shifted,center=nl+r.width/2;
+    var limit=window.innerWidth-16,kb=document.querySelector('.hkm'),kr=kb&&kb.getBoundingClientRect();
+    if(kr&&kr.width&&kr.left>center)limit=Math.min(limit,kr.left-ROW_GAP);
+    if(!r.width||nl>=safe-.5){css.removeProperty('--hc-ai-row-shift');}
+    else if(!css.getPropertyValue('--hc-ai-row-max')&&nr+(safe-nl)<=limit){css.setProperty('--hc-ai-row-shift',Math.ceil(safe-nl)+'px');}
+    else{css.removeProperty('--hc-ai-row-shift');css.setProperty('--hc-ai-row-max',Math.floor(2*(center-safe))+'px');}
   }
 }
 function schedule(){if(!raf)raf=window.requestAnimationFrame(place);}

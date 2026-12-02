@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { execFileSync } = require('node:child_process');
 const { trustedTls, httpsPhp } = require('./lib/https-front');
+const { proAccountService } = require('./lib/pro-accounts');
 const tls = trustedTls();   // HTTPS only, also in tests (php-cgi behind a local HTTPS server)
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
@@ -24,6 +25,10 @@ const env = { ...process.env, HASHCOD_ADDONS_OPEN: '1', TSA_DIR: tsaDir, HASHCOD
 const a11yServer = 'na' + crypto.randomBytes(4).toString('hex') + 's';   // n + 10 characters, like a real server id
 const servers = [];
 const base = `https://127.0.0.1:${appPort}`;
+// The platform's per-IP API limiter (120 a minute) answers 429 when this test calls it fast from 127.0.0.1: wait as told and retry,
+// like any client would (same as the other constancia tests).
+const rawFetch = globalThis.fetch;
+globalThis.fetch = async (url, opts) => { for (let i = 0; ; i++) { const r = await rawFetch(url, opts); if (r.status !== 429 || i >= 4) return r; await new Promise(d => setTimeout(d, Math.min(20, Math.max(1, Number(r.headers.get('retry-after')) || 5)) * 1000)); } };
 const ADMIN_IP = '38.196.115.4';
 const gate = '__Host-hashcod_admin_ticket=' + execFileSync('php', ['-r', 'require "admin-device.php"; echo adminIssueTicket($argv[1]);', ADMIN_IP], { cwd: root, env, encoding: 'utf8' }).trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -123,7 +128,10 @@ async function keyboard(page, scope = null) {
 }
 
 (async () => {
-  servers.push(await httpsPhp({ script: path.join(root, 'tests/fixtures/local-tsa.php'), cwd: tsaDir, env, tls, port: tsaPort }),
+  // Hashcod Pro comes from the account's grant on the server (lib/pro-accounts.js): Ana has one.
+  const pro = await proAccountService({ tls, uids: ['33333333-2222-4333-8444-555555555555'] });
+  Object.assign(env, pro.env);
+  servers.push(pro.server, await httpsPhp({ script: path.join(root, 'tests/fixtures/local-tsa.php'), cwd: tsaDir, env, tls, port: tsaPort }),
     await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls, port: appPort }));
   const browser = await chromium.launch();
   // every page trusts the throwaway test certificate

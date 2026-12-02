@@ -5,7 +5,8 @@ import { Highlight, HighlightItem } from '../animate-ui/highlight';
 // Negocio > Solicitudes de IA: access requests sent from the "IA" tab of the sign-in window, newest first (stack order). Approving gives Pro to the account with
 // the request's e-mail; the agent's text is untrusted, so it is only ever rendered as plain text. Data: GET /api/admin/ai-requests, POST /api/admin/ai-request-decide.
 
-const PLAN = { monthly: 'Mensual · US$20', yearly: 'Anual · US$192' };
+// RaaS is the only plan since 2026-12-02; «yearly» only appears on requests sent before then.
+const PLAN = { monthly: 'RaaS · pago por uso', yearly: 'Anual · plan retirado' };
 const dateText = seconds => (seconds ? new Date(seconds * 1000).toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }) : '—');
 const STATUS = { pending: 'Pendiente', approved: 'Aprobada', rejected: 'Rechazada' };
 
@@ -43,7 +44,7 @@ function Card({ r, index, onDone }) {
         : <div className="hadm-ai-decide">
           {open === 'approve' ? <>
             <fieldset className="hadm-plans"><legend>Plan que se concede</legend>
-              {[['monthly', 'Mensual', '30 días'], ['yearly', 'Anual', '365 días'], ['custom', 'A medida', 'Días']].map(([value, label, hint]) => <label key={value} className="hadm-plan" data-on={plan === value}><input type="radio" name={`${id}-plan`} checked={plan === value} onChange={() => setPlan(value)} /><b>{label}</b><small>{hint}</small></label>)}
+              {[['monthly', 'RaaS', '30 días'], ['custom', 'A medida', 'Días']].map(([value, label, hint]) => <label key={value} className="hadm-plan" data-on={plan === value}><input type="radio" name={`${id}-plan`} checked={plan === value} onChange={() => setPlan(value)} /><b>{label}</b><small>{hint}</small></label>)}
             </fieldset>
             {custom && <label className="hadm-field"><span>Días (1 a 3650)</span><input type="number" min="1" max="3650" step="1" value={days} onChange={e => setDays(e.target.value)} /></label>}
             <p className="hadm-note">Comprueba el pago antes de aprobar. Se da Pro a la cuenta con el correo {r.email}; si aún no existe, no se aprueba.</p>

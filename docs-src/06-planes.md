@@ -6,18 +6,21 @@ slug: planes
 
 # Planes y pagos
 
-![Página de pago de Hashcod Pro: US$20 al mes con la primera tokenización incluida](img/captura-planes-pro.png)
+![Página de pago de Hashcod Pro con RaaS: el consumo del mes herramienta por herramienta y el total a pagar](img/captura-planes-pro.png)
 
-> Captura real de la página de pago (14 de octubre de 2026). Los precios pueden cambiar: la página de pago de la plataforma es la fuente oficial.
+> Captura de la página de pago (2 de diciembre de 2026) con un consumo de ejemplo. Los precios pueden cambiar: la página de pago de la plataforma es la fuente oficial.
 
-## Hashcod Pro
+## Hashcod Pro con RaaS (único plan)
 
-- **US$20 al mes** (o plan **anual con −20 %**).
-- Acceso completo a la plataforma, IA y almacenamiento en la nube.
-- **Hashcod Craft** (procesador de textos estilo Word, página 2 del paginador del Toolbook) incluido. **PdfCraft** (editor de PDF, página 1) está en todas las cuentas con la plataforma activa.
-- **Primera tokenización** incluida.
+Desde el 2 de diciembre de 2026, Hashcod Pro se paga **solo con RaaS (pago por uso)**. Ya no existen el plan **Mensual de US$20** ni el **Anual de US$192**.
 
-Se contratan **aparte** (no entran en los US$20; pídelos al asesor por WhatsApp):
+- **Sin cuota fija.** Cada herramienta tiene su precio por uso, de **US$0.15** (las que funcionan en tu navegador) a **US$1.49** (varias IA, máquinas o nubes). Files, Buzón y Manual no se cobran.
+- Cada uso queda en tu bitácora con su importe. Al cerrar el mes pagas **solo lo que usaste**.
+- **Activar no cuesta nada:** si todavía no usaste ninguna herramienta, el pedido de WhatsApp pide la activación por **US$0.00**.
+- Incluye acceso completo a la plataforma, IA y almacenamiento en la nube, **Hashcod Craft** (página 2 del paginador del Toolbook) y la **primera tokenización**. **PdfCraft** (página 1) está en todas las cuentas con la plataforma activa.
+- Los descuentos de socios (Railway, monday.com, ElevenLabs, Higgsfield, NordVPN) eran solo para los planes fijos y se retiraron con ellos. Los enlaces de esos socios siguen en la página de pago.
+
+Se contratan **aparte** (no entran en el total de RaaS; pídelos al asesor por WhatsApp):
 
 - **Certificado PSOT** (comprobante de registro): primer pago de US$50 a US$250; después, US$2 al mes para mantenerlo.
 - **Jupyter MFA** (JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio): US$378 al año.
@@ -26,12 +29,11 @@ Cuando el pago se confirma, el administrador los **activa en tu cuenta** y apare
 
 ## Cómo pagar
 
-1. Elige plan (mensual o anual) y país de facturación. En República Dominicana se pide el número de cédula (11 dígitos) para facturar.
-2. Pulsa *Pagar por WhatsApp*: se abre WhatsApp con tu pedido ya escrito (plan, periodo, país y total).
+1. Elige el país de facturación. En República Dominicana se pide el número de cédula (11 dígitos) para facturar.
+2. Pulsa *Pagar por WhatsApp* (o *Activar RaaS por WhatsApp* si aún no usaste nada): se abre WhatsApp con tu pedido ya escrito (consumo del mes herramienta por herramienta, país y total).
 3. Envía el mensaje. Un asesor de Hashcod te responde con las instrucciones de pago.
-4. Al confirmar tu pago, el asesor te envía un **código de 6 dígitos**. Escríbelo en *Código de verificación del pago* para activar tu suscripción. Caduca en 15 minutos y solo funciona en esa sesión.
+4. Al confirmar tu pago (o tu activación), el administrador **activa Hashcod Pro en tu cuenta por 30 días**. Cada pago mensual de lo usado lo renueva.
 
 ## Preguntas habituales
 
 - **¿Puedo usar la plataforma sin pagar?** Sí. Tu primer mes tiene todas las herramientas abiertas (con el límite de almacenamiento) y después sigues en modo gratuito, con las herramientas abiertas a todos. La primera tokenización y la revisión con IA requieren Hashcod Pro; el certificado PSOT se contrata aparte.
-- **¿Qué pasa si el código caduca?** Pide uno nuevo al asesor.

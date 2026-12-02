@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AFFILIATE_PARTNERS, cedulaChecksumOk, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, partnerDiscount, PLAN_PRICES, RAAS_RATE, RAAS_RANGE } from './checkout-data';
+import { AFFILIATE_PARTNERS, cedulaChecksumOk, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, RAAS_RATE, RAAS_RANGE } from './checkout-data';
 import JupyterIcon from './JupyterIcon';
 import PsotIcon from './PsotIcon';
 import CodecPreview from './CodecPreview';
@@ -55,18 +55,17 @@ const PARTNER_ICON = { railway: RailwayIcon, monday: MondayIcon, elevenlabs: Ele
 const PARTNER_WORDMARK = { monday: true, elevenlabs: true, nordvpn: true };   // true: the icon already spells the name, so the button shows no separate text label
 
 export default function EntryCheckout({ onEnter, reference = '', busy = false, error = '' }) {
-  // 'monthly' | 'yearly' | 'raas' (pay per real Toolbook action, US$0.67 each — see checkout-data.js).
-  const [plan, setPlan] = useState('monthly'), [rd, setRd] = useState(true);
-  const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false), [partners, setPartners] = useState({});
+  // RaaS is the only plan since 2026-12-02 (Mensual US$20 and Anual US$192 were retired): each tool is paid per real use (checkout-data.js).
+  const [rd, setRd] = useState(true);
+  const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false);
   const [raas, setRaas] = useState(null);
   // Verificación de la cédula dominicana en el servidor (dígito verificador + registro de la DGII, /api/pro/cedula).
   const [check, setCheck] = useState({ state: 'idle' });
-  const yearly = plan === 'yearly', isRaas = plan === 'raas';
   const root = useRef(null), back = useRef(null), identity = useRef(null);
   useEffect(() => {
     let live = true;
     const read = () => fetch('/api/platform-raas', { method: 'GET', credentials: 'same-origin', cache: 'no-store', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-      .then(r => r.json()).then(d => { if (live && d?.ok) setRaas(d); }).catch(() => {});
+      .then(r => r.json()).then(d => { if (live && d?.ok && Array.isArray(d.items) && Number.isFinite(d.totalUsd)) setRaas(d); }).catch(() => {});   // a reply without the summary is ignored
     read();
     const poll = setInterval(read, 30000);
     return () => { live = false; clearInterval(poll); };
@@ -86,7 +85,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
     return () => { clearTimeout(timer); abort.abort(); };
   }, [rd, cedulaDigits]);
   const verification = check.state === 'done' ? check.result : null;
-  const order = checkoutOrder({ yearly, raas: isRaas ? (raas || { month: '', rate: RAAS_RATE, items: [], totalClicks: 0, totalUsd: 0 }) : null, rd, cedula, fiscal, reference, partners, verification });
+  const order = checkoutOrder({ raas, rd, cedula, fiscal, reference, verification });
   const localOk = cedulaChecksumOk(cedulaDigits);
   const cedulaStatus = !rd || cedulaDigits.length !== 11 ? null
     : check.state === 'checking' ? { tone: 'info', text: 'Verificando cédula en la DGII…' }
@@ -96,8 +95,6 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
     : verification?.valid ? { tone: 'ok', text: 'Cédula dominicana válida (dígito verificador correcto). La DGII no respondió ahora.' }
     : verification ? { tone: 'bad', text: 'Este número no es una cédula dominicana válida: el dígito verificador no coincide y no figura en la DGII.' }
     : null;
-  const setPartner = (key, value) => setPartners(ps => ({ ...ps, [key]: value }));
-  const discounted = !isRaas && Object.keys(order.partners).length > 0;
   const promo = order.promo;
   useLayoutEffect(() => {
     const oldFocus = document.activeElement;
@@ -120,61 +117,39 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
   };
   return createPortal(<div id="hashcodEntryCheckout" className="hco-backdrop">
     <section ref={root} className="hco-checkout" role="dialog" aria-modal="true" aria-labelledby="hco-title" onKeyDown={keyDown}>
-      <aside className="hco-summary" aria-label="Resumen de la suscripción">
+      <aside className="hco-summary" aria-label="Resumen de Hashcod Pro con RaaS">
         <div className="hco-header"><button ref={back} type="button" aria-label="Volver" className="hco-back" onClick={onEnter} disabled={busy}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
         </button><Brand /></div>
         <div className="hco-pricing">
           {promo && <PromoBanner promo={promo} />}
-          <div className="hco-pricing-head"><span>Suscribirse a Hashcod Pro</span>
+          <div className="hco-pricing-head"><span>Hashcod Pro · RaaS, pago por uso</span>
             <div className="hco-partner-links">{AFFILIATE_PARTNERS.map(p => { const Icon = PARTNER_ICON[p.key]; return <a key={p.key} className="hco-railway" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.label} (enlace de Hashcod)`} title={p.label}><Icon />{!PARTNER_WORDMARK[p.key] && <span>{p.label}</span>}</a>; })}</div>
           </div>
-          <div>{(discounted || (promo && order.total > 0)) && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{isRaas ? `US$${RAAS_RANGE.min.toFixed(2)}–${RAAS_RANGE.max.toFixed(2)} por herramienta` : yearly ? 'por año' : 'por mes'}</span></div>
-          {isRaas
-            ? <p className="hco-first-payment">{raas ? `${raas.totalClicks} acción${raas.totalClicks === 1 ? '' : 'es'} de herramientas este mes (${raas.month})` : 'Cargando tu consumo de este mes…'}</p>
-            : <p className="hco-first-payment">Incluye la primera tokenización</p>}
-          {!isRaas && AFFILIATE_PARTNERS.filter(p => p.plans || p.discount > 0).map(p => p.plans
-            ? <div key={p.key} className="hco-railway-plan"><label htmlFor={`hco-plan-${p.key}`}>Ya me suscribí a {p.label}: ¿con qué plan?</label>
-                <select id={`hco-plan-${p.key}`} value={partners[p.key] || ''} onChange={e => setPartner(p.key, e.target.value || undefined)}>
-                  <option value="">No me he suscrito</option>
-                  {p.plans.map(pl => <option key={pl.key} value={pl.key}>{pl.label} (−{pl.discount * 100}%)</option>)}
-                </select></div>
-            : <label key={p.key} className="hco-railway-discount"><input type="checkbox" checked={!!partners[p.key]} onChange={e => setPartner(p.key, e.target.checked || undefined)} />
-                Ya me suscribí a {p.label} con este enlace (−{p.discount * 100}%)</label>)}
-          {discounted && <p className="hco-railway-note">El asesor comprueba tu registro en el panel correspondiente antes de confirmar el precio con descuento.</p>}
+          <div>{promo && order.total > 0 && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{`US$${RAAS_RANGE.min.toFixed(2)}–${RAAS_RANGE.max.toFixed(2)} por herramienta`}</span></div>
+          <p className="hco-first-payment">{raas ? `${raas.totalClicks} acción${raas.totalClicks === 1 ? '' : 'es'} de herramientas este mes (${raas.month})` : 'Cargando tu consumo de este mes…'}</p>
         </div>
-        <div className="hco-billing" role="group" aria-label="Facturación">
-          <button type="button" aria-pressed={plan === 'monthly'} onClick={() => setPlan('monthly')}>Mensual</button>
-          <button type="button" aria-pressed={plan === 'yearly'} onClick={() => setPlan('yearly')}>Anual · −20%</button>
-          <button type="button" aria-pressed={isRaas} onClick={() => setPlan('raas')}>RaaS · por uso</button>
-        </div>
-        {isRaas
-          ? <div className="hco-totals">
+        <p className="hco-plan-only"><span className="hco-plan-dot" aria-hidden="true" /><span>Único plan: <strong>RaaS</strong>, sin cuota fija. Pagas cada mes solo las herramientas que usaste.</span></p>
+        <div className="hco-totals">
               {order.raasItems.length === 0
-                ? <div><span><strong>Sin acciones registradas este mes</strong><small>El total sube a medida que usas herramientas del Toolbook</small></span><span>{formatUsd(0, 2)}</span></div>
+                ? <div><span><strong>Sin acciones registradas este mes</strong><small>Activar Hashcod Pro con RaaS no cuesta nada: el total sube solo a medida que usas herramientas</small></span><span>{formatUsd(0, 2)}</span></div>
                 : order.raasItems.map(item => <div key={item.key}><span><strong>{item.label}</strong><small>{item.count} × US${(Number.isFinite(item.price) ? item.price : RAAS_RATE).toFixed(2)}</small></span><span>{formatUsd(item.usd, 2)}</span></div>)}
               {promo && order.raasItems.length > 0 && <div className="hco-promo-line"><span><strong>{promo.label}</strong><small>Hasta el {promo.until}</small></span><span>−{promo.rate * 100}%</span></div>}
+              <div><span><strong>Incluido en Hashcod Pro</strong><small>Hashcod Craft y la primera tokenización, sin cuota aparte</small></span><span>Incluido</span></div>
               <div><strong>Total a pagar este mes</strong><strong>{order.amount}</strong></div>
             </div>
-          : <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA, almacenamiento en la nube y Hashcod Craft</small></span><span>{order.planAmount}</span></div>
-              {promo && <div className="hco-promo-line"><span><strong>{promo.label}</strong><small>Hasta el {promo.until}</small></span><span>−{promo.rate * 100}%</span></div>}
-              <div><span><strong>Primera tokenización</strong><small>Incluida en Hashcod Pro</small></span><span>Incluida</span></div>
-              {AFFILIATE_PARTNERS.filter(p => order.partners[p.key]).map(p => <div key={p.key}><span><strong>Descuento {p.label}</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{partnerDiscount(p, order.partners[p.key]) * 100}%</span></div>)}
-              <div><strong>Total a pagar hoy</strong><strong>{order.amount}</strong></div></div>}
-        {!isRaas && <section className="hco-extras" aria-labelledby="hco-extras-title">
+        <section className="hco-extras" aria-labelledby="hco-extras-title">
           <h2 id="hco-extras-title">Se contratan aparte</h2>
-          <p>No están incluidos en Hashcod Pro ni en el total. Pídelos al asesor por WhatsApp.</p>
+          <p>No están incluidos en Hashcod Pro ni en el total de RaaS. Pídelos al asesor por WhatsApp.</p>
           {SEPARATE_EXTRAS.map(x => { const Icon = EXTRA_ICON[x.key]; return <div key={x.key} className="hco-extra" data-extra={x.key}>
             <span className={`hco-extra-icon hco-extra-icon--${x.key}`}><Icon /></span>
             <span className="hco-extra-name"><strong>{x.label}</strong><small>{x.detail}</small></span>
             <span className="hco-extra-price">{x.price}{x.priceNote && <small>{x.priceNote}</small>}</span></div>; })}
-        </section>}
-        {isRaas
-          ? <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>Cada herramienta tiene su precio por uso, según lo que cuesta servirla: de US${RAAS_RANGE.min.toFixed(2)} (las que funcionan en tu navegador) a US${RAAS_RANGE.max.toFixed(2)} (varias IA, máquinas o nubes)</li><li>Cada uso queda en tu bitácora diaria con su importe; Files, Buzón y Manual no se cobran</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp como cualquier otro plan</li></ul></div>
-          : <div className="hco-benefits"><strong>Qué incluye</strong><ul><li>Acceso a la Toolbook</li><li>Permiso de IA</li><li>Uso de las Herramientas</li><li>+20 solicitudes /mes <small>(25 solicitudes al mes)</small></li></ul></div>}
+        </section>
+        <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>Cada herramienta tiene su precio por uso, según lo que cuesta servirla: de US${RAAS_RANGE.min.toFixed(2)} (las que funcionan en tu navegador) a US${RAAS_RANGE.max.toFixed(2)} (varias IA, máquinas o nubes)</li><li>Cada uso queda en tu bitácora diaria con su importe; Files, Buzón y Manual no se cobran</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp y el asesor renueva tu acceso</li></ul></div>
         <CodecPreview />
         <CheckoutFaq />
-        <div className="hco-summary-footer"><span>Cancela cuando quieras</span><span aria-hidden="true">·</span><span>Confirmación directa por WhatsApp</span></div>
+        <div className="hco-summary-footer"><span>Sin cuota fija</span><span aria-hidden="true">·</span><span>Confirmación directa por WhatsApp</span></div>
       </aside>
       <div className="hco-form"><div className="hco-form-inner">
         <h1 id="hco-title">Pagar por WhatsApp</h1>
@@ -188,11 +163,11 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
           <button type="button" aria-pressed={!rd} onClick={() => setRd(false)}>Otro país</button>
         </div></div>
         <ol className="hco-steps">{[
-          'Pulsa el botón: se abre WhatsApp con tu pedido ya escrito (plan, período, país y total).',
+          'Pulsa el botón: se abre WhatsApp con tu pedido ya escrito (tu consumo del mes, país y total).',
           'Envía el mensaje. Un asesor de Hashcod te responde con las instrucciones de pago.',
-          'Al confirmar tu pago, el asesor te envía un código. Valídalo aquí para activar tu suscripción.',
+          'Al confirmar tu pago (o tu activación, si aún no usaste nada), el administrador activa Hashcod Pro en tu cuenta por 30 días.',
         ].map((text, i) => <li key={text}><span>{i + 1}</span><p>{text}</p></li>)}</ol>
-        <a className="hco-pay" href={reference ? order.href : undefined} aria-disabled={!order.valid || !reference} target="_blank" rel="noopener noreferrer" onClick={e => { if (!order.valid || !reference) { e.preventDefault(); identity.current?.focus(); } }}><WhatsappIcon />Pagar {order.amount} por WhatsApp</a>
+        <a className="hco-pay" href={reference ? order.href : undefined} aria-disabled={!order.valid || !reference} target="_blank" rel="noopener noreferrer" onClick={e => { if (!order.valid || !reference) { e.preventDefault(); identity.current?.focus(); } }}><WhatsappIcon />{order.activation ? 'Activar RaaS por WhatsApp' : `Pagar ${order.amount} por WhatsApp`}</a>
         <p className="hco-verification">Después de confirmar el pago, el administrador activará Hashcod Pro en tu cuenta.</p>
         <div className="hco-field hco-fiscal" role="group" aria-label="Comprobante fiscal"><span>¿Quieres comprobante fiscal?</span><div className="hco-choice">
           <button type="button" aria-pressed={fiscal} onClick={() => setFiscal(true)}>Sí</button>
@@ -200,7 +175,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
         </div><small>{fiscal ? 'Se solicitará con tu pedido. El asesor te pedirá por WhatsApp los datos para emitirlo.' : 'Se emitirá solo el recibo de pago, sin comprobante fiscal.'}</small></div>
         <div className="hco-divider"><span />o<span /></div>
         <button type="button" className="hco-free" onClick={onEnter} disabled={busy}>{busy ? 'Entrando…' : 'Entrar Gratis'}</button>
-        <p className="hco-free-note">El acceso gratuito permite explorar la presentación y los planes. Toolbook, herramientas, nube y PSOT requieren un código de pago válido.</p>
+        <p className="hco-free-note">El acceso gratuito permite explorar la presentación y el plan RaaS. Toolbook, herramientas, nube y PSOT requieren Hashcod Pro activo en tu cuenta.</p>
         {error && <p className="hco-error" role="alert">{error}</p>}
         <p className="hco-knowledge">¿No tienes dinero para pagar? ¡Paga con tu conocimiento en el área de software!</p>
         <p className="hco-privacy">La cédula se pide para la coordinación de facturación y solo se incluye en el mensaje de WhatsApp si seleccionas República Dominicana. Para verificarla, nuestro servidor la busca en el listado oficial de contribuyentes de la DGII cargado en la plataforma y, si no está disponible, en el registro público a través del servicio de MegaPlus (rnc.megaplus.com.do); la cédula que escribes no se guarda. No pedimos datos de tarjeta y nunca compartas contraseñas por WhatsApp.</p>

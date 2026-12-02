@@ -106,7 +106,7 @@ async function enter(port) {
     assert.equal(listed.ok, true); assert.equal(listed.total, expected.total);
     assert.equal(listed.accounts[0].email, 'person0@example.com', 'the newest account comes first (stack order)');
     const times = listed.accounts.map(a => a.createdAt); assert.deepEqual(times, [...times].sort((a, b) => b - a), 'ordered newest to oldest');
-    assert.deepEqual(Object.keys(listed.accounts[0]), ['id', 'email', 'provider', 'createdAt', 'lastSignIn', 'confirmed', 'banned', 'pro']);
+    assert.deepEqual(Object.keys(listed.accounts[0]), ['id', 'email', 'provider', 'createdAt', 'lastSignIn', 'confirmed', 'banned', 'pro', 'addons']);   // addons: the tools sold apart (admin-accounts-lib.php)
     assert(!JSON.stringify(listed).includes('never-leave-the-server') && !JSON.stringify(listed).includes('encrypted'), 'no password hash ever leaves the server');
     // sessions: closed without the ticket, counts and dates from each account's own history, nothing else
     assert.equal((await call(port, 'GET', '/api/admin/sessions', undefined, same)).status, 403, 'the sessions API is closed without the ticket');

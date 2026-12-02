@@ -16,7 +16,7 @@ import PsotIcon from '../PsotIcon';
 // The last two keep their own protections (private key + platform period of this browser); only the page around them changed.
 
 const dateText = seconds => (seconds ? new Date(seconds * 1000).toLocaleDateString('es', { dateStyle: 'medium' }) : '—');
-const PLAN_LABEL = { monthly: 'Mensual', yearly: 'Anual', custom: 'A medida' };
+const PLAN_LABEL = { monthly: 'RaaS', yearly: 'Anual (retirado)', custom: 'A medida' };
 const NEEDS_PLATFORM = 'Entra primero a la plataforma en este navegador (Entrar gratis) y vuelve: pagos y solicitudes usan tu sesión de la plataforma.';
 const STATES = { pending: 'Pendiente', in_progress: 'En curso', delayed: 'Retrasada', awaiting_payment: 'Falta de pago', completed: 'Completada', under_review: 'En revisión', certified: 'Certificada', rejected: 'Rechazada' };
 const LOCKED_STATES = ['under_review', 'certified', 'rejected'];
@@ -96,7 +96,8 @@ function ProTab() {
         {!picked && matches.length > 0 && <ul className="hadm-pick" aria-label="Cuentas encontradas">{matches.map(a => <li key={a.id}><button type="button" onClick={() => { setPicked(a); setNotice(''); }}>
           <span>{a.email}</span>{a.pro && <span className="hadm-tag hadm-tag--dark">Pro hasta {dateText(a.pro.until)}</span>}</button></li>)}</ul>}
         <fieldset className="hadm-plans"><legend>Plan</legend>
-          {[['monthly', 'Mensual', '30 días · US$20'], ['yearly', 'Anual', '365 días · US$192'], ['custom', 'A medida', 'Cortesía o prueba']].map(([value, label, hint]) =>
+          {/* RaaS es el único plan (2026-12-02): «monthly» son los 30 días de acceso que renueva cada pago mensual de lo usado. */}
+          {[['monthly', 'RaaS', '30 días · pago por uso'], ['custom', 'A medida', 'Cortesía o prueba']].map(([value, label, hint]) =>
             <label key={value} className="hadm-plan" data-on={plan === value}><input type="radio" name={`${id}-plan`} checked={plan === value} onChange={() => setPlan(value)} /><b>{label}</b><small>{hint}</small></label>)}
         </fieldset>
         {plan === 'custom' && <label className="hadm-field"><span>Días (1 a 3650)</span><input type="number" min="1" max="3650" step="1" inputMode="numeric" value={days} onChange={e => setDays(e.target.value)} /></label>}

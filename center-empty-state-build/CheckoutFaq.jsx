@@ -11,23 +11,23 @@ import './checkout-faq.css';
 const ITEMS = [
   {
     title: '¿Qué recibo al pagar Hashcod Pro?',
-    content: 'Acceso a la Toolbook, permiso de IA, la Prueba Sellada de Objeto y Tiempo (PSOT), uso de las herramientas y 25 solicitudes al mes. La suscripción cuesta US$20 al mes, o US$192 al año con 20 % de descuento. La primera tokenización y el certificado PSOT están incluidos, sin cargos separados.',
+    content: 'Acceso a la Toolbook, permiso de IA, uso de las herramientas, Hashcod Craft y la primera tokenización. Hashcod Pro funciona solo con RaaS (pago por uso): no hay cuota fija; cada herramienta tiene su precio por uso, de US$0.15 a US$1.49, y al cerrar el mes pagas solo lo que usaste.',
   },
   {
-    title: '¿La primera tokenización se paga por separado?',
-    content: 'No. La primera tokenización está incluida junto con el acceso a Hashcod Pro y el certificado PSOT por US$20 al mes, o US$192 al año. El total corresponde al plan que elijas, sin cargos separados.',
+    title: '¿Cuánto pago si todavía no uso nada?',
+    content: 'Nada. Activar Hashcod Pro con RaaS cuesta US$0.00: el pedido de WhatsApp solo pide la activación. El total sube a medida que abres herramientas y lo pagas al cerrar el mes. La primera tokenización está incluida, sin cargo aparte.',
   },
   {
     title: '¿Cuánto cuesta el certificado PSOT?',
-    content: 'El certificado PSOT está incluido en Hashcod Pro, sin un cargo separado. Es el documento que puedes usar como comprobante de tu registro en Hashcod. Lo emite Hashcod; no es una firma ni un certificado digital cualificado de una entidad autorizada por el INDOTEL.',
+    content: 'El certificado PSOT se contrata aparte: primer pago de US$50 a US$250 y luego US$2 al mes para mantenerlo; no entra en el total de RaaS. Es el documento que puedes usar como comprobante de tu registro en Hashcod. Lo emite Hashcod; no es una firma ni un certificado digital cualificado de una entidad autorizada por el INDOTEL.',
   },
   {
     title: '¿Cómo funciona el pago?',
-    content: 'Pulsas el botón y se abre WhatsApp con tu pedido ya escrito. Un asesor de Hashcod te responde con las instrucciones de pago. Al confirmar el pago, la administración activa Hashcod Pro en tu cuenta.',
+    content: 'Pulsas el botón y se abre WhatsApp con tu pedido ya escrito: tu consumo del mes, herramienta por herramienta. Un asesor de Hashcod te responde con las instrucciones de pago. Al confirmar el pago (o la activación), la administración activa o renueva Hashcod Pro en tu cuenta por 30 días.',
   },
   {
     title: '¿Es seguro? ¿Piden datos de tarjeta?',
-    content: 'No pedimos datos de tarjeta. Nunca compartas contraseñas por WhatsApp. El código de activación caduca en 15 minutos y solo funciona en la sesión donde hiciste el pedido.',
+    content: 'No pedimos datos de tarjeta. Nunca compartas contraseñas por WhatsApp. Hashcod Pro lo activa el administrador directamente en tu cuenta; nadie te pedirá un código por otra vía.',
   },
   {
     title: '¿Para qué piden mi cédula?',
@@ -39,7 +39,7 @@ const ITEMS = [
   },
   {
     title: '¿Puedo cancelar cuando quiera?',
-    content: 'Sí. La suscripción se puede cancelar cuando quieras, y la confirmación del pago es directa por WhatsApp con un asesor.',
+    content: 'Sí. Con RaaS no hay cuota fija ni permanencia: si dejas de usar las herramientas, no se te cobra nada más. La confirmación del pago es directa por WhatsApp con un asesor.',
   },
   {
     title: '¿Quién está detrás de Hashcod?',
@@ -47,7 +47,7 @@ const ITEMS = [
   },
   {
     title: '¿Puedo entrar sin pagar?',
-    content: 'Sí, con "Entrar Gratis" puedes explorar la presentación y los planes. Toolbook, herramientas, nube y PSOT requieren un código de pago válido.',
+    content: 'Sí, con "Entrar Gratis" puedes explorar la presentación y el plan RaaS. Toolbook, herramientas, nube y PSOT requieren Hashcod Pro activo en tu cuenta.',
   },
 ];
 

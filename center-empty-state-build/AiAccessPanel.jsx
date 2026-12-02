@@ -64,7 +64,7 @@ export default function AiAccessPanel({ tabs }) {
         {field('agent', 'Nombre del agente', { maxLength: 60, required: true, placeholder: 'Mi agente' })}
         {field('email', 'Correo de la cuenta de la IA', { type: 'email', inputMode: 'email', maxLength: 254, required: true, placeholder: 'ia@correo.com' })}
         <div className="hau-field"><label htmlFor={`${id}-plan`}>Plan</label>
-          <select id={`${id}-plan`} name="plan" data-ai-field="plan" className="hau-select" value={form.plan} onChange={set('plan')} disabled={busy}><option value="monthly">Mensual · US$20</option><option value="yearly">Anual · US$192</option></select></div>
+          <select id={`${id}-plan`} name="plan" data-ai-field="plan" className="hau-select" value={form.plan} onChange={set('plan')} disabled={busy}><option value="monthly">RaaS · pago por uso (30 días de acceso)</option></select></div>
         {field('reference', 'Referencia de pago (opcional)', { maxLength: 80 })}
         {field('contact', 'Contacto del dueño (opcional)', { maxLength: 80, placeholder: 'WhatsApp o correo' })}
         <div className="hau-field"><label htmlFor={`${id}-task`}>Tarea que va a hacer</label>

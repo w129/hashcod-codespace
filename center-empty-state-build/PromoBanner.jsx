@@ -34,7 +34,7 @@ export default function PromoBanner({ promo }) {
     <div className="hco-bf-main">
       <motion.strong className="hco-bf-rate" initial={reduce ? false : { scale: .6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 320, damping: 18, delay: .08 }}>−{promo.rate * 100}%</motion.strong>
-      <div className="hco-bf-copy"><strong>en Hashcod Pro</strong><span>Mensual, anual y RaaS · se aplica solo</span></div>
+      <div className="hco-bf-copy"><strong>en Hashcod Pro</strong><span>RaaS · se aplica solo</span></div>
     </div>
     <div className="hco-bf-clock" aria-label="Tiempo restante">
       {parts(left).map(([unit, value]) => <span key={unit} className="hco-bf-unit">

@@ -1,5 +1,7 @@
 # Checkout, free session and Hashcod Pro
 
+> **2026-12-02:** RaaS (pay per use) is the only plan. The fixed US$20 monthly / US$192 yearly plans and their partner discounts were retired; the checkout now shows the month's usage tool by tool (or a US$0.00 activation when there is none), and the administrator grants Hashcod Pro to the account for 30 days (`monthly` internally; `yearly` stays readable for older grants). See `docs-src/06-planes.md`. The text below describes the earlier design.
+
 The checkout follows `Checkout-html (1).zip`. Hashcod Pro bundles platform access, the first tokenization and the PSOT certificate for US$20 monthly / US$192 yearly (20% annual discount), with no separate tokenization or certificate fees. The selected plan is the full fixed amount in "Total a pagar hoy" and the WhatsApp order. Prices live in `PLAN_PRICES` in `center-empty-state-build/checkout-data.js`. Benefits: Toolbook, AI permission/certification, tools and +20 requests/month, implemented as **25 requests per UTC calendar month**. Existing BYOK requirements, consent, model budgets, signatures, file access codes and isolation still apply. The free tier exposes presentation, FAQ, plans and administrative sign-in; it grants **zero** Pro requests or tool/cloud/certification permissions.
 
 ## Activation and advisor workflow

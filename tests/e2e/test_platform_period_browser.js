@@ -5,7 +5,9 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '../..');
 async function run() {
-  let period, posts = [], failGet = false;
+  let period, posts = [], failGet = false, raasSummary;
+  const EMPTY_RAAS = { ok: true, month: '2027-01', rate: 0.67, items: [], totalClicks: 0, totalUsd: 0 };
+  const USED_RAAS = { ok: true, month: '2027-01', rate: 0.67, totalClicks: 3, totalUsd: 2.17, items: [{ key: '1-1', label: 'Cuaderno de IA', count: 2, price: 0.79, usd: 1.58 }, { key: 'm-sherlock', label: 'Sherlock', count: 1, price: 0.59, usd: 0.59 }] };
   const server = http.createServer(async (req, res) => {
     const pathname = new URL(req.url, 'http://localhost').pathname;
     if (pathname === '/api/platform-period') {
@@ -20,6 +22,8 @@ async function run() {
       }
       res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(period)); return;
     }
+    // RaaS (the only plan): the current-month usage summary, same shape as /api/platform-raas (platform-raas-lib.php).
+    if (pathname === '/api/platform-raas') { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(raasSummary)); return; }
     if (pathname.startsWith('/api/')) { res.setHeader('Content-Type', 'application/json'); res.end('{"ok":true,"files":[]}'); return; }
     if (pathname === '/') {
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -35,6 +39,7 @@ async function run() {
   try {
     browser = await chromium.launch({ headless: true });
     for (const width of [1280, 390, 320]) {
+      raasSummary = width === 1280 ? USED_RAAS : EMPTY_RAAS;   // escritorio: con consumo; teléfono: sin consumo (activación)
       period = { ok: true, state: 'choose', reference:'11111111-1111-4111-8111-111111111111',subscription:{tier:'free'}, serverNow: Math.floor(Date.now()/1000) }; posts = [];
       const context = await browser.newContext({ viewport: { width, height: 820 }, reducedMotion: 'reduce' });
       await context.route(/^https:\/\/wa\.me\//, route => route.fulfill({ status: 200, contentType: 'text/plain', body: 'WhatsApp link fixture; no message sent.' }));
@@ -47,65 +52,50 @@ async function run() {
       assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'Volver');
       const pay = checkout.locator('.hco-pay');
       assert.equal(await pay.getAttribute('aria-disabled'), 'true'); assert.equal(await pay.getAttribute('href'), null);
-      await page.locator('#hco-cedula').fill('00112345678');
-      assert.equal(await page.locator('#hco-cedula').inputValue(), '001-1234567-8');
+      await page.locator('#hco-cedula').fill('00112345673');   // dígito verificador correcto (la DGII no responde en este servidor de prueba)
+      assert.equal(await page.locator('#hco-cedula').inputValue(), '001-1234567-3');
       const message = async () => new URL(await pay.getAttribute('href')).searchParams.get('text');
-      assert.match(await message(), /Plan: Mensual\nPeríodo: 1 mes/); assert.doesNotMatch(await message(), /PSOT|Jupyter MFA|Hashcod Craft/); assert.match(await message(), /Primera tokenización: incluida\nTotal: US\$20\.00/);
-      assert.equal(await pay.textContent(), 'Pagar US$20.00 por WhatsApp');
-      assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
-      // sold apart, outside the total: PSOT certificate and Jupyter MFA (Jupyter logo), each with its price; Hashcod Craft comes with Pro
+      // RaaS es el único plan (2026-12-02): ni Mensual US$20 ni Anual US$192, ni descuentos de socios.
+      assert.equal(await checkout.locator('.hco-billing').count(), 0, 'no plan switch any more');
+      assert.match(await checkout.locator('.hco-plan-only').textContent(), /Único plan: RaaS, sin cuota fija/);
+      assert.doesNotMatch(await checkout.locator('.hco-checkout').textContent(), /US\$20\.00|US\$192|Mensual|Anual · |por mes|Ya me suscribí/);
+      assert.equal(await checkout.locator('input[type="checkbox"], #hco-plan-elevenlabs').count(), 0, 'no partner discount controls');
+      assert.doesNotMatch(await message(), /Mensual|Anual|Suscripción|Descuento|PSOT|Jupyter MFA/);
+      assert.match(await message(), /Plan: RaaS \(pago por uso\)\nMes: 2027-01/);
+      if (raasSummary.totalClicks) {
+        assert.match(await message(), /^Hola, quiero pagar mi consumo de Hashcod RaaS/);
+        assert.match(await message(), /Cuaderno de IA: 2 × US\$0\.79 = US\$1\.58\nSherlock: 1 × US\$0\.59 = US\$0\.59\nTotal de acciones: 3\nTotal: US\$2\.17/);
+        assert.equal(await pay.textContent(), 'Pagar US$2.17 por WhatsApp');
+        assert.deepEqual(await checkout.locator('.hco-totals > div strong').allTextContents(), ['Cuaderno de IA', 'Sherlock', 'Incluido en Hashcod Pro', 'Total a pagar este mes', 'US$2.17']);
+      } else {
+        assert.match(await message(), /^Hola, quiero activar Hashcod Pro con RaaS \(pago por uso\)\./);
+        assert.match(await message(), /Total de acciones: 0\nTotal: US\$0\.00/);
+        assert.equal(await pay.textContent(), 'Activar RaaS por WhatsApp', 'with no usage yet the order is a free activation');
+        assert.match(await checkout.locator('.hco-totals').textContent(), /Activar Hashcod Pro con RaaS no cuesta nada/);
+      }
+      assert.match(await checkout.locator('.hco-totals').textContent(), /Incluido en Hashcod ProHashcod Craft y la primera tokenización/);
+      // sold apart, outside the total: PSOT certificate and Jupyter MFA (Jupyter logo), each with its price
       assert.doesNotMatch(await checkout.locator('.hco-totals').textContent(), /PSOT|Jupyter/);
-      assert.doesNotMatch(await checkout.locator('.hco-first-payment').textContent(), /PSOT/);
       const extras = await checkout.locator('.hco-extra').evaluateAll(els => els.map(e => [e.querySelector('strong').textContent, e.querySelector('.hco-extra-price').firstChild.textContent]));
       assert.deepEqual(extras, [['Certificado PSOT', 'US$50–US$250'], ['Jupyter MFA', 'US$378 al año']]);
-      assert.match(await checkout.locator('.hco-totals > div').first().textContent(), /Hashcod Craft/, 'Hashcod Craft viene incluido en Pro');
       assert.match(await checkout.locator('.hco-extras').textContent(), /Se contratan aparte[\s\S]*No están incluidos/);
       assert.equal((await checkout.locator('.hco-extra[data-extra="psot"] .hco-extra-price small').textContent()).trim(), 'primer pago · luego US$2/mes para mantenerlo');
       for (const k of ['psot', 'jupyter']) assert.equal(await checkout.locator(`.hco-extra[data-extra="${k}"] .hco-extra-icon svg`).count(), 1, 'icon of ' + k);
       assert.equal(await checkout.locator('.hco-extra[data-extra="jupyter"] svg path[fill="#F37726"]').count(), 2, 'the Jupyter logo');
-      if (process.env.CHECKOUT_SHOT) { await checkout.locator('.hco-totals').evaluate(el => el.scrollIntoView({ block: 'start' })); await page.screenshot({ path: process.env.CHECKOUT_SHOT.replace(/\.png$/, `-${width}.png`) }); }
+      if (process.env.CHECKOUT_SHOT) { await checkout.locator(process.env.CHECKOUT_SHOT_AT || '.hco-totals').evaluate(el => el.scrollIntoView({ block: 'start' })); await page.screenshot({ path: process.env.CHECKOUT_SHOT.replace(/\.png$/, `-${width}.png`) }); }
       assert.doesNotMatch(await checkout.locator('.hco-summary').textContent(), /US\$2,000|RD\$500/);
       assert.equal(new URL(await pay.getAttribute('href')).pathname, '/18294721257');
-      // Affiliate referral links next to the price (Railway, monday.com, ElevenLabs): open in a new tab, never change the plan amount or account.
+      // Affiliate referral links stay at the top (they never change the price): open in a new tab.
       const railway = checkout.locator('.hco-railway[href^="https://railway.com"]'), monday = checkout.locator('.hco-railway[href^="https://try.monday.com"]'), elevenlabs = checkout.locator('.hco-railway[href^="https://try.elevenlabs.io"]');
       assert.equal(await railway.getAttribute('href'), 'https://railway.com?referralCode=SvfQ6F');
       assert.equal(await railway.getAttribute('target'), '_blank'); assert.match(await railway.getAttribute('rel'), /noopener/);
       assert.equal(await monday.getAttribute('href'), 'https://try.monday.com/fjk6p10uhecr');
       assert.equal(await elevenlabs.getAttribute('href'), 'https://try.elevenlabs.io/cfilfob3rwnw');
-      assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
-      // 15% discount per partner, stacking: only a request until an advisor verifies it; the checkboxes update the price and the WhatsApp message.
-      await checkout.getByRole('checkbox', { name: /Ya me suscribí a Railway/ }).check();
-      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$17.00');
-      assert.equal(await checkout.locator('.hco-price-was').textContent(), 'US$20.00');
-      assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$17.00');
-      assert.match(await message(), /Descuento Railway \(15%\): solicitado, pendiente de verificar/); assert.match(await message(), /Total: US\$17\.00/);
-      assert.equal(await pay.textContent(), 'Pagar US$17.00 por WhatsApp');
-      // ElevenLabs is a dropdown of plans (its commission scales with what the referral pays): Free gives 0%, Pro gives 20%.
-      await checkout.locator('#hco-plan-elevenlabs').selectOption('free');
-      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$17.00', 'the Free plan carries no discount');
-      assert.doesNotMatch(await message(), /Descuento ElevenLabs/);
-      await checkout.locator('#hco-plan-elevenlabs').selectOption('pro');
-      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$13.00', '15% Railway + 20% ElevenLabs Pro stack to 35%');
-      assert.match(await message(), /Descuento Railway/); assert.match(await message(), /Descuento ElevenLabs Pro/); assert.match(await message(), /Total: US\$13\.00/);
-      await checkout.getByRole('checkbox', { name: /Ya me suscribí a monday\.com/ }).check();
-      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$10.00', '15% Railway + 15% monday.com + 20% ElevenLabs Pro = 50%, no cap');
-      assert.match(await message(), /Descuento monday\.com/);
-      await checkout.getByRole('checkbox', { name: /Ya me suscribí a monday\.com/ }).uncheck();
-      await checkout.locator('#hco-plan-elevenlabs').selectOption('');
-      await checkout.getByRole('checkbox', { name: /Ya me suscribí a Railway/ }).uncheck();
-      assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
-      assert.doesNotMatch(await message(), /Descuento/);
-      await checkout.getByRole('button', { name: 'Anual · −20%' }).click();
       await checkout.getByRole('group', { name: 'Comprobante fiscal' }).getByRole('button', { name: 'Sí', exact: true }).click();
-      assert.match(await message(), /Plan: Anual\nPeríodo: 1 año/); assert.match(await message(), /Total: US\$192\.00/);
-      assert.equal(await pay.textContent(), 'Pagar US$192.00 por WhatsApp'); assert.match(await message(), /Comprobante fiscal: Sí/);
+      assert.match(await message(), /Comprobante fiscal: Sí/);
       assert.equal(await checkout.locator('.hco-price-note').count(), 0);
-      const requestsBeforeOtp = posts.length;
-      await page.locator('#hco-otp').fill('a12345'); assert.equal(await page.locator('#hco-otp').inputValue(), '12345');
-      await page.locator('#hco-otp').fill('123456');
-      await checkout.getByRole('button', { name: 'Verificar pago', exact: true }).click();
-      await checkout.getByRole('status').filter({ hasText: 'Código incorrecto' }).waitFor();
-      assert.equal(posts.length, requestsBeforeOtp+1); assert.deepEqual(posts.at(-1),{entry:'pro',code:'123456'}); assert.equal(period.subscription.tier,'free');
+      // Hashcod Pro is assigned per account by the administrator (#384): the checkout has no payment-code field any more.
+      assert.equal(await page.locator('#hco-otp').count(), 0);
       assert.equal(await checkout.count(), 1);
       await checkout.getByRole('button', { name: 'Otro país', exact: true }).click();
       assert.doesNotMatch(await message(), /Cédula:/); assert.match(await message(), /País de facturación: Otro país/);
@@ -113,8 +103,8 @@ async function run() {
       const [popup] = await Promise.all([context.waitForEvent('page'), pay.click()]);
       await popup.waitForURL('https://wa.me/**');
       assert.match(popup.url(), /^https:\/\/wa\.me\/18294721257\?text=/); await popup.close();
-      assert.equal(posts.length, 1, 'Opening WhatsApp must not submit payment');
-      assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, 'Checkout must not store cedula or OTP');
+      assert.equal(posts.length, 0, 'Opening WhatsApp must not submit payment');
+      assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, 'Checkout must not store the cedula');
       assert(await checkout.evaluate(n => n.scrollWidth <= n.clientWidth), 'Checkout must fit phone width');
       const summary = await checkout.locator('.hco-summary').boundingBox(), form = await checkout.locator('.hco-form').boundingBox();
       if (width >= 1000) assert(form.x >= summary.x + summary.width - 1, 'Desktop must have two columns');
@@ -127,25 +117,18 @@ async function run() {
       }
       await checkout.getByRole('button', { name: 'Entrar Gratis', exact: true }).click();
       await checkout.waitFor({ state: 'detached' });
-      assert.equal(posts.length, 2); assert(!(await page.locator('main').evaluate(n => n.inert)));
+      assert.equal(posts.length, 1); assert.deepEqual(posts[0], { entry: 'free' }); assert(!(await page.locator('main').evaluate(n => n.inert)));
       await page.reload(); await page.locator('.hpa-panel').waitFor();
       await checkout.waitFor({ state: 'detached' });
       // A failed background refresh must not put an error on the screen of someone already inside (it retries by itself).
       failGet = true; await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await page.waitForTimeout(600);
       assert.equal(await page.locator('.hpa-error').count(), 0, 'no connection error for a user already inside'); failGet = false;
       await page.getByRole('button', { name: 'Ver planes de Hashcod Pro' }).click(); await checkout.waitFor();
-      assert.equal(await page.locator('#hco-cedula').inputValue(), ''); assert.equal(await page.locator('#hco-otp').inputValue(), '');
-      await page.keyboard.press('Escape'); await checkout.waitFor({ state: 'detached' }); assert.equal(posts.length, 2);
+      assert.equal(await page.locator('#hco-cedula').inputValue(), '');
+      await page.keyboard.press('Escape'); await checkout.waitFor({ state: 'detached' }); assert.equal(posts.length, 1);
       assert.equal(await page.getByRole('button',{name:'Área privada de solicitudes'}).count()+await page.getByRole('button',{name:'Administrar pagos'}).count(),0,'The payment and request tools live only in the administrator page');
-      await page.getByRole('button',{name:'Activar beneficios Pro'}).click(); await checkout.waitFor();
-      assert.equal(await page.locator('#d5FileVaultUploadInput').count(),0);
-      await page.locator('#hco-otp').fill('654321'); await checkout.getByRole('button',{name:'Verificar pago',exact:true}).click();
-      await checkout.waitFor({state:'detached'}); await page.locator('#d5ExpandingAction3').waitFor();
-      assert.equal(period.subscription.tier,'pro'); assert.equal(posts.length,3);
-      await page.reload(); await page.locator('#d5ExpandingAction3').waitFor();
-      assert.equal(await checkout.count(),0);
       assert.deepEqual(errors, []); await context.close();
-      console.log(`Checkout ${width}px: complete layout, billing/country/fiscal, safe WhatsApp, invalid-code denial, verified activation, free restrictions/reload/Escape and input privacy OK`);
+      console.log(`Checkout ${width}px: RaaS as the only plan (usage or free activation), country/fiscal, safe WhatsApp, free entry/reload/Escape and input privacy OK`);
     }
   } finally { await browser?.close(); await new Promise(r => server.close(r)); }
 }

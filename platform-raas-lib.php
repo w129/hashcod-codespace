@@ -25,6 +25,8 @@ const RAAS_TTL = 95 * 86400;       // a little over 3 months, so a key never out
  *   1.19–1.49  varias IA a la vez, máquinas o nubes emuladas
  *   1.00       Editor de skills (decisión del dueño, 2026-12-02)
  *   0.80       PdfCraft · 3.00 Hashcod Craft (decisión del dueño, 2026-12-02; las dos entradas de Craft, Toolbook y paginador, usan «3-2»)
+ *  20.00      Jupyter MFA, por entrada (abierto a todas las cuentas; se cobra en el servidor al cargar su página, raasChargeEntry)
+ *  67.00      cada certificado PSOT emitido a una cuenta (se cobra a esa cuenta en el servidor al sellarse, constancia.php)
  * Files, Buzón y Manual son la base de la plataforma: no se cobran ni se anotan.
  * Claves: las del Toolbook (ToolbookPanel.jsx, «1-1»…) y las de la barra de herramientas (data-raas en entry.jsx, «m-…»).
  * @return array<string, array{0:string,1:float}> clave => [nombre, precio]
@@ -39,13 +41,19 @@ function raasCatalog(): array {
         '5-1' => ['OpenFilm Studio', 0.99], '5-2' => ['Enviar archivos', 0.19], '5-3' => ['Mis servidores', 0.69],
         // Barra de herramientas de la pantalla principal
         'm-pdf' => ['Analizar PDF', 0.35], 'm-hin' => ['Fábrica de miniredes', 0.89], 'm-analysis' => ['Biblioteca de análisis', 0.25],
-        'm-apk' => ['ApkStart', 0.15], 'm-jupyter' => ['Jupyter MFA', 0.39], 'm-forms' => ['Formularios PSOT', 0.20],
+        'm-apk' => ['ApkStart', 0.15], 'm-jupyter' => ['Jupyter MFA', 20.00], 'm-forms' => ['Formularios PSOT', 0.20],
         'm-seal' => ['Constancias de activos', 0.99], 'm-cloudroom' => ['Cloudroom', 1.49], 'm-ubuntu' => ['Ubuntu Server', 0.59],
         'm-mail' => ['Correo (Mailflare)', 0.15], 'm-sherlock' => ['Sherlock', 0.59], 'm-cloud-services' => ['Hashcod Cloud Services', 1.19],
         'm-pdfcraft' => ['PdfCraft', 0.80],   // página 1 del paginador: al abrirse de verdad (PdfcraftTool.jsx, onOpened)
         'm-skills' => ['Editor de skills', 1.00],   // una vez por pestaña, en el primer cambio real (lib/platform-raas.js)
+        // Cobros que solo hace el servidor (raasServerOnly): el navegador no puede anotarlos
+        'psot-cert' => ['Certificado PSOT', 67.00],
     ];
 }
+/** Claves que solo cobra el servidor: POST /api/platform-raas las rechaza (Jupyter se cobra al cargar, el PSOT al emitirse). */
+function raasServerOnly(): array { return ['m-jupyter', 'psot-cert']; }
+/** Una entrada a Jupyter MFA dura 30 minutos desde la última carga: recargar o volver a abrir dentro de ese tiempo no cobra otra vez. */
+const RAAS_ENTRY_WINDOW = 1800;
 /** clave => nombre (compatibilidad con quien solo necesita los nombres). */
 function raasButtons(): array { return array_map(fn($item) => $item[0], raasCatalog()); }
 function raasPrice(string $key): float { return (float)(raasCatalog()[$key][1] ?? 0.0); }
@@ -119,12 +127,11 @@ function raasFileRecordClick(string $visitorId, string $button): array {
     }
 }
 
-function raasFileRead(string $visitorId): array {
+function raasFileCounts(string $visitorId): array {
     $raw = @file_get_contents(raasFile($visitorId));
     $data = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
     $month = raasCurrentMonth();
-    $byButton = is_array($data) && is_array($data[$month] ?? null) ? $data[$month] : [];
-    return raasSummarize($byButton);
+    return is_array($data) && is_array($data[$month] ?? null) ? $data[$month] : [];
 }
 
 // ---- Redis-backed storage (durable across redeploys) ----
@@ -145,6 +152,12 @@ function raasRedisRecordClick(string $visitorId, string $button): ?array {
 
 /** @return array|null null = Redis unavailable right now, caller falls back to the file. */
 function raasRedisRead(string $visitorId): ?array {
+    $counts = raasRedisCounts($visitorId);
+    return $counts === null ? null : raasSummarize($counts);
+}
+
+/** @return array|null null = Redis unavailable right now, caller falls back to the file. */
+function raasRedisCounts(string $visitorId): ?array {
     $month = raasCurrentMonth();
     $byButton = [];
     foreach (array_keys(raasButtons()) as $button) {
@@ -152,7 +165,7 @@ function raasRedisRead(string $visitorId): ?array {
         if ($v === null && !sharedStateConfigured()) return null;   // not just an empty count: Redis isn't set up at all
         if (is_string($v) && is_numeric($v)) $byButton[$button] = (int)$v;
     }
-    return raasSummarize($byButton);
+    return $byButton;
 }
 
 // ---- Public API ----
@@ -166,12 +179,79 @@ function raasRecordClick(string $visitorId, string $button): array {
     return raasFileRecordClick($visitorId, $button);
 }
 
-/** Current month's summary without recording anything (for just displaying the running total). */
-function raasRead(string $visitorId): array {
+/** This month's counts {button: n} of one bucket (a browser or an account). */
+function raasCounts(string $id): array {
     if (sharedStateConfigured()) {
-        $result = raasRedisRead($visitorId);
-        if ($result !== null) return $result;
+        $counts = raasRedisCounts($id);
+        if ($counts !== null) return $counts;
     }
-    return raasFileRead($visitorId);
+    return raasFileCounts($id);
+}
+
+/** Current month's summary without recording anything (for just displaying the running total). */
+function raasRead(string $visitorId): array { return raasReadMany([$visitorId]); }
+
+/** One summary over several buckets (this browser + the signed-in account): counts are added per button. */
+function raasReadMany(array $ids): array {
+    $sum = [];
+    foreach (array_unique($ids) as $id) foreach (raasCounts($id) as $button => $n) $sum[$button] = ($sum[$button] ?? 0) + (int)$n;
+    return raasSummarize($sum);
+}
+
+// ---- Account buckets: charges the server makes to an account, not to a browser ----
+
+/** The bucket of an account, by its id (or its e-mail when the account service did not give the id). Same shape as a visitor id. */
+function raasAccountBucket(string $uidOrEmail): string { return substr(hash('sha256', 'raas-account:' . strtolower(trim($uidOrEmail))), 0, 32); }
+
+/** Buckets of the signed-in account (never an invited guest): by id and by e-mail. Empty when nobody is signed in. */
+function raasSessionBuckets(): array {
+    if (!function_exists('hashcodAuthSession')) require_once __DIR__ . '/platform-auth-lib.php';
+    $session = hashcodAuthSession();
+    if ($session === null || ($session['guestUntil'] ?? 0) > 0) return [];
+    return array_values(array_unique(array_filter([
+        ($session['uid'] ?? '') !== '' ? raasAccountBucket((string)$session['uid']) : null,
+        ($session['email'] ?? '') !== '' ? raasAccountBucket((string)$session['email']) : null,
+    ])));
+}
+
+/** Writes one charge in the account's daily journal (platform-journal-lib.php); never stops the request. */
+function raasJournal(string $owner, string $label, string $button): void {
+    try {
+        require_once __DIR__ . '/platform-journal-lib.php';
+        pjAppend($owner, 'raas', $label, raasPrice($button));
+    } catch (Throwable $e) { error_log('[journal] raas: ' . get_class($e)); }
+}
+
+/** Charges one use of $button to an account (['uid' => ?string, 'email' => string], e.g. the owner of a PSOT certificate). */
+function raasChargeAccount(array $account, string $button, string $label): array {
+    $uid = (string)($account['uid'] ?? '');
+    $summary = raasRecordClick(raasAccountBucket($uid !== '' ? $uid : (string)$account['email']), $button);
+    if ($uid !== '') raasJournal('u:' . strtolower($uid), $label, $button);
+    return $summary;
+}
+
+/**
+ * One entry to a tool billed per entry (Jupyter MFA): charged to the signed-in account (the browser without one), at most once per
+ * RAAS_ENTRY_WINDOW since the last load, so a reload or a second tab inside that time is the same entry. Returns whether it charged.
+ */
+function raasChargeEntry(string $button): bool {
+    $buckets = raasSessionBuckets();
+    $bucket = $buckets[0] ?? platformVisitorId();
+    $claim = sharedStateConfigured() ? sharedStateClaim('raas-entry', $bucket . ':' . $button, RAAS_ENTRY_WINDOW) : null;
+    // already claimed: the same entry — push its window forward (same key sharedStateClaim wrote)
+    if ($claim === false) { sharedStateSetEx('claim:raas-entry', $bucket . ':' . $button, '1', RAAS_ENTRY_WINDOW); return false; }
+    if ($claim === null) {
+        $fh = @fopen(raasDir() . '/' . $bucket . '.' . $button . '.entry', 'c+');
+        if ($fh === false) return false;
+        try {
+            flock($fh, LOCK_EX);
+            $last = (int)stream_get_contents($fh);
+            ftruncate($fh, 0); rewind($fh); fwrite($fh, (string)time()); fflush($fh);
+            if ($last > 0 && time() - $last < RAAS_ENTRY_WINDOW) return false;
+        } finally { flock($fh, LOCK_UN); fclose($fh); }
+    }
+    raasRecordClick($bucket, $button);
+    if ($buckets) { require_once __DIR__ . '/platform-journal-lib.php'; raasJournal(pjOwner(), 'Entró a ' . raasButtons()[$button], $button); }
+    return true;
 }
 

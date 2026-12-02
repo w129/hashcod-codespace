@@ -15,8 +15,9 @@ check(adminAddonDays('pro', null) === null && adminAddonDays('', 30) === null, '
 check(adminAddonGrant('nope', 'a@b.c', 'jupyter', null)['status'] === 400 && adminAddonGrant('00000000-0000-4000-8000-000000000001', 'a@b.c', 'nope', null)['status'] === 400, 'bad id or tool never reaches the service');
 check(adminAddonRevoke('00000000-0000-4000-8000-000000000001', 'a@b.c', 'nope')['status'] === 400, 'revoke checks the tool too');
 check(accountAddonsActive() === [] && !accountAddonActive('jupyter') && !accountAddonActive('craft'), 'no signed-in account: nothing is shown');
-check(accountAddonsWithPro([], true) === ['craft'] && accountAddonsWithPro(['jupyter'], true) === ['jupyter', 'craft'], 'Hashcod Pro includes Hashcod Craft without an assignment');
-check(accountAddonsWithPro(['craft', 'psot'], true) === ['psot', 'craft'] && accountAddonsWithPro([], false) === [] && accountAddonsWithPro(['craft'], false) === ['craft'], 'no duplicates, order kept; without Pro only what was assigned');
+check(accountAddonsWithPro([], true) === ['jupyter', 'craft'] && accountAddonsWithPro(['jupyter'], true) === ['jupyter', 'craft'], 'Hashcod Pro includes Hashcod Craft without an assignment');
+check(accountAddonsWithPro([], false) === ['jupyter'], 'Jupyter MFA is open to every account (RaaS, US$20 per entry), Pro or not');
+check(accountAddonsWithPro(['craft', 'psot'], true) === ['psot', 'jupyter', 'craft'] && accountAddonsWithPro(['craft'], false) === ['jupyter', 'craft'], 'no duplicates, order kept; without Pro, Craft only when assigned');
 putenv('HASHCOD_ADDONS_OPEN=1');
 check(accountAddonsActive() === ['psot', 'jupyter', 'craft'], 'desktop edition (HASHCOD_ADDONS_OPEN=1): every tool');
 echo "PASS: $count checks\n";

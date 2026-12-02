@@ -71,8 +71,8 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
     r = await get('/apps/wordcraft/', FREE_C);
     assert.equal(r.status, 403, 'sin Pro (ni asignación) sigue cerrado'); assert.equal((await r.json()).code, 'addon_required');
     const addonsOf = async c => (await (await get('/', c)).text()).match(/data-hashcod-addons="([^"]*)"/)?.[1];
-    assert.equal(await addonsOf(PRO_C), 'craft', 'la página de una cuenta Pro trae Hashcod Craft');
-    assert.equal(await addonsOf(FREE_C), '', 'y la de una cuenta sin Pro, no');
+    assert.equal(await addonsOf(PRO_C), 'jupyter,craft', 'la página de una cuenta Pro trae Hashcod Craft (y Jupyter MFA, abierto a todas)');
+    assert.equal(await addonsOf(FREE_C), 'jupyter', 'la de una cuenta sin Pro, solo Jupyter MFA');
 
     // 2) PdfCraft en Chromium, desde la página 1 del paginador.
     browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
@@ -138,6 +138,12 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
     assert.deepEqual(await charged(P.page, '3-2', 1), { key: '3-2', label: 'Hashcod Craft', count: 1, price: 3, usd: 3 }, 'usar Hashcod Craft cobra US$3.00');
     assert.equal((await line(P.page, 'm-pdfcraft')).count, 1, 'usar PdfCraft (abrir y guardar un PDF) se cobró una sola vez');
     assert.equal((await raas(P.page)).totalUsd, 3.8, 'total del mes: 0.80 + 3.00');
+    // Jupyter MFA (US$20 por entrada) y el certificado PSOT (US$67) los cobra solo el servidor: el navegador no puede anotarlos.
+    for (const button of ['m-jupyter', 'psot-cert']) {
+      const r = await P.page.evaluate(b => fetch('/api/platform-raas', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify({ button: b }) }).then(r => r.status), button);
+      assert.equal(r, 400, button + ' no se puede anotar desde el navegador');
+    }
+    assert.equal((await raas(P.page)).totalUsd, 3.8, 'nada cambió');
 
     // 4) Sin Hashcod Pro (mes de prueba): PdfCraft abre igual; Hashcod Craft explica que viene con Pro.
     const F = await open(FREE_C);

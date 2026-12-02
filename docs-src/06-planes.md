@@ -20,12 +20,12 @@ Desde el 2 de diciembre de 2026, Hashcod Pro se paga **solo con RaaS (pago por u
 - Incluye acceso completo a la plataforma, IA y almacenamiento en la nube, **Hashcod Craft** (página 2 del paginador del Toolbook) y la **primera tokenización**. **PdfCraft** (página 1) está en todas las cuentas con la plataforma activa.
 - Los descuentos de socios (Railway, monday.com, ElevenLabs, Higgsfield, NordVPN) eran solo para los planes fijos y se retiraron con ellos. Los enlaces de esos socios siguen en la página de pago.
 
-Se contratan **aparte** (no entran en el total de RaaS; pídelos al asesor por WhatsApp):
+Con **precio propio en RaaS** (se suman a tu total del mes solo cuando ocurren):
 
-- **Certificado PSOT** (comprobante de registro): primer pago de US$50 a US$250; después, US$2 al mes para mantenerlo.
-- **Jupyter MFA** (JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio): US$378 al año.
+- **Certificado PSOT** (comprobante de registro): **US$67 por cada certificado emitido a tu cuenta**. Se cobra a tu cuenta en el momento en que se emite, aunque lo emita el administrador.
+- **Jupyter MFA** (JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio): **abierto a todas las cuentas**, **US$20 por entrada**. Una entrada dura 30 minutos desde la última carga: recargar o volver a abrirlo dentro de ese tiempo no cobra otra vez.
 
-Cuando el pago se confirma, el administrador los **activa en tu cuenta** y aparecen en todos tus dispositivos (Jupyter MFA junto al Manual; con el certificado PSOT podrás **solicitar constancias** desde «Mis constancias»). Hasta entonces no se muestran. Si una activación vence, la herramienta se oculta de nuevo. Con Hashcod Craft pasa lo mismo si Hashcod Pro vence: tus documentos guardados no se borran y vuelven al renovarlo.
+Para **solicitar constancias** desde «Mis constancias», el administrador activa el certificado PSOT en tu cuenta. Si Hashcod Pro vence, Hashcod Craft se oculta: tus documentos guardados no se borran y vuelven al renovarlo.
 
 ## Cómo pagar
 

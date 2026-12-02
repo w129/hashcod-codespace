@@ -668,6 +668,9 @@ function constanciaHandleApi($uri): bool {
             return true;
         }
         constanciaAssignOwner(constanciaDb(), $result['number'], $owner);
+        // RaaS (2026-12-02): each PSOT certificate issued to an account is US$67, charged to that account (not to the administrator).
+        require_once __DIR__ . '/platform-raas-lib.php';
+        try { raasChargeAccount($owner, 'psot-cert', 'Certificado PSOT ' . $result['number'] . ' emitido a tu cuenta'); } catch (Throwable $e) { error_log('[raas] psot: ' . get_class($e)); }
         // OpencriptG › Avisos: a los destinos que lo pidieron, después de responder. Sin datos personales (ni correo ni titular): número,
         // activo y enlace de verificación.
         require_once __DIR__ . '/hashcod-notify-lib.php';

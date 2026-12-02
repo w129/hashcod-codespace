@@ -60,9 +60,11 @@ function accountAddonsActive(): array {
 
 /**
  * Hashcod Craft comes with Hashcod Pro (owner decision, 2026-12-02): a paid Pro account has it without an assignment; other accounts
- * still need one. The free month and invited guests do not open it. Pure: keeps ACCOUNT_ADDONS order.
+ * still need one. The free month and invited guests do not open it. Jupyter MFA is open to every account (owner decision, 2026-12-02)
+ * and billed by RaaS per entry (US$20, raasChargeEntry), so it needs no assignment. Pure: keeps ACCOUNT_ADDONS order.
  */
 function accountAddonsWithPro(array $assigned, bool $pro): array {
+    $assigned[] = 'jupyter';
     if ($pro) $assigned[] = 'craft';
     return array_values(array_filter(array_keys(ACCOUNT_ADDONS), fn($key) => in_array($key, $assigned, true)));
 }

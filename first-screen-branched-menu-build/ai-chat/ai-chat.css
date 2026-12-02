@@ -2,7 +2,7 @@
    paleta zinc de la plataforma. --ai es el color característico de cada IA (de su logo); --ai-grad, su degradado si lo tiene. */
 .hai-backdrop{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:24px;background:rgba(250,250,250,.55);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:hai-fade .18s ease}
-.hai{--ai:#18181b;--ai-on:#fff;--ai-soft:color-mix(in srgb,var(--ai) 9%,#fff);--ai-line:color-mix(in srgb,var(--ai) 26%,#e4e4e7);
+.hai{color-scheme:light;--ai:#18181b;--ai-on:#fff;--ai-soft:color-mix(in srgb,var(--ai) 9%,#fff);--ai-line:color-mix(in srgb,var(--ai) 26%,#e4e4e7);
   display:flex;flex-direction:column;width:min(1040px,100%);height:min(800px,calc(100dvh - 48px));overflow:hidden;border:1px solid #e4e4e7;border-radius:18px;
   background:#fff;box-shadow:0 30px 80px -24px rgba(9,9,11,.4);color:#18181b;font:13.5px/1.55 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   animation:hai-in .22s cubic-bezier(.23,1,.32,1)}
@@ -177,33 +177,8 @@
   .hai-compose{padding:8px 10px 12px}
   .hai-compose-hint{display:none}
 }
-/* Oscuro (si el sistema lo pide) */
-@media (prefers-color-scheme:dark){
-  .hai-backdrop{background:rgba(9,9,11,.6)}
-  .hai{--ai-soft:color-mix(in srgb,var(--ai) 16%,#18181b);--ai-line:color-mix(in srgb,var(--ai) 40%,#27272a);border-color:#27272a;background:#0f0f11;color:#e4e4e7}
-  .hai-brand-logo,.hai-avatar,.hai-empty-logo{background:#fafafa}
-  .hai-brand-text small,.hai-empty p,.hai-key-lead,.hai-check{color:#a1a1aa}
-  .hai-icon{color:#a1a1aa}.hai-icon:hover{background:#1f1f23;color:#fafafa}
-  .hai-pill,.hai-chip,.hai-suggest button,.hai-btn,.hai-mini,.hai-sources-toggle,.hai-copy,.hai-step-icon{border-color:#27272a;background:#18181b;color:#e4e4e7}
-  .hai-pill:hover,.hai-btn:hover:not(:disabled),.hai-mini:hover:not(:disabled){background:#1f1f23}
-  .hai-md{color:#e4e4e7}
-  .hai-step{border-color:#27272a;background:#141416}
-  .hai-step.is-waiting{background:#0f0f11}
-  .hai-diff{border-color:#27272a;background:#0f0f11}
-  .hai-diff-line.is-add{background:rgba(22,163,74,.14)}.hai-diff-line.is-del{background:rgba(220,38,38,.14)}
-  .hai-approve p{color:#d4d4d8}
-  .hai-compose-box{background:rgba(255,255,255,.05)}
-  .hai-compose-box>textarea,.hai-compose-row{background:#141416;color:#e4e4e7}
-  .hai-compose-box>textarea{box-shadow:inset 0 1px 0 0 #27272a,inset 1px 0 0 0 #27272a,inset -1px 0 0 0 #27272a}
-  .hai-compose-row{box-shadow:inset 0 -1px 0 0 #27272a,inset 1px 0 0 0 #27272a,inset -1px 0 0 0 #27272a}
-  .hai-key{border-color:#27272a;background:#141416}
-  .hai-key-field{border-color:#3f3f46}.hai-key-field input{color:#fafafa}
-  .hai-error{border-color:#7f1d1d;background:#2a0f0f;color:#fca5a5}.hai-error small{color:#fca5a5}
-  .hai-reason{border-color:#27272a}
-  .hai-meter-track{stroke:#27272a}
-  .hai-meter-bar{background:repeating-linear-gradient(135deg,#1f1f23 0 4px,#18181b 4px 8px)}
-  .hai-send.is-stop{background:#fafafa;color:#0a0a0a}
-}
+/* Siempre claro, también con el sistema en oscuro (decisión del dueño, 2026-12-02): color-scheme deja claros la barra de
+   desplazamiento, la casilla y el cuadro de texto nativos. */
 @media (prefers-reduced-motion:reduce){
   .hai,.hai-backdrop,.hai-msg,.hai-step,.hai-send.is-stop{animation:none}
   .hai-step-icon.is-spin svg,.hai-typing i,.hai-md.is-streaming>:last-child::after{animation:none}

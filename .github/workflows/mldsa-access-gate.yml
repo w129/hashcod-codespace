@@ -48,8 +48,6 @@ on:
       - tests/e2e/test_code_access_manifest.php
       - hashcod-file-vault.php
       - Dockerfile
-      - components/react-bits-rotating-text.js
-      - components/react-bits-rotating-text.css
       - components/animate-ui-global-cursor.js
       - components/animate-ui-global-cursor.css
       - components/book-cursor-follow.svg
@@ -92,7 +90,6 @@ jobs:
           python3 -m py_compile scripts/mldsa87_access.py
           node --check components/mldsa-access-gate.js
           node --check tests/e2e/test_first_screen_only_browser_playwright.js
-          node --check components/react-bits-rotating-text.js
           node --check components/animate-ui-global-cursor.js
           node --check components/pqc-action-runtime.js
           node --check components/page-mascot-panda.js

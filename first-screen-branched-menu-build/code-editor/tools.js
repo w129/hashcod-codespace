@@ -72,23 +72,17 @@ function frontMatter(yaml) {
   if (!simple || !pairs.length) { const pre = el('pre', undefined, 'hce-md-frontmatter-raw'); pre.append(el('code', yaml)); return pre; }
   const table = el('table', undefined, 'hce-md-frontmatter'), head = el('tr'), body = el('tr');
   for (const [k, v] of pairs) { head.append(el('th', k)); body.append(el('td', v)); }
-  if (fmInfo?.icon && fmInfo.title) {
-    // Una celda más, vacía y sin borde, en la fila del título: de ahí toma su altura el icono, que se ancla al borde derecho de la
-    // vista previa (al final de esa fila, fuera de la tabla) y queda centrado con ella aunque el texto ocupe varias líneas.
-    const th = el('th', undefined, 'hce-md-fm-iconcell'), td = el('td', undefined, 'hce-md-fm-iconcell'), icon = el('span', undefined, 'hce-md-title-icon');
-    th.setAttribute('aria-hidden', 'true');
-    icon.dataset.icon = fmInfo.icon;
-    icon.title = 'Icono del título';
-    icon.dataset.size = String(fmInfo.size);
-    icon.append(titleIconSvg(document, fmInfo.icon, fmInfo.color, fmInfo.size));
-    td.append(icon); head.append(th); body.append(td);
-  }
   table.append(el('thead'), el('tbody'));
   table.tHead.append(head); table.tBodies[0].append(body);
   if (!(fmInfo?.icon && fmInfo.title)) return table;
-  const wrap = el('div', undefined, 'hce-md-fm');
+  // El icono va fuera de la tabla, en el borde derecho de la vista previa y nivelado con la tabla (centrado con ella de arriba a abajo).
+  const wrap = el('div', undefined, 'hce-md-fm'), icon = el('span', undefined, 'hce-md-title-icon');
   wrap.setAttribute('style', `--hce-ti-size:${fmInfo.size}px`);
-  wrap.append(table);
+  icon.dataset.icon = fmInfo.icon;
+  icon.dataset.size = String(fmInfo.size);
+  icon.title = 'Icono del título';
+  icon.append(titleIconSvg(document, fmInfo.icon, fmInfo.color, fmInfo.size));
+  wrap.append(table, icon);
   return wrap;
 }
 

@@ -121,6 +121,9 @@ const shots = process.env.EDITOR_SHOTS;
     assert.ok(line2.height >= 36, `la fila del título crece para el icono (${line2.height} px)`);
     assert.ok(big.y >= line2.y - 1 && big.y + big.height <= line2.y + line2.height + 1, 'el icono cabe en su fila');
     assert.ok(line2.x + line2.width - (big.x + big.width) < 16, 'sigue al final de la fila');
+    // El árbol del canal de números sigue a la altura del número «2», arriba de la fila (no baja al centro).
+    const [tb2, num2] = [await trigger.boundingBox(), await card.locator('.cm-lineNumbers .cm-gutterElement', { hasText: /^2$/ }).boundingBox()];
+    assert.ok(Math.abs((tb2.y + tb2.height / 2) - (num2.y + 11)) < 5, 'el botón a la altura del número');
     if (shots) await page.screenshot({ path: path.join(shots, 'titulo-icono-tamano.png'), clip: { x: (await trigger.boundingBox()).x - 60, y: line2.y - 60, width: 900, height: 480 } });
     await page.keyboard.press('Escape'); await picker.waitFor({ state: 'detached' });
     assert.match(await doc(), /\nicon: rocket\nicon-color: "#D44C47"\nicon-size: 30\n---\n/);
@@ -129,21 +132,31 @@ const shots = process.env.EDITOR_SHOTS;
     await card.locator('.hce-toolbar [data-tool="preview"]').click();
     const view = card.locator('.hce-md');
     await view.locator('table.hce-md-frontmatter').waitFor({ timeout: 15000 });
-    assert.deepEqual(await view.locator('table.hce-md-frontmatter th:not(.hce-md-fm-iconcell)').allTextContents(), ['Name', 'IUSK']);
-    // El icono va fuera de la tabla, al final de la fila del título (no dentro del texto de la celda).
-    const cell = view.locator('table.hce-md-frontmatter td').first(), vicon = view.locator('table.hce-md-frontmatter .hce-md-title-icon');
-    assert.equal(await cell.locator('.hce-md-title-icon').count(), 0, 'no dentro de la celda del título');
+    assert.deepEqual(await view.locator('table.hce-md-frontmatter th').allTextContents(), ['Name', 'IUSK']);
+    // El icono va fuera de la tabla, en el borde derecho de la vista previa y nivelado con la tabla (centrado con ella).
+    const cell = view.locator('table.hce-md-frontmatter td').first(), vicon = view.locator('.hce-md-fm > .hce-md-title-icon');
+    assert.equal(await view.locator('table.hce-md-frontmatter .hce-md-title-icon').count(), 0, 'no dentro de la tabla');
     assert.equal((await cell.textContent()).trim(), 'Execution of a new process');
     assert.equal(await vicon.getAttribute('data-icon'), 'rocket');
     assert.equal(await vicon.locator('path').first().getAttribute('stroke'), '#D44C47');
     assert.equal(await vicon.locator('svg').getAttribute('width'), '30', 'el mismo tamaño en la vista previa');
-    const [last, ib, row] = [await view.locator('table.hce-md-frontmatter tbody td:not(.hce-md-fm-iconcell)').last().boundingBox(), await vicon.boundingBox(), await view.locator('table.hce-md-frontmatter tbody tr').boundingBox()];
-    assert.ok(ib.x >= last.x + last.width + 4, 'a la derecha, fuera del recuadro de la tabla');
-    // Al final de la fila: pegado al borde derecho de la vista previa (no junto a la tabla).
-    const edge = await view.evaluate(v => { const r = v.getBoundingClientRect(), cs = getComputedStyle(v); return r.left + v.clientWidth - parseFloat(cs.paddingRight); });
-    assert.ok(Math.abs(edge - (ib.x + ib.width)) < 6, `al final de la fila, en el borde derecho (${Math.round(edge - ib.x - ib.width)} px)`);
-    assert.ok(Math.abs((ib.y + ib.height / 2) - (row.y + row.height / 2)) < 3, 'centrado con la fila del título');
-    assert.equal(await view.locator('td.hce-md-fm-iconcell').evaluate(td => getComputedStyle(td).borderTopStyle + '/' + getComputedStyle(td).backgroundColor), 'none/rgba(0, 0, 0, 0)', 'sin borde ni fondo');
+    const level = async () => {
+      const [tb, ib] = [await view.locator('table.hce-md-frontmatter').boundingBox(), await vicon.boundingBox()];
+      const edge = await view.evaluate(v => { const r = v.getBoundingClientRect(), cs = getComputedStyle(v); return r.left + v.clientWidth - parseFloat(cs.paddingRight); });
+      assert.ok(ib.x >= tb.x + tb.width + 4, 'a la derecha, fuera de la tabla');
+      assert.ok(Math.abs(edge - (ib.x + ib.width)) < 6, `en el borde derecho (${Math.round(edge - ib.x - ib.width)} px)`);
+      assert.ok(Math.abs((ib.y + ib.height / 2) - (tb.y + tb.height / 2)) < 2, 'nivelado con la tabla (mismo centro)');
+      assert.ok(ib.y >= tb.y - 0.5 && ib.y + ib.height <= tb.y + tb.height + 0.5, 'sin salirse por arriba ni por abajo de la tabla');
+    };
+    await level();
+    // También con el tamaño máximo (48 px): sigue nivelado con la tabla.
+    await card.locator('.hce-toolbar [data-tool="preview"]').click();
+    await trigger.click(); await picker.waitFor();
+    await picker.locator('.hce-ti-size input[type="range"]').fill('48');
+    await page.keyboard.press('Escape'); await picker.waitFor({ state: 'detached' });
+    await card.locator('.hce-toolbar [data-tool="preview"]').click();
+    await page.waitForFunction(() => document.querySelector('section.hce .hce-md .hce-md-fm > .hce-md-title-icon svg')?.getAttribute('width') === '48', null, { timeout: 15000 });
+    await level();
     if (shots) await card.screenshot({ path: path.join(shots, 'titulo-icono-vista.png') });
     await card.locator('.hce-toolbar [data-tool="preview"]').click();
 

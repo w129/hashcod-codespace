@@ -38,7 +38,7 @@ Cuando un Markdown empieza con una cabecera `---` … `---`, junto al número de
 africano. Al tocarlo se abre a su derecha una ventanita con unos 100 iconos lineales por grupos, un buscador en español y 10 colores
 (negro, el predeterminado) y el **tamaño** (de 14 a 48 px, con −/+ y deslizador, se ve al momento). El icono queda **al final de la fila
 del título**: en el editor, pegado al borde derecho de esa línea (la línea crece si el icono es grande); en la vista previa, fuera de la
-tabla de la cabecera, en el borde derecho, al final de esa fila y centrado con ella. También se abre
+tabla de la cabecera, en el borde derecho y nivelado con la tabla (centrado con ella de arriba a abajo, sin salirse). También se abre
 tocando el icono ya puesto, o desde la paleta (`Icono del título…`). Ctrl+Z lo deshace y «Quitar» lo borra.
 
 El título es la clave `title` de la cabecera o, si no hay, la primera. Se guarda en la propia cabecera, así el archivo sigue siendo

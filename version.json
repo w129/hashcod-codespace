@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.19.1",
+  "version": "200.19.2",
   "channel": "stable",
-  "publishedAt": "2026-12-02T15:41:16Z",
+  "publishedAt": "2026-12-02T16:34:04Z",
   "history": [
+    {
+      "version": "200.19.2",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T16:34:04Z",
+      "title": "Icono del título nivelado con la tabla",
+      "changes": [
+        "En la vista previa, el icono del título queda siempre nivelado con la tabla de la cabecera, también a tamaño grande.",
+        "En el editor, el botón del árbol se queda a la altura del número de línea aunque el icono haga crecer la fila."
+      ]
+    },
     {
       "version": "200.19.1",
       "channel": "stable",

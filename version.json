@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.19.2",
+  "version": "200.20.0",
   "channel": "stable",
-  "publishedAt": "2026-12-02T16:34:04Z",
+  "publishedAt": "2026-12-02T16:50:59Z",
   "history": [
+    {
+      "version": "200.20.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T16:50:59Z",
+      "title": "Órbita de IA en la página de comienzo",
+      "changes": [
+        "Entre el panel del menú y Hashcod Command aparece un círculo con los botones de las IA y sus logos originales: Claude, ChatGPT, Gemini, Mistral, DeepSeek, Grok, Meta AI, Perplexity, Qwen y Copilot.",
+        "Al pasar el ratón sale su nombre; todavía no abren nada: falta conectar a dónde lleva cada una."
+      ]
+    },
     {
       "version": "200.19.2",
       "channel": "stable",

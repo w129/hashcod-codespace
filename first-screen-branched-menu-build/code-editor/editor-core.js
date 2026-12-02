@@ -104,7 +104,10 @@ const theme = EditorView.theme({
   '.hce-ti-btn': { display: 'grid', placeItems: 'center', width: '18px', height: '18px', padding: '0', border: '0', borderRadius: '5px', background: 'none', color: 'var(--hce-gutter, #a1a1aa)', cursor: 'pointer' },
   '.hce-ti-btn:hover, .hce-ti-btn.is-set': { color: 'var(--hce-fg, #18181b)' },
   '.hce-ti-btn:hover': { backgroundColor: 'var(--hce-active, rgba(244,244,245,.9))' },
-  '.hce-title-icon': { display: 'inline-flex', verticalAlign: '-2px', marginLeft: '8px', color: 'var(--hce-fg, #18181b)', cursor: 'pointer', borderRadius: '4px' },
+  // Icono del título: al final de la fila (flota a la derecha), centrado con la línea; si es más grande, la línea crece.
+  // La fila del título reserva a la derecha el sitio del icono (así nunca se monta sobre el texto ni baja de línea).
+  '.cm-line.hce-title-line': { position: 'relative', minHeight: 'max(1.65em, calc(var(--hce-ti-size, 18px) + 8px))', paddingRight: 'calc(var(--hce-ti-size, 18px) + 24px)' },
+  '.hce-title-icon': { position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', display: 'flex', color: 'var(--hce-fg, #18181b)', cursor: 'pointer', borderRadius: '4px' },
   '.hce-title-icon:hover': { backgroundColor: 'var(--hce-active, rgba(244,244,245,.9))' },
   '.cm-foldGutter .cm-gutterElement': { padding: '0 4px', color: '#a1a1aa', cursor: 'pointer' },
   '.cm-foldPlaceholder': { backgroundColor: 'var(--hce-panel, #f4f4f5)', border: '1px solid var(--hce-line, #e4e4e7)', color: 'var(--hce-gutter, #71717a)', borderRadius: '4px', padding: '0 4px' },
@@ -272,7 +275,7 @@ export function mount(parent, opts) {
     markdown: (name, arg) => (mdKit ? mdKit.runMarkdown(view, name, arg) : false),
     setMdRules: rules => { mdRules = { ...rules }; },
     // Icono del título (cabecera «---»): ponerlo o quitarlo (id null), y el botón del canal de números para abrir la ventanita.
-    setTitleIcon: (id, color) => (mdKit ? mdKit.setTitleIcon(view, id, color) : false),
+    setTitleIcon: (id, color, size) => (mdKit ? mdKit.setTitleIcon(view, id, color, size) : false),
     titleIconAnchor: () => view.dom.querySelector('.hce-ti-btn') || view.dom.querySelector('.hce-title-icon'),
     focus: () => view.focus(),
     measure: () => view.requestMeasure(),

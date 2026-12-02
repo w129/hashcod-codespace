@@ -4,6 +4,7 @@
 //   Name: Execution of a new process      ← el título (la clave «title», o si no la primera)
 //   icon: rocket                          ← el icono
 //   icon-color: "#D44C47"                 ← su color (sin esta línea: negro, el predeterminado)
+//   icon-size: 28                         ← su tamaño en px, de 14 a 48 (sin esta línea: 18)
 //   ---
 // Iconos lineales de Hugeicons (MIT); el árbol africano es el que eligió el dueño para el botón (pulsoicon «african-tree»).
 // Lo usan el núcleo (marca en el canal de números, icono en el editor y en la vista previa) y la ventanita de iconos.
@@ -92,6 +93,8 @@ export const TITLE_ICON_COLORS = [
   { id: 'pink', name: 'Rosa', value: '#C14C8A' }, { id: 'red', name: 'Rojo', value: '#D44C47' },
 ];
 const COLOR_OK = /^#[0-9a-fA-F]{6}$/;
+export const TITLE_ICON_SIZE = { min: 14, max: 48, step: 2, default: 18 };
+const sizeOf = v => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= TITLE_ICON_SIZE.min && n <= TITLE_ICON_SIZE.max ? n : null; };
 
 /**
  * La cabecera «---» del principio del documento: sus líneas (1…n), sus entradas, el título y el icono. null si no hay cabecera cerrada.
@@ -109,16 +112,17 @@ export function readFrontMatter(doc) {
     if (m) entries.push({ line: i + 1, key: m[1], value: m[2].replace(/^(["'])(.*)\1$/, '$2') });
   }
   const find = key => entries.find(e => e.key.toLowerCase() === key);
-  const isIconKey = e => /^icon(-color)?$/i.test(e.key);
+  const isIconKey = e => /^icon(-color|-size)?$/i.test(e.key);
   const title = find('title') || entries.find(e => !isIconKey(e)) || null;
-  const iconEntry = find('icon'), colorEntry = find('icon-color');
+  const iconEntry = find('icon'), colorEntry = find('icon-color'), sizeEntry = find('icon-size');
   const icon = iconEntry && titleIcon(iconEntry.value) ? iconEntry.value : null;
   const color = colorEntry && COLOR_OK.test(colorEntry.value) ? colorEntry.value.toUpperCase() : null;
-  return { openLine: 1, closeLine: close + 1, entries, title, icon, color, iconLine: iconEntry?.line || null, colorLine: colorEntry?.line || null };
+  const size = (sizeEntry && sizeOf(sizeEntry.value)) || TITLE_ICON_SIZE.default;
+  return { openLine: 1, closeLine: close + 1, entries, title, icon, color, size, iconLine: iconEntry?.line || null, colorLine: colorEntry?.line || null, sizeLine: sizeEntry?.line || null };
 }
 
 /** Los cambios de texto que ponen (o quitan, con id null) el icono en la cabecera: [{fromLine, toLine, insert}] por líneas 1…n. */
-export function titleIconEdits(doc, id, color) {
+export function titleIconEdits(doc, id, color, size) {
   const fm = readFrontMatter(doc);
   if (!fm) return null;
   const col = color && COLOR_OK.test(color) ? color.toUpperCase() : null;
@@ -126,6 +130,8 @@ export function titleIconEdits(doc, id, color) {
   const set = (line, text) => (line ? edits.push({ line, text }) : text !== null && add.push(text));
   set(fm.iconLine, id ? `icon: ${id}` : null);
   set(fm.colorLine, id && col ? `icon-color: "${col}"` : null);
+  const px = sizeOf(size);
+  set(fm.sizeLine, id && px && px !== TITLE_ICON_SIZE.default ? `icon-size: ${px}` : null);
   return { edits, add, closeLine: fm.closeLine };
 }
 

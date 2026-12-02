@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.18.1",
+  "version": "200.19.0",
   "channel": "stable",
-  "publishedAt": "2026-12-02T13:50:12Z",
+  "publishedAt": "2026-12-02T15:14:42Z",
   "history": [
+    {
+      "version": "200.19.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T15:14:42Z",
+      "title": "Icono del título al final de la fila y con tamaño",
+      "changes": [
+        "En el editor, el icono del título va al final de su fila, pegado al borde derecho.",
+        "En la ventanita de iconos se ajusta su tamaño (de 14 a 48 px) con −/+ o el deslizador; se ve al momento en el editor y en la vista previa."
+      ]
+    },
     {
       "version": "200.18.1",
       "channel": "stable",

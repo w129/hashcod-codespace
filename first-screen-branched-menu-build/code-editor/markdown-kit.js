@@ -11,7 +11,7 @@ import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { syntaxTree, ensureSyntaxTree, syntaxHighlighting, HighlightStyle } from '@codemirror/language';
 import { EditorView, ViewPlugin, keymap, Decoration, WidgetType, GutterMarker, gutter } from '@codemirror/view';
 import { EditorSelection, Prec, StateField, RangeSet } from '@codemirror/state';
-import { readFrontMatter, titleIconEdits, titleIcon, titleIconSvg } from './title-icons.mjs';
+import { readFrontMatter, titleIconEdits, titleIcon, titleIconSvg, TITLE_ICON_SIZE } from './title-icons.mjs';
 import { isolateHistory } from '@codemirror/commands';
 import { Tag, tags as t } from '@lezer/highlight';
 import { slugger } from './md-slug';
@@ -393,17 +393,18 @@ const markdownKeymap = Prec.high(keymap.of([
   ...[0, 1, 2, 3, 4, 5, 6].map(n => ({ key: `Mod-Alt-${n}`, run: view => runMarkdown(view, 'heading', n), preventDefault: true })),
 ]));
 
-// ── Icono del título (cabecera «---»): botón en el canal de números, icono a la derecha del título ───────────────────────────────
+// ── Icono del título (cabecera «---»): botón en el canal de números, icono al final de la fila del título ────────────────────────
 class TitleIconWidget extends WidgetType {
-  constructor(id, color) { super(); this.id = id; this.color = color; }
-  eq(o) { return o.id === this.id && o.color === this.color; }
+  constructor(id, color, size) { super(); this.id = id; this.color = color; this.size = size; }
+  eq(o) { return o.id === this.id && o.color === this.color && o.size === this.size; }
   toDOM(view) {
     const s = view.dom.ownerDocument.createElement('span');
     s.className = 'hce-title-icon';
     s.title = `Icono del título: ${titleIcon(this.id)?.name || this.id} (tócalo para cambiarlo)`;
     s.dataset.icon = this.id;
     if (this.color) s.dataset.color = this.color;
-    s.append(titleIconSvg(view.dom.ownerDocument, this.id, this.color, 15));
+    s.dataset.size = String(this.size);
+    s.append(titleIconSvg(view.dom.ownerDocument, this.id, this.color, this.size));
     return s;
   }
   ignoreEvent() { return false; }
@@ -416,7 +417,12 @@ const titleIconField = StateField.define({
 function titleIconDeco(state) {
   const fm = readFrontMatter(state.sliceDoc(0, Math.min(state.doc.length, 20000)));
   if (!fm?.icon || !fm.title) return Decoration.none;
-  return Decoration.set([Decoration.widget({ widget: new TitleIconWidget(fm.icon, fm.color), side: 1 }).range(state.doc.line(fm.title.line).to)]);
+  // Al final de la fila (flota a la derecha de la línea del título); la línea crece si el icono es más alto que ella.
+  const line = state.doc.line(fm.title.line);
+  return Decoration.set([
+    Decoration.line({ class: 'hce-title-line', attributes: { style: `--hce-ti-size:${fm.size}px` } }).range(line.from),
+    Decoration.widget({ widget: new TitleIconWidget(fm.icon, fm.color, fm.size), side: 1 }).range(line.to),
+  ], true);
 }
 class TitleIconTrigger extends GutterMarker {
   constructor(set) { super(); this.set = set; }
@@ -447,8 +453,8 @@ const titleIconClicks = onOpen => EditorView.domEventHandlers({
   mousedown(e) { const s = e.target.closest?.('.hce-title-icon'); if (!s) return false; e.preventDefault(); onOpen?.(s); return true; },
 });
 /** Pone (o quita, con id null) el icono del título en la cabecera; Ctrl+Z lo deshace. false si no hay cabecera «---». */
-export function setTitleIcon(view, id, color) {
-  const plan = titleIconEdits(view.state.doc.toString(), id, color);
+export function setTitleIcon(view, id, color, size) {
+  const plan = titleIconEdits(view.state.doc.toString(), id, color, size);
   if (!plan) return false;
   const { doc } = view.state, changes = [];
   for (const { line, text } of plan.edits) {

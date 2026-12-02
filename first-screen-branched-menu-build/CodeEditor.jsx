@@ -32,7 +32,7 @@ import FolderSyncButton from './code-editor/FolderSyncButton';
 import TitleIconPicker from './code-editor/TitleIconPicker';
 import { readFrontMatter, titleIcon, AFRICAN_TREE } from './code-editor/title-icons.mjs';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-titleicon2';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-titleicon3';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -927,8 +927,8 @@ export default function CodeEditor() {
       const fm = readFrontMatter(file.doc);
       if (!fm?.title) return null;
       const done = refocus => { setTitleIconAt(null); if (refocus) setTimeout(() => editor.current?.focus(), 0); };
-      return <TitleIconPicker anchorEl={titleIconAt} current={{ icon: fm.icon, color: fm.color }} dark={prefs.dark} onClose={done}
-        onPick={(id, color, close) => { editor.current?.setTitleIcon(id, color); if (close) { done(true); setToast({ text: `Icono «${titleIcon(id)?.name || id}» a la derecha del título.` }); } }}
+      return <TitleIconPicker anchorEl={titleIconAt} current={{ icon: fm.icon, color: fm.color, size: fm.size }} dark={prefs.dark} onClose={done}
+        onPick={(id, color, size, close) => { editor.current?.setTitleIcon(id, color, size); if (close) { done(true); setToast({ text: `Icono «${titleIcon(id)?.name || id}» al final de la fila del título.` }); } }}
         onRemove={() => { editor.current?.setTitleIcon(null, null); done(true); setToast({ text: 'Se quitó el icono del título.' }); }} />;
     })()}
     {createOpen && <CreateMenu anchor={expanded ? createBtnWide : createBtn} items={createItems} dark={prefs.dark} onClose={closeCreate} />}

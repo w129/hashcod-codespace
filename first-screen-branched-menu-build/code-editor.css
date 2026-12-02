@@ -620,6 +620,6 @@
 .hce-create.is-dark .hce-ti-foot { border-color: #1f1f23; color: #8b949e; }
 .hce-create.is-dark .hce-ti-foot code { background: #1f1f23; }
 /* En la vista previa: el icono a la derecha del título de la cabecera. */
-.hce-md td.hce-md-has-icon { white-space: normal; }
-.hce-md .hce-md-title-icon { display: inline-flex; margin-left: 8px; vertical-align: -3px; color: var(--hce-fg); }
+.hce-md .hce-md-frontmatter th.hce-md-fm-iconcell, .hce-md .hce-md-frontmatter td.hce-md-fm-iconcell { padding: 0 0 0 10px; border: 0; background: none; vertical-align: middle; }
+.hce-md .hce-md-title-icon { display: inline-flex; color: var(--hce-fg); }
 @media (prefers-reduced-motion: reduce) { .hce-create.is-side { animation: none; } .hce-ti-swatch, .hce-ti-cell { transition: none; } }

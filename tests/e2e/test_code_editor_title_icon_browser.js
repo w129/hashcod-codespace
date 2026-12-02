@@ -110,11 +110,17 @@ const shots = process.env.EDITOR_SHOTS;
     await card.locator('.hce-toolbar [data-tool="preview"]').click();
     const view = card.locator('.hce-md');
     await view.locator('table.hce-md-frontmatter').waitFor({ timeout: 15000 });
-    assert.deepEqual(await view.locator('table.hce-md-frontmatter th').allTextContents(), ['Name', 'IUSK']);
-    const cell = view.locator('table.hce-md-frontmatter td').first();
-    assert.equal(await cell.locator('.hce-md-title-icon').getAttribute('data-icon'), 'rocket');
-    assert.equal(await cell.locator('.hce-md-title-icon path').first().getAttribute('stroke'), '#D44C47');
+    assert.deepEqual(await view.locator('table.hce-md-frontmatter th:not(.hce-md-fm-iconcell)').allTextContents(), ['Name', 'IUSK']);
+    // El icono va fuera de la tabla, al final de la fila del título (no dentro del texto de la celda).
+    const cell = view.locator('table.hce-md-frontmatter td').first(), vicon = view.locator('table.hce-md-frontmatter .hce-md-title-icon');
+    assert.equal(await cell.locator('.hce-md-title-icon').count(), 0, 'no dentro de la celda del título');
     assert.equal((await cell.textContent()).trim(), 'Execution of a new process');
+    assert.equal(await vicon.getAttribute('data-icon'), 'rocket');
+    assert.equal(await vicon.locator('path').first().getAttribute('stroke'), '#D44C47');
+    const [last, ib, row] = [await view.locator('table.hce-md-frontmatter tbody td:not(.hce-md-fm-iconcell)').last().boundingBox(), await vicon.boundingBox(), await view.locator('table.hce-md-frontmatter tbody tr').boundingBox()];
+    assert.ok(ib.x >= last.x + last.width + 4, 'a la derecha, fuera del recuadro de la tabla');
+    assert.ok(Math.abs((ib.y + ib.height / 2) - (row.y + row.height / 2)) < 3, 'centrado con la fila del título');
+    assert.equal(await view.locator('td.hce-md-fm-iconcell').evaluate(td => getComputedStyle(td).borderTopStyle + '/' + getComputedStyle(td).backgroundColor), 'none/rgba(0, 0, 0, 0)', 'sin borde ni fondo');
     if (shots) await card.screenshot({ path: path.join(shots, 'titulo-icono-vista.png') });
     await card.locator('.hce-toolbar [data-tool="preview"]').click();
 

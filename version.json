@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.18.0",
+  "version": "200.18.1",
   "channel": "stable",
-  "publishedAt": "2026-12-02T12:25:56Z",
+  "publishedAt": "2026-12-02T13:50:12Z",
   "history": [
+    {
+      "version": "200.18.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T13:50:12Z",
+      "title": "Icono del título fuera de la tabla",
+      "changes": [
+        "En la vista previa, el icono del título va fuera de la tabla de la cabecera, al final de la fila del título, y ya no dentro del texto."
+      ]
+    },
     {
       "version": "200.18.0",
       "channel": "stable",

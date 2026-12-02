@@ -56,7 +56,7 @@ async function parser() {
 
 /** La cabecera YAML como tabla (clave arriba, valor abajo, como GitHub); si no es «clave: valor» simple, como bloque de código. */
 function frontMatter(yaml) {
-  // El icono del título («icon» / «icon-color») no es una columna: va a la derecha del título, como en el editor.
+  // El icono del título («icon» / «icon-color») no es una columna de datos: va fuera de la tabla, al final de la fila del título.
   const fmInfo = readFrontMatter(`---\n${yaml}\n---`);
   const pairs = [];
   let simple = true;
@@ -71,16 +71,15 @@ function frontMatter(yaml) {
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
   if (!simple || !pairs.length) { const pre = el('pre', undefined, 'hce-md-frontmatter-raw'); pre.append(el('code', yaml)); return pre; }
   const table = el('table', undefined, 'hce-md-frontmatter'), head = el('tr'), body = el('tr');
-  for (const [k, v] of pairs) {
-    head.append(el('th', k));
-    const td = el('td', v);
-    if (fmInfo?.icon && fmInfo.title?.key === k) {
-      const icon = el('span', undefined, 'hce-md-title-icon');
-      icon.dataset.icon = fmInfo.icon;
-      icon.append(titleIconSvg(document, fmInfo.icon, fmInfo.color, 16));
-      td.classList.add('hce-md-has-icon'); td.append(icon);
-    }
-    body.append(td);
+  for (const [k, v] of pairs) { head.append(el('th', k)); body.append(el('td', v)); }
+  if (fmInfo?.icon && fmInfo.title) {
+    // Una celda más, sin borde ni fondo: el icono queda fuera del recuadro, al final de la fila y centrado con ella.
+    const th = el('th', undefined, 'hce-md-fm-iconcell'), td = el('td', undefined, 'hce-md-fm-iconcell'), icon = el('span', undefined, 'hce-md-title-icon');
+    th.setAttribute('aria-hidden', 'true');
+    icon.dataset.icon = fmInfo.icon;
+    icon.title = 'Icono del título';
+    icon.append(titleIconSvg(document, fmInfo.icon, fmInfo.color, 18));
+    td.append(icon); head.append(th); body.append(td);
   }
   table.append(el('thead'), el('tbody'));
   table.tHead.append(head); table.tBodies[0].append(body);

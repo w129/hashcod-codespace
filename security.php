@@ -99,6 +99,8 @@ function securityCspProviderOrigins(): array {
 function securityCspConnectSources(): string {
     $sources = ["'self'", 'https://challenges.cloudflare.com', 'https://cdn.jsdelivr.net', 'https://api.github.com', 'https://celestrak.org', 'https://earthquake.usgs.gov', 'https://api.wheretheiss.at', 'https://nominatim.openstreetmap.org', 'https://api.spacexdata.com', 'https://tiles.openfreemap.org'];   // OpenFreeMap: the Ubicación map (style, vector tiles, glyphs, sprites)
     $providers = securityCspProviderOrigins();
+    // HFM VirtualBox: only the approved local agent's fixed HTTP port range; no wildcard.
+    for ($port = 47615; $port <= 47624; $port++) $sources[] = 'http://127.0.0.1:' . $port;
     $sources[] = 'wss://hashcod-skill-chat-production.up.railway.app';
     $sources = array_merge($sources, $providers);
     if ($providers !== []) $sources[] = 'wss://' . substr($providers[0], 8);

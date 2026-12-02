@@ -2,6 +2,7 @@ import { renderTraceBlocks } from './trace-render';
 import { decorateCodeBlocks } from './code-language-headers';
 import { decorateRepoCards } from './repo-card.mjs';
 import { decorateDiagrams } from './hfm-diagram.mjs';
+import { decorateVirtualBox } from './virtualbox-markdown.mjs';
 // Herramientas del editor que viven en el núcleo diferido (components/code-editor/): formatear con Prettier (MIT), vista previa de
 // Markdown con marked (MIT) saneada con DOMPurify (Apache-2.0/MPL-2.0) y ejecutar JavaScript en un worker aparte, con su consola.
 
@@ -125,6 +126,7 @@ export async function renderMarkdown(md, {readOnly=false} = {}) {
     s.replaceWith(cb);
   });
   renderTraceBlocks(box, md2, (html, options) => DOMPurify.sanitize(html, options), {readOnly});
+  decorateVirtualBox(box,{readOnly});
   decorateCodeBlocks(box);
   // Trusted selectors are generated only after sanitization.
   box.querySelectorAll('[data-hfm-diagram-source],[data-hfm-diagram-action],[data-hfm-node]').forEach(n=>{for(const a of ['data-hfm-diagram-source','data-hfm-diagram-action','data-hfm-node'])n.removeAttribute(a);});

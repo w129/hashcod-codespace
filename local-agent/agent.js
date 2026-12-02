@@ -23,13 +23,13 @@ if (logFile) {
 }
 if (!/^https:\/\/[a-z0-9.-]+$/i.test(origin) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin)) { console.error('--origin must be an https origin (or loopback for development)'); process.exit(2); }
 
-async function approve(requestOrigin) {
+async function approve(requestOrigin, scope='terminal') {
   if (!process.stdin.isTTY) return false;                       // nobody to ask: deny
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   const ask = (q) => new Promise((r) => rl.question(q, r));
   // An empty line is not an answer: on Windows the Enter that pasted the install command can still be waiting in the console,
   // and it used to count as «no» (then 30 s of «recently denied»). Ask again until the user types an answer.
-  let answer = (await ask(`\n¿Permitir que ${requestOrigin} abra una terminal en ESTE equipo (con tus permisos de usuario)? [s/N] `)).trim();
+  let answer = (await ask(`\n¿Permitir que ${requestOrigin} ${scope==='virtualbox'?'controle VirtualBox y capture sus pantallas':'abra una terminal'} en ESTE equipo (con tus permisos de usuario)? [s/N] `)).trim();
   while (answer === '') answer = (await ask('Escribe s (sí) o n (no) y pulsa Intro: ')).trim();
   rl.close();
   return /^(s|si|sí|y|yes)$/i.test(answer);

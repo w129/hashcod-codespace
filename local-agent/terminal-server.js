@@ -14,6 +14,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const { spawn, spawnSync } = require('node:child_process');
 const { WebSocketServer } = require('ws');
+const {makeVirtualBox}=require('./virtualbox');
 
 const DEFAULT_PORT = 47615;
 const SECRET_ENV = /(TOKEN|SECRET|PASSWORD|PASSWD|API_?KEY|PRIVATE|CREDENTIAL|COOKIE|SESSION)/i;
@@ -72,6 +73,7 @@ function createLocalTerminalServer(opts) {
     shellArgs: process.platform === 'win32' ? ['-NoLogo'] : [], cwd: process.cwd(), maxSessions: 3, tokenTtlMs: 8 * 3600e3, authTimeoutMs: 5000,
     idleTimeoutMs: 30 * 60e3, allowPersist: true, detachedTtlMs: 12 * 3600e3, maxDetached: 3, replayBytes: 262144, maxMessageBytes: 65536, maxMessagesPerSecond: 200, denyCooldownMs: 30000, usePty: true, log: () => {},
   }, opts);
+  const virtualbox=makeVirtualBox();
   const origins = new Set(o.allowedOrigins);
   const tokens = new Map();          // token -> { origin, exp }
   const live = new Map();            // session id -> Session (attached to a socket, or detached and still running)
@@ -110,21 +112,30 @@ function createLocalTerminalServer(opts) {
     if (req.method === 'OPTIONS') { res.writeHead(allowed ? 204 : 403); return res.end(); }
     if (!allowed) return json(res, 403, { ok: false, error: 'origin_not_allowed' });
     const path = (req.url || '').split('?')[0];
-    if (req.method === 'GET' && path === '/hashcod-agent/hello') return json(res, 200, { ok: true, name: 'hashcod-local-agent', version: 1, pairing: true });
+    if (req.method === 'GET' && path === '/hashcod-agent/hello') return json(res, 200, { ok: true, name: 'hashcod-local-agent', version: 1, pairing: true, virtualbox: true });
     if (req.method === 'POST' && path === '/hashcod-agent/pair') {
       if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return json(res, 415, { ok: false, error: 'json_required' });
-      try { await readBody(req, 1024); } catch { return json(res, 413, { ok: false, error: 'too_large' }); }
+      let scope;
+      try { const body=JSON.parse(await readBody(req,1024));scope=body.scope??'terminal';if(!['terminal','virtualbox'].includes(scope))return json(res,400,{error:'invalid_scope'}); } catch { return json(res,400,{error:'invalid_request'}); }
       if (Date.now() < deniedUntil) return json(res, 429, { ok: false, error: 'recently_denied' });
       if (approving) return json(res, 429, { ok: false, error: 'approval_pending' });
       approving = true;
       let yes = false;
-      try { yes = (await o.approve(req.headers.origin)) === true; } catch { yes = false; } finally { approving = false; }
+      try { yes = (await o.approve(req.headers.origin,scope)) === true; } catch { yes = false; } finally { approving = false; }
       if (!yes) { deniedUntil = Date.now() + o.denyCooldownMs; return json(res, 403, { ok: false, error: 'denied_by_user' }); }
       const token = crypto.randomBytes(32).toString('hex');
       const exp = Date.now() + o.tokenTtlMs;
-      tokens.set(token, { origin: req.headers.origin, exp });
+      for(const [key,value] of tokens)if(value.exp<Date.now())tokens.delete(key);
+      tokens.set(token, { origin: req.headers.origin, exp, scope });
       o.log('paired ' + req.headers.origin);
       return json(res, 200, { ok: true, token, expiresAt: exp });
+    }
+    if(req.method==='POST'&&path==='/hashcod-agent/virtualbox'){
+      if(!/^application\/json\b/i.test(req.headers['content-type']||''))return json(res,415,{error:'json_required'});
+      try{const body=JSON.parse(await readBody(req,2048));const t=typeof body.token==='string'?tokens.get(body.token):null;
+        if(!t||t.exp<Date.now()||t.origin!==req.headers.origin||t.scope!=='virtualbox')return json(res,403,{error:'unauthorized'});
+        const result=await virtualbox(body);return json(res,200,{ok:true,...result});
+      }catch{return json(res,400,{error:'virtualbox_operation_failed'});}
     }
     return json(res, 404, { ok: false, error: 'not_found' });
   });
@@ -191,7 +202,7 @@ function createLocalTerminalServer(opts) {
       try { m = JSON.parse(raw.toString('utf8')); } catch { return ws.close(1007, 'bad_json'); }
       if (!authed) {
         const t = m && m.type === 'auth' && typeof m.token === 'string' ? tokens.get(m.token) : null;
-        if (!t || t.exp < Date.now() || t.origin !== origin) return ws.close(4401, 'unauthorized');
+        if (!t || t.exp < Date.now() || t.origin !== origin || t.scope !== 'terminal') return ws.close(4401, 'unauthorized');
         if (m.list === true) { send({ type: 'sessions', sessions: listFor(origin) }); return ws.close(1000, 'list'); }
         const cols = Number.isInteger(m.cols) && m.cols >= 10 && m.cols <= 500 ? m.cols : 80;
         const rows = Number.isInteger(m.rows) && m.rows >= 2 && m.rows <= 200 ? m.rows : 24;

@@ -23,6 +23,7 @@ import MarkdownJSONIcon from './MarkdownJSONIcon';
 import MarkdownGitHubIcon from './MarkdownGitHubIcon';
 import MarkdownQrButton from './MarkdownQrButton';
 import MarkdownGraphifyIcon from './MarkdownGraphifyIcon';
+import MarkdownVirtualBoxIcon from './MarkdownVirtualBoxIcon';
 import { TraceIcon } from './MarkdownTracePicker';
 
 const Icon = ({ icon, size = 15 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
@@ -139,6 +140,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTr
     {btn('repo-card', <MarkdownGitHubIcon />, 'Insertar repositorio de GitHub')}
     <MarkdownQrButton key={qrFileId} dark={dark} onSnapshot={onQrSnapshot}/>
     {btn('diagram-block', <MarkdownGraphifyIcon />, 'Insertar diagrama Graphify')}
+    {btn('virtualbox-block', <MarkdownVirtualBoxIcon />, 'Insertar VirtualBox')}
     <span className="hce-toolbar-spacer" />
 
     {open === 'heading' && <Popover anchor={refs.heading} onClose={close} dark={dark} label="Estilo del texto" width={232}>

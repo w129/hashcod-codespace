@@ -84,6 +84,8 @@ async function main() {
       window.setInterval = (callback, ms, ...args) => { if (ms === 300000) window.fixtureRenewMagpie = callback; return interval(callback, ms, ...args); };
     });
     await page.goto(`http://127.0.0.1:${server.address().port}`);
+    // Magpie is page 4 of the tool pager since 2026-12-02 (1 PdfCraft, 2 Hashcod Craft).
+    await page.getByRole('navigation', { name: 'Páginas de herramientas' }).getByRole('button', { name: 'Página 4', exact: true }).click();
     const trigger = page.locator('#d5MagpieTrigger');
     assert.equal(await trigger.isDisabled(), false);
     assert.equal(await trigger.locator('svg').getAttribute('viewBox'), '0 0 44 44');

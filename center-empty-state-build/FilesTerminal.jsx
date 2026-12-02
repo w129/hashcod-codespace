@@ -27,7 +27,8 @@ export default function FilesTerminal() {
     try {
       const { status, data } = await call('GET');
       if (status === 401 || status === 403) return setState({ status: 'hidden' });
-      if (!data.ok) throw new Error(data.error);
+      // A reply without the package details is treated as unavailable: a malformed answer must not take the whole screen down.
+      if (!data.ok || typeof data.package?.name !== 'string') throw new Error(data.error);
       setState({ status: 'ready', ...data });
     } catch { setState(current => current.status === 'ready' ? current : { status: 'error' }); }
   }, []);

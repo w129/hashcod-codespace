@@ -28,6 +28,17 @@ lector y editor de PDF en Rust, integrado tal cual. Sirve para organizar, combin
 - **Seguridad:** la ruta tiene su propia CSP (`/pdfcraft/`: `wasm-unsafe-eval`, worker del mismo origen, sin red externa) y caché de
   un día.
 
+## PdfCraft en el Toolbook (página 1 del paginador)
+
+Desde el 2 de diciembre de 2026, la página 1 del paginador del Toolbook abre PdfCraft dentro de la plataforma, para toda
+cuenta con la plataforma activa (Pro o mes de prueba). La página 2 abre Hashcod Craft, que viene incluido con Hashcod Pro.
+
+- `pdfcraft-app.php` sirve `/apps/pdfcraft/` desde `apps/pdfcraft` (el Dockerfile lo copia de `opencriptg-web/web/pdfcraft` y
+  descomprime el `.wasm.gz`) detrás de `platformPeriodGuard`: sin sesión responde 403 y, si faltan los archivos, 503.
+- La ventana (`center-empty-state-build/PdfcraftTool.jsx`) es un iframe con sandbox. **Ctrl+O** abre un PDF del equipo
+  y **Ctrl+S** lo descarga; los botones del lienzo hacen lo mismo con el ratón.
+- Prueba: `node tests/e2e/test_pager_craft_tools_browser.js` abre un PDF real, lo guarda y comprueba la descarga.
+
 ## Probado en local
 
 PdfCraft arranca dentro de OpencriptG por la cadena completa (Caddy, puerta, OpencriptG en modo web). Abre un PDF del laboratorio,

@@ -54,7 +54,17 @@ function accountAddonsActive(): array {
     if (accountAddonsOpen()) return array_keys(ACCOUNT_ADDONS);
     $session = hashcodAuthSession();
     if ($session === null || ($session['guestUntil'] ?? 0) > 0) return [];   // an invited guest never borrows the owner's paid tools
-    return array_keys(accountAddonsLookup((string)$session['uid']));
+    require_once __DIR__ . '/platform-period-lib.php';
+    return accountAddonsWithPro(array_keys(accountAddonsLookup((string)$session['uid'])), platformProActive());
+}
+
+/**
+ * Hashcod Craft comes with Hashcod Pro (owner decision, 2026-12-02): a paid Pro account has it without an assignment; other accounts
+ * still need one. The free month and invited guests do not open it. Pure: keeps ACCOUNT_ADDONS order.
+ */
+function accountAddonsWithPro(array $assigned, bool $pro): array {
+    if ($pro) $assigned[] = 'craft';
+    return array_values(array_filter(array_keys(ACCOUNT_ADDONS), fn($key) => in_array($key, $assigned, true)));
 }
 
 function accountAddonActive(string $key): bool { return in_array($key, accountAddonsActive(), true); }

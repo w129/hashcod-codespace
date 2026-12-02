@@ -3,3 +3,5 @@
 .hwc-frame-note{color:#3f3f3a;font:14px system-ui,sans-serif;margin:0;padding:24px;text-align:center}
 .hwc-frame-close{position:absolute;top:6px;right:10px;z-index:2;width:26px;height:26px;border-radius:6px;border:1px solid #d4d4cf;background:#fff;color:#000;font:18px/1 system-ui,sans-serif;cursor:pointer;padding:0}
 .hwc-frame-close:hover{background:#f0f0ec}
+/* While a full-screen editor (Hashcod Craft, PdfCraft) is open, the floating «Control IA» pill would sit on top of the app (Ctrl+Alt+P still works). */
+body:has(.hwc-frame-shell) .hwm-status{display:none}

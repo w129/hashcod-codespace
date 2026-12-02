@@ -34,7 +34,7 @@ import { registerEditor } from './ai-chat/editor-bridge';
 import { recordSkillsEditorUse } from './lib/platform-raas';
 import { readFrontMatter, titleIcon, AFRICAN_TREE } from './code-editor/title-icons.mjs';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-skills1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-raas1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;

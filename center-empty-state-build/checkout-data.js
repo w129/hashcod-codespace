@@ -34,7 +34,8 @@ export const SEPARATE_EXTRAS = [
 // que cuesta servirla: platform-raas-lib.php, raasCatalog), contado en el servidor solo cuando el clic abre la herramienta de
 // verdad. Aquí solo se muestra lo que dice el servidor (item.price); RAAS_RATE queda para resúmenes antiguos sin precio por línea.
 export const RAAS_RATE = 0.67;
-export const RAAS_RANGE = Object.freeze({ min: 0.15, max: 3.00 });   // max: Hashcod Craft (2026-12-02)
+// max: the dearest tool per use (Hashcod Craft); upTo: the range shown under the price, «US$0.15–100.00 por herramienta» (owner, 2026-12-02)
+export const RAAS_RANGE = Object.freeze({ min: 0.15, max: 3.00, upTo: 100 });
 const linePrice = (item, raas) => Number.isFinite(item.price) ? item.price : raas.rate;
 
 // Black Friday: −50 % en Hashcod Pro (RaaS) desde ya hasta el final del Cyber Monday, lunes 30 de noviembre

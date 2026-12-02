@@ -414,7 +414,7 @@ function mountBranchedMenu() {
   node.dataset.reactMounted = 'true';
   window.HashcodFirstScreenBranchedMenu = Object.freeze({
     mounted: true,
-    version: '20261202-titleicon4'
+    version: '20261202-titleicon5'
   });
   return true;
 }

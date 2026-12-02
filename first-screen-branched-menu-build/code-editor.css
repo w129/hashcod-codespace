@@ -620,11 +620,10 @@
 .hce-create.is-dark .hce-ti-foot { border-color: #1f1f23; color: #8b949e; }
 .hce-create.is-dark .hce-ti-foot code { background: #1f1f23; }
 /* En la vista previa: el icono a la derecha del título de la cabecera. */
-.hce-md .hce-md-fm { position: relative; margin-bottom: 1.2em; padding-right: calc(var(--hce-ti-size, 18px) + 16px); }
+.hce-md .hce-md-fm { position: relative; min-height: var(--hce-ti-size, 18px); margin-bottom: 1.2em; padding-right: calc(var(--hce-ti-size, 18px) + 16px); }
 .hce-md .hce-md-fm > .hce-md-frontmatter { margin-bottom: 0; }
-.hce-md .hce-md-frontmatter th.hce-md-fm-iconcell, .hce-md .hce-md-frontmatter td.hce-md-fm-iconcell { width: 0; padding: 0; border: 0; background: none; vertical-align: middle; }
-/* Al final de la fila del título: borde derecho de la vista previa; arriba/abajo, su sitio en la fila (centrado con ella). */
-.hce-md .hce-md-title-icon { position: absolute; right: 2px; display: flex; color: var(--hce-fg); transform: translateY(-50%); }
+/* En el borde derecho de la vista previa y nivelado con la tabla: el bloque mide lo que la tabla y el icono se centra en él. */
+.hce-md .hce-md-title-icon { position: absolute; top: 50%; right: 2px; display: flex; color: var(--hce-fg); transform: translateY(-50%); }
 @media (prefers-reduced-motion: reduce) { .hce-create.is-side { animation: none; } .hce-ti-swatch, .hce-ti-cell { transition: none; } }
 /* Tamaño del icono del título: −/+ y deslizador (14–48 px), con la muestra del icono a su tamaño real. */
 .hce-ti-size { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 10px 12px 0; }

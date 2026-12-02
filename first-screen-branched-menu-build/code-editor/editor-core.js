@@ -100,7 +100,8 @@ const theme = EditorView.theme({
   '.cm-cursor': { borderLeftColor: 'var(--hce-cursor, #0a0a0a)', borderLeftWidth: '1.5px' },
   '.cm-matchingBracket': { backgroundColor: 'rgba(34,197,94,.18)', outline: '1px solid rgba(34,197,94,.4)' },
   '.cm-selectionMatch': { backgroundColor: 'rgba(250,204,21,.25)' },
-  '.hce-ti-gutter .cm-gutterElement': { display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 1px' },
+  // Arriba, a la altura del número de línea (si la fila crece por un icono grande, el botón no baja al centro).
+  '.hce-ti-gutter .cm-gutterElement': { display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: 'calc((1.65em - 18px) / 2) 1px 0' },
   '.hce-ti-btn': { display: 'grid', placeItems: 'center', width: '18px', height: '18px', padding: '0', border: '0', borderRadius: '5px', background: 'none', color: 'var(--hce-gutter, #a1a1aa)', cursor: 'pointer' },
   '.hce-ti-btn:hover, .hce-ti-btn.is-set': { color: 'var(--hce-fg, #18181b)' },
   '.hce-ti-btn:hover': { backgroundColor: 'var(--hce-active, rgba(244,244,245,.9))' },

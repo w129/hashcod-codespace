@@ -399,3 +399,11 @@ THE SOFTWARE.
 
 ## Document token counter
 - **gpt-tokenizer** 3.4.0 (MIT; Bazyli Brzoska), https://github.com/niieani/gpt-tokenizer — local BPE document token count using `o200k_base`; bundled as a lazy-loaded editor chunk. See package LICENSE for terms.
+
+## LobeHub Icons (órbita de IA de la página de comienzo)
+
+- Source: https://github.com/lobehub/lobe-icons, npm `@lobehub/icons-static-svg` 1.107.0. License: MIT, Copyright (c) LobeHub.
+- Ten SVG files copied unmodified into `components/ai-orbit/` (claude, chatgpt←openai, gemini, mistral, deepseek, grok, meta, perplexity,
+  qwen, copilot) and shown by `components/ai-orbit.js`. Checked to contain only drawing (no scripts, handlers or external links).
+- The logos themselves are trademarks of their owners (Anthropic, OpenAI, Google, Mistral AI, DeepSeek, xAI, Meta, Perplexity AI,
+  Alibaba Cloud, Microsoft); they are used only to identify each service.

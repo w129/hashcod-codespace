@@ -139,6 +139,9 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await vicon.locator('svg').getAttribute('width'), '30', 'el mismo tamaño en la vista previa');
     const [last, ib, row] = [await view.locator('table.hce-md-frontmatter tbody td:not(.hce-md-fm-iconcell)').last().boundingBox(), await vicon.boundingBox(), await view.locator('table.hce-md-frontmatter tbody tr').boundingBox()];
     assert.ok(ib.x >= last.x + last.width + 4, 'a la derecha, fuera del recuadro de la tabla');
+    // Al final de la fila: pegado al borde derecho de la vista previa (no junto a la tabla).
+    const edge = await view.evaluate(v => { const r = v.getBoundingClientRect(), cs = getComputedStyle(v); return r.left + v.clientWidth - parseFloat(cs.paddingRight); });
+    assert.ok(Math.abs(edge - (ib.x + ib.width)) < 6, `al final de la fila, en el borde derecho (${Math.round(edge - ib.x - ib.width)} px)`);
     assert.ok(Math.abs((ib.y + ib.height / 2) - (row.y + row.height / 2)) < 3, 'centrado con la fila del título');
     assert.equal(await view.locator('td.hce-md-fm-iconcell').evaluate(td => getComputedStyle(td).borderTopStyle + '/' + getComputedStyle(td).backgroundColor), 'none/rgba(0, 0, 0, 0)', 'sin borde ni fondo');
     if (shots) await card.screenshot({ path: path.join(shots, 'titulo-icono-vista.png') });

@@ -56,18 +56,20 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
     assert.deepEqual(await orbit.locator('.hc-ai-orbit__item').evaluateAll(b => b.map(x => x.dataset.ai)), AIS);
     assert.deepEqual(await orbit.locator('.hc-ai-orbit__item').evaluateAll(b => b.map(x => x.getAttribute('aria-label'))),
       ['Claude (Anthropic)', 'ChatGPT (OpenAI)', 'Gemini (Google)', 'Mistral (Mistral AI)', 'DeepSeek (DeepSeek)', 'Grok (xAI)', 'Meta AI (Meta · Llama)', 'Perplexity (Perplexity AI)', 'Qwen (Alibaba Cloud)', 'Copilot (Microsoft)']);
-    // En vertical sobre la línea de división (borde derecho del panel del menú), de arriba a abajo, debajo de la fila de Hashcod Command.
+    // En vertical sobre la línea de división (borde derecho del panel del menú), centrada en ella, desde la altura de los logos hacia
+    // abajo; la fila de Hashcod Command empieza después de la barra (no se tapan).
     const geo = await page.evaluate(() => {
       const box = s => document.querySelector(s).getBoundingClientRect();
-      const st = box('#d5FirstBranchedMenuStage'), row = box('.hashcod-empty-state-actions-row'), bar = box('.hc-ai-orbit');
+      const st = box('#d5FirstBranchedMenuStage'), row = box('.hashcod-empty-state-actions-row'), bar = box('.hc-ai-orbit'), logo = box('#d5BrandHero img');
       const items = [...document.querySelectorAll('.hc-ai-orbit__item')].map(b => b.getBoundingClientRect());
-      return { line: st.right, rowBottom: row.bottom, bar: { l: bar.left, r: bar.right, t: bar.top, b: bar.bottom }, xs: items.map(r => r.left + r.width / 2), ys: items.map(r => r.top), ws: items.map(r => r.width), hs: items.map(r => r.height), vh: innerHeight };
+      return { line: st.right, logoTop: logo.top, row: { l: row.left, t: row.top, b: row.bottom }, bar: { l: bar.left, r: bar.right, t: bar.top, b: bar.bottom }, xs: items.map(r => r.left + r.width / 2), ys: items.map(r => r.top), ws: items.map(r => r.width), hs: items.map(r => r.height), vh: innerHeight };
     });
     assert.ok(Math.max(...geo.xs) - Math.min(...geo.xs) < 1, 'todos en la misma columna (vertical)');
     assert.ok(geo.ys.every((y, i) => i === 0 || y > geo.ys[i - 1] + geo.hs[i - 1]), 'uno debajo de otro, en orden, sin encimarse');
     assert.ok(geo.ws.every((w, i) => Math.abs(w - geo.hs[i]) < 0.5 && w >= 26), 'botones redondos');
-    assert.ok(geo.bar.l >= geo.line && geo.bar.l - geo.line <= 8, `pegado a la línea de división (a ${Math.round(geo.bar.l - geo.line)} px)`);
-    assert.ok(geo.bar.t >= geo.rowBottom, 'debajo de la fila de Hashcod Command, sin taparla');
+    assert.ok(Math.abs((geo.bar.l + geo.bar.r) / 2 - geo.line) < 2, `centrada en la línea de división (${Math.round((geo.bar.l + geo.bar.r) / 2)} vs ${Math.round(geo.line)})`);
+    assert.ok(Math.abs(geo.bar.t - geo.logoTop) < 2, `empieza arriba, a la altura de los logos (${Math.round(geo.bar.t)} vs ${Math.round(geo.logoTop)})`);
+    assert.ok(geo.row.l >= geo.bar.r + 8, `la fila de Hashcod Command empieza después de la barra (${Math.round(geo.row.l)} vs ${Math.round(geo.bar.r)})`);
     assert.ok(geo.bar.b <= geo.vh, 'cabe en la pantalla');
 
     // 2) Pasar el ratón o enfocar muestra el nombre a la derecha del botón; las flechas recorren la barra.
@@ -98,12 +100,13 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
     assert.equal(await orbit.locator('[aria-pressed="true"]').count(), 0);
     assert.deepEqual(await page.evaluate(() => window.__orbit), [{ id: 'deepseek', name: 'DeepSeek', selected: true }, { id: 'deepseek', name: 'DeepSeek', selected: false }]);
 
-    // 4) Pantalla baja (1366 × 768): los botones se achican para caber, sin salirse; en pantallas angostas no aparece.
+    // 4) A 1366 × 768 (donde la fila de Hashcod Command llegaba a la línea): se le hace sitio; en pantallas angostas no aparece.
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.waitForTimeout(500);
-    const low = await page.evaluate(() => { const o = document.querySelector('.hc-ai-orbit').getBoundingClientRect(), b = document.querySelector('.hc-ai-orbit__item').getBoundingClientRect(), row = document.querySelector('.hashcod-empty-state-actions-row').getBoundingClientRect(); return { top: o.top, bottom: o.bottom, btn: b.width, rowBottom: row.bottom, ready: document.querySelector('.hc-ai-orbit').dataset.ready }; });
+    const low = await page.evaluate(() => { const o = document.querySelector('.hc-ai-orbit').getBoundingClientRect(), row = document.querySelector('.hashcod-empty-state-actions-row').getBoundingClientRect(), logo = document.querySelector('#d5BrandHero img').getBoundingClientRect(); return { top: o.top, bottom: o.bottom, right: o.right, rowLeft: row.left, logoTop: logo.top, ready: document.querySelector('.hc-ai-orbit').dataset.ready }; });
     assert.equal(low.ready, 'true');
-    assert.ok(low.bottom <= 768 && low.top >= low.rowBottom && low.btn >= 26 && low.btn < 34, `cabe en 768 px de alto con botones de ${low.btn} px`);
+    assert.ok(low.bottom <= 768 && Math.abs(low.top - low.logoTop) < 2, 'a 1366 × 768: desde los logos y cabe en la pantalla');
+    assert.ok(low.rowLeft >= low.right + 8, 'a 1366 × 768 la fila de Hashcod Command tampoco llega a la barra');
     await page.setViewportSize({ width: 820, height: 900 });
     await page.waitForTimeout(400);
     assert.equal(await orbit.isVisible(), false, 'no aparece en pantallas angostas');

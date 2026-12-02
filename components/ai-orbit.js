@@ -2,8 +2,9 @@
 'use strict';
 /* Barra de IA de la página de comienzo: los botones de las IA (Claude, ChatGPT, Gemini, Mistral, DeepSeek, Grok, Meta AI,
  * Perplexity, Qwen y Copilot), redondos y en vertical sobre la línea que divide el panel del menú (izquierda) del de Hashcod Command
- * (centro): pegados a su borde derecho, de arriba a abajo, empezando debajo de la fila de Hashcod Command (a su altura el botón
- * «Hashcod Command» llega casi a la línea). Logos originales de cada marca (SVG de LobeHub Icons, MIT, en components/ai-orbit/).
+ * (centro): centrados en esa línea, de arriba (a la altura de los logos de Hashcod Codespace / OpencriptG) hacia abajo. Si la fila de
+ * Hashcod Command llega hasta la línea, se le limita el ancho (sigue centrada y se reparte en dos renglones, como ya hace) para que
+ * empiece después de la barra. Logos originales de cada marca (SVG de LobeHub Icons, MIT, en components/ai-orbit/).
  * Patrón de dock vertical de Watermelon UI / Magic UI adaptado: cápsula, botones redondos, nombre a la derecha al pasar o enfocar,
  * flechas para recorrerlos. Todavía no abren nada: al elegir uno queda marcado y se avisa con «hashcod:ai-orbit» (detail: {id,
  * name, selected}). Si la pantalla es baja, los botones se achican; si aun así no caben, la barra no aparece. */
@@ -22,10 +23,10 @@ var AIS=[
   {id:'qwen',name:'Qwen',by:'Alibaba Cloud'},
   {id:'copilot',name:'Copilot',by:'Microsoft'}
 ];
-var BTN_MAX=34,BTN_MIN=26,GAP=6,PAD=6,HEAD=22,EDGE=14;
+var BTN_MAX=34,BTN_MIN=26,GAP=6,PAD=6,HEAD=22,EDGE=14,ROW_GAP=12;
 var script=document.currentScript;
 var base=(script&&script.src?script.src.replace(/[^/]*$/,''):'/components/')+'ai-orbit/';
-var root=null,tip=null,buttons=[],selected=null,raf=0;
+var root=null,tip=null,buttons=[],selected=null,raf=0,lastVW=0;
 
 function el(tag,cls,attrs){var n=document.createElement(tag);if(cls)n.className=cls;if(attrs)for(var k in attrs)n.setAttribute(k,attrs[k]);return n;}
 
@@ -84,25 +85,36 @@ function onKey(e){
   buttons[i].setAttribute('tabindex','-1');buttons[next].setAttribute('tabindex','0');buttons[next].focus();
 }
 
-function hide(){root.setAttribute('data-ready','false');tip.classList.remove('is-visible');}
+function hide(){root.setAttribute('data-ready','false');tip.classList.remove('is-visible');document.body.classList.remove('hc-ai-rail-on');document.documentElement.style.removeProperty('--hc-ai-row-max');}
 
-/* Sobre la línea de división: el borde derecho del panel del menú (su barra de desplazamiento), de arriba a abajo. */
+/* Sobre la línea de división (el borde derecho del panel del menú, su barra de desplazamiento), centrada en ella, desde la altura de
+   los logos de arriba hacia abajo. */
 function place(){
   raf=0;
   var stage=document.getElementById('d5FirstBranchedMenuStage');
   if(!stage||window.innerWidth<900){hide();return;}
   var s=stage.getBoundingClientRect();
   if(s.width<40||getComputedStyle(stage).display==='none'){hide();return;}
-  var top=s.top+EDGE,bottom=Math.min(s.bottom,window.innerHeight)-EDGE;
-  var row=document.querySelector('.hashcod-empty-state-actions-row');
-  if(row){var r=row.getBoundingClientRect();if(r.height&&r.left<s.right+BTN_MAX+2*PAD+8&&r.bottom>top)top=r.bottom+EDGE;}
+  var logo=document.querySelector('#d5BrandHero img, #d5BrandHero');
+  var lr=logo&&logo.getBoundingClientRect();
+  var top=lr&&lr.height?Math.max(s.top+EDGE,lr.top):s.top+EDGE,bottom=Math.min(s.bottom,window.innerHeight)-EDGE;
   var n=AIS.length,room=bottom-top-HEAD-2*PAD;
   var btn=Math.min(BTN_MAX,Math.floor((room-(n-1)*GAP)/n));
   if(btn<BTN_MIN){hide();return;}
+  var width=btn+2*PAD+2,left=Math.round(s.right-width/2);
   root.style.setProperty('--hc-ai-btn',btn+'px');
-  root.style.left=Math.round(s.right+4)+'px';
+  root.style.left=left+'px';
   root.style.top=Math.round(top)+'px';
   root.setAttribute('data-ready','true');
+  document.body.classList.add('hc-ai-rail-on');
+  /* La fila de Hashcod Command va centrada en el contenido: si llegaría a la barra, se le limita el ancho (sigue centrada). */
+  var row=document.querySelector('.hashcod-empty-state-actions-row');
+  if(row){
+    /* Se mide a su ancho natural solo cuando cambia el ancho de la ventana (así no rebota entre una medida y otra). */
+    if(window.innerWidth!==lastVW){document.documentElement.style.removeProperty('--hc-ai-row-max');lastVW=window.innerWidth;}
+    var r=row.getBoundingClientRect(),safe=left+width+ROW_GAP,center=r.left+r.width/2;
+    if(r.width&&r.left<safe-.5)document.documentElement.style.setProperty('--hc-ai-row-max',Math.floor(2*(center-safe))+'px');
+  }
 }
 function schedule(){if(!raf)raf=window.requestAnimationFrame(place);}
 

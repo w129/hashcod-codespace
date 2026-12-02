@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.23.0",
+  "version": "200.24.0",
   "channel": "stable",
-  "publishedAt": "2026-12-02T20:40:25Z",
+  "publishedAt": "2026-12-02T22:08:19Z",
   "history": [
+    {
+      "version": "200.24.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T22:08:19Z",
+      "title": "PdfCraft y Hashcod Craft en el paginador",
+      "changes": [
+        "La página 1 del paginador del Toolbook abre PdfCraft (editor de PDF), funcional dentro de la plataforma",
+        "La página 2 abre Hashcod Craft, ahora incluido con Hashcod Pro sin asignación aparte",
+        "Magpie y la Biblioteca Markdown pasan a las páginas 4 y 5"
+      ]
+    },
     {
       "version": "200.23.0",
       "channel": "stable",

@@ -14,15 +14,15 @@ slug: planes
 
 - **US$20 al mes** (o plan **anual con −20 %**).
 - Acceso completo a la plataforma, IA y almacenamiento en la nube.
+- **Hashcod Craft** (procesador de textos estilo Word, página 2 del paginador del Toolbook) incluido. **PdfCraft** (editor de PDF, página 1) está en todas las cuentas con la plataforma activa.
 - **Primera tokenización** incluida.
 
 Se contratan **aparte** (no entran en los US$20; pídelos al asesor por WhatsApp):
 
 - **Certificado PSOT** (comprobante de registro): primer pago de US$50 a US$250; después, US$2 al mes para mantenerlo.
 - **Jupyter MFA** (JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio): US$378 al año.
-- **Hashcod Craft** (procesador de textos estilo Word del Toolbook): US$256 al año.
 
-Cuando el pago se confirma, el administrador los **activa en tu cuenta** y aparecen en todos tus dispositivos (Jupyter MFA junto al Manual, Hashcod Craft en su círculo del Toolbook; con el certificado PSOT podrás **solicitar constancias** desde «Mis constancias»). Hasta entonces no se muestran. Si una activación vence, la herramienta se oculta de nuevo, pero tus documentos guardados de Hashcod Craft no se borran: vuelven al renovarla.
+Cuando el pago se confirma, el administrador los **activa en tu cuenta** y aparecen en todos tus dispositivos (Jupyter MFA junto al Manual; con el certificado PSOT podrás **solicitar constancias** desde «Mis constancias»). Hasta entonces no se muestran. Si una activación vence, la herramienta se oculta de nuevo. Con Hashcod Craft pasa lo mismo si Hashcod Pro vence: tus documentos guardados no se borran y vuelven al renovarlo.
 
 ## Cómo pagar
 

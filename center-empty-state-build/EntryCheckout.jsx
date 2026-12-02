@@ -2,7 +2,6 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AFFILIATE_PARTNERS, cedulaChecksumOk, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, partnerDiscount, PLAN_PRICES, RAAS_RATE, RAAS_RANGE } from './checkout-data';
 import JupyterIcon from './JupyterIcon';
-import WordcraftIcon from './WordcraftIcon';
 import PsotIcon from './PsotIcon';
 import CodecPreview from './CodecPreview';
 import CheckoutFaq from './CheckoutFaq';
@@ -10,7 +9,7 @@ import HashcodLogo from './HashcodLogo';
 import PromoBanner from './PromoBanner';
 import './entry-checkout.css';
 
-const EXTRA_ICON = { psot: PsotIcon, jupyter: () => <JupyterIcon size={20} />, craft: WordcraftIcon };
+const EXTRA_ICON = { psot: PsotIcon, jupyter: () => <JupyterIcon size={20} /> };
 
 function Brand() {
   return <div className="hco-brand"><HashcodLogo className="hco-brand-logo" /></div>;
@@ -157,7 +156,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
               {promo && order.raasItems.length > 0 && <div className="hco-promo-line"><span><strong>{promo.label}</strong><small>Hasta el {promo.until}</small></span><span>−{promo.rate * 100}%</span></div>}
               <div><strong>Total a pagar este mes</strong><strong>{order.amount}</strong></div>
             </div>
-          : <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA y almacenamiento en la nube</small></span><span>{order.planAmount}</span></div>
+          : <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA, almacenamiento en la nube y Hashcod Craft</small></span><span>{order.planAmount}</span></div>
               {promo && <div className="hco-promo-line"><span><strong>{promo.label}</strong><small>Hasta el {promo.until}</small></span><span>−{promo.rate * 100}%</span></div>}
               <div><span><strong>Primera tokenización</strong><small>Incluida en Hashcod Pro</small></span><span>Incluida</span></div>
               {AFFILIATE_PARTNERS.filter(p => order.partners[p.key]).map(p => <div key={p.key}><span><strong>Descuento {p.label}</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{partnerDiscount(p, order.partners[p.key]) * 100}%</span></div>)}

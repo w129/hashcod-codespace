@@ -494,6 +494,12 @@ if ($uri === '/apps/ubuntu' || strpos($uri, '/apps/ubuntu/') === 0) {
     if (ubuntuAppServe($uri)) exit;
 }
 
+// PdfCraft (PDF reader/editor with signing, compiled to WebAssembly), behind any active platform period (see pdfcraft-app.php).
+if ($uri === '/apps/pdfcraft' || strpos($uri, '/apps/pdfcraft/') === 0) {
+    require_once __DIR__ . '/pdfcraft-app.php';
+    if (pdfcraftAppServe($uri)) exit;
+}
+
 // WordCraft (Word-style word processor compiled to WebAssembly) app files, behind any active platform period (see wordcraft-app.php).
 if ($uri === '/apps/wordcraft' || strpos($uri, '/apps/wordcraft/') === 0) {
     require_once __DIR__ . '/wordcraft-app.php';

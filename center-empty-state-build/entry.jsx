@@ -72,7 +72,8 @@ import PiTool from './PiTool';
 import BashTool from './BashTool';
 import BuilderTool from './BuilderTool';
 import OcrTool from './OcrTool';
-import WordcraftTool from './WordcraftTool';
+import WordcraftTool, { warmWordcraft } from './WordcraftTool';
+import PdfcraftTool from './PdfcraftTool';
 import StorageQuota from './StorageQuota';
 import TortoiseButton from './TortoiseButton';
 import StirlingRing from './StirlingRing';
@@ -1865,6 +1866,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [analysisLibraryOpen, setAnalysisLibraryOpen] = useState(false);
   const [magpieOpen, setMagpieOpen] = useState(false);
   const [markdownOpen, setMarkdownOpen] = useState(false);
+  const [pdfcraftOpen, setPdfcraftOpen] = useState(false);
+  const [craftPagerOpen, setCraftPagerOpen] = useState(false);
   const inputRef = useRef(null);
   const latestUpload = useRef(null);
   const uploadInFlight = useRef(false);
@@ -2313,7 +2316,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {FILE_VAULT_SHARED && <StorageQuota active={open} />}
       <div className="hashcod-empty-state-actions-row hashcod-paged-actions-row">
       {actions}
-      <ToolIconPager onOpenMagpie={() => setMagpieOpen(true)} magpieOpen={magpieOpen} onOpenMarkdown={() => setMarkdownOpen(true)} markdownOpen={markdownOpen} />
+      <ToolIconPager onOpenPdfcraft={() => setPdfcraftOpen(true)} pdfcraftOpen={pdfcraftOpen} onOpenCraft={() => { warmWordcraft(); setCraftPagerOpen(true); }} craftOpen={craftPagerOpen} onOpenMagpie={() => setMagpieOpen(true)} magpieOpen={magpieOpen} onOpenMarkdown={() => setMarkdownOpen(true)} markdownOpen={markdownOpen} />
       <div className="hashcod-paged-actions-row__tools">
       <button
         id="d5FileVaultTrigger"
@@ -2532,6 +2535,9 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {analysisLibraryOpen && <AnalysisLibrary onClose={() => setAnalysisLibraryOpen(false)} />}
       {magpieOpen && <MagpieTool onClose={() => setMagpieOpen(false)} />}
       {markdownOpen && <MarkdownLibrary onClose={() => setMarkdownOpen(false)} />}
+      {/* Paginador: PdfCraft (cualquier período activo) y Hashcod Craft (Pro o asignado). El servidor decide; la ventana explica una negativa. */}
+      {pdfcraftOpen && <PdfcraftTool onClose={() => setPdfcraftOpen(false)} />}
+      {craftPagerOpen && <WordcraftTool onClose={() => setCraftPagerOpen(false)} />}
       {editorTokenization ? <TokenizationTool files={files.some(f=>f.id===editorTokenization.file.id)?files:[editorTokenization.file,...files]} loading={loadingFiles} onRefresh={refresh} initialFile={editorTokenization.file} initialCode={editorTokenization.code} onInitialCodeUsed={()=>setEditorTokenization(current=>current?{...current,code:''}:null)} onClose={()=>{setEditorTokenization(null);onCloseTokenization();}} /> : tokenizationOpen && <TokenizationTool files={files} loading={loadingFiles} onRefresh={refresh} onClose={onCloseTokenization} />}
     </>
   );

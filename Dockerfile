@@ -285,8 +285,14 @@ COPY --from=stirling-core-builder /out /srv/stirling-core
 COPY --from=pdfcraft-apk-builder /out/pdfcraft.apk /var/www/html/apk-downloads/pdfcraft.apk
 COPY --from=pdfcraft-apk-builder /out/unlimited-ocr.apk /var/www/html/apk-downloads/unlimited-ocr.apk
 COPY --from=pdfcraft-apk-builder /out/wordcraft.apk /out/gridcraft.apk /var/www/html/apk-downloads/
-# El código de OpencriptG ya está compilado en /usr/local/bin/opencriptg-server: no se sirve desde la web.
-RUN rm -rf /var/www/html/opencriptg-web /var/www/html/opencriptg-release
+# El código de OpencriptG ya está compilado en /usr/local/bin/opencriptg-server: no se sirve desde la web. Antes se publica PdfCraft
+# (MIT OR Apache-2.0, sin cambios) para la plataforma en /apps/pdfcraft (pdfcraft-app.php): Caddy sirve sus .js/.wasm estáticos y manda el
+# .wasm.gz tal cual (precompressed gzip); la página, los modelos de OCR y las licencias pasan por PHP con su candado.
+RUN mkdir -p /var/www/html/apps/pdfcraft \
+    && cp -r /var/www/html/opencriptg-web/web/pdfcraft/. /var/www/html/apps/pdfcraft/ \
+    && gunzip -k /var/www/html/apps/pdfcraft/*.wasm.gz \
+    && test -s /var/www/html/apps/pdfcraft/index.html && test -s /var/www/html/apps/pdfcraft/pdfcraft-web_bg.wasm \
+    && rm -rf /var/www/html/opencriptg-web /var/www/html/opencriptg-release
 # Hashcod · Jupyter (/jupyter/, jupyter-app.php): JupyterLite (BSD-3-Clause) with the Pyodide kernel, built from jupyter-lite/ into
 # /var/www/html/jupyter/: Caddy serves .js/.wasm/.css straight from the folder that matches the address (@static), so the build must
 # live at /jupyter/ itself; its pages and JSON still go through jupyter-app.php. Notebooks run in each user's browser; the server only serves these static files. Pinned versions; the build

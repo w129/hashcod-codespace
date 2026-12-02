@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '../..');
 
 async function main() {
-  let mutations = 0;
+  let mutations = 0; const charges = [];
   const expiresAt = Math.floor(Date.now() / 1000) + 86400;
   const server = http.createServer((request, response) => {
     const url = new URL(request.url, 'http://localhost');
@@ -17,7 +17,11 @@ async function main() {
       return response.end(fs.readFileSync(path.join(root, 'components', name)));
     }
     if (url.pathname.startsWith('/api/')) {
-      if (request.method !== 'GET') mutations++;
+      if (request.method !== 'GET') {
+        // Opening a toolbar tool is billed per use (RaaS, platform-raas-api.php): that one POST is expected; anything else is not.
+        if (url.pathname === '/api/platform-raas') { let body = ''; request.on('data', c => body += c); request.on('end', () => charges.push(JSON.parse(body).button)); }
+        else mutations++;
+      }
       response.setHeader('Content-Type', 'application/json');
       return response.end(JSON.stringify(url.pathname === '/api/platform-period'
         ? { ok: true, state: 'active', expiresAt, serverNow: Math.floor(Date.now() / 1000), subscription: { tier: 'pro', expiresAt } }
@@ -45,7 +49,10 @@ async function main() {
     const bounds = await pager.boundingBox();
     const current = await page.locator('#d5FileVaultTrigger').boundingBox();
     assert.ok(bounds.x + bounds.width <= current.x, 'Pagination is left of the current tool shortcuts');
-    for (const index of [2, 3, 1]) {
+    assert.ok(Math.abs(bounds.y + bounds.height / 2 - (current.y + current.height / 2)) < 8, 'the action row stays on one line at 1440 px');
+    // Páginas (decisión del dueño, 2026-12-02): 1 PdfCraft, 2 Hashcod Craft, 3 pendiente, 4 Magpie, 5 Biblioteca Markdown.
+    const expected = { 1: ['d5PdfcraftTrigger', 'Abrir PdfCraft'], 2: ['d5CraftPagerTrigger', 'Abrir Hashcod Craft'], 4: ['d5MagpieTrigger', 'Abrir Magpie'], 5: ['d5MarkdownTrigger', 'Abrir Biblioteca Markdown'] };
+    for (const index of [2, 3, 4, 5, 1]) {
       await number(index).click();
       await preview(index).waitFor();
       assert.equal(await number(index).getAttribute('aria-current'), 'page');
@@ -53,20 +60,19 @@ async function main() {
       assert.equal(await svg.count(), 1);
       assert.equal(await svg.evaluate(node => node.namespaceURI), 'http://www.w3.org/2000/svg');
       assert.notEqual(await svg.locator('path').evaluate(node => getComputedStyle(node).fill), 'none', 'Supplied icons use their filled vector paths');
-      assert.equal(await preview(index).isDisabled(), index === 3, 'Magpie and Markdown are enabled; page 3 remains pending');
-      if (index === 1) {
-        assert.equal(await preview(index).getAttribute('id'), 'd5MagpieTrigger');
-        assert.equal(await preview(index).getAttribute('aria-label'), 'Abrir Magpie');
-        assert.equal(await svg.getAttribute('viewBox'), '0 0 44 44', 'Uses the original Magpie icon');
-      }
+      assert.equal(await preview(index).isDisabled(), index === 3, 'every page opens its tool; page 3 remains pending');
+      if (expected[index]) {
+        assert.equal(await preview(index).getAttribute('id'), expected[index][0]);
+        assert.equal(await preview(index).getAttribute('aria-label'), expected[index][1]);
+      } else assert.equal(await preview(index).getAttribute('aria-label'), 'Nube · Herramienta pendiente');
+      if (index === 4) assert.equal(await svg.getAttribute('viewBox'), '0 0 44 44', 'Uses the original Magpie icon');
     }
     await pager.getByRole('button', { name: 'Siguiente', exact: true }).click();
     await preview(2).waitFor();
-    await pager.getByRole('button', { name: 'Siguiente', exact: true }).click();
-    await preview(3).waitFor();
+    for (const next of [3, 4, 5]) { await pager.getByRole('button', { name: 'Siguiente', exact: true }).click(); await preview(next).waitFor(); }
     assert.equal(await pager.getByRole('button', { name: 'Siguiente', exact: true }).isDisabled(), true);
     await pager.getByRole('button', { name: 'Anterior', exact: true }).click();
-    await preview(2).waitFor();
+    await preview(4).waitFor();
     await number(1).focus(); await page.keyboard.press('Space'); await preview(1).waitFor();
     await number(2).click(); await number(3).click(); await number(1).click();
     await preview(1).waitFor();
@@ -91,8 +97,9 @@ async function main() {
     await number(3).click(); await preview(3).waitFor();
     assert.equal(await number(3).getAttribute('aria-current'), 'page');
     assert.equal(mutations, 0, 'Paging never submits a request or activates a tool');
+    assert.deepEqual(charges, ['m-analysis'], 'only opening the analysis library is billed; paging is not');
     assert.deepEqual(errors, []);
-    console.log('PASS: three SVG pages, previous/next bounds, active page, keyboard, rapid selection, filled vectors, pending third tool, existing analysis action, production mobile CSS, responsive widths and reduced motion.');
+    console.log('PASS: five SVG pages (PdfCraft, Hashcod Craft, pending, Magpie, Markdown) on one line at 1440 px, previous/next bounds, active page, keyboard, rapid selection, filled vectors, pending third tool, existing analysis action, production mobile CSS, responsive widths and reduced motion.');
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

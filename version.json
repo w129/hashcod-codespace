@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.26.0",
+  "version": "200.27.0",
   "channel": "stable",
-  "publishedAt": "2026-12-02T23:20:20Z",
+  "publishedAt": "2026-12-02T23:45:55Z",
   "history": [
+    {
+      "version": "200.27.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T23:45:55Z",
+      "title": "RaaS en certificados PSOT y Jupyter MFA",
+      "changes": [
+        "Cada certificado PSOT emitido a una cuenta suma US$67 a su RaaS, cobrado a esa cuenta en el servidor",
+        "Jupyter MFA queda abierto a todas las cuentas y cada entrada suma US$20 (una recarga dentro de 30 minutos es la misma entrada)",
+        "El navegador ya no puede anotar estos cobros: solo el servidor"
+      ]
+    },
     {
       "version": "200.26.0",
       "channel": "stable",

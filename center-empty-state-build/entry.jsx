@@ -1792,7 +1792,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [formsOpen, setFormsOpen] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
   const [cloudroomOpen, setCloudroomOpen] = useState(false);   // several agents in one room (Cloudroom), output to Files   // the platform manual and its guided tour
-  const addons = useAddons();   // tools sold apart that this account was assigned (Jupyter MFA, Hashcod Craft)
+  const addons = useAddons();   // tools this account has: Jupyter MFA (every account, RaaS per entry), Hashcod Craft (Pro or assigned)
   const [jupyterOpen, setJupyterOpen] = useState(false);   // JupyterLab in the user's browser (JupyterLite + Pyodide) at /jupyter/
   const [ubuntuOpen, setUbuntuOpen] = useState(false);   // a real Ubuntu Server VM on the user's own computer (Multipass + local agent)
   const [mailflareOpen, setMailflareOpen] = useState(false);   // the platform's mail, <usuario>@hashcodcodespace.dev (Mailflare)
@@ -2391,13 +2391,13 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         {inboxUnread > 0 && <span className="hashcod-seal-dot" aria-hidden="true" />}
       </button>
       {addons.includes("jupyter") && <button
-        id="d5JupyterTrigger" data-raas="m-jupyter"
+        id="d5JupyterTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-jupyter-trigger"
         type="button"
         aria-label="Jupyter MFA: cuadernos de Python"
         aria-haspopup="dialog"
         aria-expanded={jupyterOpen ? "true" : "false"}
-        title="Jupyter MFA: cuadernos de Python en tu navegador (hashcodcodespace.dev/jupyter)"
+        title="Jupyter MFA: cuadernos de Python en tu navegador · RaaS US$20 por entrada (se cobra en el servidor al entrar)"
         onClick={() => setJupyterOpen(true)}
       >
         <JupyterIcon size={24} />

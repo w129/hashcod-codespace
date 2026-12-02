@@ -62,7 +62,7 @@ function MyConstancias({ onClose }) {
   // the PSOT certificate is sold apart: asking for a constancia needs an administrator's assignment (account-addons-lib.php)
   const psot = useAddons().includes('psot');
   const psotExtra = SEPARATE_EXTRAS.find(x => x.key === 'psot');
-  const psotPrice = psotExtra ? `Primer pago de ${psotExtra.price}${psotExtra.priceNote ? ' y luego US$2 al mes para mantenerlo' : ''}` : 'Se contrata aparte';
+  const psotPrice = psotExtra ? `${psotExtra.price} ${psotExtra.priceNote}, en tu RaaS del mes` : 'Se cobra con RaaS';
   useEffect(() => { if (!psot) setAsking(false); }, [psot]);
   const [requestsTick, setRequestsTick] = useState(0);
   const [pdf, setPdf] = useState(null);           // { number, blob }

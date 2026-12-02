@@ -58,7 +58,7 @@ cobra una sola vez (`raas-client.js`). El checkout (pestaña RaaS) cobra el deta
 | Fábrica de miniredes | `m-hin` | US$0.89 |
 | Biblioteca de análisis | `m-analysis` | US$0.25 |
 | ApkStart | `m-apk` | US$0.15 |
-| Jupyter MFA | `m-jupyter` | US$0.39 |
+| Jupyter MFA | `m-jupyter` | US$20.00 por entrada (todas las cuentas; lo cobra el servidor al cargar Jupyter, una vez cada 30 min) |
 | Formularios PSOT | `m-forms` | US$0.20 |
 | Constancias de activos | `m-seal` | US$0.99 |
 | Cloudroom | `m-cloudroom` | US$1.49 |
@@ -68,6 +68,7 @@ cobra una sola vez (`raas-client.js`). El checkout (pestaña RaaS) cobra el deta
 | Hashcod Cloud Services | `m-cloud-services` | US$1.19 |
 | Editor de skills | `m-skills` | US$1.00 (una vez por pestaña, en el primer cambio real de un archivo) |
 | PdfCraft | `m-pdfcraft` | US$0.80 (página 1 del paginador; al abrirse de verdad) |
+| Certificado PSOT | `psot-cert` | US$67.00 por certificado emitido (lo cobra el servidor a la cuenta destino al sellarse) |
 
 El resumen RaaS del mes multiplica los usos por el precio actual de cada herramienta; la bitácora guarda el importe exacto de cada uso
 en el momento en que ocurrió.

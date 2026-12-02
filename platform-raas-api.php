@@ -17,16 +17,19 @@ $rate = securityRateAllowSliding('platform_raas_' . strtolower($method), $method
 if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados intentos. Espera un minuto.'], 429);
 
 $visitorId = platformVisitorId();
+// This browser's uses plus what the server charged to the signed-in account (Jupyter MFA entries, PSOT certificates).
+$buckets = array_merge([$visitorId], raasSessionBuckets());
 
 if ($method === 'GET') {
-    hcsJson(['ok' => true] + raasRead($visitorId));
+    hcsJson(['ok' => true] + raasReadMany($buckets));
 }
 
 $body = hcsBody();
 $button = is_string($body['button'] ?? null) ? $body['button'] : '';
-if (!isset(raasButtons()[$button])) hcsJson(['ok' => false, 'error' => 'Botón no facturable.'], 400);
+if (!isset(raasButtons()[$button]) || in_array($button, raasServerOnly(), true)) hcsJson(['ok' => false, 'error' => 'Botón no facturable.'], 400);
 
-$summary = raasRecordClick($visitorId, $button);
+raasRecordClick($visitorId, $button);
+$summary = raasReadMany($buckets);
 // Bitácora diaria: cada cobro RaaS queda anotado con su importe, encadenado y sin poder borrarse (platform-journal-lib.php).
 try {
     require_once __DIR__ . '/platform-journal-lib.php';

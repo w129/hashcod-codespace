@@ -11,7 +11,7 @@ import './checkout-faq.css';
 const ITEMS = [
   {
     title: '¿Qué recibo al pagar Hashcod Pro?',
-    content: 'Acceso a la Toolbook, permiso de IA, uso de las herramientas, Hashcod Craft y la primera tokenización. Hashcod Pro funciona solo con RaaS (pago por uso): no hay cuota fija; cada herramienta tiene su precio por uso, de US$0.15 a US$3.00 (Hashcod Craft; PdfCraft US$0.80), y al cerrar el mes pagas solo lo que usaste.',
+    content: 'Acceso a la Toolbook, permiso de IA, uso de las herramientas, Hashcod Craft y la primera tokenización. Hashcod Pro funciona solo con RaaS (pago por uso): no hay cuota fija; cada herramienta tiene su precio por uso, de US$0.15 a US$3.00 (Hashcod Craft; PdfCraft US$0.80). Jupyter MFA está en todas las cuentas a US$20 por entrada. Al cerrar el mes pagas solo lo que usaste.',
   },
   {
     title: '¿Cuánto pago si todavía no uso nada?',
@@ -19,7 +19,7 @@ const ITEMS = [
   },
   {
     title: '¿Cuánto cuesta el certificado PSOT?',
-    content: 'El certificado PSOT se contrata aparte: primer pago de US$50 a US$250 y luego US$2 al mes para mantenerlo; no entra en el total de RaaS. Es el documento que puedes usar como comprobante de tu registro en Hashcod. Lo emite Hashcod; no es una firma ni un certificado digital cualificado de una entidad autorizada por el INDOTEL.',
+    content: 'Cada certificado PSOT emitido a tu cuenta cuesta US$67 y se suma a tu total de RaaS del mes en el momento en que se emite. Es el documento que puedes usar como comprobante de tu registro en Hashcod. Lo emite Hashcod; no es una firma ni un certificado digital cualificado de una entidad autorizada por el INDOTEL.',
   },
   {
     title: '¿Cómo funciona el pago?',

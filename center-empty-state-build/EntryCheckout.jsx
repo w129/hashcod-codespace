@@ -139,8 +139,8 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
               <div><strong>Total a pagar este mes</strong><strong>{order.amount}</strong></div>
             </div>
         <section className="hco-extras" aria-labelledby="hco-extras-title">
-          <h2 id="hco-extras-title">Se contratan aparte</h2>
-          <p>No están incluidos en Hashcod Pro ni en el total de RaaS. Pídelos al asesor por WhatsApp.</p>
+          <h2 id="hco-extras-title">Con precio propio en RaaS</h2>
+          <p>Se suman a tu total del mes solo cuando ocurren: cada certificado PSOT al emitirse a tu cuenta y cada entrada a Jupyter MFA.</p>
           {SEPARATE_EXTRAS.map(x => { const Icon = EXTRA_ICON[x.key]; return <div key={x.key} className="hco-extra" data-extra={x.key}>
             <span className={`hco-extra-icon hco-extra-icon--${x.key}`}><Icon /></span>
             <span className="hco-extra-name"><strong>{x.label}</strong><small>{x.detail}</small></span>

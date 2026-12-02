@@ -22,11 +22,12 @@ export function formatCedula(value) {
     : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
 }
 
-// Sold apart from Hashcod Pro (not in its price): shown under the total with their own price, and listed in the WhatsApp order only
-// as information, so the advisor can quote them. The RaaS total never includes them. Hashcod Craft comes with Hashcod Pro (2026-12-02).
+// RaaS with their own price (owner decision, 2026-12-02): charged by the server and added to the month's RaaS total when they happen —
+// each PSOT certificate issued to the account (constancia.php) and each entry to Jupyter MFA, open to every account (jupyter-app.php).
+// The prices themselves live in platform-raas-lib.php (raasCatalog: «psot-cert», «m-jupyter»). Hashcod Craft comes with Hashcod Pro.
 export const SEPARATE_EXTRAS = [
-  { key: 'psot', label: 'Certificado PSOT', detail: 'Comprobante de registro con Prueba Sellada de Objeto y Tiempo', price: 'US$50–US$250', priceNote: 'primer pago · luego US$2/mes para mantenerlo' },
-  { key: 'jupyter', label: 'Jupyter MFA', detail: 'JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio', price: 'US$378 al año' },
+  { key: 'psot', label: 'Certificado PSOT', detail: 'Comprobante de registro con Prueba Sellada de Objeto y Tiempo', price: 'US$67', priceNote: 'por certificado emitido a tu cuenta' },
+  { key: 'jupyter', label: 'Jupyter MFA', detail: 'JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio, abierto a todas las cuentas', price: 'US$20', priceNote: 'por entrada (30 min)' },
 ];
 
 // RaaS: el único plan desde el 2 de diciembre de 2026 (se retiraron Mensual US$20 y Anual US$192): pago por uso. Cada herramienta tiene su precio por apertura (de US$0.15 a US$1.49, según lo

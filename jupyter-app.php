@@ -39,7 +39,7 @@ function jupyterAppServe(string $uri): bool {
         require_once __DIR__ . '/platform-period-lib.php';
         platformPeriodGuard(false);
         require_once __DIR__ . '/account-addons-lib.php';
-        accountAddonGuard('jupyter');   // Jupyter MFA is sold apart: only accounts an administrator assigned it to
+        accountAddonGuard('jupyter');   // every signed-in account (accountAddonsWithPro); invited guests and visitors stay out
     }
     if ($pluginCatalog) {
         require_once __DIR__ . '/jupyter-plugin-catalog.php';
@@ -78,6 +78,12 @@ function jupyterAppServe(string $uri): bool {
         foreach (array_unique($m[1]) as $code) if (trim($code) !== '') $hashes .= " 'sha256-" . base64_encode(hash('sha256', $code, true)) . "'";
     }
     jupyterAppHeaders($mimes[$ext] ?? 'application/octet-stream', in_array($ext, ['html', 'json', 'ipynb', 'webmanifest'], true), $hashes);
+    // RaaS (2026-12-02): an entry to Jupyter MFA is US$20, charged when one of its app pages (lab/, notebooks/, tree/…) is loaded —
+    // never on the HEAD the platform's window sends to check access, nor on the preview frame or the files each page pulls in.
+    if ($ext === 'html' && !$previewFrame && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && basename($file) === 'index.html' && dirname($file, 2) === $root) {
+        require_once __DIR__ . '/platform-raas-lib.php';
+        raasChargeEntry('m-jupyter');
+    }
     if ($previewFrame) {
         // Source files are rendered only in this opaque-origin document.
         header("Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'");

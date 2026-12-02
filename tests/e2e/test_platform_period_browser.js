@@ -74,12 +74,13 @@ async function run() {
         assert.match(await checkout.locator('.hco-totals').textContent(), /Activar Hashcod Pro con RaaS no cuesta nada/);
       }
       assert.match(await checkout.locator('.hco-totals').textContent(), /Incluido en Hashcod ProHashcod Craft y la primera tokenización/);
-      // sold apart, outside the total: PSOT certificate and Jupyter MFA (Jupyter logo), each with its price
+      // RaaS with their own price (2026-12-02), added to the month's total only when they happen: PSOT certificate and Jupyter MFA
       assert.doesNotMatch(await checkout.locator('.hco-totals').textContent(), /PSOT|Jupyter/);
       const extras = await checkout.locator('.hco-extra').evaluateAll(els => els.map(e => [e.querySelector('strong').textContent, e.querySelector('.hco-extra-price').firstChild.textContent]));
-      assert.deepEqual(extras, [['Certificado PSOT', 'US$50–US$250'], ['Jupyter MFA', 'US$378 al año']]);
-      assert.match(await checkout.locator('.hco-extras').textContent(), /Se contratan aparte[\s\S]*No están incluidos/);
-      assert.equal((await checkout.locator('.hco-extra[data-extra="psot"] .hco-extra-price small').textContent()).trim(), 'primer pago · luego US$2/mes para mantenerlo');
+      assert.deepEqual(extras, [['Certificado PSOT', 'US$67'], ['Jupyter MFA', 'US$20']]);
+      assert.match(await checkout.locator('.hco-extras').textContent(), /Con precio propio en RaaS[\s\S]*cada certificado PSOT al emitirse a tu cuenta y cada entrada a Jupyter MFA/);
+      assert.equal((await checkout.locator('.hco-extra[data-extra="psot"] .hco-extra-price small').textContent()).trim(), 'por certificado emitido a tu cuenta');
+      assert.equal((await checkout.locator('.hco-extra[data-extra="jupyter"] .hco-extra-price small').textContent()).trim(), 'por entrada (30 min)');
       for (const k of ['psot', 'jupyter']) assert.equal(await checkout.locator(`.hco-extra[data-extra="${k}"] .hco-extra-icon svg`).count(), 1, 'icon of ' + k);
       assert.equal(await checkout.locator('.hco-extra[data-extra="jupyter"] svg path[fill="#F37726"]').count(), 2, 'the Jupyter logo');
       if (process.env.CHECKOUT_SHOT) { await checkout.locator(process.env.CHECKOUT_SHOT_AT || '.hco-totals').evaluate(el => el.scrollIntoView({ block: 'start' })); await page.screenshot({ path: process.env.CHECKOUT_SHOT.replace(/\.png$/, `-${width}.png`) }); }

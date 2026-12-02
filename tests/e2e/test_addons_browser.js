@@ -1,7 +1,8 @@
 'use strict';
-// Tools sold apart (Jupyter MFA, Hashcod Craft, PSOT certificate) assigned per account from the admin, in Chromium:
-//  1. The real PHP router with an account that has NOT been assigned them: no Jupyter button, the Hashcod Craft circle of the
-//     Toolbook is an empty slot, and /jupyter/, /apps/wordcraft/ and /api/hashcod-craft answer 403 addon_required (even with Pro).
+// Tools assigned per account from the admin (Hashcod Craft, PSOT certificate), in Chromium. Jupyter MFA is open to every account since
+// 2026-12-02 (RaaS, US$20 per entry), so it is there without any assignment:
+//  1. The real PHP router with an account that has NOT been assigned them: the Jupyter button is there and /jupyter/ is not refused,
+//     the Hashcod Craft circle of the Toolbook is an empty slot, and /apps/wordcraft/ and /api/hashcod-craft answer 403 addon_required.
 //  2. The same page with an account that has them (HASHCOD_ADDONS_OPEN=1 stands in for the assignment): both appear.
 //  3. When /api/platform-period reports the assignment, the tools appear without reloading; when it is removed, they go away.
 //  4. The admin's «Suscripciones > Herramientas aparte» tab (the real admin bundle, the admin API answered here): it assigns a tool to
@@ -48,7 +49,10 @@ async function enter(browser, port, platformPeriod) {
     let reported = {};
     const closed = await enter(browser, base, () => reported);
     const { page } = closed;
-    assert.equal(await page.locator('#d5JupyterTrigger').count(), 0, 'no Jupyter MFA button');
+    assert.equal(await page.locator('#d5JupyterTrigger').count(), 1, 'Jupyter MFA is open to every account');
+    assert.match(await page.getAttribute('#d5JupyterTrigger', 'title'), /US\$20 por entrada/, 'its price per entry is on the button');
+    assert.equal(await page.getAttribute('#d5JupyterTrigger', 'data-raas'), null, 'the browser does not charge it: the server does on entry');
+    assert.notEqual((await fetch(closed.target + 'jupyter/lab/index.html', { headers: { Cookie: closed.cookie } })).status, 403, '/jupyter/ not refused without an assignment');
     assert.equal(await page.locator('.htb-slot--tool[data-slot="3-2"]').count(), 0, 'no Hashcod Craft circle');
     assert.equal(await page.getAttribute('.htb-slot[data-slot="3-2"]', 'data-filled'), 'false', 'its slot is empty');
     assert.equal(await page.locator('.htb-slot--tool[data-slot="3-1"]').count(), 1, 'the other tools are still there');
@@ -57,7 +61,7 @@ async function enter(browser, port, platformPeriod) {
       const r = await fetch(closed.target + url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
       assert.doesNotMatch(String((await r.json()).code || ''), /^platform_period/, url + ' does not need «Entrar gratis»');
     }
-    for (const [url, addon] of [['jupyter/lab/index.html', 'jupyter'], ['apps/wordcraft/', 'craft'], ['api/hashcod-craft', 'craft']]) {
+    for (const [url, addon] of [['apps/wordcraft/', 'craft'], ['api/hashcod-craft', 'craft']]) {
       const r = await fetch(closed.target + url, { headers: { Cookie: closed.cookie } });
       assert.equal(r.status, 403, url + ' refused');
       const body = await r.json();
@@ -70,7 +74,7 @@ async function enter(browser, port, platformPeriod) {
     assert.equal((await ask.json()).addon, 'psot');
     await page.click('#d5SealTrigger');
     await page.waitForSelector('#d5SealTool [data-testid="psot-locked"]', { timeout: 20000 });
-    assert.match(await page.locator('[data-testid="psot-locked"]').textContent(), /se contrata aparte.*US\$50–US\$250 y luego US\$2 al mes/);
+    assert.match(await page.locator('[data-testid="psot-locked"]').textContent(), /se contrata aparte.*US\$67 por certificado emitido a tu cuenta, en tu RaaS del mes/);
     assert.equal(await page.getByRole('button', { name: 'Solicitar una constancia' }).count(), 0, 'no request button');
     if (process.env.ADDONS_SHOT) await page.locator('#d5SealTool').screenshot({ path: process.env.ADDONS_SHOT.replace(/\.png$/, '-psot-locked.png') });
     await page.keyboard.press('Escape');
@@ -80,13 +84,11 @@ async function enter(browser, port, platformPeriod) {
     reported = { addons: ['jupyter', 'craft'] };
     await page.evaluate(() => window.dispatchEvent(new Event('hashcod:subscription-refresh')));
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-    const appeared = await page.waitForSelector('#d5JupyterTrigger', { timeout: 15000 }).then(() => true, () => false);
+    const appeared = await page.waitForSelector('.htb-slot--tool[data-slot="3-2"]', { timeout: 15000 }).then(() => true, () => false);
     if (appeared) {
-      await page.waitForSelector('.htb-slot--tool[data-slot="3-2"]');
       reported = { addons: [] };
       await page.evaluate(() => window.dispatchEvent(new Event('hashcod:subscription-refresh')));
-      await page.waitForSelector('#d5JupyterTrigger', { state: 'detached', timeout: 15000 });
-      assert.equal(await page.locator('.htb-slot--tool[data-slot="3-2"]').count(), 0);
+      await page.waitForSelector('.htb-slot--tool[data-slot="3-2"]', { state: 'detached', timeout: 15000 });
       console.log('Add-ons: assignment reported by /api/platform-period shows and hides the tools live OK');
     } else console.log('Add-ons: (this page does not refresh the period on demand; the reload path is covered below)');
     assert.deepEqual(closed.errors, []);
@@ -136,10 +138,12 @@ async function enter(browser, port, platformPeriod) {
       await page.getByRole('tab', { name: 'Herramientas aparte' }).click();
       const cards = page.locator('.hadm-addon');
       await cards.first().waitFor();
-      assert.deepEqual(await cards.locator('b').allTextContents(), ['Certificado PSOT', 'Jupyter MFA', 'Hashcod Craft']);
-      assert.equal(await cards.locator('svg').count(), 3, 'each tool with its icon');
-      assert.match(await page.locator('.hadm-addon[data-addon="psot"]').textContent(), /US\$50–US\$250 · luego US\$2\/mes/);
-      assert.match(await page.locator('.hadm-addon[data-addon="craft"]').textContent(), /US\$256 al año.*365 días/);
+      // Jupyter MFA is open to every account (RaaS per entry): nothing to assign
+      assert.deepEqual(await cards.locator('b').allTextContents(), ['Certificado PSOT', 'Hashcod Craft']);
+      assert.equal(await cards.locator('svg').count(), 2, 'each tool with its icon');
+      assert.match(await page.locator('.hadm-addon[data-addon="psot"]').textContent(), /US\$67 por certificado emitido · RaaS.*30 días/);
+      assert.match(await page.locator('.hadm-addon[data-addon="craft"]').textContent(), /US\$3\.00 por uso · RaaS.*365 días/);
+      assert.match(await page.locator('.hadm-sub-card').first().textContent(), /Jupyter MFA ya está abierto a todas las cuentas/);
       // the list shows the account that already has a tool
       await page.locator('[data-testid="addon-row"]').first().waitFor();
       assert.match(await page.locator('[data-testid="addon-row"]').first().textContent(), /luis@example\.com.*Certificado PSOT/);
@@ -163,12 +167,12 @@ async function enter(browser, port, platformPeriod) {
         // a custom length
         await page.getByPlaceholder('Escribe al menos 2 letras del correo').fill('ana');
         await page.locator('.hadm-pick button', { hasText: 'ana@example.com' }).click();
-        await page.locator('.hadm-addon[data-addon="jupyter"]').click();
+        await page.locator('.hadm-addon[data-addon="psot"]').click();
         await page.getByLabel('Otra duración').click();
         await page.getByLabel('Días (1 a 3650)').fill('14');
-        await page.getByRole('button', { name: 'Asignar Jupyter MFA' }).click();
-        await page.getByText(/Jupyter MFA asignado a ana@example\.com/).waitFor();
-        assert.deepEqual(calls.at(-1), ['/api/admin/addon-grant', { id: uid, email: 'ana@example.com', addon: 'jupyter', days: 14 }]);
+        await page.getByRole('button', { name: 'Asignar Certificado PSOT' }).click();
+        await page.getByText(/Certificado PSOT asignado a ana@example\.com/).waitFor();
+        assert.deepEqual(calls.at(-1), ['/api/admin/addon-grant', { id: uid, email: 'ana@example.com', addon: 'psot', days: 14 }]);
       }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert(overflow <= 1, `no horizontal scroll at ${width}px (${overflow})`);

@@ -74,7 +74,7 @@ Los archivos que empiezan por punto (`.env`, `.gitignore`) se ven en el explorad
 |---|---|
 | `jupyter-lite/` | Configuración y contenido inicial |
 | `Dockerfile` | `jupyter lite build` (versiones fijadas) → `jupyter/`, la carpeta que coincide con la dirección: Caddy sirve los `.js`/`.wasm`/`.css` directamente desde ahí; la imagen no se construye si faltan la página del lab o su bundle |
-| `jupyter-app.php` | Sirve `/jupyter/` con acceso de cualquier periodo activo (gratis o Pro), rutas contenidas en su carpeta, CSP propia (WebAssembly, workers, solo los scripts en línea de JupyterLite por su SHA-256), solo enmarcable por la plataforma |
+| `jupyter-app.php` | Sirve `/jupyter/` con acceso de cualquier periodo activo (gratis o Pro), rutas contenidas en su carpeta, CSP propia (WebAssembly, workers, solo los scripts en línea de JupyterLite por su SHA-256), solo enmarcable por la plataforma. Abierto a todas las cuentas (sin asignación del administrador); cada entrada cuesta US$20 con RaaS: se cobra a la cuenta al cargar una página de la app (`lab/index.html`…), no en la comprobación HEAD, y una recarga dentro de 30 minutos es la misma entrada (`raasChargeEntry`, `platform-raas-lib.php`; prueba: `tests/e2e/test_jupyter_raas_entry.js`) |
 | `JupyterTool.jsx`, `JupyterIcon.jsx`, `jupyter-tool.css` | Botón (logo oficial de Jupyter, `jupyter/design`, BSD-3-Clause) y ventana a pantalla completa |
 
 ## Pruebas

@@ -27,8 +27,22 @@ function trustedTls() {
  * HTTPS server on a free loopback port that executes `script` (a front controller such as router.php, or a single
  * script) with php-cgi for every request. `env` is passed to PHP. Returns {url, close}.
  */
-function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [], port = 0 }) {
+function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [], port = 0, proxy = {} }) {
   const server = https.createServer({ key: tls.key, cert: tls.cert }, (req, res) => {
+    // Like Caddy in production: some prefixes go to another local service (same Host, the scheme as a private header), streamed as it
+    // arrives, never buffered. Example: { '/api/ai-chat/': 'http://127.0.0.1:8095' } for the AI relay (ai-relay/).
+    const target = Object.entries(proxy).find(([prefix]) => req.url.startsWith(prefix));
+    if (target) {
+      const up = new URL(typeof target[1] === 'function' ? target[1]() : target[1]);
+      const fwd = require('node:http').request({ host: up.hostname, port: up.port, path: req.url, method: req.method,
+        headers: { ...req.headers, 'x-l8-railway-proto': 'https', 'x-l8-railway-real-ip': '127.0.0.1' } }, upRes => {
+        res.writeHead(upRes.statusCode, upRes.headers);
+        upRes.pipe(res);
+      });
+      fwd.on('error', () => { if (!res.headersSent) res.writeHead(502); res.end(); });
+      req.pipe(fwd);
+      return;
+    }
     const chunks = [];
     req.on('data', c => chunks.push(c));
     req.on('end', () => {

@@ -92,13 +92,15 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
     assert.equal(await page.evaluate(() => document.activeElement.dataset.ai), 'copilot');
     assert.equal(await orbit.locator('.hc-ai-orbit__item[tabindex="0"]').count(), 1, 'un solo botón en el orden de tabulación');
 
-    // 3) Elegir una lo marca y avisa (para conectarla después); volver a tocarla la desmarca.
+    // 3) Tocar una abre su chat (docs/AI_CHAT.md) y queda marcada mientras está abierto; al cerrarlo se desmarca.
     await page.evaluate(() => { window.__orbit = []; window.addEventListener('hashcod:ai-orbit', e => window.__orbit.push(e.detail)); });
     await orbit.locator('[data-ai="deepseek"]').click();
+    await page.locator('.hai[data-ai="deepseek"]').waitFor();
     assert.equal(await orbit.locator('[aria-pressed="true"]').getAttribute('data-ai'), 'deepseek');
-    await orbit.locator('[data-ai="deepseek"]').click();
+    assert.deepEqual(await page.evaluate(() => window.__orbit), [{ id: 'deepseek', name: 'DeepSeek', selected: true }]);
+    await page.keyboard.press('Escape');
+    await page.locator('.hai').waitFor({ state: 'detached' });
     assert.equal(await orbit.locator('[aria-pressed="true"]').count(), 0);
-    assert.deepEqual(await page.evaluate(() => window.__orbit), [{ id: 'deepseek', name: 'DeepSeek', selected: true }, { id: 'deepseek', name: 'DeepSeek', selected: false }]);
 
     // 4) A 1366 × 768 (donde la fila de Hashcod Command llegaba a la línea): se le hace sitio; en pantallas angostas no aparece.
     await page.setViewportSize({ width: 1366, height: 768 });

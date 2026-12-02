@@ -73,7 +73,8 @@ function frontMatter(yaml) {
   const table = el('table', undefined, 'hce-md-frontmatter'), head = el('tr'), body = el('tr');
   for (const [k, v] of pairs) { head.append(el('th', k)); body.append(el('td', v)); }
   if (fmInfo?.icon && fmInfo.title) {
-    // Una celda más, sin borde ni fondo: el icono queda fuera del recuadro, al final de la fila y centrado con ella.
+    // Una celda más, vacía y sin borde, en la fila del título: de ahí toma su altura el icono, que se ancla al borde derecho de la
+    // vista previa (al final de esa fila, fuera de la tabla) y queda centrado con ella aunque el texto ocupe varias líneas.
     const th = el('th', undefined, 'hce-md-fm-iconcell'), td = el('td', undefined, 'hce-md-fm-iconcell'), icon = el('span', undefined, 'hce-md-title-icon');
     th.setAttribute('aria-hidden', 'true');
     icon.dataset.icon = fmInfo.icon;
@@ -84,7 +85,11 @@ function frontMatter(yaml) {
   }
   table.append(el('thead'), el('tbody'));
   table.tHead.append(head); table.tBodies[0].append(body);
-  return table;
+  if (!(fmInfo?.icon && fmInfo.title)) return table;
+  const wrap = el('div', undefined, 'hce-md-fm');
+  wrap.setAttribute('style', `--hce-ti-size:${fmInfo.size}px`);
+  wrap.append(table);
+  return wrap;
 }
 
 const ALERTS = { NOTE: 'Nota', TIP: 'Consejo', IMPORTANT: 'Importante', WARNING: 'Advertencia', CAUTION: 'Precaución' };

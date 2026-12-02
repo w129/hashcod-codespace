@@ -186,6 +186,7 @@ The objective is simple: **a user downloading the latest Hashcod Codespace deskt
 - Not metered by design: anything stored only in the user's browser (Bash terminal, drawDB, Espacio de agentes).
 
 ### Parity note: Tortoise button (Machina Speculatrix)
+- **Removed on 2026-12-02 at the owner's request:** the button and its code are gone from both editions; the notes below are history.
 - **What it is:** a button to the right of the constancias tool (`#d5TortoiseTrigger`, supplied ghost-head icon: both shapes use currentColor so it stays readable while the face goes black → white) whose face is the battery of a Grey Walter «tortoise» (`center-empty-state-build/tortoise-machine.js`, `TortoiseButton.jsx`, `To
 
 ### Parity note: Career 4 below the request process

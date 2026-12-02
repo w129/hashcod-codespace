@@ -6,3 +6,5 @@
 .hce-vbox-panel button,.hce-vbox-open{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--hce-line,#ddd);border-radius:6px;padding:6px;color:inherit;background:transparent;cursor:pointer;font:inherit}.hce-vbox-panel button:disabled{opacity:.4;cursor:not-allowed}
 .hce-vbox-panel button:focus-visible,.hce-vbox-open:focus-visible{outline:2px solid currentColor;outline-offset:2px}.hce-vbox-actions{display:flex;flex-wrap:wrap;gap:5px}
 .hce-vbox-screen{display:grid;place-items:center;min-height:110px;aspect-ratio:16/9;overflow:hidden;background:#181818;color:#ddd;border-radius:6px;text-align:center;font-size:12px}.hce-vbox-screen span{padding:12px}.hce-vbox-screen img{width:100%;height:100%;object-fit:contain}.hce-vbox-error{padding:0 12px;color:#b91c1c;font-size:12px;overflow-wrap:anywhere}
+
+.hce-vbox-preview-host{height:100%;min-width:0;min-height:0;overflow:auto}.hce-vbox-preview-host.has-vbox>.hce-md{height:auto;min-height:0;overflow:visible}.hce-vbox-preview-host>.hce-vbox-panel{margin:0 12px 12px}.hce-vbox-panel img{display:block;max-width:100%;object-fit:contain}

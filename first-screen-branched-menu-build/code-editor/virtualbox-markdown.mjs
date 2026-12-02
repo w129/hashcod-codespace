@@ -1,6 +1,5 @@
 // Explicit HFM block; a document never initiates host operations by itself.
 export const VM_UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-export const VM_BLOCK_ID=/^[a-f0-9-]{36}$/i;
 export function vmSource(id){if(!VM_UUID.test(id))throw Error('Identificador inválido');return '~~~hashcod-virtualbox\nid: '+id+'\n~~~';}
 export function vmBlocks(doc){
   const result=[];let fence=null,offset=0;

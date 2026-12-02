@@ -13,13 +13,14 @@ export function refusalText(code, tool) {
   return `Inicia la sesión en la plataforma (Entrar Gratis) para usar ${tool}.`;
 }
 
-export default function PdfcraftTool({ onClose }) {
+// onOpened: called once, only when the server lets the account open PdfCraft (the RaaS charge, entry.jsx). A refusal never calls it.
+export default function PdfcraftTool({ onClose, onOpened }) {
   const [state, setState] = useState({ kind: 'loading' });   // loading | ready | refused | blocked
   useEffect(() => {
     let alive = true;
     fetch(APP, { credentials: 'same-origin', cache: 'no-store' }).then(async response => {
       if (!alive) return;
-      if (response.ok) return setState({ kind: 'ready' });
+      if (response.ok) { onOpened?.(); return setState({ kind: 'ready' }); }
       const body = await response.json().catch(() => ({}));
       setState(response.status === 403 ? { kind: 'refused', text: refusalText(body.code, 'PdfCraft') } : { kind: 'blocked' });
     }).catch(() => alive && setState({ kind: 'blocked' }));

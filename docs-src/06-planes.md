@@ -14,7 +14,7 @@ slug: planes
 
 Desde el 2 de diciembre de 2026, Hashcod Pro se paga **solo con RaaS (pago por uso)**. Ya no existen el plan **Mensual de US$20** ni el **Anual de US$192**.
 
-- **Sin cuota fija.** Cada herramienta tiene su precio por uso, de **US$0.15** (las que funcionan en tu navegador) a **US$1.49** (varias IA, máquinas o nubes). Files, Buzón y Manual no se cobran.
+- **Sin cuota fija.** Cada herramienta tiene su precio por uso, de **US$0.15** (las que funcionan en tu navegador) a **US$3.00** (Hashcod Craft). PdfCraft cuesta **US$0.80** por uso. Files, Buzón y Manual no se cobran.
 - Cada uso queda en tu bitácora con su importe. Al cerrar el mes pagas **solo lo que usaste**.
 - **Activar no cuesta nada:** si todavía no usaste ninguna herramienta, el pedido de WhatsApp pide la activación por **US$0.00**.
 - Incluye acceso completo a la plataforma, IA y almacenamiento en la nube, **Hashcod Craft** (página 2 del paginador del Toolbook) y la **primera tokenización**. **PdfCraft** (página 1) está en todas las cuentas con la plataforma activa.

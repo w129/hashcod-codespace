@@ -24,6 +24,7 @@ const RAAS_TTL = 95 * 86400;       // a little over 3 months, so a key never out
  *   0.69–0.99  IA, entrenamiento o firma con sello de tiempo
  *   1.19–1.49  varias IA a la vez, máquinas o nubes emuladas
  *   1.00       Editor de skills (decisión del dueño, 2026-12-02)
+ *   0.80       PdfCraft · 3.00 Hashcod Craft (decisión del dueño, 2026-12-02; las dos entradas de Craft, Toolbook y paginador, usan «3-2»)
  * Files, Buzón y Manual son la base de la plataforma: no se cobran ni se anotan.
  * Claves: las del Toolbook (ToolbookPanel.jsx, «1-1»…) y las de la barra de herramientas (data-raas en entry.jsx, «m-…»).
  * @return array<string, array{0:string,1:float}> clave => [nombre, precio]
@@ -33,7 +34,7 @@ function raasCatalog(): array {
         // Toolbook
         '1-1' => ['Cuaderno de IA', 0.79], '1-2' => ['Diagramas', 0.39], '1-3' => ['Backend', 0.89], '1-4' => ['drawDB', 0.29],
         '2-1' => ['Empaquetador', 0.25], '2-2' => ['Espacio de agentes', 0.49], '2-3' => ['Hashcod Bash', 0.29], '2-4' => ['Constructor visual', 0.59],
-        '3-1' => ['Escáner OCR', 0.29], '3-2' => ['Hashcod Craft', 0.39], '3-3' => ['Anatomy', 0.79], '3-4' => ['OpenCode', 0.29],
+        '3-1' => ['Escáner OCR', 0.29], '3-2' => ['Hashcod Craft', 3.00], '3-3' => ['Anatomy', 0.79], '3-4' => ['OpenCode', 0.29],
         '4-1' => ['OpenDesign', 0.59], '4-2' => ['TwinDesk', 0.49], '4-3' => ['Instalador APK', 0.15], '4-4' => ['Sistema de Diseño', 0.29],
         '5-1' => ['OpenFilm Studio', 0.99], '5-2' => ['Enviar archivos', 0.19], '5-3' => ['Mis servidores', 0.69],
         // Barra de herramientas de la pantalla principal
@@ -41,6 +42,7 @@ function raasCatalog(): array {
         'm-apk' => ['ApkStart', 0.15], 'm-jupyter' => ['Jupyter MFA', 0.39], 'm-forms' => ['Formularios PSOT', 0.20],
         'm-seal' => ['Constancias de activos', 0.99], 'm-cloudroom' => ['Cloudroom', 1.49], 'm-ubuntu' => ['Ubuntu Server', 0.59],
         'm-mail' => ['Correo (Mailflare)', 0.15], 'm-sherlock' => ['Sherlock', 0.59], 'm-cloud-services' => ['Hashcod Cloud Services', 1.19],
+        'm-pdfcraft' => ['PdfCraft', 0.80],   // página 1 del paginador: al abrirse de verdad (PdfcraftTool.jsx, onOpened)
         'm-skills' => ['Editor de skills', 1.00],   // una vez por pestaña, en el primer cambio real (lib/platform-raas.js)
     ];
 }

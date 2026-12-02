@@ -44,7 +44,7 @@ cobra una sola vez (`raas-client.js`). El checkout (pestaña RaaS) cobra el deta
 | Hashcod Bash | `2-3` | US$0.29 |
 | Constructor visual | `2-4` | US$0.59 |
 | Escáner OCR | `3-1` | US$0.29 |
-| Hashcod Craft | `3-2` | US$0.39 |
+| Hashcod Craft | `3-2` | US$3.00 (Toolbook y página 2 del paginador; al abrirse de verdad) |
 | Anatomy | `3-3` | US$0.79 |
 | OpenCode | `3-4` | US$0.29 |
 | OpenDesign | `4-1` | US$0.59 |
@@ -67,6 +67,7 @@ cobra una sola vez (`raas-client.js`). El checkout (pestaña RaaS) cobra el deta
 | Sherlock | `m-sherlock` | US$0.59 |
 | Hashcod Cloud Services | `m-cloud-services` | US$1.19 |
 | Editor de skills | `m-skills` | US$1.00 (una vez por pestaña, en el primer cambio real de un archivo) |
+| PdfCraft | `m-pdfcraft` | US$0.80 (página 1 del paginador; al abrirse de verdad) |
 
 El resumen RaaS del mes multiplica los usos por el precio actual de cada herramienta; la bitácora guarda el importe exacto de cada uso
 en el momento en que ocurrió.

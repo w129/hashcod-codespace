@@ -148,3 +148,5 @@
   .hashcod-tool-pager__nav,
   .hashcod-tool-pager__pages button { transition: none; }
 }
+/* Icono original de una app en mosaico (PdfCraft): la imagen trae sus esquinas redondeadas; sin arrastre ni selección. */
+.hashcod-tool-pager__img { display: block; width: 28px; height: 28px; border-radius: 7px; user-select: none; -webkit-user-drag: none; }

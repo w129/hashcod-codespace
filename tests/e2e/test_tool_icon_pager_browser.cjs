@@ -16,6 +16,7 @@ async function main() {
       response.setHeader('Content-Type', name.endsWith('.css') ? 'text/css' : 'application/javascript');
       return response.end(fs.readFileSync(path.join(root, 'components', name)));
     }
+    if (url.pathname === '/assets/pdfcraft/icon.png') { response.setHeader('Content-Type', 'image/png'); return response.end(fs.readFileSync(path.join(root, 'assets/pdfcraft/icon.png'))); }
     if (url.pathname.startsWith('/api/')) {
       if (request.method !== 'GET') {
         // Opening a toolbar tool is billed per use (RaaS, platform-raas-api.php): that one POST is expected; anything else is not.
@@ -57,9 +58,18 @@ async function main() {
       await preview(index).waitFor();
       assert.equal(await number(index).getAttribute('aria-current'), 'page');
       const svg = preview(index).locator('svg');
-      assert.equal(await svg.count(), 1);
-      assert.equal(await svg.evaluate(node => node.namespaceURI), 'http://www.w3.org/2000/svg');
-      assert.notEqual(await svg.locator('path').evaluate(node => getComputedStyle(node).fill), 'none', 'Supplied icons use their filled vector paths');
+      if (index === 1) {
+        // PdfCraft lleva su icono original (el león sobre rojo de storytold/pdfcraft), cargado de verdad desde el servidor.
+        const img = preview(index).locator('img');
+        assert.equal(await svg.count(), 0); assert.equal(await img.getAttribute('src'), '/assets/pdfcraft/icon.png');
+        await page.waitForFunction(el => el.complete && el.naturalWidth > 0, await img.elementHandle());
+        assert.equal(await img.evaluate(el => el.naturalWidth), 128, 'the original 128 px PdfCraft icon');
+        assert.deepEqual(await img.evaluate(el => [getComputedStyle(el).width, getComputedStyle(el).height]), ['28px', '28px'], 'its tile size (the box is scaled while it animates in)');
+      } else {
+        assert.equal(await svg.count(), 1);
+        assert.equal(await svg.evaluate(node => node.namespaceURI), 'http://www.w3.org/2000/svg');
+        assert.notEqual(await svg.locator('path').evaluate(node => getComputedStyle(node).fill), 'none', 'Supplied icons use their filled vector paths');
+      }
       assert.equal(await preview(index).isDisabled(), index === 3, 'every page opens its tool; page 3 remains pending');
       if (expected[index]) {
         assert.equal(await preview(index).getAttribute('id'), expected[index][0]);
@@ -99,7 +109,7 @@ async function main() {
     assert.equal(mutations, 0, 'Paging never submits a request or activates a tool');
     assert.deepEqual(charges, ['m-analysis'], 'only opening the analysis library is billed; paging is not');
     assert.deepEqual(errors, []);
-    console.log('PASS: five SVG pages (PdfCraft, Hashcod Craft, pending, Magpie, Markdown) on one line at 1440 px, previous/next bounds, active page, keyboard, rapid selection, filled vectors, pending third tool, existing analysis action, production mobile CSS, responsive widths and reduced motion.');
+    console.log('PASS: five pages (PdfCraft with its original icon, Hashcod Craft, pending, Magpie, Markdown) on one line at 1440 px, previous/next bounds, active page, keyboard, rapid selection, filled vectors, pending third tool, existing analysis action, production mobile CSS, responsive widths and reduced motion.');
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

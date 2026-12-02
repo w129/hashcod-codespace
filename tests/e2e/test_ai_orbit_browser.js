@@ -1,7 +1,7 @@
 'use strict';
-// Órbita de IA de la página de comienzo (components/ai-orbit.js), real de punta a punta: router.php por HTTPS (php-cgi, con su CSP)
-// y Chromium. Los 10 logos originales cargan, el círculo queda en la franja entre el panel del menú y el contenido central (sin
-// taparlos ni tapar la fila de Hashcod Command), el nombre sale al pasar o enfocar, flechas recorren el círculo, elegir uno lo marca
+// Barra de IA de la página de comienzo (components/ai-orbit.js), real de punta a punta: router.php por HTTPS (php-cgi, con su CSP)
+// y Chromium. Los 10 logos originales cargan, los botones redondos quedan en vertical sobre la línea que divide el menú de Hashcod
+// Command (sin tapar la fila de Hashcod Command), el nombre sale a la derecha al pasar o enfocar, flechas los recorren, elegir uno lo marca
 // y avisa con «hashcod:ai-orbit», y en pantallas angostas no aparece. Los SVG no traen scripts ni enlaces.
 //   node tests/e2e/test_ai_orbit_browser.js
 const assert = require('node:assert/strict');
@@ -48,7 +48,7 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
       return { ctx, page, errors, csp };
     };
 
-    // 1) A 1440 × 900: el círculo aparece en la franja, con los 10 logos originales cargados.
+    // 1) A 1440 × 900: la barra aparece con los 10 logos originales cargados.
     const { ctx, page, errors, csp } = await open({ width: 1440, height: 900 });
     const orbit = page.locator('nav.hc-ai-orbit');
     await page.waitForSelector('nav.hc-ai-orbit[data-ready="true"]', { timeout: 30000 });
@@ -56,32 +56,38 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
     assert.deepEqual(await orbit.locator('.hc-ai-orbit__item').evaluateAll(b => b.map(x => x.dataset.ai)), AIS);
     assert.deepEqual(await orbit.locator('.hc-ai-orbit__item').evaluateAll(b => b.map(x => x.getAttribute('aria-label'))),
       ['Claude (Anthropic)', 'ChatGPT (OpenAI)', 'Gemini (Google)', 'Mistral (Mistral AI)', 'DeepSeek (DeepSeek)', 'Grok (xAI)', 'Meta AI (Meta · Llama)', 'Perplexity (Perplexity AI)', 'Qwen (Alibaba Cloud)', 'Copilot (Microsoft)']);
+    // En vertical sobre la línea de división (borde derecho del panel del menú), de arriba a abajo, debajo de la fila de Hashcod Command.
     const geo = await page.evaluate(() => {
       const box = s => document.querySelector(s).getBoundingClientRect();
-      const o = box('.hc-ai-orbit'), st = box('#d5FirstBranchedMenuStage'), c = box('#d5CenterEmptyStateStage'), row = box('.hashcod-empty-state-actions-row');
+      const st = box('#d5FirstBranchedMenuStage'), row = box('.hashcod-empty-state-actions-row'), bar = box('.hc-ai-orbit');
       const items = [...document.querySelectorAll('.hc-ai-orbit__item')].map(b => b.getBoundingClientRect());
-      const hub = box('.hc-ai-orbit__hub'), cx = hub.left + hub.width / 2, cy = hub.top + hub.height / 2;
-      const radii = items.map(r => Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy));
-      return { o: { l: o.left, r: o.right, t: o.top }, st: st.right, c: c.left, rowBottom: row.bottom, minR: Math.min(...radii), maxR: Math.max(...radii) };
+      return { line: st.right, rowBottom: row.bottom, bar: { l: bar.left, r: bar.right, t: bar.top, b: bar.bottom }, xs: items.map(r => r.left + r.width / 2), ys: items.map(r => r.top), ws: items.map(r => r.width), hs: items.map(r => r.height), vh: innerHeight };
     });
-    assert.ok(geo.o.l >= geo.st && geo.o.r <= geo.c, `en la franja entre el menú (${geo.st}) y el contenido (${geo.c}): ${Math.round(geo.o.l)}–${Math.round(geo.o.r)}`);
-    assert.ok(geo.o.t >= geo.rowBottom, 'debajo de la fila de Hashcod Command, sin taparla');
-    assert.ok(geo.maxR - geo.minR < 1.5 && geo.minR > 50, `los 10 botones en un círculo (radio ${Math.round(geo.minR)}–${Math.round(geo.maxR)})`);
+    assert.ok(Math.max(...geo.xs) - Math.min(...geo.xs) < 1, 'todos en la misma columna (vertical)');
+    assert.ok(geo.ys.every((y, i) => i === 0 || y > geo.ys[i - 1] + geo.hs[i - 1]), 'uno debajo de otro, en orden, sin encimarse');
+    assert.ok(geo.ws.every((w, i) => Math.abs(w - geo.hs[i]) < 0.5 && w >= 26), 'botones redondos');
+    assert.ok(geo.bar.l >= geo.line && geo.bar.l - geo.line <= 8, `pegado a la línea de división (a ${Math.round(geo.bar.l - geo.line)} px)`);
+    assert.ok(geo.bar.t >= geo.rowBottom, 'debajo de la fila de Hashcod Command, sin taparla');
+    assert.ok(geo.bar.b <= geo.vh, 'cabe en la pantalla');
 
-    // 2) Pasar el ratón o enfocar muestra el nombre debajo; las flechas recorren el círculo.
-    const caption = orbit.locator('.hc-ai-orbit__caption');
-    assert.equal(await caption.textContent(), 'Elige una IA');
+    // 2) Pasar el ratón o enfocar muestra el nombre a la derecha del botón; las flechas recorren la barra.
+    const tip = page.locator('.hc-ai-orbit__tip');
     await orbit.locator('[data-ai="claude"]').hover();
-    assert.equal(await caption.textContent(), 'ClaudeAnthropic');
-    if (shots) { const b = await orbit.boundingBox(); await page.screenshot({ path: path.join(shots, 'orbita-ia.png'), clip: { x: b.x - 340, y: b.y - 90, width: 760, height: 360 } }); }
+    await page.waitForSelector('.hc-ai-orbit__tip.is-visible');
+    assert.equal(await tip.textContent(), 'ClaudeAnthropic');
+    const [tb, cb] = [await tip.boundingBox(), await orbit.locator('[data-ai="claude"]').boundingBox()];
+    assert.ok(tb.x > cb.x + cb.width && Math.abs((tb.y + tb.height / 2) - (cb.y + cb.height / 2)) < 2, 'a la derecha del botón, a su altura');
+    if (shots) { const b = await orbit.boundingBox(); await page.screenshot({ path: path.join(shots, 'barra-ia.png'), clip: { x: b.x - 300, y: b.y - 110, width: 640, height: b.height + 150 } }); }
     await orbit.locator('[data-ai="claude"]').focus();
-    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowDown');
     assert.equal(await page.evaluate(() => document.activeElement.dataset.ai), 'chatgpt');
-    assert.equal(await caption.textContent(), 'ChatGPTOpenAI');
+    assert.equal(await tip.textContent(), 'ChatGPTOpenAI');
     await page.keyboard.press('End');
     assert.equal(await page.evaluate(() => document.activeElement.dataset.ai), 'copilot');
-    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowDown');
     assert.equal(await page.evaluate(() => document.activeElement.dataset.ai), 'claude', 'da la vuelta');
+    await page.keyboard.press('ArrowUp');
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.ai), 'copilot');
     assert.equal(await orbit.locator('.hc-ai-orbit__item[tabindex="0"]').count(), 1, 'un solo botón en el orden de tabulación');
 
     // 3) Elegir una lo marca y avisa (para conectarla después); volver a tocarla la desmarca.
@@ -92,17 +98,18 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
     assert.equal(await orbit.locator('[aria-pressed="true"]').count(), 0);
     assert.deepEqual(await page.evaluate(() => window.__orbit), [{ id: 'deepseek', name: 'DeepSeek', selected: true }, { id: 'deepseek', name: 'DeepSeek', selected: false }]);
 
-    // 4) Al cambiar el tamaño de la ventana se recoloca; en pantallas angostas no aparece.
-    await page.setViewportSize({ width: 1920, height: 1000 });
-    await page.waitForTimeout(400);
-    const wide = await page.evaluate(() => { const o = document.querySelector('.hc-ai-orbit').getBoundingClientRect(); return { l: o.left, r: o.right, st: document.getElementById('d5FirstBranchedMenuStage').getBoundingClientRect().right, c: document.getElementById('d5CenterEmptyStateStage').getBoundingClientRect().left }; });
-    assert.ok(wide.l >= wide.st && wide.r <= wide.c, 'recolocado en la franja a 1920');
+    // 4) Pantalla baja (1366 × 768): los botones se achican para caber, sin salirse; en pantallas angostas no aparece.
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.waitForTimeout(500);
+    const low = await page.evaluate(() => { const o = document.querySelector('.hc-ai-orbit').getBoundingClientRect(), b = document.querySelector('.hc-ai-orbit__item').getBoundingClientRect(), row = document.querySelector('.hashcod-empty-state-actions-row').getBoundingClientRect(); return { top: o.top, bottom: o.bottom, btn: b.width, rowBottom: row.bottom, ready: document.querySelector('.hc-ai-orbit').dataset.ready }; });
+    assert.equal(low.ready, 'true');
+    assert.ok(low.bottom <= 768 && low.top >= low.rowBottom && low.btn >= 26 && low.btn < 34, `cabe en 768 px de alto con botones de ${low.btn} px`);
     await page.setViewportSize({ width: 820, height: 900 });
     await page.waitForTimeout(400);
     assert.equal(await orbit.isVisible(), false, 'no aparece en pantallas angostas');
     assert.deepEqual(csp, [], 'sin bloqueos de la CSP');
     assert.deepEqual(errors, []);
     await ctx.close();
-    console.log('Órbita de IA: 10 logos originales cargados y sin nada ejecutable, en círculo en la franja entre el menú y Hashcod Command, nombre al pasar/enfocar, flechas, elegir avisa, se recoloca y se oculta en pantallas angostas.');
+    console.log('Barra de IA: 10 logos originales sin nada ejecutable, botones redondos en vertical sobre la línea de división, nombre a la derecha al pasar/enfocar, flechas, elegir avisa, se achica en pantallas bajas y se oculta en las angostas.');
   } finally { await browser?.close(); app?.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

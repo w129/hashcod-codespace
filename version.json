@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.20.0",
+  "version": "200.20.1",
   "channel": "stable",
-  "publishedAt": "2026-12-02T16:50:59Z",
+  "publishedAt": "2026-12-02T17:03:14Z",
   "history": [
+    {
+      "version": "200.20.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T17:03:14Z",
+      "title": "Barra de IA en vertical sobre la línea de división",
+      "changes": [
+        "Los botones de las IA ahora van en vertical, uno debajo de otro, sobre la línea que divide el menú de Hashcod Command; el nombre sale a su derecha."
+      ]
+    },
     {
       "version": "200.20.0",
       "channel": "stable",

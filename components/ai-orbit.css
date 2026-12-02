@@ -1,92 +1,71 @@
-/* Órbita de IA (components/ai-orbit.js): círculo con los botones de las IA entre el panel del menú y el de Hashcod Command.
-   Patrón «orbiting circles» de Watermelon UI / Magic UI adaptado a la paleta zinc de la plataforma: órbita punteada, centro con
-   el destello de IA, botones redondos blancos con el logo original de cada marca y su nombre debajo. */
+/* Barra de IA (components/ai-orbit.js): botones redondos en vertical sobre la línea que divide el panel del menú del de Hashcod
+   Command. Dock vertical de Watermelon UI / Magic UI adaptado a la paleta zinc de la plataforma: cápsula blanca translúcida,
+   botones redondos con el logo original de cada marca, nombre en una etiqueta oscura a la derecha. */
 .hc-ai-orbit{
-  --hc-ai-size:176px;
-  --hc-ai-radius:70px;
-  --hc-ai-btn:36px;
+  --hc-ai-btn:34px;
   position:fixed;
   z-index:30;
-  width:var(--hc-ai-size);
-  margin:0;
-  transform:scale(var(--hc-ai-scale,1));
-  transform-origin:top left;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:6px;
+  border:1px solid #e4e4e7;
+  border-radius:999px;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  box-shadow:0 1px 2px rgba(9,9,11,.05),0 12px 28px -16px rgba(9,9,11,.3);
   font:500 12px/1.3 Inter,ui-sans-serif,-apple-system,"Segoe UI",sans-serif;
   color:#18181b;
   opacity:0;
   visibility:hidden;
-  transition:opacity .25s ease,visibility 0s linear .25s;
+  transform:translateX(-4px);
+  transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;
 }
-.hc-ai-orbit[data-ready="true"]{opacity:1;visibility:visible;transition:opacity .25s ease}
-.hc-ai-orbit__ring{position:relative;width:var(--hc-ai-size);height:var(--hc-ai-size)}
-.hc-ai-orbit__track{
-  position:absolute;
-  inset:calc(var(--hc-ai-size)/2 - var(--hc-ai-radius));
-  border:1px dashed #d4d4d8;
-  border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.55) 70%,rgba(255,255,255,0));
-  animation:hc-ai-orbit-spin 60s linear infinite;
-}
-.hc-ai-orbit__hub{
-  position:absolute;
-  top:50%;
-  left:50%;
-  display:grid;
-  place-items:center;
-  gap:0;
-  width:58px;
-  height:58px;
-  border:1px solid #e4e4e7;
-  border-radius:50%;
-  background:#fff;
-  box-shadow:0 1px 2px rgba(9,9,11,.06),0 8px 24px -12px rgba(9,9,11,.25);
-  color:#18181b;
-  transform:translate(-50%,-50%);
-}
-.hc-ai-orbit__hub svg{margin-top:4px}
-.hc-ai-orbit__hub b{margin-top:-6px;font-size:10px;font-weight:700;letter-spacing:.08em}
+.hc-ai-orbit[data-ready="true"]{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease}
+.hc-ai-orbit__head{display:grid;place-items:center;height:16px;margin-top:1px;color:#71717a;font-size:9.5px;font-weight:700;letter-spacing:.1em}
+.hc-ai-orbit__list{display:flex;flex-direction:column;gap:6px}
 .hc-ai-orbit__item{
-  position:absolute;
-  top:50%;
-  left:50%;
+  position:relative;
   display:grid;
   place-items:center;
   width:var(--hc-ai-btn);
   height:var(--hc-ai-btn);
-  margin:calc(var(--hc-ai-btn)/-2) 0 0 calc(var(--hc-ai-btn)/-2);
   padding:0;
   border:1px solid #e4e4e7;
   border-radius:50%;
   background:#fff;
-  box-shadow:0 1px 2px rgba(9,9,11,.06),0 4px 12px -6px rgba(9,9,11,.2);
+  box-shadow:0 1px 2px rgba(9,9,11,.06);
   cursor:pointer;
-  transform:rotate(var(--a)) translate(var(--hc-ai-radius)) rotate(calc(var(--a)*-1));
   transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,border-color .18s ease;
 }
-.hc-ai-orbit__item img{display:block;width:20px;height:20px;pointer-events:none;user-select:none}
-.hc-ai-orbit__item:hover,.hc-ai-orbit__item:focus-visible{
-  z-index:2;
-  border-color:#d4d4d8;
-  box-shadow:0 2px 4px rgba(9,9,11,.08),0 10px 22px -8px rgba(9,9,11,.35);
-  transform:rotate(var(--a)) translate(var(--hc-ai-radius)) rotate(calc(var(--a)*-1)) scale(1.14);
-}
+.hc-ai-orbit__item img{display:block;width:calc(var(--hc-ai-btn) * .58);height:calc(var(--hc-ai-btn) * .58);pointer-events:none;user-select:none}
+.hc-ai-orbit__item:hover,.hc-ai-orbit__item:focus-visible{z-index:2;border-color:#d4d4d8;box-shadow:0 2px 4px rgba(9,9,11,.08),0 8px 18px -8px rgba(9,9,11,.35);transform:scale(1.12)}
 .hc-ai-orbit__item:focus-visible{outline:2px solid #18181b;outline-offset:2px}
-.hc-ai-orbit__item[aria-pressed="true"]{border-color:#18181b;box-shadow:0 0 0 3px rgba(24,24,27,.12),0 8px 20px -8px rgba(9,9,11,.35)}
-.hc-ai-orbit__caption{
+.hc-ai-orbit__item[aria-pressed="true"]{border-color:#18181b;box-shadow:0 0 0 3px rgba(24,24,27,.12)}
+.hc-ai-orbit__item[aria-pressed="true"]::after{content:"";position:absolute;top:50%;left:-7px;width:3px;height:14px;border-radius:2px;background:#18181b;transform:translateY(-50%)}
+.hc-ai-orbit__tip{
+  position:fixed;
+  z-index:31;
   display:flex;
-  flex-direction:column;
-  align-items:center;
-  min-height:32px;
-  margin:6px 0 0;
-  color:#71717a;
-  font-size:11px;
-  text-align:center;
+  align-items:baseline;
+  gap:6px;
+  padding:5px 10px;
+  border-radius:8px;
+  background:#18181b;
+  color:#fff;
+  font:500 12px/1.3 Inter,ui-sans-serif,-apple-system,"Segoe UI",sans-serif;
+  white-space:nowrap;
+  pointer-events:none;
+  opacity:0;
+  transform:translate(-4px,-50%);
+  transition:opacity .15s ease,transform .15s ease;
 }
-.hc-ai-orbit__caption b{color:#18181b;font-size:12.5px;font-weight:600}
-.hc-ai-orbit__caption span{color:#a1a1aa;font-size:10.5px}
-@keyframes hc-ai-orbit-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){
-  .hc-ai-orbit,.hc-ai-orbit__item{transition:none}
-  .hc-ai-orbit__track{animation:none}
-}
-@media (max-width:899px){.hc-ai-orbit{display:none}}
+.hc-ai-orbit__tip.is-visible{opacity:1;transform:translate(0,-50%)}
+.hc-ai-orbit__tip b{font-weight:600}
+.hc-ai-orbit__tip span{color:#a1a1aa;font-size:11px}
+.hc-ai-orbit__tip i{padding:0 6px;border-radius:999px;background:#22c55e;color:#052e16;font-size:10px;font-style:normal;font-weight:700}
+.hc-ai-orbit__tip::before{content:"";position:absolute;top:50%;left:-4px;width:8px;height:8px;background:#18181b;transform:translateY(-50%) rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.hc-ai-orbit,.hc-ai-orbit__item,.hc-ai-orbit__tip{transition:none}}
+@media (max-width:899px){.hc-ai-orbit,.hc-ai-orbit__tip{display:none}}

@@ -400,7 +400,7 @@ THE SOFTWARE.
 ## Document token counter
 - **gpt-tokenizer** 3.4.0 (MIT; Bazyli Brzoska), https://github.com/niieani/gpt-tokenizer — local BPE document token count using `o200k_base`; bundled as a lazy-loaded editor chunk. See package LICENSE for terms.
 
-## LobeHub Icons (órbita de IA de la página de comienzo)
+## LobeHub Icons (barra de IA de la página de comienzo)
 
 - Source: https://github.com/lobehub/lobe-icons, npm `@lobehub/icons-static-svg` 1.107.0. License: MIT, Copyright (c) LobeHub.
 - Ten SVG files copied unmodified into `components/ai-orbit/` (claude, chatgpt←openai, gemini, mistral, deepseek, grok, meta, perplexity,

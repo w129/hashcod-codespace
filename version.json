@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.17.3",
+  "version": "200.18.0",
   "channel": "stable",
-  "publishedAt": "2026-12-02T11:43:27Z",
+  "publishedAt": "2026-12-02T12:25:56Z",
   "history": [
+    {
+      "version": "200.18.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-02T12:25:56Z",
+      "title": "Iconos en el título del editor",
+      "changes": [
+        "En el editor de código, si un Markdown empieza con una cabecera --- arriba y abajo, junto al número del título sale un árbol: al tocarlo se abre a su derecha una ventanita con unos 100 iconos lineales, buscador y colores (negro el predeterminado).",
+        "El icono elegido queda a la derecha del título, en el editor y en la vista previa, y se guarda en la propia cabecera."
+      ]
+    },
     {
       "version": "200.17.3",
       "channel": "stable",

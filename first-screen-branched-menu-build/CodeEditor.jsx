@@ -76,14 +76,78 @@ function loadCore() {
   return corePromise;
 }
 
+// Distribuciones QWERTY internas: Español Latinoamérica e Inglés US. No cambia el teclado del sistema.
+const en = {"Backquote":["`","~"],"Digit1":["1","!"],"Digit2":["2","@"],"Digit3":["3","#"],"Digit4":["4","$"],"Digit5":["5","%"],"Digit6":["6","^"],"Digit7":["7","&"],"Digit8":["8","*"],"Digit9":["9","("],"Digit0":["0",")"],"Minus":["-","_"],"Equal":["=","+"],"BracketLeft":["[","{"],"BracketRight":["]","}"],"Backslash":["\\","|"],"Semicolon":[";",":"],"Quote":["'","\""],"Comma":[",","<"],"Period":[".",">"],"Slash":["/","?"],"IntlBackslash":["\\","|"]};
+const es = {"Backquote":["|","°","¬"],"Digit1":["1","!"],"Digit2":["2","\""],"Digit3":["3","#"],"Digit4":["4","$"],"Digit5":["5","%"],"Digit6":["6","&","¬"],"Digit7":["7","/"],"Digit8":["8","("],"Digit9":["9",")"],"Digit0":["0","="],"Minus":["'","?"],"Equal":["¿","¡"],"BracketLeft":["´","¨"],"BracketRight":["+","*","~"],"Backslash":["}","]","`"],"Semicolon":["ñ","Ñ"],"Quote":["{","[","^"],"Comma":[",",";"],"Period":[".",":"],"Slash":["-","_"],"IntlBackslash":["<",">"]};
+function keyboardCharacter(event, layout) {
+  const altGraph = Boolean(event.getModifierState?.('AltGraph'));
+  if (event.isComposing || event.keyCode === 229 || event.metaKey || (!altGraph && (event.ctrlKey || event.altKey))) return null;
+  if (altGraph) {
+    if (layout !== 'es') return null;
+    if (event.code === 'KeyQ') return '@';
+    if (event.code === 'KeyE') return '€';
+    return es[event.code]?.[2] ?? null;
+  }
+  if (/^Key[A-Z]$/.test(event.code)) {
+    const upper = Boolean(event.shiftKey) !== Boolean(event.getModifierState?.('CapsLock'));
+    return upper ? event.code.slice(3) : event.code.slice(3).toLowerCase();
+  }
+  if (event.code === 'Space') return ' ';
+  if (layout === 'es' && event.code === 'Semicolon') {
+    return Boolean(event.shiftKey) !== Boolean(event.getModifierState?.('CapsLock')) ? 'Ñ' : 'ñ';
+  }
+  return (layout === 'es' ? es : en)[event.code]?.[event.shiftKey ? 1 : 0] ?? null;
+}
+function accentText(accent, char) {
+  const marks = {'´':'\u0301','¨':'\u0308','`':'\u0300','^':'\u0302','~':'\u0303'};
+  if (char === ' ' || char === accent) return accent;
+  if (/^[aeiouAEIOUnN]$/.test(char)) {
+    const combined = (char + marks[accent]).normalize('NFC');
+    if (combined.length === 1) return combined;
+  }
+  return accent + char;
+}
+function KeyboardLayoutPicker({ value, onChange }) {
+  return <label className="hce-lang-btn" title="Distribución del teclado dentro del editor">
+    <svg className="hce-lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M7 15.5h10"/></svg>
+    <select className="hce-lang-btn" aria-label="Idioma del teclado" value={value} onChange={e=>onChange(e.target.value)}><option value="es" aria-label="Español Latinoamérica">ES</option><option value="en" aria-label="English US">EN</option></select>
+  </label>;
+}
+function bindKeyboardLayout(view, layout) {
+  let pending = '';
+  const clear = () => { pending = ''; };
+  const down = event => {
+    if (event.defaultPrevented || view.state.readOnly) return;
+    if (event.isComposing || event.keyCode === 229) { clear(); return; }
+    if (pending && event.key === 'Backspace') { clear(); event.preventDefault(); event.stopImmediatePropagation(); return; }
+    const char = keyboardCharacter(event, layout);
+    if (char === null) {
+      if (!['Shift','Alt','AltGraph','Control','Meta','CapsLock'].includes(event.key)) clear();
+      return;
+    }
+    const wasPending = pending;
+    const dead = layout === 'es' && ['´','¨','`','^','~'].includes(char) && ['BracketLeft','BracketRight','Backslash','Quote'].includes(event.code);
+    if (!wasPending && !dead && char === event.key) return; // Dejar que CodeMirror procese la entrada nativa y sus extensiones.
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (dead && !wasPending) { pending = char; return; }
+    const insert = wasPending ? accentText(wasPending, char) : char;
+    pending = dead && wasPending !== char ? char : '';
+    const text = dead && wasPending !== char ? wasPending : insert;
+    view.dispatch(view.state.replaceSelection(text), { userEvent: 'input.type', scrollIntoView: true });
+  };
+  const node = view.contentDOM;
+  node.addEventListener('keydown', down, true); node.addEventListener('blur', clear);
+  return () => { node.removeEventListener('keydown', down, true); node.removeEventListener('blur', clear); };
+}
+
 function readPrefs() {
   try {
     const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
     const rules = { ...DEFAULT_RULES };
     if (p.mdRules && typeof p.mdRules === 'object') for (const k of Object.keys(rules)) if (typeof p.mdRules[k] === 'boolean') rules[k] = p.mdRules[k];
     return { dark: Boolean(p.dark), fontSize: Math.min(18, Math.max(11, Number(p.fontSize) || 12.5)), explorer: Boolean(p.explorer),
-      collapsed: Array.isArray(p.collapsed) ? p.collapsed.filter(x => typeof x === 'string').slice(0, 200) : [], mdRules: rules };
-  } catch { return { dark: false, fontSize: 12.5, explorer: false, collapsed: [], mdRules: { ...DEFAULT_RULES } }; }
+      collapsed: Array.isArray(p.collapsed) ? p.collapsed.filter(x => typeof x === 'string').slice(0, 200) : [], mdRules: rules, keyboardLayout: p.keyboardLayout === 'es' || p.keyboardLayout === 'en' ? p.keyboardLayout : (/^es\b/i.test(navigator.language) ? 'es' : 'en') };
+  } catch { return { dark: false, fontSize: 12.5, explorer: false, collapsed: [], mdRules: { ...DEFAULT_RULES }, keyboardLayout: 'es' }; }
 }
 
 function download(value, filename) {
@@ -457,6 +521,10 @@ export default function CodeEditor() {
   React.useEffect(() => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* sin almacenamiento */ } }, [prefs]);
   prefsRef.current = prefs;
   React.useEffect(() => { editor.current?.setMdRules(prefs.mdRules); }, [prefs.mdRules, status]);
+  React.useEffect(() => {
+    if (status !== 'ready' || !editor.current?.view) return undefined;
+    return bindKeyboardLayout(editor.current.view, prefs.keyboardLayout);
+  }, [prefs.keyboardLayout, status]);
   // Barra de Markdown: los mandos los hace el núcleo sobre la selección del editor.
   const mdCmd = (name, arg) => {
     if (!editor.current) { start(); setToast({ text: 'El editor se está cargando: inténtalo en un momento.' }); return; }
@@ -777,6 +845,7 @@ export default function CodeEditor() {
         : <button type="button" className="hce-name" title="Cambiar el nombre (la extensión decide el lenguaje)" onClick={() => setRenaming(true)}>{file.name}</button>}
     </div>
     <div className="hce-actions">
+      <KeyboardLayoutPicker value={prefs.keyboardLayout} onChange={keyboardLayout => setPrefs(p => ({ ...p, keyboardLayout }))} />
       {isMd && <span className="hce-md-stats" title="Tokens del documento completo (o200k_base), calculados localmente" aria-label={tokenLabel}>{tokenLabel}</span>}
       <button type="button" className="hce-icon" aria-label={expanded ? 'Vista compacta' : 'Vista amplia'} title={expanded ? 'Vista compacta (Esc)' : 'Vista amplia'} onClick={() => setExpanded(v => !v)}><Icon icon={expanded ? ArrowShrink01Icon : ArrowExpand01Icon} /></button>
     </div>

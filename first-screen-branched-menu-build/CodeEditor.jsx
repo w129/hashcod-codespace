@@ -21,6 +21,9 @@ import MarkdownBar, { DEFAULT_RULES, TokenizeRocketIcon } from './code-editor/Ma
 import { readToken, readRepo } from './code-editor/github';
 import { makeZip } from './code-editor/zip';
 import './code-editor.css';
+import './code-editor/virtualbox.css';
+import VirtualBoxPanel from './code-editor/VirtualBoxPanel';
+import {vmBlocks} from './code-editor/virtualbox-markdown.mjs';
 import MarkdownTracePicker from './code-editor/MarkdownTracePicker';
 import DiagramEditorPanel from './code-editor/DiagramEditorPanel';
 import {parseDiagram,DIAGRAM_SHAPES} from './code-editor/hfm-diagram.mjs';
@@ -30,7 +33,7 @@ import { saveLocalFile } from './code-editor/local-save.mjs';
 import { folderPreference, saveInFolder } from './code-editor/folder-sync.mjs';
 import FolderSyncButton from './code-editor/FolderSyncButton';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261201-hfm-visual-diagram1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261201-hfm-virtualbox1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -147,6 +150,8 @@ export default function CodeEditor() {
   const [consoleLines, setConsoleLines] = React.useState([]);
   const [runState, setRunState] = React.useState(null); // null | {status:'running'} | {status, ms}
   const [mdPreview, setMdPreview] = React.useState(false);
+  const [vbox,setVbox]=React.useState(null);
+  React.useEffect(()=>{setVbox(null);},[active,mdPreview]);
   const [previewHtml, setPreviewHtml] = React.useState('');
   const diagramPreviewSource=React.useRef(null);
   const [diagramPanel,setDiagramPanel]=React.useState(null);
@@ -461,6 +466,7 @@ export default function CodeEditor() {
   const mdCmd = (name, arg) => {
     if (!editor.current) { start(); setToast({ text: 'El editor se está cargando: inténtalo en un momento.' }); return; }
     const ok = editor.current.markdown(name, arg);
+    if(name==='virtualbox-block'){if(ok)setMdPreview(true);else setToast({text:'Inserta VirtualBox fuera de un bloque de código.'});}
     if(name==='diagram-block'){if(ok){if(!expanded)setMdPreview(false);}else setToast({text:'Inserta el diagrama fuera de un bloque de código.'});}
     if(name==='repo-card'){if(ok){if(!expanded)setMdPreview(false);}else setToast({text:'Inserta el repositorio fuera de un bloque de código.'});}
     if(name==='python-block'||name==='java-block'||name==='c-block'){
@@ -556,6 +562,12 @@ export default function CodeEditor() {
     }
   };
   const onPreviewClick = e => {
+    const vm=e.target.closest('button[data-hfm-vbox]');
+    if(vm&&e.currentTarget.contains(vm)){
+      const id=vm.dataset.hfmVbox;const matches=vmBlocks(editor.current?.getDoc()??file.doc).filter(b=>b.id===id);
+      if(matches.length!==1){setToast({text:'El bloque VirtualBox no es único.'});return;}
+      setVbox({id,fileId:file.id});return;
+    }
     const tool=e.target.closest('button[data-hfm-diagram-action]');
     if(tool){e.preventDefault();openDiagram(tool,tool.dataset.hfmDiagramAction);return;}
     const diagramNode=e.target.closest('[data-hfm-node]');
@@ -765,7 +777,7 @@ export default function CodeEditor() {
       {consoleLines.map((l, i) => <pre key={i} className={`hce-console-line is-${l.type}`}><span>{l.t} ms</span>{l.text}</pre>)}
     </div>
   </div>;
-  const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} onInput={onPreviewInput} onPointerDown={onDiagramDown} onPointerMove={onDiagramMove} onPointerUp={e=>finishDiagramDrag(e)} onPointerCancel={e=>finishDiagramDrag(e,true)} onLostPointerCapture={e=>finishDiagramDrag(e,true)} onKeyDown={onDiagramKey} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
+  const previewPane = mdPreview && isMd && <div className={`hce-vbox-preview-host${vbox?.fileId===file.id?" has-vbox":""}`}><div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} onInput={onPreviewInput} onPointerDown={onDiagramDown} onPointerMove={onDiagramMove} onPointerUp={e=>finishDiagramDrag(e)} onPointerCancel={e=>finishDiagramDrag(e,true)} onLostPointerCapture={e=>finishDiagramDrag(e,true)} onKeyDown={onDiagramKey} dangerouslySetInnerHTML={{ __html: previewHtml }} />{vbox?.fileId===file.id&&<VirtualBoxPanel key={vbox.id} onClose={()=>setVbox(null)} onCapture={image=>vbox.fileId===activeRef.current&&Boolean(editor.current?.markdown('virtualbox-capture',{id:vbox.id,image}))}/>}</div>;
   const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} qrFileId={file.id} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
   const tokenLabel = tokenError ? 'Tokens no disponibles' : tokenCount === undefined ? 'Calculando tokens…' : `${tokenCount.toLocaleString('es-DO')} ${tokenCount === 1 ? 'token' : 'tokens'}`;
   const header = <div className="hce-header">

@@ -126,7 +126,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
           <div className="hco-pricing-head"><span>Hashcod Pro · RaaS, pago por uso</span>
             <div className="hco-partner-links">{AFFILIATE_PARTNERS.map(p => { const Icon = PARTNER_ICON[p.key]; return <a key={p.key} className="hco-railway" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.label} (enlace de Hashcod)`} title={p.label}><Icon />{!PARTNER_WORDMARK[p.key] && <span>{p.label}</span>}</a>; })}</div>
           </div>
-          <div>{promo && order.total > 0 && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{`US$${RAAS_RANGE.min.toFixed(2)}–${RAAS_RANGE.max.toFixed(2)} por herramienta`}</span></div>
+          <div>{promo && order.total > 0 && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{`US$${RAAS_RANGE.min.toFixed(2)}–${RAAS_RANGE.upTo.toFixed(2)} por herramienta`}</span></div>
           <p className="hco-first-payment">{raas ? `${raas.totalClicks} acción${raas.totalClicks === 1 ? '' : 'es'} de herramientas este mes (${raas.month})` : 'Cargando tu consumo de este mes…'}</p>
         </div>
         <p className="hco-plan-only"><span className="hco-plan-dot" aria-hidden="true" /><span>Único plan: <strong>RaaS</strong>, sin cuota fija. Pagas cada mes solo las herramientas que usaste.</span></p>

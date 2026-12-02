@@ -74,6 +74,7 @@ async function run() {
         assert.match(await checkout.locator('.hco-totals').textContent(), /Activar Hashcod Pro con RaaS no cuesta nada/);
       }
       assert.match(await checkout.locator('.hco-totals').textContent(), /Incluido en Hashcod ProHashcod Craft y la primera tokenización/);
+      assert.equal(await checkout.locator('.hco-pricing span', { hasText: 'por herramienta' }).first().textContent(), 'US$0.15–100.00 por herramienta');
       // RaaS with their own price (2026-12-02), added to the month's total only when they happen: PSOT certificate and Jupyter MFA
       assert.doesNotMatch(await checkout.locator('.hco-totals').textContent(), /PSOT|Jupyter/);
       const extras = await checkout.locator('.hco-extra').evaluateAll(els => els.map(e => [e.querySelector('strong').textContent, e.querySelector('.hco-extra-price').firstChild.textContent]));

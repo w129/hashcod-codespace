@@ -28,10 +28,11 @@ const RAAS_TTL = 95 * 86400;       // a little over 3 months, so a key never out
  *  20.00      Jupyter MFA, por entrada (abierto a todas las cuentas; se cobra en el servidor al cargar su página, raasChargeEntry)
  *  67.00      cada certificado PSOT emitido a una cuenta (se cobra a esa cuenta en el servidor al sellarse, constancia.php)
  * Files, Buzón y Manual son la base de la plataforma: no se cobran ni se anotan.
- * Claves: las del Toolbook (ToolbookPanel.jsx, «1-1»…) y las de la barra de herramientas (data-raas en entry.jsx, «m-…»).
+ * Claves: las del Gitbook (ToolbookPanel.jsx, «1-1»…) y las de la barra de herramientas (data-raas en entry.jsx, «m-…»).
+ * Estos son los precios de partida: el administrador puede cambiarlos (Negocio › Precios RaaS, raasSetPrice); raasCatalog() da los vigentes.
  * @return array<string, array{0:string,1:float}> clave => [nombre, precio]
  */
-function raasCatalog(): array {
+function raasDefaultCatalog(): array {
     return [
         // Toolbook
         '1-1' => ['Cuaderno de IA', 0.79], '1-2' => ['Diagramas', 0.39], '1-3' => ['Backend', 0.89], '1-4' => ['drawDB', 0.29],
@@ -50,6 +51,103 @@ function raasCatalog(): array {
         'psot-cert' => ['Certificado PSOT', 67.00],
     ];
 }
+// ---- Precios que pone el administrador ----
+// Un solo documento (shared-kv en producción, un archivo sin base de datos): {prices: {clave: centavos}, seen: {clave: [centavos…]},
+// log: [{key, from, to, at, by}]}. «seen» guarda cada precio que tuvo una herramienta, para poder leer los contadores de cada precio
+// (raasCounterKey): un uso se cuenta con el precio que tenía al ocurrir y un cambio nunca se aplica hacia atrás.
+const RAAS_PRICES_NS = 'raas-prices';
+const RAAS_PRICE_MAX = 100.0;      // tope por uso (o por entrada o certificado) que el administrador puede poner
+const RAAS_PRICE_LOG = 200;        // cambios que se guardan en el historial
+
+function raasPricesFile(): string { return raasDir() . '/prices.json'; }
+function raasPricesDecode(?string $raw): array {
+    $d = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
+    return ['prices' => is_array($d['prices'] ?? null) ? $d['prices'] : [], 'seen' => is_array($d['seen'] ?? null) ? $d['seen'] : [], 'log' => is_array($d['log'] ?? null) ? array_values($d['log']) : []];
+}
+/** El documento de precios, leído una vez por petición ($reset lo vuelve a leer). Si no se puede leer, rigen los precios de partida. */
+function raasPriceDoc(bool $reset = false): array {
+    static $doc = null;
+    if ($reset) $doc = null;
+    if ($doc !== null) return $doc;
+    try {
+        require_once __DIR__ . '/shared-kv.php';
+        $raw = sharedKvEnabled() ? sharedKvGet(RAAS_PRICES_NS, 'catalog') : (is_file(raasPricesFile()) ? (string)file_get_contents(raasPricesFile()) : null);
+        return $doc = raasPricesDecode($raw);
+    } catch (Throwable $e) {
+        error_log('[raas-prices] read: ' . get_class($e));
+        return raasPricesDecode(null);   // sin guardar en caché: la próxima petición vuelve a intentarlo
+    }
+}
+function raasCents(float $usd): int { return (int)round($usd * 100); }
+
+/** Los precios vigentes: los de partida con los cambios del administrador. */
+function raasCatalog(): array {
+    $catalog = raasDefaultCatalog();
+    foreach (raasPriceDoc()['prices'] as $key => $cents) if (isset($catalog[$key]) && is_int($cents) && $cents >= 0) $catalog[$key][1] = (float)($cents / 100);
+    return $catalog;
+}
+
+/** Cada precio (en centavos) que tuvo $button: el de partida, los que puso el administrador y el vigente. */
+function raasPriceVariants(string $button): array {
+    $default = raasDefaultCatalog()[$button][1] ?? null;
+    if ($default === null) return [];
+    $seen = array_filter((array)(raasPriceDoc()['seen'][$button] ?? []), 'is_int');
+    return array_values(array_unique(array_merge([raasCents($default)], $seen, [raasCents(raasPrice($button))])));
+}
+
+/** Cambia el precio de una herramienta (null o el de partida: vuelve al de partida). Rige desde ahora; lo ya usado no cambia. */
+function raasSetPrice(string $key, ?float $usd, string $by): array {
+    $defaults = raasDefaultCatalog();
+    if (!isset($defaults[$key])) throw new InvalidArgumentException('Esa herramienta no existe.');
+    if ($usd !== null && !(is_finite($usd) && $usd >= 0 && $usd <= RAAS_PRICE_MAX)) throw new InvalidArgumentException('El precio debe estar entre US$0.00 y US$' . number_format(RAAS_PRICE_MAX, 2) . '.');
+    $to = $usd === null ? raasCents($defaults[$key][1]) : raasCents($usd);
+    $change = null;
+    $edit = function (array $doc) use ($key, $to, $by, $defaults, &$change): array {
+        $from = (int)($doc['prices'][$key] ?? raasCents($defaults[$key][1]));
+        if ($to === raasCents($defaults[$key][1])) unset($doc['prices'][$key]); else $doc['prices'][$key] = $to;
+        $seen = array_filter((array)($doc['seen'][$key] ?? []), 'is_int');
+        $doc['seen'][$key] = array_values(array_unique(array_merge($seen, [$from, $to])));
+        if ($from !== $to) {
+            $change = ['key' => $key, 'from' => (float)($from / 100), 'to' => (float)($to / 100), 'at' => time(), 'by' => $by];
+            $doc['log'] = array_slice(array_merge([$change], $doc['log']), 0, RAAS_PRICE_LOG);
+        }
+        return $doc;
+    };
+    require_once __DIR__ . '/shared-kv.php';
+    if (sharedKvEnabled()) {
+        sharedKvUpdate(RAAS_PRICES_NS, 'catalog', fn(?string $raw) => ['write', (string)json_encode($edit(raasPricesDecode($raw)), JSON_UNESCAPED_SLASHES)], true);
+    } else {
+        $h = fopen(raasPricesFile(), 'c+');
+        if ($h === false) throw new RuntimeException('raas_prices_storage');
+        try {
+            flock($h, LOCK_EX);
+            $doc = $edit(raasPricesDecode((string)stream_get_contents($h)));
+            ftruncate($h, 0); rewind($h); fwrite($h, (string)json_encode($doc, JSON_UNESCAPED_SLASHES)); fflush($h);
+        } finally { flock($h, LOCK_UN); fclose($h); }
+    }
+    raasPriceDoc(true);
+    return ['key' => $key, 'price' => (float)($to / 100), 'change' => $change];
+}
+
+/** Lo que ve el administrador: cada herramienta con su precio vigente y el de partida, más los últimos cambios. */
+function raasPriceAdminView(): array {
+    $defaults = raasDefaultCatalog();
+    $doc = raasPriceDoc();
+    $changedAt = [];
+    foreach ($doc['log'] as $c) if (is_array($c) && isset($c['key']) && !isset($changedAt[$c['key']])) $changedAt[$c['key']] = (int)($c['at'] ?? 0);
+    $tools = [];
+    foreach (raasCatalog() as $key => [$label, $price]) {
+        $group = in_array($key, raasServerOnly(), true) ? 'server' : (str_starts_with($key, 'm-') ? 'toolbar' : 'gitbook');
+        $unit = $key === 'psot-cert' ? 'certificado' : ($key === 'm-jupyter' ? 'entrada' : 'uso');
+        $tools[] = ['key' => $key, 'label' => $label, 'group' => $group, 'unit' => $unit, 'price' => $price, 'default' => $defaults[$key][1],
+            'changed' => raasCents($price) !== raasCents($defaults[$key][1]), 'changedAt' => $changedAt[$key] ?? null];
+    }
+    $labels = raasButtons();
+    $log = array_map(fn($c) => ['key' => (string)$c['key'], 'label' => $labels[$c['key']] ?? (string)$c['key'], 'from' => (float)$c['from'], 'to' => (float)$c['to'], 'at' => (int)$c['at']],
+        array_values(array_filter($doc['log'], fn($c) => is_array($c) && isset($c['key'], $c['from'], $c['to'], $c['at']))));
+    return ['tools' => $tools, 'log' => array_slice($log, 0, 50), 'max' => RAAS_PRICE_MAX];
+}
+
 /** Claves que solo cobra el servidor: POST /api/platform-raas las rechaza (Jupyter se cobra al cargar, el PSOT al emitirse). */
 function raasServerOnly(): array { return ['m-jupyter', 'psot-cert']; }
 /** Una entrada a Jupyter MFA dura 30 minutos desde la última carga: recargar o volver a abrir dentro de ese tiempo no cobra otra vez. */
@@ -67,16 +165,21 @@ function raasMonthsToCheck(): array {
 }
 
 function raasSummarize(array $byButton): array {
+    // claves «botón@centavos»: usos contados con ese precio; «botón» sola: usos de antes de los precios editables, al precio de partida
     $labels = raasButtons();
-    $items = [];
+    $defaults = raasDefaultCatalog();
+    $lines = [];
     $totalClicks = 0;
-    foreach ($byButton as $key => $count) {
-        if (!isset($labels[$key])) continue;
+    foreach ($byButton as $raw => $count) {
+        if (preg_match('/^([a-z0-9-]+)(?:@(\d{1,6}))?$/D', (string)$raw, $m) !== 1 || !isset($labels[$m[1]])) continue;
         $count = (int)$count;
         if ($count <= 0) continue;
+        $cents = isset($m[2]) ? (int)$m[2] : raasCents($defaults[$m[1]][1]);
         $totalClicks += $count;
-        $items[] = ['key' => $key, 'label' => $labels[$key], 'count' => $count, 'price' => raasPrice($key), 'usd' => round($count * raasPrice($key), 2)];
+        $lines[$m[1] . '@' . $cents] = ['key' => $m[1], 'cents' => $cents, 'count' => ($lines[$m[1] . '@' . $cents]['count'] ?? 0) + $count];
     }
+    // una línea por herramienta y precio: si el precio cambió en el mes, cada uso se ve con el que tenía
+    $items = array_values(array_map(fn($l) => ['key' => $l['key'], 'label' => $labels[$l['key']], 'count' => $l['count'], 'price' => (float)($l['cents'] / 100), 'usd' => round($l['count'] * $l['cents'] / 100, 2)], $lines));
     usort($items, fn($a, $b) => $b['usd'] <=> $a['usd'] ?: $b['count'] <=> $a['count']);
     return [
         'month' => raasCurrentMonth(),
@@ -110,7 +213,7 @@ function raasFileRecordClick(string $visitorId, string $button): array {
 
         $month = raasCurrentMonth();
         if (!isset($data[$month]) || !is_array($data[$month])) $data[$month] = [];
-        if (isset($labels[$button])) $data[$month][$button] = (int)($data[$month][$button] ?? 0) + 1;
+        if (isset($labels[$button])) { $k = raasCounterKey($button); $data[$month][$k] = (int)($data[$month][$k] ?? 0) + 1; }
 
         $months = array_keys($data);
         rsort($months);
@@ -139,13 +242,15 @@ function raasFileCounts(string $visitorId): array {
 function raasRedisKey(string $visitorId, string $month, string $button): string {
     return $visitorId . ':' . $month . ':' . $button;
 }
+/** Contador de un uso: la herramienta con el precio vigente en centavos («3-2@300»). */
+function raasCounterKey(string $button): string { return $button . '@' . raasCents(raasPrice($button)); }
 
 /** @return array|null null = Redis unavailable right now, caller falls back to the file. */
 function raasRedisRecordClick(string $visitorId, string $button): ?array {
     $labels = raasButtons();
     if (!isset($labels[$button])) return raasRedisRead($visitorId);
     $month = raasCurrentMonth();
-    $count = sharedStateIncr('raas', raasRedisKey($visitorId, $month, $button), 1, RAAS_TTL);
+    $count = sharedStateIncr('raas', raasRedisKey($visitorId, $month, raasCounterKey($button)), 1, RAAS_TTL);
     if ($count === null) return null;
     return raasRedisRead($visitorId);
 }
@@ -160,10 +265,13 @@ function raasRedisRead(string $visitorId): ?array {
 function raasRedisCounts(string $visitorId): ?array {
     $month = raasCurrentMonth();
     $byButton = [];
+    if (!sharedStateConfigured()) return null;   // Redis isn't set up at all
     foreach (array_keys(raasButtons()) as $button) {
-        $v = sharedStateGet('raas', raasRedisKey($visitorId, $month, $button));
-        if ($v === null && !sharedStateConfigured()) return null;   // not just an empty count: Redis isn't set up at all
-        if (is_string($v) && is_numeric($v)) $byButton[$button] = (int)$v;
+        // los usos de antes de los precios editables («botón») y los de cada precio que tuvo («botón@centavos»)
+        foreach (array_merge([$button], array_map(fn($c) => $button . '@' . $c, raasPriceVariants($button))) as $key) {
+            $v = sharedStateGet('raas', raasRedisKey($visitorId, $month, $key));
+            if (is_string($v) && is_numeric($v)) $byButton[$key] = (int)$v;
+        }
     }
     return $byButton;
 }

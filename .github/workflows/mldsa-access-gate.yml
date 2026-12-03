@@ -16,6 +16,12 @@ on:
       - privacy.php
       - raas-debt-lib.php
       - admin-raas-spend-lib.php
+      - platform-raas-lib.php
+      - center-empty-state-build/raas-prices.js
+      - center-empty-state-build/admin/RaasPricesView.jsx
+      - center-empty-state-build/admin/raas-prices.css
+      - tests/test_raas_prices.php
+      - tests/e2e/test_admin_raas_prices_browser.js
       - admin-passkey-lib.php
       - tests/test_admin_actions.php
       - center-empty-state-build/RaasDebtGate.jsx
@@ -244,12 +250,14 @@ jobs:
           php tests/test_platform_policies.php
           php tests/test_raas_debt.php
           php tests/test_admin_raas_spend.php
+          php tests/test_raas_prices.php
           php tests/test_admin_actions.php
           node tests/e2e/test_policy_consent_browser.js
           command -v php-cgi >/dev/null || sudo apt-get install -y --no-install-recommends php8.3-cgi >/dev/null   # the tooldock tests serve PHP over HTTPS through CGI
           node tests/test_toolbook_dock_api.js
           node tests/e2e/test_tooldock_browser.js
           node tests/e2e/test_raas_debt_browser.js
+          node tests/e2e/test_admin_raas_prices_browser.js
           node tests/e2e/test_platform_requests_api.js
           node tests/e2e/test_request_flowchart_browser.js
           node tests/e2e/test_page_mascot_walker.js

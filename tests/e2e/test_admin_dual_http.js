@@ -163,8 +163,36 @@ const enter = async (octet, device) => {
     const once = await prove('account-delete', uid);
     assert.notEqual((await del(uid, once)).status, 428); assert.equal((await del(uid, once)).status, 428, 'an action token works once');
 
+    let audit;
+    // --- 5b. RaaS prices (Negocio › Precios RaaS): reading needs the administrator; each change needs a proof for that exact tool
+    const pricesFile = path.join(root, 'data_storage/platform-raas/prices.json');
+    const pricesBefore = fs.existsSync(pricesFile) ? fs.readFileSync(pricesFile) : null;
+    try {
+      const prices = (body, token, cookie = session, extra = {}) => call(port, body === undefined ? 'GET' : 'POST', '/api/admin/raas-prices', body, { ...net(2, cookie), 'X-Forwarded-Proto': 'https', ...(token ? { 'X-Hashcod-Admin-Action': token } : {}), ...extra });
+      assert.equal((await prices(undefined, null, '')).status, 403, 'prices: not the administrator, refused');
+      const list = await prices();
+      assert.equal(list.status, 200, JSON.stringify(list.json));
+      assert.equal(list.json.tools.find(t => t.key === '3-2').price, 3, 'Hashcod Craft starts at US$3.00');
+      { const r = await prices({ key: '3-2', usd: 2.5 }); assert.equal(r.status, 428, 'a price change needs a proof: ' + JSON.stringify(r.json)); }
+      assert.equal((await prices({ key: '3-2', usd: 2.5 }, await prove('raas-price', '1-1'))).status, 428, 'a proof for another tool does not change this one');
+      assert.equal((await prices({ key: '3-2', usd: 2.5 }, await prove('raas-payment', '3-2'))).status, 428, 'a proof for another action does not change a price');
+      assert.equal((await prices({ key: '3-2', usd: 2.5 }, await prove('raas-price', '3-2'), session, { 'Sec-Fetch-Site': 'cross-site' })).status, 403, 'cross-site: refused');
+      const bad = await prices({ key: '3-2', usd: 500 }, await prove('raas-price', '3-2'));
+      assert.deepEqual([bad.status, bad.json.error], [400, 'El precio debe estar entre US$0.00 y US$100.00.'], 'over the cap: refused');
+      const once = await prove('raas-price', '3-2');
+      const set = await prices({ key: '3-2', usd: 2.5 }, once);
+      assert.equal(set.status, 200, JSON.stringify(set.json));
+      assert.equal(set.json.price, 2.5); assert.equal(set.json.tools.find(t => t.key === '3-2').changed, true);
+      assert.deepEqual([set.json.log[0].key, set.json.log[0].from, set.json.log[0].to], ['3-2', 3, 2.5], 'the change is in the history');
+      assert.equal((await prices({ key: '3-2', usd: 2 }, once)).status, 428, 'a price proof works once');
+      const back = await prices({ key: '3-2', usd: null }, await prove('raas-price', '3-2'));
+      assert.deepEqual([back.status, back.json.price, back.json.tools.find(t => t.key === '3-2').changed], [200, 3, false], 'reset to the starting price');
+      audit = (await post('audit', {}, net(2, session))).json;
+      assert.ok(audit.entries.some(e => e.event === 'raas-price'), 'each price change is in the audit chain');
+    } finally { if (pricesBefore) fs.writeFileSync(pricesFile, pricesBefore); else fs.rmSync(pricesFile, { force: true }); }
+
     // --- 6. the audit chain: every step above is a link; editing or deleting one is detected
-    let audit = (await post('audit', {}, net(2, session))).json;
+    audit = (await post('audit', {}, net(2, session))).json;
     assert.equal(audit.chain.ok, true); assert(audit.chain.count >= 12, 'links: ' + audit.chain.count);
     const events = audit.entries.map(e => e.event);
     for (const e of ['entry', 'key-accepted', 'passkey-refused', 'passkey-register', 'action-proved', 'action-refused']) assert(events.includes(e), 'logged: ' + e + ' in ' + events.join(','));

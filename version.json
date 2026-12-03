@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.33.1",
+  "version": "200.34.0",
   "channel": "stable",
-  "publishedAt": "2026-12-03T19:03:10Z",
+  "publishedAt": "2026-12-03T19:56:12Z",
   "history": [
+    {
+      "version": "200.34.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-03T19:56:12Z",
+      "title": "Precios RaaS desde el admin",
+      "changes": [
+        "El administrador asigna y cambia el precio de cada herramienta en Negocio › Precios RaaS, con su llave y auditoría",
+        "Un cambio de precio nunca es retroactivo: cada uso se cobra al precio que tenía",
+        "El checkout, la FAQ, Seal y Jupyter MFA muestran los precios reales del servidor; se quitó «US$0.15–100.00 por herramienta»",
+        "La tooldock ya no puede tumbar la página con una respuesta inesperada del servidor"
+      ]
+    },
     {
       "version": "200.33.1",
       "channel": "stable",

@@ -39,3 +39,27 @@ desde su primer cobro, sin recortar meses anteriores.
 ## Deuda y pagos
 
 Cada cuenta muestra también su saldo RaaS y su estado (al día, con deuda, bloqueada); el filtro «Con deuda» y el panel para registrar o anular pagos se explican en `docs/RAAS_DEBT.md`.
+
+## Precios RaaS (Negocio › Precios RaaS)
+
+El administrador asigna y cambia el precio de cada herramienta desde el panel; ningún texto de la plataforma escribe un precio a mano.
+
+- **Dónde viven:** `platform-raas-lib.php`. `raasDefaultCatalog()` es la lista de partida; los cambios del administrador se guardan como
+  excepciones en el almacén compartido (PostgreSQL, `raas-prices/catalog`; en local `data_storage/platform-raas/prices.json`).
+  `raasCatalog()` devuelve la lista vigente y `GET /api/platform-raas` la manda a la plataforma en `prices`.
+- **Nunca retroactivo:** cada uso se cuenta con el precio que tenía (`herramienta@centavos`). Si un precio cambia a mitad de mes,
+  el resumen muestra dos líneas (antes y después). La bitácora de deuda ya guardaba el precio de cada uso, así que la deuda tampoco cambia.
+- **Límites:** de US$0.00 (gratis) a US$100.00 por uso; «Restablecer» vuelve al precio de partida.
+- **Seguridad:** `GET/POST /api/admin/raas-prices`. El POST exige la sesión de administrador, mismo origen y, con la doble entrada activa,
+  una prueba de llave (acción `raas-price`, de un solo uso, ligada a esa herramienta). Cada cambio queda en la auditoría encadenada
+  (`raas-price`) y en «Últimos cambios» del panel.
+- **Textos que leen el precio vigente:** el checkout (rango «por uso», extras PSOT y Jupyter MFA, beneficios), la FAQ, Seal, Jupyter MFA y
+  la pestaña de complementos del admin (`center-empty-state-build/raas-prices.js`).
+
+### Pruebas
+
+- `php tests/test_raas_prices.php` (archivo) y `RAAS_TEST_REDIS=redis://127.0.0.1:6390/0 php tests/test_raas_prices.php` (Redis):
+  cambios no retroactivos, claves antiguas, límites, restablecer y la vista del admin.
+- `node tests/e2e/test_admin_dual_http.js`: la ruta real con la prueba de llave por herramienta, origen cruzado, tope y auditoría.
+- `node tests/e2e/test_admin_raas_prices_browser.js`: el panel real con la librería real detrás, a 1280 y 390 px.
+- `node tests/e2e/test_platform_period_browser.js`: el checkout muestra los precios del servidor, también después de un cambio.

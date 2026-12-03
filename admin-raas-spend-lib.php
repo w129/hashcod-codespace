@@ -179,3 +179,34 @@ function adminRaasPaymentApi(): void {
     if ($debt !== null) unset($debt['months']);
     $reply(['ok' => true, 'debt' => $debt]);
 }
+
+/**
+ * GET/POST /api/admin/raas-prices: los precios RaaS de cada herramienta (platform-raas-lib.php, raasSetPrice).
+ * GET: cada herramienta con su precio vigente y el de partida, y los últimos cambios.
+ * POST {key, usd}: pone un precio (US$0.00–100.00); {key, usd: null} vuelve al de partida. Rige desde ese momento: los usos ya hechos
+ * se quedan con el precio que tenían. adminRequire() ya exige el administrador en router.php; además, misma página de origen y, con la
+ * doble entrada armada, una prueba de la llave de hardware para esa herramienta («raas-price»). Cada cambio queda auditado.
+ */
+function adminRaasPricesApi(): void {
+    require_once __DIR__ . '/platform-raas-lib.php';
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    $reply = function (array $body, int $status = 200): never { http_response_code($status); echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; };
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if ($method === 'GET') $reply(['ok' => true] + raasPriceAdminView());
+    if ($method !== 'POST') $reply(['ok' => false, 'error' => 'Método no permitido'], 405);
+    if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') $reply(['ok' => false, 'error' => 'Same-origin request required.'], 403);
+    $raw = file_get_contents('php://input', false, null, 0, 1025);
+    $in = is_string($raw) && strlen($raw) <= 1024 ? json_decode($raw, true) : null;
+    if (!is_array($in) || !is_string($in['key'] ?? null) || !array_key_exists('usd', $in) || !($in['usd'] === null || is_int($in['usd']) || is_float($in['usd']))) $reply(['ok' => false, 'error' => 'Solicitud no válida.'], 400);
+    $key = $in['key'];
+    if (!isset(raasDefaultCatalog()[$key])) $reply(['ok' => false, 'error' => 'Esa herramienta no existe.'], 404);
+    if (!function_exists('adminRequireAction')) require_once __DIR__ . '/admin-passkey-lib.php';
+    adminRequireAction('raas-price', $key);   // con doble entrada: la llave, para esta herramienta
+    $by = substr(hash('sha256', 'admin-audit|' . adminClientIp($_SERVER)), 0, 16);
+    try { $set = raasSetPrice($key, $in['usd'] === null ? null : (float)$in['usd'], $by); }
+    catch (InvalidArgumentException $e) { $reply(['ok' => false, 'error' => $e->getMessage()], 400); }
+    catch (Throwable $e) { error_log('[raas-price] ' . get_class($e)); $reply(['ok' => false, 'error' => 'No se pudo guardar el precio. Inténtalo de nuevo.'], 503); }
+    if ($set['change']) adminAuditAppend('raas-price', ['key' => $key, 'from' => $set['change']['from'], 'to' => $set['change']['to']]);
+    $reply(['ok' => true, 'price' => $set['price']] + raasPriceAdminView());
+}

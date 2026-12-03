@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Checkbox, CheckboxIndicator } from '../animate-ui/checkbox';
 import { Highlight, HighlightItem } from '../animate-ui/highlight';
 import { SEPARATE_EXTRAS } from '../checkout-data';
+import { priceText, useRaasPrices } from '../raas-prices';
 import JupyterIcon from '../JupyterIcon';
 import WordcraftIcon from '../WordcraftIcon';
 import PsotIcon from '../PsotIcon';
@@ -132,13 +133,15 @@ function ProTab() {
 const ADDON_ICON = { psot: PsotIcon, jupyter: () => <JupyterIcon size={20} />, craft: WordcraftIcon };
 const ADDON_DAYS = { psot: 30, jupyter: 365, craft: 365 };
 const ADDON_SPAN = { psot: '30 días · se renueva cada mes', jupyter: '365 días', craft: '365 días' };
-const ADDON_PRICE = { psot: 'US$67 por certificado emitido · RaaS', craft: 'Con Premium+ sin asignar · US$3.00 por uso · RaaS' };
+// los precios vigentes (Negocio › Precios RaaS), no escritos a mano
+const ADDON_PRICE = { psot: p => `${p['psot-cert'] ? priceText(p['psot-cert'].price) + ' ' : ''}por certificado emitido · RaaS`, craft: p => `Con Premium+ sin asignar · ${p['3-2'] ? priceText(p['3-2'].price) + ' ' : ''}por uso · RaaS` };
 const ADDONS = [...SEPARATE_EXTRAS.filter(x => x.key === 'psot'), { key: 'craft', label: 'Hashcod Craft' }]
-  .map(x => ({ ...x, price: ADDON_PRICE[x.key], Icon: ADDON_ICON[x.key], days: ADDON_DAYS[x.key], span: ADDON_SPAN[x.key] }));
+  .map(x => ({ ...x, Icon: ADDON_ICON[x.key], days: ADDON_DAYS[x.key], span: ADDON_SPAN[x.key] }));
 const addonLabel = key => [...ADDONS, ...SEPARATE_EXTRAS].find(a => a.key === key)?.label || key;   // Jupyter: old assignments still listed
 const addonsOf = account => Object.entries(account.addons || {}).filter(([key, until]) => ADDON_DAYS[key] && until > 0);
 
 function AddonsTab() {
+  const prices = useRaasPrices();
   const reduce = useReducedMotion();
   const id = useId();
   const [state, load] = useAccounts();
@@ -176,7 +179,7 @@ function AddonsTab() {
   return <div className="hadm-sub-stack">
     <section className="hadm-card hadm-sub-card" aria-labelledby={`${id}-a`}>
       <h2 id={`${id}-a`}>Asignar una herramienta aparte</h2>
-      <p className="hadm-note">El certificado PSOT habilita las solicitudes de constancias de la cuenta; cada certificado emitido se cobra a esa cuenta con RaaS (US$67). Jupyter MFA ya está abierto a todas las cuentas y se cobra por entrada (US$20): no hace falta asignarlo.</p>
+      <p className="hadm-note">El certificado PSOT habilita las solicitudes de constancias de la cuenta; cada certificado emitido se cobra a esa cuenta con RaaS{prices?.['psot-cert'] ? ` (${priceText(prices['psot-cert'].price)})` : ''}. Jupyter MFA ya está abierto a todas las cuentas y se cobra por entrada (US$20): no hace falta asignarlo.</p>
       <form className="hadm-form" onSubmit={grant}>
         <label className="hadm-field"><span>Cuenta</span>
           <input type="search" autoComplete="off" placeholder="Escribe al menos 2 letras del correo" value={picked ? picked.email : query} readOnly={!!picked} onChange={e => setQuery(e.target.value)} aria-describedby={`${id}-h`} />
@@ -188,7 +191,7 @@ function AddonsTab() {
           {ADDONS.map(a => <label key={a.key} className="hadm-plan hadm-addon" data-on={addon === a.key} data-addon={a.key}>
             <input type="radio" name={`${id}-addon`} checked={addon === a.key} onChange={() => { setAddon(a.key); setDays(String(a.days)); }} />
             <span className="hadm-addon-icon" aria-hidden="true"><a.Icon /></span>
-            <b>{a.label}</b><small>{a.price}</small><small>{a.span}</small></label>)}
+            <b>{a.label}</b><small>{ADDON_PRICE[a.key](prices || {})}</small><small>{a.span}</small></label>)}
         </fieldset>
         <label className="hadm-confirm"><Checkbox checked={custom} onCheckedChange={v => setCustom(v === true)} className="hadm-check" aria-label="Otra duración"><CheckboxIndicator className="hadm-check-mark" /></Checkbox>Otra duración (cortesía o prueba)</label>
         {custom && <label className="hadm-field"><span>Días (1 a 3650)</span><input type="number" min="1" max="3650" step="1" inputMode="numeric" value={days} onChange={e => setDays(e.target.value)} /></label>}

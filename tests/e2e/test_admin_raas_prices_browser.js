@@ -30,15 +30,18 @@ const php = (input = null) => JSON.parse(execFileSync('php', ['-r', `putenv('RED
       const page = await context.newPage();
       const errors = []; page.on('pageerror', e => errors.push(String(e)));
       const posts = [];
+      // the key state the server reports (admin-passkey-lib.php grant; the real cookie is tested in test_admin_dual_http.js)
+      const until = Math.floor(Date.now() / 1000) + 86400; let granted = false;
+      const lock = () => ({ keyRequired: !granted, grantedUntil: granted ? until : null });
       const origin = 'https://admin.test';
       await context.route(origin + '/**', async route => {
         const req = route.request(), url = new URL(req.url());
         if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/admin-dashboard.bundle.css"></head><body><div id="hashcodAdminRoot"></div><script src="/components/admin-dashboard.bundle.js"></script></body></html>' });
         if (url.pathname.startsWith('/components/')) return route.fulfill({ path: path.join(root, url.pathname) });
         if (url.pathname === '/api/admin/raas-prices') {
-          if (req.method() === 'GET') return route.fulfill({ json: php() });
+          if (req.method() === 'GET') return route.fulfill({ json: { ...php(), ...lock() } });
           const body = req.postDataJSON(); posts.push(body);
-          const out = php(body);
+          const out = php(body); if (out.ok) { granted = true; Object.assign(out, lock()); }
           return route.fulfill({ status: out.ok ? 200 : 400, json: out });
         }
         return route.fulfill({ json: { ok: false } });
@@ -55,6 +58,7 @@ const php = (input = null) => JSON.parse(execFileSync('php', ['-r', `putenv('RED
       assert.equal(await input.inputValue(), '3.00');
       assert.equal(await input.getAttribute('aria-labelledby') !== null, true, 'the field is named by its tool');
       assert.equal(await craft.locator('[data-testid="price-save"]').count(), 0, 'no «Guardar» until the value changes');
+      assert.match(await page.locator('[data-testid="price-key"]').textContent(), /Tu llave se pide una sola vez\. Al guardar el primer precio/, 'says the key is asked once');
 
       // a bad price never leaves the page
       await input.fill('250');
@@ -73,6 +77,8 @@ const php = (input = null) => JSON.parse(execFileSync('php', ['-r', `putenv('RED
       assert.deepEqual(posts.at(-1), { key: '3-2', usd: 2.5 });
       assert.equal(php().tools.find(t => t.key === '3-2').price, 2.5, 'the library has the new price');
       assert.equal(await craft.getAttribute('data-changed'), 'true', 'badge «Cambiado»');
+      await page.locator('[data-testid="price-key"][data-state="granted"]').waitFor();
+      assert.match(await page.locator('[data-testid="price-key"]').textContent(), /^Llave confirmada\. Cambias precios sin volver a confirmarla hasta el .+ o hasta que cierres la sesión del admin\.$/);
       assert.match(await craft.locator('.hrp-name small').textContent(), /de partida US\$3\.00 · cambiado el/);
       assert.equal(await input.inputValue(), '2.50');
       assert.equal(await page.locator('[data-testid="price-range"]').textContent(), 'US$0.15–US$2.50', 'the range follows the new price');

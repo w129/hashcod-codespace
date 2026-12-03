@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.34.0",
+  "version": "200.34.1",
   "channel": "stable",
-  "publishedAt": "2026-12-03T19:56:12Z",
+  "publishedAt": "2026-12-03T21:04:13Z",
   "history": [
+    {
+      "version": "200.34.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-03T21:04:13Z",
+      "title": "Precios RaaS: la llave una sola vez",
+      "changes": [
+        "Al cambiar precios en el admin, la llave de Windows Hello se pide solo la primera vez; después no vuelve a salir en esa sesión del admin",
+        "El panel avisa si la llave se pedirá o hasta cuándo está confirmada"
+      ]
+    },
     {
       "version": "200.34.0",
       "channel": "stable",

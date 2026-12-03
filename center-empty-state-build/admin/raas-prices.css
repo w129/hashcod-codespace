@@ -2,6 +2,12 @@
    (admin.css). Campo de precio con prefijo de moneda y acción que aparece solo al cambiar, como las tablas editables de Watermelon UI /
    Beautiful UI, en blanco y negro como el resto del panel. */
 .hrp .hrp-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* aviso de la llave: una vez por sesión (callout de Watermelon UI / Beautiful UI, en los tonos del panel) */
+.hrp-keynote { display: flex; align-items: flex-start; gap: 10px; margin: 0 18px 12px; padding: 10px 12px; border: 1px solid var(--hadm-line-2); border-radius: 10px; background: #fafafa; color: var(--hadm-ink-2); font-size: 13px; line-height: 1.45; }
+.hrp-keynote svg { flex: none; margin-top: 1px; color: var(--hadm-ink); }
+.hrp-keynote strong { color: var(--hadm-ink); font-weight: 600; }
+.hrp-keynote[data-state="granted"] { border-color: #1f7a4533; background: #f1f8f3; }
+.hrp-keynote[data-state="granted"] svg { color: #1f7a45; }
 .hrp-list { margin: 0; padding: 0; list-style: none; }
 .hrp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; padding: 11px 18px; border-top: 1px solid var(--hadm-line); transition: background-color .15s ease-out; }
 .hrp-row:hover { background: #fafafa; }
@@ -44,6 +50,7 @@
   .hrp-row { grid-template-columns: 1fr; padding: 11px 14px; }
   .hrp-edit { justify-content: space-between; }
   .hrp-log { padding-left: 14px; padding-right: 14px; }
+  .hrp-keynote { margin: 0 14px 12px; }
   .hrp-log li { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { .hrp-row, .hrp-money { transition: none; } }

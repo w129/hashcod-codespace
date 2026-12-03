@@ -56,7 +56,7 @@ const call = (p, method, route, body, headers) => new Promise((resolve, reject) 
   const data = body === undefined ? null : JSON.stringify(body);
   const req = http.request({ host: '127.0.0.1', port: p, path: route.startsWith('/') ? route : '/api/admin-device/' + route, method, headers: { ...headers, ...(data ? { 'Content-Length': Buffer.byteLength(data) } : {}) } }, res => {
     let text = ''; res.on('data', c => { text += c; });
-    res.on('end', () => { let json = {}; try { json = JSON.parse(text || '{}'); } catch { /* not json */ } resolve({ status: res.statusCode, cookies: (res.headers['set-cookie'] || []).map(c => c.split(';')[0]).filter(c => !/=$|=deleted$/.test(c)), json }); });
+    res.on('end', () => { let json = {}; try { json = JSON.parse(text || '{}'); } catch { /* not json */ } resolve({ status: res.statusCode, rawCookies: res.headers['set-cookie'] || [], cookies: (res.headers['set-cookie'] || []).map(c => c.split(';')[0]).filter(c => !/=$|=deleted$/.test(c)), json }); });
   });
   req.on('error', reject); if (data) req.write(data); req.end();
 });
@@ -187,8 +187,28 @@ const enter = async (octet, device) => {
       assert.equal((await prices({ key: '3-2', usd: 2 }, once)).status, 428, 'a price proof works once');
       const back = await prices({ key: '3-2', usd: null }, await prove('raas-price', '3-2'));
       assert.deepEqual([back.status, back.json.price, back.json.tools.find(t => t.key === '3-2').changed], [200, 3, false], 'reset to the starting price');
+      // Once per admin session (owner, 2026-12-03): the first price proof also leaves a grant cookie, and then no change of price asks again.
+      assert.equal((await prices()).json.keyRequired, true, 'before confirming, the page knows the key will be asked once');
+      const ask = (await post('action-challenge', { action: 'raas-price', target: '3-2' }, net(2, session))).json;
+      const proved = await post('action', device.get(ask), net(2, session));
+      const raw = proved.rawCookies.find(c => c.includes('admin_grant_raas_price'));
+      assert.ok(raw && /HttpOnly/i.test(raw) && /SameSite=Strict/i.test(raw) && /Secure/i.test(raw) && /Path=\//i.test(raw), 'grant cookie: HttpOnly, Secure, SameSite=Strict: ' + raw);
+      assert.ok(proved.json.grantedUntil > Date.now() / 1000 + 3600, 'the grant lasts the admin session: ' + proved.json.grantedUntil);
+      const granted = jar(session, proved.cookies.filter(c => c.includes('admin_grant_raas_price')));
+      const state = (await prices(undefined, null, granted)).json;
+      assert.deepEqual([state.keyRequired, state.grantedUntil], [false, proved.json.grantedUntil], 'with the grant the page says no key is needed');
+      for (const [key, usd] of [['3-2', 2], ['1-1', 0.2], ['3-2', null], ['1-1', null]]) {
+        const r = await prices({ key, usd }, null, granted);
+        assert.equal(r.status, 200, `no new prompt for ${key} → ${usd}: ` + JSON.stringify(r.json));
+      }
+      assert.equal((await prices({ key: '3-2', usd: 2 })).status, 428, 'without the grant cookie, the key is asked again');
+      const forged = granted.replace(/(admin_grant_raas_price=[^;]*)([0-9a-f])(;|$)/, (m, a, c, e) => a + (c === '0' ? '1' : '0') + e);
+      assert.notEqual(forged, granted); assert.equal((await prices({ key: '3-2', usd: 2 }, null, forged)).status, 428, 'a forged grant is refused');
+      assert.equal((await prices({ key: '3-2', usd: 2 }, null, granted.replace(/admin_ticket=[^;]*/, m => m.slice(0, -4) + 'AAAA'))).status, 428, 'the grant is bound to the admin ticket it was issued with');
+      assert.equal((await del(uid, null, granted)).status, 428, 'the price grant does not open any other protected action');
       audit = (await post('audit', {}, net(2, session))).json;
       assert.ok(audit.entries.some(e => e.event === 'raas-price'), 'each price change is in the audit chain');
+      for (const e of ['action-grant', 'action-granted']) assert.ok(audit.entries.some(x => x.event === e), 'logged: ' + e);
     } finally { if (pricesBefore) fs.writeFileSync(pricesFile, pricesBefore); else fs.rmSync(pricesFile, { force: true }); }
 
     // --- 6. the audit chain: every step above is a link; editing or deleting one is detected

@@ -6,7 +6,8 @@ import './raas-prices.css';
 
 // Negocio > Precios RaaS: el precio por uso de cada herramienta (GET/POST /api/admin/raas-prices, platform-raas-lib.php raasSetPrice).
 // Un precio nuevo rige desde que se guarda: lo ya usado se queda con el precio que tenía (cada uso se cuenta con su precio).
-// Con la doble entrada armada, cada cambio pide la llave de hardware («raas-price»). Diseño: la lista editable en línea (campo con
+// Con la doble entrada armada, la llave de hardware se pide una sola vez por sesión del admin: el primer cambio la confirma y los
+// siguientes ya no la piden (cookie de permiso del servidor, admin-passkey-lib.php ADMIN_GRANT_ACTIONS). Diseño: la lista editable en línea (campo con
 // prefijo de moneda que muestra Guardar solo cuando cambia) y el historial siguen los patrones de tabla editable y registro de
 // actividad de Watermelon UI (MIT) y Beautiful UI, con los tokens del panel (admin.css) y el lenguaje de Gasto RaaS (raas-spend.css).
 
@@ -17,6 +18,17 @@ const UNIT = { uso: 'por uso', entrada: 'por entrada (30 min)', certificado: 'po
 const parse = text => { const t = String(text).trim().replace(/^US\$/i, '').replace(',', '.'); return /^\d{1,3}(\.\d{0,2})?$/.test(t) ? Number(t) : NaN; };
 
 const SearchIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>;
+const KeyIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="7.5" cy="15.5" r="3.5" /><path d="M10 13l9-9M16 7l2 2M14 9l2 2" /></svg>;
+const timeText = s => new Date(s * 1000).toLocaleString('es', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+
+/** Si la llave se pedirá (una vez) o ya está confirmada en esta sesión. Nada cuando el panel no usa llave. */
+function KeyNote({ data }) {
+  if (data.grantedUntil) return <p className="hrp-keynote" data-state="granted" role="status" data-testid="price-key">
+    <KeyIcon /><span><strong>Llave confirmada.</strong> Cambias precios sin volver a confirmarla hasta el {timeText(data.grantedUntil)} o hasta que cierres la sesión del admin.</span></p>;
+  if (data.keyRequired) return <p className="hrp-keynote" role="status" data-testid="price-key">
+    <KeyIcon /><span><strong>Tu llave se pide una sola vez.</strong> Al guardar el primer precio; después cambias los que quieras sin que vuelva a salir en esta sesión.</span></p>;
+  return null;
+}
 const RefreshIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6" /></svg>;
 
 function usePrices() {
@@ -117,6 +129,7 @@ export default function RaasPricesView() {
       {state.status === 'loading' && <div className="hrs-kpis" aria-hidden="true">{[0, 1, 2].map(i => <div key={i} className="hrs-kpi hrs-skeleton" />)}</div>}
 
       {data && <>
+        <KeyNote data={data} />
         <dl className="hrs-kpis hrp-kpis">
           <div className="hrs-kpi hrs-kpi--main"><dt>Por uso</dt><dd data-testid="price-range">{money(range[0])}–{money(range[1])}</dd></div>
           <div className="hrs-kpi"><dt>Cambiados</dt><dd>{data.tools.filter(t => t.changed).length}<small> de {data.tools.length}</small></dd></div>

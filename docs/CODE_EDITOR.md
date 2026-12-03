@@ -142,3 +142,15 @@ En la cabecera de cada diagrama del preview editable se ofrece un selector con s
 ### Editor visual de diagramas HFM
 
 Cada diagrama editable del preview incluye una barra de iconos vectoriales para añadir figuras (rectángulo, terminal, elipse, decisión, base de datos, documento y nota), conectar nodos, editar nombre/forma/descripción y título del diagrama, elegir un color personalizado, distribuir vertical/horizontalmente, duplicar y eliminar figuras o conexiones. Pulsa una figura para editarla; arrástrala para cambiar su posición. Las flechas del teclado también permiten mover una figura enfocada. Los conectores se recalculan al soltar. Los paneles reutilizan el Popover del editor y los iconos Hugeicons Free ya instalados; se mantienen los seis perfiles visuales. La edición visual convierte un bloque textual en JSON HFM para conservar posiciones y colores (`layout`, `x`, `y`, `color`), preservando sus comentarios en `sourceComments` y campos JSON previos no modificados. No se cambia ningún otro bloque. Los cambios se guardan como transacciones deshacibles; las vistas de solo lectura y exportaciones no muestran herramientas. Se conservan los límites de 48 nodos, 120 conexiones y 256 KiB por bloque. La colocación manual admite hasta 12000 unidades por eje; las conexiones manuales son rectas y pueden cruzarse. Los bloques anidados/ambiguos requieren edición en la fuente. Prueba: `node tests/e2e/test_hfm_visual_diagram.mjs`. No se añaden dependencias.
+
+## En su propia página y en Jupyter MFA
+
+El mismo editor vive también en **`/skills-editor`** (`skills-editor-page.php`, entrada `first-screen-branched-menu-build/skills-editor-entry.jsx`
+→ `components/skills-editor.bundle.js` y `.css`), a todo el ancho y con el código llenando la ventana. Usa los **mismos archivos** que la
+pantalla principal (la misma clave de `localStorage`, `hashcodCodeEditor`) y el mismo cobro RaaS (US$1.00 una vez por pestaña, en el primer
+cambio real). Pide un periodo activo de la plataforma y solo la propia plataforma puede enmarcarla (`frame-ancestors 'self'`).
+
+En **Jupyter MFA**, el lanzador tiene en **Other** la tarjeta **«Editor de skills»** con el logo HFM del editor tal cual (el mismo trazo de
+`code-editor/HfmIcon.jsx`). Al tocarla abre `/skills-editor?embed=jupyter` en una pestaña de Jupyter (sin la cabecera de la página); tocarla
+otra vez vuelve a esa pestaña. Código: `jupyter-lite/extensions/hashcod-formats/src/skills-editor.ts`. Prueba:
+`JUPYTER_BUILD_DIR=<build> node tests/e2e/test_jupyter_skills_editor.js`.

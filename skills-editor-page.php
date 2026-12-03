@@ -1,0 +1,37 @@
+<?php
+declare(strict_types=1);
+// Editor de skills en su propia página (/skills-editor): el mismo editor de la pantalla principal (first-screen-branched-menu-build/
+// skills-editor-entry.jsx → components/skills-editor.bundle.js), a todo el ancho. Jupyter MFA lo abre en una pestaña desde la tarjeta
+// «Editor de skills» de «Other» (?embed=jupyter quita la cabecera). Solo la propia plataforma puede enmarcarla (frame-ancestors 'self').
+// Todo ocurre en el navegador; las llamadas que haga el editor (RaaS, tokenizar…) pasan por sus propias API con sus candados.
+require_once __DIR__ . '/security.php';
+require_once __DIR__ . '/platform-period-lib.php';
+
+function skillsEditorPageServe(): void {
+    $embed = ($_GET['embed'] ?? '') === 'jupyter';
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: same-origin');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Cross-Origin-Resource-Policy: same-origin');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+    header("Content-Security-Policy: default-src 'self'; base-uri 'none'; frame-ancestors 'self'; object-src 'none'; form-action 'none'; "
+        . "script-src 'self' 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; "
+        . "img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src " . securityCspConnectSources() . "; "
+        . "worker-src 'self' blob:; frame-src 'self' blob:");
+    if (!platformPeriodActive()) {
+        http_response_code(403);
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            . '<meta name="robots" content="noindex,nofollow"><title>Editor de skills · Hashcod Codespace</title><link rel="stylesheet" href="/components/skills-editor.bundle.css"></head>'
+            . '<body class="hsk-page"><p class="hsk-page-error" role="alert">Entra a la plataforma en <a href="/">hashcodcodespace.dev</a> para usar el Editor de skills.</p></body></html>';
+        exit;
+    }
+    $v = '20261203-jupyter1';
+    echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        . '<meta name="robots" content="noindex,nofollow"><title>Editor de skills · Hashcod Codespace</title>'
+        . '<link rel="stylesheet" href="/components/skills-editor.bundle.css?v=' . $v . '"></head>'
+        . '<body class="hsk-page' . ($embed ? ' hsk-embed' : '') . '"><div id="hashcodSkillsEditorMount"></div>'
+        . '<script src="/components/skills-editor.bundle.js?v=' . $v . '" defer></script></body></html>';
+    exit;
+}

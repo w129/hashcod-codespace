@@ -19,6 +19,7 @@ import { registerWorkspaceTokenization } from './send-workspace';
 import { registerWebPreview } from './web-preview';
 import accountDrive from './account-drive';
 import { addOpencriptg } from './opencriptg';
+import { addSkillsEditor } from './skills-editor';
 import { addKikumap } from './kikumap';
 import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, dotenvSvg, gitSvg, logSvg, xmlSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
 
@@ -216,6 +217,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
     launcher.add({ command: addJupyterSvr(app, browser), category: 'Other', rank: 95 });
     launcher.add({ command: addKikumap(app), category: 'Other', rank: 96 });
     launcher.add({ command: addOpencriptg(app, () => browser.model.path), category: 'Other', rank: 59 });
+    launcher.add({ command: addSkillsEditor(app), category: 'Other', rank: 58 });   // the platform's Editor de skills, in a tab
   }
 };
 

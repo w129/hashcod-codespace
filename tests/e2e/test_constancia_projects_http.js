@@ -43,7 +43,7 @@ const ADMIN_IP = '38.196.115.4';
     const exp = Math.floor(Date.now() / 1000) + 86400;
     const cookieFor = (uid, email, pro = true) => [
       `hashcod_platform_period_v1=${seal({ kind: 'platform-period-v1', host, state: 'active', subscription: pro ? { tier: 'pro', expiresAt: exp + 800000 } : null, days: 10, expiresAt: exp, proExpiresAt: pro ? exp : 0, token: 't' })}`,
-      `hashcod_policy_consent_v1=${seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })}`,
+      `hashcod_policy_consent_v1=${seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })}`,
       `hashcod_auth_v1=${seal({ kind: 'auth-v1', host, uid, email, exp, ca: 0, ep: 0 })}`].join('; ');
     const ANA = cookieFor('11111111-2222-4333-8444-555555555555', 'ana@example.com');
     const OTHER = cookieFor('99999999-2222-4333-8444-555555555555', 'otra@example.com');

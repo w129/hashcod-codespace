@@ -40,7 +40,7 @@ globalThis.fetch = async (url, opts) => {
 const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8' }).trim();
 const exp = Math.floor(Date.now() / 1000) + 86400;
 const proCookie = seal({ kind: 'platform-period-v1', host: `127.0.0.1:${appPort}`, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' });
-const consent = seal({ kind: 'policy-consent-v1', host: `127.0.0.1:${appPort}`, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
+const consent = seal({ kind: 'policy-consent-v1', host: `127.0.0.1:${appPort}`, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
 // Administrator: the signed admin ticket from the admin network (sealing and fabrication live only in the admin dashboard).
 const ADMIN_IP = '38.196.115.4';
 const gate = '__Host-hashcod_admin_ticket=' + execFileSync('php', ['-r', 'require "admin-device.php"; echo adminIssueTicket($argv[1]);', ADMIN_IP], { cwd: root, env, encoding: 'utf8' }).trim();

@@ -87,16 +87,20 @@ const month = new Date().toISOString().slice(0, 7);
       assert.deepEqual([tag.bg, tag.fg], ['rgb(10, 10, 10)', 'rgb(255, 255, 255)'], 'Premium+: black with white text');
       assert.ok(tag.plus > tag.text, 'its «+» a little bigger');
       // expand: every month with its tools
-      await ana.getByRole('button').click();
+      await ana.locator('.hrs-acct-head').click();
       await ana.locator('.hrs-month').nth(2).waitFor();
-      assert.equal(await ana.getByRole('button').getAttribute('aria-expanded'), 'true');
+      assert.equal(await ana.locator('.hrs-acct-head').getAttribute('aria-expanded'), 'true');
       const months = await ana.locator('.hrs-month-head span:first-child').allTextContents();
       assert.equal(months.length, 3); assert.match(months[1], /^Julio de 2025$|^Julio 2025$/i); assert.match(months[2], /febrero/i);
       assert.match(await ana.locator('.hrs-month').first().textContent(), /Certificado PSOT1 ×US\$67\.00PdfCraft2 ×US\$1\.60/);
       if (process.env.RAAS_SPEND_SHOT) { await page.waitForTimeout(350); await page.screenshot({ path: process.env.RAAS_SPEND_SHOT.replace(/\.png$/, `-${width}.png`), fullPage: true }); }
       // the zero-spend account cannot expand; the deleted one says so
       const sin = page.locator('[data-testid="spend-row"]', { hasText: 'sin@example.com' });
-      assert.ok(await sin.getByRole('button').isDisabled(), 'nothing to expand without spend');
+      await sin.locator('.hrs-acct-head').click();
+      await sin.locator('[data-testid="debt-balance"]').waitFor();
+      assert.equal(await sin.locator('.hrs-month').count(), 0, 'without spend it opens only the debt panel (no months)');
+      assert.equal(await sin.locator('[data-testid="debt-balance"]').textContent(), 'US$0.00');
+      assert.equal(await sin.locator('[data-testid="debt-state"]').count(), 0, 'an account up to date carries no debt pill');
       assert.match(await page.locator('[data-testid="spend-row"]', { hasText: 'Cuenta eliminada' }).textContent(), /su gasto se conserva.*US\$1\.67/);
       // filter and search
       await page.getByRole('button', { name: /^Con gasto/ }).click();

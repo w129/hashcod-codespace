@@ -98,7 +98,7 @@ const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:
     // 5) La página: el componente entre Files y «Ver planes de Premium+»; crea un token y muestra el comando una vez.
     browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
     const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1360, height: 900 } });
-    const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
+    const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
     await ctx.addCookies(cookie(A).split('; ').map(pair => { const [name, value] = pair.split(/=(.*)/s); return { name, value, url: base, httpOnly: true, sameSite: 'Strict' }; })
       .concat([{ name: 'hashcod_policy_consent_v1', value: consent, url: base, httpOnly: true, sameSite: 'Strict' }]));
     const page = await ctx.newPage(), errors = [];

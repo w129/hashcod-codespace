@@ -20,6 +20,7 @@ import { commandNavigationTarget } from './hashcod-command';
 import RequestFlowchart from "./RequestFlowchart";
 import MarketWindow from "./market/MarketWindow";
 import PolicyConsent from "./PolicyConsent";
+import RaasDebtGate from "./RaasDebtGate";
 import { LandingRoot } from "./Landing";
 import TokenizationTool, { TokenizationIcon } from "./TokenizationTool";
 import LocationTool from "./location/LocationTool";
@@ -2722,10 +2723,20 @@ function mountLanding() {
   createRoot(node).render(<LandingRoot />);
 }
 
+// Saldo RaaS (RaasDebtGate.jsx, docs/RAAS_DEBT.md): aviso con deuda, sin descargas hasta pagar y la pantalla de cuenta bloqueada.
+function mountRaasDebt() {
+  if (document.getElementById("hashcodRaasDebtMount")) return;
+  const node = document.createElement("div");
+  node.id = "hashcodRaasDebtMount";
+  document.body.appendChild(node);
+  createRoot(node).render(<RaasDebtGate />);
+}
+
 function mountEntry() {
   mountLanding();
   mountCenterEmptyState();
   mountPolicyConsent();
+  mountRaasDebt();
 }
 
 if (document.readyState === "loading") {

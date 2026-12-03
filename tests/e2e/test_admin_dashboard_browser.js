@@ -14,7 +14,7 @@ const sign = message => JSON.parse(execFileSync('python3', [tool, 'sign-json'], 
 const shots = process.env.HASHCOD_AUTH_SHOTS;
 const SECRET = 'cookie-secret-' + 'c'.repeat(40);
 // the platform's API gate asks for the accepted Use and Privacy Policy (the administrator accepted it on the account screen before getting here)
-const consent = execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify({ kind: 'policy-consent-v1', host: 'hashcodcodespace.dev', version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })], { cwd: path.join(__dirname, '../..'), encoding: 'utf8', env: { ...process.env, L8_ACCESS_GATE_COOKIE_SECRET: SECRET } }).trim();
+const consent = execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify({ kind: 'policy-consent-v1', host: 'hashcodcodespace.dev', version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })], { cwd: path.join(__dirname, '../..'), encoding: 'utf8', env: { ...process.env, L8_ACCESS_GATE_COOKIE_SECRET: SECRET } }).trim();
 const consentCookie = 'hashcod_policy_consent_v1=' + consent;
 const ip = '38.196.115.4', SERVICE_KEY = 'svc-test-key-' + 'k'.repeat(20);
 

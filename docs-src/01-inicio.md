@@ -10,7 +10,7 @@ slug: index
 
 ![Pantalla de entrada de Hashcod Codespace con la aceptación de la política de uso y privacidad](img/captura-consentimiento.png)
 
-> Captura real de la plataforma (14 de octubre de 2026). Para entrar solo tienes que aceptar la *Use and Privacy Policy*.
+> Captura real de la plataforma (14 de octubre de 2026). Para entrar solo tienes que aceptar las *Políticas de uso y privacidad*.
 
 ## Qué puedes hacer
 

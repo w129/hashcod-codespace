@@ -132,6 +132,7 @@ if ($result['status']===401) {
 unset($body['apiKey']);
 if ($route['path']==='/bootstrap' && is_array($result['data']) && !empty($result['data']['ok'])) $result['data']['csrf']=skillChatCsrf($period);
 if (str_contains($route['path'],'/export') && $result['status']===200) {
+    require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload();   // con deuda RaaS no se descarga nada
     header('Content-Type: '.($format==='zip'?'application/zip':'text/plain; charset=utf-8'));
     header('Content-Disposition: attachment; filename="hashcod-package.'.$format.'"');
     header('Cache-Control: no-store'); echo $result['raw']; exit;

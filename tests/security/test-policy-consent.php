@@ -32,7 +32,7 @@ check(strpos($hash, '203.0.113.9') === false, 'raw address is never embedded');
 
 // The guard must run before every platform API and before the free/paid entry POST.
 $lib = file_get_contents(dirname(__DIR__, 2) . '/platform-period-lib.php');
-check(preg_match('/function platformPeriodGuard\(bool \$requirePro = false\): void \{\s*[^}]*policyConsentGuard\(\);/', $lib) === 1, 'platformPeriodGuard enforces consent first');
+check(preg_match('/function platformPeriodGuard\(bool \$requirePro = false[^)]*\): void \{\s*[^}]*policyConsentGuard\(\);/', $lib) === 1, 'platformPeriodGuard enforces consent first');
 $api = file_get_contents(dirname(__DIR__, 2) . '/platform-period-api.php');
 check(strpos($api, "if (\$method === 'POST') policyConsentGuard();") !== false, 'entry POST requires consent');
 $route = file_get_contents(dirname(__DIR__, 2) . '/router.php');

@@ -311,6 +311,7 @@ function consignaServe(string $code, string $sig): void {
     if (!hash_equals(consignaSign($code), $sig)) { consignaNotFound(); return; }
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     if (!in_array($method, ['GET', 'HEAD'], true)) { http_response_code(405); header('Allow: GET, HEAD'); return; }
+    require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload();   // con deuda RaaS no se descarga nada
     $status = 0; $headers = []; $started = false; $buffer = '';
     try { $ch = curl_init(consignaBase() . '/share/select/?code=' . rawurlencode($code)); curl_setopt_array($ch, consignaTlsOptions()); }
     catch (Throwable) { http_response_code(503); header('Content-Type: text/plain; charset=utf-8'); echo "La consigna no está disponible ahora.\n"; return; }

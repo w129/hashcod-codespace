@@ -139,6 +139,7 @@ if ($action === 'open' || $action === 'file') {
         }
         $partial = true;
     }
+    if ($mode === 'attachment') { require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload(); }   // con deuda RaaS no se descarga nada
     if ($mode === 'attachment') {
         $meta['downloads'] = (int)($meta['downloads'] ?? 0) + 1;
         hsendMetaWrite($code, $meta);

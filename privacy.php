@@ -3,11 +3,14 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/platform-registration-contract.php';
 require_once __DIR__ . '/data-processing-addendum.php';
+require_once __DIR__ . '/platform-policies.php';
 
 $contract = hashcodRegistrationContract();
 $contractHash = hashcodRegistrationContractSha256();
 $dpa = hashcodDataProcessingAddendum();
 $dpaHash = hashcodDataProcessingAddendumSha256();
+$policies = hashcodPlatformPolicies();
+$policiesHash = hashcodPlatformPoliciesSha256();
 
 function privacy_h(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -231,9 +234,17 @@ function privacy_h(string $value): string {
         .policy-navigation { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
         .policy-navigation a, .dpa-index a { color: var(--ink); text-underline-offset: 3px; }
         .policy-navigation a { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; }
-        .policy-navigation a:last-child { background: var(--soft); font-weight: 600; }
+        .policy-navigation a:first-child { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+        .policies-document { margin-bottom: 44px; }
+        .policies-document > h2 { margin: 6px 0 16px; font-size: clamp(24px, 4vw, 34px); line-height: 1.18; letter-spacing: -.025em; }
+        .policy-block { margin-top: 30px; padding: 24px 22px 6px; border: 1px solid var(--ink); border-radius: 12px; scroll-margin-top: 24px; }
+        .policy-block > h2 { margin: 0 0 18px; font-size: clamp(19px, 3vw, 24px); line-height: 1.2; letter-spacing: -.02em; }
+        .policy-block .contract-section h3 { margin: 0 0 10px; font: 700 15px/1.3 "IBM Plex Mono", Consolas, monospace; }
+        #politica-raas { border-width: 2px; }
+        .registration-document { padding-top: 32px; border-top: 2px solid var(--ink); }
+        .registration-document > .document-subtitle { display: block; margin: 0 0 16px; }
         a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-        #condiciones-registro, #data-processing-license, .dpa-section { scroll-margin-top: 24px; }
+        #condiciones-registro, #data-processing-license, #politicas, .dpa-section { scroll-margin-top: 24px; }
         .dpa-document { margin-top: 44px; padding-top: 32px; border-top: 2px solid var(--ink); }
         .dpa-document > h2 { margin: 0 0 16px; font-size: clamp(24px, 4vw, 34px); line-height: 1.18; letter-spacing: -.025em; }
         .dpa-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
@@ -262,6 +273,7 @@ function privacy_h(string $value): string {
             .meta-cell:last-child { border-bottom: 0; }
             .document-actions { padding: 14px 20px; flex-direction: column; }
             .dpa-index ul { columns: 1; }
+            .policy-block { padding: 18px 14px 4px; }
             .dpa-meta { grid-template-columns: 1fr; }
             .dpa-table th, .dpa-table td { padding: 8px; font-size: 12px; }
             .dpa-table, .dpa-table tbody { display: block; }
@@ -311,10 +323,40 @@ function privacy_h(string $value): string {
 
     <article class="document-body">
         <nav class="policy-navigation" aria-label="Documentos de uso y privacidad">
+            <?php foreach ($policies['policies'] as $policy): ?><a href="#<?= privacy_h($policy['id']) ?>"><?= privacy_h($policy['title']) ?></a><?php endforeach; ?>
             <a href="#condiciones-registro">Condiciones de registro y privacidad</a>
             <a href="#data-processing-license">Licencia de procesamiento de datos</a>
         </nav>
-        <div id="condiciones-registro">
+
+        <section id="politicas" class="policies-document" aria-labelledby="policies-title">
+            <span class="document-subtitle">HASHCOD CODESPACE / DIKTATCART · POLÍTICAS DE USO</span>
+            <h2 id="policies-title"><?= privacy_h($policies['title']) ?></h2>
+            <p class="intro-notice"><?= privacy_h($policies['summary']) ?></p>
+            <div class="dpa-meta" aria-label="Identificación de las políticas">
+                <div><span class="meta-label">Versión</span><span class="meta-value" data-policies-version><?= privacy_h($policies['version']) ?></span></div>
+                <div><span class="meta-label">Vigentes desde</span><span class="meta-value"><?= privacy_h($policies['effective_date']) ?></span></div>
+                <div class="dpa-hash"><span class="meta-label">SHA-256 de las políticas</span><span class="meta-value"><?= privacy_h($policiesHash) ?></span></div>
+            </div>
+            <?php foreach ($policies['policies'] as $policy): ?>
+                <section id="<?= privacy_h($policy['id']) ?>" class="policy-block" aria-labelledby="<?= privacy_h($policy['id']) ?>-title">
+                    <h2 id="<?= privacy_h($policy['id']) ?>-title"><?= privacy_h($policy['title']) ?></h2>
+                    <?php foreach ($policy['sections'] as $section): ?>
+                        <section class="contract-section">
+                            <h3><?= privacy_h($section['title']) ?></h3>
+                            <?php foreach (($section['paragraphs'] ?? []) as $paragraph): ?><p><?= privacy_h($paragraph) ?></p><?php endforeach; ?>
+                            <?php if (!empty($section['bullets'])): ?><ul><?php foreach ($section['bullets'] as $bullet): ?><li><?= privacy_h($bullet) ?></li><?php endforeach; ?></ul><?php endif; ?>
+                        </section>
+                    <?php endforeach; ?>
+                </section>
+            <?php endforeach; ?>
+            <section class="legal-references" aria-labelledby="policies-references">
+                <h2 id="policies-references">Referencias legales de las políticas</h2>
+                <ul><?php foreach ($policies['legal_references'] as $reference): ?><li><?= privacy_h($reference) ?></li><?php endforeach; ?></ul>
+            </section>
+        </section>
+
+        <div id="condiciones-registro" class="registration-document">
+        <span class="document-subtitle">DOCUMENTO DE ACEPTACIÓN CONTRACTUAL · REGISTRO DE PLATAFORMAS</span>
         <p class="intro-notice">
             Este documento contiene las condiciones contractuales y de privacidad aplicables al registro de una plataforma.
             La aceptación se registra electrónicamente cuando el Usuario marca el checkbox correspondiente y envía el formulario.

@@ -33,7 +33,7 @@ const hfmPath = /<path[^>]* d="([^"]+)"/.exec(fs.readFileSync(path.join(root, 'f
     const exp = Math.floor(Date.now() / 1000) + 86400;
     const cookies = {
       hashcod_platform_period_v1: seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, token: 't' }),
-      hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }),
+      hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }),
       hashcod_auth_v1: seal({ kind: 'auth-v1', host, uid, email: 'skills-editor@example.com', exp, ca: 0, ep: 0 }),
     };
     const header = Object.entries(cookies).map(([n, v]) => `${n}=${v}`).join('; ');

@@ -18,7 +18,7 @@ if ($method === 'GET') {
 
 $body = hcsBody();
 if (($body['accept'] ?? null) !== true || ($body['version'] ?? null) !== POLICY_CONSENT_VERSION) {
-    hcsJson(['ok' => false, 'error' => 'Acepta la versión vigente de la Use and Privacy Policy.'], 400);
+    hcsJson(['ok' => false, 'error' => 'Acepta la versión vigente de las Políticas de uso y privacidad.'], 400);
 }
 // A valid receipt is already on file for this browser: keep it, never append duplicates.
 $existing = policyConsentData();

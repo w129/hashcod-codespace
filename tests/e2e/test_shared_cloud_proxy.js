@@ -103,7 +103,7 @@ async function main() {
     const guarded = await fetch(base + '/api/hashcod-shared-files?action=list'); assert.equal((await guarded.json()).code, 'policy_consent_required');
     const refused = await fetch(base + '/api/policy-consent', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base }, body: '{"accept":true,"version":"1999.01.01-1"}' });
     assert.equal(refused.status, 400, 'a stale policy version cannot be accepted');
-    const consentResponse = await fetch(base + '/api/policy-consent', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base }, body: '{"accept":true,"version":"2026.09.18-2"}' });
+    const consentResponse = await fetch(base + '/api/policy-consent', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base }, body: '{"accept":true,"version":"2026.12.03-1"}' });
     assert.equal(consentResponse.status, 200);
     const consentCookie = consentResponse.headers.get('set-cookie'); assert.match(consentCookie, /hashcod_policy_consent_v1=/); assert.match(consentCookie, /HttpOnly/i); assert.match(consentCookie, /SameSite=Strict/i);
     const consentPair = consentCookie.split(';')[0];

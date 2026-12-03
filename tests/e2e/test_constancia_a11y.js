@@ -160,7 +160,7 @@ async function keyboard(page, scope = null) {
     // «Mis constancias» with a «Novedades» card (a rejected request), then «Solicitar una constancia»
     const exp = Math.floor(Date.now() / 1000) + 86400, host = `127.0.0.1:${appPort}`;
     const cookies = { period: sealCookie({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' }),
-      consent: sealCookie({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }),
+      consent: sealCookie({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }),
       auth: sealCookie({ kind: 'auth-v1', host, uid: '33333333-2222-4333-8444-555555555555', email: 'ana@example.com', exp, ca: 0, ep: 0 }) };
     const accountCookie = `hashcod_platform_period_v1=${cookies.period}; hashcod_policy_consent_v1=${cookies.consent}; hashcod_auth_v1=${cookies.auth}`;
     const asked = await (await fetch(base + '/api/constancia/mine/requests', { method: 'POST', headers: { Cookie: accountCookie, Origin: base, 'Content-Type': 'application/json' },

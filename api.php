@@ -3893,6 +3893,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && preg_match('#^/api/gateway/download/
             'size' => filesize($zipPath)
         ]);
     }
+    require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload();   // con deuda RaaS no se descarga nada
     header('Content-Type: application/zip');
     header('Content-Disposition: attachment; filename="' . ($item['repo_name'] ?? 'repo') . '.zip"');
     header('Content-Length: ' . filesize($zipPath));

@@ -30,7 +30,7 @@ z.close()`, docx]);
     const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
     const exp = Math.floor(Date.now() / 1000) + 86400;
     const period = 'hashcod_platform_period_v1=' + seal({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, trialEndsAt: exp, token: 't' });
-    const consent = 'hashcod_policy_consent_v1=' + seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
+    const consent = 'hashcod_policy_consent_v1=' + seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
     const auth = 'hashcod_auth_v1=' + seal({ kind: 'auth-v1', host, uid: '33333333-2222-4333-8444-555555555555', email: 'ana@example.com', exp, ca: 0, ep: 0 });
     const send = (name, body, { cookies = [period, consent, auth], xrw = true } = {}) => fetch(base + '/api/hashcod-file-text', { method: 'POST', body,
       headers: { Cookie: cookies.join('; '), Origin: base, 'Content-Type': 'application/octet-stream', 'X-Hashcod-File-Name': encodeURIComponent(name), ...(xrw ? { 'X-Requested-With': 'XMLHttpRequest' } : {}) } });

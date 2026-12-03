@@ -7,7 +7,7 @@ Nothing on the platform works until the visitor ticks the checkbox in the footer
 - `PolicyConsent.jsx` (Animate UI checkbox) is mounted in `#d5PolicyConsentMount`. While unaccepted, `policy-consent.js` marks every other `<body>` child `inert` and dims the page; only the footer stays usable.
 - Ticking posts `{accept:true, version}` to `/api/policy-consent` (`policy-consent-api.php`). The server stores one row in `hashcod_shared.policy_consents` (through the `policy.consent` shared-cloud action) and only then sets the signed, HttpOnly, SameSite=Strict cookie `hashcod_policy_consent_v1` (400 days, the browser maximum). If the evidence cannot be stored there is no cookie: the platform stays locked (fail closed).
 - Enforcement is server-side: `platformPeriodGuard()` (every guarded API) and the free/paid entry POST of `/api/platform-period` answer `403 policy_consent_required` without a valid cookie. The checkbox is one-way: once accepted it is disabled and there is no withdraw endpoint.
-- Changing `POLICY_CONSENT_VERSION` in `policy-consent-lib.php` invalidates every cookie and asks everyone to accept again.
+- `POLICY_CONSENT_VERSION` is `HASHCOD_POLICIES_VERSION` from `platform-policies.php` (the published policies: privacy, RaaS, retention, cookies; shown on `/privacy` with their SHA-256). Changing that version invalidates every cookie and asks everyone to accept again. Version `2026.12.03-1` added the RaaS policy (unpaid balance, no downloads, block, retention; see `docs/RAAS_DEBT.md`), so every account re-accepts. `tests/test_platform_policies.php` checks that the published text and the code agree (minimum, due day, retention days, start date).
 
 ## Evidence and its limits
 

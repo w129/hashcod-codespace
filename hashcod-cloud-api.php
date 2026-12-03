@@ -37,6 +37,7 @@ if ($action === 'download') {
     if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados intentos. Espera un minuto.'], 429);
     $key = is_string($_GET['key'] ?? null) ? $_GET['key'] : '';
     if ($key === '' || !hcloudOwnsKey($ownerId, $key)) hcsJson(['ok' => false, 'error' => 'Archivo no encontrado.'], 404);
+    require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload();   // con deuda RaaS no se descarga nada
     header('Content-Disposition: attachment; filename="' . addslashes(hcloudKeyFilename($key)) . '"');
     header('Cache-Control: private, no-store');
     header('X-Content-Type-Options: nosniff');

@@ -41,7 +41,7 @@ const shots = process.env.TOOLDOCK_SHOTS;
   const cookies = Object.entries({
     hashcod_auth_v1: seal({ kind: 'auth-v1', host, uid, email: 'HC4K-DOCK-2026', exp, ca: 0, ep: 0 }),
     hashcod_platform_period_v1: seal({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp }, days: 10, expiresAt: exp, proExpiresAt: exp, trialEndsAt: exp, token: crypto.randomUUID() + '.' + 'x'.repeat(43) }),
-    hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now }),
+    hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now }),
   }).map(([name, value]) => ({ name, value, url: base, httpOnly: true, sameSite: 'Strict' }));
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const open = async (viewport, ctx) => {

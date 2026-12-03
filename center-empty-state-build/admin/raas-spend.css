@@ -76,6 +76,36 @@
 .hrs-tools li span:not(:first-child) { text-align: right; }
 .hrs-empty { padding-bottom: 8px; }
 
+/* cobro RaaS de la cuenta (DebtPanel): estado, pagos y ajustes */
+.hrs-kpis--debt { margin-top: 10px; }
+.hrs-rule { margin-top: 8px; margin-bottom: 0; font-size: 12px; }
+.hrs-state { flex: none; padding: 1px 7px; border: 1px solid #e5c07b; border-radius: 6px; background: #fff8e6; color: #7a4d00; font-size: 11px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.hrs-state[data-state="blocked"] { border-color: #b42318; background: #b42318; color: #fff; }
+.hrs-debt { display: grid; gap: 10px; margin: 2px 18px 12px 66px; padding: 12px 14px; border: 1px solid var(--hadm-line); border-radius: 10px; background: #fff; }
+.hrs-debt[data-state="due"] { border-color: #e5c07b; background: #fffcf3; }
+.hrs-debt[data-state="blocked"] { border-color: #f1b8b2; background: #fff7f6; }
+.hrs-debt-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hrs-debt-head h3 { margin: 0; font-size: 13px; font-weight: 600; }
+.hrs-ref { padding: 1px 7px; border-radius: 6px; background: #f1f1f1; color: var(--hadm-ink-2); font: 600 11.5px/1.5 ui-monospace, "IBM Plex Mono", Consolas, monospace; }
+.hrs-debt-facts { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; }
+.hrs-debt-facts dt { color: var(--hadm-ink-3); font-size: 11.5px; }
+.hrs-debt-facts dd { margin: 0; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hrs-debt-note { margin: 0; color: var(--hadm-ink-2); font-size: 12.5px; line-height: 1.5; }
+.hrs-debt-note strong { color: var(--hadm-ink); }
+.hrs-pay { display: grid; grid-template-columns: 120px 190px minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+.hrs-pay .hadm-field { font-size: 12px; }
+.hrs-pay .hadm-field input, .hrs-pay .hadm-field select { min-height: 38px; padding: 6px 10px; font-size: 13px; }
+.hrs-pay .hadm-btn { min-height: 38px; padding: 0 14px; font-size: 13px; }
+.hrs-done { margin: 0; color: #146c2e; font-size: 12.5px; font-weight: 600; }
+.hrs-payments { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hadm-line); }
+.hrs-payments li { display: grid; grid-template-columns: minmax(0, 1fr) auto 112px; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--hadm-line); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.hrs-payments li > span:first-child { display: grid; min-width: 0; overflow: hidden; }
+.hrs-payments li small { color: var(--hadm-ink-3); font-size: 11.5px; }
+.hrs-payments li > :last-child { justify-self: end; }
+.hrs-payments li[data-voided] { color: var(--hadm-ink-3); }
+.hrs-payments li[data-voided] strong { text-decoration: line-through; font-weight: 500; }
+.hrs-months { padding-top: 0; }
+
 @media (max-width: 760px) {
   .hrs-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hrs-kpi:nth-child(3) { border-left: 0; }
@@ -88,6 +118,9 @@
   .hrs-acct-head { align-items: flex-start; }
   .hrs-avatar { display: none; }
   .hrs-months { padding: 2px 14px 14px; }
+  .hrs-debt { margin: 2px 14px 12px; }
+  .hrs-pay { grid-template-columns: 1fr 1fr; }
+  .hrs-pay-note, .hrs-pay .hadm-btn { grid-column: 1 / -1; }
   .hrs-filter .hadm-search { flex: 1 1 100%; }
   .hrs-filter .hadm-search input { width: 100%; max-width: none; }
   .hrs-kpi dt { white-space: normal; }

@@ -248,6 +248,7 @@ function hcsForwardResponse(array $response, bool $fileDownload = false): void {
         if (!is_array($decoded)) hcsJson(['ok' => false, 'error' => 'Invalid cloud response.'], 503);
         hcsJson($decoded, $status);
     }
+    require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload();   // con deuda RaaS no se descarga nada (docs/RAAS_DEBT.md)
     http_response_code($status);
     header('Content-Type: ' . ($type !== '' ? $type : 'application/octet-stream'));
     header('Cache-Control: no-store');

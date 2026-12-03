@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AFFILIATE_PARTNERS, cedulaChecksumOk, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, RAAS_RATE, RAAS_RANGE } from './checkout-data';
+import { AFFILIATE_PARTNERS, cedulaChecksumOk, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, RAAS_RATE } from './checkout-data';
+import { perUseRange, priceText, pricesFrom } from './raas-prices';
 import JupyterIcon from './JupyterIcon';
 import PsotIcon from './PsotIcon';
 import CodecPreview from './CodecPreview';
@@ -86,6 +87,8 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
   }, [rd, cedulaDigits]);
   const verification = check.state === 'done' ? check.result : null;
   const order = checkoutOrder({ raas, rd, cedula, fiscal, reference, verification });
+  // los precios vigentes vienen en el mismo resumen del servidor (el administrador los cambia en Negocio › Precios RaaS)
+  const prices = pricesFrom(raas), range = perUseRange(prices);
   const localOk = cedulaChecksumOk(cedulaDigits);
   const cedulaStatus = !rd || cedulaDigits.length !== 11 ? null
     : check.state === 'checking' ? { tone: 'info', text: 'Verificando cédula en la DGII…' }
@@ -126,16 +129,16 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
           <div className="hco-pricing-head"><span>Premium+ · RaaS, pago por uso</span>
             <div className="hco-partner-links">{AFFILIATE_PARTNERS.map(p => { const Icon = PARTNER_ICON[p.key]; return <a key={p.key} className="hco-railway" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.label} (enlace de Hashcod)`} title={p.label}><Icon />{!PARTNER_WORDMARK[p.key] && <span>{p.label}</span>}</a>; })}</div>
           </div>
-          <div>{promo && order.total > 0 && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{`US$${RAAS_RANGE.min.toFixed(2)}–${RAAS_RANGE.upTo.toFixed(2)} por herramienta`}</span></div>
+          <div>{promo && order.total > 0 && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span data-testid="raas-range">{range ? `${formatUsd(range.low.price, 2)}–${formatUsd(range.high.price, 2)} por uso, según la herramienta` : 'Precio por uso de cada herramienta'}</span></div>
           <p className="hco-first-payment">{raas ? `${raas.totalClicks} acción${raas.totalClicks === 1 ? '' : 'es'} de herramientas este mes (${raas.month})` : 'Cargando tu consumo de este mes…'}</p>
         </div>
         <p className="hco-plan-only"><span className="hco-plan-dot" aria-hidden="true" /><span>Único plan: <strong>RaaS</strong>, sin cuota fija. Pagas cada mes solo las herramientas que usaste.</span></p>
         <div className="hco-totals">
               {order.raasItems.length === 0
                 ? <div><span><strong>Sin acciones registradas este mes</strong><small>Activar Premium+ con RaaS no cuesta nada: el total sube solo a medida que usas herramientas</small></span><span>{formatUsd(0, 2)}</span></div>
-                : order.raasItems.map(item => <div key={item.key}><span><strong>{item.label}</strong><small>{item.count} × US${(Number.isFinite(item.price) ? item.price : RAAS_RATE).toFixed(2)}</small></span><span>{formatUsd(item.usd, 2)}</span></div>)}
+                : order.raasItems.map(item => <div key={`${item.key}@${item.price}`}><span><strong>{item.label}</strong><small>{item.count} × US${(Number.isFinite(item.price) ? item.price : RAAS_RATE).toFixed(2)}</small></span><span>{formatUsd(item.usd, 2)}</span></div>)}
               {promo && order.raasItems.length > 0 && <div className="hco-promo-line"><span><strong>{promo.label}</strong><small>Hasta el {promo.until}</small></span><span>−{promo.rate * 100}%</span></div>}
-              <div><span><strong>Incluido en Premium+</strong><small>Hashcod Craft y la primera tokenización, sin cuota aparte</small></span><span>Incluido</span></div>
+              <div><span><strong>Incluido en Premium+</strong><small>La primera tokenización, sin cargo aparte</small></span><span>Incluido</span></div>
               <div><strong>Total a pagar este mes</strong><strong>{order.amount}</strong></div>
             </div>
         <section className="hco-extras" aria-labelledby="hco-extras-title">
@@ -144,9 +147,9 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
           {SEPARATE_EXTRAS.map(x => { const Icon = EXTRA_ICON[x.key]; return <div key={x.key} className="hco-extra" data-extra={x.key}>
             <span className={`hco-extra-icon hco-extra-icon--${x.key}`}><Icon /></span>
             <span className="hco-extra-name"><strong>{x.label}</strong><small>{x.detail}</small></span>
-            <span className="hco-extra-price">{x.price}{x.priceNote && <small>{x.priceNote}</small>}</span></div>; })}
+            <span className="hco-extra-price" data-testid={`extra-price-${x.key}`}>{prices?.[x.raasKey] ? priceText(prices[x.raasKey].price) : '…'}{x.priceNote && <small>{x.priceNote}</small>}</span></div>; })}
         </section>
-        <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>Cada herramienta tiene su precio por uso, según lo que cuesta servirla: de US${RAAS_RANGE.min.toFixed(2)} (las que funcionan en tu navegador) a US${RAAS_RANGE.max.toFixed(2)} (Hashcod Craft)</li><li>Cada uso queda en tu bitácora diaria con su importe; Files, Buzón y Manual no se cobran</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp y el asesor renueva tu acceso</li></ul></div>
+        <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>Cada herramienta tiene su precio por uso, según lo que cuesta servirla{range ? `: de ${formatUsd(range.low.price, 2)} (${range.low.label}) a ${formatUsd(range.high.price, 2)} (${range.high.label})` : ''}. Cada uso se cobra al precio que tenía cuando lo hiciste</li><li>Cada uso queda en tu bitácora diaria con su importe; Files, Buzón y Manual no se cobran</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp y el asesor renueva tu acceso</li></ul></div>
         <CodecPreview />
         <CheckoutFaq />
         <div className="hco-summary-footer"><span>Sin cuota fija</span><span aria-hidden="true">·</span><span>Confirmación directa por WhatsApp</span></div>

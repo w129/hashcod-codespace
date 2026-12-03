@@ -1,0 +1,49 @@
+/* Negocio > Precios RaaS (RaasPricesView.jsx). Reutiliza el armazón de Gasto RaaS (raas-spend.css: .hrs-*) y los tokens del panel
+   (admin.css). Campo de precio con prefijo de moneda y acción que aparece solo al cambiar, como las tablas editables de Watermelon UI /
+   Beautiful UI, en blanco y negro como el resto del panel. */
+.hrp .hrp-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hrp-list { margin: 0; padding: 0; list-style: none; }
+.hrp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; padding: 11px 18px; border-top: 1px solid var(--hadm-line); transition: background-color .15s ease-out; }
+.hrp-row:hover { background: #fafafa; }
+.hrp-row[data-changed] .hrp-name strong::after { content: 'Cambiado'; margin-left: 8px; padding: 1px 7px; border-radius: 6px; background: var(--hadm-brand); color: #fff; font-size: 11px; font-weight: 600; vertical-align: 1px; }
+.hrp-name { display: grid; min-width: 0; gap: 2px; }
+.hrp-name strong { overflow: hidden; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.hrp-name small { color: var(--hadm-ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.hrp-edit { display: flex; align-items: center; gap: 10px; }
+.hrp-money { display: inline-flex; align-items: center; height: 38px; padding: 0 10px; border: 1px solid var(--hadm-line-2); border-radius: 9px; background: #fff; transition: border-color .15s ease-out, box-shadow .15s ease-out; }
+.hrp-money:focus-within { border-color: var(--hadm-brand); box-shadow: 0 0 0 3px #14141314; }
+.hrp-money[data-dirty] { border-color: var(--hadm-ink-2); }
+.hrp-money[data-invalid] { border-color: #b42318; box-shadow: 0 0 0 3px #b4231814; }
+.hrp-money span { color: var(--hadm-ink-3); font-size: 13px; }
+.hrp-money input { width: 74px; height: 100%; margin-left: 4px; padding: 0; border: 0; outline: none; background: transparent; color: var(--hadm-ink); font: 600 14px/1 inherit; text-align: right; font-variant-numeric: tabular-nums; }
+.hrp-money:has(input:focus-visible) { outline: 2px solid var(--hadm-brand); outline-offset: 2px; }
+.hrp-save { min-height: 38px; padding: 0 14px; font-size: 13px; }
+.hrp-reset, .hrp-spacer { display: inline-block; min-width: 86px; color: var(--hadm-ink-2); font-size: 13px; text-align: left; }
+.hrp-status { grid-column: 1 / -1; margin: 0; font-size: 12.5px; }
+.hrp-status:empty { display: none; }
+.hrp-status[data-tone="bad"] { color: #b42318; }
+.hrp-status[data-tone="ok"] { color: #1f7a45; }
+
+.hrp-log { margin: 6px 0 0; padding: 14px 18px 12px; border-top: 1px solid var(--hadm-line); }
+.hrp-log h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+.hrp-log ol { margin: 0; padding: 0; list-style: none; }
+.hrp-log li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px dashed var(--hadm-line); }
+.hrp-log li:first-child { border-top: 0; }
+.hrp-log li > span:first-child { display: grid; min-width: 0; }
+.hrp-log small { color: var(--hadm-ink-3); font-size: 12px; }
+.hrp-delta { flex: none; color: var(--hadm-ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.hrp-delta[data-dir="up"]::before, .hrp-delta[data-dir="down"]::before { display: inline-block; width: 14px; font-weight: 700; }
+.hrp-delta[data-dir="up"]::before { content: '↑'; color: #1f7a45; }
+.hrp-delta[data-dir="down"]::before { content: '↓'; color: #b42318; }
+
+@media (max-width: 560px) {
+  .hrp .hrp-kpis { grid-template-columns: 1fr 1fr; }
+  .hrp .hrp-kpis .hrs-kpi:first-child { grid-column: 1 / -1; }
+  .hrp .hrp-kpis .hrs-kpi:nth-child(2) { border-left: 0; }
+  .hrp .hrp-kpis .hrs-kpi:nth-child(n + 2) { border-top: 1px solid var(--hadm-line); }
+  .hrp-row { grid-template-columns: 1fr; padding: 11px 14px; }
+  .hrp-edit { justify-content: space-between; }
+  .hrp-log { padding-left: 14px; padding-right: 14px; }
+  .hrp-log li { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .hrp-row, .hrp-money { transition: none; } }

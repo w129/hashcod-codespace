@@ -19,6 +19,8 @@ async function request(method, body) {
     throw new DockError(session ? 'Entra a la plataforma para usar tu tooldock.' : data?.error || 'Tu tooldock no respondió. Intenta de nuevo.',
       session ? 'session' : data?.code || '', r.status, Array.isArray(data?.items) ? data : null);
   }
+  // una respuesta «ok» sin lista (proxy, caché o versión distinta del servidor) es un error con reintento, nunca una caída de la página
+  if (!Array.isArray(data.items)) throw new DockError('Tu tooldock no respondió. Intenta de nuevo.', 'bad_response', r.status);
   return data;
 }
 

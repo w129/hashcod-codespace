@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import JupyterIcon from './JupyterIcon';
+import { priceText, useRaasPrices } from './raas-prices';
 import './jupyter-tool.css';
 
 // Hashcod · Jupyter: JupyterLab in the user's browser (JupyterLite + the Pyodide Python kernel), served by the platform at /jupyter/
@@ -24,9 +25,10 @@ export default function JupyterTool({ onClose }) {
     window.addEventListener('keydown', onKey);
     return () => { alive = false; document.body.style.overflow = previous; window.removeEventListener('keydown', onKey); };
   }, []);
+  const prices = useRaasPrices();
   return createPortal(<div id="d5JupyterTool" className="hjup-shell" role="dialog" aria-modal="true" aria-label="Jupyter MFA">
     <header className="hjup-bar">
-      <span className="hjup-title"><JupyterIcon size={20} /><b>Jupyter MFA</b><small>Python en tu navegador · US$20 por entrada (RaaS)</small></span>
+      <span className="hjup-title"><JupyterIcon size={20} /><b>Jupyter MFA</b><small>Python en tu navegador · {prices?.['m-jupyter'] ? `${priceText(prices['m-jupyter'].price)} por entrada` : 'precio por entrada'} (RaaS)</small></span>
       <a className="hjup-btn" href={APP} target="_blank" rel="noopener">Abrir en pestaña<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1h5" /></svg></a>
       <button type="button" className="hjup-btn hjup-close" onClick={onClose} aria-label="Cerrar Jupyter MFA">Cerrar</button>
     </header>

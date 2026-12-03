@@ -30,7 +30,7 @@ const ADMIN_PASSKEY_MAX = 5;
 /** Actions that need their own passkey proof when dual entry is armed. */
 // Toda acción protegida con adminRequireAction() tiene que estar aquí (tests/test_admin_actions.php lo comprueba): si no, la llave no puede firmarla.
 const ADMIN_ACTIONS = ['account-delete', 'pro-grant', 'pro-revoke', 'addon-grant', 'addon-revoke', 'passkey-remove', 'market-save', 'market-import', 'market-tick',
-    'minired-assign', 'dokploy-app-delete', 'raas-payment'];
+    'minired-assign', 'dokploy-app-delete', 'raas-payment', 'raas-price'];
 
 // ---------------------------------------------------------------- storage
 

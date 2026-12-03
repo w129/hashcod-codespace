@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.28.0",
+  "version": "200.29.0",
   "channel": "stable",
-  "publishedAt": "2026-12-03T00:19:00Z",
+  "publishedAt": "2026-12-03T01:12:19Z",
   "history": [
+    {
+      "version": "200.29.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-03T01:12:19Z",
+      "title": "Horas pico",
+      "changes": [
+        "La tarjeta «Horas pico» ocupa el sitio del Editor de skills en la pantalla principal: ERDT (12:00, plataforma lenta 30 min), TBU (00:00, 16:00, 18:00 y 20:00, herramientas en pausa 30 min), HUM y Database con tu bitácora real; rojo en la hora y amarillo la hora antes",
+        "El freno es real: en la pausa las herramientas no abren ni se cobran y el servidor responde peak_pause; en ERDT abren tarde; el guardado automático no se corta",
+        "El Editor de skills sigue en /skills-editor y en Jupyter MFA; el chat de IA sigue usando sus archivos; su página ya no corta la vista previa Markdown ni el explorador"
+      ]
+    },
     {
       "version": "200.28.0",
       "channel": "stable",

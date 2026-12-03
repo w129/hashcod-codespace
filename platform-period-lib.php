@@ -57,10 +57,17 @@ function platformPaidGuard(): void {
     echo json_encode(['ok' => false, 'code' => platformPeriodActive() ? 'subscription_required' : (platformPeriodExpired() ? 'platform_period_expired' : 'platform_period_required'), 'error' => platformPeriodActive() ? 'Esta función requiere Hashcod Pro. Solicita la activación de tu cuenta al administrador.' : 'Inicia la sesión desde Entrar Gratis. Si ya entraste, recarga la plataforma.']);
     exit;
 }
-function platformPeriodGuard(bool $requirePro = false): void {
+/**
+ * $peak: the tool routes ($requirePro) also stop in a TBU peak pause and slow down in ERDT (platform-peak-lib.php, peakGuard);
+ * the autosave of the user's own work (workspace state, blobs, images, sync) passes false so nothing already written is lost.
+ */
+function platformPeriodGuard(bool $requirePro = false, bool $peak = true): void {
     // Nothing in the platform works until the Use and Privacy Policy is accepted.
     policyConsentGuard();
-    if (platformPeriodActive() && (!$requirePro || platformToolsActive())) return;
+    if (platformPeriodActive() && (!$requirePro || platformToolsActive())) {
+        if ($requirePro && $peak) { require_once __DIR__ . '/platform-peak-lib.php'; peakGuard(); }
+        return;
+    }
     $expired = platformPeriodExpired();
     http_response_code(403);
     header('Content-Type: application/json; charset=utf-8');

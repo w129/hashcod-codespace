@@ -1,4 +1,9 @@
-# Editor de skills (debajo de la bitácora)
+# Editor de skills (en /skills-editor y en Jupyter MFA)
+
+> **2026-12-03:** el editor salió de la pantalla principal; su sitio lo ocupa la tarjeta «Horas pico» ([PEAK_HOURS.md](PEAK_HOURS.md)).
+> Ahora se abre en `/skills-editor` y desde Jupyter MFA › Other, con los mismos archivos de este navegador. Lo que sigue describe el
+> editor; donde dice «pantalla principal», hoy es esa página. El chat de IA de la pantalla principal sigue trabajando con «Archivos del
+> editor»: sin el editor montado los lee y escribe donde el editor los guarda (`ai-chat/editor-bridge.js`).
 
 En pantalla se llama «Editor de skills» (decisión del dueño, 2026-12-02); el código y este documento conservan el nombre técnico «editor de código» (`CodeEditor.jsx`, `hce-*`).
 
@@ -145,10 +150,12 @@ Cada diagrama editable del preview incluye una barra de iconos vectoriales para 
 
 ## En su propia página y en Jupyter MFA
 
-El mismo editor vive también en **`/skills-editor`** (`skills-editor-page.php`, entrada `first-screen-branched-menu-build/skills-editor-entry.jsx`
-→ `components/skills-editor.bundle.js` y `.css`), a todo el ancho y con el código llenando la ventana. Usa los **mismos archivos** que la
+El editor vive en **`/skills-editor`** (`skills-editor-page.php`, entrada `first-screen-branched-menu-build/skills-editor-entry.jsx`
+→ `components/skills-editor.bundle.js` y `.css`), a todo el ancho y con el código llenando la ventana. Usa los **mismos archivos** que antes tenía la
 pantalla principal (la misma clave de `localStorage`, `hashcodCodeEditor`) y el mismo cobro RaaS (US$1.00 una vez por pestaña, en el primer
-cambio real). Pide un periodo activo de la plataforma y solo la propia plataforma puede enmarcarla (`frame-ancestors 'self'`).
+cambio real). Pide un periodo activo de la plataforma y solo la propia plataforma puede enmarcarla (`frame-ancestors 'self'`). Es una
+herramienta: en una pausa TBU no abre y en ERDT tarda (horas pico). La página es de alto fijo: el código, la vista previa Markdown y el
+explorador se desplazan dentro del editor. Pruebas: `tests/e2e/test_code_editor_*_browser.js` (ya contra `/skills-editor`).
 
 En **Jupyter MFA**, el lanzador tiene en **Other** la tarjeta **«Editor de skills»** con el logo HFM del editor tal cual (el mismo trazo de
 `code-editor/HfmIcon.jsx`). Al tocarla abre `/skills-editor?embed=jupyter` en una pestaña de Jupyter (sin la cabecera de la página); tocarla

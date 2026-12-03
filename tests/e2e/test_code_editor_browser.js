@@ -29,6 +29,7 @@ const shots = process.env.EDITOR_SHOTS;
     const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1440, height: 900 }, deviceScaleFactor: shots ? 2 : 1, acceptDownloads: true });
     await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
     await ctx.addCookies(Object.entries({
+      hashcod_platform_period_v1: seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, token: 't' }),   // /skills-editor needs a period (2026-12-03: the editor left the main screen)
       hashcod_auth_v1: seal({ kind: 'auth-v1', host, uid: crypto.randomUUID(), email: 'HC4K-EDIT-2026', exp, ca: 0, ep: 0 }),
       hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now }),
     }).map(([name, value]) => ({ name, value, url: base, httpOnly: true, sameSite: 'Strict' })));
@@ -39,7 +40,7 @@ const shots = process.env.EDITOR_SHOTS;
     // El núcleo no se pide hasta que el editor aparece en pantalla.
     const coreRequests = [];
     page.on('request', r => { if (r.url().includes('/components/code-editor/')) coreRequests.push(r.url()); });
-    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/skills-editor', { waitUntil: 'domcontentloaded' });
     const card = page.locator('section.hce');
     await card.waitFor({ timeout: 30000 });
     const block = card.locator('.hce-block');
@@ -238,19 +239,20 @@ const shots = process.env.EDITOR_SHOTS;
     await page.waitForFunction(() => !/otra vez/.test(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-content').textContent));
     assert.equal((await raasSkills()).count, 1, 'una vez por pestaña, aunque se siga usando o se recargue');
 
-    // 8b) Como en producción al entrar por el candado: el documento trae nonces que no coinciden con la cabecera CSP. Los scripts
-    //     cargan igual ('self'), pero un <style> con ese nonce quedaría bloqueado. El editor tiene que verse bien igual.
+    // 8b) Otra pestaña del Editor de skills (2026-12-03: ya no está en la pantalla principal sino en /skills-editor, sin nonces): los
+    //     mismos archivos de este navegador, abiertos en el que se dejó activo, con CodeMirror bien maquetado y coloreado. Si el
+    //     documento trajera nonces que no cuadran con la cabecera CSP, el editor tiene que verse bien igual.
     const stale = await ctx.newPage();
     stale.on('pageerror', e => errors.push(e.message));
     await stale.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp }, days: 10, expiresAt: exp, serverNow: now } }));
-    await stale.route(u => new URL(u).pathname === '/', async route => {
+    await stale.route(u => new URL(u).pathname === '/skills-editor', async route => {
       const res = await route.fetch();
       const html = (await res.text()).replace(/nonce="[^"]*"/g, 'nonce="nonce-de-otra-respuesta"');
       await route.fulfill({ response: res, body: html });
     });
     const staleCsp = [];
     stale.on('console', m => { if (/Content Security Policy/i.test(m.text())) staleCsp.push(m.text()); });
-    await stale.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await stale.goto(base + '/skills-editor', { waitUntil: 'domcontentloaded' });
     const sCard = stale.locator('section.hce');
     await sCard.waitFor({ timeout: 30000 }); await sCard.scrollIntoViewIfNeeded();
     await sCard.locator('.hce-block[data-status="ready"] .cm-editor').waitFor({ timeout: 30000 });
@@ -264,7 +266,8 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(layout.editor, 'flex', 'estilos de CodeMirror aplicados: ' + JSON.stringify(layout));
     assert.equal(layout.gutters, 'flex');
     assert.ok(layout.contentLeft >= layout.gutterRight - 1, 'números a la izquierda del código, no encima');
-    await stale.waitForFunction(() => [...document.querySelector('section.hce .hce-host').shadowRoot.querySelectorAll('.cm-line span')].some(s => s.textContent === 'import' && getComputedStyle(s).color === 'rgb(207, 34, 46)'), null, { timeout: 15000 });
+    // el archivo activo es el que dejó la otra pestaña (hola.py): su sintaxis sale coloreada (un color distinto al del texto)
+    await stale.waitForFunction(() => { const r = document.querySelector('section.hce .hce-host').shadowRoot, line = r.querySelector('.cm-line'); return line && [...r.querySelectorAll('.cm-line span')].some(s => getComputedStyle(s).color !== getComputedStyle(line).color); }, null, { timeout: 15000 });
     assert.ok(staleCsp.some(t => /style|nonce/i.test(t)) || staleCsp.length === 0, 'solo avisos esperables');
     await stale.close();
 

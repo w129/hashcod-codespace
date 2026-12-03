@@ -1,0 +1,86 @@
+/* «Horas pico» (PeakHoursCard.jsx): la tarjeta Uptime Card de Kokonut UI (MIT, kokonutui.com) con los tokens de la pantalla principal
+   (#0a0a0a, #737373, #e5e5e5, tarjeta blanca de 12px como el calendario). Colores de las barras como Kokonut: verde esmeralda (libre),
+   ámbar (la hora antes / poco), rosa intenso (la hora / mucho), gris (sin datos); los textos van en tonos oscuros para el contraste AA. */
+.v-peak {
+  --pk-fg: #0a0a0a; --pk-muted: #737373; --pk-line: #e5e5e5; --pk-card: #fff; --pk-soft: #fafafa;
+  --pk-up: #10b981; --pk-degraded: #fbbf24; --pk-down: #f43f5e; --pk-none: #e4e4e7;
+  --pk-up-text: #047857; --pk-degraded-text: #92400e; --pk-down-text: #be123c;
+  --pk-ease: cubic-bezier(.23, 1, .32, 1);
+}
+.v-peak__muted { margin: 0; color: var(--pk-muted); font-size: 10px; line-height: 1.4; }
+.v-peak__card {
+  display: grid; gap: 0; width: 100%; box-sizing: border-box; padding: 11px 10px 10px;
+  border: 1px solid var(--pk-line); border-radius: 12px; background: var(--pk-card); box-shadow: 0 1px 2px rgba(10, 10, 10, .03);
+  color: var(--pk-fg); user-select: none; -webkit-user-select: none;
+}
+.v-peak__card--loading { gap: 8px; }
+.v-peak__card--loading span { height: 18px; border-radius: 4px; background: linear-gradient(90deg, #f4f4f5, #e9e9eb, #f4f4f5); background-size: 200% 100%; animation: v-peak-shimmer 1.2s linear infinite; }
+@keyframes v-peak-shimmer { to { background-position: -200% 0; } }
+
+.v-peak__head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.v-peak__title { margin: 0; flex: none; font-size: 11px; font-weight: 600; letter-spacing: -.01em; }
+.v-peak__state { display: inline-flex; align-items: center; gap: 4px; min-width: 0; margin: 0; font-size: 10px; font-weight: 600; line-height: 1.25; text-align: right; }
+.v-peak__state svg { flex: none; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.v-peak__state[data-tone="up"] { color: var(--pk-up-text); }
+.v-peak__state[data-tone="degraded"] { color: var(--pk-degraded-text); }
+.v-peak__state[data-tone="down"] { color: var(--pk-down-text); }
+.v-peak__summary { margin: 3px 0 0; overflow: hidden; color: var(--pk-muted); font-size: 10px; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+
+.v-peak__bars { margin-top: 10px; border-radius: 6px; outline: none; cursor: pointer; touch-action: pan-y; }
+.v-peak__bars:focus-visible { box-shadow: 0 0 0 2px var(--pk-card), 0 0 0 4px #a1a1aa; }
+.v-peak__row + .v-peak__row { margin-top: 8px; }
+.v-peak__label { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 4px; font-size: 10px; line-height: 1.2; }
+.v-peak__label abbr { font-weight: 650; text-decoration: none; cursor: help; }
+.v-peak__label small { margin-left: 5px; color: var(--pk-muted); font-size: 9px; }
+.v-peak__value { flex: none; color: var(--pk-muted); font-variant-numeric: tabular-nums; }
+.v-peak__row[data-service="erdt"] .v-peak__value, .v-peak__row[data-service="tbu"] .v-peak__value { color: var(--pk-fg); font-weight: 600; }
+.v-peak__track { display: flex; gap: 1px; height: 22px; }
+.v-peak__bar { position: relative; flex: 1 1 0; min-width: 0; border-radius: 2px; transition: opacity .15s ease-out; }
+.v-peak__bar[data-status="up"] { background: var(--pk-up); }
+.v-peak__bar[data-status="degraded"] { background: var(--pk-degraded); }
+.v-peak__bar[data-status="down"] { background: var(--pk-down); }
+.v-peak__bar[data-status="none"] { background: var(--pk-none); }
+.v-peak__bar[data-dim] { opacity: .45; }
+/* la media hora de ahora: una marca oscura bajo la barra */
+.v-peak__bar[data-now]::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 3px; height: 2px; border-radius: 1px; background: var(--pk-fg); transform: translateX(-50%); }
+.v-peak__axis { display: flex; justify-content: space-between; margin-top: 7px; color: #a3a3a3; font-size: 9px; font-variant-numeric: tabular-nums; }
+
+/* la media hora fijada abre su detalle (Kokonut UI: filas de la grilla de 0fr a 1fr) */
+.v-peak__log { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .26s var(--pk-ease), opacity .26s var(--pk-ease); }
+.v-peak__log[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.v-peak__log > div { overflow: hidden; min-height: 0; }
+.v-peak__log-card { margin-top: 10px; padding: 9px 9px 10px; border-radius: 10px; background: var(--pk-soft); border: 1px solid #f0f0f0; }
+.v-peak__log-head { display: flex; align-items: center; justify-content: space-between; }
+.v-peak__log-head p { margin: 0; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.v-peak__log-head button { display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--pk-muted); cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
+.v-peak__log-head button:hover { background: #ececec; color: var(--pk-fg); }
+.v-peak__log-head button:focus-visible { outline: 2px solid #a1a1aa; outline-offset: 1px; }
+.v-peak__log-head svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.v-peak__log ul { display: grid; gap: 7px; margin: 8px 0 0; padding: 0; list-style: none; }
+.v-peak__log li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px; font-size: 10px; line-height: 1.4; color: #404040; }
+.v-peak__log li abbr { text-decoration: none; }
+.v-peak__chip { padding: 1px 6px; border-radius: 999px; font-size: 9px; font-weight: 650; line-height: 1.5; white-space: nowrap; }
+.v-peak__chip[data-status="up"] { background: #d1fae5; color: #065f46; }
+.v-peak__chip[data-status="degraded"] { background: #fef3c7; color: #92400e; }
+.v-peak__chip[data-status="down"] { background: #ffe4e6; color: #9f1239; }
+.v-peak__chip[data-status="none"] { background: #f4f4f5; color: #52525b; }
+
+/* el aviso al tocar una herramienta en hora pico (lib/peak-gate.js) */
+.v-peak-toast {
+  position: fixed; left: 50%; bottom: 22px; z-index: 2147483646; max-width: min(420px, calc(100vw - 32px)); box-sizing: border-box;
+  padding: 10px 14px 10px 32px; border: 1px solid #e5e5e5; border-radius: 12px; background: #fff; color: #0a0a0a;
+  box-shadow: 0 12px 32px -12px rgba(9, 9, 11, .28); font: 500 12.5px/1.4 Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: transform .24s cubic-bezier(.23, 1, .32, 1), opacity .24s ease-out;
+}
+.v-peak-toast::before { content: ""; position: absolute; left: 13px; top: 50%; width: 9px; height: 9px; border-radius: 999px; transform: translateY(-50%); background: #f43f5e; }
+.v-peak-toast[data-tone="degraded"]::before { background: #fbbf24; }
+.v-peak-toast[data-open="true"] { transform: translate(-50%, 0); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v-peak__bar, .v-peak__log, .v-peak-toast, .v-peak__log-head button { transition: none; }
+  .v-peak__card--loading span { animation: none; }
+}
+@media (max-width: 1179px) {
+  /* en pantallas táctiles las filas son un poco más altas para el dedo */
+  .v-peak__track { height: 26px; }
+}

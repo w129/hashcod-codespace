@@ -325,8 +325,8 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     $brandHeroCss=entryAssetUrl($base,'components/entry-brand-hero.css?v=20261127-brand1');
     $brandHashcodLogo=htmlspecialchars($base.'assets/brand/hashcod-codespace-logo.png',ENT_QUOTES,'UTF-8');
     $brandOcgMark=htmlspecialchars($base.'assets/brand/opencriptg-mark.png',ENT_QUOTES,'UTF-8');
-    $branchedMenuCss=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.css?v=20261202-raas1');
-    $branchedMenuJs=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.js?v=20261202-raas1');
+    $branchedMenuCss=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.css?v=20261203-peak1');
+    $branchedMenuJs=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.js?v=20261203-peak1');
     $centerEmptyStateCss=entryAssetUrl($base,'components/center-empty-state.bundle.css?v=20261104-aiprov1');
     $centerEmptyStateJs=entryAssetUrl($base,'components/center-empty-state.bundle.js?v=20261104-aiprov1');
     $agentCursorCss=entryAssetUrl($base,'components/hashcod-agent-cursor.css');

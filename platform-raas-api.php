@@ -28,6 +28,9 @@ $body = hcsBody();
 $button = is_string($body['button'] ?? null) ? $body['button'] : '';
 if (!isset(raasButtons()[$button]) || in_array($button, raasServerOnly(), true)) hcsJson(['ok' => false, 'error' => 'Botón no facturable.'], 400);
 
+// TBU peak pause: no tool opens, so nothing is charged (the main screen does not let it open either; platform-peak-lib.php).
+require_once __DIR__ . '/platform-peak-lib.php';
+if (getenv('HASHCOD_PEAK_OFF') !== '1' && peakState()['mode'] === 'pause') hcsJson(['ok' => false, 'code' => 'peak_pause', 'error' => 'Hora pico (TBU): las herramientas están en pausa.'], 403);
 raasRecordClick($visitorId, $button);
 $summary = raasReadMany($buckets);
 // Bitácora diaria: cada cobro RaaS queda anotado con su importe, encadenado y sin poder borrarse (platform-journal-lib.php).

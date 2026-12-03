@@ -21,10 +21,16 @@ body.hsk-embed .hsk-page-main { max-width: none; padding: 10px 14px 18px; }
 body.hsk-page:not(.hsk-embed) .hsk-page-main .hce-intro .v-calendar-example__eyebrow { visibility: hidden; }
 /* the code fills the window, whatever bars the file shows (the Markdown bar, the console): a flex column from the page down to
    the code (280px is the main screen's fixed height; here it is only the minimum) */
-body.hsk-page { display: flex; flex-direction: column; min-height: 100dvh; }
+/* a fixed-height app (not min-height): every pane below gets a definite height, so the code, the Markdown preview and the
+   explorer scroll inside the editor instead of growing the page; on very short windows the page scrolls as a whole */
+body.hsk-page { display: flex; flex-direction: column; height: 100dvh; }
+@media (max-height: 520px) { body.hsk-page { height: auto; min-height: 100dvh; } }
 #hashcodSkillsEditorMount { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .hsk-page-main { display: flex; flex: 1; flex-direction: column; width: 100%; box-sizing: border-box; min-height: 0; }
 .hsk-page-main > .hce { flex: 1; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
 .hsk-page-main .hce-block:not(.hce-wide) { min-height: 0; }
 .hsk-page-main .hce-block:not(.hce-wide) > .hce-main { flex: 1; min-height: 0; }
 .hsk-page-main .hce-block:not(.hce-wide) .hce-main > .hce-content { flex: 1; height: auto; min-height: 280px; }
+/* the explorer beside the code follows the code's height (280px is the main screen's fixed height); stacked above it on a
+   narrow editor it keeps its own small height */
+.hsk-page-main .hce-block:not(.hce-wide) .hce-main:not(.is-narrow) > .hce-explorer { height: auto; }

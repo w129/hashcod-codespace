@@ -16,6 +16,8 @@ on:
       - privacy.php
       - raas-debt-lib.php
       - admin-raas-spend-lib.php
+      - admin-passkey-lib.php
+      - tests/test_admin_actions.php
       - center-empty-state-build/RaasDebtGate.jsx
       - center-empty-state-build/raas-debt.css
       - center-empty-state-build/raas-download-guard.js
@@ -242,6 +244,7 @@ jobs:
           php tests/test_platform_policies.php
           php tests/test_raas_debt.php
           php tests/test_admin_raas_spend.php
+          php tests/test_admin_actions.php
           node tests/e2e/test_policy_consent_browser.js
           command -v php-cgi >/dev/null || sudo apt-get install -y --no-install-recommends php8.3-cgi >/dev/null   # the tooldock tests serve PHP over HTTPS through CGI
           node tests/test_toolbook_dock_api.js

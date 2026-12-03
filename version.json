@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.32.0",
+  "version": "200.32.1",
   "channel": "stable",
-  "publishedAt": "2026-12-03T16:59:41Z",
+  "publishedAt": "2026-12-03T17:25:14Z",
   "history": [
+    {
+      "version": "200.32.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-03T17:25:14Z",
+      "title": "Registrar pagos RaaS en el admin",
+      "changes": [
+        "Arreglado «Acción no válida.» al registrar un pago o ajuste: la llave de hardware ya puede firmar la acción",
+        "Aviso cuando el monto pasa del saldo: lo que sobra queda a favor para los próximos meses"
+      ]
+    },
     {
       "version": "200.32.0",
       "channel": "stable",

@@ -105,6 +105,11 @@ function DebtPanel({ a, onChanged }) {
       <label className="hadm-field hrs-pay-note"><span>Nota</span><input value={note} maxLength={140} onChange={e => setNote(e.target.value)} placeholder="Ej.: transferencia BHD, 12 de enero" disabled={busy} /></label>
       <button type="submit" className="hadm-btn hadm-btn--danger" disabled={busy}>{busy ? 'Guardando…' : 'Registrar'}</button>
     </form>}
+    {!a.deleted && (() => {
+      // lo que pasa del saldo no se pierde: queda a favor y se descuenta de los próximos meses
+      const n = Number(String(usd).replace(',', '.'));
+      return n > d.balanceUsd + 0.004 && n <= 100000 ? <p className="hrs-pay-hint" data-testid="pay-credit-hint">{d.balanceUsd > 0 ? `Cubre el saldo de ${money(d.balanceUsd)} y deja` : 'No hay saldo que cubrir: deja'} {money(n - d.balanceUsd)} a favor para los próximos meses. El gasto anterior al 4 de diciembre de 2026 no se cobra.</p> : null;
+    })()}
     {error && <p className="hadm-error-text" role="alert">{error}</p>}
     {done && <p className="hrs-done" role="status">{done}</p>}
     {d.payments.length > 0 && <ul className="hrs-payments" aria-label="Pagos y ajustes">

@@ -88,12 +88,12 @@ const shots = process.env.MANUAL_SHOT_DIR || os.tmpdir();
         assert(info.inside, `the card stays on screen (${width}px): ${info.title}`);
         assert(info.focus, `the card has the focus: ${info.title}`);
         seen.push(info.title);
-        if (width === 1440 && info.title === 'El Toolbook') await page.screenshot({ path: path.join(shots, 'manual-tour-toolbook.png') });
+        if (width === 1440 && info.title === 'El Gitbook') await page.screenshot({ path: path.join(shots, 'manual-tour-toolbook.png') });
         if (width === 390 && info.title === 'Constancias de autoría') await page.screenshot({ path: path.join(shots, 'manual-tour-390.png') });
         if (info.title === '¡Ya conoces la plataforma!') break;
         await page.keyboard.press('ArrowRight');
       }
-      for (const t of ['Bienvenido a Hashcod Codespace', 'Hashcod Command', 'Este manual', 'Formularios PSOT', 'Constancias de autoría', 'El Toolbook', 'Mis servidores', '¡Ya conoces la plataforma!'])
+      for (const t of ['Bienvenido a Hashcod Codespace', 'Hashcod Command', 'Este manual', 'Formularios PSOT', 'Constancias de autoría', 'El Gitbook', 'Mis servidores', '¡Ya conoces la plataforma!'])
         assert(seen.includes(t), `the tour shows «${t}» (${width}px): ${seen.join(' · ')}`);
       assert.equal(new Set(seen).size, seen.length, 'no step repeats');
       await page.keyboard.press('ArrowLeft');

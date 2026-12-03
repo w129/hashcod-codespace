@@ -90,6 +90,14 @@ const shots = process.env.TOOLDOCK_SHOTS;
     assert.ok(big.width >= 1280 - 40 && big.height >= 900 - 40, `expanded: ${Math.round(big.width)}×${Math.round(big.height)}`);
     const bigBar = await page.locator('.tdk-bar').boundingBox();
     assert.ok(bigBar.y + bigBar.height <= big.y + big.height && bigBar.y + bigBar.height > big.y + big.height - 40, 'the dock follows the bottom of the bigger canvas');
+    // the fixed buttons at the bottom of the page (Cerrar sesión, consent bar, Control IA) stay behind the open canvas
+    const onTop = await page.evaluate(() => ['.hac', '#d5PreviewPolicyFooter', '.hwm-status', '.hrd-banner'].map(sel => {
+      const el = document.querySelector(sel), r = el?.getBoundingClientRect();
+      if (!r || !r.width || !r.height) return null;
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return hit && el.contains(hit) ? sel : null;
+    }).filter(Boolean));
+    assert.deepEqual(onTop, [], 'nothing of the page shows above the expanded canvas');
     if (shots) await page.screenshot({ path: path.join(shots, 'tooldock-ampliada.png') });
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.querySelector('.tdk-stage')?.hasAttribute('data-expanded'));
@@ -188,6 +196,7 @@ const shots = process.env.TOOLDOCK_SHOTS;
     assert.deepEqual(await ids(page), [order[2], order[0], order[1]], 'dragged to the front');
     assert.equal(await page.locator('dialog.tdk-dialog[open]').count(), 0, 'a drag never opens the item');
     await page.waitForTimeout(600);
+    assert.deepEqual(await ids(page), [order[2], order[0], order[1]], 'the dropped order is the one saved (no flicker back while the cards slide)');
     await page.locator(`.tdk-board [data-item="${order[0]}"] button`).focus();
     await page.keyboard.press('Alt+ArrowRight');
     await page.waitForTimeout(600);

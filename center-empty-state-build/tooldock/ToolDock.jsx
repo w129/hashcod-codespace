@@ -355,12 +355,15 @@ export default function ToolDock({ tools, onTool }) {
     setItems(list); persistOrder(list);
     requestAnimationFrame(() => el?.focus());
   };
-  // arrastrar una tarjeta: toma el lugar de la tarjeta que tiene debajo del puntero
+  // arrastrar una tarjeta: toma el lugar de la tarjeta que tiene debajo del puntero. Se mira la casilla final de cada tarjeta
+  // (offsetLeft/Top no cuentan la animación): la que se acaba de cambiar va de camino a su sitio y, si se mirara dónde se ve,
+  // pasaría por debajo del puntero y se cambiarían otra vez
   const dragOver = useCallback((id, point) => {
     const grid = listRef.current;
     if (!grid) return;
-    const x = point.x - window.scrollX, y = point.y - window.scrollY;
-    const over = [...grid.children].find(li => li.dataset.item !== id && (r => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom)(li.getBoundingClientRect()));
+    const g = grid.getBoundingClientRect();
+    const x = point.x - window.scrollX - g.left - grid.clientLeft, y = point.y - window.scrollY - g.top - grid.clientTop;
+    const over = [...grid.children].find(li => li.dataset.item !== id && x >= li.offsetLeft && x <= li.offsetLeft + li.offsetWidth && y >= li.offsetTop && y <= li.offsetTop + li.offsetHeight);
     if (!over) return;
     setItems(list => {
       const i = list.findIndex(t => t.id === id), j = list.findIndex(t => t.id === over.dataset.item);
@@ -590,7 +593,7 @@ export default function ToolDock({ tools, onTool }) {
       <AnimatePresence>{toast ? <motion.p key="toast" className="tdk-toast" aria-hidden="true" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{toast}</motion.p> : null}</AnimatePresence>
 
       <motion.div ref={dockRef} className="tdk-dock" data-edge={edge} data-resting={measured ? undefined : edge} style={measured ? { transform } : undefined}>
-        <motion.div ref={toolbarRef} role="toolbar" aria-label="Tooldock de la Toolbook" aria-orientation={vertical ? 'vertical' : 'horizontal'}
+        <motion.div ref={toolbarRef} role="toolbar" aria-label="Tooldock del Gitbook" aria-orientation={vertical ? 'vertical' : 'horizontal'}
           className="tdk-bar" data-vertical={vertical || undefined} layout layoutDependency={vertical} transition={reflow} style={{ borderRadius: 14 }}
           onKeyDown={onToolbarKeyDown} onFocus={onToolbarFocus}>
           <motion.div className="tdk-grip-wrap" layout layoutDependency={vertical} transition={reflow}>

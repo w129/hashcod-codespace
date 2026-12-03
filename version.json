@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.30.0",
+  "version": "200.31.0",
   "channel": "stable",
-  "publishedAt": "2026-12-03T02:59:04Z",
+  "publishedAt": "2026-12-03T15:24:36Z",
   "history": [
+    {
+      "version": "200.31.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-03T15:24:36Z",
+      "title": "Tooldock de la Toolbook",
+      "changes": [
+        "La Toolbook ahora es una tooldock: guarda repositorios públicos de GitHub con la foto de su dueño y su tarjeta (RepoCard)",
+        "Agrega repositorios con (+) y bloques de código que se ven con el Markdown del Editor de skills",
+        "Arrastra o lanza la barra a cualquier borde y mueve cada ícono (también con Alt + flechas); todo se guarda en tu cuenta",
+        "Las herramientas de la plataforma están en el botón «Herramientas» de la dock, con el mismo cobro RaaS"
+      ]
+    },
     {
       "version": "200.30.0",
       "channel": "stable",

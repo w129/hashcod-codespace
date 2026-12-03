@@ -2,6 +2,7 @@
 // Diagramas tool in the real platform page: Toolbook slot 1-2, gallery, editor, sandboxed preview, exports and the AI flow (provider mocked).
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const { spawn, execFileSync } = require('node:child_process');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const root = path.resolve(__dirname, '../..');
@@ -24,10 +25,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     for (let i = 0; i < 60; i++) { try { if ((await fetch(target + 'robots.txt')).ok) break; } catch {} await sleep(150); }
 
     await page.goto(target, { waitUntil: 'domcontentloaded' });
+    await openToolbookTools(page);
     const slot = '.htb-slot--tool[data-slot="1-2"]';
     await page.waitForSelector(slot, { timeout: 20000 });
     assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir Diagramas', 'Toolbook slot 1-2 is the diagrams tool');
-    assert.equal(await page.locator('.htb-slot--tool').count(), 12, 'twelve Toolbook tools now');
+    assert.ok(await page.locator('.htb-slot--tool').count() >= 18, 'the platform tools are in the Toolbook menu');
     await page.click(slot);
     await page.waitForSelector('#d5DiagramTool');
 

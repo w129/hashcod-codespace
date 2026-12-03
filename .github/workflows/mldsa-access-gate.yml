@@ -13,7 +13,11 @@ on:
       - policy-consent-lib.php
       - policy-consent-api.php
       - tests/e2e/test_policy_consent_browser.js
-      - tests/e2e/test_toolbook_progress_browser.js
+      - tests/e2e/test_tooldock_browser.js
+      - tests/test_toolbook_dock_api.js
+      - toolbook-dock-lib.php
+      - toolbook-dock-api.php
+      - center-empty-state-build/tooldock/**
       - platform-requests-api.php
       - tests/e2e/test_platform_requests_api.js
       - tests/e2e/test_request_flowchart_browser.js
@@ -226,7 +230,9 @@ jobs:
         run: |
           php tests/security/test-policy-consent.php
           node tests/e2e/test_policy_consent_browser.js
-          node tests/e2e/test_toolbook_progress_browser.js
+          command -v php-cgi >/dev/null || sudo apt-get install -y --no-install-recommends php8.3-cgi >/dev/null   # the tooldock tests serve PHP over HTTPS through CGI
+          node tests/test_toolbook_dock_api.js
+          node tests/e2e/test_tooldock_browser.js
           node tests/e2e/test_platform_requests_api.js
           node tests/e2e/test_request_flowchart_browser.js
           node tests/e2e/test_page_mascot_walker.js

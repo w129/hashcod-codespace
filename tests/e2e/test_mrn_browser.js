@@ -4,6 +4,7 @@
 // Needs the Toolbook bundle (center-empty-state-build) and the committed wordcraft-build/dist.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const { spawn, execFileSync } = require('node:child_process');
 const path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const root = path.resolve(__dirname, '../..');
@@ -39,6 +40,7 @@ function pdfText(file) {
     const wasm = await fetch(target + 'apps/wordcraft/assets/wordcraft_bg-rel0713.wasm', { headers: { 'Accept-Encoding': 'identity' } });
     assert.equal(wasm.status, 403, 'no period cookie: no engine');
     // --- Toolbook circle 10 opens it in a FREE period
+    await openToolbookTools(page);
     const slot = '.htb-slot--tool[data-slot="3-2"]';
     await page.waitForSelector(slot, { timeout: 20000 });
     assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir Hashcod Craft');

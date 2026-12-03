@@ -2,6 +2,7 @@
 // drawDB in the real platform page: Toolbook slot 1-4, the app running from the platform's own files under its own CSP, local persistence, source offer.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const { spawn, execFileSync } = require('node:child_process');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const root = path.resolve(__dirname, '../..');
@@ -29,10 +30,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     page.on('console', m => { if (m.type() === 'error') problems.push(m.text().slice(0, 200)); });
     page.on('pageerror', e => problems.push(String(e).slice(0, 200)));
     await page.goto(target, { waitUntil: 'domcontentloaded' });
+    await openToolbookTools(page);
     const slot = '.htb-slot--tool[data-slot="1-4"]';
     await page.waitForSelector(slot, { timeout: 20000 });
     assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir drawDB', 'Toolbook slot 1-4 (fourth circle) is drawDB');
-    assert.equal(await page.locator('.htb-slot--tool').count(), 12, 'twelve Toolbook tools');
+    assert.ok(await page.locator('.htb-slot--tool').count() >= 18, 'the platform tools are in the Toolbook menu');
     await page.click(slot);
     await page.waitForSelector('#d5DrawdbTool iframe.hdd-frame', { timeout: 20000 });
     const frame = page.frameLocator('iframe.hdd-frame');
@@ -158,6 +160,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     let proRequired = false; await up.exposeFunction('markProRequired', () => { proRequired = true; });
     await up.addInitScript(() => window.addEventListener('hashcod:pro-required', () => window.markProRequired()));
     await up.goto(target, { waitUntil: 'domcontentloaded' });
+    await openToolbookTools(up);
     await up.waitForSelector('.htb-slot--tool[data-slot="1-4"]', { timeout: 20000 });
     await up.click('.htb-slot--tool[data-slot="1-4"]');
     await up.waitForSelector('#d5DrawdbTool iframe.hdd-frame', { timeout: 20000 });

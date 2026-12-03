@@ -5,6 +5,7 @@ const path = require('node:path');
 const os = require('node:os');
 const http = require('node:http');
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const root = path.resolve(__dirname, '../..');
 const esbuild = require(path.join(root, 'center-empty-state-build/node_modules/esbuild'));
 
@@ -42,6 +43,7 @@ const esbuild = require(path.join(root, 'center-empty-state-build/node_modules/e
     const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
     page.on('pageerror', error => pageErrors.push(error.message));
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
+    await openToolbookTools(page);
     await page.locator('[data-slot="4-1"]').click();
     await page.getByRole('heading', { name: 'Conecta tu OpenDesign' }).waitFor();
     assert.equal(await page.locator('input[type=password]').count(), 0);

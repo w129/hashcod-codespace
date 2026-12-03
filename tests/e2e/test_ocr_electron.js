@@ -4,6 +4,7 @@
 // Needs: electron (npm i electron@37.6.0), playwright, the built apps (ocr-build, center-empty-state-build), pdftotext/pypdf, and a display (xvfb-run).
 const assert = require('node:assert/strict');
 const { _electron } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const { execFileSync } = require('node:child_process');
 const path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const electronBin = require('electron');
@@ -47,6 +48,7 @@ function stage(resources) {
     const png = Buffer.from(await win.evaluate(() => { const c = document.createElement('canvas'); c.width = 1100; c.height = 460; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000'; x.font = '54px DejaVu Sans, Arial, sans-serif'; x.textBaseline = 'top'; ['Hola mundo: factura 2026', 'Total a pagar 1250 euros'].forEach((l, i) => x.fillText(l, 50, 60 + i * 110)); return c.toDataURL('image/png').split(',')[1]; }), 'base64');
 
     // --- desktop-only facts: the shell relaxes the camera policy for the loopback origin only
+    await openToolbookTools(win, { timeout: 30000 });
     const slot = '.htb-slot--tool[data-slot="3-1"]'; await win.waitForSelector(slot, { timeout: 30000 });
     assert.equal(await win.getAttribute(slot, 'aria-label'), 'Abrir Escáner OCR');
     await win.click(slot); await win.waitForSelector('#d5OcrTool iframe');

@@ -2,6 +2,7 @@
 
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const {execFileSync}=require('node:child_process');
 const path=require('node:path');
 
@@ -39,6 +40,7 @@ async function waitFor(page,predicate,arg,options){
     { id: 'f1', name: 'notas.txt', type: 'text/plain', size: 60, cloud: true }, { id: 'f2', name: 'foto.png', type: 'image/png', size: 900, cloud: true },
     { id: 'f3', name: 'src/app.js', type: 'text/javascript', size: 200, cloud: true }, { id: 'f4', name: 'config.env', type: 'text/plain', size: 80, cloud: true }] }) }));
   await page.goto(target, { waitUntil: 'domcontentloaded' });
+  await openToolbookTools(page);
   await page.waitForSelector('.htb-slot--tool[data-slot="2-1"]', { timeout: 20000 });
   assert.equal(await page.getAttribute('.htb-slot--tool[data-slot="2-1"]', 'aria-label'), 'Abrir Empaquetador', 'Toolbook circle 5 (row 2, column 1) is the packer');
   const contents = { 'notas.txt': 'Reunión del lunes.\n\n\nAcordamos publicar la versión 2.', 'src/app.js': '// helper\nimport x from "x";\nexport function sum(a, b) {\n  const total = a + b;\n  return total;\n}\n', 'config.env': 'API_KEY=' + 'abcd1234'.repeat(4) + '\nMODE=prod' };

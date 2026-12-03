@@ -101,6 +101,10 @@ const month = new Date().toISOString().slice(0, 7);
       assert.equal(await sin.locator('.hrs-month').count(), 0, 'without spend it opens only the debt panel (no months)');
       assert.equal(await sin.locator('[data-testid="debt-balance"]').textContent(), 'US$0.00');
       assert.equal(await sin.locator('[data-testid="debt-state"]').count(), 0, 'an account up to date carries no debt pill');
+      assert.equal(await sin.locator('[data-testid="pay-credit-hint"]').count(), 0);
+      await sin.locator('[data-testid="pay-usd"]').fill('161.68');
+      assert.match(await sin.locator('[data-testid="pay-credit-hint"]').textContent(), /No hay saldo que cubrir: deja US\$161\.68 a favor/, 'an amount above the balance says it stays as credit');
+      await sin.locator('[data-testid="pay-usd"]').fill('');
       assert.match(await page.locator('[data-testid="spend-row"]', { hasText: 'Cuenta eliminada' }).textContent(), /su gasto se conserva.*US\$1\.67/);
       // filter and search
       await page.getByRole('button', { name: /^Con gasto/ }).click();

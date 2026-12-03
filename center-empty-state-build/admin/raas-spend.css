@@ -129,3 +129,4 @@
   .hrs-expand, .hrs-chev, .hrs-bar > span, .hrs-seg button, .hrs-acct-head { transition: none; }
   .hrs-skeleton { animation: none; }
 }
+.hrs-pay-hint { margin: 8px 0 0; color: var(--hadm-ink-2, #5f5f5f); font-size: 12.5px; line-height: 1.45; }

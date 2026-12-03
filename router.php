@@ -197,6 +197,12 @@ if ($bootstrapSyncPath === '/api/platform-peak') {
     require __DIR__ . '/platform-peak-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/platform-habit') {
+    // «Tu hora en Hashcod» (el planificador en lugar del Mercado): plan, racha y asistencia con el reloj del servidor. platform-habit-api.php
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/platform-habit-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/platform-raas') {
     // RaaS pay-per-click pricing (EntryCheckout's RaaS tab, the activity graph's breakdown): reads the
     // same visitor cookie platform-visits issues, reachable before any period exists so the running

@@ -18,7 +18,7 @@ import useConDatImport from './useConDatImport';
 import ConDatConfirmation from './ConDatConfirmation';
 import { commandNavigationTarget } from './hashcod-command';
 import RequestFlowchart from "./RequestFlowchart";
-import MarketWindow from "./market/MarketWindow";
+import HabitPlanner from "./habit/HabitPlanner";   // «Tu hora en Hashcod», en el sitio del Mercado (docs/HABIT_PLANNER.md)
 import PolicyConsent from "./PolicyConsent";
 import RaasDebtGate from "./RaasDebtGate";
 import { LandingRoot } from "./Landing";
@@ -2673,7 +2673,7 @@ function CenterWorkspaceEmptyState() {
         <PlatformPeriod />
         <ToolbookPanel toolsActive={tools} />
         <RequestFlowchart />
-        <MarketWindow />
+        <HabitPlanner />
         <WorkspaceDivider />
       </div>
 

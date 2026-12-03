@@ -1,0 +1,30 @@
+/* Editor de skills en su propia página (/skills-editor): el mismo editor de la pantalla principal, a todo el ancho. Dentro de
+   Jupyter MFA (?embed=jupyter) se quita la cabecera de la página, porque la pestaña de Jupyter ya lleva el nombre y el icono. */
+:root { color-scheme: light; --hsk-page-bg: #fafafa; --hsk-page-fg: #0a0a0a; --hsk-page-muted: #71717a; --hsk-page-line: #e5e5e5; }
+/* light like the main screen; the editor keeps its own «Tema oscuro» switch (remembered), which darkens the whole card */
+html, body { margin: 0; min-height: 100%; }
+body.hsk-page { background: var(--hsk-page-bg); color: var(--hsk-page-fg); font: 14px/1.5 Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+.hsk-page-head { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 1180px; box-sizing: border-box; margin: 0 auto; padding: 18px 24px 0; }
+.hsk-page-mark { display: inline-flex; width: 52px; color: var(--hsk-page-fg); }
+.hsk-page-mark svg { width: 100%; height: auto; }
+.hsk-page-head h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.hsk-page-head p { margin: 0 0 0 auto; color: var(--hsk-page-muted); font-size: 12.5px; }
+.hsk-page-main { max-width: 1180px; margin: 0 auto; padding: 8px 24px 32px; }
+body.hsk-embed .hsk-page-head { display: none; }
+body.hsk-embed .hsk-page-main { max-width: none; padding: 10px 14px 18px; }
+/* the card of the main screen is a 240px column: here it takes the whole width */
+.hsk-page-main .v-calendar-example.hce { width: 100%; border-top: 0; padding-top: 0; color: var(--hsk-page-fg); }
+.hsk-page-main .v-calendar-example__eyebrow { color: var(--hsk-page-muted); }
+.hsk-page-error { margin: 32px auto; max-width: 520px; padding: 14px 16px; border: 1px solid var(--hsk-page-line); border-radius: 10px; color: var(--hsk-page-fg); }
+@media (max-width: 560px) { .hsk-page-head, .hsk-page-main { padding-left: 16px; padding-right: 16px; } .hsk-page-head p { display: none; } }
+/* the page header already names the editor: the card's own small title is not repeated (its hint stays) */
+body.hsk-page:not(.hsk-embed) .hsk-page-main .hce-intro .v-calendar-example__eyebrow { visibility: hidden; }
+/* the code fills the window, whatever bars the file shows (the Markdown bar, the console): a flex column from the page down to
+   the code (280px is the main screen's fixed height; here it is only the minimum) */
+body.hsk-page { display: flex; flex-direction: column; min-height: 100dvh; }
+#hashcodSkillsEditorMount { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.hsk-page-main { display: flex; flex: 1; flex-direction: column; width: 100%; box-sizing: border-box; min-height: 0; }
+.hsk-page-main > .hce { flex: 1; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+.hsk-page-main .hce-block:not(.hce-wide) { min-height: 0; }
+.hsk-page-main .hce-block:not(.hce-wide) > .hce-main { flex: 1; min-height: 0; }
+.hsk-page-main .hce-block:not(.hce-wide) .hce-main > .hce-content { flex: 1; height: auto; min-height: 280px; }

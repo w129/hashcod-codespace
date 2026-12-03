@@ -29,6 +29,8 @@ if (str_starts_with($bootstrapSyncPath, '/servidor/') || $bootstrapSyncPath === 
 if (($vpnGateBlock = vpnGateBlocks($bootstrapSyncPath)) !== null) vpnGateRespond($vpnGateBlock, $bootstrapSyncPath);
 // QR de cuenta: la página que abre el escaneo (pública; pide iniciar sesión con el xu.dni para validar). account-qr-page.php
 if ($bootstrapSyncPath === '/hfm/preview') { require __DIR__ . '/hfm-qr-page.php'; exit; }
+// Editor de skills en su propia página (Jupyter MFA › Other › «Editor de skills» la abre en una pestaña). skills-editor-page.php
+if ($bootstrapSyncPath === '/skills-editor') { require_once __DIR__ . '/skills-editor-page.php'; skillsEditorPageServe(); }
 if ($bootstrapSyncPath === '/validar') { require_once __DIR__ . '/account-qr-page.php'; accountQrPageServe(); }
 // The platform manual (PDF, public): opened from the «Manual» button and the end of the guided tour.
 if ($bootstrapSyncPath === '/manual.pdf') {

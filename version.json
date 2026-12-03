@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.27.1",
+  "version": "200.28.0",
   "channel": "stable",
-  "publishedAt": "2026-12-02T23:57:48Z",
+  "publishedAt": "2026-12-03T00:19:00Z",
   "history": [
+    {
+      "version": "200.28.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-03T00:19:00Z",
+      "title": "Editor de skills en Jupyter MFA",
+      "changes": [
+        "En Jupyter MFA, «Other» tiene la tarjeta «Editor de skills» con el logo HFM del editor",
+        "Al tocarla se abre el Editor de skills completo en una pestaña de Jupyter, con los mismos archivos que la pantalla principal",
+        "El editor también tiene su propia página: /skills-editor"
+      ]
+    },
     {
       "version": "200.27.1",
       "channel": "stable",

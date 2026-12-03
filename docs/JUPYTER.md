@@ -99,3 +99,8 @@ En esta vista, los scripts TypeScript se transpilan como archivos de navegador. 
 En Jupyter MFA web, **Crystalsin → Guardar en Use** publica una copia del Markdown y de la ficha en el catálogo compartido. Cualquier cuenta con acceso a Jupyter MFA puede consultarlo. La cuenta que publicó la ficha puede actualizarla o retirarla. El archivo original sigue en su espacio privado.
 
 El catálogo anterior de IndexedDB se conserva en el dispositivo. Para compartir una ficha anterior, publícala de nuevo desde su Markdown y su cuenta. El modo de escritorio sin conexión conserva su catálogo local.
+
+## Editor de skills (Other)
+
+En **Other**, la tarjeta **«Editor de skills»** (logo HFM) abre el Editor de skills de la plataforma en una pestaña: el mismo editor de la
+pantalla principal, con los mismos archivos guardados en este navegador. Detalles en `docs/CODE_EDITOR.md` («En su propia página y en Jupyter MFA»).

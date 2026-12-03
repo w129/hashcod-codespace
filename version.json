@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.35.1",
+  "version": "200.36.0",
   "channel": "stable",
-  "publishedAt": "2026-12-03T21:48:51Z",
+  "publishedAt": "2026-12-03T22:46:56Z",
   "history": [
+    {
+      "version": "200.36.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-03T22:46:56Z",
+      "title": "Tu hora en Hashcod",
+      "changes": [
+        "El Mercado de la pantalla principal se cambia por «Tu hora en Hashcod»: un dial de 24 horas (Kokonut UI) con tu reloj, las horas pico de la plataforma y tus horas de uso.",
+        "Eliges días y hora, escribes qué vas a hacer y la plataforma te lo recuerda (calendario .ics); el servidor apunta tu asistencia con su reloj, con racha, fuerza del hábito y meta de 66 sesiones.",
+        "Buscar la mejor hora evita las pausas TBU y cae en tu jornada y la de las personas que añadas."
+      ]
+    },
     {
       "version": "200.35.1",
       "channel": "stable",

@@ -1,5 +1,7 @@
 # Mercado en Hashcod Codespace
 
+> **2026-12-03:** el Mercado ya no se muestra en la pantalla principal de las cuentas; en su sitio está «Tu hora en Hashcod» (docs/HABIT_PLANNER.md). El código del Mercado (`center-empty-state-build/market/`, la API y el Admin → Mercado) sigue en el repositorio y el Admin lo usa.
+
 La ventana **Mercado** reemplaza el panel Career4 (empleos) en las cuentas. En escritorio muestra el gráfico y el catálogo a dos columnas. En móvil ofrece un selector encima del gráfico y coloca el catálogo debajo. En **Admin → Mercado** se crean y editan instrumentos de forex, índices, acciones, cripto y materias primas. El administrador puede ocultarlos o mostrarlos e importar archivos JSON o CSV con fechas UTC y columnas `time,open,high,low,close,volume`; el volumen es opcional. Cada intervalo admite hasta 2,000 velas. Las correcciones sobrescriben la vela con la misma fecha.
 
 El catálogo comienza vacío. Los registros anteriores se conservan en su espacio de almacenamiento anterior. Cada instrumento requiere indicar el proveedor y cargar sus precios históricos de una fuente autorizada. La ventana indica proveedor, histórico importado y fecha de la última vela en UTC. Actualiza la serie con nuevas cargas.

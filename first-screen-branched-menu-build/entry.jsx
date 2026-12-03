@@ -10,6 +10,7 @@ import AccountQrCard from './AccountQrCard';
 import PlatformJournal from './PlatformJournal';
 import InternetSpeed from './InternetSpeed';
 import PeakHoursCard from './PeakHoursCard';
+import AmountPad from './AmountPad';
 import AiChat from './ai-chat/AiChat';
 
 // Next to "Inicio": "Prueba" while the free trial month is active, "Premium+" once the account is active
@@ -397,6 +398,7 @@ function FirstScreenMenuStack() {
       <PanelBoundary><PlatformActivity /></PanelBoundary>
       <PanelBoundary><PlatformJournal /></PanelBoundary>
       <PanelBoundary><PeakHoursCard /></PanelBoundary>
+      <PanelBoundary><AmountPad /></PanelBoundary>
       <PanelBoundary><AiChat /></PanelBoundary>
       <PanelBoundary><InviteSection /></PanelBoundary>
       <PanelBoundary><InfoCenter section={section} onSection={selectSection} onClose={closeInfo} /></PanelBoundary>

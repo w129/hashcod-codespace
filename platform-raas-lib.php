@@ -345,21 +345,108 @@ function raasChargeAccount(array $account, string $button, string $label): array
 function raasChargeEntry(string $button): bool {
     $buckets = raasSessionBuckets();
     $bucket = $buckets[0] ?? platformVisitorId();
+    // a new entry that would pass the account's monthly limit is not opened (RaasBudgetExceeded); one already open goes on
+    $allowed = raasBudgetAllows(array_merge([platformVisitorId()], $buckets), $bucket, $button);
     $claim = sharedStateConfigured() ? sharedStateClaim('raas-entry', $bucket . ':' . $button, RAAS_ENTRY_WINDOW) : null;
     // already claimed: the same entry — push its window forward (same key sharedStateClaim wrote)
     if ($claim === false) { sharedStateSetEx('claim:raas-entry', $bucket . ':' . $button, '1', RAAS_ENTRY_WINDOW); return false; }
+    if ($claim === true && !$allowed) { sharedStateDel('claim:raas-entry', $bucket . ':' . $button); throw new RaasBudgetExceeded(raasBudgetGet($bucket)['limit']); }
     if ($claim === null) {
         $fh = @fopen(raasDir() . '/' . $bucket . '.' . $button . '.entry', 'c+');
         if ($fh === false) return false;
         try {
             flock($fh, LOCK_EX);
             $last = (int)stream_get_contents($fh);
+            if ($last > 0 && time() - $last < RAAS_ENTRY_WINDOW) { ftruncate($fh, 0); rewind($fh); fwrite($fh, (string)time()); fflush($fh); return false; }
+            if (!$allowed) throw new RaasBudgetExceeded(raasBudgetGet($bucket)['limit']);
             ftruncate($fh, 0); rewind($fh); fwrite($fh, (string)time()); fflush($fh);
-            if ($last > 0 && time() - $last < RAAS_ENTRY_WINDOW) return false;
         } finally { flock($fh, LOCK_UN); fclose($fh); }
     }
     raasRecordClick($bucket, $button);
     if ($buckets) { require_once __DIR__ . '/platform-journal-lib.php'; raasJournal(pjOwner(), 'Entró a ' . raasButtons()[$button], $button); }
     return true;
+}
+
+// ---- Límite de gasto (el teclado «Tu límite» bajo Horas pico, first-screen-branched-menu-build/AmountPad.jsx) ----
+// Cada cuenta (o este navegador sin cuenta) puede poner cuánto quiere gastar en RaaS al mes. Es un tope real: lo que pasaría de ahí no
+// se cobra ni se abre (POST /api/platform-raas responde 402 «raas_budget», Jupyter MFA no abre una entrada nueva). Lo que emite el
+// administrador a una cuenta (certificados PSOT) no se frena: no lo decide la cuenta. Sin límite guardado, nada cambia.
+const RAAS_BUDGET_NS = 'raas-budget';
+const RAAS_BUDGET_MAX = 9999999.99;              // 7 cifras enteras, lo que cabe en el teclado
+const RAAS_AVATARS = ['original', 'mujer'];      // las dos caras Notionists del teclado (CC0, Zoish)
+
+final class RaasBudgetExceeded extends RuntimeException {
+    public function __construct(public readonly ?float $limit) { parent::__construct('raas_budget'); }
+}
+
+/** El dueño del límite: la cuenta con sesión (su primer bucket) o este navegador. */
+function raasBudgetOwner(): string { return raasSessionBuckets()[0] ?? platformVisitorId(); }
+function raasBudgetFile(string $owner): string { return raasDir() . '/budget-' . $owner . '.json'; }
+
+function raasBudgetDecode(?string $raw): array {
+    $d = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
+    $cents = is_array($d) && is_int($d['cents'] ?? null) && $d['cents'] > 0 ? $d['cents'] : null;
+    $avatar = is_array($d) && in_array($d['avatar'] ?? null, RAAS_AVATARS, true) ? $d['avatar'] : RAAS_AVATARS[0];
+    return ['limit' => $cents === null ? null : (float)($cents / 100), 'avatar' => $avatar, 'at' => is_array($d) && is_int($d['at'] ?? null) ? $d['at'] : null];
+}
+
+/** ['limit' => ?float, 'avatar' => string, 'at' => ?int]. Si no se puede leer, no hay límite (nunca frena por un fallo de lectura). */
+function raasBudgetGet(string $owner): array {
+    if (preg_match('/^[a-f0-9]{32}$/D', $owner) !== 1) return raasBudgetDecode(null);
+    try {
+        require_once __DIR__ . '/shared-kv.php';
+        $raw = sharedKvEnabled() ? sharedKvGet(RAAS_BUDGET_NS, $owner) : (is_file(raasBudgetFile($owner)) ? (string)file_get_contents(raasBudgetFile($owner)) : null);
+        return raasBudgetDecode($raw);
+    } catch (Throwable $e) {
+        error_log('[raas-budget] read: ' . get_class($e));
+        return raasBudgetDecode(null);
+    }
+}
+
+/**
+ * Guarda el límite (US$ por mes; null lo quita) y la cara del teclado. Solo cambia lo que se pasa: $limit = false deja el límite como está,
+ * $avatar = null deja la cara. Devuelve lo guardado.
+ */
+function raasBudgetSet(string $owner, float|null|false $limit, ?string $avatar = null): array {
+    if (preg_match('/^[a-f0-9]{32}$/D', $owner) !== 1) throw new InvalidArgumentException('Sin cuenta ni navegador reconocido.');
+    if ($limit !== false && $limit !== null && !(is_finite($limit) && $limit >= 0.01 && $limit <= RAAS_BUDGET_MAX)) {
+        throw new InvalidArgumentException('El límite debe estar entre US$0.01 y US$' . number_format(RAAS_BUDGET_MAX, 2) . '.');
+    }
+    if ($avatar !== null && !in_array($avatar, RAAS_AVATARS, true)) throw new InvalidArgumentException('Esa cara no existe.');
+    $edit = function (?string $raw) use ($limit, $avatar): string {
+        $cur = raasBudgetDecode($raw);
+        $cents = $limit === false ? ($cur['limit'] === null ? null : raasCents($cur['limit'])) : ($limit === null ? null : raasCents($limit));
+        return (string)json_encode(['cents' => $cents, 'avatar' => $avatar ?? $cur['avatar'], 'at' => $limit === false ? $cur['at'] : time()]);
+    };
+    require_once __DIR__ . '/shared-kv.php';
+    if (sharedKvEnabled()) {
+        sharedKvUpdate(RAAS_BUDGET_NS, $owner, fn(?string $raw) => ['write', $edit($raw)], true);
+    } else {
+        $h = fopen(raasBudgetFile($owner), 'c+');
+        if ($h === false) throw new RuntimeException('raas_budget_storage');
+        try {
+            flock($h, LOCK_EX);
+            $next = $edit((string)stream_get_contents($h));
+            ftruncate($h, 0); rewind($h); fwrite($h, $next); fflush($h);
+        } finally { flock($h, LOCK_UN); fclose($h); }
+    }
+    return raasBudgetGet($owner);
+}
+
+/** Si un uso más de $button cabe en el límite del mes de $owner, sumando lo gastado en $buckets. Gratis o sin límite: siempre. */
+function raasBudgetAllows(array $buckets, string $owner, string $button): bool {
+    $price = raasPrice($button);
+    if ($price <= 0) return true;
+    $limit = raasBudgetGet($owner)['limit'];
+    if ($limit === null) return true;
+    return raasCents(raasReadMany($buckets)['totalUsd'] + $price) <= raasCents($limit);
+}
+
+/** Lo que ve el teclado: el límite, la cara y cuánto queda este mes. */
+function raasBudgetView(string $owner, array $summary): array {
+    $b = raasBudgetGet($owner);
+    $spent = (float)($summary['totalUsd'] ?? 0);
+    return ['limit' => $b['limit'], 'avatar' => $b['avatar'], 'savedAt' => $b['at'], 'spent' => $spent,
+        'left' => $b['limit'] === null ? null : max(0.0, round($b['limit'] - $spent, 2)), 'max' => RAAS_BUDGET_MAX];
 }
 

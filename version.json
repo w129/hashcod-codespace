@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.34.1",
+  "version": "200.35.0",
   "channel": "stable",
-  "publishedAt": "2026-12-03T21:04:13Z",
+  "publishedAt": "2026-12-03T21:37:34Z",
   "history": [
+    {
+      "version": "200.35.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-03T21:37:34Z",
+      "title": "Tu límite de gasto",
+      "changes": [
+        "Debajo de Horas pico hay un teclado para poner cuánto quieres gastar en RaaS al mes y guardarlo",
+        "Es un tope real: lo que lo pasaría no se abre ni se cobra (Toolbook, barra, Jupyter MFA)",
+        "La cara del teclado se cambia con un toque: la original o una de mujer del mismo estilo"
+      ]
+    },
     {
       "version": "200.34.1",
       "channel": "stable",

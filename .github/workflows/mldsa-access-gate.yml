@@ -17,6 +17,14 @@ on:
       - raas-debt-lib.php
       - admin-raas-spend-lib.php
       - platform-raas-lib.php
+      - platform-raas-api.php
+      - jupyter-app.php
+      - first-screen-branched-menu-build/AmountPad.jsx
+      - first-screen-branched-menu-build/amount-pad.css
+      - first-screen-branched-menu-build/lib/budget-gate.js
+      - first-screen-branched-menu-build/lib/notionists-faces.js
+      - tests/test_raas_budget.php
+      - tests/e2e/test_amount_pad_browser.js
       - center-empty-state-build/raas-prices.js
       - center-empty-state-build/admin/RaasPricesView.jsx
       - center-empty-state-build/admin/raas-prices.css
@@ -251,6 +259,7 @@ jobs:
           php tests/test_raas_debt.php
           php tests/test_admin_raas_spend.php
           php tests/test_raas_prices.php
+          php tests/test_raas_budget.php
           php tests/test_admin_actions.php
           node tests/e2e/test_policy_consent_browser.js
           command -v php-cgi >/dev/null || sudo apt-get install -y --no-install-recommends php8.3-cgi >/dev/null   # the tooldock tests serve PHP over HTTPS through CGI
@@ -258,6 +267,7 @@ jobs:
           node tests/e2e/test_tooldock_browser.js
           node tests/e2e/test_raas_debt_browser.js
           node tests/e2e/test_admin_raas_prices_browser.js
+          node tests/e2e/test_amount_pad_browser.js
           node tests/e2e/test_platform_requests_api.js
           node tests/e2e/test_request_flowchart_browser.js
           node tests/e2e/test_page_mascot_walker.js

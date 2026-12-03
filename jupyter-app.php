@@ -85,7 +85,20 @@ function jupyterAppServe(string $uri): bool {
     // never on the HEAD the platform's window sends to check access, nor on the preview frame or the files each page pulls in.
     if ($ext === 'html' && !$previewFrame && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && basename($file) === 'index.html' && dirname($file, 2) === $root) {
         require_once __DIR__ . '/platform-raas-lib.php';
-        raasChargeEntry('m-jupyter');
+        try { raasChargeEntry('m-jupyter'); }
+        catch (RaasBudgetExceeded $e) {
+            // la cuenta puso un límite de gasto y esta entrada lo pasaría: no se abre ni se cobra
+            http_response_code(402);
+            header('Content-Type: text/html; charset=utf-8');
+            header('Cache-Control: no-store');
+            header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'");
+            while (ob_get_level()) ob_end_clean();
+            echo '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Límite de gasto</title>'
+                . '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#18181b">'
+                . '<main style="max-width:360px;padding:24px;text-align:center"><h1 style="font-size:18px;margin:0 0 8px">Llegaste a tu límite de gasto</h1>'
+                . '<p style="margin:0;color:#52525b">Esta entrada a Jupyter MFA pasaría el límite del mes que guardaste (US$' . htmlspecialchars(number_format((float)$e->limit, 2)) . '). Súbelo en «Tu límite», en la pantalla principal, para entrar.</p></main></body></html>';
+            return true;
+        }
     }
     if ($previewFrame) {
         // Source files are rendered only in this opaque-origin document.

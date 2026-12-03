@@ -21,4 +21,4 @@
 @media(max-width:600px){.hwm-status{bottom:12px;right:12px}.hwm-status summary{padding:8px 11px;font-size:11px}.hwm-status>section{width:calc(100vw - 24px)}}
 /* While a platform dialog is open, the floating AI-control pill (max z-index) would cover its footer buttons on phones:
    step aside until the dialog closes. Ctrl+Alt+P keeps working. */
-body:has(.htk-backdrop) .hwm-status, body:has(.hrd-backdrop) .hwm-status { visibility: hidden; pointer-events: none; }
+body:has(.htk-backdrop) .hwm-status, body:has(.hrd-backdrop) .hwm-status, body:has(.tdk-stage[data-expanded]) .hwm-status { visibility: hidden; pointer-events: none; }

@@ -1,7 +1,8 @@
 # Tooldock de la Toolbook
 
-La Toolbook de la pantalla principal es una **tooldock**: una barra que guarda repositorios públicos de GitHub y bloques de
-código de cada cuenta, y que abre las herramientas de la plataforma desde su botón «Herramientas».
+La Toolbook de la pantalla principal es una **tooldock**: un lienzo de puntos donde viven, como tarjetas, los repositorios
+públicos de GitHub y los bloques de código de cada cuenta, con una barra que se mueve a cualquier parte del lienzo y abre las
+herramientas de la plataforma desde su botón «Herramientas».
 
 La interfaz se basa en el **Tool Dock de Kokonut UI** (MIT, @dorianbaffier): agarradera, lanzar la barra a cualquier borde
 (vertical en los lados), placa que se desliza, tooltips y atajos. La ventana de cada repositorio se basa en **RepoCard** del
@@ -12,12 +13,13 @@ movimiento reducido; los créditos están en los comentarios del código.
 
 | Parte | Qué hace |
 |---|---|
-| Agarradera | Arrastra la barra o lánzala. Cae en el borde más cercano a donde iría con su velocidad (cálculo de Kokonut). Con Enter pasa al borde siguiente. El borde se recuerda en el navegador (`hashcod.tooldock.edge`). |
+| Agarradera | Arrastra la barra a cualquier punto del lienzo y se queda ahí, flotando. Si la sueltas a menos de 56 px de un borde (o la lanzas hacia él; la velocidad se proyecta como en Kokonut) se acopla a ese borde (vertical en los lados). Enter la lleva al borde siguiente; Alt + flechas la suelta y la mueve 20 px. El sitio se recuerda en el navegador (`hashcod.tooldock.place`, en fracciones del lienzo, así se adapta a cualquier tamaño). |
+| Ampliar (E) | El lienzo ocupa casi toda la pantalla (Esc o el mismo botón lo devuelve). |
 | Herramientas (H) | Abre las herramientas de la plataforma. El cobro RaaS no cambia (`recordToolUse`). El menú sigue abierto mientras usas una herramienta. |
 | Agregar repositorio (R) | Pide el enlace (`https://github.com/dueño/repo` o `dueño/repo`). El servidor lee GitHub y guarda los datos. |
 | Bloque de código (C) | Título, lenguaje (26) y código, hasta 64 KB. Se dibuja con el mismo Markdown del Editor de skills (`core.tools.renderMarkdown`). Con «Markdown» se ve como documento. |
-| Íconos | Cada repositorio usa la foto de su dueño, redonda (cuadrada si es una organización). Si no carga, se muestran las iniciales. |
-| Mover | Arrastra cualquier ícono (con el dedo, mantén presionado 350 ms), o usa Alt + flechas. El orden se guarda en la cuenta. |
+| Fotos | Cada repositorio usa la foto de su dueño, redonda (cuadrada si es una organización). Si no carga, se muestran las iniciales. |
+| Tarjetas | Cada repositorio (foto del dueño, nombre, dueño, lenguaje, estrellas) o bloque (lenguaje, líneas) es una tarjeta en el lienzo, en una rejilla que se adapta al ancho. Arrástrala sobre otra para cambiarlas de lugar (con el dedo, mantén presionado 350 ms), o usa Alt + flechas (↑/↓ mueven una fila). El orden se guarda en la cuenta; si mueves varias veces seguidas, solo cuenta la respuesta del último cambio. |
 | RepoCard | Muestra descripción, temas, lenguaje, estrellas, forks, seguidores, issues, licencia, último cambio y rama. Botones: «Abrir en GitHub», «Copiar clone» y «Quitar» (pide confirmar). |
 
 Del Tool Dock original se quitaron los botones de puntero, texto (T) y comentario; el de la mano se convirtió en «Herramientas».

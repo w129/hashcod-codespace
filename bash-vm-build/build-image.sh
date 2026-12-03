@@ -5,7 +5,9 @@
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=${1:-$HERE/../apps/bash/image}
-ALPINE=${ALPINE_MIRROR:-https://dl-cdn.alpinelinux.org/alpine/latest-stable}
+# Alpine pinned to a release branch (ALPINE_BRANCH), never «latest-stable»: when Alpine ships a new release (3.25, December 2026) the
+# mirrors take hours to sync it and the build broke with 404s and package integrity errors. Move the pin on purpose, after a build passes.
+ALPINE=${ALPINE_MIRROR:-https://dl-cdn.alpinelinux.org/alpine/$(cat "$HERE/ALPINE_BRANCH")}
 BASH_IT_REPO=https://github.com/Bash-it/bash-it.git
 BASH_IT_COMMIT=${BASH_IT_COMMIT:-$(cat "$HERE/BASH_IT_COMMIT")}
 KERNEL_URL=https://i.copy.sh/buildroot-bzimage68.bin

@@ -26,12 +26,12 @@ for (const rd of [true, false]) {
   assert.match(message, /Comprobante fiscal: Sí/);
   assert.deepEqual(parseOrderMessage(message), { reference, plan: 'monthly', raas: true }, 'a RaaS order grants the 30-day access period');
 
-  // Sin consumo: el pedido pide ACTIVAR Hashcod Pro con RaaS, por US$0.00 (antes no se podía pedir nada sin un plan fijo).
+  // Sin consumo: el pedido pide ACTIVAR Premium+ con RaaS, por US$0.00 (antes no se podía pedir nada sin un plan fijo).
   for (const empty of [null, { month: '2027-01', rate: 0.67, items: [], totalClicks: 0, totalUsd: 0 }]) {
     const start = checkoutOrder({ raas: empty, rd, cedula: '00112345673', reference });
     assert.equal(start.valid, true); assert.equal(start.activation, true); assert.equal(start.amount, 'US$0.00');
     const text = new URL(start.href).searchParams.get('text');
-    assert.match(text, /^Hola, quiero activar Hashcod Pro con RaaS \(pago por uso\)\.\nPlan: RaaS \(pago por uso\)/);
+    assert.match(text, /^Hola, quiero activar Premium\+ con RaaS \(pago por uso\)\.\nPlan: RaaS \(pago por uso\)/);
     assert.match(text, /Total de acciones: 0\nTotal: US\$0\.00/);
     assert.match(text, new RegExp(`Referencia de activación: ${reference}`));
     assert.deepEqual(parseOrderMessage(text), { reference, plan: 'monthly', raas: true });

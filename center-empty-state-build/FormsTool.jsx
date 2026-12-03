@@ -46,7 +46,7 @@ export default function FormsTool({ onClose }) {
       .catch(failure => {
         if (failure.name === 'AbortError') return;
         const code = failure.message;
-        if (code === '403' || code === '402') { setError('Tu periodo Pro no está activo.'); setLoading(false); return; }
+        if (code === '403' || code === '402') { setError('Tu periodo Premium+ no está activo.'); setLoading(false); return; }
         if (code !== '404' && attempt < 3) { timer = setTimeout(() => load(attempt + 1), 1200 * attempt); return; }   // 429 / 5xx / network: retry with backoff
         setError(code === '404' ? 'Este formulario no está disponible en el servidor.' : 'No se pudo cargar el formulario. Revisa tu conexión e inténtalo de nuevo.');
         setLoading(false);

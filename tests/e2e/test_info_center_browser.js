@@ -54,7 +54,7 @@ const server = http.createServer((req, res) => {
     await menu.getByRole('button', { name: 'Mi cuenta' }).click();
     const dialog = page.getByRole('dialog', { name: 'Tu cuenta y tu plan' }); await dialog.waitFor();
     assert.equal(new URL(page.url()).hash, '#info-account');
-    await dialog.getByText('Hashcod Pro', { exact: true }).waitFor();
+    await dialog.getByText('Premium+', { exact: true }).waitFor();
     await dialog.getByText('p••••••@example.com', { exact: true }).waitFor();
     assert(!(await dialog.innerText()).includes('persona@example.com'), 'el correo completo no se muestra');
     await dialog.getByText('jupyter-mfa', { exact: true }).waitFor();

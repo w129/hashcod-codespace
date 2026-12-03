@@ -38,11 +38,11 @@ export const TOUR_STEPS = [
   { id: 'sherlock', find: q('#d5SherlockTrigger'), title: 'Sherlock', text: 'Escribe un nombre de usuario y Sherlock revisa más de 400 redes sociales para ver dónde existe. Los resultados se pueden guardar en Files.' },
   { id: 'cloud-services', find: q('#d5CloudServicesTrigger'), title: 'Hashcod Cloud Services', text: 'Tu entorno privado de desarrollo con servicios emulados compatibles con AWS, Azure y Google Cloud (consola Floci). Lo activa el administrador para tu cuenta.' },
   { id: 'files', find: q('#d5FilesExplorer'), title: 'El panel Files', text: 'La lista de tus archivos. Pulsa uno para verlo: se abre con su propio código de acceso.' },
-  { id: 'plans', find: () => byText('button', 'Ver planes de Hashcod Pro'), title: 'Tu plan', text: 'Planes y estado de tu suscripción. Hashcod Pro desbloquea Hashcod Cloud, los proyectos alojados, más servidores y más.' },
+  { id: 'plans', find: () => byText('button', 'Ver planes de Premium+'), title: 'Tu plan', text: 'Planes y estado de tu suscripción. Premium+ desbloquea Hashcod Cloud, los proyectos alojados, más servidores y más.' },
   { id: 'toolbook', find: q('.htb-board'), title: 'El Toolbook', text: '19 herramientas: Cuaderno de IA, Diagramas, drawDB, Empaquetador, Hashcod Bash, Escáner OCR, Hashcod Craft, OpenCode, TwinDesk, OpenFilm y más. Toca un círculo para abrirla.' },
   { id: 'send', find: q('[aria-label="Abrir Enviar archivos"]'), title: 'Enviar archivos', text: 'Pasa archivos de un dispositivo a otro con un código como K7Q-4MP. Los paquetes duran 24 horas.', open: true },
   { id: 'servers', find: q('[aria-label="Abrir Mis servidores"]'), title: 'Mis servidores', text: 'Conecta un equipo tuyo y publícalo en https://s<número>.hashcodcodespace.dev sin abrir puertos.', open: true },
-  { id: 'cloud', find: q('#hashcodCloudLauncher'), title: 'Hashcod Cloud', text: 'La nube permanente: lo que subes aquí no se borra nunca (hasta 500 MB por archivo, con Pro).', open: true },
+  { id: 'cloud', find: q('#hashcodCloudLauncher'), title: 'Hashcod Cloud', text: 'La nube permanente: lo que subes aquí no se borra nunca (hasta 500 MB por archivo, con Premium+).', open: true },
   { id: 'pointer', find: parentOf('[aria-label="Clic en el puntero"]'), title: 'Puntero sin ratón', text: 'Mueve un puntero por la página con estas flechas. F2 activa el ratón.' },
   { id: 'ai', find: () => byText('button, a, div', 'Control IA'), title: 'Control IA', text: 'El asistente de IA de la plataforma y sus permisos. Pausa o reanuda la conexión cuando quieras (Ctrl + Alt + P).' },
   { id: 'done', title: '¡Ya conoces la plataforma!', text: 'Si quieres el detalle de cada área y guías paso a paso, abre el manual o descárgalo en PDF.', final: true },
@@ -51,12 +51,12 @@ export const TOUR_STEPS = [
 /** The manual's chapters (a short version of the PDF), each with the tour step that shows it on the page. */
 const CHAPTERS = [
   { id: 'start', title: 'Empezar', step: 'welcome', body: <>
-    <p>Entra en <b>https://hashcodcodespace.dev</b> con tu cuenta y acepta los términos la primera vez. Debajo de «Ver planes de Hashcod Pro» verás el estado de tu plan.</p>
+    <p>Entra en <b>https://hashcodcodespace.dev</b> con tu cuenta y acepta los términos la primera vez. Debajo de «Ver planes de Premium+» verás el estado de tu plan.</p>
     <p>La plataforma no funciona con VPN, proxy o Tor: desactívalos si ves el aviso.</p></> },
   { id: 'home', title: 'La pantalla principal', step: 'island', body: <>
     <p>Arriba, la barra <b>Hashcod Codespace</b>. Debajo, <b>Hashcod Command</b>, la <b>barra de acciones</b> (páginas 1, 2 y 3), el panel <b>Files</b> y el <b>Toolbook</b>. A la derecha, el panda, el puntero y Hashcod Cloud; abajo, <b>Control IA</b>.</p></> },
   { id: 'files', title: 'Archivos', step: 'quick', body: <>
-    <ul><li><b>Files</b>: tus archivos de trabajo.</li><li><b>Hashcod Cloud</b>: guardar para siempre (Pro).</li><li><b>Enviar archivos</b>: de un dispositivo a otro con un código, durante 24 horas.</li></ul></> },
+    <ul><li><b>Files</b>: tus archivos de trabajo.</li><li><b>Hashcod Cloud</b>: guardar para siempre (Premium+).</li><li><b>Enviar archivos</b>: de un dispositivo a otro con un código, durante 24 horas.</li></ul></> },
   { id: 'toolbook', title: 'El Toolbook', step: 'toolbook', body: <>
     <p>19 herramientas que se abren en una ventana o a pantalla completa (con una <b>×</b> para volver). Varias trabajan solo en tu navegador: Hashcod Bash, OpenCode, Escáner OCR, Hashcod Craft, drawDB y el Empaquetador.</p></> },
   { id: 'seal', title: 'Constancias de autoría', step: 'seal', body: <>

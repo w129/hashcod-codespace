@@ -27,7 +27,7 @@ function Card({ r, index, onDone }) {
   const valid = !custom || (Number.isInteger(span) && span >= 1 && span <= 3650);
   async function send(decision) {
     setBusy(true); setError('');
-    try { await decide({ id: r.id, decision, ...(decision === 'approve' ? { plan, ...(custom ? { days: span } : {}) } : { note }) }); await onDone(decision === 'approve' ? `Aprobada: ${r.email} ya tiene Pro.` : `Rechazada: ${r.email}.`); }
+    try { await decide({ id: r.id, decision, ...(decision === 'approve' ? { plan, ...(custom ? { days: span } : {}) } : { note }) }); await onDone(decision === 'approve' ? `Aprobada: ${r.email} ya tiene Premium+.` : `Rechazada: ${r.email}.`); }
     catch (e) { setError(e.message); setBusy(false); }
   }
   return <HighlightItem value={r.id}>
@@ -47,7 +47,7 @@ function Card({ r, index, onDone }) {
               {[['monthly', 'RaaS', '30 días'], ['custom', 'A medida', 'Días']].map(([value, label, hint]) => <label key={value} className="hadm-plan" data-on={plan === value}><input type="radio" name={`${id}-plan`} checked={plan === value} onChange={() => setPlan(value)} /><b>{label}</b><small>{hint}</small></label>)}
             </fieldset>
             {custom && <label className="hadm-field"><span>Días (1 a 3650)</span><input type="number" min="1" max="3650" step="1" value={days} onChange={e => setDays(e.target.value)} /></label>}
-            <p className="hadm-note">Comprueba el pago antes de aprobar. Se da Pro a la cuenta con el correo {r.email}; si aún no existe, no se aprueba.</p>
+            <p className="hadm-note">Comprueba el pago antes de aprobar. Se da Premium+ a la cuenta con el correo {r.email}; si aún no existe, no se aprueba.</p>
           </> : <label className="hadm-field"><span>Motivo (opcional, lo verá la IA)</span><input maxLength={200} value={note} onChange={e => setNote(e.target.value)} autoComplete="off" /></label>}
           {error && <p className="hadm-error-text" role="alert">{error}</p>}
           <div className="hadm-row"><button type="button" className={`hadm-btn${open === 'approve' ? ' hadm-btn--danger' : ''}`} disabled={busy || !valid} onClick={() => send(open)}>{busy ? 'Guardando…' : open === 'approve' ? 'Confirmar aprobación' : 'Confirmar rechazo'}</button><button type="button" className="hadm-btn" disabled={busy} onClick={() => { setOpen(''); setError(''); }}>Cancelar</button></div>

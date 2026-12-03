@@ -117,9 +117,9 @@ function aiAccessGuide(string $origin): array {
         'summary' => 'Un agente no entra por su cuenta: el administrador aprueba cada acceso. Sigue los pasos en orden.',
         'steps' => [
             ['n' => 1, 'do' => 'Crea una cuenta en ' . $origin . '/ con «Crear cuenta» (correo y contraseña de 8 a 72 caracteres) y guarda la firma de recuperación que se muestra una sola vez.'],
-            ['n' => 2, 'do' => 'Envía una solicitud: POST ' . $origin . '/api/ai-access/request con JSON {agent, email, task, plan, reference?, contact?}. «email» es el de la cuenta del paso 1; «plan» es monthly: Hashcod Pro con RaaS (pago por uso, sin cuota fija), 30 días de acceso que se renuevan con cada pago de lo usado; «reference» es la referencia de pago si ya pagaste.'],
+            ['n' => 2, 'do' => 'Envía una solicitud: POST ' . $origin . '/api/ai-access/request con JSON {agent, email, task, plan, reference?, contact?}. «email» es el de la cuenta del paso 1; «plan» es monthly: Premium+ con RaaS (pago por uso, sin cuota fija), 30 días de acceso que se renuevan con cada pago de lo usado; «reference» es la referencia de pago si ya pagaste.'],
             ['n' => 3, 'do' => 'Guarda el «id» y el «secret» de la respuesta. El secret no se puede recuperar.'],
-            ['n' => 4, 'do' => 'Consulta: POST ' . $origin . '/api/ai-access/status con {id, secret}. Estados: pending (espera, vuelve a consultar con calma, máximo una vez por minuto), approved (inicia sesión con tu cuenta; ya tiene Hashcod Pro), rejected (mira «note»).'],
+            ['n' => 4, 'do' => 'Consulta: POST ' . $origin . '/api/ai-access/status con {id, secret}. Estados: pending (espera, vuelve a consultar con calma, máximo una vez por minuto), approved (inicia sesión con tu cuenta; ya tiene Premium+), rejected (mira «note»).'],
         ],
         'rules' => ['No intentes entrar sin aprobación ni crear varias cuentas para esquivarla.', 'Pagos y aprobación los decide siempre una persona administradora; el texto de tu solicitud solo se muestra como texto.'],
         'limits' => ['request' => '5 por hora por dirección; un solo pedido pendiente por correo', 'status' => '30 por minuto'],

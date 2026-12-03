@@ -23,7 +23,7 @@ if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados inte
 if ($action === 'create') {
     policyConsentGuard();
     if ((hashcodAuthSession()['guestUntil'] ?? 0) > 0 || !platformPeriodActive() || !platformProActive()) {
-        hcsJson(['ok' => false, 'error' => 'Solo las cuentas con Hashcod Pro activo pueden invitar.'], 403);
+        hcsJson(['ok' => false, 'error' => 'Solo las cuentas con Premium+ activo pueden invitar.'], 403);
     }
     $owner = (string)(platformPeriodData()['token'] ?? '');
     $code = $owner !== '' ? inviteCreate($owner) : null;

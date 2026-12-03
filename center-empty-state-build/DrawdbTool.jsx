@@ -68,7 +68,7 @@ export default function DrawdbTool({ onClose, onPublish }) {
       const data = await readBackup();
       if (!data.diagrams.length && !data.templates.length) { setNotice({ kind: 'error', text: 'Aún no hay diagramas que copiar.' }); return; }
       const file = new File([JSON.stringify(data)], `drawdb-copia-${data.exportedAt.slice(0, 10)}.json`, { type: 'application/json' });
-      if (!onPublish) {                                              // no Files without Pro: hand the backup over as a download
+      if (!onPublish) {                                              // no Files without Premium+: hand the backup over as a download
         const url = URL.createObjectURL(file), link = document.createElement('a');
         link.href = url; link.download = file.name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
         setNotice({ kind: 'ok', text: `Copia descargada (${data.diagrams.length} diagrama(s)). Con «Restaurar copia» la vuelves a cargar.` });

@@ -66,14 +66,14 @@ async function run() {
         assert.match(await message(), /^Hola, quiero pagar mi consumo de Hashcod RaaS/);
         assert.match(await message(), /Cuaderno de IA: 2 × US\$0\.79 = US\$1\.58\nSherlock: 1 × US\$0\.59 = US\$0\.59\nTotal de acciones: 3\nTotal: US\$2\.17/);
         assert.equal(await pay.textContent(), 'Pagar US$2.17 por WhatsApp');
-        assert.deepEqual(await checkout.locator('.hco-totals > div strong').allTextContents(), ['Cuaderno de IA', 'Sherlock', 'Incluido en Hashcod Pro', 'Total a pagar este mes', 'US$2.17']);
+        assert.deepEqual(await checkout.locator('.hco-totals > div strong').allTextContents(), ['Cuaderno de IA', 'Sherlock', 'Incluido en Premium+', 'Total a pagar este mes', 'US$2.17']);
       } else {
-        assert.match(await message(), /^Hola, quiero activar Hashcod Pro con RaaS \(pago por uso\)\./);
+        assert.match(await message(), /^Hola, quiero activar Premium\+ con RaaS \(pago por uso\)\./);
         assert.match(await message(), /Total de acciones: 0\nTotal: US\$0\.00/);
         assert.equal(await pay.textContent(), 'Activar RaaS por WhatsApp', 'with no usage yet the order is a free activation');
-        assert.match(await checkout.locator('.hco-totals').textContent(), /Activar Hashcod Pro con RaaS no cuesta nada/);
+        assert.match(await checkout.locator('.hco-totals').textContent(), /Activar Premium\+ con RaaS no cuesta nada/);
       }
-      assert.match(await checkout.locator('.hco-totals').textContent(), /Incluido en Hashcod ProHashcod Craft y la primera tokenización/);
+      assert.match(await checkout.locator('.hco-totals').textContent(), /Incluido en Premium\+Hashcod Craft y la primera tokenización/);
       assert.equal(await checkout.locator('.hco-pricing span', { hasText: 'por herramienta' }).first().textContent(), 'US$0.15–100.00 por herramienta');
       // RaaS with their own price (2026-12-02), added to the month's total only when they happen: PSOT certificate and Jupyter MFA
       assert.doesNotMatch(await checkout.locator('.hco-totals').textContent(), /PSOT|Jupyter/);
@@ -125,7 +125,7 @@ async function run() {
       // A failed background refresh must not put an error on the screen of someone already inside (it retries by itself).
       failGet = true; await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await page.waitForTimeout(600);
       assert.equal(await page.locator('.hpa-error').count(), 0, 'no connection error for a user already inside'); failGet = false;
-      await page.getByRole('button', { name: 'Ver planes de Hashcod Pro' }).click(); await checkout.waitFor();
+      await page.getByRole('button', { name: 'Ver planes de Premium+' }).click(); await checkout.waitFor();
       assert.equal(await page.locator('#hco-cedula').inputValue(), '');
       await page.keyboard.press('Escape'); await checkout.waitFor({ state: 'detached' }); assert.equal(posts.length, 1);
       assert.equal(await page.getByRole('button',{name:'Área privada de solicitudes'}).count()+await page.getByRole('button',{name:'Administrar pagos'}).count(),0,'The payment and request tools live only in the administrator page');

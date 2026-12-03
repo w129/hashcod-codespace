@@ -42,7 +42,7 @@ function publishState(server) {
   if (!server.publishing) return ['muted', 'La publicación https aún no está activa en la plataforma.'];
   if (server.status === 'suspended') return ['bad', 'No publicado: servidor suspendido.'];
   if (server.status === 'paused') return ['muted', 'No publicado: servidor pausado.'];
-  if (server.plan?.overPlan) return ['bad', `Fuera de tu plan: el plan ${server.plan.pro ? 'Pro' : 'Gratis'} incluye ${server.plan.servers} servidor${server.plan.servers === 1 ? '' : 'es'}. Pásate a Pro o elimina otro para volver a publicarlo.`];
+  if (server.plan?.overPlan) return ['bad', `Fuera de tu plan: el plan ${server.plan.pro ? 'Premium+' : 'Gratis'} incluye ${server.plan.servers} servidor${server.plan.servers === 1 ? '' : 'es'}. Pásate a Premium+ o elimina otro para volver a publicarlo.`];
   if (server.usage?.over) return ['bad', `Llegaste al límite de tráfico de este mes (${gbText(server.usage.limit)}). Vuelve a publicarse el ${dayText(server.usage.resetsAt)}.`];
   if (!server.port) return ['warn', 'Elige el puerto de tu app para publicarla.'];
   if (!server.tunnelReady) return ['muted', 'Preparando la dirección…'];
@@ -50,7 +50,7 @@ function publishState(server) {
   if (server.tunnel === 'missing') return ['warn', 'Falta cloudflared en tu equipo.', CLOUDFLARED];
   if (server.appUp === false) return ['warn', `Tu app no responde en el puerto ${server.port}.`];
   if (server.tunnel === 'running') return server.visibility === 'public' && server.plan?.effectiveVisibility === 'private'
-    ? ['warn', 'Publicado en privado: el acceso público es de Hashcod Pro. Solo tú puedes abrirlo.']
+    ? ['warn', 'Publicado en privado: el acceso público es de Premium+. Solo tú puedes abrirlo.']
     : ['good', 'Publicado.'];
   return ['muted', 'Conectando el túnel…'];
 }
@@ -143,7 +143,7 @@ function ServerCard({ server, onAction, onOpen, busy, canPublic }) {
           onChange={e => setPort(e.target.value.replace(/[^0-9]/g, ''))} /></label>
       <label className="hnd-field"><span>Visibilidad</span>
         <select value={server.visibility} disabled={busy || state === 'suspended'} onChange={e => onAction(server, 'settings', { port: server.port, visibility: e.target.value })}>
-          <option value="private">Privado (solo tú)</option><option value="public" disabled={!canPublic && server.visibility !== 'public'}>Público (cualquiera con el enlace){canPublic ? '' : ' · Pro'}</option></select></label>
+          <option value="private">Privado (solo tú)</option><option value="public" disabled={!canPublic && server.visibility !== 'public'}>Público (cualquiera con el enlace){canPublic ? '' : ' · Premium+'}</option></select></label>
       {dirty && <button type="button" className="htk-button htk-button--primary" disabled={busy} onClick={() => onAction(server, 'settings', { port: portValue, visibility: server.visibility })}>Guardar puerto</button>}
       {!portValid && <em role="alert">Escribe un puerto entre 1 y 65535.</em>}
     </div>
@@ -166,12 +166,12 @@ function PlanStrip({ plan, plans, used, onUpgrade }) {
   const facts = p => [unit(p.servers), p.public ? 'públicos o privados' : 'solo privados', `${p.gb} GB/mes cada uno`];
   return <section className="hnd-plan" data-pro={plan.pro ? 'true' : 'false'} aria-label="Tu plan">
     <div className="hnd-plan-main">
-      <span className="hnd-plan-badge">{plan.pro ? 'Pro' : 'Gratis'}</span>
-      <div><b>Plan {plan.pro ? 'Pro' : 'Gratis'}</b><small>{facts(plan).join(' · ')} · {used > plan.servers ? `${used} conectados, ${used - plan.servers} fuera del plan` : `usas ${used} de ${plan.servers}`}</small></div>
+      <span className="hnd-plan-badge">{plan.pro ? 'Premium+' : 'Gratis'}</span>
+      <div><b>Plan {plan.pro ? 'Premium+' : 'Gratis'}</b><small>{facts(plan).join(' · ')} · {used > plan.servers ? `${used} conectados, ${used - plan.servers} fuera del plan` : `usas ${used} de ${plan.servers}`}</small></div>
     </div>
     {!plan.pro && plans?.pro && <div className="hnd-plan-up">
-      <small>Con Pro: {facts(plans.pro).join(' · ')}</small>
-      <button type="button" className="htk-button htk-button--primary" onClick={onUpgrade}>Pasar a Pro</button>
+      <small>Con Premium+: {facts(plans.pro).join(' · ')}</small>
+      <button type="button" className="htk-button htk-button--primary" onClick={onUpgrade}>Pasar a Premium+</button>
     </div>}
   </section>;
 }
@@ -268,7 +268,7 @@ export default function NodesTool({ onClose }) {
           <div><span className="htk-eyebrow">Hashcod · Servidores</span><h2 id="hnd-title">Mis servidores</h2></div></div>
         <button className="htk-icon-button" type="button" aria-label="Cerrar servidores" onClick={onClose}>×</button>
       </header>
-      {error && <p className="htk-error hnd-error" role="alert"><span>{error}</span>{upsell && !isPro && <button type="button" className="htk-button htk-button--primary" onClick={upgrade}>Pasar a Pro</button>}</p>}
+      {error && <p className="htk-error hnd-error" role="alert"><span>{error}</span>{upsell && !isPro && <button type="button" className="htk-button htk-button--primary" onClick={upgrade}>Pasar a Premium+</button>}</p>}
       {notice && <p className="htk-notice" role="status">{notice}</p>}
       <div className="hnd-body">
         {data.status === 'ok' && data.plan && <PlanStrip plan={data.plan} plans={data.plans} used={data.servers.length} onUpgrade={upgrade} />}

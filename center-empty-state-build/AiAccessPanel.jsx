@@ -6,7 +6,7 @@ import React, { useId, useState } from 'react';
 const STEPS = [
   'Crea tu cuenta en la pestaña «Crear cuenta» (correo y contraseña) y guarda la firma de recuperación.',
   'Rellena este formulario con el correo de esa cuenta y envía la solicitud.',
-  'Guarda el id y el secreto que recibes y consulta el estado. Cuando el administrador apruebe, inicia sesión con tu cuenta: ya tendrá Hashcod Pro.',
+  'Guarda el id y el secreto que recibes y consulta el estado. Cuando el administrador apruebe, inicia sesión con tu cuenta: ya tendrá Premium+.',
 ];
 
 async function post(url, body) {
@@ -16,7 +16,7 @@ async function post(url, body) {
   return data;
 }
 
-const STATUS_TEXT = { pending: 'Pendiente: el administrador todavía no la ha revisado.', approved: 'Aprobada: ya puedes iniciar sesión con tu cuenta, que tiene Hashcod Pro.', rejected: 'Rechazada.' };
+const STATUS_TEXT = { pending: 'Pendiente: el administrador todavía no la ha revisado.', approved: 'Aprobada: ya puedes iniciar sesión con tu cuenta, que tiene Premium+.', rejected: 'Rechazada.' };
 
 export default function AiAccessPanel({ tabs }) {
   const id = useId();

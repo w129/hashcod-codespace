@@ -444,7 +444,7 @@ function constanciaHandleApi($uri): bool {
             if ($method === 'GET') { constanciaJson(['ok' => true, 'requests' => constanciaRequestsForAccount($pdo, (string)$session['uid']), 'limits' => ['pending' => CONSTANCIA_REQUEST_MAX_PENDING, 'month' => CONSTANCIA_REQUEST_MAX_MONTH]]); return true; }
             if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') { constanciaJson(['ok' => false, 'error' => 'Same-origin request required.'], 403); return true; }
             require_once __DIR__ . '/platform-period-lib.php';
-            platformPaidGuard();   // Hashcod Pro (exits with 403 JSON otherwise)
+            platformPaidGuard();   // Premium+ (exits with 403 JSON otherwise)
             require_once __DIR__ . '/account-addons-lib.php';
             accountAddonGuard('psot');   // the PSOT certificate is sold apart: only accounts an administrator assigned it to can ask for one
             if (function_exists('securityRateAllowSliding') && empty(securityRateAllowSliding('constancia_request_' . substr(hash('sha256', (string)$session['uid']), 0, 16), 10, 3600)['allowed'])) {

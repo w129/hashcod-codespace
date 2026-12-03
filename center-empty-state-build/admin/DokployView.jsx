@@ -160,7 +160,7 @@ export default function DokployView() {
             <div className="hdok-account-head">
               <span className="hadm-acct-avatar" aria-hidden="true">D</span>
               <span className="hadm-acct-main">
-                <span className="hadm-acct-email">DNI {a.dniLabel}{a.pro && <span className="hadm-tag hadm-tag--pro">Pro</span>}{a.banned && <span className="hadm-tag hadm-tag--over">Suspendida</span>}</span>
+                <span className="hadm-acct-email">DNI {a.dniLabel}{a.pro && <span className="hadm-tag hadm-tag--pro">Premium+</span>}{a.banned && <span className="hadm-tag hadm-tag--over">Suspendida</span>}</span>
                 <span className="hadm-acct-meta">{a.createdAt > 0 && <span>cuenta del {when(a.createdAt)}</span>}<span>{a.project ? (a.project.missing ? 'su proyecto ya no está en Dokploy: se creará de nuevo' : `proyecto ${a.project.name}`) : 'sin proyecto todavía'}</span><span>{a.apps.length} de {data.maxApps} plataformas</span></span>
               </span>
               {creating !== a.dni && <button type="button" className="hadm-btn hdok-new" disabled={!usable || a.apps.length >= data.maxApps} title={!usable ? 'Dokploy no está conectado' : undefined} onClick={() => { setCreating(a.dni); setMessage(''); }}>Nueva plataforma</button>}

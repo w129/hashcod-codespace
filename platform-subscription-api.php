@@ -30,4 +30,4 @@ if (in_array($body['action'] ?? '', ['storage_inspect','storage_issue'], true)) 
     hcsForwardResponse(hcsCall(($body['action'] ?? '')==='storage_issue' ? 'storage.issue' : 'storage.inspect',['token'=>$token,'adminTicket'=>$ticket,
         'reference'=>is_string($body['reference'] ?? null)?$body['reference']:'','grantMiB'=>is_int($grant)?$grant:0]));
 }
-hcsJson(['ok' => false, 'error' => 'Hashcod Pro se asigna desde el panel de administración.'], 410);
+hcsJson(['ok' => false, 'error' => 'Premium+ se asigna desde el panel de administración.'], 410);

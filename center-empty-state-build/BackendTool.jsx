@@ -30,7 +30,7 @@ export default function BackendTool({ onClose }) {
     const { code, data } = await call('status');
     if (!alive.current) return;
     if (data.ok) { setInfo(data); setError(''); }
-    else setError(code === 429 ? 'Demasiadas consultas seguidas. Espera unos segundos.' : code === 403 ? 'Tu periodo Pro no está activo.' : 'No se pudo consultar el backend.');
+    else setError(code === 429 ? 'Demasiadas consultas seguidas. Espera unos segundos.' : code === 403 ? 'Tu periodo Premium+ no está activo.' : 'No se pudo consultar el backend.');
   }, []);
 
   useEffect(() => { alive.current = true; load(); return () => { alive.current = false; }; }, [load]);

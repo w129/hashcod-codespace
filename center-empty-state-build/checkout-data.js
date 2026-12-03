@@ -79,7 +79,7 @@ export function checkoutOrder({ raas = null, rd = true, cedula = '', fiscal = fa
   const valid = !rd || (digits.length === 11 && (cedulaChecksumOk(digits) || verified?.valid === true));
   const activation = usage.totalClicks === 0;
   const message = [
-    activation ? 'Hola, quiero activar Hashcod Pro con RaaS (pago por uso).' : 'Hola, quiero pagar mi consumo de Hashcod RaaS (pago por uso).',
+    activation ? 'Hola, quiero activar Premium+ con RaaS (pago por uso).' : 'Hola, quiero pagar mi consumo de Hashcod RaaS (pago por uso).',
     'Plan: RaaS (pago por uso)',
     ...(usage.month ? [`Mes: ${usage.month}`] : []),
     'Tarifa: precio por herramienta',
@@ -117,6 +117,6 @@ export function parseOrderMessage(text) {
 }
 
 export function activationMessage(code) {
-  return `Hola, tu pago de Hashcod Pro (RaaS, pago por uso) fue confirmado. Tu código de activación es: ${code}\nIntrodúcelo en "Código de verificación del pago" para activar tu cuenta. Caduca en 15 minutos y solo funciona en la sesión donde hiciste el pedido.`;
+  return `Hola, tu pago de Premium+ (RaaS, pago por uso) fue confirmado. Tu código de activación es: ${code}\nIntrodúcelo en "Código de verificación del pago" para activar tu cuenta. Caduca en 15 minutos y solo funciona en la sesión donde hiciste el pedido.`;
 }
 

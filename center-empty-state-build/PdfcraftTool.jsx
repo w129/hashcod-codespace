@@ -9,7 +9,7 @@ const APP = '/apps/pdfcraft/';
 
 /** Mensaje para cada negativa del servidor (platform-period-lib.php / account-addons-lib.php). */
 export function refusalText(code, tool) {
-  if (code === 'addon_required' || code === 'subscription_required') return `${tool} viene con Hashcod Pro. Activa Pro en tu cuenta para usarlo.`;
+  if (code === 'addon_required' || code === 'subscription_required') return `${tool} viene con Premium+. Activa Premium+ en tu cuenta para usarlo.`;
   return `Inicia la sesión en la plataforma (Entrar Gratis) para usar ${tool}.`;
 }
 

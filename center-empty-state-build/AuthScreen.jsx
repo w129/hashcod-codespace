@@ -326,11 +326,11 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           <div className="hau-actions">
             {!signup && <button className="hau-submit" type="submit" disabled={busy}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : 'Entrar'}</button>}
             <a className="hau-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Escribir a DIKTATCART por WhatsApp" title="WhatsApp DIKTATCART"><WhatsAppMark /></a>
-            {mode === 'login' && <button type="button" className="hau-guest" onClick={enterGuest} disabled={busy} aria-label="Entrar como invitado · Pro por 3 días" title="Entrar como invitado · Pro por 3 días">
+            {mode === 'login' && <button type="button" className="hau-guest" onClick={enterGuest} disabled={busy} aria-label="Entrar como invitado · Premium+ por 3 días" title="Entrar como invitado · Premium+ por 3 días">
               <GuestTicketIcon />
             </button>}
           </div>
-          {mode === 'login' && <p className="hau-guest-note">El ticket abre tu acceso de invitado con Hashcod Pro por 3 días. Conserva este navegador para volver a entrar.</p>}
+          {mode === 'login' && <p className="hau-guest-note">El ticket abre tu acceso de invitado con Premium+ por 3 días. Conserva este navegador para volver a entrar.</p>}
           {!recover && (!useKey || mode === 'login') && turnstileRequired && <div className="hau-turnstile">
             <div ref={turnstileHost} className="hau-turnstile-widget" />
             {turnstileStatus === 'loading' && <p className="hau-turnstile-hint">Cargando la verificación de seguridad…</p>}

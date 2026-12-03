@@ -222,8 +222,8 @@ function hnodesSyncTunnel(string $id): ?array {
 function hnodesPlanLimitError(array $plan): array {
     $n = $plan['servers'];
     return $plan['pro']
-        ? ['ok' => false, 'status' => 409, 'code' => 'plan_limit', 'error' => "Tu plan Pro permite $n servidores. Elimina uno para conectar otro."]
-        : ['ok' => false, 'status' => 409, 'code' => 'plan_limit', 'error' => 'El plan Gratis permite ' . $n . ' servidor' . ($n === 1 ? '' : 'es') . '. Pásate a Pro para tener hasta ' . hnodesPlanConfig(true)['servers'] . '.'];
+        ? ['ok' => false, 'status' => 409, 'code' => 'plan_limit', 'error' => "Tu plan Premium+ permite $n servidores. Elimina uno para conectar otro."]
+        : ['ok' => false, 'status' => 409, 'code' => 'plan_limit', 'error' => 'El plan Gratis permite ' . $n . ' servidor' . ($n === 1 ? '' : 'es') . '. Pásate a Premium+ para tener hasta ' . hnodesPlanConfig(true)['servers'] . '.'];
 }
 
 function hnodesPairStart(string $uid, string $email, int $proUntil = 0): array {
@@ -259,7 +259,7 @@ function hnodesOwnerAction(string $uid, string $id, string $action, array $in): 
     });
     $messages = ['not_found' => [404, 'Ese servidor no existe en tu cuenta.'], 'suspended' => [409, 'El administrador suspendió este servidor.'],
         'port' => [400, 'El puerto debe ser un número entre 1 y 65535 (0 = sin elegir).'], 'visibility' => [400, 'Visibilidad no válida.'], 'action' => [400, 'Acción no válida.'],
-        'plan_public' => [409, 'Publicar para cualquiera es de Hashcod Pro. Con el plan Gratis tu servidor es privado (solo tú).']];
+        'plan_public' => [409, 'Publicar para cualquiera es de Premium+. Con el plan Gratis tu servidor es privado (solo tú).']];
     if ($error !== '') return ['ok' => false, 'status' => $messages[$error][0], 'error' => $messages[$error][1]] + (str_starts_with($error, 'plan_') ? ['code' => $error] : []);
     if ($action === 'delete') { hnodesDel('seen:' . $id); if ($before) hncfRemove($before); error_log('[hnodes] owner deleted ' . $id); return ['ok' => true, 'status' => 200, 'deleted' => true]; }
     return ['ok' => true, 'status' => 200, 'server' => hnodesView(hnodesSyncTunnel($id) ?? $result)];
@@ -273,7 +273,7 @@ function hnodesOpenLink(string $uid, string $id): array {
     if ($node['status'] !== 'active') return ['ok' => false, 'status' => 409, 'error' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : 'Reanuda el servidor para abrirlo.'];
     $node = hnodesSyncTunnel($id) ?? $node;
     $plan = hnodesPlanFor($node);
-    if ($plan['overPlan']) return ['ok' => false, 'status' => 409, 'code' => 'plan_limit', 'error' => 'Este servidor está fuera de tu plan: pásate a Pro o elimina otro servidor.'];
+    if ($plan['overPlan']) return ['ok' => false, 'status' => 409, 'code' => 'plan_limit', 'error' => 'Este servidor está fuera de tu plan: pásate a Premium+ o elimina otro servidor.'];
     $url = $plan['effectiveVisibility'] === 'public' ? 'https://' . hncfHostname($node) . '/' : hncfEntryUrl($node, $uid);
     return $url === '' ? ['ok' => false, 'status' => 503, 'error' => 'El servidor aún se está preparando. Intenta en unos segundos.'] : ['ok' => true, 'status' => 200, 'url' => $url];
 }
@@ -324,7 +324,7 @@ function hnodesHeartbeat(array $node, array $in): array {
     if ($node['status'] !== 'suspended') hnodesPut('seen:' . $node['id'], $seen);
     return ['ok' => true, 'status' => 200, 'state' => $node['status'], 'number' => (int)$node['number'], 'name' => $node['name'],
         'port' => (int)$node['port'], 'visibility' => hnodesPlanFor($node)['effectiveVisibility'], 'heartbeatSeconds' => HNODES_HEARTBEAT_SECONDS,
-        'message' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : ($node['status'] === 'paused' ? 'Pausado desde tu cuenta.' : (hnodesOverQuota($node) ? 'Llegaste al límite de tráfico de este mes.' : (hnodesPlanFor($node)['overPlan'] ? 'Este servidor está fuera de tu plan: pásate a Pro o elimina otro servidor.' : ''))),
+        'message' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : ($node['status'] === 'paused' ? 'Pausado desde tu cuenta.' : (hnodesOverQuota($node) ? 'Llegaste al límite de tráfico de este mes.' : (hnodesPlanFor($node)['overPlan'] ? 'Este servidor está fuera de tu plan: pásate a Premium+ o elimina otro servidor.' : ''))),
         'publish' => hnodesPublishPlan($node, $in)];
 }
 

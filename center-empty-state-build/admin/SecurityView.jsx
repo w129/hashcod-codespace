@@ -51,7 +51,7 @@ export default function SecurityView() {
       <p className={`hsec-state${state.dual ? ' is-on' : ''}`} role="status">
         <i aria-hidden="true" />{state.disabled ? 'Doble prueba desactivada en el servidor (HASHCOD_ADMIN_DUAL=off)' : state.dual ? 'Doble prueba activa: clave ML-DSA-87 + llave de hardware' : 'Solo la clave ML-DSA-87 (registra una llave de hardware para exigir las dos)'}
       </p>
-      <p className="hadm-note">Dos pruebas de familias matemáticas distintas: tu firma ML-DSA-87 (retículos, resistente a ordenadores cuánticos) y una llave de hardware WebAuthn (curva elíptica P-256) cuya clave no sale del dispositivo y solo responde a este dominio. Con una llave registrada, eliminar cuentas, asignar o quitar Pro y quitar llaves pide además tocar la llave para esa acción concreta.</p>
+      <p className="hadm-note">Dos pruebas de familias matemáticas distintas: tu firma ML-DSA-87 (retículos, resistente a ordenadores cuánticos) y una llave de hardware WebAuthn (curva elíptica P-256) cuya clave no sale del dispositivo y solo responde a este dominio. Con una llave registrada, eliminar cuentas, asignar o quitar Premium+ y quitar llaves pide además tocar la llave para esa acción concreta.</p>
       {keys.length > 0 ? <ul className="hsec-keys">{keys.map(key => <li key={key.id}>
         <div><b>{key.label}</b><span>Registrada {dateText(key.createdAt)} · último uso {dateText(key.lastUsedAt)}</span></div>
         <button type="button" className="hadm-btn" disabled={!!busy} onClick={() => remove(key)}>{busy === key.id ? 'Toca tu llave…' : 'Quitar'}</button>

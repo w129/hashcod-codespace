@@ -1792,7 +1792,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [formsOpen, setFormsOpen] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
   const [cloudroomOpen, setCloudroomOpen] = useState(false);   // several agents in one room (Cloudroom), output to Files   // the platform manual and its guided tour
-  const addons = useAddons();   // tools this account has: Jupyter MFA (every account, RaaS per entry), Hashcod Craft (Pro or assigned)
+  const addons = useAddons();   // tools this account has: Jupyter MFA (every account, RaaS per entry), Hashcod Craft (Premium+ or assigned)
   const [jupyterOpen, setJupyterOpen] = useState(false);   // JupyterLab in the user's browser (JupyterLite + Pyodide) at /jupyter/
   const [ubuntuOpen, setUbuntuOpen] = useState(false);   // a real Ubuntu Server VM on the user's own computer (Multipass + local agent)
   const [mailflareOpen, setMailflareOpen] = useState(false);   // the platform's mail, <usuario>@hashcodcodespace.dev (Mailflare)
@@ -2662,13 +2662,13 @@ function CenterWorkspaceEmptyState() {
               onAction={id => requirePaid(() => { if (id === "slot-1") setTokenizationOpen(true); if (id === "slot-4") setLocationOpen(true); if (id === "slot-3") setSkillChatOpen(true); })}
             />
 
-            </>} /> : subscriptionPending ? <div className="hco-free-note" role="status"><p>Comprobando tu suscripción…</p></div> : <div className="hco-free-note"><p>Toolbook, Files, herramientas y PSOT son beneficios de Hashcod Pro.</p><button type="button" className="hco-reopen" onClick={() => requirePaid(() => {})}>Activar beneficios Pro</button></div>}
+            </>} /> : subscriptionPending ? <div className="hco-free-note" role="status"><p>Comprobando tu suscripción…</p></div> : <div className="hco-free-note"><p>Toolbook, Files, herramientas y PSOT son beneficios de Premium+.</p><button type="button" className="hco-reopen" onClick={() => requirePaid(() => {})}>Activar beneficios Premium+</button></div>}
           </div>
         }
       />
 
       <div className="hashcod-workspace-recommendation" ref={recommendationRef}>
-        <FilesTerminal />   {/* tus archivos desde el cmd (npm), entre Files y «Ver planes de Hashcod Pro» */}
+        <FilesTerminal />   {/* tus archivos desde el cmd (npm), entre Files y «Ver planes de Premium+» */}
         <PlatformPeriod />
         <ToolbookPanel toolsActive={tools} />
         <RequestFlowchart />

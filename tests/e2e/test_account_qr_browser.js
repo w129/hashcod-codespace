@@ -98,7 +98,7 @@ const proUntil = Math.floor(Date.now() / 1000) + 40 * 86400;
     await page.getByRole('heading', { name: 'Usuario válido' }).waitFor();
     await page.getByText('Cuenta registrada en Hashcod Codespace. No es una cuenta de prueba.').waitFor();
     assert.equal(await page.evaluate(() => document.body.dataset.state), 'valid');
-    assert.match(await page.locator('.aqv-facts').innerText(), /Hashcod Pro hasta el/);
+    assert.match(await page.locator('.aqv-facts').innerText(), /Premium\+ hasta el/);
     assert.match(await page.locator('.aqv-facts').innerText(), /HC7••••••••026 · xu\.dni/);
     if (shots) { await page.waitForTimeout(900); await page.screenshot({ path: path.join(shots, 'validar-valido.png') }); }
     await page.setViewportSize({ width: 390, height: 844 });

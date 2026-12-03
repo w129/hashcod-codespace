@@ -72,7 +72,7 @@ export function SealSelfRequest({ onCancel, onSent }) {
     setBusy(false);
     if (data.ok) { onSent(); return; }
     if (data.fields) setErrors(Object.fromEntries(Object.keys(data.fields).map(k => [k, FIELD_TEXT[k] || 'Revisa este campo.'])));
-    setError(status === 403 ? (data.error || 'Esta función requiere Hashcod Pro.') : data.error || 'No se pudo enviar la solicitud.');
+    setError(status === 403 ? (data.error || 'Esta función requiere Premium+.') : data.error || 'No se pudo enviar la solicitud.');
   };
 
   const field = (label, key, input, hint) => <label className={`hst-field${['description'].includes(key) ? ' hst-field--wide' : ''}`}><span>{label}</span>{input}{hint && <small>{hint}</small>}{errors[key] && <em role="alert">{errors[key]}</em>}</label>;

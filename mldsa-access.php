@@ -556,7 +556,7 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
       .'</div>'
       .'</div>'
       .'</section>'
-      .($entryIntro?'<footer id="d5PreviewPolicyFooter" class="preview-policy-footer" aria-label="Aceptación de la Use and Privacy Policy"><div id="d5PolicyConsentMount" class="policy-consent-mount" data-hashcod-component="PolicyConsent"></div></footer>':'')
+      .($entryIntro?'<footer id="d5PreviewPolicyFooter" class="preview-policy-footer" aria-label="Aceptación de las Políticas de uso y privacidad"><div id="d5PolicyConsentMount" class="policy-consent-mount" data-hashcod-component="PolicyConsent"></div></footer>':'')
       .'<script src="'.$agentCursorJs.'" defer data-hashcod-agent-cursor="true"></script><script src="'.$webmcpJs.'" defer data-hashcod-webmcp="true"></script><script src="'.$uiSoundsJs.'" defer data-hashcod-ui-sounds="true"></script><script src="'.$pqcJs.'" defer></script><script src="'.$mascotJs.'" defer></script><script src="'.$walkerJs.'" defer></script><script src="'.$keyMouseJs.'" defer></script><script src="'.$js.'" defer></script><script src="'.$promptStudioJs.'" defer></script>'.($entryIntro?'<script src="'.$branchedMenuJs.'" defer></script><script src="'.$centerEmptyStateJs.'" defer></script><script src="'.$entryBootstrapJs.'" defer data-hashcod-entry-bootstrap="true"></script><script src="'.$aiOrbitJs.'" defer data-hashcod-ai-orbit="true"></script>':'').'</body></html>';
 }
 

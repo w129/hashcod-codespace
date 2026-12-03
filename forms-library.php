@@ -44,6 +44,7 @@ function formsLibraryHandleApi($uri): bool {
         return true;
     }
     $disposition = isset($_GET['download']) && $_GET['download'] === '1' ? 'attachment' : 'inline';
+    if ($disposition === 'attachment') { require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload(); }   // con deuda RaaS no se descarga nada
     while (ob_get_level()) {
         ob_end_clean();
     }

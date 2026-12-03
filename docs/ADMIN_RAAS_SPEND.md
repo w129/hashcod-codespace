@@ -35,3 +35,7 @@ desde su primer cobro, sin recortar meses anteriores.
   CONSTANCIA_TEST_PG=postgres://… php tests/test_admin_raas_spend.php
   ```
 - `node tests/e2e/test_admin_raas_spend_browser.js`: la ruta real y el panel real en Chromium, a 1280 y 390 px.
+
+## Deuda y pagos
+
+Cada cuenta muestra también su saldo RaaS y su estado (al día, con deuda, bloqueada); el filtro «Con deuda» y el panel para registrar o anular pagos se explican en `docs/RAAS_DEBT.md`.

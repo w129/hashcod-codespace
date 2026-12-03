@@ -38,7 +38,7 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
       const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport, deviceScaleFactor: shots ? 2 : 1 });
       await ctx.addCookies(Object.entries({
         hashcod_auth_v1: seal({ kind: 'auth-v1', host, uid: crypto.randomUUID(), email: 'HC4K-ORBIT-2026', exp, ca: 0, ep: 0 }),
-        hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now }),
+        hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now }),
       }).map(([name, value]) => ({ name, value, url: base, httpOnly: true, sameSite: 'Strict' })));
       const page = await ctx.newPage(), errors = [], csp = [];
       page.on('pageerror', e => errors.push(e.message));

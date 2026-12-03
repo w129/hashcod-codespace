@@ -15,7 +15,7 @@ if (process.env.HASHCOD_TEST_WITHOUT_MOBILE_LAYOUT) styles = styles.replace(/<li
 const mainMarkup = source.slice(source.indexOf('<main '), source.indexOf('</main>') + 7);
 const footer = source.match(/<footer id="d5PreviewPolicyFooter"[\s\S]*?<\/footer>/)[0];
 const scripts = ['ui-interaction-sounds.js', 'mldsa-access-gate.js', 'file-vault-totp.bundle.js', 'first-screen-branched-menu.bundle.js', 'center-empty-state.bundle.js', 'page-mascot-panda.js'].map(name => `<script src="/components/${name}"></script>`).join('');
-const html = `<html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><link rel="stylesheet" href="/components/file-vault-totp.css">${styles}</head><body data-hashcod-entry-intro="1" data-hashcod-policy-version="2026.09.18-2">${mainMarkup}${footer}${scripts}</body></html>`;
+const html = `<html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><link rel="stylesheet" href="/components/file-vault-totp.css">${styles}</head><body data-hashcod-entry-intro="1" data-hashcod-policy-version="2026.12.03-1">${mainMarkup}${footer}${scripts}</body></html>`;
 const privacyHtml = execFileSync(process.env.PHP_BIN || 'php', ['privacy.php'], { cwd: root }).toString();
 
 
@@ -48,17 +48,17 @@ async function withinViewport(page, selector) {
     for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
       const page = await browser.newPage({ viewport }), errors = [], posts = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.route('**/api/policy-consent', route => { posts.push(route.request().postDataJSON()); route.fulfill({ json: { ok: true, accepted: true, version: '2026.09.18-2', acceptedAt: 1790000000 } }); });
+      await page.route('**/api/policy-consent', route => { posts.push(route.request().postDataJSON()); route.fulfill({ json: { ok: true, accepted: true, version: '2026.12.03-1', acceptedAt: 1790000000 } }); });
       await page.goto(address);
       await page.waitForSelector('#hpc-consent');
-      assert.equal(await page.locator('#d5PreviewPolicyFooter a').count(), 1, 'the policy must be linked once, inside the checkbox label');
-      assert.equal(await page.locator('#d5PreviewPolicyFooter').evaluate(n => n.innerText.replace(/\s+/g, ' ').trim().startsWith('Acepto los términos de la Use and Privacy Policy')), true, 'only the checkbox row remains');
+      assert.deepEqual(await page.locator('#d5PreviewPolicyFooter a').evaluateAll(a => a.map(x => [x.getAttribute('href'), x.closest('label') !== null])), [['/privacy', true], ['/privacy#politica-raas', true]], 'the policies and the RaaS policy are linked once each, inside the checkbox label');
+      assert.equal(await page.locator('#d5PreviewPolicyFooter').evaluate(n => n.innerText.replace(/\s+/g, ' ').trim().startsWith('Acepto las Políticas de uso y privacidad, incluida la Política RaaS')), true, 'only the checkbox row remains');
       assert.equal(await page.locator('main').evaluate(n => n.inert), true, 'the platform must be inert before acceptance');
       assert.equal(await page.getByRole('button', { name: 'Hashcod Command' }).click({ timeout: 1500 }).then(() => false, () => true), true, 'nothing may be clicked before acceptance');
       await withinViewport(page, '#d5PreviewPolicyFooter');
       await page.locator('#hpc-consent').click();
       await page.waitForFunction(() => document.body.dataset.hashcodPolicyConsent === '1');
-      assert.deepEqual(posts, [{ accept: true, version: '2026.09.18-2' }], 'acceptance must be sent once with the current policy version');
+      assert.deepEqual(posts, [{ accept: true, version: '2026.12.03-1' }], 'acceptance must be sent once with the current policy version');
       assert.equal(await page.locator('main').evaluate(n => n.inert), false, 'the platform unlocks after acceptance');
       assert.equal(await page.locator('#hpc-consent').isDisabled(), true, 'acceptance cannot be withdrawn from the page');
       assert.equal(await page.locator('#hpc-consent').getAttribute('aria-checked'), 'true');
@@ -71,7 +71,8 @@ async function withinViewport(page, selector) {
     await page.route('**/api/policy-consent', route => route.fulfill({ status: 503, json: { ok: false, error: 'No se pudo guardar tu aceptación. Intenta de nuevo.' } }));
     await page.goto(address);
     await page.locator('#hpc-consent').click();
-    await page.getByRole('alert').waitFor();
+    await page.locator('#hpc-note[role="alert"]').waitFor();
+    assert.match(await page.locator('#hpc-note').textContent(), /No se pudo guardar tu aceptación/);
     assert.equal(await page.locator('main').evaluate(n => n.inert), true, 'a failed save must keep the platform locked');
     assert.equal(await page.locator('#hpc-consent').getAttribute('aria-checked'), 'false');
     console.log('Policy consent fails closed when the evidence cannot be stored');

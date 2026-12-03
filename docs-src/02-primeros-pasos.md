@@ -8,7 +8,7 @@ slug: primeros-pasos
 
 ## 1. Aceptar la política
 
-Hasta que no marques la casilla *Acepto los términos de la Use and Privacy Policy*, nada de la plataforma funciona. Al aceptar, la plataforma guarda la evidencia de tu aceptación (una sola vez). Puedes leer la política completa en [/privacy](/privacy).
+Hasta que no marques la casilla *Acepto las Políticas de uso y privacidad, incluida la Política RaaS*, nada de la plataforma funciona. Al aceptar, la plataforma guarda la evidencia de tu aceptación (una sola vez). Puedes leer la política completa en [/privacy](/privacy).
 
 ## 2. Modo gratuito
 

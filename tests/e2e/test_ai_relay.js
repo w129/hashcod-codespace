@@ -51,7 +51,7 @@ const events = text => text.split('\n\n').filter(Boolean).map(b => { const ev = 
     const host = `127.0.0.1:${relayPort}`, now = Math.floor(Date.now() / 1000);
     const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8', env }).trim();
     // La aceptación de la política de uso la tiene cualquier visita de la plataforma (sin ella PHP no atiende nada).
-    const consent = h => 'hashcod_policy_consent_v1=' + seal({ kind: 'policy-consent-v1', host: h, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now });
+    const consent = h => 'hashcod_policy_consent_v1=' + seal({ kind: 'policy-consent-v1', host: h, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now });
     const cookie = consent(host) + '; hashcod_auth_v1=' + seal({ kind: 'auth-v1', host, uid: crypto.randomUUID(), email: 'HC4K-RELAY-2026', exp: now + 3600, ca: 0, ep: 0 });
     const msg = provider => ({ provider, model: { claude: 'claude-haiku-5-5', chatgpt: 'gpt-5-mini', gemini: 'gemini-2.5-flash', mistral: 'mistral-small-latest', deepseek: 'deepseek-chat', grok: 'grok-3-mini', meta: 'Llama-3.3-70B-Instruct', perplexity: 'sonar', qwen: 'qwen-turbo', copilot: 'openai/gpt-4.1-mini' }[provider], messages: [{ role: 'user', content: 'Hola' }] });
 

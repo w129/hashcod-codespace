@@ -149,7 +149,7 @@ const heartbeat = token => post('/api/nodes/agent', { action: 'heartbeat', tunne
       await ctx.addCookies([
         { name: 'hashcod_auth_v1', value: AUTH.split('=').slice(1).join('='), url: origin, httpOnly: true, sameSite: 'Strict' },
         { name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: t + 86400, token: 'plans-test' }), url: origin, httpOnly: true, sameSite: 'Strict' },
-        { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: t }), url: origin, httpOnly: true, sameSite: 'Strict' }]);
+        { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: t }), url: origin, httpOnly: true, sameSite: 'Strict' }]);
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: t + 864000 }, days: 10, expiresAt: t + 86400, serverNow: t } }));

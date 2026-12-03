@@ -34,7 +34,7 @@ const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
     const now = Math.floor(Date.now() / 1000);
     const cookies = [
       { name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: now + 864000 }, days: 10, expiresAt: now + 86400, proExpiresAt: now + 86400, token: 'location-test' }), url: origin, httpOnly: true, sameSite: 'Strict' },
-      { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: crypto.randomUUID(), acceptedAt: now }), url: origin, httpOnly: true, sameSite: 'Strict' }];
+      { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: crypto.randomUUID(), acceptedAt: now }), url: origin, httpOnly: true, sameSite: 'Strict' }];
     const open = async (context) => {
       await context.addCookies(cookies);
       const page = await context.newPage();

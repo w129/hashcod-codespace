@@ -3,7 +3,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/mldsa-access.php';
 
 // Version of the Use and Privacy Policy shown at /privacy. Bump it to require a fresh acceptance.
-const POLICY_CONSENT_VERSION = '2026.09.18-2';
+// 2026.12.03-1: Políticas de uso (Privacidad, RaaS con deuda/descargas/bloqueo/retención, Conservación, Cookies), platform-policies.php.
+require_once __DIR__ . '/platform-policies.php';
+const POLICY_CONSENT_VERSION = HASHCOD_POLICIES_VERSION;
 const POLICY_CONSENT_COOKIE = 'hashcod_policy_consent_v1';
 // Browsers cap cookie lifetime at 400 days; the durable proof is the append-only server record.
 const POLICY_CONSENT_TTL = 34560000;
@@ -29,7 +31,7 @@ function policyConsentGuard(): void {
     http_response_code(403);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
-    echo json_encode(['ok' => false, 'code' => 'policy_consent_required', 'error' => 'Acepta la Use and Privacy Policy para continuar.'], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['ok' => false, 'code' => 'policy_consent_required', 'error' => 'Acepta las Políticas de uso y privacidad para continuar.'], JSON_UNESCAPED_UNICODE);
     exit;
 }
 

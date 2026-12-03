@@ -27,7 +27,7 @@ async function enter(browser, port, platformPeriod) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'es-ES' });
   const period = seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' });
   const auth = seal({ kind: 'auth-v1', host, uid: '33333333-2222-4333-8444-555555555555', email: 'ana@example.com', exp, ca: 0, ep: 0 });
-  const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
+  const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
   await context.addCookies([
     { name: 'hashcod_platform_period_v1', value: period, url: target, httpOnly: true, sameSite: 'Strict' },
     { name: 'hashcod_policy_consent_v1', value: consent, url: target, httpOnly: true, sameSite: 'Strict' },

@@ -477,6 +477,8 @@ function constanciaHandleApi($uri): bool {
             constanciaJson(['ok' => true, 'items' => $items]);
             return true;
         }
+        // con deuda RaaS no se descarga nada de la cuenta (ver el PDF en la página sí)
+        if (str_starts_with($path, 'mine/file/') && !(isset($_GET['inline']) && str_ends_with($path, '.pdf'))) { require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload(); }
         if (preg_match('#^mine/file/(HC-\d{4}-\d{6})\.ots$#', $path, $m) && constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email'], $m[1])) {
             require_once __DIR__ . '/constancia-ots.php';
             $proof = constanciaOtsProof($pdo, $m[1]);

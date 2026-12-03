@@ -11,6 +11,7 @@ declare(strict_types=1);
  * (salen como «Cuenta eliminada»: su gasto no desaparece). Sin ella (archivo por dueño), se lee la bitácora de cada cuenta.
  */
 require_once __DIR__ . '/platform-journal-lib.php';
+require_once __DIR__ . '/raas-debt-lib.php';
 
 const ADMIN_RAAS_SPEND_MAX_ROWS = 500000;
 
@@ -41,11 +42,33 @@ function adminRaasSpendEntries(array $accountIds): ?array {
     return $out;
 }
 
+/** Pagos y ajustes RaaS registrados de todas las cuentas: [uid => [pagos]] (raas-debt-lib.php). Null si la base de datos no responde. */
+function adminRaasDebtPayments(array $accountIds): ?array {
+    $out = [];
+    if (sharedKvEnabled()) {
+        try {
+            $rows = sharedKvRun(function (PDO $pdo) {
+                $st = $pdo->prepare("SELECT k, v FROM hc_kv WHERE ns = ? AND k LIKE 'pay:u:%'");
+                $st->execute([RAAS_DEBT_NS]);
+                return $st->fetchAll(PDO::FETCH_NUM);
+            });
+        } catch (Throwable $e) { return null; }
+        foreach ($rows as [$k, $v]) {
+            if (preg_match('/^pay:u:([0-9a-f-]{36})$/D', (string)$k, $m) !== 1) continue;
+            $d = json_decode((string)$v, true);
+            if (is_array($d['list'] ?? null)) $out[$m[1]] = array_values(array_filter($d['list'], 'is_array'));
+        }
+        return $out;
+    }
+    foreach ($accountIds as $id) { $list = raasDebtPayments((string)$id); if ($list) $out[strtolower((string)$id)] = $list; }
+    return $out;
+}
+
 /**
  * Pura: cuentas (adminAccountsList) + cobros por cuenta → filas con el total de siempre, el mes en curso y cada mes con sus
  * herramientas. Las cuentas que gastaron van primero (más gasto antes); las que nunca gastaron también salen, con US$0.00.
  */
-function adminRaasSpendReport(array $accounts, array $entriesByUid, int $now): array {
+function adminRaasSpendReport(array $accounts, array $entriesByUid, int $now, array $paymentsByUid = []): array {
     $current = gmdate('Y-m', $now);
     $known = [];
     foreach ($accounts as $a) $known[strtolower((string)$a['id'])] = $a;
@@ -77,7 +100,13 @@ function adminRaasSpendReport(array $accounts, array $entriesByUid, int $now): a
         $accTotal = round(array_sum(array_column($months, 'usd')), 2);
         $accUses = array_sum(array_column($months, 'uses'));
         $total += $accTotal; $uses += $accUses;
-        $rows[] = ['id' => $uid, 'email' => (string)($a['email'] ?? ''), 'pro' => $a['pro'] ?? null, 'deleted' => !empty($a['deleted']),
+        // saldo según la Política RaaS (raas-debt-lib.php): cobros firmados desde su entrada en vigor menos pagos y ajustes
+        $debt = raasDebtCompute(raasDebtChargesFrom($entriesByUid[$uid] ?? []), $paymentsByUid[$uid] ?? [], $now);
+        unset($debt['months']);
+        $debt['ref'] = raasDebtRef((string)$uid);
+        $debt['payments'] = array_values(array_map(fn($p) => ['id' => (string)($p['id'] ?? ''), 'usd' => round((float)($p['usd'] ?? 0), 2), 'kind' => (string)($p['kind'] ?? 'pago'),
+            'note' => (string)($p['note'] ?? ''), 'at' => (int)($p['at'] ?? 0), 'voided' => !empty($p['voided'])], array_reverse($paymentsByUid[$uid] ?? [])));
+        $rows[] = ['id' => $uid, 'email' => (string)($a['email'] ?? ''), 'pro' => $a['pro'] ?? null, 'deleted' => !empty($a['deleted']), 'debt' => $debt,
             'totalUsd' => $accTotal, 'uses' => $accUses, 'monthUsd' => round((float)(array_values(array_filter($months, fn($m) => $m['month'] === $current))[0]['usd'] ?? 0), 2),
             'firstAt' => $first, 'lastAt' => $last, 'months' => $months];
     }
@@ -86,7 +115,10 @@ function adminRaasSpendReport(array $accounts, array $entriesByUid, int $now): a
     $platform = array_values(array_map(fn($m) => ['month' => $m['month'], 'usd' => round($m['usd'], 2), 'uses' => $m['uses'], 'accounts' => count($m['accounts'])], $platform));
     return ['ok' => true, 'month' => $current, 'totalUsd' => round($total, 2), 'uses' => $uses,
         'monthUsd' => round((float)(array_values(array_filter($platform, fn($m) => $m['month'] === $current))[0]['usd'] ?? 0), 2),
-        'spenders' => count(array_filter($rows, fn($r) => $r['uses'] > 0)), 'months' => $platform, 'accounts' => $rows];
+        'spenders' => count(array_filter($rows, fn($r) => $r['uses'] > 0)), 'months' => $platform, 'accounts' => $rows,
+        'debt' => ['owedUsd' => round(array_sum(array_map(fn($r) => $r['debt']['state'] === 'clear' ? 0 : $r['debt']['balanceUsd'], $rows)), 2),
+            'due' => count(array_filter($rows, fn($r) => $r['debt']['state'] === 'due')), 'blocked' => count(array_filter($rows, fn($r) => $r['debt']['state'] === 'blocked')),
+            'retentionOver' => count(array_filter($rows, fn($r) => !empty($r['debt']['retentionOver']))), 'from' => RAAS_DEBT_FROM, 'minUsd' => RAAS_DEBT_MIN, 'dueDay' => RAAS_DEBT_DUE_DAY, 'retentionDays' => RAAS_DEBT_RETENTION_DAYS]];
 }
 
 /** GET /api/admin/raas-spend. adminRequire() ya exige al administrador en router.php. */
@@ -99,6 +131,51 @@ function adminRaasSpendApi(): void {
     if (!$list['ok']) { http_response_code(503); echo json_encode($list, JSON_UNESCAPED_UNICODE); return; }
     $entries = adminRaasSpendEntries(array_column($list['accounts'], 'id'));
     if ($entries === null) { http_response_code(503); echo json_encode(['ok' => false, 'error' => 'No se pudo leer la bitácora de cobros. Revisa la base de datos compartida.'], JSON_UNESCAPED_UNICODE); return; }
-    $out = adminRaasSpendReport($list['accounts'], $entries, time()) + ['truncated' => $list['truncated']];
+    $payments = adminRaasDebtPayments(array_column($list['accounts'], 'id'));
+    if ($payments === null) { http_response_code(503); echo json_encode(['ok' => false, 'error' => 'No se pudieron leer los pagos RaaS. Revisa la base de datos compartida.'], JSON_UNESCAPED_UNICODE); return; }
+    $out = adminRaasSpendReport($list['accounts'], $entries, raasDebtNow(), $payments) + ['truncated' => $list['truncated']];
     echo json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+}
+
+/**
+ * POST /api/admin/raas-payment: registrar un pago o ajuste de una cuenta, o anular uno registrado por error.
+ * {id, email, action: "add", usd, kind: "pago"|"ajuste", note} · {id, email, action: "void", paymentId}
+ * adminRequire() ya exige el administrador en router.php; además, misma página de origen, la cuenta debe existir con ese correo
+ * y, con la doble entrada armada, una prueba de la llave de hardware para esa cuenta («raas-payment»). Todo queda auditado.
+ */
+function adminRaasPaymentApi(): void {
+    require_once __DIR__ . '/admin-accounts-lib.php';
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    $reply = function (array $body, int $status = 200): never { http_response_code($status); echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; };
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') $reply(['ok' => false, 'error' => 'Método no permitido'], 405);
+    if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') $reply(['ok' => false, 'error' => 'Same-origin request required.'], 403);
+    $raw = file_get_contents('php://input', false, null, 0, 4097);
+    $in = is_string($raw) && strlen($raw) <= 4096 ? json_decode($raw, true) : null;
+    if (!is_array($in)) $reply(['ok' => false, 'error' => 'Solicitud no válida.'], 400);
+    $id = strtolower((string)($in['id'] ?? ''));
+    if (!raasDebtValidUid($id)) $reply(['ok' => false, 'error' => 'Cuenta no válida.'], 400);
+    if (!function_exists('adminRequireAction')) require_once __DIR__ . '/admin-passkey-lib.php';
+    adminRequireAction('raas-payment', $id);   // con doble entrada: la llave, para esta cuenta
+    $loaded = adminAccountsLoad($id, (string)($in['email'] ?? ''));
+    if ($loaded['user'] === null) $reply(['ok' => false, 'error' => $loaded['error']], $loaded['status']);
+    $email = (string)$loaded['user']['email'];
+    $by = substr(hash('sha256', 'admin-audit|' . adminClientIp($_SERVER)), 0, 16);
+    $action = (string)($in['action'] ?? '');
+    try {
+        if ($action === 'add') {
+            $p = raasDebtAddPayment($id, (float)($in['usd'] ?? 0), (string)($in['kind'] ?? ''), (string)($in['note'] ?? ''), $by);
+            adminAccountsAudit('raas-payment:' . $p['kind'] . ':' . number_format($p['usd'], 2, '.', ''), $id, $email);
+        } elseif ($action === 'void') {
+            $pid = (string)($in['paymentId'] ?? '');
+            if (preg_match('/^[a-f0-9]{12}$/D', $pid) !== 1 || !raasDebtVoidPayment($id, $pid, $by)) $reply(['ok' => false, 'error' => 'Ese pago no existe o ya estaba anulado.'], 404);
+            adminAccountsAudit('raas-payment-void:' . $pid, $id, $email);
+        } else $reply(['ok' => false, 'error' => 'Acción no válida.'], 400);
+    } catch (InvalidArgumentException $e) { $reply(['ok' => false, 'error' => $e->getMessage()], 400); }
+    catch (Throwable $e) { error_log('[raas-payment] ' . get_class($e)); $reply(['ok' => false, 'error' => 'No se pudo guardar. Inténtalo de nuevo.'], 503); }
+    $entries = adminRaasSpendEntries([$id]);
+    $charges = $entries === null ? null : ($entries[$id] ?? []);
+    $debt = $charges === null ? null : raasDebtCompute(raasDebtChargesFrom($charges), raasDebtPayments($id), raasDebtNow());
+    if ($debt !== null) unset($debt['months']);
+    $reply(['ok' => true, 'debt' => $debt]);
 }

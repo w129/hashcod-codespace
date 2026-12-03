@@ -79,6 +79,10 @@ try {
         $auth = hfcliAuth($bearer);
         if ($auth === null) hfcJson(['ok' => false, 'reason' => 'token', 'error' => 'Token no válido o revocado. Crea uno nuevo en la plataforma (Files › Terminal).'], 401);
         hfcLimit('files-cli-token', 180, 600, (string)$auth['id']);
+        // deuda RaaS (docs/RAAS_DEBT.md): con la cuenta bloqueada el comando no responde; con deuda no descarga
+        require_once __DIR__ . '/raas-debt-lib.php';
+        raasDebtNotBlocked((string)$auth['uid']);
+        if ($action === 'download' || $action === 'link') raasDebtNoDownload((string)$auth['uid']);
         if ($method === 'GET' && $action === 'whoami') {
             hfcJson(['ok' => true, 'dni' => hfcMask((string)($auth['dni'] ?? '')), 'linked' => count(hfcliOwnedIds((string)$auth['uid'], (string)$auth['periodToken'])), 'token' => ['id' => $auth['id'], 'label' => $auth['label'] ?? '']]);
         }

@@ -50,6 +50,7 @@ function platformToolsActive(): bool { return platformProActive() || platformTri
 /** Strictly paid: the free month does not open these (first tokenization, PSOT certificate, AI review, skill chat). */
 function platformPaidGuard(): void {
     policyConsentGuard();
+    require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNotBlocked();   // cuenta bloqueada por deuda RaaS: nada responde (docs/RAAS_DEBT.md)
     if (platformPeriodActive() && platformProActive()) return;
     http_response_code(403);
     header('Content-Type: application/json; charset=utf-8');
@@ -64,6 +65,7 @@ function platformPaidGuard(): void {
 function platformPeriodGuard(bool $requirePro = false, bool $peak = true): void {
     // Nothing in the platform works until the Use and Privacy Policy is accepted.
     policyConsentGuard();
+    require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNotBlocked();   // cuenta bloqueada por deuda RaaS: nada responde (docs/RAAS_DEBT.md)
     if (platformPeriodActive() && (!$requirePro || platformToolsActive())) {
         if ($requirePro && $peak) { require_once __DIR__ . '/platform-peak-lib.php'; peakGuard(); }
         return;

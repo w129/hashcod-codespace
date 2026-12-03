@@ -45,7 +45,7 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
     // La cuenta sin Pro está en su mes de prueba (ve las herramientas y el paginador), que no incluye Hashcod Craft.
     const cookies = (uid, email, isPro) => ({
       hashcod_platform_period_v1: seal({ kind: 'platform-period-v1', host, state: 'active', subscription: isPro ? { tier: 'pro', expiresAt: exp + 800000 } : null, days: 10, expiresAt: exp, proExpiresAt: isPro ? exp : 0, token: 't', ...(isPro ? {} : { trialEndsAt: exp }) }),
-      hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now }),
+      hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now }),
       hashcod_auth_v1: seal({ kind: 'auth-v1', host, uid, email, exp, ca: 0, ep: 0 }),
     });
     const header = c => Object.entries(c).map(([k, v]) => `${k}=${v}`).join('; ');

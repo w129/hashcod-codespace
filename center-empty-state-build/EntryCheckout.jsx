@@ -169,6 +169,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
         ].map((text, i) => <li key={text}><span>{i + 1}</span><p>{text}</p></li>)}</ol>
         <a className="hco-pay" href={reference ? order.href : undefined} aria-disabled={!order.valid || !reference} target="_blank" rel="noopener noreferrer" onClick={e => { if (!order.valid || !reference) { e.preventDefault(); identity.current?.focus(); } }}><WhatsappIcon />{order.activation ? 'Activar RaaS por WhatsApp' : `Pagar ${order.amount} por WhatsApp`}</a>
         <p className="hco-verification">Después de confirmar el pago, el administrador activará Premium+ en tu cuenta.</p>
+        <p className="hco-debt-rule">Cada mes cierra el último día y vence el 15 del mes siguiente. <strong>Con saldo pendiente no se descarga nada</strong>; si no pagas a tiempo, la cuenta se bloquea y tu trabajo queda retenido (no se pierde) hasta que pagues. <a href="/privacy#politica-raas" target="_blank" rel="noopener noreferrer">Política RaaS</a></p>
         <div className="hco-field hco-fiscal" role="group" aria-label="Comprobante fiscal"><span>¿Quieres comprobante fiscal?</span><div className="hco-choice">
           <button type="button" aria-pressed={fiscal} onClick={() => setFiscal(true)}>Sí</button>
           <button type="button" aria-pressed={!fiscal} onClick={() => setFiscal(false)}>No</button>
@@ -179,7 +180,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
         {error && <p className="hco-error" role="alert">{error}</p>}
         <p className="hco-knowledge">¿No tienes dinero para pagar? ¡Paga con tu conocimiento en el área de software!</p>
         <p className="hco-privacy">La cédula se pide para la coordinación de facturación y solo se incluye en el mensaje de WhatsApp si seleccionas República Dominicana. Para verificarla, nuestro servidor la busca en el listado oficial de contribuyentes de la DGII cargado en la plataforma y, si no está disponible, en el registro público a través del servicio de MegaPlus (rnc.megaplus.com.do); la cédula que escribes no se guarda. No pedimos datos de tarjeta y nunca compartas contraseñas por WhatsApp.</p>
-        <a className="hco-policy" href="/privacy" target="_blank" rel="noopener noreferrer">Use and Privacy Policy</a>
+        <a className="hco-policy" href="/privacy" target="_blank" rel="noopener noreferrer">Políticas de uso y privacidad</a>
         <div className="hco-domain"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>hashcodcodespace.dev</div>
         <div className="hco-business"><span>RNC: <strong>402-0936929-3</strong></span><span>Registro Mercantil: <strong>3323LV-PF</strong></span></div>
       </div></div>

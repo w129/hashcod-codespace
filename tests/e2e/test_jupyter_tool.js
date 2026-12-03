@@ -31,7 +31,7 @@ const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
     const exp = Math.floor(Date.now() / 1000) + 86400;
     // the Toolbook rows (this button included) are shown with Hashcod Pro; /jupyter itself only needs an active period
     const period = seal({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' });
-    const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
+    const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
     const get = (url, cookie) => fetch(url, { redirect: 'manual', headers: cookie ? { Cookie: cookie } : {} });
 
     // production: Caddy serves *.js/*.wasm/*.css straight from <docroot><address> (Caddyfile @static), not through PHP. The build must
@@ -70,11 +70,11 @@ const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
     assert.match(await r.text(), /@hashcod\/jupyter-formats/, 'and it lists the formats extension');
     assert.equal((await get(base + '/jupyter/lab/jupyter-lite.json', withPeriod)).headers.get('cache-control'), 'no-cache');
     const host2 = unbuilt.url.replace('https://', '');
-    r = await get(unbuilt.url + '/jupyter/lab/index.html', `hashcod_platform_period_v1=${seal({ kind: 'platform-period-v1', host: host2, state: 'active', days: 10, expiresAt: exp, token: 't' })}; hashcod_policy_consent_v1=${seal({ kind: 'policy-consent-v1', host: host2, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })}`);
+    r = await get(unbuilt.url + '/jupyter/lab/index.html', `hashcod_platform_period_v1=${seal({ kind: 'platform-period-v1', host: host2, state: 'active', days: 10, expiresAt: exp, token: 't' })}; hashcod_policy_consent_v1=${seal({ kind: 'policy-consent-v1', host: host2, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })}`);
     assert.equal(r.status, 503, 'not built: said, not a blank page');
     const host3 = closed.url.replace('https://', '');
     const closedPeriod = seal({ kind: 'platform-period-v1', host: host3, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' });
-    const closedCookies = `hashcod_platform_period_v1=${closedPeriod}; hashcod_policy_consent_v1=${seal({ kind: 'policy-consent-v1', host: host3, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })}`;
+    const closedCookies = `hashcod_platform_period_v1=${closedPeriod}; hashcod_policy_consent_v1=${seal({ kind: 'policy-consent-v1', host: host3, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })}`;
     r = await get(closed.url + '/jupyter/lab/index.html', closedCookies);
     assert.equal(r.status, 403, 'Jupyter MFA not assigned: closed even with Pro');
     assert.equal((await r.json()).code, 'addon_required');

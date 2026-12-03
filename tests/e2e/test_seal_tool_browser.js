@@ -245,7 +245,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       const context = await browser.newContext({ viewport: { width, height: 860 } });
       await context.addCookies([
         { name: 'hashcod_platform_period_v1', value: sealCookie({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },
-        { name: 'hashcod_policy_consent_v1', value: sealCookie({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' },
+        { name: 'hashcod_policy_consent_v1', value: sealCookie({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' },
         { name: 'hashcod_auth_v1', value: sealCookie({ kind: 'auth-v1', host, uid, email, exp, ca: 0, ep: 0 }), url: target, httpOnly: true, sameSite: 'Strict' }]);
       const page = await context.newPage();
       await page.route('**/api/platform-period', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) }) }));
@@ -413,7 +413,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       const nctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
       await nctx.addCookies([
         { name: 'hashcod_platform_period_v1', value: sealCookie({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },
-        { name: 'hashcod_policy_consent_v1', value: sealCookie({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' },
+        { name: 'hashcod_policy_consent_v1', value: sealCookie({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' },
         { name: 'hashcod_auth_v1', value: sealCookie({ kind: 'auth-v1', host, uid: '11111111-2222-4333-8444-555555555555', email: 'cliente@acme.example', exp, ca: 0, ep: 0 }), url: target, httpOnly: true, sameSite: 'Strict' }]);
       const np = await nctx.newPage();
       const pageErrors = []; np.on('pageerror', e => pageErrors.push(e.message));

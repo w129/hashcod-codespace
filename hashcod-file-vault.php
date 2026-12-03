@@ -340,6 +340,7 @@ function hfvRequireSameOriginAction(): void {
 }
 
 function hfvStreamRow(array $row): void {
+    require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload();   // con deuda RaaS no se descarga nada (docs/RAAS_DEBT.md)
     $object = (string)($row['supabase_object'] ?? '');
     if ($object === '') hfvJson(404, ['ok' => false, 'error' => 'Stored object is missing.']);
 

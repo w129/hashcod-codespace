@@ -44,6 +44,7 @@ try {
         // el texto va siempre como text/plain (un .html o .svg nunca se interpreta como página). El archivo sale trozo a trozo.
         $preview = (string)($it['preview'] ?? 'none');
         $inline = !empty($_GET['view']) && in_array($preview, ['image', 'text'], true);
+        if (!$inline) { require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload(); }   // con deuda RaaS no se descarga nada (la vista previa sí se ve)
         $limit = $inline && $preview === 'text' ? 524288 : 0;   // la vista previa de texto muestra los primeros 512 KB
         @set_time_limit(0);
         header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; sandbox");

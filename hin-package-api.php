@@ -56,6 +56,7 @@ if (!defined('HIN_PACKAGE_TEST')) {
         'method' => $_SERVER['REQUEST_METHOD'] ?? 'GET', 'headers' => $headers,
         'body' => (string)file_get_contents('php://input', false, null, 0, 70000),
     ], fn(string $b, int $l, int $w) => securityRateAllowSliding($b, $l, $w, $ip)['allowed']);
+    if ($filename !== null) { require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload(); }   // con deuda RaaS no se descarga nada
     http_response_code($status);
     header('Content-Type: ' . $contentType);
     header('Cache-Control: no-store');

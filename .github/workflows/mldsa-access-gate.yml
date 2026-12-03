@@ -12,6 +12,16 @@ on:
       - tests/e2e/test_first_screen_mobile_browser.js
       - policy-consent-lib.php
       - policy-consent-api.php
+      - platform-policies.php
+      - privacy.php
+      - raas-debt-lib.php
+      - admin-raas-spend-lib.php
+      - center-empty-state-build/RaasDebtGate.jsx
+      - center-empty-state-build/raas-debt.css
+      - center-empty-state-build/raas-download-guard.js
+      - tests/test_platform_policies.php
+      - tests/test_raas_debt.php
+      - tests/e2e/test_raas_debt_browser.js
       - tests/e2e/test_policy_consent_browser.js
       - tests/e2e/test_tooldock_browser.js
       - tests/test_toolbook_dock_api.js
@@ -229,10 +239,14 @@ jobs:
       - name: Verify policy consent lock, evidence and fail-closed behavior
         run: |
           php tests/security/test-policy-consent.php
+          php tests/test_platform_policies.php
+          php tests/test_raas_debt.php
+          php tests/test_admin_raas_spend.php
           node tests/e2e/test_policy_consent_browser.js
           command -v php-cgi >/dev/null || sudo apt-get install -y --no-install-recommends php8.3-cgi >/dev/null   # the tooldock tests serve PHP over HTTPS through CGI
           node tests/test_toolbook_dock_api.js
           node tests/e2e/test_tooldock_browser.js
+          node tests/e2e/test_raas_debt_browser.js
           node tests/e2e/test_platform_requests_api.js
           node tests/e2e/test_request_flowchart_browser.js
           node tests/e2e/test_page_mascot_walker.js

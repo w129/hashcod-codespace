@@ -59,6 +59,7 @@ try {
             $type = 'image/png';
             header('Content-Disposition: inline');
         } else {
+            require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNoDownload();   // con deuda RaaS no se descarga nada
             $type = 'application/octet-stream';
             header('Content-Disposition: ' . flociConsoleDownloadDisposition($response['disposition']));
         }

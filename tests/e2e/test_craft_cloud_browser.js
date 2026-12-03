@@ -23,7 +23,7 @@ const until = async (fn, ms, what) => { const end = Date.now() + ms; for (;;) { 
     const exp = Math.floor(Date.now() / 1000) + 86400, host = `127.0.0.1:${appPort}`, token = 'tok-' + Math.random().toString(36).slice(2);
     await context.addCookies([
       { name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, token }), url: target, httpOnly: true, sameSite: 'Strict' },
-      { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' },
+      { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' },
     ]);
     await context.route('**/api/platform-period', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, state: 'active', days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) }) }));
     await context.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
@@ -127,7 +127,7 @@ const until = async (fn, ms, what) => { const end = Date.now() + ms; for (;;) { 
     const code = (await json(page, { action: 'recovery.create' })).json.code; assert.match(code, /^[A-Z2-9]{5}(-[A-Z2-9]{5}){3}$/);
     const other = await browser.newContext({ viewport: { width: 800, height: 600 } });
     await other.addCookies([{ name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, token: token + '-other' }), url: target, httpOnly: true, sameSite: 'Strict' },
-      { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' }]);
+      { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' }]);
     const op = await other.newPage(); await op.goto(target + 'robots.txt');
     assert.deepEqual((await list(op)).docs, [], 'a new session starts empty');
     assert.equal((await json(op, { action: 'recovery.use', code: 'AAAAA-AAAAA-AAAAA-AAAAA' })).status, 404, 'a wrong code recovers nothing');

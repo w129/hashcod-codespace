@@ -57,7 +57,7 @@ const shots = process.env.TOOLDOCK_SHOTS;
     await stage.evaluate(el => el.scrollIntoView({ block: 'center' }));   // away from the fixed consent bar at the bottom of the page
     return { page, ctx, stage, errors, csp };
   };
-  const ids = page => page.locator('.tdk-items [data-item]').evaluateAll(n => n.map(x => x.dataset.item));
+  const ids = page => page.locator('.tdk-board [data-item]').evaluateAll(n => n.map(x => x.dataset.item));
   const shot = async (page, name) => { if (shots) { await page.waitForTimeout(450); await page.locator('.htb-panel').screenshot({ path: path.join(shots, name) }); } };
   try {
     // ---- 1. empty dock and the tools button
@@ -82,6 +82,19 @@ const shots = process.env.TOOLDOCK_SHOTS;
     if (await panel.isVisible()) await page.locator('[data-testid="tooldock-tools"]').click();
     await panel.waitFor({ state: 'detached' });
 
+    // ---- 1b. expand the canvas to almost the whole screen and back (button, then Escape)
+    await page.locator('[data-testid="tooldock-expand"]').click();
+    await page.waitForFunction(() => document.querySelector('.tdk-stage')?.hasAttribute('data-expanded'));
+    await page.waitForTimeout(400);
+    const big = await stage.boundingBox();
+    assert.ok(big.width >= 1280 - 40 && big.height >= 900 - 40, `expanded: ${Math.round(big.width)}×${Math.round(big.height)}`);
+    const bigBar = await page.locator('.tdk-bar').boundingBox();
+    assert.ok(bigBar.y + bigBar.height <= big.y + big.height && bigBar.y + bigBar.height > big.y + big.height - 40, 'the dock follows the bottom of the bigger canvas');
+    if (shots) await page.screenshot({ path: path.join(shots, 'tooldock-ampliada.png') });
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('.tdk-stage')?.hasAttribute('data-expanded'));
+    assert.equal(await page.locator('.tdk-backdrop').count(), 0);
+
     // ---- 2. (+) add a repository by its link
     await page.locator('[data-testid="tooldock-add"]').click();
     const addDialog = page.locator('dialog.tdk-dialog[open]');
@@ -97,20 +110,25 @@ const shots = process.env.TOOLDOCK_SHOTS;
     await addDialog.getByRole('button', { name: 'Agregar a la dock' }).click();
     await addDialog.waitFor({ state: 'detached' }).catch(() => {});
     await page.waitForSelector('dialog.tdk-dialog[open]', { state: 'detached' });
-    const rocket = page.locator('.tdk-items [data-type="repo"]').first();
+    const rocket = page.locator('.tdk-board [data-type="repo"]').first();
     await rocket.waitFor();
     const avatar = rocket.locator('img.tdk-avatar');
-    await page.waitForFunction(() => { const i = document.querySelector('.tdk-items img.tdk-avatar'); return i && i.complete && i.naturalWidth > 0; });
+    await page.waitForFunction(() => { const i = document.querySelector('.tdk-board img.tdk-avatar'); return i && i.complete && i.naturalWidth > 0; });
     assert.match(await avatar.getAttribute('src'), /^\/api\/toolbook\/avatar\?id=4242$/, 'the owner photo comes from the platform, not from GitHub');
     assert.equal(await avatar.getAttribute('data-org'), 'true', 'an organisation: square avatar like GitHub');
     assert.equal(await rocket.locator('button').getAttribute('aria-label'), 'Abrir acme/rocket');
-    assert.match(await page.locator('.tdk-toast').textContent(), /Arrástralo/);
+    assert.match(await page.locator('.tdk-toast').textContent(), /en el lienzo.*Arrástralo/);
+    assert.equal(await page.locator('.tdk-bar [data-item]').count(), 0, 'the repository goes on the dotted canvas, not in the bar');
+    assert.ok(await rocket.evaluate(el => !!el.closest('.tdk-canvas')), 'it is a card on the canvas');
+    assert.match(await rocket.locator('.tdk-tile-title').textContent(), /^rocket$/);
+    assert.match(await rocket.locator('.tdk-tile-sub').textContent(), /^acme$/);
+    assert.match(await rocket.locator('.tdk-tile-meta').textContent(), /TypeScript.*1\.2 k/, 'language and stars on the card');
     // a second repo, whose «photo» is not an image: initials
     await page.locator('[data-testid="tooldock-add"]').click();
     await page.locator('dialog.tdk-dialog[open]').getByLabel('Enlace de GitHub').fill('lune/notes');
     await page.locator('dialog.tdk-dialog[open]').getByRole('button', { name: 'Agregar a la dock' }).click();
     await page.waitForSelector('dialog.tdk-dialog[open]', { state: 'detached' });
-    const lune = page.locator('.tdk-items [data-type="repo"]').nth(1);
+    const lune = page.locator('.tdk-board [data-type="repo"]').nth(1);
     await lune.locator('.tdk-avatar--initials').waitFor();
     assert.equal(await lune.locator('.tdk-avatar--initials').textContent(), 'LU', 'no image: the owner initials');
 
@@ -140,7 +158,7 @@ const shots = process.env.TOOLDOCK_SHOTS;
     await codeDialog.getByLabel('Código').fill('def hola(nombre):\n    return f"Hola, {nombre}"');
     await codeDialog.getByRole('button', { name: 'Agregar a la dock' }).click();
     await page.waitForSelector('dialog.tdk-dialog[open]', { state: 'detached' });
-    const block = page.locator('.tdk-items [data-type="code"]');
+    const block = page.locator('.tdk-board [data-type="code"]');
     await block.waitFor();
     assert.equal(await block.locator('.tdk-code-chip').textContent(), 'PY');
     await block.locator('button').click();
@@ -160,20 +178,32 @@ const shots = process.env.TOOLDOCK_SHOTS;
     let order = await ids(page);
     assert.equal(order.length, 3);
     const from = await block.boundingBox(), to = await rocket.boundingBox();
-    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    const fx = from.x + from.width / 2, fy = from.y + from.height / 2, tx = to.x + to.width / 2, ty = to.y + to.height / 2;
+    await page.mouse.move(fx, fy);
     await page.mouse.down();
-    for (let i = 1; i <= 12; i++) await page.mouse.move(from.x + from.width / 2 + (to.x - from.x - 8) * i / 12, from.y + from.height / 2, { steps: 2 });
+    for (let i = 1; i <= 14; i++) await page.mouse.move(fx + (tx - fx) * i / 14, fy + (ty - fy) * i / 14, { steps: 2 });
+    await page.waitForTimeout(250);
     await page.mouse.up();
-    await page.waitForFunction(o => [...document.querySelectorAll('.tdk-items [data-item]')][0]?.dataset.item === o, order[2]);
+    await page.waitForFunction(o => [...document.querySelectorAll('.tdk-board [data-item]')][0]?.dataset.item === o, order[2]);
     assert.deepEqual(await ids(page), [order[2], order[0], order[1]], 'dragged to the front');
     assert.equal(await page.locator('dialog.tdk-dialog[open]').count(), 0, 'a drag never opens the item');
     await page.waitForTimeout(600);
-    await page.locator(`.tdk-items [data-item="${order[0]}"] button`).focus();
+    await page.locator(`.tdk-board [data-item="${order[0]}"] button`).focus();
     await page.keyboard.press('Alt+ArrowRight');
     await page.waitForTimeout(600);
     order = await ids(page);
-    assert.equal(order[2], (await page.locator('.tdk-items [data-type="repo"]').last().getAttribute('data-item')), 'Alt+→ moved acme/rocket one place');
+    assert.equal(order[2], (await page.locator('.tdk-board [data-type="repo"]').last().getAttribute('data-item')), 'Alt+→ moved acme/rocket one place');
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Abrir acme/rocket', 'the moved item keeps the focus');
+    // in the grid, Alt+↑ / Alt+↓ move a whole row
+    const cols = await page.locator('.tdk-board').evaluate(g => getComputedStyle(g).gridTemplateColumns.split(' ').length);
+    assert.ok(cols >= 2, `the canvas fits several cards per row (${cols})`);
+    const rocketId = order[2];
+    await page.keyboard.press('Alt+ArrowUp');
+    await page.waitForTimeout(600);
+    assert.equal((await ids(page)).indexOf(rocketId), 2 - cols, 'Alt+↑ moves it one row up');
+    await page.keyboard.press('Alt+ArrowDown');
+    await page.waitForTimeout(600);
+    assert.equal((await ids(page)).indexOf(rocketId), 2, 'Alt+↓ moves it back');
 
     // ---- 6. the dock: a quick flick upward throws it to the top (its speed is projected); dragged and held on the left, it docks there, vertical
     await stage.evaluate(el => el.scrollIntoView({ block: 'center' }));
@@ -197,14 +227,28 @@ const shots = process.env.TOOLDOCK_SHOTS;
     const dockBox = await page.locator('.tdk-bar').boundingBox(), st = await stage.boundingBox();
     assert.ok(dockBox.x >= st.x && dockBox.x - st.x < 20 && dockBox.y >= st.y && dockBox.y + dockBox.height <= st.y + st.height + 1, 'resting against the left edge, inside the canvas');
     await shot(page, 'tooldock-izquierda.png');
+    // dropped in the middle of the canvas it stays there, floating and horizontal
+    await dragGrip(st => [st.x + st.width / 2, st.y + st.height / 2], true);
+    await page.waitForFunction(() => document.querySelector('.tdk-dock')?.dataset.edge === 'free');
+    await page.waitForTimeout(700);
+    assert.equal(await page.locator('.tdk-bar').getAttribute('aria-orientation'), 'horizontal', 'free: horizontal');
+    const freeBox = await page.locator('.tdk-bar').boundingBox(), st2 = await stage.boundingBox();
+    const fcx = freeBox.x + freeBox.width / 2 - st2.x, fcy = freeBox.y + freeBox.height / 2 - st2.y;
+    assert.ok(Math.abs(fcx - st2.width / 2) < 30 && Math.abs(fcy - st2.height / 2) < 30, `left where it was dropped (${Math.round(fcx)}, ${Math.round(fcy)} in ${Math.round(st2.width)}×${Math.round(st2.height)})`);
+    // Alt + arrows on the grip move it by one dot of the canvas
+    await page.locator('.tdk-grip').focus();
+    await page.keyboard.press('Alt+ArrowRight');
+    await page.waitForTimeout(600);
+    assert.ok(Math.abs((await page.locator('.tdk-bar').boundingBox()).x - freeBox.x - 20) <= 2, 'Alt+→ moves the free dock 20 px');
+    await shot(page, 'tooldock-suelta.png');
 
     // ---- 7. saved in the account: a fresh page keeps the items and their order (and this browser keeps the edge)
     const saved = await ids(page);
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('.tdk-items [data-item]').nth(2).waitFor({ timeout: 30000 });
+    await page.locator('.tdk-board [data-item]').nth(2).waitFor({ timeout: 30000 });
     await stage.evaluate(el => el.scrollIntoView({ block: 'center' }));
     assert.deepEqual(await ids(page), saved, 'same order after reloading');
-    assert.equal(await page.locator('.tdk-dock').getAttribute('data-edge'), 'left', 'the edge is remembered in this browser');
+    assert.equal(await page.locator('.tdk-dock').getAttribute('data-edge'), 'free', 'the free place is remembered in this browser');
     const stored = JSON.parse(fs.readFileSync(dockFile, 'utf8'));
     assert.deepEqual(stored.items.map(i => i.id), saved, 'and stored on the server in that order');
 
@@ -214,7 +258,7 @@ const shots = process.env.TOOLDOCK_SHOTS;
     await card2.getByRole('button', { name: 'Quitar' }).click();
     await card2.getByRole('button', { name: '¿Quitar? Confirmar' }).click();
     await page.waitForSelector('dialog.tdk-dialog[open]', { state: 'detached' });
-    await page.waitForFunction(() => document.querySelectorAll('.tdk-items [data-item]').length === 2);
+    await page.waitForFunction(() => document.querySelectorAll('.tdk-board [data-item]').length === 2);
     assert.match(await page.locator('[data-testid="tooldock-count"]').textContent(), /1 repositorio · 1 bloque/);
     assert.deepEqual(s.errors, [], 'no page errors');
     assert.deepEqual(s.csp, [], 'no CSP violations');
@@ -223,7 +267,7 @@ const shots = process.env.TOOLDOCK_SHOTS;
     // ---- 9. a phone
     s = await open({ width: 390, height: 844 });
     ({ page, stage } = s);
-    await page.locator('.tdk-items [data-item]').nth(1).waitFor({ timeout: 30000 });
+    await page.locator('.tdk-board [data-item]').nth(1).waitFor({ timeout: 30000 });
     // back to the bottom edge with the keyboard: Enter on the grip moves it edge by edge
     const edge = await page.locator('.tdk-dock').getAttribute('data-edge');
     if (edge !== 'bottom') { await page.locator('.tdk-grip').focus(); for (let i = 0; i < 3 && (await page.locator('.tdk-dock').getAttribute('data-edge')) !== 'bottom'; i++) { await page.keyboard.press('Enter'); await page.waitForTimeout(500); } }
@@ -237,7 +281,7 @@ const shots = process.env.TOOLDOCK_SHOTS;
     assert.ok(await page.locator('[data-testid="tooldock-tools-panel"] .htb-slot--tool').first().isVisible());
     await shot(page, 'tooldock-390-herramientas.png');
     await page.keyboard.press('Escape');
-    await page.locator('.tdk-items [data-type="code"] button').click();
+    await page.locator('.tdk-board [data-type="code"] button').click();
     await page.locator('dialog.tdk-dialog[open] [data-testid="code-view"] .hce-md').waitFor({ timeout: 20000 });
     const dlg = await page.locator('dialog.tdk-dialog[open]').boundingBox();
     assert.ok(dlg.x >= 0 && dlg.x + dlg.width <= 390, 'the code window fits the phone');

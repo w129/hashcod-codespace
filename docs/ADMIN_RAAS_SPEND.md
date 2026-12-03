@@ -51,8 +51,11 @@ El administrador asigna y cambia el precio de cada herramienta desde el panel; n
   el resumen muestra dos líneas (antes y después). La bitácora de deuda ya guardaba el precio de cada uso, así que la deuda tampoco cambia.
 - **Límites:** de US$0.00 (gratis) a US$100.00 por uso; «Restablecer» vuelve al precio de partida.
 - **Seguridad:** `GET/POST /api/admin/raas-prices`. El POST exige la sesión de administrador, mismo origen y, con la doble entrada activa,
-  una prueba de llave (acción `raas-price`, de un solo uso, ligada a esa herramienta). Cada cambio queda en la auditoría encadenada
-  (`raas-price`) y en «Últimos cambios» del panel.
+  la llave de hardware **una sola vez por sesión del admin**: la primera prueba (`raas-price`) deja además una cookie de permiso
+  (`__Host-hashcod_admin_grant_raas_price`: HttpOnly, Secure, SameSite=Strict) atada a ese ticket del admin y a esa dirección, que vale
+  hasta que la sesión termina o se cierra (`admin-passkey-lib.php`, `ADMIN_GRANT_ACTIONS`). Los siguientes cambios de precio no vuelven
+  a pedir la llave; el permiso no abre ninguna otra acción protegida. El panel dice si la llave se pedirá o hasta cuándo está confirmada.
+  Cada cambio queda en la auditoría encadenada (`raas-price`, `action-grant`, `action-granted`) y en «Últimos cambios» del panel.
 - **Textos que leen el precio vigente:** el checkout (rango «por uso», extras PSOT y Jupyter MFA, beneficios), la FAQ, Seal, Jupyter MFA y
   la pestaña de complementos del admin (`center-empty-state-build/raas-prices.js`).
 
@@ -60,6 +63,7 @@ El administrador asigna y cambia el precio de cada herramienta desde el panel; n
 
 - `php tests/test_raas_prices.php` (archivo) y `RAAS_TEST_REDIS=redis://127.0.0.1:6390/0 php tests/test_raas_prices.php` (Redis):
   cambios no retroactivos, claves antiguas, límites, restablecer y la vista del admin.
-- `node tests/e2e/test_admin_dual_http.js`: la ruta real con la prueba de llave por herramienta, origen cruzado, tope y auditoría.
+- `node tests/e2e/test_admin_dual_http.js`: la ruta real con la prueba de llave, el permiso de una vez por sesión (cookie, ticket,
+  falsificación, no abre otras acciones), origen cruzado, tope y auditoría.
 - `node tests/e2e/test_admin_raas_prices_browser.js`: el panel real con la librería real detrás, a 1280 y 390 px.
 - `node tests/e2e/test_platform_period_browser.js`: el checkout muestra los precios del servidor, también después de un cambio.

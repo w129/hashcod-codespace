@@ -458,6 +458,7 @@ function adminDeviceApi(string $path): void {
     if ($path === '/api/admin-device/authorize') { adminRequire(); adminJson(200, ['ok'=>true]); }
     if ($path === '/api/admin-device/logout') {
         adminSetTicketCookie('', 0);
+        foreach (ADMIN_GRANT_ACTIONS as $grant) setcookie(adminGrantCookieName($grant), '', ['expires' => time() - 3600, 'path' => '/', 'secure' => !hashcodDesktopEnabled(), 'httponly' => true, 'samesite' => 'Strict']);
         $_SESSION = [];
         session_destroy();
         adminJson(200, ['ok'=>true]);
@@ -560,6 +561,8 @@ function adminPasskeyApi(string $path): void {
             adminAuditAppend('action-passkey-refused', ['reason' => $result['reason']]);
             adminJson(403, ['ok'=>false, 'error'=>'La llave de hardware no fue aceptada para esta acción.']);
         }
-        adminJson(200, ['ok'=>true, 'required'=>true, 'action'=>$result['bind']['a'], 'actionToken'=>adminActionToken((string)$result['bind']['a'], (string)$result['bind']['t'], $ip), 'expiresIn'=>ADMIN_ACTION_TTL]);
+        $granted = adminGrantIssue((string)$result['bind']['a'], $ip);   // only for ADMIN_GRANT_ACTIONS: no more prompts this session
+        adminJson(200, ['ok'=>true, 'required'=>true, 'action'=>$result['bind']['a'], 'actionToken'=>adminActionToken((string)$result['bind']['a'], (string)$result['bind']['t'], $ip), 'expiresIn'=>ADMIN_ACTION_TTL]
+            + ($granted ? ['grantedUntil'=>$granted] : []));
     }
 }

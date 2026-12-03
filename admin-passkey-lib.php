@@ -31,6 +31,12 @@ const ADMIN_PASSKEY_MAX = 5;
 // Toda acción protegida con adminRequireAction() tiene que estar aquí (tests/test_admin_actions.php lo comprueba): si no, la llave no puede firmarla.
 const ADMIN_ACTIONS = ['account-delete', 'pro-grant', 'pro-revoke', 'addon-grant', 'addon-revoke', 'passkey-remove', 'market-save', 'market-import', 'market-tick',
     'minired-assign', 'dokploy-app-delete', 'raas-payment', 'raas-price'];
+/**
+ * Actions the owner confirms once per admin session instead of once per change (owner, 2026-12-03: «una sola vez y después no salga»).
+ * The first passkey proof also sets a grant cookie: HttpOnly, SameSite=Strict, bound to this admin ticket (or session) and address,
+ * so it ends with the session, never reaches script and never works from another device. Every change is still audited.
+ */
+const ADMIN_GRANT_ACTIONS = ['raas-price'];
 
 // ---------------------------------------------------------------- storage
 
@@ -307,6 +313,44 @@ function adminActionToken(string $action, string $target, string $ip): string {
     return adminPasskeySeal('action', ['a' => $action, 't' => $target, 'ip' => $ip, 'exp' => time() + ADMIN_ACTION_TTL, 'n' => bin2hex(random_bytes(12))]);
 }
 
+// ---------------------------------------------------------------- per-session grant (ADMIN_GRANT_ACTIONS)
+
+function adminGrantCookieName(string $action): string {
+    return (hashcodDesktopEnabled() ? 'hashcod_desktop_admin_grant_' : '__Host-hashcod_admin_grant_') . str_replace('-', '_', $action);
+}
+
+/** What the grant is tied to: this admin ticket, or the server session when there is no ticket. '' when neither exists. */
+function adminGrantBinding(): string {
+    $ticket = function_exists('adminTicketFromRequest') ? adminTicketFromRequest() : '';
+    if ($ticket !== '') return hash('sha256', 'grant|ticket|' . $ticket);
+    if (!function_exists('adminSession')) return '';
+    adminSession();
+    $id = (string)session_id();
+    return $id === '' ? '' : hash('sha256', 'grant|session|' . $id);
+}
+
+/** Sets the grant cookie for $action after a valid passkey proof. Lives as long as an admin session can. */
+function adminGrantIssue(string $action, string $ip): ?int {
+    $bind = adminGrantBinding();
+    if (!in_array($action, ADMIN_GRANT_ACTIONS, true) || $bind === '' || $ip === '' || headers_sent()) return null;
+    $exp = time() + (defined('ADMIN_SESSION_TTL') ? (int)ADMIN_SESSION_TTL : 86400);
+    $token = adminPasskeySeal('grant', ['a' => $action, 'ip' => $ip, 's' => $bind, 'exp' => $exp]);
+    if ($token === '') return null;
+    setcookie(adminGrantCookieName($action), $token, ['expires' => $exp, 'path' => '/', 'secure' => !hashcodDesktopEnabled(), 'httponly' => true, 'samesite' => 'Strict']);
+    adminAuditAppend('action-grant', ['action' => $action, 'until' => $exp]);
+    return $exp;
+}
+
+/** Unix time until which this request may do $action without a new passkey proof, or null. */
+function adminGrantUntil(string $action): ?int {
+    if (!in_array($action, ADMIN_GRANT_ACTIONS, true)) return null;
+    $data = adminPasskeyOpen('grant', (string)($_COOKIE[adminGrantCookieName($action)] ?? ''));
+    $ip = adminClientIp($_SERVER);
+    $bind = $data === null ? '' : adminGrantBinding();
+    return $data !== null && $bind !== '' && hash_equals($action, (string)($data['a'] ?? '')) && hash_equals($ip, (string)($data['ip'] ?? ''))
+        && hash_equals($bind, (string)($data['s'] ?? '')) ? (int)$data['exp'] : null;
+}
+
 /**
  * Call inside a destructive admin route (after adminRequire()). When dual entry is armed the request must carry an action token
  * for exactly this action and target, never used before; otherwise it answers 428 so the client asks for the passkey.
@@ -314,6 +358,10 @@ function adminActionToken(string $action, string $target, string $ip): string {
 function adminRequireAction(string $action, $target): void {
     if (hashcodDesktopBridgeValid() || !adminDualArmed()) return;
     $target = adminActionTarget($target);
+    if ($target !== '' && adminGrantUntil($action) !== null) {   // confirmed once in this admin session
+        adminAuditAppend('action-granted', ['action' => $action, 'target' => substr(hash('sha256', $target), 0, 16)]);
+        return;
+    }
     $ip = adminClientIp($_SERVER);
     $data = adminPasskeyOpen('action', (string)($_SERVER['HTTP_X_HASHCOD_ADMIN_ACTION'] ?? ''));
     $ok = $data !== null && $target !== '' && hash_equals($action, (string)($data['a'] ?? '')) && hash_equals($target, (string)($data['t'] ?? ''))

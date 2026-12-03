@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/platform-period-lib.php';
-platformPeriodGuard(true);
+platformPeriodGuard(true, false);   // autosave: not stopped by a peak pause (platform-peak-lib.php)
 
 require_once __DIR__ . '/supabase.php';
 require_once __DIR__ . '/user-state-store.php';

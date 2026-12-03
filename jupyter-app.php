@@ -41,6 +41,9 @@ function jupyterAppServe(string $uri): bool {
         require_once __DIR__ . '/account-addons-lib.php';
         accountAddonGuard('jupyter');   // every signed-in account (accountAddonsWithPro); invited guests and visitors stay out
     }
+    // Peak hours (platform-peak-lib.php): Jupyter MFA is a tool, so its entry page does not open in a TBU pause and is slow in ERDT;
+    // a notebook that is already open keeps its files (they live in the browser).
+    if (preg_match('#^' . preg_quote(JUPYTER_PREFIX, '#') . '[a-z]+/(?:index\.html)?$#D', $uri) === 1) { require_once __DIR__ . '/platform-peak-lib.php'; peakGuard(); }
     if ($pluginCatalog) {
         require_once __DIR__ . '/jupyter-plugin-catalog.php';
         jupyterPluginCatalogServe();

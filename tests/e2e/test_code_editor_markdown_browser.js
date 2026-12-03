@@ -28,6 +28,7 @@ const shots = process.env.EDITOR_SHOTS;
     browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
     const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1440, height: 900 }, deviceScaleFactor: shots ? 2 : 1 });
     await ctx.addCookies(Object.entries({
+      hashcod_platform_period_v1: seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, token: 't' }),   // /skills-editor needs a period (2026-12-03: the editor left the main screen)
       hashcod_auth_v1: seal({ kind: 'auth-v1', host, uid: crypto.randomUUID(), email: 'HC4K-MDBAR-2026', exp, ca: 0, ep: 0 }),
       hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now }),
     }).map(([name, value]) => ({ name, value, url: base, httpOnly: true, sameSite: 'Strict' })));
@@ -35,7 +36,7 @@ const shots = process.env.EDITOR_SHOTS;
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.push(m.text()); });
     await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp }, days: 10, expiresAt: exp, serverNow: now } }));
-    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/skills-editor', { waitUntil: 'domcontentloaded' });
     const card = page.locator('section.hce');
     await card.waitFor({ timeout: 30000 }); await card.scrollIntoViewIfNeeded();
     await card.locator('.hce-block[data-status="ready"] .cm-editor').waitFor({ timeout: 30000 });
@@ -284,9 +285,15 @@ const shots = process.env.EDITOR_SHOTS;
     await task.click();
     await view.locator('input.hce-md-task:checked').waitFor();
     await page.waitForFunction(() => /- \[x\] Probar/.test(JSON.parse(localStorage.getItem('hashcodCodeEditor')).files.find(f => f.name === 'notas.md').doc), null, { timeout: 5000 });
+    // en su página (/skills-editor) el editor llena la ventana: con una ventana baja la vista previa tiene algo que desplazar
+    const tall = page.viewportSize();
+    await page.setViewportSize({ width: tall.width, height: 560 });
+    await page.waitForFunction(() => { const v = document.querySelector('section.hce .hce-md'); return v.scrollHeight > v.clientHeight + 80; }, null, { timeout: 5000 });
     await view.evaluate(v => { v.scrollTop = 0; });
     await view.locator('a[href="#uso"]').click();
     await page.waitForFunction(() => { const v = document.querySelector('section.hce .hce-md'), h = v.querySelector('#hce-md-uso'); return h.getBoundingClientRect().top - v.getBoundingClientRect().top < 40; }, null, { timeout: 5000 });
+    assert.equal(await page.evaluate(() => scrollY), 0, 'el enlace baja dentro de la vista previa, no la página');
+    await page.setViewportSize(tall);
     if (shots) await card.screenshot({ path: path.join(shots, 'md-vista-previa.png') });
     await card.locator('.hce-toolbar [data-tool="preview"]').click();
 

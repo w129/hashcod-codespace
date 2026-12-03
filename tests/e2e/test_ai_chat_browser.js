@@ -57,9 +57,9 @@ const waitFor = async (url, ms = 20000) => { const end = Date.now() + ms; for (;
     await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('hashcodCodeEditor', JSON.stringify({ files: [{ id: 'f1', name: 'saludo.js', doc: 'function saludo() {\n  return "hola";\n}\n', highlighted: [] }], active: 'f1', wrap: false, folders: [] })); } });
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('nav.hc-ai-orbit[data-ready="true"]', { timeout: 30000 });
-    // El editor de código cargado (aparece en pantalla): así el cambio del agente pasa por el editor abierto, con su deshacer.
-    await page.locator('section.hce').scrollIntoViewIfNeeded();
-    await page.locator('section.hce .hce-block[data-status="ready"] .cm-editor').waitFor({ timeout: 30000 });
+    // Desde 2026-12-03 el Editor de skills ya no está en la pantalla principal (allí van las «Horas pico»): el agente trabaja sobre los
+    // mismos archivos guardados en este navegador (ai-chat/editor-bridge.js), que el editor muestra al abrirse en /skills-editor.
+    assert.equal(await page.locator('section.hce').count(), 0);
     const chat = page.locator('.hai');
 
     // ── A) Proveedores reales ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -160,7 +160,6 @@ const waitFor = async (url, ms = 20000) => { const end = Date.now() + ms; for (;
     assert.equal(await chat.locator('.hai-step[data-step="edit_file"]').getAttribute('class'), 'hai-step is-done');
     // El archivo del editor cambió de verdad (lo que se ve en el editor y lo que se guarda).
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('hashcodCodeEditor')).files.find(f => f.name === 'saludo.js').doc.includes('¡hola, mundo!'), null, { timeout: 5000 });
-    assert.match(await page.evaluate(() => document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-content').textContent), /¡hola, mundo!/);
     // Medidor de contexto con el uso real que devolvió la respuesta (40 120 de 400 000 en gpt-5-mini → 10 %).
     assert.equal(await chat.locator('.hai-meter span').textContent(), '10%');
     assert.equal(await chat.locator('.hai-send').getAttribute('aria-label'), 'Enviar');

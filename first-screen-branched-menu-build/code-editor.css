@@ -197,6 +197,9 @@
 .hce-content.is-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .hce-content.is-split > * { min-width: 0; }
 .hce-content.is-split .hce-md { border-left: 1px solid var(--hce-line); }
+/* beside the code the preview fills its grid cell by stretching: «height: 100%» could resolve against a taller box and push its
+   bottom under the status bar (cut last lines in the wide view) */
+.hce-content.is-split > .hce-md { height: auto; }
 .hce-md { height: 100%; min-height: 0; overflow: auto; padding: 14px 18px 28px; color: var(--hce-fg); font: 13.5px/1.65 Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; }
 .hce-md > :first-child { margin-top: 0; }
 .hce-md h1, .hce-md h2, .hce-md h3 { margin: 1.1em 0 .45em; line-height: 1.25; letter-spacing: -.01em; }

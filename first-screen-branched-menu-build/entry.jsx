@@ -9,7 +9,7 @@ import InfoCenter, { INFO_SECTIONS, isInfoSection } from './InfoCenter';
 import AccountQrCard from './AccountQrCard';
 import PlatformJournal from './PlatformJournal';
 import InternetSpeed from './InternetSpeed';
-import CodeEditor from './CodeEditor';
+import PeakHoursCard from './PeakHoursCard';
 import AiChat from './ai-chat/AiChat';
 
 // Next to "Inicio": "Prueba" while the free trial month is active, "Suscripción" once Hashcod Pro is
@@ -397,7 +397,7 @@ function FirstScreenMenuStack() {
       <PanelBoundary><CalendarExample /></PanelBoundary>
       <PanelBoundary><PlatformActivity /></PanelBoundary>
       <PanelBoundary><PlatformJournal /></PanelBoundary>
-      <PanelBoundary><CodeEditor /></PanelBoundary>
+      <PanelBoundary><PeakHoursCard /></PanelBoundary>
       <PanelBoundary><AiChat /></PanelBoundary>
       <PanelBoundary><InviteSection /></PanelBoundary>
       <PanelBoundary><InfoCenter section={section} onSection={selectSection} onClose={closeInfo} /></PanelBoundary>
@@ -416,7 +416,7 @@ function mountBranchedMenu() {
   node.dataset.reactMounted = 'true';
   window.HashcodFirstScreenBranchedMenu = Object.freeze({
     mounted: true,
-    version: '20261202-raas1'
+    version: '20261203-peak1'
   });
   return true;
 }

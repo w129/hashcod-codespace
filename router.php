@@ -186,6 +186,12 @@ if ($bootstrapSyncPath === '/api/platform-journal') {
     require __DIR__ . '/platform-journal-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/platform-peak') {
+    // Horas pico (la tarjeta de la pantalla principal): solo lectura, con el mismo dueño que la bitácora. platform-peak-api.php
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/platform-peak-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/platform-raas') {
     // RaaS pay-per-click pricing (EntryCheckout's RaaS tab, the activity graph's breakdown): reads the
     // same visitor cookie platform-visits issues, reachable before any period exists so the running
@@ -253,7 +259,10 @@ $periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/
 if (!$periodBootstrapRoute && preg_match('~^/(?:api/|hashcod-(?:workspace|file-vault|sync\.php)|toolbox-secure\.php)~', $bootstrapSyncPath)) {
     require_once __DIR__ . '/platform-period-lib.php';
     // drawDB (AGPL-3.0), its share backend and the agent workspace (the user pays their own provider) are open to every active platform period, free or Pro.
-    platformPeriodGuard(!in_array($bootstrapSyncPath, ['/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/hashcod-review', '/api/hashcod-comments', '/api/neural/sesion', '/api/neural/estado'], true) && !in_array($bootstrapSyncPath, ['/api/hashcod-builder', '/api/hashcod-shared-storage', '/api/hashcod-craft'], true) && strpos($bootstrapSyncPath, '/api/drawdb-share/') !== 0 && strpos($bootstrapSyncPath, '/api/pi-agent/') !== 0);
+    platformPeriodGuard(!in_array($bootstrapSyncPath, ['/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/hashcod-review', '/api/hashcod-comments', '/api/neural/sesion', '/api/neural/estado'], true) && !in_array($bootstrapSyncPath, ['/api/hashcod-builder', '/api/hashcod-shared-storage', '/api/hashcod-craft'], true) && strpos($bootstrapSyncPath, '/api/drawdb-share/') !== 0 && strpos($bootstrapSyncPath, '/api/pi-agent/') !== 0,
+        // peak hours (platform-peak-lib.php): every tool route stops in a TBU pause and slows in ERDT, except the autosave of the
+        // user's own work (workspace state, blobs, images, sync), so nothing already written is lost
+        preg_match('~^/hashcod-(?:workspace|sync\.php)~', $bootstrapSyncPath) !== 1);
 }
 // The policy is a public HTML page, including old .php bookmarks. Normalize
 // only these exact aliases before the generic PHP-file denial. The full web

@@ -16,7 +16,7 @@ function skillsEditorPageServe(): void {
     header('X-Frame-Options: SAMEORIGIN');
     header('Cross-Origin-Resource-Policy: same-origin');
     header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-    header("Content-Security-Policy: default-src 'self'; base-uri 'none'; frame-ancestors 'self'; object-src 'none'; form-action 'none'; "
+    header("Content-Security-Policy: default-src 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'; form-action 'none'; "
         . "script-src 'self' 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; "
         . "img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src " . securityCspConnectSources() . "; "
         . "worker-src 'self' blob:; frame-src 'self' blob:");
@@ -25,6 +25,18 @@ function skillsEditorPageServe(): void {
         echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             . '<meta name="robots" content="noindex,nofollow"><title>Editor de skills · Hashcod Codespace</title><link rel="stylesheet" href="/components/skills-editor.bundle.css"></head>'
             . '<body class="hsk-page"><p class="hsk-page-error" role="alert">Entra a la plataforma en <a href="/">hashcodcodespace.dev</a> para usar el Editor de skills.</p></body></html>';
+        exit;
+    }
+    // Peak hours (platform-peak-lib.php): the editor is a tool, so it does not open in a TBU pause (and waits in ERDT).
+    require_once __DIR__ . '/platform-peak-lib.php';
+    $peak = getenv('HASHCOD_PEAK_OFF') === '1' ? ['mode' => 'ok'] : peakState();
+    if ($peak['mode'] === 'slow') usleep(PEAK_SLOW_US);
+    if ($peak['mode'] === 'pause') {
+        http_response_code(403);
+        header('Retry-After: ' . max(1, $peak['end'] - peakNow()));
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            . '<meta name="robots" content="noindex,nofollow"><title>Editor de skills · Hashcod Codespace</title><link rel="stylesheet" href="/components/skills-editor.bundle.css"></head>'
+            . '<body class="hsk-page"><p class="hsk-page-error" role="alert">Hora pico (TBU): las herramientas vuelven a las ' . peakClock($peak['end']) . ' (hora de la plataforma). Tus archivos siguen guardados en este navegador.</p></body></html>';
         exit;
     }
     $v = '20261203-jupyter1';

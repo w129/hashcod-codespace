@@ -106,7 +106,7 @@ function SingleHatchShareDialog({ openId, onClose, onStack }) {
     if (httpStatus === 403) {
       window.dispatchEvent(new CustomEvent('hashcod:pro-required'));
       setStatus('error');
-      setError(data.error || 'Compartir un enlace requiere Hashcod Pro.');
+      setError(data.error || 'Compartir un enlace requiere Premium+.');
       return;
     }
     if (data.code === 'slug_taken') {

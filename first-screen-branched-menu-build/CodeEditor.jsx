@@ -489,7 +489,7 @@ export default function CodeEditor() {
     tokenizingRef.current=true;setTokenizing(true);
     const detail={file:snapshot,tokenize:true,accepted:false,done:()=>{tokenizingRef.current=false;setTokenizing(false);}};
     window.dispatchEvent(new CustomEvent('hashcod:files-upload',{detail}));
-    if(!detail.accepted){detail.done();setToast({text:detail.reason||'Tokenización requiere Files y una cuenta con acceso Pro. Abre la plataforma con tu cuenta.'});return;}
+    if(!detail.accepted){detail.done();setToast({text:detail.reason||'Tokenización requiere Files y una cuenta con acceso Premium+. Abre la plataforma con tu cuenta.'});return;}
     setExpanded(false);
   };
   const qrSnapshot = () => {

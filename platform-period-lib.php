@@ -54,7 +54,7 @@ function platformPaidGuard(): void {
     http_response_code(403);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
-    echo json_encode(['ok' => false, 'code' => platformPeriodActive() ? 'subscription_required' : (platformPeriodExpired() ? 'platform_period_expired' : 'platform_period_required'), 'error' => platformPeriodActive() ? 'Esta función requiere Hashcod Pro. Solicita la activación de tu cuenta al administrador.' : 'Inicia la sesión desde Entrar Gratis. Si ya entraste, recarga la plataforma.']);
+    echo json_encode(['ok' => false, 'code' => platformPeriodActive() ? 'subscription_required' : (platformPeriodExpired() ? 'platform_period_expired' : 'platform_period_required'), 'error' => platformPeriodActive() ? 'Esta función requiere Premium+. Solicita la activación de tu cuenta al administrador.' : 'Inicia la sesión desde Entrar Gratis. Si ya entraste, recarga la plataforma.']);
     exit;
 }
 /**
@@ -73,6 +73,6 @@ function platformPeriodGuard(bool $requirePro = false, bool $peak = true): void 
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     $proRequired = platformPeriodActive() && $requirePro;
-    echo json_encode(['ok' => false, 'code' => $proRequired ? 'subscription_required' : ($expired ? 'platform_period_expired' : 'platform_period_required'), 'error' => $proRequired ? 'Esta función requiere Hashcod Pro. Solicita la activación de tu cuenta al administrador.' : 'Inicia la sesión desde Entrar Gratis. Si ya entraste, recarga la plataforma.']);
+    echo json_encode(['ok' => false, 'code' => $proRequired ? 'subscription_required' : ($expired ? 'platform_period_expired' : 'platform_period_required'), 'error' => $proRequired ? 'Esta función requiere Premium+. Solicita la activación de tu cuenta al administrador.' : 'Inicia la sesión desde Entrar Gratis. Si ya entraste, recarga la plataforma.']);
     exit;
 }

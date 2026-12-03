@@ -10,12 +10,12 @@ import './checkout-faq.css';
 // Questions a buyer asks before paying. Every answer restates what the checkout itself already says.
 const ITEMS = [
   {
-    title: '¿Qué recibo al pagar Hashcod Pro?',
-    content: 'Acceso a la Toolbook, permiso de IA, uso de las herramientas, Hashcod Craft y la primera tokenización. Hashcod Pro funciona solo con RaaS (pago por uso): no hay cuota fija; cada herramienta tiene su precio por uso, de US$0.15 a US$3.00 (Hashcod Craft; PdfCraft US$0.80). Jupyter MFA está en todas las cuentas a US$20 por entrada. Al cerrar el mes pagas solo lo que usaste.',
+    title: '¿Qué recibo al pagar Premium+?',
+    content: 'Acceso a la Toolbook, permiso de IA, uso de las herramientas, Hashcod Craft y la primera tokenización. Premium+ funciona solo con RaaS (pago por uso): no hay cuota fija; cada herramienta tiene su precio por uso, de US$0.15 a US$3.00 (Hashcod Craft; PdfCraft US$0.80). Jupyter MFA está en todas las cuentas a US$20 por entrada. Al cerrar el mes pagas solo lo que usaste.',
   },
   {
     title: '¿Cuánto pago si todavía no uso nada?',
-    content: 'Nada. Activar Hashcod Pro con RaaS cuesta US$0.00: el pedido de WhatsApp solo pide la activación. El total sube a medida que abres herramientas y lo pagas al cerrar el mes. La primera tokenización está incluida, sin cargo aparte.',
+    content: 'Nada. Activar Premium+ con RaaS cuesta US$0.00: el pedido de WhatsApp solo pide la activación. El total sube a medida que abres herramientas y lo pagas al cerrar el mes. La primera tokenización está incluida, sin cargo aparte.',
   },
   {
     title: '¿Cuánto cuesta el certificado PSOT?',
@@ -23,11 +23,11 @@ const ITEMS = [
   },
   {
     title: '¿Cómo funciona el pago?',
-    content: 'Pulsas el botón y se abre WhatsApp con tu pedido ya escrito: tu consumo del mes, herramienta por herramienta. Un asesor de Hashcod te responde con las instrucciones de pago. Al confirmar el pago (o la activación), la administración activa o renueva Hashcod Pro en tu cuenta por 30 días.',
+    content: 'Pulsas el botón y se abre WhatsApp con tu pedido ya escrito: tu consumo del mes, herramienta por herramienta. Un asesor de Hashcod te responde con las instrucciones de pago. Al confirmar el pago (o la activación), la administración activa o renueva Premium+ en tu cuenta por 30 días.',
   },
   {
     title: '¿Es seguro? ¿Piden datos de tarjeta?',
-    content: 'No pedimos datos de tarjeta. Nunca compartas contraseñas por WhatsApp. Hashcod Pro lo activa el administrador directamente en tu cuenta; nadie te pedirá un código por otra vía.',
+    content: 'No pedimos datos de tarjeta. Nunca compartas contraseñas por WhatsApp. Premium+ lo activa el administrador directamente en tu cuenta; nadie te pedirá un código por otra vía.',
   },
   {
     title: '¿Para qué piden mi cédula?',
@@ -47,7 +47,7 @@ const ITEMS = [
   },
   {
     title: '¿Puedo entrar sin pagar?',
-    content: 'Sí, con "Entrar Gratis" puedes explorar la presentación y el plan RaaS. Toolbook, herramientas, nube y PSOT requieren Hashcod Pro activo en tu cuenta.',
+    content: 'Sí, con "Entrar Gratis" puedes explorar la presentación y el plan RaaS. Toolbook, herramientas, nube y PSOT requieren Premium+ activo en tu cuenta.',
   },
 ];
 

@@ -135,7 +135,7 @@ export function registerWorkspaceTokenization(app: JupyterFrontEnd): void {
       });
       const plan = await planResponse.json().catch(() => null);
       if (!planResponse.ok || plan?.subscription?.tier !== 'pro') {
-        throw new Error(plan?.error || 'Las solicitudes de tokenización requieren Hashcod Pro.');
+        throw new Error(plan?.error || 'Las solicitudes de tokenización requieren Premium+.');
       }
       if (!pending) {
         const blob = await archive(contents, files);

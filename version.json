@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.29.0",
+  "version": "200.30.0",
   "channel": "stable",
-  "publishedAt": "2026-12-03T01:12:19Z",
+  "publishedAt": "2026-12-03T02:59:04Z",
   "history": [
+    {
+      "version": "200.30.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-03T02:59:04Z",
+      "title": "Premium+ y gasto RaaS por cuenta",
+      "changes": [
+        "La etiqueta junto a «Inicio» ahora dice Premium+, en negro con letras blancas y el + un poco más grande",
+        "En toda la plataforma el plan de pago se llama Premium+ (antes Hashcod Pro), con el modelo RaaS",
+        "Admin: nueva vista Negocio › Gasto RaaS con lo que gastó cada cuenta, todos los meses desde su primer cobro, por herramienta, con CSV"
+      ]
+    },
     {
       "version": "200.29.0",
       "channel": "stable",

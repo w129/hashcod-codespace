@@ -23,7 +23,7 @@ export default function PromoBanner({ promo }) {
   const remaining = Math.round(left / total * 100);
   if (left <= 0) return null;
   return <motion.div data-arc="" className="hco-bf" role="note"
-    aria-label={`${promo.label}: ${promo.rate * 100}% de descuento en Hashcod Pro hasta el ${promo.until}`}
+    aria-label={`${promo.label}: ${promo.rate * 100}% de descuento en Premium+ hasta el ${promo.until}`}
     initial={reduce ? false : { opacity: 0, y: 8, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
     transition={{ type: 'spring', stiffness: 260, damping: 24 }}>
     {!reduce && <span className="hco-bf-shine" aria-hidden="true" />}
@@ -34,7 +34,7 @@ export default function PromoBanner({ promo }) {
     <div className="hco-bf-main">
       <motion.strong className="hco-bf-rate" initial={reduce ? false : { scale: .6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 320, damping: 18, delay: .08 }}>−{promo.rate * 100}%</motion.strong>
-      <div className="hco-bf-copy"><strong>en Hashcod Pro</strong><span>RaaS · se aplica solo</span></div>
+      <div className="hco-bf-copy"><strong>en Premium+</strong><span>RaaS · se aplica solo</span></div>
     </div>
     <div className="hco-bf-clock" aria-label="Tiempo restante">
       {parts(left).map(([unit, value]) => <span key={unit} className="hco-bf-unit">

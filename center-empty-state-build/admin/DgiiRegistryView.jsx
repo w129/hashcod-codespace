@@ -97,7 +97,7 @@ export default function DgiiRegistryView() {
     <header className="hadm-card hdgii-head">
       <div className="hdgii-head-icon"><ShieldCheck size={22} aria-hidden="true"/></div>
       <div><span className="hdgii-eyebrow">HASHCOD / ADMIN · NEGOCIO</span><h1>Listado DGII</h1>
-        <p className="hadm-note">Con el listado oficial de contribuyentes cargado, la verificación de cédula del pago Pro responde aquí mismo, sin enviar la cédula a terceros.</p></div>
+        <p className="hadm-note">Con el listado oficial de contribuyentes cargado, la verificación de cédula del pago Premium+ responde aquí mismo, sin enviar la cédula a terceros.</p></div>
     </header>
 
     {loadError && <p className="hdgii-msg" data-tone="bad" role="alert"><AlertCircle size={16}/>{loadError}</p>}

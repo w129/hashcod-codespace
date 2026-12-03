@@ -72,7 +72,7 @@ function drawdbServe(string $uri): bool {
     if ($uri !== rtrim(DRAWDB_PREFIX, '/') && strpos($uri, DRAWDB_PREFIX) !== 0) return false;
     if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) { http_response_code(405); header('Allow: GET, HEAD'); return true; }
     require_once __DIR__ . '/platform-period-lib.php';
-    platformPeriodGuard(false);                                                 // any active platform period (free or Pro): drawDB is AGPL-3.0 software, not a paid benefit
+    platformPeriodGuard(false);                                                 // any active platform period (free or Premium+): drawDB is AGPL-3.0 software, not a paid benefit
     if ($uri === rtrim(DRAWDB_PREFIX, '/')) { header('Location: ' . DRAWDB_PREFIX . 'editor', true, 302); return true; }
     $rel = substr($uri, strlen(DRAWDB_PREFIX));
     if ($rel === 'source.tar.gz') {

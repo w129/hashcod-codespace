@@ -86,8 +86,8 @@
   color: var(--bm-ink);
 }
 
-/* Prueba / Suscripción, next to "Inicio" — ported from the Tailwind badge reference
-   (indigo-100/800/200 for the informational trial state, green-100/800/200 for an active paid one). */
+/* Prueba / Premium+, next to "Inicio" — ported from the Tailwind badge reference (indigo-100/800/200 for the
+   informational trial state). Premium+ (owner, 2026-12-03): black with white text, its «+» a little bigger. */
 .bm-badge {
   display: inline-flex;
   align-items: center;
@@ -107,10 +107,20 @@
   border: 1px solid #c7d2fe;
 }
 
-.bm-badge--subscription {
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+.bm-badge--premium {
+  gap: 1px;
+  background: #0a0a0a;
+  color: #fff;
+  border: 1px solid #0a0a0a;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.bm-badge--premium b {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  transform: translateY(-.5px);
 }
 
 .bm-badge--guest {

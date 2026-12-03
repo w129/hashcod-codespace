@@ -101,7 +101,7 @@ function maskEmail(email) {
   const [user, domain] = email.split('@');
   return domain ? `${user.slice(0, 1)}${'•'.repeat(Math.max(2, Math.min(6, user.length - 1)))}@${domain}` : '';
 }
-const PLAN = { pro: ['Hashcod Pro', 'subscription'], trial: ['Mes de prueba', 'trial'], guest: ['Invitado', 'guest'], free: ['Gratis', 'free'] };
+const PLAN = { pro: ['Premium+', 'subscription'], trial: ['Mes de prueba', 'trial'], guest: ['Invitado', 'guest'], free: ['Gratis', 'free'] };
 
 function Notice({ children }) { return <p className="ic-notice" role="status">{children}</p>; }
 function ActionButton({ onAction, children, primary = false, label }) {
@@ -118,8 +118,8 @@ function StartSection({ account, files, onClose }) {
   const plan = account.plan && account.plan !== 'free';
   return <Stepper>
     <StepperItem status="completed" title="Entra y acepta los términos" description="Ya estás dentro de Hashcod Codespace. La plataforma no funciona con VPN, proxy ni Tor." />
-    <StepperItem status={plan ? 'completed' : 'active'} title="Activa tu plan" description={plan ? `Tienes ${PLAN[account.plan][0]}.` : 'Hashcod Pro desbloquea Hashcod Cloud, los proyectos alojados, más servidores y más.'}>
-      {!plan && <ActionButton onAction={go(() => clickTarget(byText('Ver planes de Hashcod Pro')))}>Ver planes</ActionButton>}
+    <StepperItem status={plan ? 'completed' : 'active'} title="Activa tu plan" description={plan ? `Tienes ${PLAN[account.plan][0]}.` : 'Premium+ desbloquea Hashcod Cloud, los proyectos alojados, más servidores y más.'}>
+      {!plan && <ActionButton onAction={go(() => clickTarget(byText('Ver planes de Premium+')))}>Ver planes</ActionButton>}
     </StepperItem>
     <StepperItem status={files?.count ? 'completed' : plan ? 'active' : 'default'} title="Sube tu primer archivo" description={files?.count ? `Tienes ${files.count} ${files.count === 1 ? 'archivo' : 'archivos'} en Files.` : 'Arrástralo al almacén Files: cada archivo queda protegido con su propio código de acceso.'}>
       {!files?.count && <ActionButton onAction={go(() => clickTarget('#d5FileVaultTrigger'))}>Abrir Files</ActionButton>}
@@ -141,7 +141,7 @@ function AccountSection({ account }) {
     ['Sesión', account.signedIn ? 'Iniciada' : 'Sin iniciar'],
     ...(account.email ? [['Correo', maskEmail(account.email)]] : []),
     ['Plan', <span className={`bm-badge bm-badge--${planVariant}`}>{planLabel}</span>],
-    ...(account.proUntil ? [['Pro vence', `${date(account.proUntil)} · quedan ${daysLeft(account.proUntil)} días`]] : []),
+    ...(account.proUntil ? [['Premium+ vence', `${date(account.proUntil)} · quedan ${daysLeft(account.proUntil)} días`]] : []),
     ...(account.guestUntil ? [['Invitación vence', `${date(account.guestUntil)} · quedan ${daysLeft(account.guestUntil)} días`]] : []),
     ...(account.plan === 'trial' ? [['Prueba', 'Activa: el Toolbook está abierto durante tu mes gratis.']] : []),
     ['Complementos', account.addons.length ? account.addons.join(', ') : 'Ninguno asignado'],
@@ -153,7 +153,7 @@ function AccountSection({ account }) {
       <ul className="ic-list">{account.raas.items.map(item => <li key={item.key}><span>{item.label}</span><span>{item.count} × US${Number(item.price ?? account.raas.rate ?? 0).toFixed(2)}</span></li>)}</ul>
       <p className="ic-total"><span>Total del mes</span><strong>US${account.raas.totalUsd.toFixed(2)}</strong></p>
     </div>}
-    {account.plan === 'pro' && <p className="ic-muted">Como cuenta Pro puedes invitar a un amigo 5 días con el botón «Invitar» debajo del calendario.</p>}
+    {account.plan === 'pro' && <p className="ic-muted">Como cuenta Premium+ puedes invitar a un amigo 5 días con el botón «Invitar» debajo del calendario.</p>}
   </>;
 }
 
@@ -253,7 +253,7 @@ function FilesSection({ files, onClose }) {
     <ul className="ic-bullets">
       <li><b>Files</b>: tus archivos de trabajo. Cada uno se abre, se descarga o se borra con su propio código de acceso.</li>
       <li><b>Hashcod Command</b>: cada archivo crea su ficha con <code>hashcod ver "archivo"</code> para leerlo como texto sin descargarlo, con su revisión de seguridad.</li>
-      <li><b>Hashcod Cloud</b>: lo que subes ahí no se borra nunca (hasta 500 MB por archivo, con Pro).</li>
+      <li><b>Hashcod Cloud</b>: lo que subes ahí no se borra nunca (hasta 500 MB por archivo, con Premium+).</li>
       <li><b>Enviar archivos</b>: de un dispositivo a otro con un código como K7Q-4MP; los paquetes duran 24 horas.</li>
     </ul>
     <div className="ic-actions">
@@ -311,8 +311,8 @@ function SecuritySection() {
 const FAQ = [
   ['¿Cómo subo un archivo?', 'Abre Files y arrástralo. La primera vez eliges su código de acceso: lo necesitarás para abrirlo, descargarlo o borrarlo.'],
   ['¿Cómo leo un archivo sin descargarlo?', 'En Hashcod Command, cada archivo tiene su ficha. Pulsa «Ver en la consola» o escribe hashcod ver "nombre del archivo".'],
-  ['¿Qué incluye Hashcod Pro?', 'Hashcod Cloud (archivos permanentes de hasta 500 MB cada uno), los proyectos alojados, más servidores e invitar a un amigo 5 días, entre otras cosas.'],
-  ['¿Cómo invito a alguien?', 'Con una cuenta Pro, pulsa «Invitar (5 días)» debajo del calendario: se copia un enlace de un solo uso.'],
+  ['¿Qué incluye Premium+?', 'Hashcod Cloud (archivos permanentes de hasta 500 MB cada uno), los proyectos alojados, más servidores e invitar a un amigo 5 días, entre otras cosas.'],
+  ['¿Cómo invito a alguien?', 'Con una cuenta Premium+, pulsa «Invitar (5 días)» debajo del calendario: se copia un enlace de un solo uso.'],
   ['¿Qué es el consumo RaaS?', 'El uso de las herramientas del Toolbook se cuenta cada mes. El total acumulado aparece en Mi cuenta y debajo del gráfico de actividad.'],
   ['¿Cómo verifico una constancia?', 'Cualquiera puede comprobarla en /verify/HC-…: estado, firma, sello de tiempo y si el archivo coincide.'],
   ['¿Por qué no puedo entrar con VPN?', 'Por seguridad, la plataforma no funciona con VPN, proxy ni Tor. Desactívalos y vuelve a cargar la página.'],

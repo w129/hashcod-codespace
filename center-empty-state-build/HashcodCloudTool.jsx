@@ -61,7 +61,7 @@ export default function HashcodCloudTool({ onClose }) {
       const response = await fetch('/api/hashcod-cloud', { method: 'POST', credentials: 'same-origin', body, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
       const data = await response.json();
       if (!response.ok || !data?.ok) {
-        if (response.status === 403) { window.dispatchEvent(new CustomEvent('hashcod:pro-required')); setError('Guardar archivos requiere Hashcod Pro.'); }
+        if (response.status === 403) { window.dispatchEvent(new CustomEvent('hashcod:pro-required')); setError('Guardar archivos requiere Premium+.'); }
         else setError(data?.error || 'No se pudo subir el archivo.');
         return;
       }
@@ -87,7 +87,7 @@ export default function HashcodCloudTool({ onClose }) {
           <button type="button" className="hcloud-close" aria-label="Cerrar" onClick={onClose}>×</button>
         </header>
 
-        <p className="hcloud-pitch">Sube cualquier tipo de archivo y se guarda en la plataforma para siempre: nunca se borra. Abrir y explorar Hashcod Cloud es gratis para todos; lo único que requiere Hashcod Pro es guardar archivos nuevos.</p>
+        <p className="hcloud-pitch">Sube cualquier tipo de archivo y se guarda en la plataforma para siempre: nunca se borra. Abrir y explorar Hashcod Cloud es gratis para todos; lo único que requiere Premium+ es guardar archivos nuevos.</p>
 
         {status && !status.configured && (
           <p className="hcloud-note" role="alert">El administrador todavía no configuró el almacenamiento de Hashcod Cloud.</p>
@@ -98,7 +98,7 @@ export default function HashcodCloudTool({ onClose }) {
           <button type="button" className="hcloud-upload-btn" disabled={uploading || (status && !status.configured)} onClick={() => inputRef.current?.click()}>
             {uploading ? 'Subiendo…' : 'Subir archivo'}
           </button>
-          <span className="hcloud-upload-hint">{status && !status.canUpload ? 'Requiere Hashcod Pro' : 'O arrástralo aquí · hasta 500 MB'}</span>
+          <span className="hcloud-upload-hint">{status && !status.canUpload ? 'Requiere Premium+' : 'O arrástralo aquí · hasta 500 MB'}</span>
         </div>
 
         {error && <p className="hcloud-error" role="alert">{error}</p>}

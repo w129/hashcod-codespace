@@ -108,7 +108,7 @@ export function XuDniPanel({ dni, privateFile, onContinue }) {
     <div className="hau-row">
       <button type="button" className="hau-ghost" onClick={download}>{downloaded ? 'Descargar xu.dni otra vez' : 'Descargar xu.dni'}</button>
     </div>
-    <p className="hau-keydrop-hint">Tu cuenta empieza gratis, en prueba. El plan Pro lo asigna el administrador.</p>
+    <p className="hau-keydrop-hint">Tu cuenta empieza gratis, en prueba. El plan Premium+ lo asigna el administrador.</p>
     <label className="hau-check"><input type="checkbox" checked={saved} onChange={e => setSaved(e.target.checked)} /> Ya guardé mi xu.dni</label>
     <button className="hau-submit" type="button" disabled={!saved} onClick={onContinue}>Entrar a Hashcod</button>
   </div>;

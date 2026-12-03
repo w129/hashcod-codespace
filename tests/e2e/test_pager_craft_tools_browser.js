@@ -149,7 +149,7 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
     const F = await open(FREE_C);
     await F.pager.getByRole('button', { name: 'Página 2', exact: true }).click();
     await F.page.locator('#d5CraftPagerTrigger').click();
-    assert.equal(await F.page.locator('#d5WordcraftTool [role="alert"]').textContent({ timeout: 15000 }), 'Hashcod Craft viene con Hashcod Pro. Activa Pro en tu cuenta para usarlo.');
+    assert.equal(await F.page.locator('#d5WordcraftTool [role="alert"]').textContent({ timeout: 15000 }), 'Hashcod Craft viene con Premium+. Activa Premium+ en tu cuenta para usarlo.');
     assert.equal(await F.page.locator('#d5WordcraftTool iframe').count(), 0);
     if (shots) await F.page.screenshot({ path: path.join(shots, 'craft-sin-pro.png') });
     await F.page.waitForTimeout(1500);

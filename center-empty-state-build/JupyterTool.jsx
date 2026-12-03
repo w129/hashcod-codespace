@@ -34,7 +34,7 @@ export default function JupyterTool({ onClose }) {
     {state !== 'ready' && <div className="hjup-note" role={state === 'loading' ? 'status' : 'alert'}>
       <JupyterIcon size={44} />
       <h2>{state === 'loading' ? 'Abriendo Jupyter MFA…' : state === 'signin' ? 'Inicia sesión para usar Jupyter MFA' : 'Jupyter MFA no está disponible'}</h2>
-      <p>{state === 'loading' ? 'Cargando JupyterLab.' : state === 'signin' ? 'Jupyter MFA funciona con cualquier acceso activo a la plataforma, gratis o Pro.' : 'Este servidor no tiene Jupyter compilado. Revisa el despliegue.'}</p>
+      <p>{state === 'loading' ? 'Cargando JupyterLab.' : state === 'signin' ? 'Jupyter MFA funciona con cualquier acceso activo a la plataforma, gratis o Premium+.' : 'Este servidor no tiene Jupyter compilado. Revisa el despliegue.'}</p>
     </div>}
   </div>, document.body);
 }

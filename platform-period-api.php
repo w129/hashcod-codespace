@@ -17,7 +17,7 @@ $body = $method === 'POST' ? hcsBody() : [];
 $freeEntry = $method === 'POST' && ($body['entry'] ?? null) === 'free';
 if ($method === 'POST' && !hashcodAuthOk()) hcsJson(['ok' => false, 'code' => 'auth_required', 'error' => 'Inicia sesión para entrar.'], 401);
 if ($method === 'POST' && ($body['entry'] ?? null) === 'pro') {
-    hcsJson(['ok' => false, 'error' => 'Hashcod Pro se activa desde el panel de administración.'], 410);
+    hcsJson(['ok' => false, 'error' => 'Premium+ se activa desde el panel de administración.'], 410);
 }
 // Identity is always taken from the signed HttpOnly cookie, never the body.
 $forward = ['token' => is_array($stored) ? (string)($stored['token'] ?? '') : ''];

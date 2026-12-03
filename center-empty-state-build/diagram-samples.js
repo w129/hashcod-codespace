@@ -38,7 +38,7 @@ export const SAMPLES = {
       { from: 'api', to: 'db', label: 'Guardar' }, { from: 'api', to: 'api', label: 'Firmar' }, { from: 'api', to: 'c', label: 'Token', kind: 'return', style: 'accent' },
     ] },
   timeline: { kind: 'timeline', title: 'Hitos del producto', eyebrow: 'Línea de tiempo · Diagram Design', desc: 'Línea de tiempo con cinco hitos del producto de 2024 a 2026.',
-    events: [{ date: '2024 T1', title: 'Prototipo', note: 'Primer demo' }, { date: '2024 T3', title: 'Beta cerrada', note: '50 usuarios' }, { date: '2025 T1', title: 'Lanzamiento', note: 'v1.0', focal: true }, { date: '2025 T4', title: 'Escritorio', note: 'Windows' }, { date: '2026 T2', title: 'Cuentas Pro', note: 'Facturación' }] },
+    events: [{ date: '2024 T1', title: 'Prototipo', note: 'Primer demo' }, { date: '2024 T3', title: 'Beta cerrada', note: '50 usuarios' }, { date: '2025 T1', title: 'Lanzamiento', note: 'v1.0', focal: true }, { date: '2025 T4', title: 'Escritorio', note: 'Windows' }, { date: '2026 T2', title: 'Cuentas Premium+', note: 'Facturación' }] },
   bar: { kind: 'bar', title: 'Usuarios activos por canal', eyebrow: 'Barras · Diagram Design', desc: 'Barras que comparan usuarios activos por canal; la web lidera.', unit: '', yTitle: 'Usuarios (miles)',
     bars: [{ label: 'Web', value: 48, focal: true }, { label: 'Escritorio', value: 27 }, { label: 'Móvil', value: 19 }, { label: 'API', value: 11 }] },
   quadrant: { kind: 'quadrant', title: 'Priorizar el backlog', eyebrow: 'Cuadrante · Diagram Design', desc: 'Cuadrante de impacto contra esfuerzo para priorizar tareas.',

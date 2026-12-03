@@ -68,7 +68,7 @@ function ProTab() {
     setBusy(true); setError(''); setNotice('');
     try {
       const data = await post('/api/admin/pro-grant', { id: picked.id, email: picked.email, plan, ...(plan === 'custom' ? { days: customDays } : {}) });
-      setNotice(`Pro asignado a ${picked.email} hasta el ${dateText(data.pro.until)}.`);
+      setNotice(`Premium+ asignado a ${picked.email} hasta el ${dateText(data.pro.until)}.`);
       setPicked(null); setQuery('');
       await load();
     } catch (e) { setError(e.message); }
@@ -78,7 +78,7 @@ function ProTab() {
     setBusy(true); setError(''); setNotice('');
     try {
       await post('/api/admin/pro-revoke', { id: account.id, email: account.email });
-      setNotice(`Pro quitado a ${account.email}.`); setRevoking('');
+      setNotice(`Premium+ quitado a ${account.email}.`); setRevoking('');
       await load();
     } catch (e) { setError(e.message); }
     setBusy(false);
@@ -86,30 +86,30 @@ function ProTab() {
 
   return <div className="hadm-sub-stack">
     <section className="hadm-card hadm-sub-card" aria-labelledby={`${id}-a`}>
-      <h2 id={`${id}-a`}>Asignar Pro a una cuenta</h2>
-      <p className="hadm-note">Busca la cuenta por correo y elige el plan. Si ya tiene Pro, el tiempo nuevo se suma al que le queda. Se aplica en todos sus dispositivos.</p>
+      <h2 id={`${id}-a`}>Asignar Premium+ a una cuenta</h2>
+      <p className="hadm-note">Busca la cuenta por correo y elige el plan. Si ya tiene Premium+, el tiempo nuevo se suma al que le queda. Se aplica en todos sus dispositivos.</p>
       <form className="hadm-form" onSubmit={grant}>
         <label className="hadm-field"><span>Cuenta</span>
           <input type="search" autoComplete="off" placeholder="Escribe al menos 2 letras del correo" value={picked ? picked.email : query} readOnly={!!picked} onChange={e => setQuery(e.target.value)} aria-describedby={`${id}-h`} />
         </label>
         <p id={`${id}-h`} className="hadm-note">{state.status === 'loading' ? 'Leyendo las cuentas…' : picked ? 'Cuenta elegida.' : `${accounts.length.toLocaleString('es')} cuentas disponibles.`} {picked && <button type="button" className="hadm-link" onClick={() => setPicked(null)}>Cambiar</button>}</p>
         {!picked && matches.length > 0 && <ul className="hadm-pick" aria-label="Cuentas encontradas">{matches.map(a => <li key={a.id}><button type="button" onClick={() => { setPicked(a); setNotice(''); }}>
-          <span>{a.email}</span>{a.pro && <span className="hadm-tag hadm-tag--dark">Pro hasta {dateText(a.pro.until)}</span>}</button></li>)}</ul>}
+          <span>{a.email}</span>{a.pro && <span className="hadm-tag hadm-tag--dark">Premium+ hasta {dateText(a.pro.until)}</span>}</button></li>)}</ul>}
         <fieldset className="hadm-plans"><legend>Plan</legend>
           {/* RaaS es el único plan (2026-12-02): «monthly» son los 30 días de acceso que renueva cada pago mensual de lo usado. */}
           {[['monthly', 'RaaS', '30 días · pago por uso'], ['custom', 'A medida', 'Cortesía o prueba']].map(([value, label, hint]) =>
             <label key={value} className="hadm-plan" data-on={plan === value}><input type="radio" name={`${id}-plan`} checked={plan === value} onChange={() => setPlan(value)} /><b>{label}</b><small>{hint}</small></label>)}
         </fieldset>
         {plan === 'custom' && <label className="hadm-field"><span>Días (1 a 3650)</span><input type="number" min="1" max="3650" step="1" inputMode="numeric" value={days} onChange={e => setDays(e.target.value)} /></label>}
-        <div className="hadm-row"><button type="submit" className="hadm-btn hadm-btn--danger" disabled={!valid || busy}>{busy ? 'Guardando…' : 'Asignar Pro'}</button></div>
+        <div className="hadm-row"><button type="submit" className="hadm-btn hadm-btn--danger" disabled={!valid || busy}>{busy ? 'Guardando…' : 'Asignar Premium+'}</button></div>
       </form>
       {notice && <p className="hadm-notice hadm-inline" role="status">{notice}</p>}
       {error && <p className="hadm-error-text" role="alert">{error}</p>}
       {state.status === 'error' && <p className="hadm-error-text" role="alert">{state.error} <button type="button" className="hadm-link" onClick={load}>Reintentar</button></p>}
     </section>
     <section className="hadm-card hadm-sub-card" aria-labelledby={`${id}-b`}>
-      <h2 id={`${id}-b`}>Cuentas con Pro</h2>
-      <p className="hadm-note">{proAccounts.length ? `${proAccounts.length} con Pro asignado por el administrador · las que vencen antes, primero.` : 'Ninguna cuenta tiene Pro asignado por el administrador.'}</p>
+      <h2 id={`${id}-b`}>Cuentas con Premium+</h2>
+      <p className="hadm-note">{proAccounts.length ? `${proAccounts.length} con Premium+ asignado por el administrador · las que vencen antes, primero.` : 'Ninguna cuenta tiene Premium+ asignado por el administrador.'}</p>
       <Highlight hover mode="parent" controlledItems className="hadm-menu-hl" containerClassName="hadm-acct-list">
         {proAccounts.map((a, i) => <HighlightItem key={a.id} value={a.id}>
           <motion.div className="hadm-acct hadm-acct--flush" data-testid="pro-row" initial={reduce || i > 12 ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : Math.min(i, 12) * 0.025, duration: 0.2 }}>
@@ -119,7 +119,7 @@ function ProTab() {
             <span className="hadm-acct-actions">
               {revoking === a.id
                 ? <><button type="button" className="hadm-btn hadm-btn--danger" disabled={busy} onClick={() => revoke(a)}>Confirmar</button><button type="button" className="hadm-btn" disabled={busy} onClick={() => setRevoking('')}>Cancelar</button></>
-                : <button type="button" className="hadm-btn" aria-label={`Quitar Pro a ${a.email}`} onClick={() => { setRevoking(a.id); setNotice(''); }}>Quitar Pro</button>}
+                : <button type="button" className="hadm-btn" aria-label={`Quitar Premium+ a ${a.email}`} onClick={() => { setRevoking(a.id); setNotice(''); }}>Quitar Premium+</button>}
             </span>
           </motion.div>
         </HighlightItem>)}
@@ -132,7 +132,7 @@ function ProTab() {
 const ADDON_ICON = { psot: PsotIcon, jupyter: () => <JupyterIcon size={20} />, craft: WordcraftIcon };
 const ADDON_DAYS = { psot: 30, jupyter: 365, craft: 365 };
 const ADDON_SPAN = { psot: '30 días · se renueva cada mes', jupyter: '365 días', craft: '365 días' };
-const ADDON_PRICE = { psot: 'US$67 por certificado emitido · RaaS', craft: 'Con Pro sin asignar · US$3.00 por uso · RaaS' };
+const ADDON_PRICE = { psot: 'US$67 por certificado emitido · RaaS', craft: 'Con Premium+ sin asignar · US$3.00 por uso · RaaS' };
 const ADDONS = [...SEPARATE_EXTRAS.filter(x => x.key === 'psot'), { key: 'craft', label: 'Hashcod Craft' }]
   .map(x => ({ ...x, price: ADDON_PRICE[x.key], Icon: ADDON_ICON[x.key], days: ADDON_DAYS[x.key], span: ADDON_SPAN[x.key] }));
 const addonLabel = key => [...ADDONS, ...SEPARATE_EXTRAS].find(a => a.key === key)?.label || key;   // Jupyter: old assignments still listed
@@ -281,7 +281,7 @@ function RequestsTab({ authorized, setAuthorized }) {
   </section>;
 }
 
-const TABS = [['pro', 'Pro por cuenta'], ['aparte', 'Herramientas aparte'], ['solicitudes', 'Solicitudes']];
+const TABS = [['pro', 'Premium+ por cuenta'], ['aparte', 'Herramientas aparte'], ['solicitudes', 'Solicitudes']];
 
 export default function SubscriptionsView() {
   const reduce = useReducedMotion();

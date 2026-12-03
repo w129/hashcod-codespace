@@ -12,8 +12,8 @@ import InternetSpeed from './InternetSpeed';
 import PeakHoursCard from './PeakHoursCard';
 import AiChat from './ai-chat/AiChat';
 
-// Next to "Inicio": "Prueba" while the free trial month is active, "Suscripción" once Hashcod Pro is
-// paid, nothing otherwise (free mode with neither). Reads the same /api/platform-period the checkout
+// Next to "Inicio": "Prueba" while the free trial month is active, "Premium+" once the account is active
+// with RaaS (the paid tier, called «Pro» in the code; renamed by the owner 2026-12-03), nothing otherwise. Reads the same /api/platform-period the checkout
 // itself polls, independently — this is a different bundle, not shared state.
 function SubscriptionBadge() {
   const [status, setStatus] = React.useState(null);
@@ -25,9 +25,8 @@ function SubscriptionBadge() {
     return () => { live = false; clearInterval(poll); };
   }, []);
   if (!status || (!status.pro && !status.trial && !status.guest)) return null;
-  const variant = status.pro ? 'subscription' : status.guest ? 'guest' : 'trial';
-  const text = status.pro ? 'Suscripción' : status.guest ? 'Invitado' : 'Prueba';
-  return <span className={`bm-badge bm-badge--${variant}`}>{text}</span>;
+  if (status.pro) return <span className="bm-badge bm-badge--premium" aria-label="Premium+">Premium<b aria-hidden="true">+</b></span>;
+  return <span className={`bm-badge bm-badge--${status.guest ? 'guest' : 'trial'}`}>{status.guest ? 'Invitado' : 'Prueba'}</span>;
 }
 
 const items = [

@@ -74,11 +74,11 @@
     document.body.dataset.state = valid ? 'valid' : 'trial';
     body.appendChild(icon(valid ? 'verified' : 'cancel', 'aqv-icon--xl ' + (valid ? 'aqv-tone-ok' : 'aqv-tone-warn')));
     body.appendChild(el('h1', 'aqv-title aqv-title--result', valid ? 'Usuario válido' : d.type === 'guest' ? 'Cuenta de invitado' : 'Cuenta de prueba'));
-    body.appendChild(el('p', 'aqv-text', valid ? 'Cuenta registrada en Hashcod Codespace. No es una cuenta de prueba.' : 'La cuenta existe, pero no tiene Hashcod Pro: no se valida como usuario completo.'));
+    body.appendChild(el('p', 'aqv-text', valid ? 'Cuenta registrada en Hashcod Codespace. No es una cuenta de prueba.' : 'La cuenta existe, pero no tiene Premium+: no se valida como usuario completo.'));
     var dl = el('dl', 'aqv-facts');
     function row(iconName, key, value) { var div = el('div'); var dt = el('dt'); dt.appendChild(icon(iconName)); dt.appendChild(document.createTextNode(key)); div.appendChild(dt); div.appendChild(el('dd', null, value)); dl.appendChild(div); }
     row('id', 'DNI comprobado', (d.dni || '—') + ' · xu.dni');
-    row('shield', 'Plan', valid ? 'Hashcod Pro hasta el ' + fmtDate(d.proUntil) : d.type === 'guest' ? 'Invitado (5 días)' : 'Sin Hashcod Pro');
+    row('shield', 'Plan', valid ? 'Premium+ hasta el ' + fmtDate(d.proUntil) : d.type === 'guest' ? 'Invitado (5 días)' : 'Sin Premium+');
     row('qr', 'Código del QR', d.code);
     row('timer', 'Validado', fmtTime(d.checkedAt));
     body.appendChild(dl);

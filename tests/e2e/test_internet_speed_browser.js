@@ -62,6 +62,11 @@ const shots = process.env.SPEED_SHOTS;
     assert.match(shown, /Mbps|Gbps/);
     const [badgeBox, pillBox] = [await page.locator('.bm-badge').first().boundingBox(), await pill.boundingBox()];
     assert.ok(pillBox.x > badgeBox.x + badgeBox.width, 'a la derecha de la insignia');
+    // la insignia de una cuenta activa con RaaS (2026-12-03): «Premium+» negra con letras blancas y el «+» un poco más grande
+    const badge = await page.locator('.bm-badge').first().evaluate(el => ({ text: el.textContent, bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el).color, size: parseFloat(getComputedStyle(el).fontSize), plus: parseFloat(getComputedStyle(el.querySelector('b')).fontSize) }));
+    assert.equal(badge.text, 'Premium+'); assert.deepEqual([badge.bg, badge.fg], ['rgb(10, 10, 10)', 'rgb(255, 255, 255)']);
+    assert.ok(badge.plus > badge.size, 'el «+» destaca: ' + JSON.stringify(badge));
+    if (shots) await page.locator('.bm-badge').first().screenshot({ path: path.join(shots, 'insignia-premium.png') });
     assert.ok(Math.abs((pillBox.y + pillBox.height / 2) - (badgeBox.y + badgeBox.height / 2)) < 8, 'en la misma fila que «Inicio»');
     assert.ok(await page.locator('.v-speed-chart path').count() >= 2, 'gráfica con área y línea de la velocidad instantánea');
     const stage = await page.locator('#d5FirstBranchedMenuStage').boundingBox();

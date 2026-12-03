@@ -95,7 +95,7 @@ const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:
     assert.equal((await web('POST', { action: 'token.revoke', id: created.id }, A)).data.ok, true);
     run = await npx('whoami'); assert.equal(run.status, 3); assert.match(run.stderr, /Token no válido o revocado/);
 
-    // 5) La página: el componente entre Files y «Ver planes de Hashcod Pro»; crea un token y muestra el comando una vez.
+    // 5) La página: el componente entre Files y «Ver planes de Premium+»; crea un token y muestra el comando una vez.
     browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
     const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1360, height: 900 } });
     const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
@@ -106,9 +106,9 @@ const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:
     await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) } }));
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
     const badge = page.getByRole('button', { name: /hashcod-files/ }); await badge.waitFor({ timeout: 30000 });
-    const order = await page.evaluate(() => { const t = document.querySelector('.hft'), p = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Ver planes de Hashcod Pro')); return t && p ? t.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING : 0; });
-    assert(order, 'el componente va antes de «Ver planes de Hashcod Pro»');
-    const gaps = await page.evaluate(() => { const files = document.querySelector('#d5FilesExplorer').getBoundingClientRect(), hft = document.querySelector('.hft').getBoundingClientRect(), plans = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Ver planes de Hashcod Pro')).getBoundingClientRect(); return { files: Math.round(hft.top - files.bottom), plans: Math.round(plans.top - hft.bottom) }; });
+    const order = await page.evaluate(() => { const t = document.querySelector('.hft'), p = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Ver planes de Premium+')); return t && p ? t.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING : 0; });
+    assert(order, 'el componente va antes de «Ver planes de Premium+»');
+    const gaps = await page.evaluate(() => { const files = document.querySelector('#d5FilesExplorer').getBoundingClientRect(), hft = document.querySelector('.hft').getBoundingClientRect(), plans = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Ver planes de Premium+')).getBoundingClientRect(); return { files: Math.round(hft.top - files.bottom), plans: Math.round(plans.top - hft.bottom) }; });
     assert(gaps.files >= 28, 'separado de Files: ' + gaps.files); assert(gaps.plans >= 20, 'separado del botón de planes: ' + gaps.plans);
     await badge.click();
     await page.getByRole('button', { name: 'Crear token' }).click();

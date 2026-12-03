@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.33.0",
+  "version": "200.33.1",
   "channel": "stable",
-  "publishedAt": "2026-12-03T18:18:12Z",
+  "publishedAt": "2026-12-03T19:03:10Z",
   "history": [
+    {
+      "version": "200.33.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-03T19:03:10Z",
+      "title": "Gitbook",
+      "changes": [
+        "La Toolbook ahora se llama Gitbook",
+        "Al ampliar el lienzo, Cerrar sesión, la barra de políticas y Control IA quedan detrás de la ventana",
+        "Al soltar una tarjeta arrastrada ya no vuelve a su sitio anterior",
+        "El recorrido del manual vuelve a mostrar Enviar archivos y Mis servidores (dentro de Herramientas)"
+      ]
+    },
     {
       "version": "200.33.0",
       "channel": "stable",

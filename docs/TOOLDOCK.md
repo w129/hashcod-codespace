@@ -1,6 +1,6 @@
 # Tooldock de la Toolbook
 
-La Toolbook de la pantalla principal es una **tooldock**: un lienzo de puntos donde viven, como tarjetas, los repositorios
+El **Gitbook** (antes «Toolbook») de la pantalla principal es una **tooldock**: un lienzo de puntos donde viven, como tarjetas, los repositorios
 públicos de GitHub y los bloques de código de cada cuenta, con una barra que se mueve a cualquier parte del lienzo y abre las
 herramientas de la plataforma desde su botón «Herramientas».
 
@@ -14,7 +14,7 @@ movimiento reducido; los créditos están en los comentarios del código.
 | Parte | Qué hace |
 |---|---|
 | Agarradera | Arrastra la barra a cualquier punto del lienzo y se queda ahí, flotando. Si la sueltas a menos de 56 px de un borde (o la lanzas hacia él; la velocidad se proyecta como en Kokonut) se acopla a ese borde (vertical en los lados). Enter la lleva al borde siguiente; Alt + flechas la suelta y la mueve 20 px. El sitio se recuerda en el navegador (`hashcod.tooldock.place`, en fracciones del lienzo, así se adapta a cualquier tamaño). |
-| Ampliar (E) | El lienzo ocupa casi toda la pantalla (Esc o el mismo botón lo devuelve). |
+| Ampliar (E) | El lienzo ocupa casi toda la pantalla (Esc o el mismo botón lo devuelve). Queda por encima de «Cerrar sesión», la barra de políticas, Control IA y el aviso de saldo; las ventanas de las herramientas y la pantalla de cuenta bloqueada siguen encima de él. |
 | Herramientas (H) | Abre las herramientas de la plataforma. El cobro RaaS no cambia (`recordToolUse`). El menú sigue abierto mientras usas una herramienta. |
 | Agregar repositorio (R) | Pide el enlace (`https://github.com/dueño/repo` o `dueño/repo`). El servidor lee GitHub y guarda los datos. |
 | Bloque de código (C) | Título, lenguaje (26) y código, hasta 64 KB. Se dibuja con el mismo Markdown del Editor de skills (`core.tools.renderMarkdown`). Con «Markdown» se ve como documento. |

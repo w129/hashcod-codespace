@@ -15,9 +15,9 @@
   background: var(--tdk-canvas); color: var(--tdk-ink); font-family: Inter, 'IBM Plex Sans', system-ui, sans-serif; touch-action: manipulation; }
 /* ampliado: el lienzo ocupa casi toda la pantalla (Esc o el mismo botón lo devuelve) */
 .tdk-stage[data-expanded] { position: fixed; inset: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  z-index: 2147482000; width: auto; min-height: 0; border-radius: 18px; box-shadow: 0 30px 80px -24px rgb(0 0 0 / .45); animation: tdk-pop .22s cubic-bezier(.23, 1, .32, 1); }
+  z-index: 2147483500; width: auto; min-height: 0; border-radius: 18px; box-shadow: 0 30px 80px -24px rgb(0 0 0 / .45); animation: tdk-pop .22s cubic-bezier(.23, 1, .32, 1); }
 .tdk-stage[data-expanded] .tdk-canvas { position: absolute; inset: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
-.tdk-backdrop { position: fixed; inset: 0; z-index: 2147481999; background: rgb(9 9 11 / .42); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: tdk-fade .2s ease-out; }
+.tdk-backdrop { position: fixed; inset: 0; z-index: 2147483499; background: rgb(9 9 11 / .42); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: tdk-fade .2s ease-out; }
 .tdk-stage[data-dragging] { cursor: grabbing; user-select: none; }
 .tdk-dots { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--tdk-dots); pointer-events: none; }
 .tdk-canvas { position: relative; box-sizing: border-box; display: grid; grid-template-rows: minmax(0, 1fr); min-height: 380px; transition: padding .25s cubic-bezier(.23, 1, .32, 1); }
@@ -28,7 +28,7 @@
 .tdk-board-head .tdk-note-sub { display: block; }
 
 /* ---- tarjetas del lienzo: los repositorios y bloques */
-.tdk-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tdk-board { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .tdk-tile-slot { min-width: 0; list-style: none; cursor: grab; }
 .tdk-tile { box-sizing: border-box; display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 78px; padding: 12px; border: 1px solid var(--tdk-line); border-radius: 12px;
   background: rgb(255 255 255 / .94); color: var(--tdk-ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / .04);

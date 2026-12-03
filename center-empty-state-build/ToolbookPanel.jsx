@@ -60,7 +60,7 @@ export default function ToolbookPanel({ toolsActive = false }) {
   return (
     <section className="htb-panel" aria-labelledby="htb-title">
       <header className="htb-head">
-        <h2 id="htb-title">Toolbook</h2>
+        <h2 id="htb-title">Gitbook</h2>
         <span className="htb-chip">Tooldock</span>
       </header>
       <ToolDock tools={tools} onTool={open} />

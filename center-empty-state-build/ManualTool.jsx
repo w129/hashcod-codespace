@@ -39,9 +39,9 @@ export const TOUR_STEPS = [
   { id: 'cloud-services', find: q('#d5CloudServicesTrigger'), title: 'Hashcod Cloud Services', text: 'Tu entorno privado de desarrollo con servicios emulados compatibles con AWS, Azure y Google Cloud (consola Floci). Lo activa el administrador para tu cuenta.' },
   { id: 'files', find: q('#d5FilesExplorer'), title: 'El panel Files', text: 'La lista de tus archivos. Pulsa uno para verlo: se abre con su propio código de acceso.' },
   { id: 'plans', find: () => byText('button', 'Ver planes de Premium+'), title: 'Tu plan', text: 'Planes y estado de tu suscripción. Premium+ desbloquea Hashcod Cloud, los proyectos alojados, más servidores y más.' },
-  { id: 'toolbook', find: q('.tdk-stage'), title: 'La Toolbook', text: 'Tu tooldock: agrega repositorios de GitHub con + y bloques de código con </>; arrástralos para ordenarlos. El botón Herramientas abre las 19 herramientas de la plataforma.' },
-  { id: 'send', find: q('[aria-label="Abrir Enviar archivos"]'), title: 'Enviar archivos', text: 'Pasa archivos de un dispositivo a otro con un código como K7Q-4MP. Los paquetes duran 24 horas.', open: true },
-  { id: 'servers', find: q('[aria-label="Abrir Mis servidores"]'), title: 'Mis servidores', text: 'Conecta un equipo tuyo y publícalo en https://s<número>.hashcodcodespace.dev sin abrir puertos.', open: true },
+  { id: 'toolbook', find: q('.tdk-stage'), title: 'El Gitbook', text: 'Tu tooldock: agrega repositorios de GitHub con + y bloques de código con </>; arrástralos para ordenarlos. El botón Herramientas abre las 19 herramientas de la plataforma.' },
+  { id: 'send', find: q('[data-testid="tooldock-tools"]'), title: 'Enviar archivos', text: 'En Herramientas, en la barra del Gitbook. Pasa archivos de un dispositivo a otro con un código como K7Q-4MP. Los paquetes duran 24 horas.', open: true },
+  { id: 'servers', find: q('[data-testid="tooldock-tools"]'), title: 'Mis servidores', text: 'También en Herramientas. Conecta un equipo tuyo y publícalo en https://s<número>.hashcodcodespace.dev sin abrir puertos.', open: true },
   { id: 'cloud', find: q('#hashcodCloudLauncher'), title: 'Hashcod Cloud', text: 'La nube permanente: lo que subes aquí no se borra nunca (hasta 500 MB por archivo, con Premium+).', open: true },
   { id: 'pointer', find: parentOf('[aria-label="Clic en el puntero"]'), title: 'Puntero sin ratón', text: 'Mueve un puntero por la página con estas flechas. F2 activa el ratón.' },
   { id: 'ai', find: () => byText('button, a, div', 'Control IA'), title: 'Control IA', text: 'El asistente de IA de la plataforma y sus permisos. Pausa o reanuda la conexión cuando quieras (Ctrl + Alt + P).' },
@@ -54,17 +54,17 @@ const CHAPTERS = [
     <p>Entra en <b>https://hashcodcodespace.dev</b> con tu cuenta y acepta los términos la primera vez. Debajo de «Ver planes de Premium+» verás el estado de tu plan.</p>
     <p>La plataforma no funciona con VPN, proxy o Tor: desactívalos si ves el aviso.</p></> },
   { id: 'home', title: 'La pantalla principal', step: 'island', body: <>
-    <p>Arriba, la barra <b>Hashcod Codespace</b>. Debajo, <b>Hashcod Command</b>, la <b>barra de acciones</b> (páginas 1, 2 y 3), el panel <b>Files</b> y el <b>Toolbook</b>. A la derecha, el panda, el puntero y Hashcod Cloud; abajo, <b>Control IA</b>.</p></> },
+    <p>Arriba, la barra <b>Hashcod Codespace</b>. Debajo, <b>Hashcod Command</b>, la <b>barra de acciones</b> (páginas 1, 2 y 3), el panel <b>Files</b> y el <b>Gitbook</b>. A la derecha, el panda, el puntero y Hashcod Cloud; abajo, <b>Control IA</b>.</p></> },
   { id: 'files', title: 'Archivos', step: 'quick', body: <>
     <ul><li><b>Files</b>: tus archivos de trabajo.</li><li><b>Hashcod Cloud</b>: guardar para siempre (Premium+).</li><li><b>Enviar archivos</b>: de un dispositivo a otro con un código, durante 24 horas.</li></ul></> },
-  { id: 'toolbook', title: 'El Toolbook', step: 'toolbook', body: <>
+  { id: 'toolbook', title: 'El Gitbook', step: 'toolbook', body: <>
     <p>19 herramientas que se abren en una ventana o a pantalla completa (con una <b>×</b> para volver). Varias trabajan solo en tu navegador: Hashcod Bash, OpenCode, Escáner OCR, Hashcod Craft, drawDB y el Empaquetador.</p></> },
   { id: 'seal', title: 'Constancias de autoría', step: 'seal', body: <>
     <ol><li>Abre <b>Constancias de activos</b> › «Solicitar una constancia».</li><li>Arrastra tu obra: solo se envía su huella SHA-512, el archivo no se sube.</li><li>Completa los datos y el uso de IA y envía.</li><li>Cuando el administrador la emita, aparecerá como <b>Aprobada</b>, con PDF, .cod, JSON-LD, manifiesto y enlace de verificación.</li></ol></> },
   { id: 'project', title: 'Publicar tu proyecto', step: 'seal', body: <>
     <ol><li>En Mis constancias pulsa <b>«Publicar como proyecto»</b>.</li><li>Elige la dirección (<i>tu-nombre</i>.p.hashcodcodespace.dev) y crea el proyecto.</li><li>Elige los mismos archivos que registraste: solo se aceptan los que coinciden.</li><li>Pulsa <b>Publicar</b> y luego <b>«Ver proyecto ↗»</b>.</li></ol></> },
   { id: 'servers', title: 'Mis servidores', step: 'servers', body: <>
-    <p>Toolbook › Mis servidores › «Conectar un equipo»: ejecuta el comando en tu equipo, elige el puerto y la visibilidad, y ábrelo en su dirección https.</p></> },
+    <p>Gitbook › Herramientas › Mis servidores › «Conectar un equipo»: ejecuta el comando en tu equipo, elige el puerto y la visibilidad, y ábrelo en su dirección https.</p></> },
   { id: 'verify', title: 'Verificar una constancia', body: <>
     <p>Cualquiera puede comprobar una constancia en <b>/verify/HC-…</b>: estado, firma, sello de tiempo y libro, y arrastrar el archivo para ver si coincide. También existen <b>/verificar-lote</b>, <b>/verificar-manifiesto</b>, <b>/transparencia</b> e <b>/integraciones</b>.</p></> },
   { id: 'help', title: 'Ayuda', body: <>

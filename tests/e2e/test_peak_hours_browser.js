@@ -13,6 +13,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
 const { trustedTls, httpsPhp } = require('./lib/https-front');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const tls = trustedTls();
 const { chromium } = require('playwright');
 const shots = process.env.PEAK_SHOTS;
@@ -89,6 +90,7 @@ const at = hhmm => Math.floor(Date.parse(`${rdDay}T${hhmm}:00-04:00`) / 1000);
     // el freno: un clic en la Toolbook no abre la herramienta ni la cobra, sale el aviso
     const before = await raasTotal(api);
     const slot = page.locator('button.htb-slot--tool[data-slot="1-4"]');
+    await openToolbookTools(page);
     await slot.waitFor({ timeout: 30000 }); await slot.click();
     const toast = page.locator('#hashcodPeakToast[data-open="true"]');
     await toast.waitFor();
@@ -149,6 +151,7 @@ const at = hhmm => Math.floor(Date.parse(`${rdDay}T${hhmm}:00-04:00`) / 1000);
     s = await open(at('12:05'));
     assert.equal(await s.card.locator('.v-peak__state').textContent(), 'Plataforma lenta · hasta 12:30');
     const t0 = Date.now();
+    await openToolbookTools(s.page);
     await s.page.locator('button.htb-slot--tool[data-slot="1-4"]').click();
     await s.page.locator('#hashcodPeakToast[data-open="true"]', { hasText: 'ERDT: la plataforma va lenta hasta las 12:30. Abriendo…' }).waitFor();
     // the open is recorded (RaaS) only when the click finally goes through

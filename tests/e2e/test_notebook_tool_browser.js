@@ -2,6 +2,7 @@
 
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const {execFileSync}=require('node:child_process');
 const path=require('node:path');
 
@@ -43,12 +44,12 @@ async function waitFor(page,predicate,arg,options){
   await page.route(/hashcod-(shared-files|file-vault)[^/]*\?action=list/, route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, files: [
     { id: 'f1', name: 'notas.txt', type: 'text/plain', size: 400, cloud: true }, { id: 'f2', name: 'foto.png', type: 'image/png', size: 900, cloud: true }] }) }));
   await page.goto(target, { waitUntil: 'domcontentloaded' });
+  await openToolbookTools(page);
   await page.waitForSelector('.htb-slot--tool', { timeout: 20000 });
   assert.equal(await page.getAttribute('.htb-slot--tool', 'data-filled'), 'true', 'slot 1-1 is filled by the notebook tool');
   // every built-in tool the account sees counts (tools sold apart, like Hashcod Craft, only when assigned), not just the first
   const builtIn = await page.locator('.htb-slot--tool').count();
   assert(builtIn >= 12, 'the built-in tools are shown');
-  assert.equal(await page.getAttribute('[role=progressbar][aria-label="Avance de la Toolbook"]', 'aria-valuenow'), String(Math.round(builtIn / 20 * 100)), 'Toolbook progress counts every built-in tool shown');
   await page.evaluate(() => { window.HashcodFileVaultTotp = { ...window.HashcodFileVaultTotp, preview: async () => new Blob(['Informe: las ventas subieron 12% en el trimestre.'], { type: 'text/plain' }) }; });
   await page.click('.htb-slot--tool');
   await page.waitForSelector('#d5NotebookTool');

@@ -3,6 +3,7 @@
 // (sh bash-vm-build/build-image.sh apps/bash/image && node bash-vm-build/build.mjs ../apps/bash) and the Toolbook bundle (center-empty-state-build).
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const { spawn, execFileSync } = require('node:child_process');
 const path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const root = path.resolve(__dirname, '../..');
@@ -27,6 +28,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     for (let i = 0; i < 60; i++) { try { if ((await fetch(target + 'robots.txt')).ok) break; } catch {} await sleep(150); }
 
     await page.goto(target, { waitUntil: 'domcontentloaded' });
+    await openToolbookTools(page);
     const slot = '.htb-slot--tool[data-slot="2-3"]';
     await page.waitForSelector(slot, { timeout: 20000 });
     assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir Hashcod Bash', 'Toolbook circle 7 (row 2, column 3) is the Bash terminal');

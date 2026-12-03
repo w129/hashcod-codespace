@@ -3,6 +3,7 @@
 // Needs the Toolbook bundle (center-empty-state-build) and apps/ocr (ocr-build/build.mjs) and poppler's pdftotext (or python3 + pypdf).
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const { spawn, execFileSync } = require('node:child_process');
 const path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const root = path.resolve(__dirname, '../..');
@@ -46,6 +47,7 @@ function pdfText(file) {
     const two = Buffer.from(await draw(['Segunda pagina de prueba', 'Escaner con Tesseract'], true), 'base64');
 
     // --- Toolbook circle 9 opens it in a FREE period
+    await openToolbookTools(page);
     const slot = '.htb-slot--tool[data-slot="3-1"]';
     await page.waitForSelector(slot, { timeout: 20000 });
     assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir Escáner OCR');

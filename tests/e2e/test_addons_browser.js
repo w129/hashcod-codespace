@@ -10,6 +10,7 @@
 // ADDONS_SHOT=<file.png> saves screenshots (-admin-<width>.png).
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const { spawn, execFileSync } = require('node:child_process');
 const path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'addons-'));
@@ -37,6 +38,7 @@ async function enter(browser, port, platformPeriod) {
   const page = await context.newPage();
   const errors = []; page.on('pageerror', e => errors.push(String(e)));
   await page.goto(target, { waitUntil: 'domcontentloaded' });
+  await openToolbookTools(page, { timeout: 30000 });
   await page.waitForSelector('.htb-slot[data-slot="3-1"]', { timeout: 30000 });
   await page.waitForSelector('#d5ManualTrigger', { timeout: 30000 });
   return { context, page, errors, target, cookie: `hashcod_platform_period_v1=${period}; hashcod_policy_consent_v1=${consent}; hashcod_auth_v1=${auth}` };
@@ -54,7 +56,6 @@ async function enter(browser, port, platformPeriod) {
     assert.equal(await page.getAttribute('#d5JupyterTrigger', 'data-raas'), null, 'the browser does not charge it: the server does on entry');
     assert.notEqual((await fetch(closed.target + 'jupyter/lab/index.html', { headers: { Cookie: closed.cookie } })).status, 403, '/jupyter/ not refused without an assignment');
     assert.equal(await page.locator('.htb-slot--tool[data-slot="3-2"]').count(), 0, 'no Hashcod Craft circle');
-    assert.equal(await page.getAttribute('.htb-slot[data-slot="3-2"]', 'data-filled'), 'false', 'its slot is empty');
     assert.equal(await page.locator('.htb-slot--tool[data-slot="3-1"]').count(), 1, 'the other tools are still there');
     // the admin assigns from its own session: these routes must never ask for a platform period (they reach the admin check instead)
     for (const url of ['api/admin/addon-grant', 'api/admin/addon-revoke', 'api/admin/pro-grant']) {
@@ -97,6 +98,7 @@ async function enter(browser, port, platformPeriod) {
     // ---- 2. assigned
     const open = await enter(browser, base + 1, () => ({}));
     await open.page.waitForSelector('#d5JupyterTrigger');
+    await openToolbookTools(open.page);
     assert.equal(await open.page.locator('.htb-slot--tool[data-slot="3-2"]').getAttribute('aria-label'), 'Abrir Hashcod Craft');
     assert.notEqual((await fetch(open.target + 'apps/wordcraft/', { headers: { Cookie: open.cookie } })).status, 403, 'Hashcod Craft files served');
     const asked = await fetch(open.target + 'api/constancia/mine/requests', { method: 'POST', headers: { Cookie: open.cookie, Origin: open.target.slice(0, -1), 'Content-Type': 'application/json' }, body: '{}' });

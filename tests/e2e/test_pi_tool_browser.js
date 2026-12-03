@@ -2,6 +2,7 @@
 // Espacio de agentes in the real platform page: Toolbook circle 6 (slot 2-2) for a FREE period, bring-your-own-key relay (provider mocked), agent loop with tools, plan, local persistence.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const { spawn, execFileSync } = require('node:child_process');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const root = path.resolve(__dirname, '../..');
@@ -37,6 +38,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ...turn, stop: turn.toolCalls.length ? 'tool' : 'end', usage: { input: 100, output: 20 } }) });
     });
     await page.goto(target, { waitUntil: 'domcontentloaded' });
+    await openToolbookTools(page);
     const slot = '.htb-slot--tool[data-slot="2-2"]';
     await page.waitForSelector(slot, { timeout: 20000 });
     assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir Espacio de agentes', 'Toolbook circle 6 (row 2, column 2) is the agent workspace');

@@ -11,6 +11,7 @@ const root = path.resolve(__dirname, '../..');
 const { trustedTls, httpsPhp } = require('./lib/https-front');
 const tls = trustedTls();
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:54329/hcstate';
 // «Hoy» es el día de la persona, no el del servidor (UTC): el navegador va en Lima (UTC−5), donde de 19:00 a 24:00 aún es el día anterior en UTC+0.
 const ZONE = 'America/Lima';
@@ -58,6 +59,7 @@ const localDay = (t, timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone, y
 
     // 2) Un clic real en el Toolbook: paso con su cobro RaaS, al momento y cuadrando con el resumen RaaS.
     const slot = page.locator('button.htb-slot--tool[data-slot="1-4"]');
+    await openToolbookTools(page);
     await slot.waitFor({ timeout: 30000 }); await slot.click();
     await block.getByText('Abrió drawDB').waitFor({ timeout: 15000 });
     await page.keyboard.press('Escape');

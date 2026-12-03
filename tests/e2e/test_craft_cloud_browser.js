@@ -4,6 +4,7 @@
 // where it was left. Needs the Toolbook bundle (center-empty-state-build) and the committed wordcraft-build/dist.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const { spawn, execFileSync } = require('node:child_process');
 const path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const root = path.resolve(__dirname, '../..');
@@ -31,6 +32,7 @@ const until = async (fn, ms, what) => { const end = Date.now() + ms; for (;;) { 
     const open = async () => {
       const page = await context.newPage();
       await page.goto(target, { waitUntil: 'domcontentloaded' });
+      await openToolbookTools(page);
       await page.waitForSelector('.htb-slot--tool[data-slot="3-2"]', { timeout: 20000 });
       await page.click('.htb-slot--tool[data-slot="3-2"]'); await page.waitForSelector('#d5WordcraftTool iframe');
       await page.waitForFunction(() => { const fr = document.querySelector('#d5WordcraftTool iframe'); return fr && fr.contentDocument && !fr.contentDocument.getElementById('wordcraft_loading') && fr.contentDocument.getElementById('wordcraft_canvas'); }, null, { timeout: 120000 });

@@ -6,6 +6,7 @@
 // without needing a real provider key; pi-agent.php itself is covered by tests/test_pi_agent.php.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const { openToolbookTools } = require('./lib/toolbook');   // la Toolbook es una tooldock: las herramientas, en su botón
 const { spawn, execFileSync } = require('node:child_process');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
@@ -54,6 +55,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     });
 
     await page.goto(target, { waitUntil: 'domcontentloaded' });
+    await openToolbookTools(page);
     const slot = '.htb-slot--tool[data-slot="3-4"]';
     await page.waitForSelector(slot, { timeout: 20000 });
     assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir OpenCode', 'Toolbook circle 12 (row 3, column 4) is OpenCode');

@@ -39,7 +39,14 @@ function skillsEditorPageServe(): void {
             . '<body class="hsk-page"><p class="hsk-page-error" role="alert">Hora pico (TBU): las herramientas vuelven a las ' . peakClock($peak['end']) . ' (hora de la plataforma). Tus archivos siguen guardados en este navegador.</p></body></html>';
         exit;
     }
-    $v = '20261203-jupyter1';
+    // ?v= sale de los propios archivos (fecha y tamaño de la construcción): cada despliegue cambia la dirección y el navegador
+    // no se queda con el editor viejo (los archivos se guardan en caché hasta 8 días).
+    $v = '';
+    foreach (['skills-editor.bundle.js', 'skills-editor.bundle.css'] as $asset) {
+        $file = __DIR__ . '/components/' . $asset;
+        $v .= is_file($file) ? dechex((int)filemtime($file)) . dechex((int)filesize($file)) : 'x';
+    }
+    $v = substr(hash('sha256', $v), 0, 12);
     echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<meta name="robots" content="noindex,nofollow"><title>MCSI skill-creation · Hashcod Codespace</title>'
         . '<link rel="stylesheet" href="/components/skills-editor.bundle.css?v=' . $v . '"></head>'

@@ -102,3 +102,4 @@ third_party/filecodebox/data
 # Núcleo del editor de código (CodeMirror), lo compila el Dockerfile con first-screen-branched-menu-build
 components/code-editor/
 components/translator/
+first-screen-branched-menu-build/code-editor/core-version.generated.js

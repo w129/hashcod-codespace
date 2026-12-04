@@ -35,7 +35,8 @@ import { recordSkillsEditorUse } from './lib/platform-raas';
 import { readFrontMatter, titleIcon, AFRICAN_TREE } from './code-editor/title-icons.mjs';
 import { loadTranslator, translateHtml } from './code-editor/translator-engine.js';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-raas1';
+import { CORE_VERSION } from './code-editor/core-version.generated.js';
+const CORE_URL = `/components/code-editor/bundle-entry.js?v=${CORE_VERSION}`; // huella del núcleo (build-id.mjs): cambia sola en cada versión
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;

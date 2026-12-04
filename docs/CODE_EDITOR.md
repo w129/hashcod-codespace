@@ -108,6 +108,11 @@ Las herramientas pesadas (Prettier, marked, DOMPurify) viven en el núcleo difer
 
 ## Cómo está hecho
 
+**Caché del navegador:** las direcciones del editor llevan una huella que cambia sola en cada versión. La página
+(`skills-editor-page.php`) la saca de la fecha y el tamaño de `skills-editor.bundle.js/.css`, y el núcleo
+(`components/code-editor/bundle-entry.js`) la recibe de `build-id.mjs`, que resume el código de `code-editor/` y escribe
+`code-editor/core-version.generated.js` (no se sube). Ya no hay fechas `?v=` escritas a mano que olvidar.
+
 | Parte | Archivo |
 | --- | --- |
 | Tarjeta, pestañas, acciones, vista amplia, guardado | `first-screen-branched-menu-build/CodeEditor.jsx`, `code-editor.css` |

@@ -21,6 +21,7 @@ import {
   Wallet01Icon, Money03Icon, Package01Icon, Archive01Icon, Wrench01Icon, TestTube01Icon, Atom01Icon, Mortarboard01Icon, Brain01Icon,
   Dumbbell01Icon, Basketball01Icon, Activity01Icon,
 } from '@hugeicons/core-free-icons';
+import { MORE_TITLE_ICON_GROUPS } from './title-icons-more.mjs';
 
 const STROKE = { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '1.6' };
 /** El árbol africano (el botón del canal de números), en el mismo formato que los de Hugeicons. */
@@ -32,8 +33,8 @@ export const AFRICAN_TREE = [
   ['path', { d: 'M7 21h9', ...STROKE, key: '4' }],
 ];
 
-// [id, nombre, icono, palabras para buscar]
-export const TITLE_ICON_GROUPS = [
+// [id, nombre, icono, palabras para buscar]; los 100 primeros aquí y 200 más en title-icons-more.mjs
+const BASE_TITLE_ICON_GROUPS = [
   { name: 'Naturaleza', icons: [
     ['african-tree', 'Árbol africano', AFRICAN_TREE, 'sabana naturaleza'], ['leaf', 'Hoja', Leaf01Icon, 'planta verde'], ['tree', 'Árbol', Tree01Icon, 'bosque'],
     ['pine', 'Pino', Tree06Icon, 'bosque navidad'], ['sprout', 'Brote', Plant01Icon, 'crecer semilla'], ['plant', 'Planta', Plant02Icon, 'maceta'],
@@ -82,6 +83,7 @@ export const TITLE_ICON_GROUPS = [
     ['activity', 'Actividad', Activity01Icon, 'pulso salud'],
   ] },
 ];
+export const TITLE_ICON_GROUPS = [...BASE_TITLE_ICON_GROUPS, ...MORE_TITLE_ICON_GROUPS];
 const BY_ID = new Map(TITLE_ICON_GROUPS.flatMap(g => g.icons.map(([id, name, icon, keys]) => [id, { id, name, icon, keys, group: g.name }])));
 export const titleIcon = id => BY_ID.get(id) || null;
 

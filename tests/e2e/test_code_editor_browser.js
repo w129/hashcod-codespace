@@ -44,8 +44,8 @@ const shots = process.env.EDITOR_SHOTS;
     const card = page.locator('section.hce');
     await card.waitFor({ timeout: 30000 });
     const block = card.locator('.hce-block');
-    assert.equal(await card.locator('.v-calendar-example__eyebrow').textContent(), 'Editor de skills', 'el editor se llama «Editor de skills» (decisión del dueño, 2026-12-02)');
-    assert.equal(await card.getAttribute('aria-label'), 'Editor de skills');
+    assert.equal(await card.locator('.v-calendar-example__eyebrow').textContent(), 'MCSI', 'el editor se llama «MCSI» (decisión del dueño, 2026-12-04)');
+    assert.equal(await card.getAttribute('aria-label'), 'MCSI');
     await card.scrollIntoViewIfNeeded();
     await card.locator('.hce-block[data-status="ready"] .cm-editor').waitFor({ timeout: 30000 });
     assert.ok(coreRequests.some(u => u.includes('bundle-entry.js')), 'el núcleo se cargó al aparecer');
@@ -67,7 +67,7 @@ const shots = process.env.EDITOR_SHOTS;
     await page.keyboard.type('\n// probado en Hashcod');
     assert.match(await cm.textContent(), /probado en Hashcod/);
     await page.waitForFunction(() => sessionStorage.getItem('hashcodRaasCharged:m-skills') === '1', null, { timeout: 10000 });
-    assert.deepEqual(await raasSkills(), { key: 'm-skills', label: 'Editor de skills', count: 1, price: 1, usd: 1 }, 'el primer cambio cobra US$1.00');
+    assert.deepEqual(await raasSkills(), { key: 'm-skills', label: 'MCSI', count: 1, price: 1, usd: 1 }, 'el primer cambio cobra US$1.00');
     assert.match(await card.locator('.hce-status').textContent(), /Ln 14, Col 22/);
     await page.keyboard.press('Control+z');
     await page.waitForFunction(() => !/probado en Hashcod/.test(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-content').textContent));
@@ -234,12 +234,12 @@ const shots = process.env.EDITOR_SHOTS;
     assert.deepEqual(await card.locator('.hce-tab > button[role="tab"]').allTextContents(), ['route.ts', 'hola.py', 'main.go']);
     await card.locator('.hce-tab button', { hasText: 'route.ts' }).click();
     assert.equal(await card.locator('.cm-line.hce-hl').count(), 6);
-    // Cambiar más (en la vista normal y en la amplia) y recargar la misma pestaña no vuelve a cobrar el Editor de skills.
+    // Cambiar más (en la vista normal y en la amplia) y recargar la misma pestaña no vuelve a cobrar el MCSI.
     await cm.click(); await page.keyboard.press('Control+End'); await page.keyboard.type('\n// otra vez'); await page.keyboard.press('Control+z');
     await page.waitForFunction(() => !/otra vez/.test(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-content').textContent));
     assert.equal((await raasSkills()).count, 1, 'una vez por pestaña, aunque se siga usando o se recargue');
 
-    // 8b) Otra pestaña del Editor de skills (2026-12-03: ya no está en la pantalla principal sino en /skills-editor, sin nonces): los
+    // 8b) Otra pestaña del MCSI (2026-12-03: ya no está en la pantalla principal sino en /skills-editor, sin nonces): los
     //     mismos archivos de este navegador, abiertos en el que se dejó activo, con CodeMirror bien maquetado y coloreado. Si el
     //     documento trajera nonces que no cuadran con la cabecera CSP, el editor tiene que verse bien igual.
     const stale = await ctx.newPage();

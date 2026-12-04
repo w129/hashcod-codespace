@@ -66,7 +66,7 @@ cobra una sola vez (`raas-client.js`). El checkout (pestaña RaaS) cobra el deta
 | Correo (Mailflare) | `m-mail` | US$0.15 |
 | Sherlock | `m-sherlock` | US$0.59 |
 | Hashcod Cloud Services | `m-cloud-services` | US$1.19 |
-| Editor de skills | `m-skills` | US$1.00 (una vez por pestaña, en el primer cambio real de un archivo) |
+| MCSI | `m-skills` | US$1.00 (una vez por pestaña, en el primer cambio real de un archivo) |
 | PdfCraft | `m-pdfcraft` | US$0.80 (página 1 del paginador; al abrirse de verdad) |
 | Certificado PSOT | `psot-cert` | US$67.00 por certificado emitido (lo cobra el servidor a la cuenta destino al sellarse) |
 

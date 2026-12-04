@@ -7,7 +7,7 @@ import { editor } from './editor-bridge';
 const MAX_ROUNDS = 10, MAX_READ = 120000;
 
 export const EDITOR_TOOLS = [
-  { name: 'list_files', description: 'Lista los archivos abiertos en el editor de skills de Hashcod: nombre (con su carpeta), número de líneas y cuál está activo.', parameters: { type: 'object', properties: {}, additionalProperties: false } },
+  { name: 'list_files', description: 'Lista los archivos abiertos en el MCSI (el editor de skills) de Hashcod: nombre (con su carpeta), número de líneas y cuál está activo.', parameters: { type: 'object', properties: {}, additionalProperties: false } },
   { name: 'read_file', description: 'Lee el contenido completo de un archivo del editor.', parameters: { type: 'object', properties: { name: { type: 'string', description: 'Nombre exacto del archivo, como lo da list_files.' } }, required: ['name'], additionalProperties: false } },
   { name: 'write_file', description: 'Crea un archivo nuevo o reemplaza todo el contenido de uno existente. La persona ve las diferencias y debe aprobarlo antes de que se aplique.', parameters: { type: 'object', properties: { name: { type: 'string' }, content: { type: 'string', description: 'Contenido completo del archivo.' } }, required: ['name', 'content'], additionalProperties: false } },
   { name: 'edit_file', description: 'Cambia un fragmento exacto de un archivo: old_text debe aparecer una sola vez. La persona ve las diferencias y debe aprobarlo.', parameters: { type: 'object', properties: { name: { type: 'string' }, old_text: { type: 'string' }, new_text: { type: 'string' } }, required: ['name', 'old_text', 'new_text'], additionalProperties: false } },
@@ -16,7 +16,7 @@ export const EDITOR_TOOLS = [
 export function systemPrompt(p, withTools) {
   return [
     `Eres ${p.name}, un asistente dentro de Hashcod Codespace. Responde en el idioma de la persona (normalmente español), con claridad y en Markdown.`,
-    withTools ? 'Tienes acceso a los archivos del editor de skills de Hashcod mediante herramientas: usa list_files y read_file para mirar antes de cambiar, y write_file o edit_file para proponer cambios (la persona los aprueba viendo las diferencias). No digas que cambiaste algo hasta que la herramienta lo confirme.' : '',
+    withTools ? 'Tienes acceso a los archivos del MCSI (el editor de skills) de Hashcod mediante herramientas: usa list_files y read_file para mirar antes de cambiar, y write_file o edit_file para proponer cambios (la persona los aprueba viendo las diferencias). No digas que cambiaste algo hasta que la herramienta lo confirme.' : '',
   ].filter(Boolean).join('\n');
 }
 

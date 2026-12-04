@@ -223,7 +223,7 @@ function Composer({ p, busy, tools, onTools, onSend, onStop, lastUser }) {
     <div className="hai-compose-box">
       <textarea ref={ref} rows={1} value={text} onChange={e => setText(e.target.value)} onKeyDown={onKey} placeholder={`Escribe a ${p.name}…`} aria-label={`Mensaje para ${p.name}`} />
       <div className="hai-compose-row">
-        {p.tools && <button type="button" className={`hai-chip${tools ? ' is-on' : ''}`} aria-pressed={tools} onClick={onTools} title={editorReady() ? 'El agente puede leer los archivos del editor de skills y proponerte cambios' : 'El editor de skills no está en esta página'}>
+        {p.tools && <button type="button" className={`hai-chip${tools ? ' is-on' : ''}`} aria-pressed={tools} onClick={onTools} title={editorReady() ? 'El agente puede leer los archivos del MCSI y proponerte cambios' : 'El MCSI no está en esta página'}>
           <Icon icon={Folder01Icon} size={14} />Archivos del editor</button>}
         <span className="hai-compose-hint">Enter envía · Shift+Enter, nueva línea{busy ? ' · Esc detiene' : ''}</span>
         <button type="button" className={`hai-send${busy ? ' is-stop' : ''}`} onClick={busy ? onStop : send} disabled={!busy && !text.trim()} aria-label={busy ? 'Detener' : 'Enviar'} data-send="true">

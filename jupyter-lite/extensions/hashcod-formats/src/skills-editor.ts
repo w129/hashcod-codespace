@@ -1,4 +1,4 @@
-// «Editor de skills» in Jupyter MFA's launcher («Other»): opens the platform's Editor de skills (/skills-editor, the same editor as the
+// «MCSI» in Jupyter MFA's launcher («Other»): opens the platform's MCSI (/skills-editor, the same editor as the
 // main screen, with the same files saved in this browser and its RaaS charge) in a Jupyter tab. The icon is the editor's own HFM logo,
 // exactly as the editor draws it (first-screen-branched-menu-build/code-editor/HfmIcon.jsx: owner-supplied, theme-aware fill).
 import type { JupyterFrontEnd } from '@jupyterlab/application';
@@ -20,7 +20,7 @@ class SkillsEditorFrame extends Widget {
     const frame = document.createElement('iframe');
     // same origin and no sandbox: the editor keeps its files in this browser (localStorage), like on the main screen
     frame.src = PAGE;
-    frame.title = 'Editor de skills';
+    frame.title = 'MCSI';
     frame.setAttribute('allow', 'clipboard-read; clipboard-write');
     this.node.append(frame);
   }
@@ -30,14 +30,14 @@ export function addSkillsEditor(app: JupyterFrontEnd): string {
   const command = 'hashcod-formats:skills-editor';
   let open: MainAreaWidget<SkillsEditorFrame> | null = null;
   app.commands.addCommand(command, {
-    label: 'Editor de skills',
-    caption: 'Abre el Editor de skills de Hashcod (los mismos archivos que en la pantalla principal) en una pestaña',
+    label: 'MCSI',
+    caption: 'Abre el MCSI de Hashcod (los mismos archivos que en la pantalla principal) en una pestaña',
     icon: skillsEditorIcon,
     execute: () => {
       if (!open || open.isDisposed) {
         open = new MainAreaWidget({ content: new SkillsEditorFrame() });
         open.id = 'hashcod-skills-editor';
-        open.title.label = 'Editor de skills';
+        open.title.label = 'MCSI';
         open.title.icon = skillsEditorIcon;
         open.title.closable = true;
         app.shell.add(open, 'main');

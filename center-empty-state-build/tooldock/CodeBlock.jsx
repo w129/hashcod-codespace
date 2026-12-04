@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Copy, Check, Pencil, Trash2, LoaderCircle } from 'lucide-react';
 
-// Bloques de código de la tooldock. Se dibujan con el MISMO Markdown del Editor de skills (el núcleo diferido
+// Bloques de código de la tooldock. Se dibujan con el MISMO Markdown del MCSI (el núcleo diferido
 // components/code-editor/bundle-entry.js: marked + DOMPurify + las cabeceras de lenguaje), como la vista Markdown de Hashcod Send:
 // un bloque «markdown» se ve como documento; cualquier otro, como bloque de código con su lenguaje.
 const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-raas1';
@@ -93,7 +93,7 @@ export function CodeEditor({ item, langs, maxBytes, onSave, onCancel }) {
   return (
     <form className="tdk-form" onSubmit={submit} noValidate>
       <h3 className="tdk-form-title">{item ? 'Editar bloque de código' : 'Nuevo bloque de código'}</h3>
-      <p className="tdk-form-help">Se guarda en tu tooldock y se ve con el Markdown del Editor de skills. Elige «Markdown» para escribir un documento.</p>
+      <p className="tdk-form-help">Se guarda en tu tooldock y se ve con el Markdown del MCSI. Elige «Markdown» para escribir un documento.</p>
       <div className="tdk-form-row">
         <label className="tdk-field tdk-field--grow"><span>Título</span>
           <input ref={first} data-autofocus value={title} maxLength={80} onChange={e => setTitle(e.target.value)} placeholder="Ej.: Hook para leer la sesión" autoComplete="off" /></label>

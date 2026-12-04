@@ -1,6 +1,7 @@
 // «Traducir al inglés mientras escribes» (barra de Markdown del MCSI skill-creation): con el botón encendido, cada línea que la
 // persona escribe pasa al inglés cuando la termina (Enter, o el cursor se va a otra línea, o el editor pierde el foco). Nunca se
-// reescribe la línea donde está el cursor, ni una que cambió mientras se traducía. Cada traducción es un paso propio del historial:
+// reescribe la línea donde está el cursor, ni una que cambió mientras se traducía. También traduce el texto de los componentes
+// (título, descripción y comentarios de Trace, etiquetas de diagramas; ver translate-md.mjs), nunca su código ni sus datos. Cada traducción es un paso propio del historial:
 // Ctrl+Z devuelve el español de esa línea. Solo cuenta lo escrito con el botón encendido (no se traduce el documento de golpe).
 import { ViewPlugin, EditorView } from '@codemirror/view';
 import { isolateHistory } from '@codemirror/commands';
@@ -22,7 +23,9 @@ export function liveTranslate({ translateHtml, onBusy, onError, isProgrammatic }
         });
         this.dirty = [...new Set(this.dirty.map(p => u.state.doc.lineAt(Math.min(p, u.state.doc.length)).from))];
       }
-      if (u.docChanged || u.selectionSet) this.flush(false);
+      // Sin el foco (p. ej. editando un Trace o un diagrama en su ventanita) solo se apuntan las líneas: traducir ahí pisaría lo que
+      // la ventanita escribe. Se traducen al volver al editor.
+      if ((u.docChanged || u.selectionSet) && this.view.hasFocus) this.flush(false);
     }
 
     /** Manda a traducir las líneas tocadas que ya no tienen el cursor (o todas, al perder el foco). */
@@ -70,6 +73,7 @@ export function liveTranslate({ translateHtml, onBusy, onError, isProgrammatic }
   }, {
     eventHandlers: {
       blur() { this.flush(true); },
+      focus() { this.flush(false); },
     },
   });
 }

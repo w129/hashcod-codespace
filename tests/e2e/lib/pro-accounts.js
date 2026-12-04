@@ -5,11 +5,11 @@
 const crypto = require('node:crypto'), path = require('node:path');
 const { httpsPhp } = require('./https-front');
 
-async function proAccountService({ tls, uids, port, env = {} }) {
+async function proAccountService({ tls, uids, port, env = {}, emails = {} }) {
   const key = crypto.randomBytes(24).toString('hex');
   const fixtures = path.resolve(__dirname, '../../fixtures');
   const server = await httpsPhp({ script: path.join(fixtures, 'auth-admin-fake.php'), cwd: fixtures, tls, ...(port ? { port } : {}),
-    env: { ...env, AUTH_FAKE_KEY: key, AUTH_FAKE_PRO_UIDS: uids.join(',') } });
+    env: { ...env, AUTH_FAKE_KEY: key, AUTH_FAKE_PRO_UIDS: uids.join(','), AUTH_FAKE_EMAILS: Object.entries(emails).map(([u, e]) => u + '=' + e).join(',') } });
   return { server, close: () => server.close(), env: { HASHCOD_AUTH_SUPABASE_URL: server.url, HASHCOD_AUTH_SUPABASE_SERVICE_KEY: key } };
 }
 

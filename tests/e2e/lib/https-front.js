@@ -33,9 +33,15 @@ function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [], port = 0, proxy = 
     // arrives, never buffered. Example: { '/api/ai-chat/': 'http://127.0.0.1:8095' } for the AI relay (ai-relay/).
     const target = Object.entries(proxy).find(([prefix]) => req.url.startsWith(prefix));
     if (target) {
-      const up = new URL(typeof target[1] === 'function' ? target[1]() : target[1]);
-      const fwd = require('node:http').request({ host: up.hostname, port: up.port, path: req.url, method: req.method,
-        headers: { ...req.headers, 'x-l8-railway-proto': 'https', 'x-l8-railway-real-ip': '127.0.0.1' } }, upRes => {
+      // a target can be { url, strip: true }: like the Caddyfile's OpencriptG block (/admin/opencriptg/), the prefix is removed
+      // (`uri strip_prefix`), Host becomes the upstream's and the cookies and client-IP headers are not passed on
+      const spec = typeof target[1] === 'function' ? target[1]() : target[1];
+      const strip = typeof spec === 'object' && spec.strip;
+      const up = new URL(typeof spec === 'object' ? spec.url : spec);
+      const fwdPath = strip ? req.url.slice(target[0].replace(/\/$/, '').length) || '/' : req.url;
+      const headers = { ...req.headers, 'x-l8-railway-proto': 'https', 'x-l8-railway-real-ip': '127.0.0.1' };
+      if (strip) { headers.host = up.host; for (const h of ['cookie', 'x-real-ip', 'x-forwarded-for']) delete headers[h]; }
+      const fwd = require('node:http').request({ host: up.hostname, port: up.port, path: fwdPath, method: req.method, headers }, upRes => {
         res.writeHead(upRes.statusCode, upRes.headers);
         upRes.pipe(res);
       });

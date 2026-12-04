@@ -324,6 +324,17 @@ class PsotStudio extends ToolDialog {
       codes.length ? h("div", { className: "ps-sheet-grid" }, codes.map(card)) : h("div", { className: "ps-sheet-none" }, ic("grid"), "Los códigos que añadas aparecen aquí tal como saldrán en el PDF."),
       h("div", { className: "ps-sheet-foot" }, h("span", null, "HC-AAAA-NNNNNN"), h("span", null, codes.length ? "Página 3 de 3" : "")));
   }
+  // «Enviar» (cabecera): con la constancia ya emitida, el resultado actual es SU PDF (el mismo de «Ver el certificado»), y el diálogo
+  // propone la cuenta a la que se asignó. Antes de emitir no hay resultado actual: el diálogo ofrece los resultados guardados.
+  async outboxCurrent() {
+    const r = this.state.result;
+    if (!r?.number) return null;
+    const res = await fetch(`/api/constancia/file/${encodeURIComponent(r.number)}.pdf`, { credentials: "same-origin", cache: "no-store" });
+    if (!res.ok) throw new Error(`No se pudo leer el PDF de la constancia ${r.number} (HTTP ${res.status}).`);
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (bytes.length < 5 || new TextDecoder().decode(bytes.subarray(0, 5)) !== "%PDF-") throw new Error(`La constancia ${r.number} no devolvió un PDF.`);
+    return { kind: "file", name: `${r.number}.pdf`, data: obB64Bytes(bytes), title: `Constancia ${r.number}`, ref: r.number, account: r.ownerEmail || "" };
+  }
   renderResult() {
     const r = this.state.result; const pdf = `/api/constancia/file/${r.number}.pdf`;
     return h("div", { className: "ps-result", role: "status" },

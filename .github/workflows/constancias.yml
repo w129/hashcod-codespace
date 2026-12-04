@@ -21,6 +21,14 @@ on:
       - 'center-empty-state-build/seal-*'
       - 'center-empty-state-build/tokenization.css'
       - 'tests/e2e/test_constancia_*'
+      - 'tests/e2e/test_ocg_psot_send_browser.js'
+      - 'opencriptg-web/src/psot.ts'
+      - 'opencriptg-web/src/outbox.ts'
+      - 'opencriptg-web/web/psot.js'
+      - 'opencriptg-web/web/outbox.js'
+      - 'inbox-lib.php'
+      - 'tests/fixtures/auth-admin-fake.php'
+      - 'tests/fixtures/ocg-argon2id/**'
       - 'tests/test_csv_injection.js'
       - 'tests/e2e/lib/**'
       - 'tests/fixtures/local-tsa.php'
@@ -39,7 +47,7 @@ concurrency:
 jobs:
   constancias:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       PLAYWRIGHT_VERSION: '1.63.0'
     steps:
@@ -56,6 +64,11 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: center-empty-state-build/package-lock.json
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: opencriptg-web/go.mod
+          cache-dependency-path: opencriptg-web/go.sum
 
       - uses: actions/setup-python@v5
         with:
@@ -99,3 +112,6 @@ jobs:
 
       - name: Accessibility audit (public pages, account tools, admin tabs)
         run: node tests/e2e/test_constancia_a11y.js
+
+      - name: OpencriptG › PSOT › «Enviar» in Chromium (issued constancia's PDF delivered byte for byte to the owner's inbox)
+        run: node tests/e2e/test_ocg_psot_send_browser.js

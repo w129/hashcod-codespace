@@ -69,10 +69,15 @@ class OutboxDialog extends React.Component {
             this.setState((st) => ({ files, only: mine.length > 0, path: pick, src: st.src || (pick ? "file" : "") }));
         }).catch((e) => this.setState({ files: [], err: (e === null || e === void 0 ? void 0 : e.message) || "No se pudieron leer los resultados" }));
         fetch("/api/admin/accounts", { credentials: "same-origin", cache: "no-store" }).then(async (r) => {
+            var _a;
             const d = await r.json().catch(() => ({}));
             if (!r.ok || !d.ok)
                 throw new Error(d.error || `No se pudieron leer las cuentas (HTTP ${r.status}).`);
-            this.setState({ accounts: (d.accounts || []).filter((a) => !a.banned) });
+            const accounts = (d.accounts || []).filter((a) => !a.banned);
+            // el resultado actual puede proponer su cuenta (la Constancia PSOT, la de su dueño); se puede cambiar
+            const want = String(((_a = this.props.current) === null || _a === void 0 ? void 0 : _a.account) || "").toLowerCase();
+            const acc = want ? accounts.find((a) => String(a.email || "").toLowerCase() === want) || null : null;
+            this.setState((st) => ({ accounts, acc: st.acc || acc }));
         }).catch((e) => this.setState({ accounts: [], err: (e === null || e === void 0 ? void 0 : e.message) || "Error" }));
     }
     componentWillUnmount() { window.removeEventListener("keydown", this.onKey, true); }

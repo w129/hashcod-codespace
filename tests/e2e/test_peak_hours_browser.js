@@ -1,7 +1,7 @@
 'use strict';
 // Horas pico (docs/PEAK_HOURS.md), real de punta a punta: router.php por HTTPS (php-cgi, con su CSP), la bitácora real y Chromium.
 // El reloj de la plataforma se fija con HASHCOD_PEAK_CLOCK (solo pruebas) para estar dentro y fuera de las horas:
-//  - la tarjeta «Horas pico» ocupa el sitio del MCSI en la pantalla principal (que ya no está ahí), con ERDT, TBU, HUM y
+//  - la tarjeta «Horas pico» ocupa el sitio del MCSI skill-creation en la pantalla principal (que ya no está ahí), con ERDT, TBU, HUM y
 //    Database, 48 medias horas, rojo en la hora y amarillo la hora antes, la lupa de Kokonut UI, teclado y la media hora fijada;
 //  - 16:05 (TBU): un clic en una herramienta de la Toolbook o de la barra no la abre ni la cobra, sale el aviso, y el servidor
 //    responde 403 «peak_pause» en las rutas de herramientas (no en el guardado automático del espacio de trabajo);
@@ -64,7 +64,7 @@ const at = hhmm => Math.floor(Date.parse(`${rdDay}T${hhmm}:00-04:00`) / 1000);
     // 1) 16:05 — TBU: herramientas en pausa
     let s = await open(at('16:05'));
     const { page, card, api } = s;
-    assert.equal(await page.locator('section.hce').count(), 0, 'el MCSI ya no está en la pantalla principal');
+    assert.equal(await page.locator('section.hce').count(), 0, 'el MCSI skill-creation ya no está en la pantalla principal');
     assert.equal(await card.locator('.v-calendar-example__eyebrow').textContent(), 'Horas pico');
     assert.deepEqual(await card.locator('.v-peak__label abbr').allTextContents(), ['ERDT', 'TBU', 'HUM', 'Database']);
     assert.deepEqual(await card.locator('.v-peak__label abbr').evaluateAll(a => a.map(x => x.title)), ['Ecosystem of rapid-deployment tools', 'Tool-based usage', 'Hours when you use it most', 'Lo que guardas en las herramientas']);
@@ -112,7 +112,7 @@ const at = hhmm => Math.floor(Date.parse(`${rdDay}T${hhmm}:00-04:00`) / 1000);
     const ws = await api('/hashcod-workspace-state.php');
     assert.notEqual(ws.body?.code, 'peak_pause', 'el guardado automático del espacio de trabajo no se corta');
     const skills = await page.evaluate(() => fetch('/skills-editor').then(async r => ({ status: r.status, text: await r.text() })));
-    assert.equal(skills.status, 403); assert.match(skills.text, /Hora pico \(TBU\): las herramientas vuelven a las 16:30/, 'el MCSI tampoco abre');
+    assert.equal(skills.status, 403); assert.match(skills.text, /Hora pico \(TBU\): las herramientas vuelven a las 16:30/, 'el MCSI skill-creation tampoco abre');
     const jup = await page.evaluate(() => fetch('/jupyter/lab/index.html').then(async r => ({ status: r.status, text: await r.text() })));
     assert.equal(jup.status, 403); assert.match(jup.text, /peak_pause/, 'Jupyter MFA tampoco abre');
 
@@ -189,7 +189,7 @@ const at = hhmm => Math.floor(Date.parse(`${rdDay}T${hhmm}:00-04:00`) / 1000);
     if (shots) { await s.card.scrollIntoViewIfNeeded(); await s.card.screenshot({ path: path.join(shots, 'peak-movil.png') }); }
     assert.deepEqual(s.errors, []);
     await s.ctx.close();
-    console.log('Horas pico: tarjeta en el sitio del MCSI (ERDT, TBU, HUM, Database; 48 medias horas, rojo y amarillo, lupa, teclado y detalle), pausa TBU que no abre ni cobra herramientas y 403 peak_pause en el servidor (sin cortar el guardado automático, MCSI y Jupyter tampoco), ERDT lenta en cliente y servidor, aviso una hora antes, HUM y Database con la bitácora real y móvil OK');
+    console.log('Horas pico: tarjeta en el sitio del MCSI skill-creation (ERDT, TBU, HUM, Database; 48 medias horas, rojo y amarillo, lupa, teclado y detalle), pausa TBU que no abre ni cobra herramientas y 403 peak_pause en el servidor (sin cortar el guardado automático, MCSI skill-creation y Jupyter tampoco), ERDT lenta en cliente y servidor, aviso una hora antes, HUM y Database con la bitácora real y móvil OK');
   } finally {
     await browser?.close();
     await app?.close();

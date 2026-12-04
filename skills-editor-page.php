@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
-// MCSI en su propia página (/skills-editor): el mismo editor de la pantalla principal (first-screen-branched-menu-build/
+// MCSI skill-creation en su propia página (/skills-editor): el mismo editor de la pantalla principal (first-screen-branched-menu-build/
 // skills-editor-entry.jsx → components/skills-editor.bundle.js), a todo el ancho. Jupyter MFA lo abre en una pestaña desde la tarjeta
-// «MCSI» de «Other» (?embed=jupyter quita la cabecera). Solo la propia plataforma puede enmarcarla (frame-ancestors 'self').
+// «MCSI skill-creation» de «Other» (?embed=jupyter quita la cabecera). Solo la propia plataforma puede enmarcarla (frame-ancestors 'self').
 // Todo ocurre en el navegador; las llamadas que haga el editor (RaaS, tokenizar…) pasan por sus propias API con sus candados.
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/platform-period-lib.php';
@@ -23,8 +23,8 @@ function skillsEditorPageServe(): void {
     if (!platformPeriodActive()) {
         http_response_code(403);
         echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            . '<meta name="robots" content="noindex,nofollow"><title>MCSI · Hashcod Codespace</title><link rel="stylesheet" href="/components/skills-editor.bundle.css"></head>'
-            . '<body class="hsk-page"><p class="hsk-page-error" role="alert">Entra a la plataforma en <a href="/">hashcodcodespace.dev</a> para usar el MCSI.</p></body></html>';
+            . '<meta name="robots" content="noindex,nofollow"><title>MCSI skill-creation · Hashcod Codespace</title><link rel="stylesheet" href="/components/skills-editor.bundle.css"></head>'
+            . '<body class="hsk-page"><p class="hsk-page-error" role="alert">Entra a la plataforma en <a href="/">hashcodcodespace.dev</a> para usar el MCSI skill-creation.</p></body></html>';
         exit;
     }
     // Peak hours (platform-peak-lib.php): the editor is a tool, so it does not open in a TBU pause (and waits in ERDT).
@@ -35,13 +35,13 @@ function skillsEditorPageServe(): void {
         http_response_code(403);
         header('Retry-After: ' . max(1, $peak['end'] - peakNow()));
         echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            . '<meta name="robots" content="noindex,nofollow"><title>MCSI · Hashcod Codespace</title><link rel="stylesheet" href="/components/skills-editor.bundle.css"></head>'
+            . '<meta name="robots" content="noindex,nofollow"><title>MCSI skill-creation · Hashcod Codespace</title><link rel="stylesheet" href="/components/skills-editor.bundle.css"></head>'
             . '<body class="hsk-page"><p class="hsk-page-error" role="alert">Hora pico (TBU): las herramientas vuelven a las ' . peakClock($peak['end']) . ' (hora de la plataforma). Tus archivos siguen guardados en este navegador.</p></body></html>';
         exit;
     }
     $v = '20261203-jupyter1';
     echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        . '<meta name="robots" content="noindex,nofollow"><title>MCSI · Hashcod Codespace</title>'
+        . '<meta name="robots" content="noindex,nofollow"><title>MCSI skill-creation · Hashcod Codespace</title>'
         . '<link rel="stylesheet" href="/components/skills-editor.bundle.css?v=' . $v . '"></head>'
         . '<body class="hsk-page' . ($embed ? ' hsk-embed' : '') . '"><div id="hashcodSkillsEditorMount"></div>'
         . '<script src="/components/skills-editor.bundle.js?v=' . $v . '" defer></script></body></html>';

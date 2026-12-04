@@ -946,9 +946,9 @@ export default function CodeEditor() {
     {lines.slice(0, 400).map((l, i) => <span key={i} className={`hce-preview-line${file.highlighted.includes(i + 1) ? ' is-hl' : ''}`}><i>{i + 1}</i>{l || ' '}</span>)}
   </pre>;
 
-  return <section ref={card} className="v-calendar-example hce" aria-label="MCSI">
+  return <section ref={card} className="v-calendar-example hce" aria-label="MCSI skill-creation">
     <div className="hce-intro">
-      <span className="v-calendar-example__eyebrow">MCSI</span>
+      <span className="v-calendar-example__eyebrow">MCSI skill-creation</span>
       <span className="hce-hint"><Icon icon={Search01Icon} size={11} />Ctrl+F busca · clic en un número resalta la línea</span>
     </div>
     <div className={`hce-block${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} data-status={status} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
@@ -970,7 +970,7 @@ export default function CodeEditor() {
       {footer}
     </div>
     {expanded && createPortal(<div className="hce-wide-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setExpanded(false); }}>
-      <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`MCSI: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
+      <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`MCSI skill-creation: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
         {toolbarFor(true)}
         {tabsFor(true)}
         {mdBar}

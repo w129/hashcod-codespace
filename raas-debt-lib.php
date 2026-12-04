@@ -277,7 +277,7 @@ function raasDebtRouterGate(string $path): void {
     $status = raasDebtStatus($uid);
     if ($status === null || $status['state'] !== 'blocked') return;
     if (str_starts_with($path, '/api/') || str_starts_with($path, '/hashcod-') || str_starts_with($path, '/toolbox-')) raasDebtDeny($status, 'account_blocked', false);
-    // páginas (Jupyter, MCSI…): de vuelta a la plataforma, que muestra el bloqueo
+    // páginas (Jupyter, MCSI skill-creation…): de vuelta a la plataforma, que muestra el bloqueo
     header('Location: /', true, 303);
     header('Cache-Control: no-store, private');
     exit;

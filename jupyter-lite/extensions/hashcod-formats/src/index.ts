@@ -217,7 +217,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
     launcher.add({ command: addJupyterSvr(app, browser), category: 'Other', rank: 95 });
     launcher.add({ command: addKikumap(app), category: 'Other', rank: 96 });
     launcher.add({ command: addOpencriptg(app, () => browser.model.path), category: 'Other', rank: 59 });
-    launcher.add({ command: addSkillsEditor(app), category: 'Other', rank: 58 });   // the platform's MCSI, in a tab
+    launcher.add({ command: addSkillsEditor(app), category: 'Other', rank: 58 });   // the platform's MCSI skill-creation, in a tab
   }
 };
 

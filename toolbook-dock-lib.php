@@ -9,7 +9,7 @@ declare(strict_types=1);
  *   quedarse sin consultas) y guarda una copia. Solo repositorios PÚBLICOS: uno privado se rechaza aunque el token del servidor lo vea.
  * - La foto del dueño del repositorio (su avatar de GitHub) se sirve desde la plataforma (/api/toolbook/avatar), así la página no
  *   carga imágenes de otro sitio y GitHub no ve quién mira la dock. Solo de dueños que están en la dock de quien pregunta.
- * - Un bloque de código es texto con su lenguaje y su título; la dock lo dibuja con el mismo Markdown del MCSI.
+ * - Un bloque de código es texto con su lenguaje y su título; la dock lo dibuja con el mismo Markdown del MCSI skill-creation.
  * Almacén: PostgreSQL compartido (shared-kv.php) si está; si no, un archivo JSON por dueño con bloqueo.
  */
 require_once __DIR__ . '/shared-kv.php';

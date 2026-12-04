@@ -25,6 +25,7 @@ $bootstrapSyncPath = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $bootst
 // USSD (docs/USSD.md): POST /ussd lo llama el agregador de la operadora (servidor a servidor, desde centros de datos), así que va
 // antes de la puerta VPN y sin sesión ni CSRF; trae su propio secreto (USSD_WEBHOOK_SECRET) y límites. platform-ussd-lib.php
 if ($bootstrapSyncPath === '/ussd') { require_once __DIR__ . '/platform-ussd-lib.php'; ussdWebhookServe(); }
+if ($bootstrapSyncPath === '/sms') { require_once __DIR__ . '/platform-sms-lib.php'; smsWebhookServe(); }   // SMS Gateway for Android (docs/USSD.md)
 require_once __DIR__ . '/vpn-gate-lib.php';
 if ($bootstrapSyncPath === '/api/vpn-gate') vpnGateStatusApi();
 // Hashcod server installers (public; they only carry the platform address and a one-time pairing code).

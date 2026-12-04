@@ -112,3 +112,60 @@ curl -sS -X POST https://hashcodcodespace.dev/ussd -H 'X-USSD-Secret: TU_SECRETO
 ```bash
 curl -sS -X POST https://hashcodcodespace.dev/ussd -H 'X-USSD-Secret: TU_SECRETO' -H 'Content-Type: application/json' -d '{"sessionId":"prueba-2","phoneNumber":"+18095551234","text":"4826*1"}'
 ```
+
+## SMS con número propio (sin operadora)
+
+La misma consulta funciona también por SMS. No depende de la operadora: usas un chip prepago propio puesto en un Android que queda
+encendido, con la app de código abierto **SMS Gateway for Android** (capcom6/android-sms-gateway, Apache-2.0, docs.sms-gate.app).
+
+- **El usuario** manda un SMS al número del chip con su PIN y la opción, por ejemplo `4826 3`. Le llega la respuesta por SMS.
+  - Funciona en cualquier teléfono, aunque sea de teclas, y sin internet.
+  - Si manda solo el PIN, recibe las opciones; si manda cualquier otra cosa, recibe la ayuda.
+- **El Android** recibe el SMS y lo envía firmado a `POST https://hashcodcodespace.dev/sms`. La respuesta sale por la API de la app.
+  - Ese Android sí necesita internet, por WiFi o datos.
+  - Si se apaga, nadie recibe respuesta.
+- **Lo que se comparte con el USSD:** el número vinculado, el PIN, el bloqueo a los 5 fallos y los datos reales.
+  - Código: `platform-sms-lib.php`, que usa `ussdRespond` por dentro.
+  - Pruebas: `tests/test_platform_sms.php` y `tests/e2e/test_sms_gateway.js`.
+
+### Protecciones
+
+| Protección | Cómo funciona |
+|---|---|
+| Firma | Se exige la de la app: `X-Signature = hex(HMAC-SHA256(cuerpo + X-Timestamp))`, con un margen de ±5 min. Sin `SMS_WEBHOOK_SECRET`, `/sms` responde 503 |
+| Reintentos | Cada SMS se contesta una sola vez aunque la app lo reenvíe |
+| Remitentes cortos o con nombre | No se contestan (promociones de la operadora), así no hay bucles |
+| Coste por número | Como mucho 10 respuestas por hora a un mismo número; cada respuesta cuesta un SMS |
+| Números de RD | Si llegan sin `+1` (`8095551234`), se reconocen igual |
+
+### Montarlo, paso a paso
+
+1. Compra un chip prepago con SMS ilimitados y ponlo en un Android (8 o superior). Déjalo enchufado.
+2. Instala **SMS Gateway for Android** desde su página oficial (sms-gate.app o su repositorio en GitHub).
+   - Activa **Cloud server**.
+   - Anota el **usuario** y la **contraseña** que muestra.
+3. En la app, ve a **Settings → Webhooks → Signing Key** y copia la clave.
+4. En Railway, pon estas variables:
+
+   | Variable | Valor |
+   |---|---|
+   | `SMS_WEBHOOK_SECRET` | La clave de firma del paso 3 |
+   | `SMS_GATEWAY_USER` | El usuario de la app |
+   | `SMS_GATEWAY_PASSWORD` | La contraseña de la app |
+   | `SMS_NUMBER` | El número del chip tal como quieres que se vea, por ejemplo `+1 809 555 0100` |
+   | `SMS_GATEWAY_URL` | Opcional. Por defecto `https://api.sms-gate.app/3rdparty/v1`; cámbiala solo si montas tu propio servidor de la app |
+
+5. Registra el webhook una vez, con el usuario y la contraseña de la app:
+
+```bash
+curl -sS -u 'USUARIO:CONTRASEÑA' -H 'Content-Type: application/json' -d '{"url":"https://hashcodcodespace.dev/sms","event":"sms:received"}' https://api.sms-gate.app/3rdparty/v1/webhooks
+```
+
+6. Desde el teléfono vinculado, manda al número del chip un SMS con tu PIN y la opción, por ejemplo `4826 3`.
+
+### Privacidad
+
+En modo nube, las respuestas (el gasto y el límite, nunca el PIN) pasan por el servidor de sms-gate.app. Según su política, el texto
+queda reducido a un hash SHA-256 en un minuto y los mensajes se borran a los 30 días.
+
+El SMS que llega al Android sí contiene el PIN, y también queda en el teléfono del usuario. Bórralos del Android de vez en cuando.

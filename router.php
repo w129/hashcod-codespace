@@ -22,6 +22,9 @@ $bootstrapRawPath = is_string($bootstrapRawPath) ? $bootstrapRawPath : '/';
 $bootstrapSyncPath = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $bootstrapRawPath);
 // VPN gate: nobody uses the platform through a VPN, proxy or Tor (vpn-gate-lib.php). Runs before every route; the
 // administrator, public verification surfaces and static assets are exempt. /api/vpn-gate answers blocked visitors too.
+// USSD (docs/USSD.md): POST /ussd lo llama el agregador de la operadora (servidor a servidor, desde centros de datos), así que va
+// antes de la puerta VPN y sin sesión ni CSRF; trae su propio secreto (USSD_WEBHOOK_SECRET) y límites. platform-ussd-lib.php
+if ($bootstrapSyncPath === '/ussd') { require_once __DIR__ . '/platform-ussd-lib.php'; ussdWebhookServe(); }
 require_once __DIR__ . '/vpn-gate-lib.php';
 if ($bootstrapSyncPath === '/api/vpn-gate') vpnGateStatusApi();
 // Hashcod server installers (public; they only carry the platform address and a one-time pairing code).
@@ -195,6 +198,13 @@ if ($bootstrapSyncPath === '/api/platform-peak') {
     // Horas pico (la tarjeta de la pantalla principal): solo lectura, con el mismo dueño que la bitácora. platform-peak-api.php
     $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
     require __DIR__ . '/platform-peak-api.php';
+    exit;
+}
+if ($bootstrapSyncPath === '/api/ussd/config' || $bootstrapSyncPath === '/api/ussd/vincular') {
+    // La tarjeta «Acceso USSD» (bajo «Tu límite»): vincular teléfono y PIN de la cuenta con sesión. platform-ussd-api.php
+    $_SERVER['HASHCOD_USSD_PATH'] = $bootstrapSyncPath;
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/platform-ussd-api.php';
     exit;
 }
 if ($bootstrapSyncPath === '/api/platform-habit') {

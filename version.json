@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.36.0",
+  "version": "200.37.0",
   "channel": "stable",
-  "publishedAt": "2026-12-03T22:46:56Z",
+  "publishedAt": "2026-12-04T00:53:34Z",
   "history": [
+    {
+      "version": "200.37.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-04T00:53:34Z",
+      "title": "Acceso USSD",
+      "changes": [
+        "Nueva tarjeta «Acceso USSD» bajo «Tu límite»: vinculas tu teléfono y un PIN de 4 dígitos",
+        "Al marcar el código USSD consultas tu límite y tu gasto RaaS del mes sin internet (webhook real POST /ussd)",
+        "PIN cifrado, número único por cuenta, bloqueo a los 5 PIN incorrectos y secreto opcional del agregador"
+      ]
+    },
     {
       "version": "200.36.0",
       "channel": "stable",

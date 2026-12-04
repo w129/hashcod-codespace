@@ -1,0 +1,80 @@
+/* «Acceso USSD» (UssdAccess.jsx): la misma tarjeta que «Tu límite» (amount-pad.css) — blanca, borde #e5e5e5, radio 12, botón negro de
+   40px — para la columna de 240px. Verde = vinculado, rojo = bloqueado. */
+.v-ussd {
+  --us-fg: #0a0a0a; --us-muted: #737373; --us-line: #e5e5e5; --us-card: #fff; --us-soft: #f4f4f5;
+  --us-ok: #047857; --us-ok-dot: #10b981; --us-bad: #be123c; --us-ease: cubic-bezier(.23, 1, .32, 1);
+}
+.v-ussd__card {
+  display: grid; gap: 8px; width: 100%; box-sizing: border-box; padding: 12px 10px 10px;
+  border: 1px solid var(--us-line); border-radius: 12px; background: var(--us-card); box-shadow: 0 1px 2px rgba(10, 10, 10, .03); color: var(--us-fg);
+}
+.v-ussd__head { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.v-ussd__icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 999px; background: var(--us-soft); color: #3f3f46; }
+.v-ussd__icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.v-ussd__who { min-width: 0; line-height: 1.25; }
+.v-ussd__who strong { display: block; font-size: 12px; font-weight: 600; }
+.v-ussd__who p { margin: 1px 0 0; color: var(--us-muted); font-size: 10px; overflow-wrap: anywhere; }
+
+.v-ussd__status { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 8px; border-radius: 8px; background: #fafafa;
+  color: #3f3f46; font-size: 11px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.v-ussd__status b { font-weight: 600; color: var(--us-fg); white-space: nowrap; }
+.v-ussd__status span { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #d4d4d8; }
+.v-ussd__status[data-status="linked"] span { background: var(--us-ok-dot); box-shadow: 0 0 0 3px #10b98126; }
+.v-ussd__status[data-status="locked"] { background: #fff1f2; color: var(--us-bad); }
+.v-ussd__status[data-status="locked"] span { background: var(--us-bad); }
+
+.v-ussd__how { margin: 0; color: #3f3f46; font-size: 10.5px; line-height: 1.4; }
+.v-ussd__how b { font-variant-numeric: tabular-nums; }
+.v-ussd__note { min-height: 0; margin: 0; color: var(--us-muted); font-size: 10px; line-height: 1.35; }
+.v-ussd__note:empty { display: none; }
+.v-ussd__note[data-tone="ok"] { color: var(--us-ok); }
+.v-ussd__note[data-tone="bad"] { color: var(--us-bad); }
+
+.v-ussd__form { display: grid; gap: 7px; }
+.v-ussd__field { display: grid; gap: 3px; }
+.v-ussd__field span { color: #3f3f46; font-size: 10.5px; font-weight: 500; }
+.v-ussd__field input {
+  width: 100%; box-sizing: border-box; height: 34px; padding: 0 10px; border: 1px solid var(--us-line); border-radius: 9px; background: #fff;
+  color: var(--us-fg); font: 500 13px/1 inherit; font-variant-numeric: tabular-nums; outline: none; transition: border-color .15s ease-out, box-shadow .15s ease-out;
+}
+.v-ussd__field input:hover { border-color: #d4d4d8; }
+.v-ussd__field input:focus-visible { border-color: #a1a1aa; box-shadow: 0 0 0 3px #a1a1aa33; }
+.v-ussd__field input[aria-invalid="true"] { border-color: #fda4af; }
+.v-ussd__field input[type="password"] { letter-spacing: .35em; }
+
+.v-ussd__save {
+  display: flex; align-items: center; justify-content: center; height: 40px; border: 0; border-radius: 12px; background: var(--us-fg); color: #fff;
+  font: 600 12px/1 inherit; cursor: pointer; outline: none; transition: background-color .2s ease-out, color .2s ease-out, transform .12s ease-out;
+}
+.v-ussd__save:hover { background: #27272a; }
+.v-ussd__save:active { transform: scale(.985); }
+.v-ussd__save[data-state="empty"] { background: var(--us-soft); color: #71717a; cursor: default; }
+.v-ussd__save[data-state="busy"] { background: #3f3f46; cursor: progress; }
+.v-ussd__save:focus-visible, .v-ussd__secondary:focus-visible, .v-ussd__danger:focus-visible { box-shadow: 0 0 0 2px var(--us-card), 0 0 0 4px #a1a1aa; }
+
+.v-ussd__actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.v-ussd__secondary {
+  height: 32px; padding: 0 12px; border: 1px solid var(--us-line); border-radius: 10px; background: #fff; color: var(--us-fg);
+  font: 500 11.5px/1 inherit; cursor: pointer; outline: none; transition: background-color .15s ease-out;
+}
+.v-ussd__secondary:hover { background: #fafafa; }
+.v-ussd__link {
+  justify-self: center; padding: 2px 4px; border: 0; background: none; color: var(--us-muted);
+  font: 500 10.5px/1.3 inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.v-ussd__link:hover { color: var(--us-fg); }
+.v-ussd__link:focus-visible { outline: 2px solid #a1a1aa; outline-offset: 1px; border-radius: 4px; }
+
+.v-ussd__confirm { display: grid; gap: 8px; padding: 9px; border-radius: 10px; background: #fff1f2; animation: v-ussd-in .2s var(--us-ease); }
+.v-ussd__confirm p { margin: 0; color: #881337; font-size: 11px; line-height: 1.4; }
+.v-ussd__confirm div { display: flex; align-items: center; gap: 8px; }
+.v-ussd__danger { height: 32px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--us-bad); color: #fff; font: 600 11.5px/1 inherit; cursor: pointer; outline: none; }
+.v-ussd__danger:disabled { opacity: .7; cursor: progress; }
+@keyframes v-ussd-in { from { opacity: 0; transform: translateY(-4px); } }
+
+.v-ussd__retry { display: grid; gap: 6px; color: var(--us-bad); font-size: 11px; }
+.v-ussd__retry p { margin: 0; }
+.v-ussd__retry button { justify-self: start; height: 30px; padding: 0 10px; border: 1px solid var(--us-line); border-radius: 9px; background: #fff; font: 500 11px/1 inherit; cursor: pointer; }
+
+@media (max-width: 1179px) { .v-ussd__field input { height: 44px; font-size: 16px; } .v-ussd__save { height: 44px; } .v-ussd__secondary, .v-ussd__danger { height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .v-ussd__save, .v-ussd__field input, .v-ussd__secondary { transition: none; } .v-ussd__confirm { animation: none; } }

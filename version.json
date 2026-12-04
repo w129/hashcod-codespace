@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.41.2",
+  "version": "200.42.0",
   "channel": "stable",
-  "publishedAt": "2026-12-04T22:50:14Z",
+  "publishedAt": "2026-12-04T23:13:13Z",
   "history": [
+    {
+      "version": "200.42.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-04T23:13:13Z",
+      "title": "Traductor también en los componentes",
+      "changes": [
+        "El traductor al inglés ahora traduce el título, la descripción y los comentarios de los bloques Trace, las etiquetas de los diagramas y los comentarios de los bloques de código",
+        "Nunca toca el código, los datos JSON ni los identificadores"
+      ]
+    },
     {
       "version": "200.41.2",
       "channel": "stable",
@@ -505,15 +515,6 @@
       "title": "Herramientas de IDE en el editor de código",
       "changes": [
         "Barra de herramientas en el editor: conectar GitHub y crear un repositorio con tus archivos, Gist, ejecutar JavaScript, formatear con Prettier, vista previa de Markdown, tema oscuro, ZIP y paleta de comandos (Ctrl+Shift+P)."
-      ]
-    },
-    {
-      "version": "200.14.0",
-      "channel": "stable",
-      "publishedAt": "2026-11-28T13:27:32Z",
-      "title": "Selector de lenguaje en el editor de código",
-      "changes": [
-        "En el editor de código, al tocar el lenguaje abajo sube una barra con los 58 lenguajes de Hashcod Command y sus iconos, con buscador."
       ]
     }
   ]

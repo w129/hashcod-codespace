@@ -17,9 +17,41 @@ for (const l of lines) assert.equal(await translateMarkdownLine(l, 'text', same)
 
 // 2) tipos de línea
 const doc = ['---', 'Name: Prueba', 'icon: rocket', '---', '# Hola', '```js', 'const a = "hola";', '```', '$$', 'x = 1', '$$', '<details>', 'oculto', '', '| a | b |', '|---|:--:|', '[ref]: https://x.y', '> [!NOTE]', '> Nota normal', '~~~hashcod-trace', '{}', '~~~', 'fin'].join('\n');
-assert.deepEqual(lineKinds(doc), ['front', 'front', 'front', 'front', 'text', 'code', 'code', 'code', 'math', 'math', 'math', 'html', 'html', 'text', 'text', 'table-sep', 'ref', 'alert', 'text', 'code', 'code', 'code', 'text']);
+assert.deepEqual(lineKinds(doc), ['front', 'front', 'front', 'front', 'text', 'code', 'code:js', 'code', 'math', 'math', 'math', 'html', 'html', 'text', 'text', 'table-sep', 'ref', 'alert', 'text', 'code', 'code', 'code', 'text']);
 for (const k of ['front', 'code', 'math', 'html', 'table-sep', 'ref', 'alert']) assert.equal(await translateMarkdownLine('hola mundo', k, async () => 'hello world'), null, `no se traduce: ${k}`);
 assert.equal(await translateMarkdownLine('---', 'text', async () => 'x'), null, 'sin letras: nada');
+
+// 2b) componentes del editor: Trace, diagrama, tarjeta de repositorio y comentarios de los bloques de código
+const comp = ['~~~hashcod-trace', '{"id":"trace-h0ml6bel","icon":"pencil","color":"default","status":"normal","language":"typescript","diff":false,"open":true}',
+  'Nacimiento del proceso', 'Se crea **el proceso** y se valida', '\\---code---', '---code---', '// Escribe tu código aquí', 'const url = "https://x.y/hola"; // al final no',
+  '~~~', '~~~hashcod-diagram', 'title "Flujo de alta"', 'node inicio "Inicio" start', 'inicio -> fin "sigue"', '# nota del diagrama', '~~~',
+  '~~~hashcod-repo', 'https://github.com/owner/repositorio', '~~~', '```python', '#!/usr/bin/env python', '# Calcula el total', 'total = suma("hola")', '```',
+  '```sql', '-- Busca los usuarios', '```', '```css', '/* Color principal */', '```', '```', '// sin lenguaje', '```'].join('\n');
+assert.deepEqual(lineKinds(comp), ['code', 'code', 'trace-title', 'trace-text', 'code', 'code', 'code:typescript', 'code:typescript', 'code',
+  'code', 'diagram', 'diagram', 'diagram', 'diagram', 'code', 'code', 'code', 'code', 'code', 'code:python', 'code:python', 'code:python', 'code',
+  'code', 'code:sql', 'code', 'code', 'code:css', 'code', 'code', 'code', 'code']);
+const en = { 'Nacimiento del proceso': 'Birth of the process', 'Escribe tu código aquí': 'Write your code here', 'Flujo de alta': 'Sign-up flow', 'Inicio': 'Start',
+  'sigue': 'continues', 'Calcula el total': 'Calculates the total', 'Busca los usuarios': 'Find the users', 'Color principal': 'Main color' };
+const cdict = async html => en[html] ?? html.replace('el proceso', 'the process').replace('Se crea ', 'It creates ').replace(' y se valida', ' and validates it');
+const k = lineKinds(comp), L = comp.split('\n'), tr = async n => translateMarkdownLine(L[n], k[n], cdict);
+assert.equal(await tr(1), null, 'los datos JSON de Trace no se tocan');
+assert.equal(await tr(2), 'Birth of the process', 'título de Trace');
+assert.equal(await tr(3), 'It creates **the process** and validates it', 'descripción de Trace (Markdown)');
+assert.equal(await tr(4), null, 'línea escapada de la descripción');
+assert.equal(await tr(6), '// Write your code here', 'comentario del código de Trace');
+assert.equal(await tr(7), null, 'una línea con código no se toca, aunque lleve comentario al final');
+assert.equal(await tr(10), 'title "Sign-up flow"');
+assert.equal(await tr(11), 'node inicio "Start" start', 'la etiqueta sí, el id y la forma no');
+assert.equal(await tr(12), 'inicio -> fin "continues"');
+assert.equal(await tr(13), null, 'comentario del diagrama: se queda');
+assert.equal(await tr(16), null, 'tarjeta de repositorio');
+assert.equal(await tr(19), null, 'shebang');
+assert.equal(await tr(20), '# Calculates the total');
+assert.equal(await tr(21), null, 'código Python');
+assert.equal(await tr(24), '-- Find the users');
+assert.equal(await tr(27), '/* Main color */');
+assert.equal(await tr(30), null, 'bloque sin lenguaje: nada');
+assert.equal(await translateMarkdownLine('node a "Dice \\"hola\\""', 'diagram', async h => h.replace('hola', 'hi').replace('Dice', 'Says')), 'node a "Says \\"hi\\""', 'comillas escapadas en la etiqueta');
 assert.equal(await translateMarkdownLine('- ', 'text', async () => 'x'), null, 'marca sola: nada');
 
 // 3) un motor que traduce y reordena (como Bergamot): las marcas y lo protegido quedan en su sitio

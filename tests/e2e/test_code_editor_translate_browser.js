@@ -127,13 +127,47 @@ const shots = process.env.EDITOR_SHOTS;
     await page.waitForTimeout(2000);
     assert.equal((await lines())[last - 1], 'Guarda los cambios antes de salir.', 'tras deshacer se queda en español');
 
+    // 5b) Componentes insertados desde la barra: Trace (título y comentario del código; los datos JSON y el código no) y diagrama
+    // (las etiquetas sí; los ids, las flechas y las formas no).
+    await editor.focus(); await page.keyboard.press('Control+End'); await page.keyboard.press('Enter');
+    await card.locator('.hce-mdbar button[aria-label="Insertar bloque Trace"]').click();
+    const findLine = async (test, what) => {
+      const t0 = Date.now();
+      for (;;) {
+        const all = await lines(), at = all.findIndex(test);
+        if (at >= 0) return { at, all };
+        if (Date.now() - t0 > 60000) throw new Error(`${what}: ${JSON.stringify(all.slice(-12))}`);
+        await page.waitForTimeout(150);
+      }
+    };
+    await findLine(l => l === '// Write your code here', 'el comentario del código de Trace no pasó al inglés');
+    const traceTitle = (await lines()).indexOf('Nuevo bloque Trace');
+    assert.ok(traceTitle > 0, 'el título del Trace queda seleccionado (el cursor está en él): no se traduce aún');
+    await page.keyboard.type('Nacimiento del proceso', { delay: 2 });       // reemplaza el título seleccionado
+    await page.keyboard.press('ArrowDown');
+    const { all: afterTrace } = await findLine(l => /process/i.test(l) && /birth/i.test(l), 'el título del Trace no pasó al inglés');
+    const meta = afterTrace[traceTitle - 1];
+    assert.match(meta, /^\{"id":"trace-[A-Za-z0-9_-]+","icon":"pencil".*"language":"typescript"/, 'los datos JSON del Trace siguen igual');
+    assert.ok(afterTrace.includes('---code---'));
+    await page.keyboard.press('Control+End'); await page.keyboard.press('Enter'); await page.keyboard.press('Enter');
+    await card.locator('.hce-mdbar button[data-md="diagram-block"]').click();
+    await page.keyboard.press('Control+End');
+    const { all: afterDiagram } = await findLine(l => /^node fin "[^"]*" end$/.test(l) && !/Resultado/.test(l), 'las etiquetas del diagrama no pasaron al inglés');
+    const nodes = afterDiagram.filter(l => l.startsWith('node '));
+    assert.equal(nodes.length, 3);
+    assert.match(nodes[0], /^node inicio "(?!Inicio")[^"]+" start$/, 'nodo inicio: id y forma iguales, etiqueta traducida');
+    assert.match(nodes[1], /^node proceso "[^"]*(Validation|Validate|Verification)[^"]*"$/i);
+    assert.match(nodes[2], /^node fin "[^"]*(Result|Outcome)[^"]*" end$/i);
+    assert.ok(afterDiagram.includes('inicio -> proceso') && afterDiagram.includes('proceso -> fin'), 'las flechas no se tocan');
+    if (shots) await card.screenshot({ path: path.join(shots, 'translate-components.png') });
+
     // 6) Apagado: lo que se escribe se queda en español.
     await btn.click();
     assert.equal(await btn.getAttribute('aria-pressed'), 'false');
     await editor.focus(); await page.keyboard.press('Control+End');
-    await page.keyboard.insertText('Esta línea queda en español.'); await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.keyboard.insertText('Esta línea queda en español.'); await page.keyboard.press('Enter');
     await page.waitForTimeout(2000);
-    assert.ok((await lines()).includes('Esta línea queda en español.'), 'apagado no traduce');
+    { const all = await lines(); assert.ok(all.includes('Esta línea queda en español.'), 'apagado no traduce: ' + JSON.stringify(all.slice(-4))); }
 
     assert.deepEqual(errors, [], 'sin errores de página');
     assert.deepEqual(csp, [], 'sin bloqueos de CSP');
@@ -141,5 +175,6 @@ const shots = process.env.EDITOR_SHOTS;
     console.log('ok: traductor al inglés mientras se escribe (Bergamot real, es→en)');
     console.log('   ', en);
     console.log('   ', fmt);
+    console.log('   ', afterTrace[traceTitle], '|', nodes.join(' | '));
   } finally { await browser?.close(); app?.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

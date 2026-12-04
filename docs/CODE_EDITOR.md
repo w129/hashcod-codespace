@@ -73,7 +73,12 @@ modelo español → inglés (unos 22 MB; luego salen de la caché del navegador)
   donde está el cursor nunca se reescribe, ni una que cambió mientras se traducía.
 - Se conserva el Markdown: títulos, listas, citas, avisos `> [!NOTE]`, tablas (celda por celda), **negrita**, *cursiva*, ~~tachado~~,
   ==resaltado==, `código en línea`, enlaces (se traduce su texto, no la dirección), imágenes, URL, HTML, fórmulas, notas al pie y `{{variables}}`.
-- No se traducen la cabecera `---`, los bloques de código, las fórmulas `$$`, los bloques HTML ni las referencias `[id]: url`.
+- **Componentes:** en un **Trace** se traducen el título, la descripción y los comentarios de línea completa del código (`// …`,
+  `# …`, `-- …`, `/* … */`, `<!-- … -->` según su lenguaje); en un **diagrama** los textos de `node`, de las flechas `->` y de
+  `title`. Nunca sus datos JSON, el código, los ids, las formas ni la tarjeta de repositorio. En cualquier bloque de código con
+  lenguaje también se traducen sus comentarios de línea completa (no los que van al final de una línea con código). Un componente
+  insertado desde la barra se traduce al momento; lo que escribes en su ventanita, al volver al editor.
+- No se traducen la cabecera `---`, el código, las fórmulas `$$`, los bloques HTML ni las referencias `[id]: url`.
 - Cada traducción es un paso propio del historial: **Ctrl+Z** devuelve el español de esa línea (y no se vuelve a traducir sola).
 - Solo cuenta lo escrito con el botón encendido: no traduce el documento de golpe. Al apagarlo, lo que escribas queda en español.
 - **Privacidad:** el texto nunca sale del navegador. El motor es Bergamot, el de Firefox Translations (Mozilla, MPL-2.0), en WASM

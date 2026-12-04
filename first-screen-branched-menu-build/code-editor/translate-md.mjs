@@ -1,8 +1,8 @@
 // Traductor del MCSI skill-creation: una línea de Markdown → HTML con lo intocable protegido → el motor (Bergamot, el de Firefox
 // Translations) → de vuelta a Markdown. Solo se traduce el texto: la marca de la línea (#, listas, citas, tareas), el código en línea,
 // las URL de enlaces e imágenes, el HTML, las fórmulas y los escapes salen tal cual; negrita, cursiva, tachado y resaltado se
-// conservan alrededor de las palabras traducidas. Las líneas de la cabecera «---», de los bloques de código (también Trace) y de
-// fórmulas no se tocan. Sin dependencias: lo prueban tests/test_translate_md.mjs (reglas) y el e2e (motor real).
+// conservan alrededor de las palabras traducidas. La cabecera «---», el código y las fórmulas no se tocan; de los componentes
+// (Trace, diagramas) se traduce su texto: título, descripción, etiquetas y los comentarios del código. Sin dependencias: lo prueban tests/test_translate_md.mjs (reglas) y el e2e (motor real).
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = s => s.replace(/[&<>"]/g, c => ESC[c]);
@@ -119,12 +119,12 @@ export function lineKinds(doc) {
   for (; i < lines.length; i++) {
     const line = lines[i];
     if (fence) {
-      kinds[i] = 'code';
-      if (new RegExp(`^[ \\t]{0,3}${fence[0] === '`' ? '`' : '~'}{${fence.length},}[ \\t]*$`).test(line)) fence = null;
+      if (new RegExp(`^[ \\t]{0,3}${fence.mark[0] === '`' ? '`' : '~'}{${fence.mark.length},}[ \\t]*$`).test(line)) { kinds[i] = 'code'; fence = null; continue; }
+      kinds[i] = fenceKind(fence, line);
       continue;
     }
-    const f = /^[ \t]{0,3}(?:>[ \t]?)*[ \t]*(`{3,}|~{3,})/.exec(line);
-    if (f) { fence = f[1]; kinds[i] = 'code'; continue; }
+    const f = /^[ \t]{0,3}(?:>[ \t]?)*[ \t]*(`{3,}|~{3,})[ \t]*([^\s`]*)/.exec(line);
+    if (f) { fence = { mark: f[1], info: f[2].toLowerCase(), n: 0, part: 'head', lang: '' }; kinds[i] = 'code'; continue; }
     if (math) { kinds[i] = 'math'; if (/^\s*\$\$\s*$/.test(line)) math = false; continue; }
     if (/^\s*\$\$/.test(line)) { kinds[i] = 'math'; if (!/^\s*\$\$.*\$\$\s*$/.test(line)) math = true; continue; }
     if (html) { if (!line.trim()) html = false; else kinds[i] = 'html'; continue; }
@@ -134,6 +134,61 @@ export function lineKinds(doc) {
     if (/^[ \t]*(?:>[ \t]?)+\[![A-Za-z]+\][ \t]*$/.test(line)) { kinds[i] = 'alert'; continue; }
   }
   return kinds;
+}
+
+/**
+ * El tipo de una línea dentro de un bloque ``` o ~~~ (los componentes del editor también son bloques):
+ *   · Trace (~~~hashcod-trace): 1.ª línea los datos JSON (no), 2.ª el título («trace-title»), luego la descripción hasta
+ *     «---code---» («trace-text», Markdown normal) y después el código en su lenguaje («code:<lenguaje>»: solo sus comentarios).
+ *   · Diagrama (~~~hashcod-diagram, forma de texto): «diagram» (se traducen los "textos" de node, -> y title; nunca los ids).
+ *   · Tarjeta de repositorio (~~~hashcod-repo) y diagramas en JSON: nada.
+ *   · Cualquier otro bloque con lenguaje: «code:<lenguaje>» (solo comentarios de línea completa).
+ */
+function fenceKind(fence, line) {
+  const n = fence.n++;
+  if (fence.info === 'hashcod-trace') {
+    if (n === 0) { try { fence.lang = String(JSON.parse(line).language || ''); } catch { fence.lang = ''; } return 'code'; }
+    if (n === 1) return 'trace-title';
+    if (fence.part !== 'code') {
+      if (line === '---code---') { fence.part = 'code'; return 'code'; }
+      return line.startsWith('\\') ? 'code' : 'trace-text';
+    }
+    return fence.lang ? `code:${fence.lang}` : 'code';
+  }
+  if (fence.info === 'hashcod-diagram') {
+    if (fence.part === 'head' && line.trim()) fence.part = line.trim().startsWith('{') ? 'json' : 'source';
+    return fence.part === 'json' ? 'code' : 'diagram';
+  }
+  if (fence.info === 'hashcod-repo' || !fence.info) return 'code';
+  return `code:${fence.info}`;
+}
+
+// Comentarios de línea completa por lenguaje (lo de delante y detrás se queda igual; nunca se toca código ni comentarios al final
+// de una línea con código, que podrían ser parte de una cadena o de una URL).
+const SLASH = 'js javascript jsx mjs cjs ts typescript tsx c cpp c++ cc h hpp cs csharp java kotlin kt swift scala go rust rs php dart scss less groovy'.split(' ');
+const HASH = 'python py bash sh shell zsh console yaml yml ruby rb r toml dockerfile makefile perl pl powershell ps1 elixir ex nim julia'.split(' ');
+const DASH = 'sql lua haskell hs ada'.split(' ');
+const ANGLE = 'html xml svg vue svelte markdown md'.split(' ');
+function commentParts(line, lang) {
+  let m = null;
+  if (SLASH.includes(lang)) m = /^(\s*\/\*+\s*)(.*?)(\s*\*\/\s*)$/.exec(line) || /^(\s*\/\/+!?\s*)(.*?)(\s*)$/.exec(line) || /^(\s*\*+\s+)(.*?)(\s*)$/.exec(line);
+  else if (lang === 'css') m = /^(\s*\/\*+\s*)(.*?)(\s*\*\/\s*)$/.exec(line);
+  else if (HASH.includes(lang)) m = /^#!/.test(line.trim()) ? null : /^(\s*#+\s*)(.*?)(\s*)$/.exec(line);
+  else if (DASH.includes(lang)) m = /^(\s*--+\s*)(.*?)(\s*)$/.exec(line);
+  else if (ANGLE.includes(lang)) m = /^(\s*<!--\s*)(.*?)(\s*-->\s*)$/.exec(line);
+  return m && LETTER.test(m[2]) ? { lead: m[1], body: m[2], tail: m[3] } : null;
+}
+
+/** Traduce los "textos" entre comillas de una línea de diagrama (node id "Texto" forma · a -> b "Relación" · title "…"). */
+async function translateDiagramLine(line, translateHtml) {
+  const m = /^(\s*node\s+[A-Za-z_][A-Za-z0-9_.-]{0,63}\s+)("(?:[^"\\]|\\.)*")(.*)$/.exec(line)
+    || /^(\s*[A-Za-z_][A-Za-z0-9_.-]{0,63}\s*->\s*[A-Za-z_][A-Za-z0-9_.-]{0,63}\s+)("(?:[^"\\]|\\.)*")(\s*)$/.exec(line)
+    || /^(\s*title\s+)("(?:[^"\\]|\\.)*")(\s*)$/.exec(line);
+  if (!m) return line;
+  let text;
+  try { text = JSON.parse(m[2]); } catch { return line; }
+  if (typeof text !== 'string' || !LETTER.test(text)) return line;
+  return m[1] + JSON.stringify(await translateBody(text, translateHtml)) + m[3];
 }
 
 /** Traduce el texto de un trozo (una celda, o el cuerpo de una línea) con translateHtml(html) → Promise<html>. */
@@ -149,9 +204,20 @@ async function translateBody(body, translateHtml) {
  * traducir (cabecera, código, fórmulas, HTML, líneas sin letras) o si el motor la dejó igual.
  */
 export async function translateMarkdownLine(line, kind, translateHtml) {
-  if (kind !== 'text' || !LETTER.test(line)) return null;
+  if (!LETTER.test(line)) return null;
   let next;
-  if (/^\s*\|/.test(line)) {
+  if (kind === 'trace-title') {
+    const lead = /^\s*/.exec(line)[0], tail = /\s*$/.exec(line)[0], body = line.trim();
+    next = lead + await translateBody(body, translateHtml) + tail;
+  } else if (kind === 'diagram') {
+    next = await translateDiagramLine(line, translateHtml);
+  } else if (typeof kind === 'string' && kind.startsWith('code:')) {
+    const c = commentParts(line, kind.slice(5));
+    if (!c) return null;
+    next = c.lead + await translateBody(c.body, translateHtml) + c.tail;
+  } else if (kind !== 'text' && kind !== 'trace-text') {
+    return null;
+  } else if (/^\s*\|/.test(line)) {
     // fila de tabla: cada celda por su lado, las barras y la alineación tal cual
     const cells = line.split(/(?<!\\)\|/);
     const done = await Promise.all(cells.map(async (c, n) => {

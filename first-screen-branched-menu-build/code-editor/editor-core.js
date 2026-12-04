@@ -14,6 +14,7 @@ import {
 import { searchKeymap, highlightSelectionMatches, search, openSearchPanel, gotoLine } from '@codemirror/search';
 import { autocompletion, completionKeymap, closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete';
 import { tags as t } from '@lezer/highlight';
+import { liveTranslate, liveTranslateTheme } from './live-translate.js';
 // Cada lenguaje se descarga solo cuando hace falta (un trozo aparte por gramática).
 const legacy = (load, pick) => load().then(m => StreamLanguage.define(pick(m)));
 const LANGS = {
@@ -175,7 +176,7 @@ const hlGutter = gutterLineClass.compute([highlightedField], state => {
  * opts: { doc, lang, wrap, highlighted:number[], onChange(doc), onCursor({line,col,sel,lines}), onHighlight(number[]), onSave() }
  */
 export function mount(parent, opts) {
-  const langC = new Compartment(), wrapC = new Compartment(), readOnlyC = new Compartment(), titleGutterC = new Compartment();
+  const langC = new Compartment(), wrapC = new Compartment(), readOnlyC = new Compartment(), titleGutterC = new Compartment(), translateC = new Compartment();
   const emitCursor = view => {
     const sel = view.state.selection.main, line = view.state.doc.lineAt(sel.head);
     opts.onCursor?.({ line: line.number, col: sel.head - line.from + 1, sel: Math.abs(sel.to - sel.from), lines: view.state.doc.lines, cursors: view.state.selection.ranges.length });
@@ -208,6 +209,7 @@ export function mount(parent, opts) {
         lineNumbers({ domEventHandlers: { mousedown: (v, block) => toggleLine(v, v.state.doc.lineAt(block.from).number) } }),
         // Columna del botón del icono del título (solo en Markdown con cabecera «---»; sin marca no ocupa ancho).
         titleGutterC.of([]),
+        translateC.of([]), // «Traducir al inglés mientras escribes» (apagado hasta que la barra lo encienda)
         foldGutter({ markerDOM: open => { const s = document.createElement('span'); s.textContent = open ? '▾' : '▸'; s.title = open ? 'Plegar' : 'Desplegar'; return s; } }),
         highlightActiveLineGutter(), highlightSpecialChars(), history(), drawSelection(), dropCursor(),
         EditorState.allowMultipleSelections.of(true), indentOnInput(), indentUnit.of('  '), bracketMatching(), closeBrackets(),
@@ -275,6 +277,8 @@ export function mount(parent, opts) {
     // Barra de Markdown: negrita, títulos, listas, tabla, índice… (false si el archivo no es Markdown o no cambió nada).
     markdown: (name, arg) => (mdKit ? mdKit.runMarkdown(view, name, arg) : false),
     setMdRules: rules => { mdRules = { ...rules }; },
+    // Traductor al inglés mientras se escribe: handler = { translateHtml, onBusy, onError } lo enciende; null lo apaga.
+    setTranslate: handler => view.dispatch({ effects: translateC.reconfigure(handler ? [liveTranslate({ ...handler, isProgrammatic: tr => !!tr.annotation(programmatic) }), liveTranslateTheme] : []) }),
     // Icono del título (cabecera «---»): ponerlo o quitarlo (id null), y el botón del canal de números para abrir la ventanita.
     setTitleIcon: (id, color, size) => (mdKit ? mdKit.setTitleIcon(view, id, color, size) : false),
     titleIconAnchor: () => view.dom.querySelector('.hce-ti-btn') || view.dom.querySelector('.hce-title-icon'),

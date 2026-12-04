@@ -64,6 +64,30 @@ En la vista previa, `icon`, `icon-color` e `icon-size` no salen como columnas. C
 `code-editor/TitleIconPicker.jsx` (ventanita) y `markdown-kit.js` (botón e icono en el editor). Prueba:
 `node tests/e2e/test_code_editor_title_icon_browser.js` y `node tests/test_title_icons_catalog.mjs` (300 iconos reales, ids únicos, ninguna forma repetida).
 
+## Traducir al inglés mientras escribes (barra de Markdown)
+
+El botón con el icono lineal de traducir (después de «Insertar índice») enciende el traductor. La primera vez descarga el motor y el
+modelo español → inglés (unos 22 MB; luego salen de la caché del navegador) y avisa «Traductor listo». Encendido, muestra «EN».
+
+- Cada línea que escribes pasa al inglés **cuando la terminas**: Enter, mover el cursor a otra línea o salir del editor. La línea
+  donde está el cursor nunca se reescribe, ni una que cambió mientras se traducía.
+- Se conserva el Markdown: títulos, listas, citas, avisos `> [!NOTE]`, tablas (celda por celda), **negrita**, *cursiva*, ~~tachado~~,
+  ==resaltado==, `código en línea`, enlaces (se traduce su texto, no la dirección), imágenes, URL, HTML, fórmulas, notas al pie y `{{variables}}`.
+- No se traducen la cabecera `---`, los bloques de código, las fórmulas `$$`, los bloques HTML ni las referencias `[id]: url`.
+- Cada traducción es un paso propio del historial: **Ctrl+Z** devuelve el español de esa línea (y no se vuelve a traducir sola).
+- Solo cuenta lo escrito con el botón encendido: no traduce el documento de golpe. Al apagarlo, lo que escribas queda en español.
+- **Privacidad:** el texto nunca sale del navegador. El motor es Bergamot, el de Firefox Translations (Mozilla, MPL-2.0), en WASM
+  dentro de un Web Worker; la plataforma sirve el código y el modelo en `components/translator/` (sin CDN ni servicios externos) y
+  el navegador comprueba la huella SHA-256 del modelo antes de usarlo.
+
+Cómo está hecho: `first-screen-branched-menu-build/build-translator.mjs` (lo corre `npm run build`) copia el motor del paquete
+`@browsermt/bergamot-translator@0.4.9` y descarga por HTTPS el modelo `esen` de Mozilla, comprobando tamaño y SHA-256
+(`HASHCOD_TRANSLATOR_MODELS=<carpeta>` usa una copia local). `code-editor/translate-md.mjs` convierte cada línea de Markdown en HTML
+con las piezas protegidas como etiquetas y la devuelve a Markdown; `code-editor/live-translate.js` es la extensión de CodeMirror que
+vigila las líneas terminadas; `code-editor/translator-engine.js` carga el motor. Las rutas del modelo están permitidas en
+`security.php` y en `@static` del `Caddyfile` (con su copia `.gz`). Pruebas: `node tests/test_translate_md.mjs` y, real en Chromium
+con el modelo de verdad, `node tests/e2e/test_code_editor_translate_browser.js`.
+
 ## Barra de Markdown (debajo de las pestañas, solo en archivos .md)
 
 | Herramienta | Qué hace |

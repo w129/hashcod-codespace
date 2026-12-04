@@ -380,7 +380,7 @@ http://:{$PORT:8000} {
 
 	# Static assets directos con compresión y allowlist.
 	@static {
-		path *.css *.js *.mjs *.svg *.png *.jpg *.jpeg *.gif *.webp *.ico *.woff *.woff2 *.wasm *.ttf *.map *.webmanifest /components/markdown/pglite.data /components/markdown/vector.tar.gz
+		path *.css *.js *.mjs *.svg *.png *.jpg *.jpeg *.gif *.webp *.ico *.woff *.woff2 *.wasm *.ttf *.map *.webmanifest /components/markdown/pglite.data /components/markdown/vector.tar.gz /components/translator/registry.json /components/translator/esen/*
 		not path /data_storage/*
 		not path /uploads/*
 		# Hashcod server installers serve the agent's .js files through PHP (hashcod-nodes-install.php).

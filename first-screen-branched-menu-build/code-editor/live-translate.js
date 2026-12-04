@@ -1,0 +1,78 @@
+// «Traducir al inglés mientras escribes» (barra de Markdown del MCSI skill-creation): con el botón encendido, cada línea que la
+// persona escribe pasa al inglés cuando la termina (Enter, o el cursor se va a otra línea, o el editor pierde el foco). Nunca se
+// reescribe la línea donde está el cursor, ni una que cambió mientras se traducía. Cada traducción es un paso propio del historial:
+// Ctrl+Z devuelve el español de esa línea. Solo cuenta lo escrito con el botón encendido (no se traduce el documento de golpe).
+import { ViewPlugin, EditorView } from '@codemirror/view';
+import { isolateHistory } from '@codemirror/commands';
+import { lineKinds, translateMarkdownLine } from './translate-md.mjs';
+
+export function liveTranslate({ translateHtml, onBusy, onError, isProgrammatic }) {
+  return ViewPlugin.fromClass(class {
+    constructor(view) { this.view = view; this.dirty = []; this.queue = []; this.running = false; this.dead = false; }
+
+    update(u) {
+      if (u.docChanged) {
+        if (u.transactions.some(tr => isProgrammatic(tr))) { this.dirty = []; this.queue = []; return; } // otro archivo
+        this.dirty = this.dirty.map(p => u.changes.mapPos(p, 1));
+        this.queue.forEach(q => { q.pos = u.changes.mapPos(q.pos, 1); });
+        const byUser = u.transactions.some(tr => (tr.isUserEvent('input') || tr.isUserEvent('delete') || tr.isUserEvent('move')) && !tr.isUserEvent('input.translate'));
+        if (byUser) u.changes.iterChangedRanges((fA, tA, fB, tB) => {
+          const doc = u.state.doc, first = doc.lineAt(Math.min(fB, doc.length)).number, last = doc.lineAt(Math.min(tB, doc.length)).number;
+          for (let n = first; n <= last; n++) this.dirty.push(doc.line(n).from);
+        });
+        this.dirty = [...new Set(this.dirty.map(p => u.state.doc.lineAt(Math.min(p, u.state.doc.length)).from))];
+      }
+      if (u.docChanged || u.selectionSet) this.flush(false);
+    }
+
+    /** Manda a traducir las líneas tocadas que ya no tienen el cursor (o todas, al perder el foco). */
+    flush(all) {
+      const { state } = this.view, cur = state.doc.lineAt(state.selection.main.head).number;
+      const keep = [];
+      for (const pos of this.dirty) {
+        const line = state.doc.lineAt(Math.min(pos, state.doc.length));
+        if (!all && line.number === cur) { keep.push(pos); continue; }
+        if (!this.queue.some(q => state.doc.lineAt(Math.min(q.pos, state.doc.length)).number === line.number)) this.queue.push({ pos: line.from, text: line.text });
+      }
+      this.dirty = keep;
+      this.run();
+    }
+
+    async run() {
+      if (this.running || this.dead) return;
+      this.running = true;
+      onBusy?.(true);
+      try {
+        while (this.queue.length && !this.dead) {
+          const job = this.queue.shift();
+          const doc = this.view.state.doc;
+          if (job.pos > doc.length) continue;
+          const line = doc.lineAt(job.pos);
+          if (line.text !== job.text) continue; // cambió mientras esperaba: se traducirá cuando la dejen otra vez
+          const kind = lineKinds(doc.toString())[line.number - 1];
+          let next;
+          try { next = await translateMarkdownLine(job.text, kind, translateHtml); }
+          catch (err) { onError?.(err); continue; }
+          if (!next || this.dead) continue;
+          // al volver del motor: la línea sigue igual y el cursor no está en ella
+          const now = this.view.state, at = job.pos <= now.doc.length ? now.doc.lineAt(job.pos) : null;
+          if (!at || at.text !== job.text) continue;
+          if (now.doc.lineAt(now.selection.main.head).number === at.number && this.view.hasFocus) { this.dirty.push(at.from); continue; }
+          this.view.dispatch({ changes: { from: at.from, to: at.to, insert: next }, userEvent: 'input.translate', annotations: isolateHistory.of('full') });
+        }
+      } finally {
+        this.running = false;
+        onBusy?.(false);
+      }
+    }
+
+    destroy() { this.dead = true; this.queue = []; this.dirty = []; }
+  }, {
+    eventHandlers: {
+      blur() { this.flush(true); },
+    },
+  });
+}
+
+/** Marca visual del editor mientras el traductor está encendido (una franja fina en el canal de números). */
+export const liveTranslateTheme = EditorView.theme({ '.cm-gutters': { boxShadow: 'inset -2px 0 0 rgba(37, 99, 235, .35)' } });

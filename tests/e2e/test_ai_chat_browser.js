@@ -57,7 +57,7 @@ const waitFor = async (url, ms = 20000) => { const end = Date.now() + ms; for (;
     await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('hashcodCodeEditor', JSON.stringify({ files: [{ id: 'f1', name: 'saludo.js', doc: 'function saludo() {\n  return "hola";\n}\n', highlighted: [] }], active: 'f1', wrap: false, folders: [] })); } });
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('nav.hc-ai-orbit[data-ready="true"]', { timeout: 30000 });
-    // Desde 2026-12-03 el Editor de skills ya no está en la pantalla principal (allí van las «Horas pico»): el agente trabaja sobre los
+    // Desde 2026-12-03 el MCSI ya no está en la pantalla principal (allí van las «Horas pico»): el agente trabaja sobre los
     // mismos archivos guardados en este navegador (ai-chat/editor-bridge.js), que el editor muestra al abrirse en /skills-editor.
     assert.equal(await page.locator('section.hce').count(), 0);
     const chat = page.locator('.hai');

@@ -1,7 +1,7 @@
 'use strict';
-// Jupyter MFA › Other › «Editor de skills», in Chromium against the real PHP router and a REAL JupyterLite build:
-//  - the launcher's «Other» section has the «Editor de skills» card, with the editor's own HFM logo (the same path as HfmIcon.jsx);
-//  - clicking it opens a Jupyter tab with the platform's Editor de skills (/skills-editor?embed=jupyter): the same editor as the main
+// Jupyter MFA › Other › «MCSI», in Chromium against the real PHP router and a REAL JupyterLite build:
+//  - the launcher's «Other» section has the «MCSI» card, with the editor's own HFM logo (the same path as HfmIcon.jsx);
+//  - clicking it opens a Jupyter tab with the platform's MCSI (/skills-editor?embed=jupyter): the same editor as the main
 //    screen, loaded and editable (CodeMirror), without the page header; a second click goes back to that tab instead of opening another;
 //  - /skills-editor needs an active platform period, may only be framed by the platform itself, and the editor's files are the same
 //    ones the main screen keeps in this browser (shared localStorage).
@@ -59,19 +59,19 @@ const hfmPath = /<path[^>]* d="([^"]+)"/.exec(fs.readFileSync(path.join(root, 'f
     const tab = await context.newPage();
     const errors = []; tab.on('pageerror', e => errors.push(String(e)));
     await tab.goto(target + 'jupyter/lab/index.html');
-    const card = tab.locator('.jp-LauncherCard[title^="Abre el Editor de skills"]');
+    const card = tab.locator('.jp-LauncherCard[title^="Abre el MCSI"]');
     await card.waitFor({ timeout: 90000 });
     const section = tab.locator('.jp-Launcher-section', { has: card });
     assert.equal((await section.locator('.jp-Launcher-sectionTitle').textContent()).trim(), 'Other', 'the card is in «Other»');
-    assert.equal((await card.locator('.jp-LauncherCard-label').textContent()).trim(), 'Editor de skills');
+    assert.equal((await card.locator('.jp-LauncherCard-label').textContent()).trim(), 'MCSI');
     assert.equal(await card.locator(`svg path[d="${hfmPath}"]`).count(), 1, 'the icon is the editor\'s own HFM logo, as is');
     if (process.env.SKILLS_SHOT_DIR) await section.screenshot({ path: path.join(process.env.SKILLS_SHOT_DIR, 'jupyter-other.png') });
 
     await card.click();
-    const tabTitle = tab.locator('.lm-TabBar-tab', { hasText: 'Editor de skills' });
+    const tabTitle = tab.locator('.lm-TabBar-tab', { hasText: 'MCSI' });
     await tabTitle.waitFor();
     assert.equal(await tabTitle.locator(`svg path[d="${hfmPath}"]`).count(), 1, 'the Jupyter tab carries the same logo');
-    const frame = tab.frameLocator('iframe[title="Editor de skills"]');
+    const frame = tab.frameLocator('iframe[title="MCSI"]');
     await frame.locator('.hce-block').waitFor({ timeout: 30000 });
     assert.equal(await frame.locator('.hsk-page-head').isVisible(), false, 'inside Jupyter the page header is hidden');
     await frame.locator('.hce-tab', { hasText: 'skill-desde-inicio.md' }).waitFor();
@@ -92,13 +92,13 @@ const hfmPath = /<path[^>]* d="([^"]+)"/.exec(fs.readFileSync(path.join(root, 'f
 
     // a second click on the card, from a new launcher («+» of the tab bar), goes back to the same tab instead of opening another
     await tab.locator('.lm-DockPanel-tabBar .lm-TabBar-addButton').first().click();
-    const again = tab.locator('.jp-Launcher:visible .jp-LauncherCard[title^="Abre el Editor de skills"]');
+    const again = tab.locator('.jp-Launcher:visible .jp-LauncherCard[title^="Abre el MCSI"]');
     await again.waitFor();
     await again.click();
-    await tab.locator('.lm-TabBar-tab.lm-mod-current', { hasText: 'Editor de skills' }).waitFor();
-    assert.equal(await tab.locator('.lm-TabBar-tab', { hasText: 'Editor de skills' }).count(), 1, 'one tab only');
+    await tab.locator('.lm-TabBar-tab.lm-mod-current', { hasText: 'MCSI' }).waitFor();
+    assert.equal(await tab.locator('.lm-TabBar-tab', { hasText: 'MCSI' }).count(), 1, 'one tab only');
     assert.deepEqual(errors, []);
-    console.log('Jupyter MFA › Other › Editor de skills: card with the HFM logo, opens the real editor in a tab (same files, saves), header hidden, one tab, page guarded and frameable only by the platform OK');
+    console.log('Jupyter MFA › Other › MCSI: card with the HFM logo, opens the real editor in a tab (same files, saves), header hidden, one tab, page guarded and frameable only by the platform OK');
   } finally {
     await browser?.close();
     server.kill();

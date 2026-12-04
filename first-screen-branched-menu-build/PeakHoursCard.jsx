@@ -1,4 +1,4 @@
-// «Horas pico»: en el sitio del Editor de skills de la pantalla principal (que ahora vive en Jupyter MFA y en /skills-editor).
+// «Horas pico»: en el sitio del MCSI de la pantalla principal (que ahora vive en Jupyter MFA y en /skills-editor).
 // Las 48 medias horas de hoy, en hora de la plataforma (RD), en cuatro filas: ERDT (12:00, la plataforma va lenta), TBU (00:00, 16:00,
 // 18:00, 20:00, las herramientas en pausa), HUM (las horas en que más usas la plataforma) y Database (las horas en que más guardas).
 // Rojo: el evento (o tus horas de más uso / más guardado); amarillo: la hora anterior (o horas con menos). Datos reales del servidor

@@ -1,7 +1,7 @@
-// Editor de skills a pantalla completa en su propia página (/skills-editor, skills-editor-page.php): el MISMO componente de la
+// MCSI a pantalla completa en su propia página (/skills-editor, skills-editor-page.php): el MISMO componente de la
 // pantalla principal (CodeEditor.jsx, docs/CODE_EDITOR.md), con sus archivos guardados en este navegador (mismo localStorage, así
 // los archivos son los mismos en los dos sitios) y su cobro RaaS (US$1.00 una vez por pestaña, en el primer cambio real).
-// Jupyter MFA lo abre en una pestaña desde la tarjeta «Editor de skills» de «Other» (jupyter-lite/extensions/hashcod-formats).
+// Jupyter MFA lo abre en una pestaña desde la tarjeta «MCSI» de «Other» (jupyter-lite/extensions/hashcod-formats).
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import CodeEditor from './CodeEditor';
@@ -14,7 +14,7 @@ class Boundary extends React.Component {
   static getDerivedStateFromError() { return { failed: true }; }
   render() {
     return this.state.failed
-      ? <p className="hsk-page-error" role="alert">No se pudo abrir el Editor de skills. Recarga la página.</p>
+      ? <p className="hsk-page-error" role="alert">No se pudo abrir el MCSI. Recarga la página.</p>
       : this.props.children;
   }
 }
@@ -25,7 +25,7 @@ if (node && node.dataset.reactMounted !== 'true') {
   createRoot(node).render(<>
     <header className="hsk-page-head">
       <span className="hsk-page-mark"><HfmIcon /></span>
-      <h1>Editor de skills</h1>
+      <h1>MCSI</h1>
       <p>Los mismos archivos que en la pantalla principal · se guardan en este navegador</p>
     </header>
     <main className="hsk-page-main"><Boundary><CodeEditor /></Boundary></main>

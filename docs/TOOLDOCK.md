@@ -17,7 +17,7 @@ movimiento reducido; los créditos están en los comentarios del código.
 | Ampliar (E) | El lienzo ocupa casi toda la pantalla (Esc o el mismo botón lo devuelve). Queda por encima de «Cerrar sesión», la barra de políticas, Control IA y el aviso de saldo; las ventanas de las herramientas y la pantalla de cuenta bloqueada siguen encima de él. |
 | Herramientas (H) | Abre las herramientas de la plataforma. El cobro RaaS no cambia (`recordToolUse`). El menú sigue abierto mientras usas una herramienta. |
 | Agregar repositorio (R) | Pide el enlace (`https://github.com/dueño/repo` o `dueño/repo`). El servidor lee GitHub y guarda los datos. |
-| Bloque de código (C) | Título, lenguaje (26) y código, hasta 64 KB. Se dibuja con el mismo Markdown del Editor de skills (`core.tools.renderMarkdown`). Con «Markdown» se ve como documento. |
+| Bloque de código (C) | Título, lenguaje (26) y código, hasta 64 KB. Se dibuja con el mismo Markdown del MCSI (`core.tools.renderMarkdown`). Con «Markdown» se ve como documento. |
 | Fotos | Cada repositorio usa la foto de su dueño, redonda (cuadrada si es una organización). Si no carga, se muestran las iniciales. |
 | Tarjetas | Cada repositorio (foto del dueño, nombre, dueño, lenguaje, estrellas) o bloque (lenguaje, líneas) es una tarjeta en el lienzo, en una rejilla que se adapta al ancho. Arrástrala sobre otra para cambiarlas de lugar (con el dedo, mantén presionado 350 ms), o usa Alt + flechas (↑/↓ mueven una fila). El orden se guarda en la cuenta; si mueves varias veces seguidas, solo cuenta la respuesta del último cambio. |
 | RepoCard | Muestra descripción, temas, lenguaje, estrellas, forks, seguidores, issues, licencia, último cambio y rama. Botones: «Abrir en GitHub», «Copiar clone» y «Quitar» (pide confirmar). |
@@ -62,7 +62,7 @@ No necesita Premium+: cualquier sesión de la plataforma tiene su dock.
   - Cubren privado, 403, 404, duplicado, límites, orden `stale`, avatar SVG disfrazado y `homepage javascript:`.
 - `node tests/e2e/test_tooldock_browser.js`: prueba en navegador real.
   - Agregar, foto y clic en la tarjeta.
-  - Bloque dibujado con el Editor de skills y su edición.
+  - Bloque dibujado con el MCSI y su edición.
   - Reordenar con ratón y con Alt + →.
   - Lanzar la barra arriba y a la izquierda.
   - Recargar, quitar.

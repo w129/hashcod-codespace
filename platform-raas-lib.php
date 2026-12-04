@@ -23,7 +23,7 @@ const RAAS_TTL = 95 * 86400;       // a little over 3 months, so a key never out
  *   0.35–0.59  usan el servidor (procesar, guardar, publicar, buscar)
  *   0.69–0.99  IA, entrenamiento o firma con sello de tiempo
  *   1.19–1.49  varias IA a la vez, máquinas o nubes emuladas
- *   1.00       Editor de skills (decisión del dueño, 2026-12-02)
+ *   1.00       MCSI (decisión del dueño, 2026-12-02)
  *   0.80       PdfCraft · 3.00 Hashcod Craft (decisión del dueño, 2026-12-02; las dos entradas de Craft, Toolbook y paginador, usan «3-2»)
  *  20.00      Jupyter MFA, por entrada (abierto a todas las cuentas; se cobra en el servidor al cargar su página, raasChargeEntry)
  *  67.00      cada certificado PSOT emitido a una cuenta (se cobra a esa cuenta en el servidor al sellarse, constancia.php)
@@ -46,7 +46,7 @@ function raasDefaultCatalog(): array {
         'm-seal' => ['Constancias de activos', 0.99], 'm-cloudroom' => ['Cloudroom', 1.49], 'm-ubuntu' => ['Ubuntu Server', 0.59],
         'm-mail' => ['Correo (Mailflare)', 0.15], 'm-sherlock' => ['Sherlock', 0.59], 'm-cloud-services' => ['Hashcod Cloud Services', 1.19],
         'm-pdfcraft' => ['PdfCraft', 0.80],   // página 1 del paginador: al abrirse de verdad (PdfcraftTool.jsx, onOpened)
-        'm-skills' => ['Editor de skills', 1.00],   // una vez por pestaña, en el primer cambio real (lib/platform-raas.js)
+        'm-skills' => ['MCSI', 1.00],   // una vez por pestaña, en el primer cambio real (lib/platform-raas.js)
         // Cobros que solo hace el servidor (raasServerOnly): el navegador no puede anotarlos
         'psot-cert' => ['Certificado PSOT', 67.00],
     ];

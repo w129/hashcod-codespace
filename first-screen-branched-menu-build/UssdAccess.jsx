@@ -4,7 +4,7 @@ import './ussd-access.css';
 /*
  * «Acceso USSD», justo debajo de «Tu límite» (docs/USSD.md): la cuenta vincula su teléfono y un PIN de 4 dígitos; después, al marcar el
  * código de la operadora (USSD_SHORTCODE, p. ej. *1290#), consulta su límite y su gasto RaaS real del mes sin internet. El webhook es
- * POST /ussd (platform-ussd-lib.php); aquí solo se vincula, se cambia el PIN o se desvincula. Sin simulador de teléfono.
+ * POST /ussd (platform-ussd-lib.php), y también por SMS a SMS_NUMBER (POST /sms, platform-sms-lib.php); aquí solo se vincula, se cambia el PIN o se desvincula. Sin simulador de teléfono.
  * Misma tarjeta que «Tu límite» (amount-pad.css: blanca, borde #e5e5e5, radio 12, botón negro de 40px). Estados de formulario y
  * confirmación en dos pasos al estilo de los bloques de Watermelon UI (MIT), con los tokens de la columna.
  */
@@ -17,7 +17,7 @@ async function call(path, method = 'GET', body) {
   const data = await r.json().catch(() => null);
   if (!r.ok || !data?.ok) {
     const err = new Error(data?.error || 'El acceso USSD no respondió. Intenta de nuevo.');
-    err.code = data?.code || ''; err.shortcode = data?.shortcode ?? null;
+    err.code = data?.code || ''; err.shortcode = data?.shortcode ?? null; err.sms = data?.sms ?? null;
     throw err;
   }
   if (typeof data.linked !== 'boolean') throw new Error('El acceso USSD no respondió. Intenta de nuevo.');
@@ -50,7 +50,7 @@ export default function UssdAccess() {
   const load = React.useCallback(() => {
     setState({ phase: 'loading' });
     call('/config').then(d => { setCfg(d); setState({ phase: 'ready' }); })
-      .catch(e => setState(e.code === 'session' ? { phase: 'session', shortcode: e.shortcode } : { phase: 'error', text: e.message }));
+      .catch(e => setState(e.code === 'session' ? { phase: 'session', shortcode: e.shortcode, sms: e.sms } : { phase: 'error', text: e.message }));
   }, []);
   React.useEffect(() => { load(); }, [load]);
 
@@ -81,7 +81,8 @@ export default function UssdAccess() {
   }
 
   const shortcode = cfg?.shortcode ?? state.shortcode ?? null;
-  const sub = shortcode ? `Marca ${shortcode} desde tu teléfono` : 'Código USSD pendiente de la operadora';
+  const sms = cfg?.sms ?? state.sms ?? null;   // consulta por SMS con número propio (platform-sms-lib.php)
+  const sub = shortcode ? `Marca ${shortcode} desde tu teléfono` : sms ? `Envía un SMS al ${sms}` : 'Código USSD pendiente de la operadora';
   const status = !cfg ? null : cfg.locked ? 'locked' : linked ? 'linked' : 'unlinked';
 
   return (
@@ -110,6 +111,7 @@ export default function UssdAccess() {
           {status === 'locked' && <p className="v-ussd__note" data-tone="bad">5 PIN incorrectos. Pon un PIN nuevo para volver a entrar.</p>}
           {linked && cfg.usedAt && mode === 'view' && <p className="v-ussd__note">Última consulta: {when(cfg.usedAt)}</p>}
           {status === 'linked' && mode === 'view' && shortcode && <p className="v-ussd__how">Marca <b>{shortcode}</b>, escribe tu PIN y elige: 1 límite, 2 gasto, 3 resumen.</p>}
+          {status === 'linked' && mode === 'view' && sms && <p className="v-ussd__how" data-testid="ussd-sms">{shortcode ? 'O envía' : 'Envía'} un SMS al <b>{sms}</b> con tu PIN y la opción, por ejemplo «PIN 3». Funciona en cualquier teléfono, sin internet.</p>}
 
           {(!linked || mode === 'pin' || status === 'locked') && mode !== 'confirm' &&
             <form className="v-ussd__form" onSubmit={save} noValidate>

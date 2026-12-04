@@ -22,7 +22,7 @@ $rate = securityRateAllowSliding('ussd_account_' . strtolower($method), $method 
 if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados intentos. Espera un minuto.'], 429);
 
 $uid = ussdSessionUid();
-if ($uid === null) hcsJson(['ok' => false, 'code' => 'session', 'error' => 'Entra a tu cuenta para usar el acceso USSD.', 'shortcode' => ussdShortcode()], 401);
+if ($uid === null) hcsJson(['ok' => false, 'code' => 'session', 'error' => 'Entra a tu cuenta para usar el acceso USSD.', 'shortcode' => ussdShortcode(), 'sms' => ussdSmsNumber()], 401);
 try {
     if ($method === 'GET') hcsJson(['ok' => true] + ussdPublic(ussdGet($uid)));
     if ($method === 'DELETE') { ussdUnlink($uid); hcsJson(['ok' => true] + ussdPublic(null)); }

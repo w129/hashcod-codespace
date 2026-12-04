@@ -1,7 +1,7 @@
 'use strict';
 // «Acceso USSD» real de punta a punta: router.php por HTTPS (php-cgi, con su CSP), la librería USSD real con su almacén de archivos,
 // el límite y la bitácora RaaS reales, y Chromium con una cuenta con sesión.
-//  - la tarjeta va justo debajo de «Tu límite» y encima de «Invitar», con el código de USSD_SHORTCODE;
+//  - la tarjeta va justo debajo de «Tu límite» y encima de «Invitar», con el código de USSD_SHORTCODE y el número SMS_NUMBER;
 //  - vincular (número E.164 + PIN de 4 dígitos), errores del servidor a la vista, número enmascarado;
 //  - el webhook POST /ussd (form-urlencoded y JSON, text/plain, CON/END) con el gasto y el límite reales de la cuenta;
 //  - USSD_WEBHOOK_SECRET: sin el secreto, 401; 5 PIN malos bloquean y la tarjeta lo muestra; un PIN nuevo desbloquea;
@@ -22,7 +22,7 @@ const shots = process.env.USSD_SHOTS;
   const secret = crypto.randomBytes(24).toString('hex');
   const baseEnv = { HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
     APP_ENV: 'test', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'), HASHCOD_OTS_CALENDARS: 'off', REDIS_URL: '', HASHCOD_STATE_DATABASE_URL: '',
-    HASHCOD_SHARED_CLOUD_URL: 'https://127.0.0.1:9/functions/v1/hashcod-shared-cloud', HASHCOD_PEAK_OFF: '1', USSD_SHORTCODE: '*1290#', USSD_WEBHOOK_SECRET: secret };
+    HASHCOD_SHARED_CLOUD_URL: 'https://127.0.0.1:9/functions/v1/hashcod-shared-cloud', HASHCOD_PEAK_OFF: '1', USSD_SHORTCODE: '*1290#', USSD_WEBHOOK_SECRET: secret, SMS_NUMBER: '+1 809 555 0100' };
   const uid = crypto.randomUUID();
   const phone = '+1809' + (2000000 + crypto.randomInt(7999999));
   const dirs = ['platform-raas', 'platform-journal', 'platform-visits'].map(d => path.join(root, 'data_storage', d));
@@ -112,9 +112,10 @@ const shots = process.env.USSD_SHOTS;
     await card.locator('[data-testid="ussd-phone"]').waitFor();
     assert.equal(await card.locator('[data-testid="ussd-status"]').textContent(), 'Vinculado · ' + masked);
     assert.equal(await note.textContent(), `Listo: ${masked} vinculado.`);
-    assert.equal(await card.locator('.v-ussd__how').textContent(), 'Marca *1290#, escribe tu PIN y elige: 1 límite, 2 gasto, 3 resumen.');
+    assert.equal(await card.locator('.v-ussd__how').first().textContent(), 'Marca *1290#, escribe tu PIN y elige: 1 límite, 2 gasto, 3 resumen.');
+    assert.equal(await card.locator('[data-testid="ussd-sms"]').textContent(), 'O envía un SMS al +1 809 555 0100 con tu PIN y la opción, por ejemplo «PIN 3». Funciona en cualquier teléfono, sin internet.');
     const cfg = await api('/api/ussd/config');
-    assert.deepEqual([cfg.status, cfg.body.linked, cfg.body.phone, cfg.body.shortcode, cfg.body.locked], [200, true, masked, '*1290#', false]);
+    assert.deepEqual([cfg.status, cfg.body.linked, cfg.body.phone, cfg.body.shortcode, cfg.body.sms, cfg.body.locked], [200, true, masked, '*1290#', '+1 809 555 0100', false]);
     assert.ok(!JSON.stringify(cfg.body).includes(phone.slice(5, 8) + phone.slice(-4)), 'la API no devuelve el número completo');
     assert.ok(!fs.readFileSync(ussdFile, 'utf8').includes('"4826"'), 'el PIN no se guarda en claro');
     if (shots) await card.screenshot({ path: path.join(shots, 'ussd-vinculado.png') });

@@ -36,6 +36,9 @@ on:
       - first-screen-branched-menu-build/UssdAccess.jsx
       - first-screen-branched-menu-build/ussd-access.css
       - tests/test_platform_ussd.php
+      - platform-sms-lib.php
+      - tests/test_platform_sms.php
+      - tests/e2e/test_sms_gateway.js
       - tests/e2e/test_ussd_access_browser.js
       - tests/test_habit_planner_math.mjs
       - tests/e2e/test_habit_planner_browser.js
@@ -276,6 +279,7 @@ jobs:
           php tests/test_raas_budget.php
           php tests/test_platform_habit.php
           php tests/test_platform_ussd.php
+          php tests/test_platform_sms.php
           node tests/test_habit_planner_math.mjs
           php tests/test_admin_actions.php
           node tests/e2e/test_policy_consent_browser.js
@@ -286,6 +290,7 @@ jobs:
           node tests/e2e/test_admin_raas_prices_browser.js
           node tests/e2e/test_amount_pad_browser.js
           node tests/e2e/test_ussd_access_browser.js
+          node tests/e2e/test_sms_gateway.js
           node tests/e2e/test_habit_planner_browser.js
           node tests/e2e/test_platform_requests_api.js
           node tests/e2e/test_request_flowchart_browser.js

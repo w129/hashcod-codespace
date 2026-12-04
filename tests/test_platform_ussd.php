@@ -39,7 +39,7 @@ $rec = ussdLink($a, $phone, '0482');
 check($rec['enabled'] && $rec['phone'] === $phone && $rec['fails'] === 0, 'vinculado');
 $raw = (string)file_get_contents($file);
 check(!str_contains($raw, '"0482"') && !str_contains($raw, hash_hmac('sha256', '0482', ussdPinKey())) && str_contains($raw, '$argon2id$') === defined('PASSWORD_ARGON2ID'), 'el PIN no está en claro (HMAC + Argon2id)');
-check(ussdPublic(ussdGet($a)) === ['linked' => true, 'phone' => ussdMask($phone), 'locked' => false, 'updatedAt' => $rec['at'], 'usedAt' => null, 'shortcode' => null], 'lo que ve la tarjeta');
+check(ussdPublic(ussdGet($a)) === ['linked' => true, 'phone' => ussdMask($phone), 'locked' => false, 'updatedAt' => $rec['at'], 'usedAt' => null, 'shortcode' => null, 'sms' => null], 'lo que ve la tarjeta');
 check(throws(fn() => ussdLink($b, $phone, '7391'), 'otra cuenta'), 'el número de otra cuenta: rechazado');
 check(ussdGet($b) === null, 'la otra cuenta sigue sin vincular');
 

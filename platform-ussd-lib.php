@@ -179,7 +179,12 @@ function ussdEdit(string $uid, callable $fn): void {
 function ussdPublic(?array $cfg): array {
     return ['linked' => $cfg !== null && $cfg['enabled'], 'phone' => $cfg ? ussdMask($cfg['phone']) : null,
         'locked' => $cfg !== null && $cfg['fails'] >= USSD_MAX_FAILS, 'updatedAt' => $cfg['at'] ?? null, 'usedAt' => $cfg['usedAt'] ?? null,
-        'shortcode' => ussdShortcode()];
+        'shortcode' => ussdShortcode(), 'sms' => ussdSmsNumber()];
+}
+/** El número del chip de la consulta por SMS (SMS_NUMBER, platform-sms-lib.php), solo si parece un teléfono. */
+function ussdSmsNumber(): ?string {
+    $v = trim((string)getenv('SMS_NUMBER'));
+    return preg_match('/^\+?[0-9][0-9 ()-]{6,22}$/D', $v) === 1 ? $v : null;
 }
 /** El código que se muestra en la tarjeta (USSD_SHORTCODE, p. ej. «*1290#»). Sin él, se dice la verdad: aún no hay código. */
 function ussdShortcode(): ?string {

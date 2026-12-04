@@ -279,10 +279,18 @@ if [ -n "${HASHCOD_MINIRED_DATABASE_URL:-}" ]; then
       sleep 2
     done
   ) >/tmp/l8-minired.log 2>&1 &
-  if [ "$(id -u)" = "0" ]; then
-    gosu l8user /opt/l8-minired-py/bin/python /var/www/html/minired-runtime/serve.py --check
-  else
-    /opt/l8-minired-py/bin/python /var/www/html/minired-runtime/serve.py --check
+  # Mini redes es un servicio aparte: si no arranca (p. ej. su base de datos no responde), la plataforma arranca igual y el
+  # bucle de arriba lo sigue reintentando; aquí solo se deja el motivo (sin secretos) en los logs del despliegue.
+  minired_check() {
+    if [ "$(id -u)" = "0" ]; then
+      gosu l8user /opt/l8-minired-py/bin/python /var/www/html/minired-runtime/serve.py --check
+    else
+      /opt/l8-minired-py/bin/python /var/www/html/minired-runtime/serve.py --check
+    fi
+  }
+  if ! minired_check; then
+    echo "[l8] AVISO: mini redes (MRN) no arrancó; la plataforma sigue sin ese servicio y se reintenta en segundo plano." >&2
+    grep '^\[minired\]' /tmp/l8-minired.log 2>/dev/null | tail -n 3 >&2 || true
   fi
 fi
 

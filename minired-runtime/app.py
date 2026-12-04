@@ -5,6 +5,7 @@ import base64
 import binascii
 from contextlib import asynccontextmanager, closing
 import hmac
+import sys
 import uuid
 
 from fastapi import FastAPI, Query, Request
@@ -156,6 +157,22 @@ def export_page(store, owner, after, limit):
     return {"ok": True, "yaml": text, "observations": rows, "next_cursor": rows[-1]["id"] if rows else after, "has_more": has_more, "count": len(rows)}
 
 
+def startup_reason(exc):
+    """Why the runtime could not start, without the DSN, host, user or server message (those can carry secrets)."""
+    name = type(exc).__name__
+    if isinstance(exc, MiniredError):
+        hint = " Revisa HASHCOD_MINIRED_DATABASE_URL: servidor caído, red, credenciales o límite de conexiones." if exc.code == "database_unavailable" else ""
+        return f"{exc.message} ({exc.code}).{hint}"
+    if name == "OperationalError":
+        return "no hay conexión con la base de datos de mini redes (HASHCOD_MINIRED_DATABASE_URL: servidor caído, red, credenciales o límite de conexiones)"
+    sqlstate = getattr(exc, "sqlstate", None)
+    if sqlstate:
+        return f"la base de datos respondió con un error (SQLSTATE {sqlstate}, {name})"
+    if isinstance(exc, ValueError):
+        return f"configuración inválida ({name}: clave privada o certificado)"
+    return f"error inesperado ({name})"
+
+
 def create_app(store=None, key=None):
     @asynccontextmanager
     async def lifespan(application):
@@ -165,8 +182,9 @@ def create_app(store=None, key=None):
             selected_store = store if store is not None else Store()
             selected_store.ensure_schema()
             application.state.runtime = Runtime(selected_store)
-        except Exception:
-            # Never put a psycopg connection error/DSN into a lifespan traceback.
+        except Exception as exc:
+            # Never put a psycopg connection error/DSN into a lifespan traceback: only a safe reason (class, SQLSTATE) reaches the log.
+            print(f"[minired] no se pudo iniciar: {startup_reason(exc)}", file=sys.stderr, flush=True)
             raise RuntimeError("No se pudo iniciar el servicio privado de mini redes.") from None
         yield
 

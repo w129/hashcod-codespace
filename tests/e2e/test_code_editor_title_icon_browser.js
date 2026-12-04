@@ -72,8 +72,17 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'Buscar icono');
     assert.equal(await picker.locator('.hce-ti-swatch').count(), 10);
     assert.equal(await picker.locator('.hce-ti-swatch[aria-checked="true"]').getAttribute('aria-label'), 'Negro', 'negro, el predeterminado');
-    assert.ok(await picker.locator('.hce-ti-cell').count() >= 90, 'muchos iconos');
-    assert.deepEqual(await picker.locator('.hce-ti-group').allTextContents(), ['Naturaleza', 'Trabajo', 'Tecnología', 'Símbolos', 'Lugares y personas', 'Vida y objetos']);
+    assert.equal(await picker.locator('.hce-ti-cell').count(), 300, '300 iconos');
+    assert.deepEqual(await picker.locator('.hce-ti-group').allTextContents(), ['Naturaleza', 'Trabajo', 'Tecnología', 'Símbolos', 'Lugares y personas', 'Vida y objetos',
+      'Animales y paisajes', 'Clima y cielo', 'Viajes y transporte', 'Lugares', 'Comida y bebida', 'Salud y ciencia', 'Casa y herramientas', 'Ropa y accesorios',
+      'Arte y ocio', 'Dinero y comercio', 'Datos y conexiones', 'Escritura', 'Formas y emociones']);
+    // los nuevos también se encuentran en español, sin acentos
+    await page.keyboard.type('guitarra');
+    assert.deepEqual(await picker.locator('.hce-ti-cell').evaluateAll(c => c.map(b => b.dataset.icon)), ['guitar']);
+    await page.keyboard.press('Control+A'); await page.keyboard.press('Backspace');
+    await page.keyboard.type('platano');
+    assert.deepEqual(await picker.locator('.hce-ti-cell').evaluateAll(c => c.map(b => b.dataset.icon)), ['banana']);
+    await page.keyboard.press('Control+A'); await page.keyboard.press('Backspace');
     assert.equal(await picker.locator('.hce-ti-remove').count(), 0, 'sin icono todavía no hay «Quitar»');
     if (shots) await page.screenshot({ path: path.join(shots, 'titulo-iconos.png'), clip: { x: tb.x - 220, y: tb.y - 60, width: 640, height: 520 } });
     // Buscar en español (sin acentos) y elegir con el teclado.

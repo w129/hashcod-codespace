@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.39.0",
+  "version": "200.40.0",
   "channel": "stable",
-  "publishedAt": "2026-12-04T17:44:09Z",
+  "publishedAt": "2026-12-04T21:49:51Z",
   "history": [
+    {
+      "version": "200.40.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-04T21:49:51Z",
+      "title": "200 iconos más para el título",
+      "changes": [
+        "En MCSI skill-creation, la ventanita «Icono del título» pasa de 100 a 300 iconos, en 19 grupos",
+        "Grupos nuevos: animales, clima, viajes, lugares, comida, salud, casa, ropa, arte, dinero, datos, escritura y formas; todos se buscan en español"
+      ]
+    },
     {
       "version": "200.39.0",
       "channel": "stable",
@@ -503,15 +513,6 @@
       "changes": [
         "Editor de código de verdad debajo de la bitácora: 21 lenguajes, buscar y reemplazar, líneas resaltadas, pestañas, abrir archivos de tu equipo, copiar, descargar y vista amplia.",
         "Se guarda solo en tu navegador mientras escribes."
-      ]
-    },
-    {
-      "version": "200.11.1",
-      "channel": "stable",
-      "publishedAt": "2026-11-28T02:40:23Z",
-      "title": "Se quitó el desglose RaaS de Actividad",
-      "changes": [
-        "Debajo de Actividad ya no aparece el desglose «RaaS este mes» con el total acumulado."
       ]
     }
   ]

@@ -1,4 +1,4 @@
-/* MCSI en su propia página (/skills-editor): el mismo editor de la pantalla principal, a todo el ancho. Dentro de
+/* MCSI skill-creation en su propia página (/skills-editor): el mismo editor de la pantalla principal, a todo el ancho. Dentro de
    Jupyter MFA (?embed=jupyter) se quita la cabecera de la página, porque la pestaña de Jupyter ya lleva el nombre y el icono. */
 :root { color-scheme: light; --hsk-page-bg: #fafafa; --hsk-page-fg: #0a0a0a; --hsk-page-muted: #71717a; --hsk-page-line: #e5e5e5; }
 /* light like the main screen; the editor keeps its own «Tema oscuro» switch (remembered), which darkens the whole card */

@@ -1,11 +1,11 @@
-# MCSI (en /skills-editor y en Jupyter MFA)
+# MCSI skill-creation (en /skills-editor y en Jupyter MFA)
 
 > **2026-12-03:** el editor salió de la pantalla principal; su sitio lo ocupa la tarjeta «Horas pico» ([PEAK_HOURS.md](PEAK_HOURS.md)).
 > Ahora se abre en `/skills-editor` y desde Jupyter MFA › Other, con los mismos archivos de este navegador. Lo que sigue describe el
 > editor; donde dice «pantalla principal», hoy es esa página. El chat de IA de la pantalla principal sigue trabajando con «Archivos del
 > editor»: sin el editor montado los lee y escribe donde el editor los guarda (`ai-chat/editor-bridge.js`).
 
-En pantalla se llama «MCSI» (decisión del dueño, 2026-12-04; antes «Editor de skills», desde 2026-12-02); el código y este documento conservan el nombre técnico «editor de código» (`CodeEditor.jsx`, `hce-*`).
+En pantalla se llama «MCSI skill-creation» (decisión del dueño, 2026-12-04; antes «Editor de skills», desde 2026-12-02); el código y este documento conservan el nombre técnico «editor de código» (`CodeEditor.jsx`, `hce-*`).
 
 Un editor de código de verdad en la pantalla principal, con la forma del CodeBlock de shadcn/ui: cabecera con el icono y el nombre
 del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el código con números de línea y líneas resaltadas.
@@ -157,7 +157,7 @@ cambio real). Pide un periodo activo de la plataforma y solo la propia plataform
 herramienta: en una pausa TBU no abre y en ERDT tarda (horas pico). La página es de alto fijo: el código, la vista previa Markdown y el
 explorador se desplazan dentro del editor. Pruebas: `tests/e2e/test_code_editor_*_browser.js` (ya contra `/skills-editor`).
 
-En **Jupyter MFA**, el lanzador tiene en **Other** la tarjeta **«MCSI»** con el logo HFM del editor tal cual (el mismo trazo de
+En **Jupyter MFA**, el lanzador tiene en **Other** la tarjeta **«MCSI skill-creation»** con el logo HFM del editor tal cual (el mismo trazo de
 `code-editor/HfmIcon.jsx`). Al tocarla abre `/skills-editor?embed=jupyter` en una pestaña de Jupyter (sin la cabecera de la página); tocarla
 otra vez vuelve a esa pestaña. Código: `jupyter-lite/extensions/hashcod-formats/src/skills-editor.ts`. Prueba:
 `JUPYTER_BUILD_DIR=<build> node tests/e2e/test_jupyter_skills_editor.js`.

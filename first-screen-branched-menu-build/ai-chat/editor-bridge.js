@@ -1,4 +1,4 @@
-// Puente entre el chat de IA y el MCSI: el agente usa sus archivos de verdad (los mismos que se ven en sus pestañas).
+// Puente entre el chat de IA y el MCSI skill-creation: el agente usa sus archivos de verdad (los mismos que se ven en sus pestañas).
 // - Con el editor montado en esta página (/skills-editor), el editor se registra y el agente trabaja sobre él, con su estado, su
 //   deshacer y su guardado.
 // - Sin él (la pantalla principal desde 2026-12-03, donde ahora está la tarjeta «Horas pico»), el agente lee y escribe los mismos archivos
@@ -46,5 +46,5 @@ export const editorReady = () => Boolean(api) || storageOk();
 export function editor() {
   if (api) return api;
   if (storageOk()) return stored;
-  throw new Error('Este navegador no deja guardar los archivos del MCSI.');
+  throw new Error('Este navegador no deja guardar los archivos del MCSI skill-creation.');
 }

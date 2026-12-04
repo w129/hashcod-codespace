@@ -224,7 +224,7 @@ export function mount(parent, opts) {
         langC.of([]),
         wrapC.of(opts.wrap ? EditorView.lineWrapping : []),
         readOnlyC.of(EditorState.readOnly.of(false)),
-        EditorView.contentAttributes.of({ 'aria-label': 'MCSI', spellcheck: 'false', autocorrect: 'off', autocapitalize: 'off' }),
+        EditorView.contentAttributes.of({ 'aria-label': 'MCSI skill-creation', spellcheck: 'false', autocorrect: 'off', autocapitalize: 'off' }),
         EditorView.updateListener.of(u => {
           if (u.docChanged && !u.transactions.some(tr => tr.annotation(programmatic))) opts.onChange?.(u.state.doc.toString());
           if (u.docChanged || u.selectionSet) emitCursor(u.view);

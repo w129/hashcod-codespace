@@ -27,7 +27,7 @@ Saldo = meses cerrados − pagos no anulados.
   herramientas generan en el navegador (enlaces `download`/`blob:`/`data:`, `a.click()`, `showSaveFilePicker`, marcos del
   mismo origen). Es una barrera de interfaz: lo que se genera en el propio navegador no se puede impedir del todo.
 - `blocked` (venció el día 15): `raasDebtRouterGate()` responde `403 account_blocked` a `/api/*`, workspace, file vault,
-  sync, Jupyter, MCSI y servicios en la nube; las páginas vuelven a `/` (303). Siguen abiertas: sesión, período,
+  sync, Jupyter, MCSI skill-creation y servicios en la nube; las páginas vuelven a `/` (303). Siguen abiertas: sesión, período,
   aceptación de políticas, el propio saldo, diario, visitas, horas pico, rutas de admin y verificación pública de constancias.
   La plataforma muestra una pantalla de bloqueo (`RaasDebtGate.jsx`) con el saldo, la referencia, «Pagar por WhatsApp», la
   política y «Cerrar sesión»; el resto de la página queda inerte.

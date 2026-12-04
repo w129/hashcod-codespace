@@ -1,6 +1,6 @@
 # Horas pico
 
-La tarjeta **«Horas pico»** de la pantalla principal (en el sitio que tenía el MCSI) y el freno real de las herramientas a
+La tarjeta **«Horas pico»** de la pantalla principal (en el sitio que tenía el MCSI skill-creation) y el freno real de las herramientas a
 esas horas. Pedido del dueño, 2026-12-03. Las horas son de la plataforma: **República Dominicana** (`America/Santo_Domingo`, UTC−4 todo el
 año; `HASHCOD_PEAK_TZ` la cambia). El servidor no usa la zona ni el reloj del navegador, así que cambiar el reloj del equipo no salta nada.
 

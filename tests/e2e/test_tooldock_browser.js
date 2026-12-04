@@ -6,7 +6,7 @@
 //  - (+) pide el enlace: un repositorio privado se rechaza, uno público entra con la foto de su dueño (PNG servido por la plataforma);
 //    si la «foto» no es una imagen, salen sus iniciales;
 //  - tocar un repositorio abre su tarjeta (dueño/repo, descripción, temas, estrellas, licencia, Abrir en GitHub);
-//  - </> guarda un bloque de código que se dibuja con el Markdown del MCSI; se edita;
+//  - </> guarda un bloque de código que se dibuja con el Markdown del MCSI skill-creation; se edita;
 //  - los íconos se ordenan arrastrándolos con el ratón y con Alt+flecha; el orden queda en la cuenta (se recarga la página);
 //  - la dock se arrastra a otro borde y se vuelve vertical; quitar un repositorio;
 //  - 1280 y 390 px sin desbordes. TOOLDOCK_SHOTS=<dir> guarda capturas.

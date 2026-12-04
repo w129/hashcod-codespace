@@ -50,7 +50,11 @@ class OutboxDialog extends React.Component {
     fetch("/api/admin/accounts", { credentials: "same-origin", cache: "no-store" }).then(async r => {
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) throw new Error(d.error || `No se pudieron leer las cuentas (HTTP ${r.status}).`);
-      this.setState({ accounts: (d.accounts || []).filter((a: any) => !a.banned) });
+      const accounts = (d.accounts || []).filter((a: any) => !a.banned);
+      // el resultado actual puede proponer su cuenta (la Constancia PSOT, la de su dueño); se puede cambiar
+      const want = String(this.props.current?.account || "").toLowerCase();
+      const acc = want ? accounts.find((a: any) => String(a.email || "").toLowerCase() === want) || null : null;
+      this.setState((st: any) => ({ accounts, acc: st.acc || acc }));
     }).catch((e: any) => this.setState({ accounts: [], err: e?.message || "Error" }));
   }
   componentWillUnmount() { window.removeEventListener("keydown", this.onKey, true); }

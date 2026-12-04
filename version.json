@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.38.2",
+  "version": "200.39.0",
   "channel": "stable",
-  "publishedAt": "2026-12-04T16:20:25Z",
+  "publishedAt": "2026-12-04T17:44:09Z",
   "history": [
+    {
+      "version": "200.39.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-04T17:44:09Z",
+      "title": "Enviar la Constancia PSOT",
+      "changes": [
+        "En OpencriptG, con la constancia emitida, «Enviar» manda su PDF al buzón de la cuenta",
+        "La cuenta a la que se asignó la constancia aparece ya elegida; se puede cambiar"
+      ]
+    },
     {
       "version": "200.38.2",
       "channel": "stable",
@@ -502,16 +512,6 @@
       "title": "Se quitó el desglose RaaS de Actividad",
       "changes": [
         "Debajo de Actividad ya no aparece el desglose «RaaS este mes» con el total acumulado."
-      ]
-    },
-    {
-      "version": "200.11.0",
-      "channel": "stable",
-      "publishedAt": "2026-11-28T02:27:40Z",
-      "title": "Velocidad de internet al lado de «Inicio»",
-      "changes": [
-        "A la derecha de «Inicio» se ve tu velocidad de internet, medida de verdad contra el servidor de Hashcod, con su gráfica y tendencia.",
-        "Al pulsarla: bajada, subida, latencia y tus últimas mediciones; «Medir de nuevo» cuando quieras."
       ]
     }
   ]

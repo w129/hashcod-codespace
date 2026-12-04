@@ -6,8 +6,12 @@ primero de la fila de herramientas de la plataforma y lleva un punto rojo mientr
 
 ## Qué se puede enviar
 
-- **El resultado actual** de la herramienta, si lo ofrece sin necesidad de guardarlo. Hoy lo ofrece Etiquetas (`outboxCurrent()`): la
-  etiqueta que se ve en pantalla.
+- **El resultado actual** de la herramienta, si lo ofrece sin necesidad de guardarlo (`outboxCurrent()`):
+  - **Etiquetas:** la etiqueta que se ve en pantalla.
+  - **Constancia PSOT:** con la constancia ya emitida, su PDF (`/api/constancia/file/HC-….pdf`, el mismo de «Ver el certificado»), con
+    nombre `HC-….pdf` y título `Constancia HC-…`. La cuenta a la que se asignó la constancia aparece ya elegida; se puede cambiar.
+    Antes de emitir no hay resultado actual. Prueba: `tests/e2e/test_ocg_psot_send_browser.js` (emite una constancia real y comprueba
+    que llega al buzón idéntica, byte a byte).
 - **Su último resultado guardado.** `revealSavedFile` y `exportFlow` anotan cada archivo guardado o exportado. Al abrir «Enviar», ese
   resultado aparece ya elegido si es de esa herramienta y de la última media hora.
 - **Cualquier resultado del laboratorio**, con buscador y filtro por herramienta: obras de CipherLine, etiquetas, Markdown, hojas,

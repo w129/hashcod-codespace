@@ -31,6 +31,12 @@ on:
       - center-empty-state-build/habit/habit-planner.css
       - center-empty-state-build/habit/planner-math.mjs
       - tests/test_platform_habit.php
+      - platform-ussd-lib.php
+      - platform-ussd-api.php
+      - first-screen-branched-menu-build/UssdAccess.jsx
+      - first-screen-branched-menu-build/ussd-access.css
+      - tests/test_platform_ussd.php
+      - tests/e2e/test_ussd_access_browser.js
       - tests/test_habit_planner_math.mjs
       - tests/e2e/test_habit_planner_browser.js
       - center-empty-state-build/raas-prices.js
@@ -269,6 +275,7 @@ jobs:
           php tests/test_raas_prices.php
           php tests/test_raas_budget.php
           php tests/test_platform_habit.php
+          php tests/test_platform_ussd.php
           node tests/test_habit_planner_math.mjs
           php tests/test_admin_actions.php
           node tests/e2e/test_policy_consent_browser.js
@@ -278,6 +285,7 @@ jobs:
           node tests/e2e/test_raas_debt_browser.js
           node tests/e2e/test_admin_raas_prices_browser.js
           node tests/e2e/test_amount_pad_browser.js
+          node tests/e2e/test_ussd_access_browser.js
           node tests/e2e/test_habit_planner_browser.js
           node tests/e2e/test_platform_requests_api.js
           node tests/e2e/test_request_flowchart_browser.js

@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.41.0",
+  "version": "200.41.1",
   "channel": "stable",
-  "publishedAt": "2026-12-04T22:16:44Z",
+  "publishedAt": "2026-12-04T22:31:19Z",
   "history": [
+    {
+      "version": "200.41.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-04T22:31:19Z",
+      "title": "Despliegue: mini redes ya no tumba la plataforma",
+      "changes": [
+        "Si el servicio de mini redes (MRN) no arranca, la plataforma arranca igual y MRN se reintenta en segundo plano",
+        "El motivo real, sin secretos, sale en los logs del despliegue"
+      ]
+    },
     {
       "version": "200.41.0",
       "channel": "stable",
@@ -504,15 +514,6 @@
       "title": "El editor de código se veía desarmado",
       "changes": [
         "Arreglado el editor de código que salía desarmado (números encima del código y sin colores) al entrar a la plataforma."
-      ]
-    },
-    {
-      "version": "200.13.0",
-      "channel": "stable",
-      "publishedAt": "2026-11-28T03:11:29Z",
-      "title": "Ticker de HSC en la página de comienzo",
-      "changes": [
-        "A la izquierda de la versión, en la página de comienzo, aparece el ticker de HSC: el icono de la plataforma, 234.06 y el alza de $34.02 en verde."
       ]
     }
   ]

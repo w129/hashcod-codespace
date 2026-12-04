@@ -352,6 +352,8 @@ RUN cd /var/www/html/first-screen-branched-menu-build \
     && test -s /var/www/html/components/code-editor/bundle-entry.js \
     && test -s /var/www/html/components/skills-editor.bundle.js \
     && test -s /var/www/html/components/skills-editor.bundle.css \
+    && test -s /var/www/html/components/translator/translator.js && test -s /var/www/html/components/translator/worker/bergamot-translator-worker.wasm \
+    && test -s /var/www/html/components/translator/registry.json && test -s /var/www/html/components/translator/esen/model.esen.intgemm.alphas.bin.gz \
     && rm -rf /var/www/html/first-screen-branched-menu-build/node_modules /root/.npm
 
 # Build the Monaco + CodeTabs signed access gate shown over the blurred first screen.

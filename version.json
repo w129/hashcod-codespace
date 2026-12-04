@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.40.0",
+  "version": "200.41.0",
   "channel": "stable",
-  "publishedAt": "2026-12-04T21:49:51Z",
+  "publishedAt": "2026-12-04T22:16:44Z",
   "history": [
+    {
+      "version": "200.41.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-04T22:16:44Z",
+      "title": "Traductor al inglés en MCSI",
+      "changes": [
+        "Nuevo botón en la barra de Markdown: traduce al inglés cada línea al terminarla, dentro del navegador (Bergamot de Mozilla), conservando el formato",
+        "Ctrl+Z devuelve el español; la cabecera y el código no se traducen"
+      ]
+    },
     {
       "version": "200.40.0",
       "channel": "stable",
@@ -503,16 +513,6 @@
       "title": "Ticker de HSC en la página de comienzo",
       "changes": [
         "A la izquierda de la versión, en la página de comienzo, aparece el ticker de HSC: el icono de la plataforma, 234.06 y el alza de $34.02 en verde."
-      ]
-    },
-    {
-      "version": "200.12.0",
-      "channel": "stable",
-      "publishedAt": "2026-11-28T03:04:08Z",
-      "title": "Editor de código debajo de la bitácora",
-      "changes": [
-        "Editor de código de verdad debajo de la bitácora: 21 lenguajes, buscar y reemplazar, líneas resaltadas, pestañas, abrir archivos de tu equipo, copiar, descargar y vista amplia.",
-        "Se guarda solo en tu navegador mientras escribes."
       ]
     }
   ]

@@ -8,7 +8,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import {
   TextBoldIcon, TextItalicIcon, TextStrikethroughIcon, HighlighterIcon, CodeIcon, LeftToRightListBulletIcon, LeftToRightListNumberIcon,
   CheckListIcon, QuoteDownIcon, Link01Icon, Image01Icon, Table01Icon, SourceCodeIcon, SolidLine01Icon, Alert01Icon, ListViewIcon,
-  KeyboardIcon, HeadingIcon, TextWrapIcon, Copy01Icon, Tick02Icon,
+  KeyboardIcon, HeadingIcon, TextWrapIcon, Copy01Icon, Tick02Icon, TranslateIcon,
 } from '@hugeicons/core-free-icons';
 import Popover from './Popover';
 import FolderSyncButton from './FolderSyncButton';
@@ -72,7 +72,7 @@ function TableGrid({ onPick }) {
 
 export function TokenizeRocketIcon(){return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14c-1 1-2 3-2 7 4 0 6-1 7-2m0-6L6 10l3-4h5m-1 13 3 3 4-3v-5M9 13c2-5 6-10 13-11 0 7-5 12-10 14Z"/><circle cx="16" cy="8" r="2"/></svg>;}
 
-export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTrace, wrap, copied, onWrap, syncProps, onCopy, onTokenize, tokenizing, onSendMarkdown, onExportPdf, exportingPdf, onExportPng, exportingPng, onExportHtml, exportingHtml, onExportJson, exportingJson, onQrSnapshot, qrFileId }) {
+export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTrace, wrap, copied, onWrap, syncProps, onCopy, onTokenize, tokenizing, onSendMarkdown, onExportPdf, exportingPdf, onExportPng, exportingPng, onExportHtml, exportingHtml, onExportJson, exportingJson, onQrSnapshot, qrFileId, translate = 'off', translating, onTranslate }) {
   const f = formats || {};
   const [open, setOpen] = React.useState(null); // null | 'heading' | 'table' | 'alert' | 'rules'
   const refs = { heading: React.useRef(null), table: React.useRef(null), alert: React.useRef(null), rules: React.useRef(null) };
@@ -121,6 +121,16 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTr
     {btn('hr', <Icon icon={SolidLine01Icon} />, 'Línea horizontal')}
     {menuBtn('alert', <Icon icon={Alert01Icon} />, 'Aviso (nota, consejo, advertencia…)')}
     {btn('toc', <Icon icon={ListViewIcon} />, 'Insertar índice de títulos')}
+    {/* Traductor al inglés mientras se escribe (Bergamot en el navegador). Botón de alternar, adaptado del patrón «toggle con
+        estado» de Watermelon UI / Beautiful UI: aria-pressed, aria-busy mientras descarga, y un distintivo «EN» cuando está encendido. */}
+    <button key="translate" type="button" className={`hce-md-btn hce-md-btn--translate${translate === 'on' ? ' is-on' : ''}${translate === 'loading' ? ' is-loading' : ''}${translating ? ' is-working' : ''}`}
+      data-md="translate" aria-pressed={translate === 'on'} aria-busy={translate === 'loading' || Boolean(translating)}
+      aria-label={translate === 'on' ? 'Traductor al inglés encendido: pulsa para apagarlo' : translate === 'loading' ? 'Preparando el traductor al inglés' : 'Traducir al inglés mientras escribes'}
+      title={translate === 'on' ? 'Traduciendo al inglés al terminar cada línea (pulsa para apagar)' : translate === 'loading' ? 'Preparando el traductor…' : 'Traducir al inglés mientras escribes'}
+      onMouseDown={keep} onClick={() => onTranslate?.()}>
+      <Icon icon={TranslateIcon} />
+      {translate !== 'off' && <span className="hce-md-translate-badge" aria-hidden="true">{translate === 'loading' ? '' : 'EN'}</span>}
+    </button>
     {sep('m4')}
     {menuBtn('rules', <><Icon icon={KeyboardIcon} size={14} /><span className="hce-md-btn-text">Controles</span><span className="hce-md-badge">{on}</span></>, `Controles de escritura (${on} de ${WRITING_RULES.length} activos)`, { cls: 'hce-md-btn--wide' })}
     {sep('file-actions')}

@@ -33,6 +33,7 @@ import TitleIconPicker from './code-editor/TitleIconPicker';
 import { registerEditor } from './ai-chat/editor-bridge';
 import { recordSkillsEditorUse } from './lib/platform-raas';
 import { readFrontMatter, titleIcon, AFRICAN_TREE } from './code-editor/title-icons.mjs';
+import { loadTranslator, translateHtml } from './code-editor/translator-engine.js';
 
 const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261202-raas1';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
@@ -579,6 +580,32 @@ export default function CodeEditor() {
   React.useEffect(() => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* sin almacenamiento */ } }, [prefs]);
   prefsRef.current = prefs;
   React.useEffect(() => { editor.current?.setMdRules(prefs.mdRules); }, [prefs.mdRules, status]);
+  // «Traducir al inglés mientras escribes»: off | loading (descargando el motor y el modelo) | on. Se apaga al recargar.
+  const [translate, setTranslate] = React.useState('off');
+  const [translating, setTranslating] = React.useState(false);
+  const translateErrors = React.useRef(0);
+  const toggleTranslate = () => {
+    if (translate !== 'off') { setTranslate('off'); setToast({ text: 'Traductor apagado: lo que escribas se queda en español.' }); return; }
+    setTranslate('loading');
+    setToast({ text: 'Preparando el traductor (unos 22 MB, solo la primera vez)…' });
+    loadTranslator().then(() => {
+      translateErrors.current = 0;
+      setTranslate(v => (v === 'loading' ? 'on' : v));
+      setToast({ text: 'Traductor listo: cada línea que termines pasa al inglés. Ctrl+Z la devuelve al español.' });
+    }, err => {
+      setTranslate('off');
+      setToast({ text: `No se pudo preparar el traductor: ${err?.message || 'error desconocido'}. Revisa tu conexión e inténtalo de nuevo.` });
+    });
+  };
+  React.useEffect(() => {
+    const on = translate === 'on' && lang.id === 'markdown' && status === 'ready';
+    editor.current?.setTranslate?.(on ? {
+      translateHtml,
+      onBusy: setTranslating,
+      onError: err => { if (++translateErrors.current === 1) setToast({ text: `Una línea no se pudo traducir: ${err?.message || 'error del motor'}. Se quedó en español.` }); },
+    } : null);
+    if (!on) setTranslating(false);
+  }, [translate, lang.id, status, file.id]);
   React.useEffect(() => {
     if (status !== 'ready' || !editor.current?.view) return undefined;
     return bindKeyboardLayout(editor.current.view, prefs.keyboardLayout);
@@ -901,7 +928,7 @@ export default function CodeEditor() {
     </div>
   </div>;
   const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} onInput={onPreviewInput} onPointerDown={onDiagramDown} onPointerMove={onDiagramMove} onPointerUp={e=>finishDiagramDrag(e)} onPointerCancel={e=>finishDiagramDrag(e,true)} onLostPointerCapture={e=>finishDiagramDrag(e,true)} onKeyDown={onDiagramKey} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
-  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} qrFileId={file.id} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
+  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} qrFileId={file.id} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} translate={translate} translating={translating} onTranslate={toggleTranslate} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
   const tokenLabel = tokenError ? 'Tokens no disponibles' : tokenCount === undefined ? 'Calculando tokens…' : `${tokenCount.toLocaleString('es-DO')} ${tokenCount === 1 ? 'token' : 'tokens'}`;
   const header = <div className="hce-header">
     <div className="hce-title">

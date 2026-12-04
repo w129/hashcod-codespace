@@ -720,6 +720,8 @@ function securityIsAllowedStatic($uri) {
     if ($uri === '/' || $uri === '') return false;
     // PGlite bundles are public runtime assets; do not allow arbitrary .data/.gz files.
     if (in_array($uri, ['/components/markdown/pglite.data', '/components/markdown/vector.tar.gz'], true)) return true;
+    // Traductor del MCSI skill-creation (first-screen-branched-menu-build/build-translator.mjs): el registro y el modelo es→en.
+    if (in_array($uri, ['/components/translator/registry.json', '/components/translator/esen/model.esen.intgemm.alphas.bin', '/components/translator/esen/lex.50.50.esen.s2t.bin', '/components/translator/esen/vocab.esen.spm'], true)) return true;
     if (!preg_match('/\.(svg|png|jpe?g|gif|webp|ico|css|js|mjs|wasm|woff2?|ttf|map)$/i', $uri)) {
         return false;
     }

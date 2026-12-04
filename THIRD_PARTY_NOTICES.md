@@ -414,3 +414,15 @@ THE SOFTWARE.
 - The AI chat (`first-screen-branched-menu-build/ai-chat/`) adapts the patterns of its AI components — AI Input Selector, AI Model
   Selector, AI Context Meter, AI State Loading, AI Tool Calls, AI Tool Approval, AI Diff Review and AI Inline Citations — to the
   platform's own React + CSS (no Tailwind, no `motion`), with Spanish copy, dark mode and reduced motion. No source file was copied.
+
+## Bergamot translator and the Firefox Translations Spanish → English model
+
+The "Traducir al inglés mientras escribes" button of the MCSI skill-creation Markdown bar runs Mozilla's Bergamot translation engine
+in the browser (WebAssembly in a Web Worker). The engine files and the `esen` model are copied/downloaded at build time by
+`first-screen-branched-menu-build/build-translator.mjs` and served unmodified from `components/translator/` (not committed).
+
+- Engine: bergamot-translator 0.4.9 (`@browsermt/bergamot-translator`), https://github.com/browsermt/bergamot-translator
+- Model: `esen` (model.esen.intgemm.alphas.bin, lex.50.50.esen.s2t.bin, vocab.esen.spm), Project Bergamot / Firefox Translations, https://github.com/mozilla/firefox-translations-models
+- Copyright: Mozilla Foundation and the Bergamot project contributors
+- License: Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/); source code available at the links above
+

@@ -119,6 +119,8 @@ select.hgdw-input { padding-right: 6px; }
 .hgdw-lockbox p { margin: 0; max-width: 46ch; color: var(--w-mute); font-size: 12.5px; }
 .hgdw-lockbox .hgd-new { width: min(360px, 100%); }
 .hgdw-lockbox .hgd-input { height: 34px; font-size: 13px; }
+.hgdw-lockbox .hgd-new { flex-wrap: nowrap; }
+.hgdw-lockbox .hgd-new .hgd-btn { flex: none; width: auto; min-height: 34px; padding: 0 16px; }
 .hgdw-lockbox-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--w-lock-bg); color: var(--w-lock); }
 .hgdw-meta-box { border-top: 1px solid var(--w-line); padding-top: 10px; }
 .hgdw-meta-box summary { color: var(--w-mute); font-size: 12px; font-weight: 600; cursor: pointer; }

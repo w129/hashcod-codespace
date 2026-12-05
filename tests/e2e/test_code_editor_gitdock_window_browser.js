@@ -229,7 +229,7 @@ const shots = process.env.EDITOR_SHOTS;
       await win.getByRole('tab', { name: 'Bóveda' }).click();
       await win.locator('.hgdw-row[data-id="plan-de-despliegue-privado"]').click();
       await win.screenshot({ path: path.join(shots, 'gitdock-ventana-oscuro.png') });
-      await page.setViewportSize({ width: 390, height: 844 });
+      await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(300);
       await win.screenshot({ path: path.join(shots, 'gitdock-ventana-telefono.png') });
       await page.setViewportSize({ width: 1440, height: 900 });
     }

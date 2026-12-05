@@ -8,6 +8,10 @@ on:
     branches: [main]
     paths:
       - mldsa-access.php
+      - signed-intake-lib.php
+      - signed-intake-api.php
+      - scripts/mlkem1024_access.py
+      - tests/test_signed_intake.php
       - components/first-screen-mobile.css
       - tests/e2e/test_first_screen_mobile_browser.js
       - policy-consent-lib.php
@@ -287,6 +291,8 @@ jobs:
           php tests/test_platform_habit.php
           php tests/test_platform_ussd.php
           php tests/test_platform_sms.php
+          python3 -c 'import pqcrypto' 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages pqcrypto==1.0.0   # Entrega firmada: ML-KEM-1024 y ML-DSA-87 de verdad
+          php tests/test_signed_intake.php
           node tests/test_habit_planner_math.mjs
           node tests/test_title_icons_catalog.mjs
           node tests/test_translate_md.mjs

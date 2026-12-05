@@ -122,6 +122,10 @@ body.hau-open { overflow: hidden !important; }
 .hau-guest:hover:not(:disabled) { background: #f1efe8; }
 .hau-guest:focus-visible { outline: 2px solid #141413; outline-offset: 3px; }
 .hau-guest:disabled { opacity: .6; cursor: wait; }
+.hau-intake { flex: 0 0 50px; width: 50px; min-height: 50px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #d9d6cc; color: #141413; background: #fff; cursor: pointer; }
+.hau-intake:hover:not(:disabled) { background: #f1efe8; }
+.hau-intake:focus-visible { outline: 2px solid #141413; outline-offset: 3px; }
+.hau-intake:disabled { opacity: .6; cursor: wait; }
 .hau-guest-note { margin: 0; color: #6c6b64; font-size: 12px; line-height: 1.5; }
 .hac .hac-guest { display: inline-flex; padding: 3px 7px; border: 1px solid currentColor; border-radius: 999px; font-size: 11px; }
 .hpa-guest-opening { padding: 12px; text-align: center; }

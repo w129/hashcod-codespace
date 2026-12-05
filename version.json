@@ -1,9 +1,22 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.47.0",
+  "version": "200.48.0",
   "channel": "stable",
-  "publishedAt": "2026-12-05T16:58:58Z",
+  "publishedAt": "2026-12-05T18:13:30Z",
   "history": [
+    {
+      "version": "200.48.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-05T18:13:30Z",
+      "title": "Entrega firmada con Dilithium-5 desde el inicio de sesión",
+      "changes": [
+        "Nuevo botón en «Inicia sesión» que abre una ventana con los logos de Hashcod y OpencriptG para enviar archivos al administrador",
+        "Datos personales y de empresa (nombre, teléfono, cédula, razón social, RNC) y archivos cifrados con ML-KEM-1024 + AES-256-GCM y firmados con Dilithium-5 (ML-DSA-87) al llegar",
+        "Recibo firmado verificable por cualquiera y elección de cara Notionists",
+        "«Continuar (Crear desde 0)» vuelve al inicio de sesión",
+        "Admin: Negocio › Entregas firmadas (D5) con verificación, datos descifrados, descarga y borrado"
+      ]
+    },
     {
       "version": "200.47.0",
       "channel": "stable",
@@ -512,15 +525,6 @@
       "changes": [
         "En la vista previa, el icono del título queda siempre nivelado con la tabla de la cabecera, también a tamaño grande.",
         "En el editor, el botón del árbol se queda a la altura del número de línea aunque el icono haga crecer la fila."
-      ]
-    },
-    {
-      "version": "200.19.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T15:41:16Z",
-      "title": "Icono del título al final de la fila en la vista previa",
-      "changes": [
-        "En la vista previa, el icono del título va al final de la fila del título, en el borde derecho, y ya no pegado a la tabla."
       ]
     }
   ]

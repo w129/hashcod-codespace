@@ -8,6 +8,8 @@ import { openAdminKeyDialog } from './AdminKeyDialog';
 import { KeyFileDrop, XuDniPanel } from './PqKeyUpload';
 import XuDniIcon from './XuDniIcon';
 import XuDniCreateIcon from './XuDniCreateIcon';
+import IntakeIcon from './IntakeIcon';
+import IntakeWindow from './IntakeWindow';
 import './platform-auth.css';
 
 // Hashcod accounts (through /api/platform-auth): an account is created with one tap and opened only with its own xu.dni (the secret half of a
@@ -113,6 +115,9 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   const [privateKey, setPrivateKey] = useState(null), [privateKeyName, setPrivateKeyName] = useState(''), [privateKeyError, setPrivateKeyError] = useState('');
   const [error, setError] = useState(available ? '' : 'El servicio de cuentas no responde. Intenta de nuevo en un momento.');
   const [notice, setNotice] = useState(''), [code, setCode] = useState(''), [fresh, setFresh] = useState(null);
+  // «Entrega firmada» (IntakeWindow.jsx): archivos y datos para el administrador, firmados con Dilithium-5 al llegar. Continuar vuelve aquí.
+  const [intake, setIntake] = useState(false), intakeButton = useRef(null);
+  const closeIntake = () => { setIntake(false); pick('login'); requestAnimationFrame(() => intakeButton.current?.focus()); };
   const root = useRef(null), first = useRef(null);
   // Cloudflare Turnstile: required to enter, shown under the submit button. Only for the e-mail/password
   // login and signup forms, not the recovery flow (which never creates a new session on its own) or GitHub.
@@ -325,6 +330,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           {error && <p className="hau-error" role="alert">{error}</p>}
           <div className="hau-actions">
             {!signup && <button className="hau-submit" type="submit" disabled={busy}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : 'Entrar'}</button>}
+            <button ref={intakeButton} type="button" className="hau-intake" onClick={() => setIntake(true)} disabled={busy} aria-haspopup="dialog" aria-label="Enviar archivos firmados al administrador" title="Entrega firmada · Dilithium-5" data-intake="open"><IntakeIcon /></button>
             <a className="hau-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Escribir a DIKTATCART por WhatsApp" title="WhatsApp DIKTATCART"><WhatsAppMark /></a>
             {mode === 'login' && <button type="button" className="hau-guest" onClick={enterGuest} disabled={busy} aria-label="Entrar como invitado · Premium+ por 3 días" title="Entrar como invitado · Premium+ por 3 días">
               <GuestTicketIcon />
@@ -344,6 +350,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
         </form>}
       </div>
     </section>
+    {intake && <IntakeWindow onContinue={closeIntake} turnstile={turnstile} loadTurnstile={loadTurnstileEngine} />}
   </div>, document.body);
 }
 

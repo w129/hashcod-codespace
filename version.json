@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.45.1",
+  "version": "200.45.2",
   "channel": "stable",
-  "publishedAt": "2026-12-05T16:01:51Z",
+  "publishedAt": "2026-12-05T16:13:19Z",
   "history": [
+    {
+      "version": "200.45.2",
+      "channel": "stable",
+      "publishedAt": "2026-12-05T16:13:19Z",
+      "title": "Iconos con una sola escala de radios",
+      "changes": [
+        "Nueva skill de iconos: control del radio de las esquinas",
+        "El icono Exportar como skill (ZIP) usa la escala exterior 2 px · interior concéntrico, con curvas Bézier cúbicas"
+      ]
+    },
     {
       "version": "200.45.1",
       "channel": "stable",
@@ -509,15 +519,6 @@
       "changes": [
         "En el editor de código, si un Markdown empieza con una cabecera --- arriba y abajo, junto al número del título sale un árbol: al tocarlo se abre a su derecha una ventanita con unos 100 iconos lineales, buscador y colores (negro el predeterminado).",
         "El icono elegido queda a la derecha del título, en el editor y en la vista previa, y se guarda en la propia cabecera."
-      ]
-    },
-    {
-      "version": "200.17.3",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T11:43:27Z",
-      "title": "Sin letrero sobre la mascota",
-      "changes": [
-        "El panda ya no muestra el letrero de arriba («backend · POST…», «frontend», «listo»); sigue caminando y reaccionando igual."
       ]
     }
   ]

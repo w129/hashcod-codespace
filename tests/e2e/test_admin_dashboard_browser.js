@@ -393,7 +393,7 @@ async function enter(port) {
       // Dokploy, below everything in the menu, with the Dokploy mark: the users' platforms by DNI account (admin-dokploy-lib.php).
       if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
       const dokLink = page.locator('.hadm-menu-link--tool', { hasText: 'Dokploy' });
-      assert.equal(await page.locator('.hadm-menu .hadm-menu-link').last().textContent(), 'Dokploy', 'Dokploy is the last entry of the menu');
+      assert.deepEqual(await page.locator('.hadm-menu .hadm-menu-link--tool').allTextContents(), ['Dokploy', 'OpencriptG', 'Mercado', 'MRN'], 'Dokploy opens the tools group at the end of the menu');
       assert.equal(await dokLink.locator('svg path').count(), 3, 'with the three paths of the original Dokploy icon, left of the text');
       assert(await dokLink.evaluate(a => a.querySelector('svg').getBoundingClientRect().right <= [...a.querySelector('.hadm-menu-label').childNodes].find(n => n.nodeType === 3).parentElement.getBoundingClientRect().right), 'icon inside the label');
       await dokLink.click();

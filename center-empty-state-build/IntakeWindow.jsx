@@ -2,11 +2,12 @@ import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } f
 import { createPortal } from 'react-dom';
 import { FACE_NAMES, faceSvg } from './notionist-face.js';
 import IntakeIcon from './IntakeIcon';
+import { sealEnvelope, sha512Hex } from './intake-crypto.js';
 import './intake-window.css';
 
-// «Entrega firmada» (docs/SIGNED_INTAKE.md): se abre desde «Inicia sesión», antes de tener cuenta. Archivos y datos para el administrador:
-// al llegar, el servidor (signed-intake-lib.php) cifra los datos y cada archivo con ML-KEM-1024 + AES-256-GCM y firma el envío con
-// Dilithium-5 / ML-DSA-87. Este navegador no cifra ni firma: manda por HTTPS y recibe el recibo firmado, que se puede guardar.
+// «Entrega firmada» v2 (docs/SIGNED_INTAKE.md): se abre desde «Inicia sesión», antes de tener cuenta. Archivos y datos para el administrador:
+// ESTE navegador los cifra (intake-crypto.js: ML-KEM-1024 con la llave pública del administrador + AES-256-GCM) antes de mandarlos. El
+// servidor (signed-intake-lib.php) solo recibe lo cifrado, lo firma con Dilithium-5 / ML-DSA-87 y devuelve el recibo firmado.
 // Cabecera: el logotipo de Hashcod Codespace y la gota de OpencriptG con las proporciones de la portada (components/entry-brand-hero.css).
 // Patrones de la zona de archivos y de la lista adaptados de Watermelon UI (MIT) y Beautiful UI, con los tokens .hin de aquí.
 
@@ -48,11 +49,12 @@ function cedulaOk(d) {
 }
 const fmtCedula = v => { const d = v.replace(/\D/g, '').slice(0, 11); return d.length > 10 ? `${d.slice(0, 3)}-${d.slice(3, 10)}-${d.slice(10)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d; };
 
-function send(fields, files, turnstileToken, onProgress) {
+// Solo sale lo cifrado: el sobre (JSON sin nada en claro) y el cifrado de cada archivo, con nombres neutros.
+function send(envelope, cts, turnstileToken, onProgress) {
   return new Promise(resolve => {
     const fd = new FormData();
-    fd.append('data', JSON.stringify({ ...fields, ...(turnstileToken ? { turnstileToken } : {}) }));
-    for (const f of files) fd.append('files[]', f, f.name);
+    fd.append('envelope', JSON.stringify({ ...envelope, ...(turnstileToken ? { turnstileToken } : {}) }));
+    cts.forEach((ct, n) => fd.append('files[]', new Blob([ct], { type: 'application/octet-stream' }), `${n}.bin`));
     const xhr = new XMLHttpRequest();
     xhr.open('POST', '/api/intake');
     xhr.responseType = 'json';
@@ -73,6 +75,13 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
   const [f, setF] = useState(EMPTY), [files, setFiles] = useState([]), [errors, setErrors] = useState({}), [error, setError] = useState('');
   const [busy, setBusy] = useState(false), [progress, setProgress] = useState(0), [receipt, setReceipt] = useState(null), [drag, setDrag] = useState(false);
   const root = useRef(null), picker = useRef(null), first = useRef(null);
+  const [box, setBox] = useState(null), [step, setStep] = useState('');   // la llave pública del administrador (GET /api/intake)
+  useEffect(() => {
+    const c = new AbortController();
+    fetch('/api/intake', { cache: 'no-store', signal: c.signal }).then(r => r.json()).then(d => setBox(d?.ok ? d : { open: false, error: true }))
+      .catch(() => { if (!c.signal.aborted) setBox({ open: false, error: true }); });
+    return () => c.abort();
+  }, []);
   const set = (k, v) => { setF(s => ({ ...s, [k]: v })); setErrors(e => { if (!e[k]) return e; const n = { ...e }; delete n[k]; return n; }); setError(''); };
 
   // Cloudflare Turnstile, si la plataforma lo exige (el mismo motor que ya cargó «Inicia sesión»).
@@ -123,18 +132,29 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
     setErrors(bad);
     if (Object.keys(bad).length) { setError('Revisa los campos marcados.'); requestAnimationFrame(() => root.current?.querySelector('.is-bad input, .is-bad textarea, .is-bad button')?.focus()); return; }
     if (tsRequired && !tsToken) { setError('Completa la verificación de Cloudflare antes de enviar.'); return; }
+    if (!box?.open) { setError('El buzón del administrador aún no está abierto.'); return; }
     setBusy(true); setError(''); setProgress(0);
-    const fields = { ...f, name: f.name.trim(), phone: f.phone.trim(), message: f.message.trim(), ...(f.holderType === 'persona' ? { company: '', rnc: '' } : {}) };
-    const { status, data } = await send(fields, files, tsToken, setProgress);
+    const { avatar, ...rest } = f;
+    const personal = { ...rest, name: f.name.trim(), phone: f.phone.trim(), message: f.message.trim(), ...(f.holderType === 'persona' ? { company: '', rnc: '' } : { company: f.company.trim(), rnc: f.rnc.replace(/\D/g, '') }) };
+    let sealed;
+    try {
+      sealed = await sealEnvelope({ publicKey: box.encryption.publicKey, fingerprint: box.encryption.fingerprint, avatar, personal, files,
+        onStep: (n, t) => setStep(`Cifrando ${n + 1} de ${t}…`) });
+    } catch (err) { setBusy(false); setStep(''); setError(err?.message || 'Este navegador no pudo cifrar el envío.'); return; }
+    setStep('');
+    const { status, data } = await send(sealed.envelope, sealed.cts, tsToken, setProgress);
     setBusy(false);
-    if (status === 200 && data.ok) { setReceipt(data.receipt); return; }
+    // el recibo trae la huella de lo que guardó el servidor: se compara con lo que cifró este navegador
+    if (status === 200 && data.ok) { setReceipt({ ...data.receipt, local: sealed.local, matches: data.receipt.files.every((x, n) => x.ctSha512 === sealed.local[n]?.ctSha512) }); return; }
     if (data.fields) setErrors(data.fields);
     setError(data.error || 'No se pudo enviar. Intenta de nuevo.');
     if (tsWidget.current !== null) { setTsToken(''); try { window.turnstile?.reset(tsWidget.current); } catch { /* sigue igual */ } }
   }
 
   const download = () => {
-    const blob = new Blob([JSON.stringify({ ...receipt, verify: 'ML-DSA-87: verifica «signature» sobre los bytes UTF-8 de «signedMessage» con «publicKey» (base64).' }, null, 2)], { type: 'application/json' });
+    const { local, matches, ...signed } = receipt;
+    const blob = new Blob([JSON.stringify({ ...signed, verify: 'ML-DSA-87: verifica «signature» sobre los bytes UTF-8 de «signedMessage» con «publicKey» (base64).',
+      yourFiles: { note: 'Solo en tu copia: nombre, tamaño y SHA-512 de cada archivo original, y SHA-512 de lo cifrado (igual al firmado).', files: local } }, null, 2)], { type: 'application/json' });
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `recibo-${receipt.id}.json` });
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
@@ -154,13 +174,14 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
       {receipt ? <div className="hin-body hin-done" data-intake="receipt">
         <span className="hin-seal" aria-hidden="true"><IntakeIcon size={40} /></span>
         <h2 id={fid('title')} tabIndex={-1}>Recibido y firmado</h2>
-        <p className="hin-lede">El administrador ya tiene tu envío. Tus datos y tus archivos quedaron cifrados con ML-KEM-1024 y el envío firmado con Dilithium-5 (ML-DSA-87) en el momento en que llegó.</p>
+        <p className="hin-lede">El administrador ya tiene tu envío. Tu navegador cifró tus datos y tus archivos con ML-KEM-1024 antes de mandarlos, y el servidor firmó lo cifrado con Dilithium-5 (ML-DSA-87) al llegar.</p>
         <dl className="hin-receipt">
           <div><dt>Envío</dt><dd className="hin-mono" data-intake="receipt-id">{receipt.id}</dd></div>
           <div><dt>Llegó</dt><dd>{new Date(receipt.receivedAt).toLocaleString('es-DO', { dateStyle: 'medium', timeStyle: 'short' })}</dd></div>
           <div><dt>Firma</dt><dd className="hin-mono" title={receipt.signatureSha3}>{receipt.algorithm} · {short(receipt.signatureSha3)}</dd></div>
           <div><dt>Clave pública</dt><dd className="hin-mono" title={receipt.publicKeySha3}>SHA3-256 {short(receipt.publicKeySha3)}</dd></div>
-          <div><dt>Archivos</dt><dd>{receipt.files.length} · {fmtBytes(receipt.files.reduce((s, x) => s + x.size, 0))}</dd></div>
+          <div><dt>Archivos</dt><dd>{receipt.files.length} · {fmtBytes(receipt.local.reduce((s, x) => s + x.size, 0))}</dd></div>
+          <div><dt>Lo guardado</dt><dd data-intake="receipt-match" data-ok={receipt.matches}>{receipt.matches ? 'Idéntico a lo que cifró tu navegador' : 'No coincide con lo que cifró tu navegador'}</dd></div>
         </dl>
         <p className="hin-note">Guarda el recibo: con la clave pública que lleva, cualquiera puede comprobar que el envío no cambió. No contiene tus datos personales.</p>
         <button type="button" className="hin-btn" onClick={download} data-intake="download-receipt">Descargar recibo (.json)</button>
@@ -169,8 +190,10 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
       : <form className="hin-body" onSubmit={submit} noValidate>
         <div className="hin-head">
           <h2 id={fid('title')}>Entrega firmada al administrador</h2>
-          <p className="hin-lede">Sube tus archivos con tus datos. Al llegar se cifran con <b>ML-KEM-1024</b> y el envío se firma con <b>Dilithium-5 (ML-DSA-87)</b>: solo el administrador los abre, y cualquier cambio rompe la firma.</p>
+          <p className="hin-lede">Sube tus archivos con tus datos. <b>Tu navegador</b> los cifra con <b>ML-KEM-1024</b> para la llave del administrador antes de mandarlos, y el servidor firma lo cifrado con <b>Dilithium-5 (ML-DSA-87)</b>: solo el administrador los abre, y cualquier cambio rompe la firma.</p>
         </div>
+        {box && !box.open && <p className="hin-closed" role="status" data-intake="closed">{box.error ? 'No se pudo consultar el buzón. Revisa tu conexión y vuelve a abrir esta ventana.' : 'El buzón del administrador aún no está abierto: todavía no ha creado su llave de entregas. Escribe por WhatsApp mientras tanto.'}</p>}
+        {box?.open && <p className="hin-key" data-intake="admin-key">Llave del administrador · ML-KEM-1024 · SHA3-256 <span className="hin-mono" title={box.encryption.fingerprint}>{short(box.encryption.fingerprint)}</span></p>}
 
         <fieldset className="hin-faces" disabled={busy}>
           <legend>Tu cara</legend>
@@ -211,7 +234,7 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
         {tsRequired && <div ref={tsHost} className="hin-turnstile" />}
         {busy && <div className="hin-progress" role="progressbar" aria-label="Enviando" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}><i style={{ transform: `scaleX(${progress})` }} /></div>}
         {error && <p className="hin-error" role="alert" data-intake="error">{error}</p>}
-        <button type="submit" className="hin-submit" disabled={busy} data-intake="send">{busy ? (progress < 1 ? `Enviando… ${Math.round(progress * 100)} %` : 'Cifrando y firmando…') : 'Enviar firmado'}</button>
+        <button type="submit" className="hin-submit" disabled={busy || !box?.open} data-intake="send">{busy ? (step || (progress < 1 ? `Enviando cifrado… ${Math.round(progress * 100)} %` : 'Firmando…')) : !box ? 'Consultando el buzón…' : 'Cifrar y enviar'}</button>
       </form>}
 
       <footer className="hin-foot">

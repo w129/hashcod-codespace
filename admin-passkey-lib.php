@@ -30,7 +30,7 @@ const ADMIN_PASSKEY_MAX = 5;
 /** Actions that need their own passkey proof when dual entry is armed. */
 // Toda acción protegida con adminRequireAction() tiene que estar aquí (tests/test_admin_actions.php lo comprueba): si no, la llave no puede firmarla.
 const ADMIN_ACTIONS = ['account-delete', 'pro-grant', 'pro-revoke', 'addon-grant', 'addon-revoke', 'passkey-remove', 'market-save', 'market-import', 'market-tick',
-    'minired-assign', 'dokploy-app-delete', 'raas-payment', 'raas-price', 'intake-delete'];
+    'minired-assign', 'dokploy-app-delete', 'raas-payment', 'raas-price', 'intake-delete', 'intake-key'];
 /**
  * Actions the owner confirms once per admin session instead of once per change (owner, 2026-12-03: «una sola vez y después no salga»).
  * The first passkey proof also sets a grant cookie: HttpOnly, SameSite=Strict, bound to this admin ticket (or session) and address,

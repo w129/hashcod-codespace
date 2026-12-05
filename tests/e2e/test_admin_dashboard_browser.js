@@ -258,12 +258,12 @@ async function enter(port) {
       assert.equal(await page.locator('.hadm-feed-email', { hasText: 'person3@' }).count() >= 1 && await page.locator('.hadm-feed-email', { hasText: 'person4@' }).count() === 0, true, 'the search filters the feed');
       const sessOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       assert(sessOverflow[0] <= sessOverflow[1], label + ': no horizontal scroll in Sesiones ' + sessOverflow);
-      // Negocio > Suscripciones: assign Pro to an existing account, see it listed, take it away; payments and requests keep their key gate
+      // Negocio > Suscripciones: assign Premium+ to an existing account, see it listed, take it away; payments and requests keep their key gate
       if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
       await page.getByRole('button', { name: /Negocio/ }).click();
       await page.locator('.hadm-sub-link', { hasText: 'Suscripciones' }).click();
-      await page.getByRole('heading', { name: 'Asignar Pro a una cuenta' }).waitFor();
-      const assign = page.getByRole('button', { name: 'Asignar Pro', exact: true });
+      await page.getByRole('heading', { name: 'Asignar Premium+ a una cuenta' }).waitFor();
+      const assign = page.getByRole('button', { name: 'Asignar Premium+', exact: true });
       assert.equal(await assign.isDisabled(), true, 'assigning needs an account first');
       await page.getByPlaceholder('Escribe al menos 2 letras del correo').fill('person21@');
       await page.locator('.hadm-pick button', { hasText: 'person21@example.com' }).click();
@@ -272,19 +272,22 @@ async function enter(port) {
       assert.equal(await assign.isDisabled(), true, 'custom days must be 1 to 3650');
       await page.getByLabel('Días (1 a 3650)').fill('45');
       await assign.click();
-      await page.getByText('Pro asignado a person21@example.com').waitFor({ timeout: 10000 });
+      await page.getByText('Premium+ asignado a person21@example.com').waitFor({ timeout: 10000 });
       const granted = users.find(u => u.email === 'person21@example.com').app_metadata.hashcod_pro;
       assert(granted && Math.abs(granted.until - (Date.now() / 1000 + 45 * 86400)) < 120 && granted.plan === 'custom', 'the grant is saved in the account (' + JSON.stringify(granted) + ')');
       assert.equal(users.find(u => u.email === 'person21@example.com').app_metadata.provider, 'github', 'the rest of app_metadata is kept');
       const proRow = page.locator('[data-testid="pro-row"]', { hasText: 'person21@example.com' });
       await proRow.waitFor();
       if (shots) await page.screenshot({ path: path.join(shots, `admin-suscripciones-${label}.png`) });
-      await proRow.getByRole('button', { name: /Quitar Pro/ }).click();
+      await proRow.getByRole('button', { name: /Quitar Premium\+/ }).click();
       await proRow.getByRole('button', { name: 'Confirmar' }).click();
-      await page.getByText('Pro quitado a person21@example.com').waitFor({ timeout: 10000 });
+      await page.getByText('Premium+ quitado a person21@example.com').waitFor({ timeout: 10000 });
       assert.equal(users.find(u => u.email === 'person21@example.com').app_metadata.hashcod_pro, undefined, 'the grant is removed');
       await page.waitForFunction(() => ![...document.querySelectorAll('[data-testid="pro-row"]')].some(n => n.textContent.includes('person21@')), null, { timeout: 10000 });   // the list reloads after the notice
-      for (const tab of ['Pagos', 'Solicitudes']) {
+      // since RaaS the tabs are «Premium+ por cuenta», «Herramientas aparte» and «Solicitudes»; only «Solicitudes» keeps the key gate
+      await page.getByRole('tab', { name: 'Herramientas aparte' }).click();
+      await page.getByRole('tab', { name: 'Herramientas aparte', selected: true }).waitFor();
+      for (const tab of ['Solicitudes']) {
         await page.getByRole('tab', { name: tab }).click();
         await page.getByLabel('Clave del área privada').fill('wrong-key');
         await page.getByRole('button', { name: 'Validar acceso' }).click();
@@ -293,7 +296,7 @@ async function enter(port) {
       }
       const subOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       assert(subOverflow[0] <= subOverflow[1], label + ': no horizontal scroll in Suscripciones ' + subOverflow);
-      // Negocio > Solicitudes de IA: requests sent through the public endpoint, approved (Pro to the account), refused for a missing account, rejected with a reason
+      // Negocio > Solicitudes de IA: requests sent through the public endpoint, approved (Premium+ to the account), refused for a missing account, rejected with a reason
       const n = label === 'desktop' ? 0 : 4;
       const pub = { Host: 'hashcodcodespace.dev', 'X-Forwarded-For': runIp(10 + n), 'Content-Type': 'application/json' };
       const ask = async (agent, email) => JSON.parse((await call(port, 'POST', '/api/ai-access/request', { agent, email, task: 'Hacer <b>cosas</b> con el editor', plan: 'monthly', reference: 'PAGO-' + email.slice(0, 8) }, pub)).text);
@@ -319,7 +322,7 @@ async function enter(port) {
       assert.equal((await askStatus(a2)).status, 'pending', 'and stays pending');
       await card(okMail).getByRole('button', { name: 'Aprobar', exact: true }).click();
       await card(okMail).getByRole('button', { name: 'Confirmar aprobación' }).click();
-      await page.getByText(`Aprobada: ${okMail} ya tiene Pro.`).waitFor({ timeout: 10000 });
+      await page.getByText(`Aprobada: ${okMail} ya tiene Premium+.`).waitFor({ timeout: 10000 });
       const approved = users.find(u => u.email === okMail).app_metadata.hashcod_pro;
       assert(approved && approved.plan === 'monthly' && Math.abs(approved.until - (Date.now() / 1000 + 30 * 86400)) < 120, 'approving gives Pro to the account with that e-mail');
       assert.equal((await askStatus(a1)).status, 'approved', 'the agent sees the approval');

@@ -9,6 +9,22 @@
 .hia-row .hmrn-row-meta { max-width:none; }
 .hmrn-badge[data-tone=new] { background:#141413; color:#fff; }
 .hmrn-badge[data-tone=bad] { background:#fff1f2; color:#a51c30; }
+/* llave de entregas (KeyPanel): el aviso de estado de Beautiful UI, con los tokens del panel */
+.hia-key { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:12px 14px; }
+.hia-key-icon { display:grid; place-items:center; width:40px; height:40px; border-radius:12px; border:1px solid #e3e0d6; background:#f6f5f1; color:#141413; }
+.hia-key[data-state=none] .hia-key-icon, .hia-key[data-state=mismatch] .hia-key-icon { background:#fffaeb; border-color:#f5dfa8; color:#8a5a00; }
+.hia-key[data-state=held] .hia-key-icon { background:#f0faf5; border-color:#bbe5d3; color:#0b6b4f; }
+.hia-key-main { min-width:0; display:grid; gap:6px; }
+.hia-key-main > strong { font-size:15px; }
+.hia-key-main .hadm-note { margin:0; max-width:72ch; }
+.hia-key-fp { font-size:12px; color:#737373; overflow-wrap:anywhere; }
+.hia-key-fp .hmrn-mono { color:#141413; }
+.hia-key-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+.hadm-btn.hia-primary { background:#141413; border-color:#141413; color:#fff; }
+.hadm-btn.hia-primary:hover:not(:disabled) { background:#2b2b29; }
+.hmrn-msg[data-tone=warn] { border-color:#f5dfa8; background:#fffaeb; color:#8a5a00; }
+.hia-locked { color:#525252; }
+.hia-file-bad { color:#a51c30 !important; }
 .hia-detail { display:grid; gap:12px; }
 .hia-detail-head { display:flex; align-items:center; gap:12px; }
 .hia-detail-head > div { flex:1; min-width:0; display:grid; gap:2px; }
@@ -35,6 +51,7 @@
 .hia-confirm { display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13px; }
 .hia-danger { border-color:#f3c7cd; color:#a51c30; }
 .hia-danger:hover:not(:disabled) { background:#fff5f6; }
+@media (max-width:860px) { .hia-key { grid-template-columns:auto minmax(0,1fr); } .hia-key-actions { grid-column:1 / -1; justify-content:flex-start; } }
 @media (max-width:520px) {
   .hia .hmrn-head { flex-wrap:wrap; }
   .hia .hmrn-head > div:nth-child(2) { flex-basis:calc(100% - 58px); }

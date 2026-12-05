@@ -12,6 +12,7 @@ on:
       - signed-intake-api.php
       - scripts/mlkem1024_access.py
       - tests/test_signed_intake.php
+      - center-empty-state-build/intake-crypto.js
       - components/first-screen-mobile.css
       - tests/e2e/test_first_screen_mobile_browser.js
       - policy-consent-lib.php
@@ -292,6 +293,7 @@ jobs:
           php tests/test_platform_ussd.php
           php tests/test_platform_sms.php
           python3 -c 'import pqcrypto' 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages pqcrypto==1.0.0   # Entrega firmada: ML-KEM-1024 y ML-DSA-87 de verdad
+          python3 -c 'import cryptography' 2>/dev/null || sudo apt-get install -y --no-install-recommends python3-cryptography >/dev/null   # Entrega firmada v2: el cliente de la prueba cifra como el navegador
           php tests/test_signed_intake.php
           node tests/test_habit_planner_math.mjs
           node tests/test_title_icons_catalog.mjs

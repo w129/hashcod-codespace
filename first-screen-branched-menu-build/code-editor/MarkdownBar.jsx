@@ -127,7 +127,7 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTr
     <button key="translate" type="button" className={`hce-md-btn hce-md-btn--translate${translate === 'on' ? ' is-on' : ''}${translate === 'loading' ? ' is-loading' : ''}${translating ? ' is-working' : ''}`}
       data-md="translate" aria-pressed={translate === 'on'} aria-busy={translate === 'loading' || Boolean(translating)}
       aria-label={translate === 'on' ? 'Traductor al inglés encendido: pulsa para apagarlo' : translate === 'loading' ? 'Preparando el traductor al inglés' : 'Traducir al inglés mientras escribes'}
-      title={translate === 'on' ? 'Traduciendo al inglés al terminar cada línea (pulsa para apagar)' : translate === 'loading' ? 'Preparando el traductor…' : 'Traducir al inglés mientras escribes'}
+      title={translate === 'on' ? 'Traduciendo al inglés al terminar cada línea · Alt+Enter traduce ya la línea o la selección (pulsa para apagar)' : translate === 'loading' ? 'Preparando el traductor…' : 'Traducir al inglés mientras escribes'}
       onMouseDown={keep} onClick={() => onTranslate?.()}>
       <Icon icon={TranslateIcon} />
       {translate !== 'off' && <span className="hce-md-translate-badge" aria-hidden="true">{translate === 'loading' ? '' : 'EN'}</span>}

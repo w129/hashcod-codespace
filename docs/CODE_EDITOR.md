@@ -70,8 +70,12 @@ El botón con el icono lineal de traducir (después de «Insertar índice») enc
 modelo español → inglés (unos 22 MB; luego salen de la caché del navegador) y avisa «Traductor listo». Encendido, muestra «EN».
 
 - Cada línea que escribes pasa al inglés **cuando la terminas**: Enter, mover el cursor a otra línea o salir del editor. La línea
-  donde está el cursor nunca se reescribe, ni una que cambió mientras se traducía.
-- Se conserva el Markdown: títulos, listas, citas, avisos `> [!NOTE]`, tablas (celda por celda), **negrita**, *cursiva*, ~~tachado~~,
+  donde está el cursor no se reescribe mientras escribes, ni una que cambió mientras se traducía.
+- **Frase terminada:** si la línea acaba en `.` `!` `?` `…` `:` o `;` y dejas el cursor al final unos 2 segundos sin escribir,
+  también pasa al inglés (el cursor sigue al final, así que puedes seguir escribiendo). Sin esa puntuación no se toca sola.
+- **Alt+Enter** traduce ya la línea del cursor o las líneas seleccionadas, también las escritas antes de encender el botón
+  (no parte la línea). Con el traductor apagado no hace nada.
+- Se conserva el Markdown: títulos, listas, citas (también dentro de listas y al revés), avisos `> [!NOTE]`, tablas (celda por celda, también dentro de una cita), emojis, **negrita**, *cursiva*, ~~tachado~~,
   ==resaltado==, `código en línea`, enlaces (se traduce su texto, no la dirección), imágenes, URL, HTML, fórmulas, notas al pie y `{{variables}}`.
 - **Componentes:** en un **Trace** se traducen el título, la descripción y los comentarios de línea completa del código (`// …`,
   `# …`, `-- …`, `/* … */`, `<!-- … -->` según su lenguaje); en un **diagrama** los textos de `node`, de las flechas `->` y de
@@ -80,7 +84,7 @@ modelo español → inglés (unos 22 MB; luego salen de la caché del navegador)
   insertado desde la barra se traduce al momento; lo que escribes en su ventanita, al volver al editor.
 - No se traducen la cabecera `---`, el código, las fórmulas `$$`, los bloques HTML ni las referencias `[id]: url`.
 - Cada traducción es un paso propio del historial: **Ctrl+Z** devuelve el español de esa línea (y no se vuelve a traducir sola).
-- Solo cuenta lo escrito con el botón encendido: no traduce el documento de golpe. Al apagarlo, lo que escribas queda en español.
+- Solo cuenta lo escrito con el botón encendido (o lo que pidas con Alt+Enter): no traduce el documento de golpe. Al apagarlo, lo que escribas queda en español.
 - **Privacidad:** el texto nunca sale del navegador. El motor es Bergamot, el de Firefox Translations (Mozilla, MPL-2.0), en WASM
   dentro de un Web Worker; la plataforma sirve el código y el modelo en `components/translator/` (sin CDN ni servicios externos) y
   el navegador comprueba la huella SHA-256 del modelo antes de usarlo.

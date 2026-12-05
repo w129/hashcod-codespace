@@ -11,7 +11,8 @@ const LETTER = /\p{L}/u;
 
 /** La marca del principio de la línea (sangría, citas, título, viñeta, número, casilla) y lo que va detrás. */
 export function splitLine(line) {
-  const m = /^([ \t]*(?:>[ \t]?)*[ \t]*(?:#{1,6}[ \t]+|[-*+][ \t]+(?:\[[ xX]\][ \t]+)?|\d{1,9}[.)][ \t]+(?:\[[ xX]\][ \t]+)?)?)(.*?)([ \t]*\\?[ \t]*)$/.exec(line);
+  // citas y viñetas en cualquier orden («> - », «2. > », «- > [ ] »), y el título al final
+  const m = /^([ \t]*(?:>[ \t]*|(?:[-*+]|\d{1,9}[.)])[ \t]+(?:\[[ xX]\][ \t]+)?)*(?:#{1,6}[ \t]+)?)(.*?)([ \t]*\\?[ \t]*)$/.exec(line);
   return { lead: m[1], body: m[2], tail: m[3] };
 }
 
@@ -28,6 +29,7 @@ const PROTECT = [
   /^\$[^$\s][^$]*?\$(?!\d)/,                                   // fórmulas en línea
   /^:[a-z0-9_+-]+:/,                                           // emojis :nombre:
   /^\{\{[^}]*\}\}/,                                            // variables {{así}}
+  /^\p{Extended_Pictographic}[\uFE0F\u{1F3FB}-\u{1F3FF}]*(?:\u200D\p{Extended_Pictographic}[\uFE0F\u{1F3FB}-\u{1F3FF}]*)*|^\p{Regional_Indicator}{2}/u, // emojis 😀 👨‍👩‍👧 ❤️ 🇪🇸
 ];
 const LINK = /^\[((?:[^\[\]]|\\[\[\]])*)\](\([^)]*\)|\[[^\]]*\])/;
 
@@ -217,8 +219,8 @@ export async function translateMarkdownLine(line, kind, translateHtml) {
     next = c.lead + await translateBody(c.body, translateHtml) + c.tail;
   } else if (kind !== 'text' && kind !== 'trace-text') {
     return null;
-  } else if (/^\s*\|/.test(line)) {
-    // fila de tabla: cada celda por su lado, las barras y la alineación tal cual
+  } else if (/^[ \t]*(?:>[ \t]*)*\|/.test(line)) {
+    // fila de tabla (también dentro de una cita): cada celda por su lado; las barras, la alineación y el «> » tal cual
     const cells = line.split(/(?<!\\)\|/);
     const done = await Promise.all(cells.map(async (c, n) => {
       if (n === 0 || n === cells.length - 1 || !LETTER.test(c)) return c;

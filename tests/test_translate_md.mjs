@@ -68,6 +68,18 @@ assert.equal(await translateMarkdownLine('Hola `x`', 'text', lost), 'Hello `x`',
 const table = async html => ({ 'Nombre': 'Name', 'Edad': 'Age' })[html] || html;
 assert.equal(await translateMarkdownLine('| Nombre | Edad | 42 |', 'text', table), '| Name | Age | 42 |', 'tabla celda por celda');
 assert.deepEqual(splitLine('> - [x] hecho  '), { lead: '> - [x] ', body: 'hecho', tail: '  ' });
+// 3b) lo que antes se perdía: emojis, citas dentro de listas (y al revés) y tablas dentro de una cita
+assert.deepEqual(splitLine('2. > una cita importante'), { lead: '2. > ', body: 'una cita importante', tail: '' });
+assert.deepEqual(splitLine('- > cita en lista'), { lead: '- > ', body: 'cita en lista', tail: '' });
+assert.deepEqual(splitLine('> > ## Título anidado'), { lead: '> > ## ', body: 'Título anidado', tail: '' });
+assert.deepEqual(splitLine('2024. fue un año'), { lead: '2024. ', body: 'fue un año', tail: '' }, 'como antes: «N. » es una lista');
+assert.deepEqual(splitLine('1.5 metros'), { lead: '', body: '1.5 metros', tail: '' });
+assert.equal(mdToHtml('Hola 😀 y 👨‍👩‍👧 y ❤️ y 🇪🇸 fin').html, 'Hola <img data-k="0"> y <img data-k="1"> y <img data-k="2"> y <img data-k="3"> fin', 'cada emoji es una pieza entera');
+const emo = async html => html.replace('Texto con emoji', 'Text with emoji').replace('al final', 'at the end');
+assert.equal(await translateMarkdownLine('Texto con emoji 😀 al final', 'text', emo), 'Text with emoji 😀 at the end');
+assert.equal(await translateMarkdownLine('Texto con emoji 😀 al final', 'text', async () => 'Text with emoji at the end'), 'Text with emoji at the end 😀', 'si el motor lo pierde, vuelve al final');
+assert.equal(await translateMarkdownLine('2. > una cita', 'text', async h => h.replace('una cita', 'a quote')), '2. > a quote');
+assert.equal(await translateMarkdownLine('> | Nombre | Edad |', 'text', table), '> | Name | Age |', 'tabla dentro de una cita');
 const { html } = mdToHtml('a <b>&</b> "c"');
 assert.equal(html, 'a <img data-k="0">&amp;<img data-k="1"> &quot;c&quot;', 'el HTML del usuario no llega al motor como etiqueta');
 assert.equal(htmlToMd('x &amp; y &lt;z&gt;', []), 'x & y <z>');

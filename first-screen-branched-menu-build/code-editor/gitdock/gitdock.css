@@ -2,7 +2,7 @@
    Ventana con navegación lateral, cabecera con estado en vivo, lista + lector a dos columnas, tarjetas, barras y línea de tiempo:
    adaptado de los dashboards y paneles de Watermelon UI (MIT) y de los estados vacío/cargando/error de Beautiful UI, con los tonos
    zinc y los botones .hgd-* del editor. Claro y oscuro, ≤720 px en una columna, «reducir movimiento» y colores forzados. */
-.hgdw-backdrop { padding: 16px; }
+.hce-modal-backdrop.hgdw-backdrop { padding: 16px; }
 .hgdw { --w-bg: #fff; --w-soft: #fafafa; --w-line: #f0f0f2; --w-edge: #e4e4e7; --w-ink: #18181b; --w-mute: #71717a; --w-faint: #a1a1aa; --w-accent: #2563eb;
   --w-ok: #15803d; --w-ok-bg: #f0fdf4; --w-no: #b45309; --w-no-bg: #fffbeb; --w-lock: #6d28d9; --w-lock-bg: #f5f3ff; --w-mark: #fef08a;
   display: grid; grid-template: auto 1fr / 196px 1fr; width: min(1120px, 100%); height: min(780px, calc(100dvh - 32px)); overflow: hidden;
@@ -262,7 +262,7 @@ select.hgdw-input { padding-right: 6px; }
   .hgdw-bars-row { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
-  .hgdw-backdrop { padding: 0; }
+  .hce-modal-backdrop.hgdw-backdrop { padding: 0; }
   .hgdw { grid-template: auto auto 1fr / 1fr; width: 100%; height: 100dvh; border: 0; border-radius: 0; }
   .hgdw-head-stats { display: none; }
   .hgdw-push span { display: none; }

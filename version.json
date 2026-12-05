@@ -1,9 +1,22 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.43.0",
+  "version": "200.44.0",
   "channel": "stable",
-  "publishedAt": "2026-12-05T01:00:07Z",
+  "publishedAt": "2026-12-05T03:52:57Z",
   "history": [
+    {
+      "version": "200.44.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-05T03:52:57Z",
+      "title": "GitDock completo dentro del MCSI",
+      "changes": [
+        "El botón de GitDock abre una ventana completa con todo gitdock sin el .exe; su título es solo el icono",
+        "Bóveda con modos de memoria (estricto, histórico, asociativo, con fuente) y lo que cada modo deja fuera con su razón",
+        "Sello cifrado de punta a punta: Hashcod solo guarda el sobre; se abre en tu navegador con la frase",
+        "Búsqueda BM25, crear y editar con todos los campos, skills (SKILL.md), contexto para IA con tope de tokens y resumen con actividad",
+        "Biblioteca inicial de 17 recursos y bandeja sin red que sube sola al volver la conexión, sin pisar cambios ajenos"
+      ]
+    },
     {
       "version": "200.43.0",
       "channel": "stable",
@@ -507,17 +520,6 @@
         "Con un archivo Markdown, debajo de las pestañas sale la barra de formato: títulos, negrita, cursiva, tachado, resaltar texto, código, listas, tareas, cita, enlace, imagen, tabla, bloque de código, avisos e índice.",
         "Controles de escritura: la tecla \" escribe ñ, y también raya, puntos suspensivos, comillas « », © y ¿ ¡ automáticos; cada uno se apaga con su interruptor.",
         "En la vista previa se ven el resaltado y los avisos, el índice lleva a cada título y las casillas de tarea se marcan."
-      ]
-    },
-    {
-      "version": "200.16.0",
-      "channel": "stable",
-      "publishedAt": "2026-11-28T15:43:50Z",
-      "title": "Explorador de archivos y menú (+) en el editor",
-      "changes": [
-        "En el editor de código, «Archivos» despliega el árbol de carpetas y archivos con iconos de color y el archivo actual resaltado; tocar uno lo abre.",
-        "Nuevo botón (+) Crear que abre hacia abajo: archivo nuevo, carpeta nueva (también dentro de otra), abrir de tu equipo y plantillas (README, .gitignore, package.json, index.html y Proyecto web).",
-        "Las carpetas se recuerdan, las vacías se pueden borrar y viajan en el ZIP y a GitHub."
       ]
     }
   ]

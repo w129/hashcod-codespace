@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.45.2",
+  "version": "200.45.3",
   "channel": "stable",
-  "publishedAt": "2026-12-05T16:13:19Z",
+  "publishedAt": "2026-12-05T16:25:41Z",
   "history": [
+    {
+      "version": "200.45.3",
+      "channel": "stable",
+      "publishedAt": "2026-12-05T16:25:41Z",
+      "title": "Icono ZIP con insignia M↓ limpia",
+      "changes": [
+        "La insignia Markdown del botón Exportar como skill se redibujó con curvas limpias: borde recto, hueco uniforme y centrado con el archivo"
+      ]
+    },
     {
       "version": "200.45.2",
       "channel": "stable",
@@ -509,16 +518,6 @@
       "title": "Icono del título fuera de la tabla",
       "changes": [
         "En la vista previa, el icono del título va fuera de la tabla de la cabecera, al final de la fila del título, y ya no dentro del texto."
-      ]
-    },
-    {
-      "version": "200.18.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T12:25:56Z",
-      "title": "Iconos en el título del editor",
-      "changes": [
-        "En el editor de código, si un Markdown empieza con una cabecera --- arriba y abajo, junto al número del título sale un árbol: al tocarlo se abre a su derecha una ventanita con unos 100 iconos lineales, buscador y colores (negro el predeterminado).",
-        "El icono elegido queda a la derecha del título, en el editor y en la vista previa, y se guarda en la propia cabecera."
       ]
     }
   ]

@@ -292,6 +292,7 @@ RUN mkdir -p /var/www/html/apps/pdfcraft \
     && cp -r /var/www/html/opencriptg-web/web/pdfcraft/. /var/www/html/apps/pdfcraft/ \
     && gunzip -k /var/www/html/apps/pdfcraft/*.wasm.gz \
     && test -s /var/www/html/apps/pdfcraft/index.html && test -s /var/www/html/apps/pdfcraft/pdfcraft-web_bg.wasm \
+    && mkdir -p /opt/ocg-catalog && cp /var/www/html/opencriptg-web/web/ocg/catalog.js /var/www/html/opencriptg-web/web/ocg/generators.js /opt/ocg-catalog/ \
     && rm -rf /var/www/html/opencriptg-web /var/www/html/opencriptg-release
 # Hashcod · Jupyter (/jupyter/, jupyter-app.php): JupyterLite (BSD-3-Clause) with the Pyodide kernel, built from jupyter-lite/ into
 # /var/www/html/jupyter/: Caddy serves .js/.wasm/.css straight from the folder that matches the address (@static), so the build must
@@ -343,8 +344,10 @@ RUN cd /var/www/html/rare-folder-build \
     && test -s /var/www/html/components/rare-folder-entry.bundle.js \
     && rm -rf /var/www/html/rare-folder-build/node_modules /root/.npm
 
-# Build the exact React Bits BranchedMenu + Hugeicons island used on the first screen.
-RUN cd /var/www/html/first-screen-branched-menu-build \
+# Build the exact React Bits BranchedMenu + Hugeicons island used on the first screen. The MCSI's «Constancia PSOT» bundles OpencriptG's
+# Catálogo (catalog.js + generators.js, kept aside in /opt/ocg-catalog above) into a lazy chunk; they go back only for this build.
+RUN mkdir -p /var/www/html/opencriptg-web/web/ocg && cp /opt/ocg-catalog/*.js /var/www/html/opencriptg-web/web/ocg/ \
+    && cd /var/www/html/first-screen-branched-menu-build \
     && npm install --no-fund --no-audit \
     && npm run build \
     && test -s /var/www/html/components/first-screen-branched-menu.bundle.js \
@@ -354,7 +357,8 @@ RUN cd /var/www/html/first-screen-branched-menu-build \
     && test -s /var/www/html/components/skills-editor.bundle.css \
     && test -s /var/www/html/components/translator/translator.js && test -s /var/www/html/components/translator/worker/bergamot-translator-worker.wasm \
     && test -s /var/www/html/components/translator/registry.json && test -s /var/www/html/components/translator/esen/model.esen.intgemm.alphas.bin.gz \
-    && rm -rf /var/www/html/first-screen-branched-menu-build/node_modules /root/.npm
+    && grep -lq OCG_CATALOG /var/www/html/components/code-editor/chunk-*.js \
+    && rm -rf /var/www/html/first-screen-branched-menu-build/node_modules /root/.npm /var/www/html/opencriptg-web /opt/ocg-catalog
 
 # Build the Monaco + CodeTabs signed access gate shown over the blurred first screen.
 RUN cd /var/www/html/code-access-build \

@@ -952,7 +952,7 @@ export default function CodeEditor() {
     renderMarkdown: md => needCore().then(core => core.tools.renderMarkdown(md, { readOnly: true })),
   };
   // Constancia PSOT (code-editor/MarkdownPsotButton.jsx): el documento abierto tal como está (también lo no guardado) es el activo.
-  const psotProps = { getCurrent: gitdockProps.getCurrent, onToast: gitdockProps.onToast };
+  const psotProps = { getCurrent: gitdockProps.getCurrent, onToast: gitdockProps.onToast, loadCatalog: () => loadCore().then(core => core.tools.loadOcgCatalog()) };
   const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} qrFileId={file.id} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onExportSkill={exportSkill} psot={psotProps} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} translate={translate} translating={translating} onTranslate={toggleTranslate} gitdock={gitdockProps} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
   const tokenLabel = tokenError ? 'Tokens no disponibles' : tokenCount === undefined ? 'Calculando tokens…' : `${tokenCount.toLocaleString('es-DO')} ${tokenCount === 1 ? 'token' : 'tokens'}`;
   const header = <div className="hce-header">

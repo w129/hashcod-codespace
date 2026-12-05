@@ -8,4 +8,6 @@ import { exportMarkdownJson } from './markdown-json.mjs';
 import { exportMarkdownHtml } from './markdown-html';
 import { countDocumentTokens } from './document-tokens.mjs';
 
-export const core = Object.freeze({ mount, LANGUAGES, tools: Object.freeze({ formatCode, renderMarkdown, runJavaScript, FORMAT_LANGS, countDocumentTokens, exportMarkdownPdf: options => exportMarkdownPdf({...options,renderMarkdown}), exportMarkdownPng: options => exportMarkdownPng({...options,renderMarkdown}), exportMarkdownHtml: options => exportMarkdownHtml({...options,renderMarkdown}), exportMarkdownJson }) });
+export const core = Object.freeze({ mount, LANGUAGES, tools: Object.freeze({ formatCode, renderMarkdown, runJavaScript, FORMAT_LANGS, countDocumentTokens, exportMarkdownPdf: options => exportMarkdownPdf({...options,renderMarkdown}), exportMarkdownPng: options => exportMarkdownPng({...options,renderMarkdown}), exportMarkdownHtml: options => exportMarkdownHtml({...options,renderMarkdown}), exportMarkdownJson,
+  // Catálogo de OpencriptG para «Constancia PSOT» (code-editor/psot/ocg-catalog.js): un trozo aparte, solo al abrirlo
+  loadOcgCatalog: () => import('./psot/ocg-catalog.js') }) });

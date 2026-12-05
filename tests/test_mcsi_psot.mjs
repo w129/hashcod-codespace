@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { codeError, codesPayload, code128, sha512Hex, psotDefaults, checkForm, sealPayload, serverFieldErrors, PSOT_EMPTY } from '../first-screen-branched-menu-build/code-editor/psot/psot.mjs';
+import { codeError, codesPayload, catalogSource, fitToKind, sourceText, code128, sha512Hex, psotDefaults, checkForm, sealPayload, serverFieldErrors, PSOT_EMPTY } from '../first-screen-branched-menu-build/code-editor/psot/psot.mjs';
 
 // 1) reglas de los códigos (las mismas que el servidor)
 assert.equal(codeError('barcode', 'OCG-2026-000123'), '');
@@ -23,6 +23,41 @@ assert.equal(codeError('text', 'ok', 'e'.repeat(61)), 'label_too_long');
 assert.equal(codeError('nfc', 'x'), 'kind');
 assert.equal(codeError('qr', '   '), '', 'vacío no es error: no se envía');
 assert.deepEqual(codesPayload([{ kind: 'qr', label: ' Lote ', value: 'v' }, { kind: 'text', label: '', value: '  ' }]), [{ kind: 'qr', label: 'Lote', value: 'v', source: { origin: 'manual' } }]);
+
+// «Del catálogo»: la procedencia que guarda el certificado, el texto que la muestra y el ajuste del valor a cada código.
+const uuid = { id: 'uuid4', label: 'UUID v4', std: 'RFC 4122' };
+assert.deepEqual(catalogSource(uuid), { origin: 'catalogo', type: 'UUID v4', std: 'RFC 4122' });
+assert.deepEqual(catalogSource({ label: 'x'.repeat(90) }), { origin: 'catalogo', type: 'x'.repeat(80) });
+assert.equal(sourceText(catalogSource(uuid)), 'Catálogo OpencriptG · UUID v4 · RFC 4122');
+assert.equal(sourceText({ origin: 'manual' }), '');
+assert.equal(sourceText(undefined), '');
+assert.deepEqual(codesPayload([{ kind: 'barcode', label: '', value: 'ABC', source: catalogSource(uuid) }]), [{ kind: 'barcode', value: 'ABC', source: { origin: 'catalogo', type: 'UUID v4', std: 'RFC 4122' } }]);
+assert.deepEqual(fitToKind('barcode', ' añb-12 '), { value: 'ab-12', cut: true });
+assert.deepEqual(fitToKind('barcode', 'Z'.repeat(60)), { value: 'Z'.repeat(48), cut: true });
+assert.deepEqual(fitToKind('barcode', 'OK-1'), { value: 'OK-1', cut: false });
+assert.equal(fitToKind('qr', 'é'.repeat(700)).value.length, 600);
+const lines = Array.from({ length: 20 }, (_, i) => `L${i}`).join('\n');
+assert.equal(fitToKind('text', lines).value.split('\n').length, 13);
+assert.equal([...fitToKind('text', 'ñ'.repeat(500)).value].length, 400);
+
+// Los 10 100 tipos del Catálogo de OpencriptG, con su propio motor (los mismos archivos que empaqueta el MCSI): cada valor ajustado
+// a cada código pasa las reglas del servidor; solo un tipo sin ASCII (emoji) queda vacío en Code 128, y la ventana lo avisa.
+globalThis.window = globalThis;
+await import('../opencriptg-web/web/ocg/catalog.js');
+await import('../opencriptg-web/web/ocg/generators.js');
+let generated = 0;
+const emptyBarcode = [];
+for (const cat of window.OCG_CATALOG) for (const t of cat.types) {
+  const v = String(await window.OCG_GEN.generate(t.id, 32, {}));
+  generated++;
+  for (const k of ['barcode', 'qr', 'text']) {
+    const f = fitToKind(k, v).value;
+    assert.equal(codeError(k, f), '', `${t.id} en ${k}`);
+    if (!f.trim()) { assert.equal(k, 'barcode', `${t.id} vacío en ${k}`); emptyBarcode.push(t.id); }
+  }
+}
+assert.equal(generated, 10100);
+assert.deepEqual(emptyBarcode, ['random_emoji']);
 
 // 2) Code 128: juegos B y C, dígito de control y parada (la misma tabla que opencriptg-web/internal/label/code128.go)
 assert.equal(code128(''), null);
@@ -73,4 +108,4 @@ assert.equal('laboratory' in body, false, 'el MCSI no firma como laboratorio Ope
 assert.deepEqual(body.codes, [{ kind: 'text', value: 'sha256: x', source: { origin: 'manual' } }]);
 assert.deepEqual(serverFieldErrors({ codes: '1:barcode', ownerEmail: 'No hay ninguna cuenta con el correo x@y.z.', holderName: 'required' }),
   { codes: 'Código 2: El Code 128 solo admite letras, números y signos ASCII (hasta 48).', ownerEmail: 'No hay ninguna cuenta con el correo x@y.z.', holderName: 'Indica el nombre o la razón social.' });
-console.log(`OK mcsi-psot: reglas de códigos, Code 128${zbar ? ' (leído con zbarimg)' : ' (zbarimg no instalado: lectura saltada)'}, huella, campos y cuerpo de /seal`);
+console.log(`OK mcsi-psot: reglas de códigos, catálogo (${generated} tipos generados y ajustados), Code 128${zbar ? ' (leído con zbarimg)' : ' (zbarimg no instalado: lectura saltada)'}, huella, campos y cuerpo de /seal`);

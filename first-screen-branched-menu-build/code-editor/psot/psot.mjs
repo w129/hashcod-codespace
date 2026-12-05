@@ -36,9 +36,28 @@ export function codeError(kind, value, label = '') {
   return t === '' || (len(t) <= 400 && !CTRL.test(t) && (t.match(/\n/g) || []).length <= 12) ? '' : 'text';
 }
 
-/** Lo que se envía de cada código (los vacíos se quedan fuera; todos «escrito a mano»: el MCSI no tiene el laboratorio de OpencriptG). */
+// De dónde salió cada valor, como en OpencriptG › PSOT (credentialSubject.codes[].source): se imprime en el certificado.
+export const PSOT_ORIGIN = { catalogo: 'Catálogo OpencriptG', manual: 'Escrito a mano' };
+export const sourceText = src => (src && src.origin !== 'manual' ? [PSOT_ORIGIN[src.origin], src.type, src.std].filter(Boolean).join(' · ') : '');
+
+/** La procedencia de un valor generado con el Catálogo de OpencriptG (las mismas claves y límites que constanciaCodeSource()). */
+export function catalogSource(item) {
+  return { origin: 'catalogo', type: String(item.label).slice(0, 80), ...(item.std ? { std: String(item.std).slice(0, 80) } : {}) };
+}
+
+/** Ajusta un valor del catálogo al código que lo recibe, como OpencriptG: Code 128 solo ASCII y 48; QR 600; texto 400 y 13 líneas. */
+export function fitToKind(kind, value) {
+  const v = String(value);
+  let out = v;
+  if (kind === 'barcode') out = v.replace(/[^\x20-\x7e]/g, '').trim().slice(0, 48);
+  else if (kind === 'qr') out = [...v].slice(0, 600).join('');
+  else out = [...v.split('\n').slice(0, 13).join('\n')].slice(0, 400).join('');
+  return { value: out, cut: out !== v };
+}
+
+/** Lo que se envía de cada código (los vacíos se quedan fuera), con su procedencia: del catálogo o escrito a mano. */
 export function codesPayload(codes) {
-  return codes.filter(c => String(c.value).trim()).map(c => ({ kind: c.kind, ...(c.label.trim() ? { label: c.label.trim() } : {}), value: c.value, source: { origin: 'manual' } }));
+  return codes.filter(c => String(c.value).trim()).map(c => ({ kind: c.kind, ...(c.label.trim() ? { label: c.label.trim() } : {}), value: c.value, source: c.source || { origin: 'manual' } }));
 }
 
 // Code 128 (ISO/IEC 15417) para la vista previa: la misma tabla y la misma elección de juegos (C en tramos de dígitos, B en el resto)

@@ -41,13 +41,14 @@
 .hin-lede { margin: 6px 0 0; color: var(--i-mute); max-width: 60ch; }
 .hin-lede b { color: var(--i-ink); font-weight: 600; }
 
-.hin-faces { margin: 0; padding: 0; border: 0; display: flex; align-items: center; gap: 10px; min-width: 0; }
-.hin-faces legend { float: left; margin-right: 6px; font-size: 13px; font-weight: 500; color: var(--i-mute); }
-.hin-face { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--i-line); border-radius: 999px; background: var(--i-bg); cursor: pointer; transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.hin-faces { margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.hin-faces legend { grid-column: 1 / -1; padding: 0; margin: 0 0 8px; font-size: 13px; font-weight: 500; color: var(--i-mute); }
+.hin-face { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 6px; border: 1px solid var(--i-line); border-radius: 12px; background: var(--i-bg); cursor: pointer; transition: border-color .15s, background-color .15s, box-shadow .15s, transform .15s; }
+.hin-face:hover { border-color: var(--i-line-2); }
 .hin-face input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.hin-face-art { display: block; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #f4efe4; }
+.hin-face-art { display: block; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: #f4efe4; }
 .hin-face-art svg { display: block; }
-.hin-face span:last-child { font-size: 13px; font-weight: 500; }
+.hin-face span:last-child { font-size: 12px; font-weight: 500; line-height: 1.2; }
 .hin-face[data-on="true"] { border-color: var(--i-accent); box-shadow: 0 0 0 1px var(--i-accent); background: var(--i-soft); }
 .hin-face:has(input:focus-visible) { outline: 2px solid var(--i-focus); outline-offset: 2px; }
 
@@ -87,6 +88,12 @@
 
 .hin-progress { height: 4px; border-radius: 4px; background: var(--i-line); overflow: hidden; }
 .hin-progress i { display: block; height: 100%; background: var(--i-accent); transform-origin: left; transition: transform .2s ease; }
+.hin-closed, .hin-key { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+.hin-closed { color: var(--i-bad); background: var(--i-bad-bg); }
+.hin-key { color: var(--i-mute); background: var(--i-soft); border: 1px solid var(--i-line); overflow-wrap: anywhere; }
+.hin-key .hin-mono { font-size: 12px; color: var(--i-ink); }
+.hin-receipt dd[data-ok="true"] { color: var(--i-ok); font-weight: 500; }
+.hin-receipt dd[data-ok="false"] { color: var(--i-bad); font-weight: 600; }
 .hin-error { margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--i-bad); background: var(--i-bad-bg); font-size: 13px; }
 .hin-submit { min-height: 50px; border: 0; border-radius: 10px; background: var(--i-accent); color: var(--i-bg) !important; font-weight: 600; font-size: 15px; }
 .hin-submit:hover:not(:disabled) { filter: brightness(1.15); }
@@ -121,8 +128,7 @@
   .hin-body { padding: 18px 16px; }
   .hin-foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
   .hin-grid { grid-template-columns: minmax(0, 1fr); }
-  .hin-faces { flex-wrap: wrap; }
-  .hin-faces legend { float: none; width: 100%; margin: 0 0 4px; }
+  .hin-faces { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hin-receipt div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 @media (max-width: 380px) { .hin-brand-words small { display: none; } }

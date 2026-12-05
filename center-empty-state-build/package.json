@@ -7,6 +7,7 @@
     "@electric-sql/pglite": "0.5.11",
     "@electric-sql/pglite-pgvector": "0.0.12",
     "@formulajs/formulajs": "4.6.1",
+    "@noble/post-quantum": "0.7.1",
     "@paradedb/drizzle-paradedb": "0.7.1",
     "@xterm/addon-fit": "0.10.0",
     "@xterm/xterm": "5.5.0",

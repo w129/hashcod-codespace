@@ -1,9 +1,22 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.48.0",
+  "version": "200.49.0",
   "channel": "stable",
-  "publishedAt": "2026-12-05T18:13:30Z",
+  "publishedAt": "2026-12-05T20:24:39Z",
   "history": [
+    {
+      "version": "200.49.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-05T20:24:39Z",
+      "title": "Entrega firmada cifrada en tu navegador",
+      "changes": [
+        "La ventana de Entrega firmada cifra los datos y los archivos en el navegador con ML-KEM-1024 + AES-256-GCM antes de mandarlos; el servidor solo recibe lo cifrado y lo firma con Dilithium-5",
+        "El administrador crea su llave de entregas en el panel y la guarda en un archivo; el servidor solo guarda la llave pública y borra su antigua llave privada tras pasar los envíos anteriores",
+        "El panel descifra los datos y los archivos en el navegador del administrador, avisa si la llave cargada no es la del envío y comprueba la huella de cada archivo",
+        "Ocho caras Notionists para elegir en la ventana: Original, Mujer, Rizos, Gafas, Barba, Coleta, Canas y Gorra",
+        "Prueba del panel al día con Premium+"
+      ]
+    },
     {
       "version": "200.48.0",
       "channel": "stable",
@@ -515,16 +528,6 @@
       "changes": [
         "Entre el panel del menú y Hashcod Command aparece un círculo con los botones de las IA y sus logos originales: Claude, ChatGPT, Gemini, Mistral, DeepSeek, Grok, Meta AI, Perplexity, Qwen y Copilot.",
         "Al pasar el ratón sale su nombre; todavía no abren nada: falta conectar a dónde lleva cada una."
-      ]
-    },
-    {
-      "version": "200.19.2",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T16:34:04Z",
-      "title": "Icono del título nivelado con la tabla",
-      "changes": [
-        "En la vista previa, el icono del título queda siempre nivelado con la tabla de la cabecera, también a tamaño grande.",
-        "En el editor, el botón del árbol se queda a la altura del número de línea aunque el icono haga crecer la fila."
       ]
     }
   ]

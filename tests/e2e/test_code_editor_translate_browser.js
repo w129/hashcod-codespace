@@ -4,7 +4,9 @@
 // servidos por la propia plataforma (components/translator/, sin CDN). Comprueba:
 //   · el botón (icono lineal de traducir) se enciende, descarga el modelo y avisa;
 //   · cada línea que se termina (Enter) pasa al inglés, conservando negrita, código en línea y la dirección del enlace;
-//   · la línea donde está el cursor no se toca hasta que se deja;
+//   · la línea donde está el cursor no se toca hasta que se deja, salvo una frase terminada (. ! ? …) tras una pausa, con el
+//     cursor al final (sigue al final, y el emoji se conserva); sin puntuación no se toca;
+//   · Alt+Enter traduce ya la línea del cursor, también una escrita antes de encender el traductor (y apagado no hace nada);
 //   · la cabecera «---» y los bloques de código no se traducen;
 //   · Ctrl+Z devuelve el español de esa línea (y no se vuelve a traducir sola);
 //   · apagado, lo que se escribe se queda en español; ni errores de página ni de CSP.
@@ -71,7 +73,7 @@ const shots = process.env.EDITOR_SHOTS;
     const name = card.locator('.hce-name-input'); await name.fill('skill.md'); await name.press('Enter');
     await card.locator('.hce-mdbar').waitFor();
     await editor.focus();
-    await page.keyboard.insertText('---\nName: Instalación de la herramienta\n---\n\n```js\nconst saludo = "hola";\n```\n\n');
+    await page.keyboard.insertText('---\nName: Instalación de la herramienta\n---\n\nTexto escrito antes de encender el traductor.\n\n```js\nconst saludo = "hola";\n```\n\n');
 
     // 1) El botón: icono lineal, apagado; al pulsarlo carga el motor y queda encendido con «EN».
     assert.equal(await btn.getAttribute('aria-pressed'), 'false');
@@ -127,6 +129,31 @@ const shots = process.env.EDITOR_SHOTS;
     await page.waitForTimeout(2000);
     assert.equal((await lines())[last - 1], 'Guarda los cambios antes de salir.', 'tras deshacer se queda en español');
 
+    // 5c) Sin Enter: una frase terminada en «.» pasa al inglés tras la pausa, con su emoji, y el cursor sigue al final.
+    await editor.focus(); await page.keyboard.press('Control+End'); await page.keyboard.press('Enter');
+    const idleAt = (await lines()).length;
+    await page.keyboard.insertText('Revisa el archivo de configuración 🚀.');
+    const idle = await waitLine(idleAt, l => /configuration/i.test(l), 'la frase terminada no pasó al inglés tras la pausa');
+    assert.ok(idle.includes('🚀'), 'el emoji se conserva: ' + idle);
+    await page.keyboard.type(' Ok');
+    assert.equal((await lines())[idleAt - 1], idle + ' Ok', 'el cursor siguió al final de la línea');
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Backspace');
+    // 5d) Sin puntuación final no se traduce sola aunque se pare; Alt+Enter la traduce ya (sin partir la línea).
+    await page.keyboard.press('Enter');
+    await page.keyboard.insertText('Paso siguiente sin punto');
+    await page.waitForTimeout(3500);
+    assert.equal((await lines())[idleAt], 'Paso siguiente sin punto', 'frase sin terminar con el cursor: no se toca');
+    const count = (await lines()).length;
+    await page.keyboard.press('Alt+Enter');
+    const step = await waitLine(idleAt + 1, l => /step/i.test(l), 'Alt+Enter no tradujo la línea');
+    assert.equal((await lines()).length, count, 'Alt+Enter no parte la línea');
+    // 5e) Alt+Enter también traduce una línea escrita antes de encender el traductor.
+    const pre = (await lines()).indexOf('Texto escrito antes de encender el traductor.');
+    assert.ok(pre > 0);
+    await card.locator('.cm-line').nth(pre).click();
+    await page.keyboard.press('Alt+Enter');
+    const preEn = await waitLine(pre + 1, l => /translat/i.test(l), 'Alt+Enter no tradujo una línea escrita antes');
+
     // 5b) Componentes insertados desde la barra: Trace (título y comentario del código; los datos JSON y el código no) y diagrama
     // (las etiquetas sí; los ids, las flechas y las formas no).
     await editor.focus(); await page.keyboard.press('Control+End'); await page.keyboard.press('Enter');
@@ -166,6 +193,7 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await btn.getAttribute('aria-pressed'), 'false');
     await editor.focus(); await page.keyboard.press('Control+End');
     await page.keyboard.press('Enter'); await page.keyboard.insertText('Esta línea queda en español.'); await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowUp'); await page.keyboard.press('Alt+Enter');
     await page.waitForTimeout(2000);
     { const all = await lines(); assert.ok(all.includes('Esta línea queda en español.'), 'apagado no traduce: ' + JSON.stringify(all.slice(-4))); }
 
@@ -175,6 +203,7 @@ const shots = process.env.EDITOR_SHOTS;
     console.log('ok: traductor al inglés mientras se escribe (Bergamot real, es→en)');
     console.log('   ', en);
     console.log('   ', fmt);
+    console.log('   ', idle, '|', step, '|', preEn);
     console.log('   ', afterTrace[traceTitle], '|', nodes.join(' | '));
   } finally { await browser?.close(); app?.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

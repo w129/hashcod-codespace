@@ -592,7 +592,7 @@ export default function CodeEditor() {
     loadTranslator().then(() => {
       translateErrors.current = 0;
       setTranslate(v => (v === 'loading' ? 'on' : v));
-      setToast({ text: 'Traductor listo: cada línea que termines pasa al inglés. Ctrl+Z la devuelve al español.' });
+      setToast({ text: 'Traductor listo: cada línea que termines pasa al inglés (también al acabar la frase y parar). Alt+Enter traduce ya la línea o la selección; Ctrl+Z la devuelve al español.' });
     }, err => {
       setTranslate('off');
       setToast({ text: `No se pudo preparar el traductor: ${err?.message || 'error desconocido'}. Revisa tu conexión e inténtalo de nuevo.` });

@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.44.0",
+  "version": "200.44.1",
   "channel": "stable",
-  "publishedAt": "2026-12-05T03:52:57Z",
+  "publishedAt": "2026-12-05T15:25:52Z",
   "history": [
+    {
+      "version": "200.44.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-05T15:25:52Z",
+      "title": "Traductor al inglés más fiable",
+      "changes": [
+        "Una frase terminada (. ! ? …) pasa al inglés tras una pausa, sin tener que pulsar Enter",
+        "Alt+Enter traduce ya la línea o la selección, también lo escrito antes de encender el traductor",
+        "Se conservan emojis, citas dentro de listas y tablas dentro de una cita"
+      ]
+    },
     {
       "version": "200.44.0",
       "channel": "stable",
@@ -509,17 +520,6 @@
         "En la vista amplia del editor, la vista previa de Markdown quedaba fuera de la pantalla cuando había líneas largas: ahora ocupa su mitad.",
         "La cabecera «---» de las skills y README se muestra como tabla, igual que en GitHub, y no como un título gigante.",
         "El texto de los avisos (Nota, Importante…) se lee con su color."
-      ]
-    },
-    {
-      "version": "200.17.0",
-      "channel": "stable",
-      "publishedAt": "2026-11-28T16:17:27Z",
-      "title": "Barra de Markdown en el editor",
-      "changes": [
-        "Con un archivo Markdown, debajo de las pestañas sale la barra de formato: títulos, negrita, cursiva, tachado, resaltar texto, código, listas, tareas, cita, enlace, imagen, tabla, bloque de código, avisos e índice.",
-        "Controles de escritura: la tecla \" escribe ñ, y también raya, puntos suspensivos, comillas « », © y ¿ ¡ automáticos; cada uno se apaga con su interruptor.",
-        "En la vista previa se ven el resaltado y los avisos, el índice lleva a cada título y las casillas de tarea se marcan."
       ]
     }
   ]

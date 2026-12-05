@@ -168,6 +168,26 @@ El icono original Markdown-HTML5 a la derecha de Markdown-PNG descarga el docume
 
 El icono Markdown-JSON a la derecha de HTML descarga un archivo `.json` local en UTF-8. El esquema versión 1 contiene `version`, `filename`, `format`, `source` (texto exacto del editor) y `blocks` (estructura derivada del lexer Markdown GFM existente). Los bloques conservan títulos, texto, código con lenguaje, listas, tablas, enlaces y propiedades Trace normalizadas; los metadatos YAML se conservan como texto. El campo `source` es la fuente autoritativa y permite recuperar la sintaxis original incluso si el lexer no reconoce una construcción. El HTML que ya forme parte del código fuente se guarda como texto, no como vista renderizada ni código ejecutable. No incluye CSS, capturas, datos de cuenta o resultados de ejecución. No se sube el documento y no se agregan dependencias.
 
+## Exportar como skill (ZIP)
+
+El icono Markdown-ZIP (la insignia M↓ con un archivo ZIP), a la derecha de JSON, descarga el documento activo como **skill** lista
+para agentes: `<nombre>.zip` con `<nombre>/SKILL.md`, en el formato abierto de Agent Skills que leen Claude Code (`.claude/skills/`),
+Open Vetta (`.vetta/skills/` del proyecto) y otros agentes. La idea viene de Open Vetta (openvetta/open-vetta, Apache-2.0); solo se
+sigue su formato público, no se usa su código.
+
+- **name:** sale de `Name:` de la cabecera (o `title:`, el primer título `#` o el nombre del archivo) en minúsculas, sin acentos y con
+  guiones, hasta 64 caracteres: «Instalación de la Herramienta» → `instalacion-de-la-herramienta`.
+- **description:** la de la cabecera (`description:`, hasta 1024 caracteres, sin `<` ni `>`). Si no hay, se usa el primer párrafo
+  del texto y se avisa: conviene escribir una que diga qué hace la skill y cuándo usarla, porque es lo que el agente lee para elegirla.
+- La cabecera solo lleva las claves admitidas (`name`, `description`, `license`, `allowed-tools`, `compatibility`, `metadata`); las
+  del MCSI (`Name`, `icon`, `icon-color`…) van dentro de `metadata`, así no se pierden. El texto sale tal cual.
+- Si no se puede (documento vacío, sin nombre o sin descripción posible, descripción con `<` `>` o de más de 1024 caracteres) avisa
+  qué falta y no descarga nada. Todo ocurre en el navegador; no se sube el documento.
+
+Código: `code-editor/skill-export.mjs` y `code-editor/MarkdownSkillZipIcon.jsx`. Pruebas: `node tests/test_skill_export.mjs` y
+`node tests/e2e/test_code_editor_skill_export_browser.js` (con `SKILL_VALIDATOR=<ruta a quick_validate.py>` también pasa el ZIP por
+el validador oficial de skills).
+
 ## HFM: tarjetas de repositorios GitHub
 
 El botón Markdown-GitHub después de JSON inserta un bloque `hashcod-repo` con una URL editable seleccionada. Escribe una URL HTTPS de un repositorio público (owner/repo, opcionalmente .git). El renderizador compartido presenta una tarjeta inspirada en RepoCard de jal-co/ui, con descripción, lenguaje, estrellas, forks, licencia, etiquetas y fecha. Consulta únicamente la API pública de GitHub desde el navegador, sin credenciales; se transmite el identificador del repositorio, no el documento. Caché en memoria de una hora (30 segundos en caso de fallo), límite de ocho repositorios distintos por render y espera máxima de cinco segundos por solicitud. Si GitHub no responde, el enlace sigue disponible. La tarjeta también se renderiza en Markdown Container y exportaciones visuales; HTML conserva los datos capturados, no realiza consultas al abrirse. JSON conserva el bloque lógico repository y el texto fuente. Sin nuevas dependencias. Prueba: `node tests/e2e/test_hfm_repo_card.mjs`.

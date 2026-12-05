@@ -20,6 +20,7 @@ import CreateMenu, { TEMPLATES } from './code-editor/CreateMenu';
 import MarkdownBar, { DEFAULT_RULES, TokenizeRocketIcon } from './code-editor/MarkdownBar';
 import { readToken, readRepo } from './code-editor/github';
 import { makeZip } from './code-editor/zip';
+import { skillFromMarkdown } from './code-editor/skill-export.mjs';
 import './code-editor.css';
 import MarkdownTracePicker from './code-editor/MarkdownTracePicker';
 import DiagramEditorPanel from './code-editor/DiagramEditorPanel';
@@ -772,6 +773,13 @@ export default function CodeEditor() {
   }, [mdPreview, file.id, file.doc, lang.id]); // eslint-disable-line react-hooks/exhaustive-deps
   React.useEffect(() => { if (mdPreview && lang.id !== 'markdown') setMdPreview(false); }, [lang.id, mdPreview]);
   React.useEffect(()=>{setDiagramPanel(null);diagramSelected.current=null;},[file.id,mdPreview]);
+  // «Exportar como skill (ZIP)»: el .md abierto como <nombre>/SKILL.md (formato abierto de Agent Skills; code-editor/skill-export.mjs).
+  const exportSkill = () => {
+    const r = skillFromMarkdown(docNow(), file.name);
+    if (!r.ok) { setToast({ text: `No se pudo exportar la skill: ${r.error}` }); return; }
+    download(makeZip([{ name: r.path, doc: r.skillMd }]), `${r.name}.zip`);
+    setToast({ text: `Skill «${r.name}» lista en ${r.name}.zip: descomprímela en .claude/skills/ (Claude Code) o en .vetta/skills/ de tu proyecto (Open Vetta).${r.warnings.length ? ` ${r.warnings.join(' ')}` : ''}` });
+  };
   const zipAll = () => {
     const name = (readRepo()?.full_name.split('/')[1] || files.map(f => f.name.split('/')[0]).find(d => d && !d.includes('.')) || 'hashcod-proyecto') + '.zip';
     download(makeZip(files.map(f => (f.id === active ? { ...f, doc: docNow() } : f)), new Date(), emptyList), name);
@@ -943,7 +951,7 @@ export default function CodeEditor() {
     // el lector de la ventana grande pinta el Markdown con el mismo saneado (DOMPurify) que la vista previa
     renderMarkdown: md => needCore().then(core => core.tools.renderMarkdown(md, { readOnly: true })),
   };
-  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} qrFileId={file.id} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} translate={translate} translating={translating} onTranslate={toggleTranslate} gitdock={gitdockProps} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
+  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} qrFileId={file.id} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onExportSkill={exportSkill} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} translate={translate} translating={translating} onTranslate={toggleTranslate} gitdock={gitdockProps} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
   const tokenLabel = tokenError ? 'Tokens no disponibles' : tokenCount === undefined ? 'Calculando tokens…' : `${tokenCount.toLocaleString('es-DO')} ${tokenCount === 1 ? 'token' : 'tokens'}`;
   const header = <div className="hce-header">
     <div className="hce-title">

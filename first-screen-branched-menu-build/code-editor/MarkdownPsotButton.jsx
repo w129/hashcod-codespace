@@ -4,7 +4,7 @@ import React from 'react';
 import MarkdownPsotIcon from './MarkdownPsotIcon';
 import PsotWindow from './psot/PsotWindow';
 
-export default function MarkdownPsotButton({ dark, getCurrent, onToast }) {
+export default function MarkdownPsotButton({ dark, getCurrent, onToast, loadCatalog }) {
   const anchor = React.useRef(null), [open, setOpen] = React.useState(false);
   const close = React.useCallback(() => { anchor.current?.focus(); setOpen(false); requestAnimationFrame(() => anchor.current?.focus()); }, []);
   return <>
@@ -13,6 +13,6 @@ export default function MarkdownPsotButton({ dark, getCurrent, onToast }) {
       onMouseDown={e => e.preventDefault()} onClick={() => setOpen(v => !v)}>
       <MarkdownPsotIcon />
     </button>
-    {open && <PsotWindow dark={dark} getCurrent={getCurrent} onToast={onToast} onClose={close} />}
+    {open && <PsotWindow dark={dark} getCurrent={getCurrent} onToast={onToast} loadCatalog={loadCatalog} onClose={close} />}
   </>;
 }

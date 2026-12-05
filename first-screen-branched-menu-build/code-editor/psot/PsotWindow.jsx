@@ -12,7 +12,7 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import { renderSVG } from 'uqr';
 import MarkdownPsotIcon from '../MarkdownPsotIcon';
-import { PSOT_KINDS, PSOT_MAX, PSOT_CODE_ERR, PSOT_EMPTY, codeError, code128, sha512Hex, psotDefaults, checkForm, sealPayload, serverFieldErrors } from './psot.mjs';
+import { PSOT_KINDS, PSOT_MAX, PSOT_CODE_ERR, PSOT_EMPTY, codeError, sourceText, catalogSource, fitToKind, code128, sha512Hex, psotDefaults, checkForm, sealPayload, serverFieldErrors } from './psot.mjs';
 import './psot.css';
 
 const API = '/api/constancia';
@@ -27,6 +27,8 @@ const ICONS = {
   refresh: <><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></>,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   check: <path d="m5 12 5 5 9-10" />,
+  flask: <><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3" /><path d="M7.5 15h9" /></>,
+  search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>,
   info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></>,
   download: <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />,
   up: <path d="m6 15 6-6 6 6" />, down: <path d="m6 9 6 6 6-6" />, plus: <path d="M12 5v14M5 12h14" />,
@@ -67,9 +69,33 @@ function Sheet({ codes, number }) {
       {c.label.trim() && <strong>{c.label.trim()}</strong>}
       <CodeArt c={c} />
       {c.kind === 'qr' && <small>{c.value.trim().replace(/\n+/g, ' · ')}</small>}
+      {sourceText(c.source) && <small className="hps-sheet-src">{sourceText(c.source)}</small>}
     </div>)}</div>
       : <div className="hps-sheet-none">{I(ICONS.qr, 22)}<span>Los códigos que añadas aparecen aquí tal como saldrán en el PDF. Sin códigos, el certificado sale con sus 2 páginas de siempre.</span></div>}
     <div className="hps-sheet-foot"><span>Firma Ed25519 · sello RFC 3161</span><span>{shown.length ? 'Página 3 de 3' : ''}</span></div>
+  </div>;
+}
+
+// «Del catálogo»: elegir un tipo del Catálogo de OpencriptG (10 100 tipos) y generar un valor nuevo con su motor, como en OpencriptG › PSOT.
+// Búsqueda en vivo sobre el mismo índice; sin texto muestra los primeros 12, con texto hasta 40. Esc cierra solo esta lista.
+function CatalogPicker({ state, onGenerate, onClose, busy }) {
+  const [q, setQ] = React.useState('');
+  const items = state.index || [];
+  const k = q.trim().toLowerCase();
+  const list = k ? items.filter(x => x.hay.includes(k)).slice(0, 40) : items.slice(0, 12);
+  const cats = new Set(items.map(x => x.cat)).size;
+  return <div className="hps-pick" role="dialog" aria-label="Elegir un código del Catálogo de OpencriptG" data-psot="catalog"
+    onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); onClose(); } }}>
+    <div className="hps-pick-search">{I(ICONS.search, 14)}<input autoFocus value={q} placeholder="Buscar: AES-256, Dilithium, UUID…" aria-label="Buscar en el catálogo" onChange={e => setQ(e.target.value)} disabled={state.status !== 'ready'} />
+      {state.status === 'ready' && <small>{items.length.toLocaleString('es-DO')} tipos · {cats} categorías</small>}</div>
+    <div className="hps-pick-list" role="listbox" aria-label="Tipos del catálogo">
+      {state.status === 'loading' ? <div className="hps-pick-none" role="status"><span className="hps-spin" aria-hidden="true" />Cargando el catálogo de OpencriptG…</div>
+        : state.status === 'error' ? <div className="hps-pick-none" role="alert">{state.error}</div>
+          : !list.length ? <div className="hps-pick-none">Sin resultados para «{q.trim()}»</div>
+            : list.map(x => <button key={x.id} type="button" role="option" aria-selected="false" className="hps-pick-row" disabled={Boolean(busy)} aria-busy={busy === x.id} onClick={() => onGenerate(x)}>
+              <strong>{x.label}</strong><small>{[x.catLabel, x.std || '—', x.variant].filter(Boolean).join(' · ')}</small>
+              <span className="hps-pick-go" aria-hidden="true">{busy === x.id ? <span className="hps-spin" /> : 'Generar'}</span></button>)}
+    </div>
   </div>;
 }
 
@@ -78,7 +104,7 @@ function Field({ label, hint, error, wide, children }) {
     {error ? <em role="alert">{error}</em> : hint ? <small>{hint}</small> : null}</label>;
 }
 
-export default function PsotWindow({ dark, getCurrent, onToast, onClose }) {
+export default function PsotWindow({ dark, getCurrent, onToast, loadCatalog, onClose }) {
   const dialog = React.useRef(null), live = React.useRef(true), seq = React.useRef(1);
   const [info, setInfo] = React.useState({ status: 'loading' });         // loading | ready | denied | error
   const [accounts, setAccounts] = React.useState([]);
@@ -91,6 +117,9 @@ export default function PsotWindow({ dark, getCurrent, onToast, onClose }) {
   const [issuing, setIssuing] = React.useState(false);
   const [result, setResult] = React.useState(null);
   const [issued, setIssued] = React.useState(null);
+  const [pick, setPick] = React.useState(0);                             // código con el catálogo abierto
+  const [cat, setCat] = React.useState({ status: 'idle' });              // el catálogo de OpencriptG (trozo aparte del núcleo)
+  const [genBusy, setGenBusy] = React.useState('');
 
   const readDoc = React.useCallback(async (first) => {
     const cur = getCurrent?.() || { name: 'documento.md', doc: '' };
@@ -161,6 +190,29 @@ export default function PsotWindow({ dark, getCurrent, onToast, onClose }) {
     } catch { if (live.current) setErr('Se cortó la conexión con la plataforma: no se emitió nada.'); }
     finally { if (live.current) setIssuing(false); }
   };
+  const openCatalog = id => {
+    setPick(p => (p === id ? 0 : id));
+    if (cat.status === 'idle' || cat.status === 'error') {
+      setCat({ status: 'loading' });
+      Promise.resolve(loadCatalog ? loadCatalog() : Promise.reject(new Error('sin catálogo'))).then(mod => {
+        if (live.current) setCat({ status: 'ready', mod, index: mod.catalogIndex() });
+      }, () => live.current && setCat({ status: 'error', error: 'No se pudo cargar el catálogo de OpencriptG. Revisa la conexión y vuelve a abrirlo.' }));
+    }
+  };
+  const generate = async (c, item) => {
+    setGenBusy(item.id);
+    try {
+      const raw = await cat.mod.catalogGenerate(item.id);
+      if (!live.current) return;
+      const { value, cut } = fitToKind(c.kind, raw);
+      if (!value.trim()) { onToast?.(`«${item.label}» no da un valor que quepa en un ${PSOT_KINDS[c.kind].short}: elige otro tipo.`); return; }
+      patch(c.id, { value, label: c.label || item.label.slice(0, 60), source: catalogSource(item) });
+      setPick(0);
+      requestAnimationFrame(() => document.getElementById(`hps-val-${c.id}`)?.focus());
+      if (cut) onToast?.(`El ${PSOT_KINDS[c.kind].short} tomó la parte que cabe del valor generado (${PSOT_KINDS[c.kind].hint.toLowerCase()}).`);
+    } catch (e) { if (live.current) onToast?.(e?.message || 'No se pudo generar.'); }
+    finally { if (live.current) setGenBusy(''); }
+  };
   const showIssued = async () => {
     setTab('issued');
     const { data } = await call('/list').catch(() => ({ data: {} }));
@@ -221,13 +273,18 @@ export default function PsotWindow({ dark, getCurrent, onToast, onClose }) {
           <Field label={<>Etiqueta <small>opcional</small></>}><input className="hps-input" value={c.label} maxLength={60} placeholder={c.kind === 'barcode' ? 'Ej. Lote' : c.kind === 'qr' ? 'Ej. Repositorio' : 'Ej. Huella SHA-256'} onChange={e => patch(c.id, { label: e.target.value })} /></Field>
           <Field label={<>Valor <small className={count > k.max ? 'is-over' : ''}>{count}/{k.max}</small></>} error={why && c.value.trim() ? PSOT_CODE_ERR[why] : ''} hint={k.hint}>
             {c.kind === 'barcode'
-              ? <input id={`hps-val-${c.id}`} className="hps-input hps-mono" value={c.value} spellCheck={false} placeholder="OCG-2026-000123" aria-invalid={Boolean(why)} onChange={e => patch(c.id, { value: e.target.value })} />
-              : <textarea id={`hps-val-${c.id}`} className="hps-input hps-mono" rows={c.kind === 'text' ? 4 : 3} value={c.value} spellCheck={false} placeholder={c.kind === 'qr' ? 'https://… o cualquier texto' : 'sha256: …\nversión: …'} aria-invalid={Boolean(why)} onChange={e => patch(c.id, { value: e.target.value })} />}
+              ? <input id={`hps-val-${c.id}`} className="hps-input hps-mono" value={c.value} spellCheck={false} placeholder="OCG-2026-000123" aria-invalid={Boolean(why)} onChange={e => patch(c.id, { value: e.target.value, source: undefined })} />
+              : <textarea id={`hps-val-${c.id}`} className="hps-input hps-mono" rows={c.kind === 'text' ? 4 : 3} value={c.value} spellCheck={false} placeholder={c.kind === 'qr' ? 'https://… o cualquier texto' : 'sha256: …\nversión: …'} aria-invalid={Boolean(why)} onChange={e => patch(c.id, { value: e.target.value, source: undefined })} />}
           </Field>
+          <div className="hps-code-foot">
+            <button type="button" className="hgd-btn" data-psot="from-catalog" aria-expanded={pick === c.id} onClick={() => openCatalog(c.id)}>{I(ICONS.flask, 14)}Del catálogo</button>
+            {sourceText(c.source) && c.value.trim() && <small className="hps-src" data-psot="source">{I(ICONS.flask, 12)}{sourceText(c.source)}</small>}
+          </div>
+          {pick === c.id && <CatalogPicker state={cat} busy={genBusy} onGenerate={item => void generate(c, item)} onClose={() => { setPick(0); requestAnimationFrame(() => document.getElementById(`hps-val-${c.id}`)?.focus()); }} />}
         </li>;
       })}</ol> : <p className="hps-empty">Sin códigos: el certificado sale con sus 2 páginas de siempre. Añade QR, texto o barras y se imprimen firmados en una página 3.</p>}
       {fe.codes && <em className="hps-ferr hps-codes-err" role="alert">{fe.codes}</em>}
-      <p className="hps-note">{I(ICONS.info, 13)}El Historial, el Catálogo y la huella DVC del laboratorio solo existen dentro de OpencriptG: aquí los valores se escriben a mano y la constancia sale sin el bloque del laboratorio.</p></>)}
+      <p className="hps-note">{I(ICONS.info, 13)}«Del catálogo» genera el valor aquí mismo con el Catálogo de OpencriptG (sus 10 100 tipos y sus motores) y lo deja firmado con su procedencia. El Historial y la huella DVC solo existen dentro de OpencriptG: la constancia sale sin el bloque del laboratorio.</p></>)}
     {step(5, 'Declaración', null, <>
       <label className={`hps-decl${fe.declaration ? ' is-bad' : ''}`}><input type="checkbox" checked={f.declaration} aria-invalid={Boolean(fe.declaration)} onChange={e => set('declaration', e.target.checked)} />
         <span>{inf?.declaration || 'El solicitante declara que es autor o titular legítimo del activo registrado.'}</span></label>

@@ -134,6 +134,32 @@ const ADMIN_IP = '38.196.115.4';
       await win.locator('[data-psot-code="barcode"] input.hps-mono').fill('LOTE-ñ');
       await win.locator('[data-psot-code="barcode"] em', { hasText: 'Code 128' }).waitFor();
       await win.locator('[data-psot-code="barcode"] input.hps-mono').fill('OCG-2026-000123');
+      // «Del catálogo»: el Catálogo de OpencriptG llega en un trozo aparte solo al abrirlo; buscar, generar con su motor, y el valor,
+      // la etiqueta y la procedencia quedan en el código
+      const bar = win.locator('[data-psot-code="barcode"]');
+      assert.equal(await page.evaluate(() => Array.isArray(window.OCG_CATALOG)), false, 'el catálogo no se descarga con el editor');
+      await bar.locator('[data-psot="from-catalog"]').click();
+      const picker = bar.locator('[data-psot="catalog"]');
+      await picker.locator('.hps-pick-row').first().waitFor();
+      assert.equal(await page.evaluate(() => window.OCG_CATALOG.length), 18);
+      assert.match(await picker.locator('.hps-pick-search small').textContent(), /^10[.,\s\u00a0\u202f]?100 tipos · 18 categorías$/);
+      assert.equal(await picker.locator('.hps-pick-row').count(), 12);
+      await picker.locator('input').fill('zzz-no-existe');
+      await picker.getByText('Sin resultados para «zzz-no-existe»').waitFor();
+      await picker.locator('input').press('Escape');
+      await picker.waitFor({ state: 'detached' });
+      assert.equal(await win.isVisible(), true, 'Escape cierra solo el catálogo');
+      assert.equal(await bar.locator('input.hps-mono').inputValue(), 'OCG-2026-000123', 'cerrar sin elegir no toca el valor');
+      await bar.locator('[data-psot="from-catalog"]').click();
+      await picker.locator('input').fill('uuid v4');
+      if (shots) await win.screenshot({ path: path.join(shots, 'psot-catalog.png') });
+      await picker.locator('.hps-pick-row', { has: page.locator('strong', { hasText: /^UUID v4$/ }) }).click();
+      await picker.waitFor({ state: 'detached' });
+      const uuid = await bar.locator('input.hps-mono').inputValue();
+      assert.match(uuid, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/, `UUID v4 generado: ${uuid}`);
+      assert.equal(await bar.locator('input:not(.hps-mono)').inputValue(), 'UUID v4', 'la etiqueta vacía toma el nombre del tipo');
+      assert.equal((await bar.locator('[data-psot="source"]').textContent()).trim(), 'Catálogo OpencriptG · UUID v4 · RFC 4122');
+      assert.equal(await page.evaluate(() => document.activeElement?.closest?.('[data-psot-code]')?.dataset.psotCode ?? document.querySelector('.hps')?.getRootNode().activeElement?.closest('[data-psot-code]')?.dataset.psotCode), 'barcode', 'el foco vuelve al valor');
       await win.locator('[data-psot-add="text"]').click();
       await win.locator('[data-psot-code="text"] textarea').fill(`sha512: ${digest.slice(0, 32)}\nversión: 2.0.1`);
       await win.locator('[data-psot-code="text"] button[aria-label="Subir el código 3"]').click();
@@ -142,6 +168,7 @@ const ADMIN_IP = '38.196.115.4';
       await win.locator('.hps-sheet .hps-art-qr svg path').waitFor();
       assert.ok(await win.locator('.hps-sheet .hps-art-bar rect').count() > 20, 'barras del Code 128');
       assert.match(await win.locator('.hps-sheet .hps-art-text').textContent(), /^sha512: /);
+      assert.match(await win.locator('.hps-sheet .hps-sheet-src').first().textContent(), /Catálogo OpencriptG · UUID v4/, 'la vista previa muestra la procedencia');
       await win.locator('.hps-decl input').check();
       const sheet = await win.locator('.hps-sheet').boundingBox(), view = await win.boundingBox();
       assert.ok(sheet.y >= view.y && sheet.y < view.y + 200, `la vista previa sigue a la vista al bajar por el formulario: ${JSON.stringify(sheet)}`);
@@ -156,6 +183,8 @@ const ADMIN_IP = '38.196.115.4';
       assert.equal(body.digest, digest);
       assert.equal('laboratory' in body, false, 'sin bloque del laboratorio: no sale de OpencriptG');
       assert.deepEqual(body.codes.map(c => c.kind), ['qr', 'text', 'barcode']);
+      assert.deepEqual(body.codes[2], { kind: 'barcode', label: 'UUID v4', value: uuid, source: { origin: 'catalogo', type: 'UUID v4', std: 'RFC 4122' } });
+      assert.deepEqual(body.codes[0].source, { origin: 'manual' });
       assert.match(await result.textContent(), /Asignada a cliente@acme\.example .* 3 códigos en la página 3/);
       await page.locator('.hce-toast', { hasText: `Constancia ${number} emitida` }).waitFor();
       if (shots) await win.screenshot({ path: path.join(shots, 'psot-result.png') });
@@ -168,6 +197,7 @@ const ADMIN_IP = '38.196.115.4';
       assert.equal(info.pages, 3, 'PDF de 3 páginas');
       assert.match(info.p3, /Códigos del certificado/);
       assert.match(info.p3, /Repositorio/);
+      assert.match(info.p3, /UUID v4/, 'el código del catálogo sale en la página 3 con su etiqueta');
 
       // la credencial firmada: la huella del documento y los códigos tal cual
       const cred = await page.evaluate(async n => (await fetch(`/api/constancia/public/${n}.jsonld`)).json(), number);
@@ -176,7 +206,8 @@ const ADMIN_IP = '38.196.115.4';
       assert.deepEqual(subject.codes.map(c => [c.kind, c.label ?? '', c.value, c.source?.origin]), [
         ['qr', 'Repositorio', 'https://hashcodcodespace.dev/skills/instalar', 'manual'],
         ['text', '', `sha512: ${digest.slice(0, 32)}\nversión: 2.0.1`, 'manual'],
-        ['barcode', '', 'OCG-2026-000123', 'manual']]);
+        ['barcode', 'UUID v4', uuid, 'catalogo']]);
+      assert.deepEqual(subject.codes[2].source, { origin: 'catalogo', type: 'UUID v4', std: 'RFC 4122' }, 'la procedencia queda firmada');
       assert.equal(subject.laboratory, undefined);
       const pub = await page.evaluate(async n => (await fetch(`/api/constancia/public/${n}`)).json(), number);
       assert.equal(pub.ok, true); assert.equal(pub.verify?.ok, true, 'la firma verifica');

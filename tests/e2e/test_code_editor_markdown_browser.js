@@ -83,7 +83,7 @@ const shots = process.env.EDITOR_SHOTS;
       assert.ok(await bar.evaluate(el => el.scrollLeft > 0));
       await bar.press('End');
       assert.ok(await bar.evaluate(el => el.scrollLeft + el.clientWidth >= el.scrollWidth - 1));
-      const last = await md('export-html').boundingBox(), visibleBar = await bar.boundingBox();
+      const last = await bar.locator('[data-md]').last().boundingBox(), visibleBar = await bar.boundingBox(); // el último botón de la barra
       assert.ok(last.x >= visibleBar.x && last.x + last.width <= visibleBar.x + visibleBar.width + 1);
       await bar.press('Home');
       assert.equal(await bar.evaluate(el => el.scrollLeft), 0);

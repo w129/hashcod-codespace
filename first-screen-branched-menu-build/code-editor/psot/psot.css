@@ -100,6 +100,30 @@ textarea.hps-input { resize: vertical; }
 .hps-kind { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; }
 .hps-idx { padding: 1px 7px; border-radius: 999px; background: var(--p-soft); color: var(--p-mute); font-size: 11px; font-variant-numeric: tabular-nums; }
 .hps-code-acts { display: inline-flex; gap: 2px; margin-left: auto; }
+.hps-code-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.hps-src { display: inline-flex; align-items: center; gap: 5px; min-width: 0; padding: 3px 8px; border-radius: 999px; background: var(--p-soft); box-shadow: inset 0 0 0 1px var(--p-edge);
+  color: var(--p-mute); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* «Del catálogo»: lista con búsqueda, como el selector del laboratorio de OpencriptG (comando + lista de Watermelon UI) */
+.hps-pick { display: grid; gap: 0; border: 1px solid var(--p-edge); border-radius: 12px; background: var(--p-bg); box-shadow: 0 18px 40px -18px rgba(9, 9, 11, .35); overflow: hidden; animation: hps-in .16s ease-out; }
+.hps-pick-search { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--p-line); color: var(--p-mute); }
+.hps-pick-search input { flex: 1; min-width: 0; height: 40px; border: 0; background: none; color: var(--p-ink); font: 13px/1 inherit; font-family: inherit; outline: none; }
+.hps-pick-search input::placeholder { color: var(--p-faint); }
+/* el foco del buscador se marca en la línea de la caja (el anillo general se cortaba contra sus esquinas redondeadas) */
+.hps-pick-search input:focus-visible { outline: none; }
+.hps-pick-search:focus-within { border-bottom-color: var(--p-accent); box-shadow: inset 0 -1px 0 var(--p-accent); color: var(--p-accent); }
+.hps-pick-search small { color: var(--p-faint); font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hps-pick-list { display: grid; max-height: 264px; padding: 4px; overflow: auto; overscroll-behavior: contain; }
+.hps-pick-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 8px 10px; border: 0; border-radius: 8px;
+  background: none; color: var(--p-ink); font: inherit; text-align: left; cursor: pointer; transition: background .12s; }
+.hps-pick-row:hover:not(:disabled), .hps-pick-row:focus-visible { background: var(--p-soft); }
+.hps-pick-row:disabled { cursor: progress; opacity: .7; }
+.hps-pick-row strong { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hps-pick-row small { grid-column: 1; color: var(--p-mute); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hps-pick-go { grid-column: 2; grid-row: 1 / 3; display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--p-edge);
+  color: var(--p-mute); font-size: 11px; font-weight: 600; opacity: 0; transition: opacity .12s; }
+.hps-pick-row:hover .hps-pick-go, .hps-pick-row:focus-visible .hps-pick-go, .hps-pick-row[aria-busy="true"] .hps-pick-go { opacity: 1; }
+.hps-pick-none { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 22px 12px; color: var(--p-mute); font-size: 12px; text-align: center; }
+.hps-sheet-card small.hps-sheet-src { color: #1e2a4a; }
 .hps-empty, .hps-note { margin: 0; color: var(--p-mute); font-size: 12px; }
 .hps-empty { padding: 14px; border: 1px dashed var(--p-edge); border-radius: 10px; text-align: center; }
 .hps-note { display: flex; align-items: flex-start; gap: 6px; }
@@ -189,7 +213,9 @@ textarea.hps-input { resize: vertical; }
   .hps-asset { flex-wrap: wrap; }
   .hps-reread { width: 100%; }
   .hps-foot-hint { display: none; }
+  .hps-pick-go { display: none; }
+  .hps-pick-search small { display: none; }
   .hps-foot .hps-issue { flex: 1; min-width: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .hps, .hps-code, .hps-result { animation: none; } .hps-spin { animation-duration: 2s; } }
+@media (prefers-reduced-motion: reduce) { .hps, .hps-code, .hps-result, .hps-pick { animation: none; } .hps-spin { animation-duration: 2s; } }
 @media (forced-colors: active) { .hps-num, .hps-status, .hps-badge { forced-color-adjust: none; border: 1px solid CanvasText; } .hps-sheet { border: 1px solid CanvasText; } }

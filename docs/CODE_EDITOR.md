@@ -207,17 +207,27 @@ ventana **Constancia PSOT**: emite, con el documento abierto como activo, **el m
   (`constanciaValidateCodes()`), así que los errores se ven antes de enviar.
 - **Solo con la sesión del administrador**, como en OpencriptG: sin ella la ventana lo explica y no muestra el formulario (el servidor
   tampoco deja emitir). Una cuenta pide su constancia desde «Mis constancias».
-- **Lo que no se finge:** el Historial, el Catálogo y la huella DVC del laboratorio solo existen dentro de OpencriptG (su motor pide su
-  propia sesión). Aquí los valores se escriben a mano (`source.origin = manual`) y la constancia sale **sin** el bloque `laboratory`.
+- **«Del catálogo»** en cada código abre el **Catálogo de OpencriptG**: los mismos archivos que usa OpencriptG
+  (`opencriptg-web/web/ocg/catalog.js` y `generators.js`, 10 100 tipos en 18 categorías), en un trozo aparte del núcleo del editor que
+  solo se descarga al abrirlo. Se busca por nombre, id, variante HCV, estándar o categoría y «Generar» crea el valor en el navegador con
+  su motor (Web Crypto), como OpencriptG › PSOT (`generate(id, 32)`). El valor se ajusta al código que lo recibe (Code 128 solo ASCII y
+  48; QR 600; texto 400 y 13 líneas: se avisa si se recortó, y un tipo que no da ASCII, como los emoji, no entra en un Code 128), la
+  etiqueta vacía toma el nombre del tipo y el código lleva su procedencia firmada (`source = {origin: catalogo, type, std}`), visible
+  en la tarjeta y en la vista previa. Escribir a mano en el valor la vuelve `manual`.
+- **Lo que no se finge:** el Historial y la huella DVC del laboratorio solo existen dentro de OpencriptG (su motor pide su propia
+  sesión): los valores generados aquí no se guardan en su Historial y la constancia sale **sin** el bloque `laboratory`.
 - Al emitir: número, cuenta, huella y URL de verificación, con **Ver el certificado**, **PDF**, **.cod** y **Verificar**. La pestaña
   **Emitidas** lista las últimas.
 
 Código: `code-editor/MarkdownPsotButton.jsx`, `code-editor/MarkdownPsotIcon.jsx` (keyline H-Rect; radios 42/26/16; muesca de la
 insignia a 25 del documento y timbre a 18, como los iconos ZIP y carpeta) y `code-editor/psot/` (`psot.mjs`, `PsotWindow.jsx`,
-`psot.css`). Pruebas: `node tests/test_mcsi_psot.mjs` (con `zbarimg` instalado lee de verdad los Code 128 de la vista previa) y
+`psot.css`, `ocg-catalog.js`). En Docker, los dos archivos del catálogo se apartan antes de borrar `opencriptg-web` y vuelven solo
+para el build del editor. Pruebas: `node tests/test_mcsi_psot.mjs` (genera un valor de cada uno de los 10 100 tipos con el motor de
+OpencriptG y comprueba que, ajustado, el servidor lo acepta en los tres códigos; con `zbarimg` instalado lee de verdad los Code 128 de
+la vista previa) y
 `node tests/e2e/test_code_editor_psot_browser.js` (router PHP por HTTPS y una TSA local: denegada sin administrador; con el ticket real
 del administrador emite, el PDF tiene 3 páginas con «Códigos del certificado» y la credencial firmada lleva la huella del documento y
-los códigos tal cual).
+los códigos tal cual; un Code 128 elegido del catálogo, «UUID v4», llega con su procedencia `catalogo` a la credencial y al PDF).
 
 ## HFM: tarjetas de repositorios GitHub
 

@@ -9,7 +9,7 @@ import { createPortal } from 'react-dom';
 import MarkdownGitDockIcon from '../MarkdownGitDockIcon';
 import { call, outboxList, outboxAdd, outboxRemove, outboxFlush } from './api.mjs';
 import { unsealText, isSealed } from './seal.mjs';
-import { CATEGORIES, MODES, catLabel, modeLabel, privacyLabel, reasonText, ago, kb, num, CopyButton, download, GateChip, Lock } from './shared';
+import { CATEGORIES, MODES, catLabel, modeLabel, privacyLabel, reasonText, ago, kb, num, CopyButton, download, GateChip, Lock, gitdockTitle } from './shared';
 import GitDockForm, { emptyDraft, draftFrom } from './GitDockForm';
 import { SearchTab, SkillsTab, ContextTab, ActivityTab } from './GitDockTools';
 import Connect from './Connect';
@@ -204,7 +204,7 @@ function Outbox({ items, onFlush, onForce, onDiscard, online, busy }) {
   </div>;
 }
 
-export default function GitDockWindow({ dark, getCurrent, onOpen, onToast, renderMarkdown, onClose }) {
+export default function GitDockWindow({ dark, getCurrent, onOpen: openFile, onToast, renderMarkdown, onClose }) {
   const [tab, setTab] = React.useState('vault');
   const [state, setState] = React.useState({ status: 'loading' });
   const [busy, setBusy] = React.useState('');
@@ -219,6 +219,8 @@ export default function GitDockWindow({ dark, getCurrent, onOpen, onToast, rende
   const live = React.useRef(true), dialog = React.useRef(null), sig = React.useRef('');
   React.useEffect(() => () => { live.current = false; }, []);
   const tag = state.data?.owner_tag;
+  // abrir algo en el editor cierra la ventana: así se ve el archivo recién abierto
+  const onOpen = React.useCallback((name, body) => { const ok = openFile?.(name, body); if (ok) onClose(); return ok; }, [openFile, onClose]);
 
   const apply = React.useCallback(d => {
     // la vista cambió de verdad (otro equipo subió algo, o lo hicimos aquí): las pestañas vuelven a pedir lo suyo
@@ -263,7 +265,11 @@ export default function GitDockWindow({ dark, getCurrent, onOpen, onToast, rende
     setBusy(key); setNote('');
     try { const d = await call(body); if (!live.current) return; apply(d); after?.(d); }
     catch (e) { if (live.current) setNote(e.message); }
-    finally { if (live.current) setBusy(''); }
+    finally {
+      if (live.current) setBusy('');
+      // si el botón pulsado desapareció (revocar, borrar), el foco vuelve a la ventana: así Esc y Tab siguen funcionando
+      requestAnimationFrame(() => { const el = dialog.current; if (el && !el.contains(document.activeElement)) el.querySelector('[role="tab"][aria-selected="true"]')?.focus(); });
+    }
   };
   const save = async body => {
     setBusy('save'); setNote(''); setStale(null);
@@ -280,6 +286,10 @@ export default function GitDockWindow({ dark, getCurrent, onOpen, onToast, rende
       } else if (e.status === 409 && e.code === 'stale') { setStale({ action: 'save', ...body }); }
       else setNote(e.message);
     } finally { if (live.current) setBusy(''); }
+  };
+  const push = () => {
+    const c = getCurrent?.(); if (!c) return;
+    act('push', { action: 'push', name: c.name, title: gitdockTitle(c.name, c.doc), body: c.doc }, r => { onToast?.(`Subido a GitDock como «${r.pushed.id}».`); setSelected(r.pushed.id); setDraft(null); setTab('vault'); });
   };
   const go = t => { setTab(t); setNote(''); if (t === 'new') setDraft(d => (d && !d.edit ? d : emptyDraft(getCurrent ? { ...getCurrent() } : null))); };
   const edit = d => { setDraft(d); setTab('new'); setNote(''); };
@@ -308,6 +318,9 @@ export default function GitDockWindow({ dark, getCurrent, onOpen, onToast, rende
         <span className="hgd-logo hgdw-logo" aria-hidden="true"><MarkdownGitDockIcon size={20} /></span>
         {d && <span className="hgdw-head-stats">{num(d.stats.total)} {d.stats.total === 1 ? 'recurso' : 'recursos'} · {kb(d.stats.bytes)}</span>}
         <span className={`hgdw-status is-${status[0]}`} role="status" data-gitdock="status">{status[1]}</span>
+        {current && state.status === 'ready' && <button type="button" className="hgd-btn hgd-btn--primary hgdw-push" data-gitdock="push" aria-label="Subir este archivo" title={`Subir «${current.name}» tal como está en el editor`} disabled={Boolean(busy)} aria-busy={busy === 'push'} onClick={push}>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
+          <span>{busy === 'push' ? 'Subiendo…' : 'Subir este archivo'}</span></button>}
         <button type="button" className="hgd-btn hgd-btn--ghost hgd-btn--icon hgdw-close" aria-label="Cerrar" onClick={onClose}>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
       </header>

@@ -4,8 +4,9 @@
 // para wss://…/gitdock/api/ws (y el relevo le pregunta a PHP por HTTPS), y un cliente que hace de gitdock.exe con el protocolo.
 //   · el botón (la computadora retro, lineal) está justo a la derecha del traductor;
 //   · bóveda vacía → crear token (se ve una vez) → los comandos de PowerShell traen la dirección y el token;
-//   · «Subir a GitDock» sube el .md abierto (título desde «Name:») y gitdock lo ve por el protocolo y por el WSS en vivo;
-//   · lo que gitdock sube aparece en la ventanita y «Abrir» lo abre como archivo nuevo en el editor;
+//   · el botón abre directo la ventana completa; «Subir este archivo» sube el .md abierto (título desde «Name:») y gitdock lo ve
+//     por el protocolo y por el WSS en vivo;
+//   · lo que gitdock sube aparece en la ventana y «Abrir en el editor» lo abre como archivo nuevo;
 //   · borrar (con confirmación) avisa por WSS; revocar el token cierra el WSS con 1008;
 //   · ni errores de página ni de CSP ni peticiones fuera del sitio.
 //   node tests/e2e/test_code_editor_gitdock_browser.js   (antes: npm run build en first-screen-branched-menu-build)
@@ -77,22 +78,24 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     assert.equal(await btn.locator('svg[stroke="currentColor"][fill="none"]').count(), 1, 'icono lineal');
     assert.equal(await btn.locator('svg [fill]:not([fill="none"])').count(), 0, 'sin rellenos');
 
-    // 2) bóveda vacía y token
+    // 2) el botón abre directo la ventana completa; bóveda vacía y token (sección Conectar)
     await btn.click();
-    const pop = page.locator('.hgd-popover');
-    await pop.waitFor();
-    await pop.locator('.hgd-empty-line', { hasText: 'Aún no hay nada' }).waitFor({ timeout: 15000 });
+    const win = page.locator('[data-gitdock="window"]');
+    await win.waitFor();
+    await win.getByText('Tu bóveda está vacía').waitFor({ timeout: 15000 });
     assert.equal(await btn.getAttribute('aria-expanded'), 'true');
-    if (shots) await pop.screenshot({ path: path.join(shots, 'gitdock-vacio.png') });
-    await pop.locator('.hgd-input').fill('Mi laptop');
-    await pop.locator('[data-gitdock="create-token"]').click();
-    await pop.locator('[data-gitdock="token"] code').waitFor();
-    token = (await pop.locator('[data-gitdock="token"] code').textContent()).trim();
+    assert.equal(await page.locator('.hgd-popover').count(), 0, 'sin ventanita: se abre la ventana completa');
+    if (shots) await win.screenshot({ path: path.join(shots, 'gitdock-vacio.png') });
+    await win.getByRole('tab', { name: 'Conectar' }).click();
+    await win.locator('.hgd-input').fill('Mi laptop');
+    await win.locator('[data-gitdock="create-token"]').click();
+    await win.locator('[data-gitdock="token"] code').waitFor();
+    token = (await win.locator('[data-gitdock="token"] code').textContent()).trim();
     assert.match(token, /^gdk_[A-Za-z0-9_-]{43}$/, 'token visible una vez');
-    const cmds = await pop.locator('[data-gitdock="commands"]').textContent();
+    const cmds = await win.locator('[data-gitdock="commands"]').textContent();
     assert.ok(cmds.includes(`sync-config --db data\\local_sync.db --url "${base}/gitdock" --token "${token}"`), 'comando sync-config con dirección y token: ' + cmds);
     assert.ok(cmds.includes('python -m ingestor sync-once') && cmds.includes('python -m ingestor tui'), 'sync-once y tui');
-    assert.ok(await pop.locator('.hgd-tokens .hgd-item', { hasText: 'Mi laptop' }).count() === 1, 'token en la lista');
+    assert.ok(await win.locator('.hgd-tokens .hgd-item', { hasText: 'Mi laptop' }).count() === 1, 'token en la lista');
 
     // 3) gitdock en vivo por wss:// (Node, como gitdock.exe): bienvenida
     const msgs = [];
@@ -105,10 +108,10 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     ws.send('ping-desde-gitdock');
     assert.equal((await waitMsg(m => m.type === 'sync.heartbeat', 'latido')).echo, 'ping-desde-gitdock');
 
-    // 4) subir el .md abierto
-    await pop.locator('[data-gitdock="push"]').click();
+    // 4) subir el .md abierto (botón de la cabecera de la ventana)
+    await win.locator('[data-gitdock="push"]').click();
     await toast('Subido a GitDock como «skill»');
-    await pop.locator('.hgd-ok', { hasText: 'Subido como' }).waitFor();
+    await win.locator('[data-gitdock="reader"] h3', { hasText: 'Guía de GitDock' }).waitFor();
     let r = await protocol('GET', '/api/resources/skill');
     assert.equal(r.status, 200);
     assert.equal(r.body.frontmatter.title, 'Guía de GitDock', 'título desde Name:');
@@ -116,44 +119,54 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     assert.equal(r.body.frontmatter.source_repo, 'hashcod-mcsi');
     assert.equal((await waitMsg(m => m.type === 'resource.upserted' && m.resource_id === 'skill', 'evento WSS de la subida')).event_id, 'evt-1');
 
-    // 5) gitdock sube algo: aparece en la ventanita y se abre en el editor
+    // 5) gitdock sube algo: aparece en la ventana (se refresca sola) y se abre en el editor
     r = await protocol('PUT', '/api/resources/notas-remotas', { title: 'Notas remotas', body: '# Notas remotas\n\nDesde gitdock.exe.', category: 'engineering', language: 'markdown', source_repo: 'gitdock' });
     assert.equal(r.status, 200);
     await waitMsg(m => m.type === 'resource.upserted' && m.resource_id === 'notas-remotas', 'evento WSS del PUT');
-    const item = pop.locator('.hgd-item[data-id="notas-remotas"]');
-    await item.waitFor({ timeout: 15000 }); // la ventanita se refresca sola
-    if (shots) await pop.screenshot({ path: path.join(shots, 'gitdock-lleno.png') });
-    await item.locator('[data-gitdock="open"]').click();
-    await toast('Abierto desde GitDock: «Notas remotas»');
+    const row = win.locator('.hgdw-row[data-id="notas-remotas"]');
+    await row.waitFor({ timeout: 15000 });
+    if (shots) await win.screenshot({ path: path.join(shots, 'gitdock-lleno.png') });
+    await row.click();
+    await win.locator('[data-gitdock="reader"] h3', { hasText: 'Notas remotas' }).waitFor();
+    await win.locator('[data-gitdock="reader"]').getByRole('button', { name: 'Abrir en el editor' }).click();
+    await toast('Abierto en el editor: «Notas remotas»');
+    await win.waitFor({ state: 'detached' });
     await card.locator('.hce-tab.is-active, [role="tab"][aria-selected="true"]', { hasText: 'notas-remotas.md' }).first().waitFor({ timeout: 10000 });
     const t0 = Date.now(); while (!(await docText()).includes('Desde gitdock.exe.')) { if (Date.now() - t0 > 10000) throw new Error('el editor no muestra lo abierto: ' + await docText()); await page.waitForTimeout(100); }
 
     // 6) borrar con confirmación → evento WSS
-    if (!(await pop.isVisible())) await btn.click();
-    await pop.locator('.hgd-item[data-id="skill"]').waitFor();
-    await pop.locator('.hgd-item[data-id="skill"] [aria-label^="Borrar"]').click();
-    assert.equal(await page.evaluate(() => document.activeElement?.textContent), '¿Borrar?', 'el foco pasa a la confirmación');
-    await pop.locator('.hgd-item[data-id="skill"] .hgd-btn--danger').click();
-    await pop.locator('.hgd-item[data-id="skill"]').waitFor({ state: 'detached' });
+    await card.locator('.hce-md-btn[data-md="gitdock"]').click();
+    await win.waitFor();
+    await win.locator('.hgdw-row[data-id="skill"]').click();
+    const reader = win.locator('[data-gitdock="reader"]');
+    await reader.locator('h3', { hasText: 'Guía de GitDock' }).waitFor();
+    await reader.getByRole('button', { name: 'Borrar', exact: true }).click();
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Sí, borrar', 'el foco pasa a la confirmación');
+    await reader.getByRole('button', { name: 'Sí, borrar' }).click();
+    await win.locator('.hgdw-row[data-id="skill"]').waitFor({ state: 'detached' });
     await waitMsg(m => m.type === 'resource.deleted' && m.resource_id === 'skill', 'evento WSS del borrado');
     assert.equal((await protocol('GET', '/api/resources/skill')).status, 404);
 
     // 7) revocar → el WSS se cierra con 1008 y el token ya no entra
-    await pop.locator('.hgd-tokens .hgd-item', { hasText: 'Mi laptop' }).getByRole('button', { name: 'Revocar' }).click();
+    await win.getByRole('tab', { name: 'Conectar' }).click();
+    await win.locator('.hgd-tokens .hgd-item', { hasText: 'Mi laptop' }).getByRole('button', { name: 'Revocar' }).click();
     await toast('revocado');
     const t1 = Date.now(); while (closed === null) { if (Date.now() - t1 > 12000) throw new Error('el WSS no se cerró'); await new Promise(r => setTimeout(r, 100)); }
     assert.equal(closed, 1008, 'cierre 1008 al revocar');
     assert.equal((await protocol('GET', '/api/resources')).status, 401);
 
-    // 8) la ventanita en modo oscuro (captura) y Esc devuelve el foco al botón
+    // 8) oscuro (captura), el foco sigue en la ventana tras revocar, y Esc devuelve el foco al botón
     if (shots) {
-      await page.evaluate(() => document.querySelectorAll('.hce-create').forEach(n => n.classList.add('is-dark')));
-      await pop.screenshot({ path: path.join(shots, 'gitdock-oscuro.png') });
+      await win.evaluate(w => w.classList.add('is-dark'));
+      await win.screenshot({ path: path.join(shots, 'gitdock-oscuro.png') });
     }
-    assert.ok(await pop.evaluate(p => p.contains(document.activeElement)), 'tras revocar, el foco sigue en la ventanita');
+    await page.waitForTimeout(100);
+    assert.ok(await win.evaluate(w => w.contains(document.activeElement)), 'tras revocar, el foco sigue en la ventana');
     await page.keyboard.press('Escape');
-    await pop.waitFor({ state: 'detached' });
-    assert.equal(await btn.evaluate(b => b === document.activeElement || b.getRootNode().activeElement === b), true, 'Esc devuelve el foco al botón');
+    await win.waitFor({ state: 'detached' });
+    const gbtn = card.locator('.hce-md-btn[data-md="gitdock"]');
+    await page.waitForTimeout(100);
+    assert.equal(await gbtn.evaluate(b => b === document.activeElement || b.getRootNode().activeElement === b), true, 'Esc devuelve el foco al botón');
 
     assert.deepEqual(errors, [], 'sin errores de página');
     assert.deepEqual(csp, [], 'sin bloqueos de CSP');

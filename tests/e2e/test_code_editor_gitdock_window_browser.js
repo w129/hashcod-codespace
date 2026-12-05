@@ -1,7 +1,7 @@
 // GitDock completo dentro del MCSI (code-editor/gitdock/GitDockWindow.jsx, docs/GITDOCK.md), real de punta a punta y solo HTTPS:
 // router.php por php-cgi detrás de un frente TLS, Chromium de verdad, sin simulaciones del servidor.
-//   · el título de la ventanita y de la ventana es solo el icono (sin nombre a la vista);
-//   · «Abrir completo» → biblioteca inicial (17) → lector con el Markdown pintado y saneado;
+//   · el botón abre directo la ventana; su título es solo el icono (sin nombre a la vista);
+//   · biblioteca inicial (17) → lector con el Markdown pintado y saneado;
 //   · crear con todos los campos y sellado: al servidor llega solo el sobre happier-e2ee (y abre con la frase, aquí y en Node);
 //   · modo estricto: lo de poca confianza queda fuera con su razón; búsqueda BM25 con resaltado, sin ver lo sellado;
 //   · skills (SKILL.md idéntico al del servidor), contexto con tope de tokens, actividad;
@@ -58,18 +58,12 @@ const shots = process.env.EDITOR_SHOTS;
     await card.locator('.cm-content').focus();
     await page.keyboard.insertText('# Notas del equipo\n\nTexto abierto.');
 
-    // 1) ventanita: título solo con el icono → «Abrir completo»
+    // 1) el botón abre directo la ventana completa; su título es solo el icono
     const btn = card.locator('.hce-md-btn[data-md="gitdock"]');
     await btn.click();
-    const pop = page.locator('.hgd-popover');
-    await pop.locator('.hgd-sec').first().waitFor();
-    const headText = (await pop.locator('.hgd-head').innerText()).trim();
-    assert.ok(!/gitdock/i.test(headText), 'el título de la ventanita no muestra el nombre: ' + headText);
-    assert.equal(await pop.locator('.hgd-head .hgd-logo svg').count(), 1, 'el título es el icono');
-    await pop.locator('[data-gitdock="expand"]').click();
     const win = page.locator('[data-gitdock="window"]');
     await win.waitFor();
-    assert.equal(await pop.count(), 0, 'la ventanita se cierra al abrir la ventana');
+    assert.equal(await page.locator('.hgd-popover').count(), 0, 'sin ventanita intermedia');
     const winHead = (await win.locator('.hgdw-head').innerText()).trim();
     assert.ok(!/gitdock/i.test(winHead), 'el título de la ventana no muestra el nombre: ' + winHead);
     assert.equal(await win.locator('.hgdw-head .hgdw-logo svg').count(), 1, 'el título de la ventana es el icono');

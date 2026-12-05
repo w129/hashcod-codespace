@@ -79,3 +79,11 @@ export function Marked({ text, terms }) {
   const re = new RegExp(`(${terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'giu');
   return String(text).split(re).map((p, i) => (i % 2 ? <mark key={i}>{p}</mark> : p));
 }
+
+/** El título de un .md: «name:»/«title:» de la cabecera YAML, o el primer título del documento, o el nombre del archivo. */
+export function gitdockTitle(name, doc) {
+  const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(doc || '');
+  const fromFront = front && /^(?:name|title):\s*["']?(.+?)["']?\s*$/mi.exec(front[1]);
+  const heading = /^#{1,3}\s+(.+?)\s*#*\s*$/m.exec((doc || '').replace(/^---\r?\n[\s\S]*?\r?\n---/, ''));
+  return (fromFront?.[1] || heading?.[1] || String(name || '').replace(/^.*\//, '').replace(/\.(md|markdown)$/i, '') || 'Documento').slice(0, 200);
+}

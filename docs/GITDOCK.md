@@ -3,13 +3,14 @@
 Hashcod habla el protocolo de **gitdock** (el programa de escritorio `gitdock.exe` con su base SQLite sin conexión y su consola TUI):
 la plataforma es el servidor HTTPS + WSS, así que gitdock se sincroniza con tu cuenta sin montar otro servidor. Cada cuenta tiene su
 bóveda de recursos Markdown; en el MCSI skill-creation, el botón **GitDock** de la barra de Markdown (la computadora retro, a la
-derecha del traductor) sube el archivo abierto y abre lo que gitdock subió.
+derecha del traductor) abre la ventana completa: sube el archivo abierto, abre lo que gitdock subió y hace todo lo demás de gitdock.
 
 ## Todo gitdock dentro del MCSI (sin gitdock.exe)
 
-En la ventanita, **Abrir completo** abre la ventana grande con todo lo que hace gitdock, sin instalar nada. Por pedido del dueño, el
-título de la ventanita y de la ventana es **solo el icono** (la computadora retro), sin nombre a la vista; el nombre accesible queda en
-`aria-label`.
+El botón de la barra abre directamente la ventana completa con todo lo que hace gitdock, sin instalar nada (ya no hay ventanita
+intermedia). Por pedido del dueño, su título es **solo el icono** (la computadora retro), sin nombre a la vista; el nombre accesible
+queda en `aria-label`. En la cabecera, **Subir este archivo** sube el `.md` abierto tal como está en el editor (también lo no guardado);
+abrir algo en el editor desde la ventana la cierra para que se vea el archivo.
 
 | Sección | Qué hace |
 |---|---|
@@ -20,7 +21,7 @@ título de la ventanita y de la ventana es **solo el icono** (la computadora ret
 | Skills | `mercury-agent-skills/v1`: cada skill como SKILL.md portable (ver, copiar, descargar, abrir en el editor). |
 | Contexto IA | Junta lo más útil para una pregunta sin pasar del tope de tokens (250–8000), respeta el modo y nunca incluye lo sellado. |
 | Resumen | Recursos, sellados, palabras y tamaño; barras por categoría, modo y privacidad; actividad (crear, cambiar, borrar, tokens) con su origen (MCSI, biblioteca inicial o el token de gitdock.exe). |
-| Conectar | Tokens y comandos de PowerShell (lo mismo que la ventanita). |
+| Conectar | Tokens (hasta 5, cada uno se ve una sola vez) y los comandos de PowerShell ya rellenados. |
 
 Bóveda vacía: **Cargar la biblioteca inicial** añade los 17 recursos de `resources/` de gitdock (`gitdock-seed.json`), sin reemplazar
 nada. **Sin red**, lo guardado espera en una bandeja de este navegador (`localStorage`, separada por cuenta con `owner_tag`) y se sube
@@ -29,9 +30,9 @@ para decidir («Subir mi versión» o «Descartar»), como la cola `pendiente_de
 
 ## Conectar gitdock.exe
 
-1. En el editor, abre un `.md`, pulsa **GitDock** y crea un token («Crear token»). Cópialo: se muestra **una sola vez**; aquí solo se
+1. En el editor, abre un `.md`, pulsa **GitDock**, ve a **Conectar** y crea un token («Crear token»). Cópialo: se muestra **una sola vez**; aquí solo se
    guarda su huella SHA-256.
-2. En la carpeta de gitdock, en PowerShell (la ventanita trae estos comandos con tu dirección y tu token):
+2. En la carpeta de gitdock, en PowerShell (la ventana trae estos comandos con tu dirección y tu token):
 
 ```powershell
 $env:PYTHONPATH = "services\python-ingestor"
@@ -40,7 +41,7 @@ python -m ingestor sync-once --db data\local_sync.db
 python -m ingestor tui --db data\local_sync.db
 ```
 
-Revocar el token en la ventanita deja fuera a ese equipo al instante (HTTPS → 401, WSS → cierre 1008). Hasta 5 tokens por cuenta.
+Revocar el token en la ventana deja fuera a ese equipo al instante (HTTPS → 401, WSS → cierre 1008). Hasta 5 tokens por cuenta.
 
 ## Protocolo (base `https://<dominio>/gitdock`)
 
@@ -70,7 +71,7 @@ sin eventos. Hasta 4 conexiones en vivo por token, 8 por IP y 128 en total.
 - `gitdock-lib.php`: bóvedas, tokens (índice `huella → cuenta`), eventos y validación. Guarda en el PostgreSQL compartido
   (`shared-kv.php`) si está; si no, en `data_storage/gitdock/` con bloqueo de archivo.
 - `gitdock-api.php`: el protocolo (`/gitdock/api/*`, antes de la puerta VPN de `router.php`: lo llama un programa de escritorio) y la
-  API de la ventanita (`/api/gitdock`, con la sesión de la cuenta, no para visitas): `create-token`, `revoke-token`, `push`, `pull`,
+  API de la ventana del MCSI (`/api/gitdock`, con la sesión de la cuenta, no para visitas): `create-token`, `revoke-token`, `push`, `pull`,
   `delete`.
 - `ai-relay/gitdock_ws.go`: el WSS. PHP (`php -S`) no mantiene conexiones abiertas, así que el relevo en Go (solo biblioteca estándar,
   RFC 6455 a mano) sostiene el WebSocket y le pregunta a PHP por los eventos nuevos cada 3 s con el mismo token. Caddy le pasa
@@ -78,7 +79,7 @@ sin eventos. Hasta 4 conexiones en vivo por token, 8 por IP y 128 en total.
 - `gitdock-engine.php`: lo que gitdock calcula, portado a PHP: compuertas de LongMemory (Kotlin), BM25 y fragmentos (Rust), contexto
   para agentes y skills (puente TS). La API de la cuenta lo expone como acciones de solo lectura: `get`, `recall`, `search`, `skills`,
   `export-skill`, `context`, `audit`; y de escritura: `save` (con `base_sha256`), `import-seed`.
-- Interfaz: `first-screen-branched-menu-build/code-editor/MarkdownGitDockButton.jsx` (ventanita) y `MarkdownGitDockIcon.jsx` (la
+- Interfaz: `first-screen-branched-menu-build/code-editor/MarkdownGitDockButton.jsx` (el botón) y `MarkdownGitDockIcon.jsx` (la
   computadora retro redibujada lineal, 24×24, a partir del SVG que nos pasaron); la ventana grande en `code-editor/gitdock/`
   (`GitDockWindow.jsx`, `GitDockTools.jsx`, `GitDockForm.jsx`, `Connect.jsx`, `seal.mjs`, `api.mjs` con la bandeja, `gitdock.css`).
 

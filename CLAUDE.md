@@ -67,6 +67,12 @@ icon — must be **extra-mega-excellent**, not just functional. Before calling a
   (no framework, no external CDN there). Adapt, don't paste: keep our tokens, dark mode, reduced motion and
   Spanish copy, and credit the source in a code comment when a component is closely derived from one.
 
+- **Icons (owner's standing instruction):** before creating or reworking any icon, logo or brand mark, load and follow the three
+  icon skills in `.claude/skills/`: `platform-style-design-featuring-icons` (draw our own linear vector icons, excellent quality),
+  `keylines-application-linear-icons` (24×24 canvas, 20×20 live area, keylines circle 20 · square 18 · V-rect 16×20 · H-rect 20×16)
+  and `clean-bezier-curves-brand-logo-icons` (fewest anchor points at the extrema, balanced handles, legible at 16 px and in pure
+  black/white). Say which keyline was applied and check the icon beside its neighbours in the real toolbar.
+
 This is a standing instruction for every session on this repo, not a one-time request.
 
 ## Skills

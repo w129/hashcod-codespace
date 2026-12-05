@@ -5,6 +5,28 @@ la plataforma es el servidor HTTPS + WSS, así que gitdock se sincroniza con tu 
 bóveda de recursos Markdown; en el MCSI skill-creation, el botón **GitDock** de la barra de Markdown (la computadora retro, a la
 derecha del traductor) sube el archivo abierto y abre lo que gitdock subió.
 
+## Todo gitdock dentro del MCSI (sin gitdock.exe)
+
+En la ventanita, **Abrir completo** abre la ventana grande con todo lo que hace gitdock, sin instalar nada. Por pedido del dueño, el
+título de la ventanita y de la ventana es **solo el icono** (la computadora retro), sin nombre a la vista; el nombre accesible queda en
+`aria-label`.
+
+| Sección | Qué hace |
+|---|---|
+| Bóveda | Lista con los modos de memoria de LongMemory (Estricto, Histórico con fecha, Asociativo, Con fuente) y «lo que este modo deja fuera» con la razón en español. Lector con el Markdown pintado y saneado (DOMPurify, el mismo de la vista previa), vista Markdown con frontmatter, datos del recurso, abrir en el editor, copiar, descargar `.md`, editar y borrar. |
+| Sello | Un recurso privado o sensible se puede **sellar** al guardarlo: `happier-e2ee` (PBKDF2-SHA256 600 000 iteraciones + AES-256-GCM) en el navegador; a Hashcod solo llega el sobre. Se abre en el lector con la frase, en memoria. Compatible con `audit.jar unseal` de gitdock (mismos campos y parámetros). |
+| Buscar | BM25 como el de gitdock (título doble, etiquetas, contenido) con facetas, barra de relevancia y términos resaltados. Lo sellado se busca solo por su parte pública. |
+| Nuevo / Editar | Todos los campos de `resource.schema.json`: categoría, lenguaje, origen, enlace https, etiquetas, modo de memoria, confianza, fuente verificada, exige fuente, vigencia, reemplazado por, privacidad; nombre, descripción, autor y versión si es una skill. Si alguien cambió el recurso mientras lo editabas (409 `stale`), no se pisa: «Guardar mi versión igual» o «Ver la versión actual». |
+| Skills | `mercury-agent-skills/v1`: cada skill como SKILL.md portable (ver, copiar, descargar, abrir en el editor). |
+| Contexto IA | Junta lo más útil para una pregunta sin pasar del tope de tokens (250–8000), respeta el modo y nunca incluye lo sellado. |
+| Resumen | Recursos, sellados, palabras y tamaño; barras por categoría, modo y privacidad; actividad (crear, cambiar, borrar, tokens) con su origen (MCSI, biblioteca inicial o el token de gitdock.exe). |
+| Conectar | Tokens y comandos de PowerShell (lo mismo que la ventanita). |
+
+Bóveda vacía: **Cargar la biblioteca inicial** añade los 17 recursos de `resources/` de gitdock (`gitdock-seed.json`), sin reemplazar
+nada. **Sin red**, lo guardado espera en una bandeja de este navegador (`localStorage`, separada por cuenta con `owner_tag`) y se sube
+sola al volver la conexión o con «Subir ahora»; cada cambio lleva la huella de su versión de partida, así que un choque queda marcado
+para decidir («Subir mi versión» o «Descartar»), como la cola `pendiente_de_subir` de gitdock.
+
 ## Conectar gitdock.exe
 
 1. En el editor, abre un `.md`, pulsa **GitDock** y crea un token («Crear token»). Cópialo: se muestra **una sola vez**; aquí solo se
@@ -53,13 +75,23 @@ sin eventos. Hasta 4 conexiones en vivo por token, 8 por IP y 128 en total.
 - `ai-relay/gitdock_ws.go`: el WSS. PHP (`php -S`) no mantiene conexiones abiertas, así que el relevo en Go (solo biblioteca estándar,
   RFC 6455 a mano) sostiene el WebSocket y le pregunta a PHP por los eventos nuevos cada 3 s con el mismo token. Caddy le pasa
   `/gitdock/api/ws` (bloque propio, sin comprimir); el resto de `/gitdock/*` va a PHP y nunca al servidor de archivos.
+- `gitdock-engine.php`: lo que gitdock calcula, portado a PHP: compuertas de LongMemory (Kotlin), BM25 y fragmentos (Rust), contexto
+  para agentes y skills (puente TS). La API de la cuenta lo expone como acciones de solo lectura: `get`, `recall`, `search`, `skills`,
+  `export-skill`, `context`, `audit`; y de escritura: `save` (con `base_sha256`), `import-seed`.
 - Interfaz: `first-screen-branched-menu-build/code-editor/MarkdownGitDockButton.jsx` (ventanita) y `MarkdownGitDockIcon.jsx` (la
-  computadora retro redibujada lineal, 24×24, a partir del SVG que nos pasaron).
+  computadora retro redibujada lineal, 24×24, a partir del SVG que nos pasaron); la ventana grande en `code-editor/gitdock/`
+  (`GitDockWindow.jsx`, `GitDockTools.jsx`, `GitDockForm.jsx`, `Connect.jsx`, `seal.mjs`, `api.mjs` con la bandeja, `gitdock.css`).
 
 ## Pruebas
 
-- `node tests/test_gitdock_api.js` — protocolo y ventanita contra `router.php` por HTTPS (54 comprobaciones).
+- `node tests/test_gitdock_api.js` — protocolo y API de la cuenta contra `router.php` por HTTPS (100 comprobaciones: campos, compuertas,
+  BM25 contra una fórmula independiente, skills, contexto, actividad, biblioteca inicial).
+- `node tests/test_gitdock_seal.mjs` — el sello del navegador lo abren un programa Java (javax.crypto, como gitdock) y otro Python
+  (cryptography), y lo sellado en Python lo abre el navegador; frase mala, sobre alterado y bloques rotos se rechazan.
 - `cd ai-relay && go test ./...` — el WSS con conexiones TCP reales y un PHP falso: apretón de manos, eventos en vivo, ping/pong,
   marcos sin máscara (1002), mensajes gigantes (1009), topes por token y por IP, revocación (1008).
 - `node tests/e2e/test_code_editor_gitdock_browser.js` — Chromium + `router.php` por HTTPS + el relevo compilado detrás de `wss://`:
   crear token, subir, recibir eventos en vivo, abrir lo de gitdock, borrar y revocar.
+- `node tests/e2e/test_code_editor_gitdock_window_browser.js` — Chromium + `router.php` por HTTPS: título solo con el icono, biblioteca
+  inicial, lector saneado, crear sellado (el servidor guarda solo el sobre), abrir con la frase, modo estricto con razones, búsqueda igual
+  a la del servidor, SKILL.md y contexto idénticos, actividad, choque de versiones, bandeja sin red y token para gitdock.exe.

@@ -22,6 +22,8 @@ const GD_MAX_BODY = 256 * 1024;
 const GD_MAX_VAULT = 6 * 1024 * 1024;
 const GD_MAX_TOKENS = 5;
 const GD_MAX_EVENTS = 500;
+const GD_MAX_AUDIT = 300;
+const GD_CATEGORIES = ['build-your-own-x', 'agent-skill', 'long-memory', 'happier-ops', 'engineering'];
 const GD_SLUG = '/^[a-z0-9][a-z0-9-]{1,79}$/D';
 
 final class GdError extends RuntimeException {
@@ -78,8 +80,11 @@ function gdMutate(string $ns, string $key, callable $fn): void {
 function gdVaultDecode(?string $raw): array {
     $d = $raw !== null ? json_decode($raw, true) : null;
     if (!is_array($d)) $d = [];
-    return ['resources' => is_array($d['resources'] ?? null) ? $d['resources'] : [], 'events' => is_array($d['events'] ?? null) ? $d['events'] : [],
-        'seq' => (int)($d['seq'] ?? 0), 'tokens' => is_array($d['tokens'] ?? null) ? $d['tokens'] : []];
+    $res = [];
+    foreach (is_array($d['resources'] ?? null) ? $d['resources'] : [] as $id => $r) if (is_array($r)) $res[$id] = $r + gdExtDefaults();
+    return ['resources' => $res, 'events' => is_array($d['events'] ?? null) ? $d['events'] : [],
+        'seq' => (int)($d['seq'] ?? 0), 'tokens' => is_array($d['tokens'] ?? null) ? $d['tokens'] : [],
+        'audit' => is_array($d['audit'] ?? null) ? $d['audit'] : []];
 }
 function gdVault(string $owner): array { return gdVaultDecode(gdGet(GD_NS_VAULT, $owner)); }
 
@@ -102,6 +107,11 @@ function gdEvent(array &$vault, string $type, string $id): array {
     if (count($vault['events']) > GD_MAX_EVENTS) $vault['events'] = array_slice($vault['events'], -GD_MAX_EVENTS);
     return $e;
 }
+/** Registro de actividad de la bóveda (como data/audit.jsonl de gitdock): quién cambió qué y con qué huella. */
+function gdAudit(array &$vault, string $action, string $id, string $via, string $sha = ''): void {
+    $vault['audit'][] = ['at' => gdNow(), 'action' => $action, 'id' => $id, 'via' => $via, 'sha256' => $sha];
+    if (count($vault['audit']) > GD_MAX_AUDIT) $vault['audit'] = array_slice($vault['audit'], -GD_MAX_AUDIT);
+}
 function gdLastEventId(array $vault): string { return $vault['seq'] > 0 ? 'evt-' . $vault['seq'] : 'boot-0'; }
 
 // ---- tokens
@@ -115,16 +125,17 @@ function gdOwnerForToken(string $token): ?array {
     foreach (gdVault($d['owner'])['tokens'] as $t) if (($t['id'] ?? '') === $d['id'] && hash_equals((string)($t['hash'] ?? ''), gdTokenHash($token))) return $d;
     return null;
 }
-function gdCreateToken(string $owner, string $label): array {
+function gdCreateToken(string $owner, string $label, string $via = 'web'): array {
     $label = trim(preg_replace('/[\x00-\x1f\x7f]+/u', ' ', $label) ?? '');
     if ($label === '') $label = 'gitdock';
     $label = mb_substr($label, 0, 60);
     $token = 'gdk_' . rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
     $id = bin2hex(random_bytes(6));
     $hash = gdTokenHash($token);
-    gdVaultUpdate($owner, function (array $v) use ($id, $hash, $label, $token) {
+    gdVaultUpdate($owner, function (array $v) use ($id, $hash, $label, $token, $via) {
         if (count($v['tokens']) >= GD_MAX_TOKENS) throw new GdError('too_many_tokens', 'Ya tienes 5 tokens de GitDock: revoca uno que no uses.', 409);
         $v['tokens'][] = ['id' => $id, 'hash' => $hash, 'label' => $label, 'prefix' => substr($token, 0, 9), 'created' => time(), 'lastUsed' => 0];
+        gdAudit($v, 'token.create', $label, $via);
         return [$v, null];
     });
     gdMutate(GD_NS_TOKEN, $hash, fn() => (string)json_encode(['owner' => $owner, 'id' => $id]));
@@ -138,6 +149,7 @@ function gdRevokeToken(string $owner, string $id): void {
             $hash = (string)($t['hash'] ?? ''); return false;
         }));
         if ($hash === null) throw new GdError('not_found', 'Ese token ya no existe.', 404);
+        gdAudit($v, 'token.revoke', $id, 'web');
         return [$v, $hash];
     });
     if ($hash !== '') gdMutate(GD_NS_TOKEN, $hash, fn() => null);
@@ -174,17 +186,71 @@ function gdPayload(array $in, ?string $pathId = null): array {
     foreach (is_array($in['tags'] ?? null) ? $in['tags'] : [] as $t) if (is_string($t) && ($t = gdStr($t, 40)) !== '' && count($tags) < 20) $tags[] = $t;
     $url = gdStr($in['source_url'] ?? '', 500);
     if ($url !== '' && preg_match('~^https://~i', $url) !== 1) $url = '';   // solo enlaces HTTPS
+    $mode = gdStr($in['recall_mode'] ?? '', 20, 'strict');
+    $privacy = gdStr($in['privacy_level'] ?? '', 20, 'public');
     return ['id' => $id, 'title' => gdStr($title, 200), 'category' => gdStr($in['category'] ?? '', 40, 'engineering'),
         'language' => gdStr($in['language'] ?? '', 40, 'markdown'), 'source_repo' => gdStr($in['source_repo'] ?? '', 120, 'user'),
-        'source_url' => $url, 'tags' => array_values(array_unique($tags)), 'recall_mode' => gdStr($in['recall_mode'] ?? '', 20, 'strict'),
-        'privacy_level' => gdStr($in['privacy_level'] ?? '', 20, 'public'), 'body' => $body];
+        'source_url' => $url, 'tags' => array_values(array_unique($tags)),
+        // gitdock solo conoce estos valores; uno desconocido no puede volver público algo que se quiso privado
+        'recall_mode' => in_array($mode, ['strict', 'historical', 'associative', 'world_grounded'], true) ? $mode : 'strict',
+        'privacy_level' => in_array($privacy, ['public', 'private', 'sensitive'], true) ? $privacy : 'private', 'body' => $body] + gdExtPayload($in, $id);
 }
-function gdSummary(array $r): array {
-    $excerpt = mb_substr(trim(preg_replace('/[#*`>\-\n]+/u', ' ', (string)$r['body']) ?? ''), 0, 180);
-    return ['id' => $r['id'], 'title' => $r['title'], 'category' => $r['category'], 'language' => $r['language'], 'source_repo' => $r['source_repo'],
-        'source_url' => $r['source_url'], 'tags' => $r['tags'], 'recall_mode' => $r['recall_mode'], 'privacy_level' => $r['privacy_level'],
-        'excerpt' => $excerpt, 'sha256' => $r['sha256'], 'updated_at' => $r['updated_at'],
-        'gate_decision' => ['allowed' => true, 'label' => $r['recall_mode'], 'reasons' => ['Verified on HTTPS platform']]];
+
+/** Campos de LongMemory y de skills (resource.schema.json de gitdock). Valores por omisión de un recurso que no los trae. */
+function gdExtDefaults(): array {
+    return ['grounded' => false, 'requires_grounding' => false, 'valid_from' => null, 'valid_to' => null, 'superseded_by' => null,
+        'confidence' => 1.0, 'name' => '', 'description' => '', 'metadata' => []];
+}
+/** Solo los campos que vienen en la petición: los que faltan se conservan del recurso anterior (un cliente viejo no los borra). */
+function gdExtPayload(array $in, string $id): array {
+    $out = [];
+    foreach (['grounded', 'requires_grounding'] as $k) if (array_key_exists($k, $in)) $out[$k] = $in[$k] === true || $in[$k] === 'true' || $in[$k] === 1;
+    foreach (['valid_from', 'valid_to'] as $k) {
+        if (!array_key_exists($k, $in)) continue;
+        $v = is_string($in[$k]) ? trim($in[$k]) : '';
+        if ($v === '') { $out[$k] = null; continue; }
+        $n = gdSince($v);
+        if ($n === null) throw new GdError('validation_error', "$k: fecha RFC 3339 no válida (ej. 2026-12-04T00:00:00Z).", 422);
+        $out[$k] = $n;
+    }
+    if (isset($out['valid_from'], $out['valid_to']) && strcmp($out['valid_from'], $out['valid_to']) > 0) throw new GdError('validation_error', 'valid_to: tiene que ser después de valid_from.', 422);
+    if (array_key_exists('superseded_by', $in)) {
+        $v = is_string($in['superseded_by']) ? trim($in['superseded_by']) : '';
+        if ($v !== '' && preg_match(GD_SLUG, $v) !== 1) throw new GdError('validation_error', 'superseded_by: id no válido.', 422);
+        if ($v === $id) throw new GdError('validation_error', 'superseded_by: un recurso no se reemplaza a sí mismo.', 422);
+        $out['superseded_by'] = $v === '' ? null : $v;
+    }
+    if (array_key_exists('confidence', $in)) {
+        $c = $in['confidence'];
+        if (!is_int($c) && !is_float($c) && !(is_string($c) && is_numeric($c))) throw new GdError('validation_error', 'confidence: un número entre 0 y 1.', 422);
+        $c = (float)$c;
+        if ($c < 0 || $c > 1) throw new GdError('validation_error', 'confidence: un número entre 0 y 1.', 422);
+        $out['confidence'] = round($c, 3);
+    }
+    if (array_key_exists('name', $in)) $out['name'] = gdStr($in['name'], 120);
+    if (array_key_exists('description', $in)) $out['description'] = gdStr($in['description'], 500);
+    if (array_key_exists('metadata', $in)) {
+        $m = is_array($in['metadata']) ? $in['metadata'] : [];
+        $meta = [];
+        foreach (['author' => 80, 'version' => 40, 'category' => 40] as $k => $max) if (($v = gdStr($m[$k] ?? '', $max)) !== '') $meta[$k] = $v;
+        if (is_array($m['tags'] ?? null)) { $t = []; foreach ($m['tags'] as $x) if (is_string($x) && ($x = gdStr($x, 40)) !== '' && count($t) < 20) $t[] = $x; if ($t) $meta['tags'] = array_values(array_unique($t)); }
+        $out['metadata'] = $meta;
+    }
+    return $out;
+}
+/** El frontmatter canónico de gitdock (sin el cuerpo). */
+function gdFront(array $r): array {
+    $fm = ['id' => $r['id'], 'title' => $r['title'], 'category' => $r['category'], 'language' => $r['language'], 'source_repo' => $r['source_repo'],
+        'source_url' => $r['source_url'] !== '' ? $r['source_url'] : null, 'tags' => $r['tags'], 'recall_mode' => $r['recall_mode'], 'privacy_level' => $r['privacy_level'],
+        'grounded' => (bool)$r['grounded'], 'sealed' => gdIsSealed((string)$r['body']), 'valid_from' => $r['valid_from'], 'valid_to' => $r['valid_to'],
+        'requires_grounding' => (bool)$r['requires_grounding'], 'superseded_by' => $r['superseded_by'], 'confidence' => (float)$r['confidence']];
+    if ($r['category'] === 'agent-skill' || $r['name'] !== '') { $fm['name'] = $r['name'] !== '' ? $r['name'] : $r['id']; $fm['description'] = $r['description'] !== '' ? $r['description'] : $r['title']; }
+    if ($r['metadata']) $fm['metadata'] = $r['metadata'];
+    return $fm + ['sha256' => $r['sha256'], 'created_at' => $r['created_at'] ?? $r['updated_at'], 'updated_at' => $r['updated_at']];
+}
+function gdSummary(array $r, string $mode = 'strict', ?int $asOf = null): array {
+    $excerpt = mb_substr(trim(preg_replace('/[#*`>\-\n]+/u', ' ', gdSafeBody((string)$r['body'])) ?? ''), 0, 180);
+    return gdFront($r) + ['excerpt' => $excerpt, 'bytes' => strlen((string)$r['body']), 'gate_decision' => gdGate($r, $mode, $asOf ?? time())];
 }
 /** Ordena como el servidor de referencia: por fecha y luego por id. */
 function gdSorted(array $resources, bool $desc): array {
@@ -194,39 +260,46 @@ function gdSorted(array $resources, bool $desc): array {
 }
 
 /** POST (crear: 409 si ya existe) o PUT (crear o reemplazar). Devuelve la respuesta del protocolo. */
-function gdUpsert(string $owner, array $p, bool $create): array {
-    return gdVaultUpdate($owner, function (array $v) use ($p, $create) {
+function gdUpsert(string $owner, array $p, bool $create, string $via = 'gitdock', ?string $baseSha = null): array {
+    return gdVaultUpdate($owner, function (array $v) use ($p, $create, $via, $baseSha) {
         $id = $p['id'];
         $old = $v['resources'][$id] ?? null;
         if ($create && $old !== null) throw new GdError('conflict', "Resource '$id' already exists", 409);
+        // guardar «sobre» una versión concreta: si alguien la cambió mientras tanto, no se pisa (la bandeja sin conexión lo usa)
+        if ($baseSha !== null && ($old['sha256'] ?? '') !== $baseSha) throw new GdError('stale', "«$id» cambió en la bóveda desde que lo abriste.", 409);
+        $p += ($old !== null ? array_intersect_key($old, gdExtDefaults()) : []) + gdExtDefaults();
         if ($old === null && count($v['resources']) >= GD_MAX_RESOURCES) throw new GdError('vault_full', 'Tu bóveda de GitDock llegó a 300 recursos: borra alguno.', 413);
         $integ = gdIntegrity($p['body']);
         $now = gdNow();
         $v['resources'][$id] = $p + ['sha256' => $integ['sha256'], 'crc32' => $integ['crc32'], 'created_at' => $old['created_at'] ?? $now, 'updated_at' => $now];
         $e = gdEvent($v, 'resource.upserted', $id);
+        gdAudit($v, $old === null ? 'create' : 'update', $id, $via, $integ['sha256']);
         $res = $create
             ? ['status' => 'created', 'id' => $id, 'path' => "resources/{$p['category']}/$id.md", 'sha256' => $integ['sha256'], 'updated_at' => $e['server_time'], 'event_id' => $e['event_id']]
             : ['status' => 'updated', 'id' => $id, 'sha256' => $integ['sha256'], 'updated_at' => $e['server_time'], 'event_id' => $e['event_id']];
         return [$v, $res];
     });
 }
-function gdDelete(string $owner, string $id): array {
-    return gdVaultUpdate($owner, function (array $v) use ($id) {
+function gdDelete(string $owner, string $id, string $via = 'gitdock'): array {
+    return gdVaultUpdate($owner, function (array $v) use ($id, $via) {
         if (!isset($v['resources'][$id])) throw new GdError('not_found', 'Resource not found', 404);
+        $sha = (string)$v['resources'][$id]['sha256'];
         unset($v['resources'][$id]);
         $e = gdEvent($v, 'resource.deleted', $id);
+        gdAudit($v, 'delete', $id, $via, $sha);
         return [$v, ['status' => 'deleted', 'id' => $id, 'event_id' => $e['event_id']]];
     });
 }
-function gdResource(array $vault, string $id): ?array {
+function gdResource(array $vault, string $id, string $mode = 'strict', ?int $asOf = null): ?array {
     $r = $vault['resources'][$id] ?? null;
     if (!is_array($r)) return null;
-    $fm = ['id' => $r['id'], 'title' => $r['title'], 'category' => $r['category'], 'language' => $r['language'], 'source_repo' => $r['source_repo'],
-        'source_url' => $r['source_url'], 'tags' => $r['tags'], 'recall_mode' => $r['recall_mode'], 'privacy_level' => $r['privacy_level'],
-        'sha256' => $r['sha256'], 'updated_at' => $r['updated_at']];
-    $raw = "---\n" . json_encode($fm, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n---\n\n" . $r['body'];
+    $fm = gdFront($r);
+    // el .md tal como lo guarda gitdock: frontmatter YAML (valores en JSON, que también es YAML válido) y el cuerpo
+    $yaml = '';
+    foreach ($fm as $k => $val) $yaml .= "$k:" . (is_array($val) && !array_is_list($val) ? gdYaml($val, 2) : ' ' . gdYaml($val, 2)) . "\n";
+    $raw = "---\n" . $yaml . "---\n" . $r['body'];
     return ['frontmatter' => $fm, 'body' => $r['body'], 'raw_markdown' => $raw, 'integrity' => gdIntegrity($r['body']),
-        'gate_decision' => ['allowed' => true, 'label' => $r['recall_mode'], 'reasons' => ['Platform verified']], 'unsealed' => false];
+        'gate_decision' => gdGate($r, $mode, $asOf ?? time()), 'unsealed' => false];
 }
 /** «since» RFC 3339 en UTC → instante normalizado para comparar, o null si no es válido. */
 function gdSince(string $since): ?string {
@@ -258,3 +331,5 @@ function gdSlug(string $name): string {
     if (!preg_match('/^[a-z0-9]/', $s)) $s = 'r' . $s;
     return substr(rtrim(substr($s, 0, 80), '-'), 0, 80);
 }
+
+require_once __DIR__ . '/gitdock-engine.php';

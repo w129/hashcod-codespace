@@ -61,6 +61,10 @@ on:
       - tests/test_gitdock_api.js
       - gitdock-lib.php
       - gitdock-api.php
+      - gitdock-engine.php
+      - gitdock-seed.json
+      - tests/test_gitdock_seal.mjs
+      - tests/e2e/test_code_editor_gitdock_window_browser.js
       - toolbook-dock-lib.php
       - toolbook-dock-api.php
       - center-empty-state-build/tooldock/**
@@ -291,9 +295,12 @@ jobs:
           command -v php-cgi >/dev/null || sudo apt-get install -y --no-install-recommends php8.3-cgi >/dev/null   # the tooldock tests serve PHP over HTTPS through CGI
           node tests/test_toolbook_dock_api.js
           node tests/test_gitdock_api.js
+          python3 -c 'import cryptography' 2>/dev/null || sudo apt-get install -y --no-install-recommends python3-cryptography >/dev/null   # the seal test opens envelopes in Java and Python too
+          node tests/test_gitdock_seal.mjs
           node tests/e2e/test_tooldock_browser.js
           node tests/e2e/test_raas_debt_browser.js
           node tests/e2e/test_admin_raas_prices_browser.js
+          node tests/e2e/test_code_editor_gitdock_window_browser.js
           node tests/e2e/test_amount_pad_browser.js
           node tests/e2e/test_ussd_access_browser.js
           node tests/e2e/test_sms_gateway.js

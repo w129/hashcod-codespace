@@ -6,31 +6,10 @@
 import React from 'react';
 import Popover from './Popover';
 import MarkdownGitDockIcon from './MarkdownGitDockIcon';
-
-const API = '/api/gitdock';
-
-async function call(body) {
-  const res = await fetch(API, { method: body ? 'POST' : 'GET', credentials: 'same-origin', cache: 'no-store',
-    headers: { 'X-Requested-With': 'XMLHttpRequest', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
-  let d = null;
-  try { d = await res.json(); } catch { /* respuesta vacía o HTML de un error del servidor */ }
-  if (!res.ok || !d?.ok) {
-    const e = new Error(d?.error || (res.status === 401 ? 'Inicia sesión en tu cuenta de Hashcod para conectar GitDock.' : 'GitDock no respondió. Intenta de nuevo.'));
-    e.code = d?.code || (res.status === 401 ? 'login' : ''); throw e;
-  }
-  return d;
-}
-
-const ago = s => {
-  const t = typeof s === 'number' ? s * 1000 : Date.parse(s);
-  if (!t) return 'sin usar';
-  const m = Math.round((Date.now() - t) / 60000);
-  if (m < 1) return 'hace un momento';
-  if (m < 60) return `hace ${m} min`;
-  if (m < 1440) return `hace ${Math.round(m / 60)} h`;
-  return `hace ${Math.round(m / 1440)} d`;
-};
-const kb = n => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} KB`);
+import { call } from './gitdock/api.mjs';
+import { ago, kb } from './gitdock/shared';
+import Connect from './gitdock/Connect';
+import GitDockWindow from './gitdock/GitDockWindow';
 
 /** El título del recurso: «name:» de la cabecera YAML, o el primer título del documento, o el nombre del archivo. */
 export function gitdockTitle(name, doc) {
@@ -40,24 +19,9 @@ export function gitdockTitle(name, doc) {
   return (fromFront?.[1] || heading?.[1] || String(name || '').replace(/^.*\//, '').replace(/\.(md|markdown)$/i, '') || 'Documento').slice(0, 200);
 }
 
-async function copyText(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch {
-    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-    document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { /* sin portapapeles */ } t.remove(); return ok;
-  }
-}
-
-function CopyButton({ text, label = 'Copiar', done = 'Copiado' }) {
-  const [ok, setOk] = React.useState(false);
-  React.useEffect(() => { if (!ok) return undefined; const t = setTimeout(() => setOk(false), 1600); return () => clearTimeout(t); }, [ok]);
-  return <button type="button" className={`hgd-btn hgd-btn--ghost${ok ? ' is-done' : ''}`} onClick={async () => setOk(await copyText(text))}>{ok ? done : label}</button>;
-}
-
 function Panel({ getCurrent, onOpen, onToast }) {
   const [state, setState] = React.useState({ status: 'loading' });
   const [busy, setBusy] = React.useState('');           // acción en curso: 'push' | 'token' | 'open:<id>' | 'del:<id>' | 'revoke:<id>'
-  const [created, setCreated] = React.useState(null);   // { token, label } recién creado: solo se ve ahora
-  const [label, setLabel] = React.useState('');
   const [confirm, setConfirm] = React.useState('');     // id del recurso que pide confirmar el borrado
   const [pushed, setPushed] = React.useState(null);
   const [note, setNote] = React.useState('');           // error de una acción (el panel sigue)
@@ -98,13 +62,6 @@ function Panel({ getCurrent, onOpen, onToast }) {
   </div>;
 
   const d = state.data, cur = getCurrent();
-  const cmdToken = created?.token || '<tu-token>';
-  const commands = [
-    '$env:PYTHONPATH = "services\\python-ingestor"',
-    `python -m ingestor sync-config --db data\\local_sync.db --url "${d.url}" --token "${cmdToken}"`,
-    'python -m ingestor sync-once --db data\\local_sync.db',
-    'python -m ingestor tui --db data\\local_sync.db',
-  ].join('\n');
 
   return <div className="hgd-body" ref={root}>
     {note && <p className="hgd-note" role="alert">{note}</p>}
@@ -146,51 +103,30 @@ function Panel({ getCurrent, onOpen, onToast }) {
         </ul>}
     </section>
 
-    <section className="hgd-sec" aria-labelledby="hgd-s3">
-      <h3 id="hgd-s3">Conectar gitdock.exe</h3>
-      {created && <div className="hgd-secret" data-gitdock="token">
-        <p><b>Tu token «{created.label}».</b> Cópialo ahora: por seguridad no se vuelve a mostrar.</p>
-        <div className="hgd-secret-row"><code>{created.token}</code><CopyButton text={created.token} /></div>
-      </div>}
-      <ol className="hgd-steps">
-        <li>{created || d.tokens.length ? 'Usa tu token en gitdock.exe' : 'Crea un token para tu equipo'}</li>
-        <li>En la carpeta de gitdock, en PowerShell:</li>
-      </ol>
-      <div className="hgd-cmd"><pre data-gitdock="commands">{commands}</pre><CopyButton text={commands} label="Copiar comandos" /></div>
-      <p className="hgd-hint">Dirección: <code>{d.url}</code> · en vivo por <code>{d.url.replace(/^https:/, 'wss:')}/api/ws</code></p>
-      {d.tokens.length > 0 && <ul className="hgd-list hgd-tokens">
-        {d.tokens.map(t => <li key={t.id} className="hgd-item">
-          <span className="hgd-item-main"><b>{t.label}</b><small><code>{t.prefix}…</code> · {t.lastUsed ? `usado ${ago(t.lastUsed)}` : 'sin usar todavía'}</small></span>
-          <span className="hgd-item-actions"><button type="button" className="hgd-btn hgd-btn--ghost" disabled={Boolean(busy)}
-            onClick={() => act('revoke:' + t.id, { action: 'revoke-token', id: t.id }, () => { if (created && created.id === t.id) setCreated(null); onToast?.(`Token «${t.label}» revocado: ese equipo ya no entra.`); })}>
-            {busy === 'revoke:' + t.id ? 'Revocando…' : 'Revocar'}</button></span>
-        </li>)}
-      </ul>}
-      {d.tokens.length < d.limits.tokens
-        ? <form className="hgd-new" onSubmit={e => { e.preventDefault(); act('token', { action: 'create-token', label: label.trim() || `Equipo ${d.tokens.length + 1}` }, x => { setCreated(x.created); setLabel(''); }); }}>
-          <input className="hgd-input" value={label} maxLength={60} onChange={e => setLabel(e.target.value)} placeholder={`Nombre del equipo (Equipo ${d.tokens.length + 1})`} aria-label="Nombre del equipo para el token" />
-          <button type="submit" className="hgd-btn" data-gitdock="create-token" disabled={Boolean(busy)} aria-busy={busy === 'token'}>{busy === 'token' ? 'Creando…' : 'Crear token'}</button>
-        </form>
-        : <p className="hgd-hint">Ya tienes {d.limits.tokens} tokens: revoca uno que no uses para crear otro.</p>}
-    </section>
+    <Connect d={d} busy={busy} act={act} onToast={onToast} />
   </div>;
 }
 
-export default function MarkdownGitDockButton({ dark, getCurrent, onOpen, onToast }) {
-  const anchor = React.useRef(null), [open, setOpen] = React.useState(false);
+export default function MarkdownGitDockButton({ dark, getCurrent, onOpen, onToast, renderMarkdown }) {
+  const anchor = React.useRef(null), [open, setOpen] = React.useState(false), [win, setWin] = React.useState(false);
   const close = React.useCallback(focus => { setOpen(false); if (focus) anchor.current?.focus(); }, []);
+  const closeWin = React.useCallback(() => { setWin(false); requestAnimationFrame(() => anchor.current?.focus()); }, []);
   return <>
-    <button type="button" ref={anchor} className={`hce-md-btn hce-md-btn--gitdock${open ? ' is-on' : ''}`} data-md="gitdock" aria-label="GitDock: sincronizar con gitdock.exe"
+    <button type="button" ref={anchor} className={`hce-md-btn hce-md-btn--gitdock${open || win ? ' is-on' : ''}`} data-md="gitdock" aria-label="GitDock: sincronizar con gitdock.exe"
       title="GitDock: subir y abrir tus .md con gitdock.exe" aria-haspopup="dialog" aria-expanded={open} onMouseDown={e => e.preventDefault()} onClick={() => setOpen(v => !v)}>
       <MarkdownGitDockIcon />
     </button>
     {open && <Popover anchor={anchor} dark={dark} width={372} label="GitDock" role="dialog" className="hgd-popover" onClose={close} keepTab focusFirst="button, input">
+      {/* El título es solo el icono (pedido del dueño): sin nombre a la vista. */}
       <header className="hgd-head">
         <span className="hgd-logo" aria-hidden="true"><MarkdownGitDockIcon size={18} /></span>
-        <span className="hgd-title"><b>GitDock</b><small>Tus .md entre Hashcod y gitdock.exe</small></span>
         <span className="hgd-live" title="Conexión HTTPS + WSS">HTTPS · WSS</span>
+        <button type="button" className="hgd-btn hgd-expand" data-gitdock="expand" onClick={() => { setOpen(false); setWin(true); }}>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg>
+          Abrir completo</button>
       </header>
       <Panel getCurrent={getCurrent} onOpen={onOpen} onToast={onToast} />
     </Popover>}
+    {win && <GitDockWindow dark={dark} getCurrent={getCurrent} onOpen={onOpen} onToast={onToast} renderMarkdown={renderMarkdown} onClose={closeWin} />}
   </>;
 }

@@ -98,7 +98,9 @@ con el modelo de verdad, `node tests/e2e/test_code_editor_translate_browser.js`.
 El botón con la computadora retro abre la ventanita **GitDock**: sube el `.md` abierto a la bóveda de tu cuenta, abre en el editor lo
 que gitdock.exe subió y crea o revoca el token que usa gitdock.exe (se muestra una sola vez, con los comandos de PowerShell listos).
 Hashcod habla el mismo protocolo HTTPS + WSS que el servidor de gitdock, así que gitdock.exe se sincroniza con
-`https://hashcodcodespace.dev/gitdock`. Todo el detalle (rutas, tokens, límites, pruebas) está en [GITDOCK.md](GITDOCK.md).
+`https://hashcodcodespace.dev/gitdock`. **Abrir completo** abre la ventana grande con todo gitdock sin el .exe (bóveda con modos de
+memoria, sello E2EE, búsqueda, crear/editar, skills, contexto para IA, resumen y bandeja sin red); su título es solo el icono.
+Todo el detalle (rutas, tokens, límites, pruebas) está en [GITDOCK.md](GITDOCK.md).
 
 ## Barra de Markdown (debajo de las pestañas, solo en archivos .md)
 

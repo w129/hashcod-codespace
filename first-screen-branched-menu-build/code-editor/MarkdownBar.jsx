@@ -23,6 +23,7 @@ import MarkdownJSONIcon from './MarkdownJSONIcon';
 import MarkdownGitHubIcon from './MarkdownGitHubIcon';
 import MarkdownQrButton from './MarkdownQrButton';
 import MarkdownGraphifyIcon from './MarkdownGraphifyIcon';
+import MarkdownGitDockButton from './MarkdownGitDockButton';
 import { TraceIcon } from './MarkdownTracePicker';
 
 const Icon = ({ icon, size = 15 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
@@ -72,7 +73,7 @@ function TableGrid({ onPick }) {
 
 export function TokenizeRocketIcon(){return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14c-1 1-2 3-2 7 4 0 6-1 7-2m0-6L6 10l3-4h5m-1 13 3 3 4-3v-5M9 13c2-5 6-10 13-11 0 7-5 12-10 14Z"/><circle cx="16" cy="8" r="2"/></svg>;}
 
-export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTrace, wrap, copied, onWrap, syncProps, onCopy, onTokenize, tokenizing, onSendMarkdown, onExportPdf, exportingPdf, onExportPng, exportingPng, onExportHtml, exportingHtml, onExportJson, exportingJson, onQrSnapshot, qrFileId, translate = 'off', translating, onTranslate }) {
+export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTrace, wrap, copied, onWrap, syncProps, onCopy, onTokenize, tokenizing, onSendMarkdown, onExportPdf, exportingPdf, onExportPng, exportingPng, onExportHtml, exportingHtml, onExportJson, exportingJson, onQrSnapshot, qrFileId, translate = 'off', translating, onTranslate, gitdock }) {
   const f = formats || {};
   const [open, setOpen] = React.useState(null); // null | 'heading' | 'table' | 'alert' | 'rules'
   const refs = { heading: React.useRef(null), table: React.useRef(null), alert: React.useRef(null), rules: React.useRef(null) };
@@ -131,6 +132,8 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTr
       <Icon icon={TranslateIcon} />
       {translate !== 'off' && <span className="hce-md-translate-badge" aria-hidden="true">{translate === 'loading' ? '' : 'EN'}</span>}
     </button>
+    {/* GitDock (docs/GITDOCK.md): a la derecha del traductor; sube y abre los .md de la bóveda que sincroniza gitdock.exe */}
+    {gitdock && <MarkdownGitDockButton dark={dark} {...gitdock} />}
     {sep('m4')}
     {menuBtn('rules', <><Icon icon={KeyboardIcon} size={14} /><span className="hce-md-btn-text">Controles</span><span className="hce-md-badge">{on}</span></>, `Controles de escritura (${on} de ${WRITING_RULES.length} activos)`, { cls: 'hce-md-btn--wide' })}
     {sep('file-actions')}

@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.42.0",
+  "version": "200.43.0",
   "channel": "stable",
-  "publishedAt": "2026-12-04T23:13:13Z",
+  "publishedAt": "2026-12-05T01:00:07Z",
   "history": [
+    {
+      "version": "200.43.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-05T01:00:07Z",
+      "title": "GitDock conectado al MCSI",
+      "changes": [
+        "Botón GitDock (computadora retro) a la derecha del traductor en la barra de Markdown",
+        "Hashcod habla el protocolo HTTPS + WSS de gitdock: gitdock.exe se sincroniza con tu cuenta en https://hashcodcodespace.dev/gitdock",
+        "Subir el .md abierto, abrir en el editor lo que subió gitdock, borrar, y crear o revocar tokens (se muestran una vez)",
+        "WSS en vivo con el relevo en Go: avisos de cambios al momento"
+      ]
+    },
     {
       "version": "200.42.0",
       "channel": "stable",
@@ -506,15 +518,6 @@
         "En el editor de código, «Archivos» despliega el árbol de carpetas y archivos con iconos de color y el archivo actual resaltado; tocar uno lo abre.",
         "Nuevo botón (+) Crear que abre hacia abajo: archivo nuevo, carpeta nueva (también dentro de otra), abrir de tu equipo y plantillas (README, .gitignore, package.json, index.html y Proyecto web).",
         "Las carpetas se recuerdan, las vacías se pueden borrar y viajan en el ZIP y a GitHub."
-      ]
-    },
-    {
-      "version": "200.15.0",
-      "channel": "stable",
-      "publishedAt": "2026-11-28T14:56:16Z",
-      "title": "Herramientas de IDE en el editor de código",
-      "changes": [
-        "Barra de herramientas en el editor: conectar GitHub y crear un repositorio con tus archivos, Gist, ejecutar JavaScript, formatear con Prettier, vista previa de Markdown, tema oscuro, ZIP y paleta de comandos (Ctrl+Shift+P)."
       ]
     }
   ]

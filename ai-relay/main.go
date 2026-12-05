@@ -59,6 +59,7 @@ func main() {
 	mux.HandleFunc("/api/ai-chat/health", func(w http.ResponseWriter, r *http.Request) { writeJSON(w, 200, map[string]any{"ok": true}) })
 	mux.HandleFunc("/api/ai-chat/stream", guarded(handleStream))
 	mux.HandleFunc("/api/ai-chat/models", guarded(handleModels))
+	mux.HandleFunc("/gitdock/api/ws", handleGitDockWS) // GitDock en vivo (gitdock_ws.go)
 	srv := &http.Server{Addr: *addr, Handler: mux, ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 120 * time.Second}
 	log.Printf("ai-relay en %s (puerta: %s)", *addr, gateURL)
 	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {

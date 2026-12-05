@@ -58,6 +58,9 @@ on:
       - tests/e2e/test_policy_consent_browser.js
       - tests/e2e/test_tooldock_browser.js
       - tests/test_toolbook_dock_api.js
+      - tests/test_gitdock_api.js
+      - gitdock-lib.php
+      - gitdock-api.php
       - toolbook-dock-lib.php
       - toolbook-dock-api.php
       - center-empty-state-build/tooldock/**
@@ -287,6 +290,7 @@ jobs:
           node tests/e2e/test_policy_consent_browser.js
           command -v php-cgi >/dev/null || sudo apt-get install -y --no-install-recommends php8.3-cgi >/dev/null   # the tooldock tests serve PHP over HTTPS through CGI
           node tests/test_toolbook_dock_api.js
+          node tests/test_gitdock_api.js
           node tests/e2e/test_tooldock_browser.js
           node tests/e2e/test_raas_debt_browser.js
           node tests/e2e/test_admin_raas_prices_browser.js

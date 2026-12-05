@@ -929,7 +929,19 @@ export default function CodeEditor() {
     </div>
   </div>;
   const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} onInput={onPreviewInput} onPointerDown={onDiagramDown} onPointerMove={onDiagramMove} onPointerUp={e=>finishDiagramDrag(e)} onPointerCancel={e=>finishDiagramDrag(e,true)} onLostPointerCapture={e=>finishDiagramDrag(e,true)} onKeyDown={onDiagramKey} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
-  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} qrFileId={file.id} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} translate={translate} translating={translating} onTranslate={toggleTranslate} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
+  // GitDock (code-editor/MarkdownGitDockButton.jsx): sube el archivo abierto tal como está (también lo no guardado) y abre lo que viene
+  // de la bóveda como un archivo nuevo (con otro nombre si ya hay uno igual).
+  const gitdockProps = {
+    getCurrent: () => ({ name: baseName(file.name), doc: editor.current?.getDoc() ?? file.doc }),
+    onOpen: (name, body) => {
+      const taken = new Set(filesRef.current.map(f => f.name));
+      let n = name, i = 2;
+      while (taken.has(n)) n = name.replace(/\.md$/, `-${i++}.md`);
+      return Boolean(addFile(n, body));
+    },
+    onToast: text => setToast({ text }),
+  };
+  const mdBar = isMd && <MarkdownBar wrap={wrap} copied={copied} onWrap={toggleWrap} syncProps={syncProps} onCopy={copy} onTokenize={tokenizeCurrent} tokenizing={tokenizing} onSendMarkdown={sendMarkdown} onQrSnapshot={qrSnapshot} qrFileId={file.id} onExportPdf={()=>exportVisual('pdf')} exportingPdf={exportingFormat==='pdf'} onExportPng={()=>exportVisual('png')} exportingPng={exportingFormat==='png'} onExportHtml={()=>exportVisual('html')} exportingHtml={exportingFormat==='html'} onExportJson={()=>exportVisual('json')} exportingJson={exportingFormat==='json'} onTrace={insertTrace} formats={mdFormats} onCmd={mdCmd} translate={translate} translating={translating} onTranslate={toggleTranslate} gitdock={gitdockProps} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} />;
   const tokenLabel = tokenError ? 'Tokens no disponibles' : tokenCount === undefined ? 'Calculando tokens…' : `${tokenCount.toLocaleString('es-DO')} ${tokenCount === 1 ? 'token' : 'tokens'}`;
   const header = <div className="hce-header">
     <div className="hce-title">

@@ -394,6 +394,8 @@ http://:{$PORT:8000} {
 		not path /review-backend/* /sandbox-runner/* /tools/review/* /tools/markdown-edit/* /skill-chat/* /minired-runtime/*
 		# FileCodeBox (OpencriptG › Consigna): su código y su carpeta data/ (base y archivos guardados) nunca se sirven; solo /c/<código>.<firma>
 		not path /third_party/filecodebox/*
+		# GitDock (docs/GITDOCK.md): su protocolo lo responde PHP (y el WSS, ai-relay), nunca el servidor de archivos
+		not path /gitdock/*
 	}
 	handle @static {
 		root * /var/www/html
@@ -414,6 +416,23 @@ http://:{$PORT:8000} {
 
 	# Chat de IA (ai-relay/, docs/AI_CHAT.md): respuestas en vivo (SSE) sin comprimir ni acumular. El relevo, en Go, pregunta a PHP
 	# por la sesión (/api/ai-chat-gate) con los mismos metadatos privados que Caddy le pone a PHP (y que reemplazan los del visitante).
+	# GitDock en vivo (docs/GITDOCK.md): el WSS /gitdock/api/ws lo sostiene el relevo en Go (ai-relay/gitdock_ws.go), que le pregunta a
+	# PHP por los eventos con el token de la persona; el resto de /gitdock/api/* va a PHP como siempre. Sin comprimir ni acumular.
+	handle /gitdock/api/ws {
+		header Cache-Control "no-store, private"
+		reverse_proxy 127.0.0.1:8095 {
+			header_up X-L8-Railway-Proto {http.request.header.X-Forwarded-Proto}
+			header_up X-L8-Railway-Real-Ip {http.request.header.X-Real-IP}
+			header_up -X-L8-Railway-Request-Id
+			header_up X-L8-Railway-Request-Id {http.request.header.X-Railway-Request-Id}
+			header_up X-L8-Render-Cf-Ip {http.request.header.CF-Connecting-IP}
+			flush_interval -1
+			transport http {
+				dial_timeout 3s
+			}
+		}
+	}
+
 	handle /api/ai-chat/* {
 		header Cache-Control "no-store, private"
 		header X-Robots-Tag "noindex, nofollow"

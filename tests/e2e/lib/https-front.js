@@ -89,6 +89,22 @@ function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [], port = 0, proxy = 
       php.stdin.end(body);
     });
   });
+  // WebSocket (wss://) to a proxied prefix, like Caddy's reverse_proxy: the upgrade request goes to the local service as is (with the
+  // same private scheme/IP headers) and then both sockets are piped. Example: { '/gitdock/api/ws': 'http://127.0.0.1:8095' }.
+  server.on('upgrade', (req, socket, head) => {
+    const target = Object.entries(proxy).find(([prefix]) => req.url.startsWith(prefix));
+    if (!target) { socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n'); return; }
+    const spec = typeof target[1] === 'function' ? target[1]() : target[1];
+    const up = new URL(typeof spec === 'object' ? spec.url : spec);
+    const upstream = require('node:net').connect(Number(up.port), up.hostname, () => {
+      const headers = { ...req.headers, 'x-l8-railway-proto': 'https', 'x-l8-railway-real-ip': '127.0.0.1' };
+      upstream.write(`${req.method} ${req.url} HTTP/1.1\r\n` + Object.entries(headers).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`).join('\r\n') + '\r\n\r\n');
+      if (head && head.length) upstream.write(head);
+      upstream.pipe(socket); socket.pipe(upstream);
+    });
+    const end = () => { upstream.destroy(); socket.destroy(); };
+    upstream.on('error', end); socket.on('error', end); upstream.on('close', end); socket.on('close', end);
+  });
   return new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', () => resolve({ url: `https://127.0.0.1:${server.address().port}`, port: server.address().port, close: () => server.close() })); });
 }
 

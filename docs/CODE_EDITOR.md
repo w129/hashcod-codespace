@@ -93,6 +93,13 @@ vigila las líneas terminadas; `code-editor/translator-engine.js` carga el motor
 `security.php` y en `@static` del `Caddyfile` (con su copia `.gz`). Pruebas: `node tests/test_translate_md.mjs` y, real en Chromium
 con el modelo de verdad, `node tests/e2e/test_code_editor_translate_browser.js`.
 
+## GitDock (barra de Markdown, a la derecha del traductor)
+
+El botón con la computadora retro abre la ventanita **GitDock**: sube el `.md` abierto a la bóveda de tu cuenta, abre en el editor lo
+que gitdock.exe subió y crea o revoca el token que usa gitdock.exe (se muestra una sola vez, con los comandos de PowerShell listos).
+Hashcod habla el mismo protocolo HTTPS + WSS que el servidor de gitdock, así que gitdock.exe se sincroniza con
+`https://hashcodcodespace.dev/gitdock`. Todo el detalle (rutas, tokens, límites, pruebas) está en [GITDOCK.md](GITDOCK.md).
+
 ## Barra de Markdown (debajo de las pestañas, solo en archivos .md)
 
 | Herramienta | Qué hace |

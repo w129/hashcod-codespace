@@ -25,6 +25,9 @@ $bootstrapSyncPath = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $bootst
 // USSD (docs/USSD.md): POST /ussd lo llama el agregador de la operadora (servidor a servidor, desde centros de datos), así que va
 // antes de la puerta VPN y sin sesión ni CSRF; trae su propio secreto (USSD_WEBHOOK_SECRET) y límites. platform-ussd-lib.php
 if ($bootstrapSyncPath === '/ussd') { require_once __DIR__ . '/platform-ussd-lib.php'; ussdWebhookServe(); }
+// GitDock (docs/GITDOCK.md): el protocolo HTTPS de gitdock (gitdock.exe / su ingestor) en /gitdock/api/*. Lo llama un programa de
+// escritorio, sin cookies: trae su token Bearer de la cuenta y sus propios límites, así que va antes de la puerta VPN. gitdock-api.php
+if (str_starts_with($bootstrapSyncPath, '/gitdock/')) { require_once __DIR__ . '/gitdock-api.php'; gitdockProtocolServe($bootstrapSyncPath); }
 if ($bootstrapSyncPath === '/sms') { require_once __DIR__ . '/platform-sms-lib.php'; smsWebhookServe(); }   // SMS Gateway for Android (docs/USSD.md)
 require_once __DIR__ . '/vpn-gate-lib.php';
 if ($bootstrapSyncPath === '/api/vpn-gate') vpnGateStatusApi();
@@ -281,13 +284,15 @@ $periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/
 if (!$periodBootstrapRoute && preg_match('~^/(?:api/|hashcod-(?:workspace|file-vault|sync\.php)|toolbox-secure\.php)~', $bootstrapSyncPath)) {
     require_once __DIR__ . '/platform-period-lib.php';
     // drawDB (AGPL-3.0), its share backend and the agent workspace (the user pays their own provider) are open to every active platform period, free or Pro.
-    platformPeriodGuard(!in_array($bootstrapSyncPath, ['/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/hashcod-review', '/api/hashcod-comments', '/api/neural/sesion', '/api/neural/estado'], true) && !in_array($bootstrapSyncPath, ['/api/hashcod-builder', '/api/hashcod-shared-storage', '/api/hashcod-craft', '/api/toolbook', '/api/toolbook/avatar'], true) && strpos($bootstrapSyncPath, '/api/drawdb-share/') !== 0 && strpos($bootstrapSyncPath, '/api/pi-agent/') !== 0,
+    platformPeriodGuard(!in_array($bootstrapSyncPath, ['/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/hashcod-review', '/api/hashcod-comments', '/api/neural/sesion', '/api/neural/estado'], true) && !in_array($bootstrapSyncPath, ['/api/hashcod-builder', '/api/hashcod-shared-storage', '/api/hashcod-craft', '/api/toolbook', '/api/toolbook/avatar', '/api/gitdock'], true) && strpos($bootstrapSyncPath, '/api/drawdb-share/') !== 0 && strpos($bootstrapSyncPath, '/api/pi-agent/') !== 0,
         // peak hours (platform-peak-lib.php): every tool route stops in a TBU pause and slows in ERDT, except the autosave of the
         // user's own work (workspace state, blobs, images, sync), so nothing already written is lost
         preg_match('~^/hashcod-(?:workspace|sync\.php)~', $bootstrapSyncPath) !== 1);
 }
 // La tooldock de la Toolbook (repositorios de GitHub y bloques de código de cada persona): cualquier sesión activa, gratis o Premium+.
 if ($bootstrapSyncPath === '/api/toolbook' || $bootstrapSyncPath === '/api/toolbook/avatar') { require __DIR__ . '/toolbook-dock-api.php'; exit; }
+// La ventanita GitDock del MCSI skill-creation (tokens, subir y abrir recursos): cualquier cuenta con sesión. gitdock-api.php
+if ($bootstrapSyncPath === '/api/gitdock') { require_once __DIR__ . '/gitdock-api.php'; gitdockAccountServe(); }
 // The policy is a public HTML page, including old .php bookmarks. Normalize
 // only these exact aliases before the generic PHP-file denial. The full web
 // security bootstrap still runs; private PHP files remain inaccessible.

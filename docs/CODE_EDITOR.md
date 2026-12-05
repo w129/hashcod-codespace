@@ -188,6 +188,37 @@ Código: `code-editor/skill-export.mjs` y `code-editor/MarkdownSkillZipIcon.jsx`
 `node tests/e2e/test_code_editor_skill_export_browser.js` (con `SKILL_VALIDATOR=<ruta a quick_validate.py>` también pasa el ZIP por
 el validador oficial de skills).
 
+## Constancia PSOT
+
+El icono Markdown-PSOT (la insignia M↓ con el documento, el sello y el timbre de **Formularios PSOT**), a la derecha del ZIP, abre la
+ventana **Constancia PSOT**: emite, con el documento abierto como activo, **el mismo certificado que OpencriptG › PSOT**
+(`docs/OPENCRIPTG_PSOT.md`), por la misma ruta (`POST /api/constancia/seal`): firma Ed25519, sello de tiempo RFC 3161, libro, PDF,
+`.cod` y asignación a la cuenta, que la ve en «Mis constancias».
+
+- **Los mismos pasos que en OpencriptG:** cuenta destinataria (con las cuentas activas como sugerencias), titular (tipo, nombre o
+  razón social, cédula/RNC opcional y cifrada), activo (nombre, tipo, versión, visibilidad, uso de IA y descripción), **códigos del
+  certificado** (QR hasta 600 caracteres, código de texto hasta 400 en 13 líneas, Code 128 ASCII hasta 48; hasta 6, con etiqueta y en
+  el orden de la lista, que se puede subir, bajar y quitar) y la declaración.
+- **El activo es el documento**, tal como está en el editor (también lo no guardado): su SHA-512 se calcula en el navegador y el texto
+  nunca se sube. «Volver a leer» recalcula la huella si cambiaste el documento. El nombre, la descripción y la versión salen de la
+  cabecera (`Name`/`title`, `description`, `version`), del primer título o del nombre del archivo; el tipo empieza en «Skill».
+- **Vista previa en vivo** de la página 3 del PDF: el QR (uqr) y el Code 128 (la misma tabla que el motor Go de OpencriptG,
+  `opencriptg-web/internal/label/code128.go`) tal como saldrán. Las reglas de cada código son las del servidor
+  (`constanciaValidateCodes()`), así que los errores se ven antes de enviar.
+- **Solo con la sesión del administrador**, como en OpencriptG: sin ella la ventana lo explica y no muestra el formulario (el servidor
+  tampoco deja emitir). Una cuenta pide su constancia desde «Mis constancias».
+- **Lo que no se finge:** el Historial, el Catálogo y la huella DVC del laboratorio solo existen dentro de OpencriptG (su motor pide su
+  propia sesión). Aquí los valores se escriben a mano (`source.origin = manual`) y la constancia sale **sin** el bloque `laboratory`.
+- Al emitir: número, cuenta, huella y URL de verificación, con **Ver el certificado**, **PDF**, **.cod** y **Verificar**. La pestaña
+  **Emitidas** lista las últimas.
+
+Código: `code-editor/MarkdownPsotButton.jsx`, `code-editor/MarkdownPsotIcon.jsx` (keyline H-Rect; radios 42/26/16; muesca de la
+insignia a 25 del documento y timbre a 18, como los iconos ZIP y carpeta) y `code-editor/psot/` (`psot.mjs`, `PsotWindow.jsx`,
+`psot.css`). Pruebas: `node tests/test_mcsi_psot.mjs` (con `zbarimg` instalado lee de verdad los Code 128 de la vista previa) y
+`node tests/e2e/test_code_editor_psot_browser.js` (router PHP por HTTPS y una TSA local: denegada sin administrador; con el ticket real
+del administrador emite, el PDF tiene 3 páginas con «Códigos del certificado» y la credencial firmada lleva la huella del documento y
+los códigos tal cual).
+
 ## HFM: tarjetas de repositorios GitHub
 
 El botón Markdown-GitHub después de JSON inserta un bloque `hashcod-repo` con una URL editable seleccionada. Escribe una URL HTTPS de un repositorio público (owner/repo, opcionalmente .git). El renderizador compartido presenta una tarjeta inspirada en RepoCard de jal-co/ui, con descripción, lenguaje, estrellas, forks, licencia, etiquetas y fecha. Consulta únicamente la API pública de GitHub desde el navegador, sin credenciales; se transmite el identificador del repositorio, no el documento. Caché en memoria de una hora (30 segundos en caso de fallo), límite de ocho repositorios distintos por render y espera máxima de cinco segundos por solicitud. Si GitHub no responde, el enlace sigue disponible. La tarjeta también se renderiza en Markdown Container y exportaciones visuales; HTML conserva los datos capturados, no realiza consultas al abrirse. JSON conserva el bloque lógico repository y el texto fuente. Sin nuevas dependencias. Prueba: `node tests/e2e/test_hfm_repo_card.mjs`.

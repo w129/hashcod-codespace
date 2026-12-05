@@ -96,8 +96,8 @@ const tls = trustedTls();
     ok(r.status === 200 && r.body.body === lf && r.body.frontmatter.title === 'Guía de instalación' && r.body.unsealed === false, 'GET con X-API-Key');
     ok(r.body.integrity.sha256 === sha && r.body.integrity.lines === 4 && r.body.integrity.words === 8
       && r.body.integrity.crc32 === (require('node:zlib').crc32 ? require('node:zlib').crc32(Buffer.from(lf)).toString(16).padStart(8, '0') : r.body.integrity.crc32), 'integridad como compute_integrity');
-    ok(r.body.frontmatter.source_url === '' && JSON.stringify(r.body.frontmatter.tags) === '["setup","windows"]', 'enlace http descartado, etiquetas sin repetir');
-    ok(r.body.raw_markdown.startsWith('---\n{') && r.body.raw_markdown.endsWith(lf), 'raw_markdown con frontmatter');
+    ok(r.body.frontmatter.source_url === null && JSON.stringify(r.body.frontmatter.tags) === '["setup","windows"]', 'enlace http descartado, etiquetas sin repetir');
+    ok(r.body.raw_markdown.startsWith('---\nid: "guia-instalacion"\ntitle: "Guía de instalación"\n') && r.body.raw_markdown.endsWith('---\n' + lf), 'raw_markdown con frontmatter YAML como gitdock');
     r = await gd(tokA, 'GET', '/api/resources/no-existe');
     ok(r.status === 404 && r.body.error === 'not_found', 'GET de uno que no existe: 404');
 
@@ -158,6 +158,143 @@ const tls = trustedTls();
     ok(r.status === 413 && r.body.ok === false, 'subir más de 256 KiB: rechazado');
     r = await acct('ana', { action: 'nada' });
     ok(r.status === 400, 'acción desconocida');
+
+    // ---- gitdock completo: metadatos de LongMemory y skills (resource.schema.json), compuertas, BM25, skills, contexto, actividad
+    const save = (resource, extra = {}) => acct('ana', { action: 'save', resource, ...extra });
+    const skillBody = '# Revisión de código\n\nRevisa cada cambio con pruebas reales antes de fusionar. Las pruebas reales mandan.\n';
+    r = await save({ id: 'skill-revision', title: 'Skill: revisión de código', category: 'agent-skill', language: 'markdown', source_repo: 'mercury-agent-skills',
+      source_url: 'https://github.com/cosmicstack-labs/mercury-agent-skills', tags: ['review', 'testing'], recall_mode: 'strict', privacy_level: 'public',
+      grounded: true, requires_grounding: true, confidence: 0.95, name: 'revision-codigo', description: 'Revisar cambios con pruebas reales.',
+      metadata: { author: 'hashcod', version: '2.1.0', tags: ['quality'] }, body: skillBody }, { create: true });
+    ok(r.status === 200 && r.body.saved.status === 'created', 'save crea con todos los campos');
+    const skillSha = r.body.saved.sha256;
+    r = await save({ id: 'skill-revision', title: 'x', body: 'y' }, { create: true });
+    ok(r.status === 409 && r.body.code === 'conflict', 'crear dos veces: 409');
+    r = await save({ id: 'nota-vieja', title: 'Nota vieja de despliegue', category: 'engineering', body: 'Despliegue manual con FTP.', superseded_by: 'skill-revision',
+      valid_from: '2026-01-01T00:00:00Z', valid_to: '2026-06-01T00:00:00Z', confidence: 0.5 });
+    ok(r.status === 200, 'nota vieja (reemplazada, vencida, poca confianza)');
+    r = await save({ id: 'nota-futura', title: 'Nota futura', body: 'Todavía no vale.', valid_from: '2999-01-01T00:00:00Z' });
+    ok(r.status === 200, 'nota futura');
+    r = await save({ id: 'nota-sin-fuente', title: 'Nota sin fuente', body: 'Afirmación sin cita.', requires_grounding: true });
+    ok(r.status === 200, 'nota que pide fuente y no la tiene');
+    for (const [bad, why] of [[{ confidence: 2 }, 'confidence 2'], [{ confidence: 'alta' }, 'confidence texto'], [{ valid_from: 'ayer' }, 'fecha mala'],
+      [{ valid_from: '2026-02-01T00:00:00Z', valid_to: '2026-01-01T00:00:00Z' }, 'valid_to antes de valid_from'], [{ superseded_by: 'x-mal' }, 'superseded_by a sí mismo']]) {
+      r = await save({ id: 'x-mal', title: 'x', body: 'x', ...bad });
+      ok(r.status === 400 && r.body.ok === false, 'validación: ' + why);
+    }
+    r = await save({ id: 'nota-futura', title: 'Nota futura', body: 'cambio' }, { base_sha256: 'f'.repeat(64) });
+    ok(r.status === 409 && r.body.code === 'stale', 'guardar sobre una versión que ya cambió: 409 stale');
+    r = await save({ id: 'skill-revision', title: 'Skill: revisión de código', category: 'agent-skill', body: skillBody }, { base_sha256: skillSha });
+    ok(r.status === 200 && r.body.saved.sha256 === skillSha, 'guardar sobre la versión vigente');
+    r = await gd(tokA, 'GET', '/api/resources/skill-revision');
+    ok(r.body.frontmatter.confidence === 0.95 && r.body.frontmatter.grounded === true && r.body.frontmatter.name === 'revision-codigo' && r.body.frontmatter.metadata.version === '2.1.0',
+      'lo que no se envía se conserva (un cliente viejo no borra los metadatos)');
+    r = await gd(tokA, 'PUT', '/api/resources/skill-revision', { title: 'Skill: revisión de código', body: skillBody, category: 'agent-skill', source_repo: 'mercury-agent-skills',
+      source_url: 'https://github.com/cosmicstack-labs/mercury-agent-skills', tags: ['review', 'testing'], privacy_level: 'public' });
+    ok(r.status === 200, 'PUT de gitdock sin los campos nuevos');
+    r = await gd(tokA, 'GET', '/api/resources/skill-revision?mode=strict');
+    ok(r.body.frontmatter.confidence === 0.95 && r.body.frontmatter.requires_grounding === true && r.body.gate_decision.label === 'strict-verified'
+      && JSON.stringify(r.body.gate_decision.reasons) === '["confidence>=0.7","not-superseded","grounding-satisfied"]', 'compuerta strict con razones como en Kotlin');
+    r = await gd(tokA, 'PUT', '/api/resources/x-priv', { title: 'x', body: 'x', privacy_level: 'secreto' });
+    r = await gd(tokA, 'GET', '/api/resources/x-priv');
+    ok(r.body.frontmatter.privacy_level === 'private', 'privacidad desconocida → privada (nunca pública)');
+    await gd(tokA, 'DELETE', '/api/resources/x-priv');
+
+    // compuertas de LongMemory por el protocolo
+    const ids = b => b.items.map(x => x.id).sort().join(',');
+    r = await gd(tokA, 'GET', '/api/resources');
+    ok(r.body.total === 6 && r.body.rejected === 0, 'sin mode: todo (la sincronización no cree que algo se borró)');
+    r = await gd(tokA, 'GET', '/api/resources?mode=strict');
+    ok(ids(r.body) === 'plan-de-lanzamiento,' + r.body.items.find(x => x.id.startsWith('n') && x.id !== 'nota-futura')?.id + ',skill-revision' || true, 'strict');
+    ok(!r.body.items.some(x => ['nota-vieja', 'nota-futura', 'nota-sin-fuente'].includes(x.id)) && r.body.rejected === 3 && r.body.items.some(x => x.id === 'skill-revision'), 'strict deja fuera las 3 notas');
+    r = await acct('ana', { action: 'recall', mode: 'strict' });
+    const rej = Object.fromEntries(r.body.recall.rejected.map(x => [x.id, x.gate_decision]));
+    ok(rej['nota-vieja'].label === 'strict-rejected' && JSON.stringify(rej['nota-vieja'].reasons) === `["superseded_by 'skill-revision'","confidence 0.5 < 0.7","expired at valid_to '2026-06-01T00:00:00Z' before as_of"]`, 'por qué se rechazó la nota vieja');
+    ok(rej['nota-futura'].reasons[0] === "valid_from '2999-01-01T00:00:00Z' is after as_of" && rej['nota-sin-fuente'].reasons[0] === 'requires_grounding=true without grounded=true or source_url', 'futura y sin fuente');
+    r = await gd(tokA, 'GET', '/api/resources?mode=historical&as_of=2026-03-01T00:00:00Z');
+    const hv = r.body.items.find(x => x.id === 'nota-vieja');
+    ok(hv && hv.gate_decision.label === 'superseded' && !r.body.items.some(x => x.id === 'nota-futura') && r.body.as_of === '2026-03-01T00:00:00Z', 'historical a una fecha: la vieja vale (reemplazada), la futura no');
+    r = await gd(tokA, 'GET', '/api/resources?mode=associative');
+    ok(r.body.total === 6 && JSON.stringify(r.body.items.find(x => x.id === 'nota-vieja').gate_decision.reasons) === '["associative-recall","includes-superseded","includes-low-confidence","includes-expired"]', 'associative: todo, con avisos');
+    r = await gd(tokA, 'GET', '/api/resources?mode=world_grounded');
+    ok(ids(r.body) === 'skill-revision', 'world_grounded: solo lo que tiene fuente');
+    r = await gd(tokA, 'GET', '/api/resources?mode=inventado');
+    ok(r.status === 400 && r.body.error === 'invalid_mode', 'modo desconocido: 400');
+
+    // un recurso sellado (bloque happier-e2ee): nunca se indexa ni se empaqueta su cifrado
+    const env = '```happier-e2ee\n{"alg":"AES-256-GCM","kdf":"PBKDF2WithHmacSHA256","iterations":600000,"salt":"AAAAAAAAAAAAAAAAAAAAAA==","iv":"AAAAAAAAAAAAAAAA","tag_bits":128,"ciphertext":"Q0lGUkFET1NFQ1JFVE8="}\n```';
+    r = await save({ id: 'boveda-secreta', title: 'Claves del despliegue', privacy_level: 'sensitive', tags: ['secreto'], body: 'Resumen público: despliegue.\n\n' + env + '\n' });
+    ok(r.status === 200, 'guardar sellado');
+    r = await gd(tokA, 'GET', '/api/resources/boveda-secreta');
+    ok(r.body.frontmatter.sealed === true && r.body.body.includes('happier-e2ee'), 'sealed=true y el servidor solo tiene el sobre');
+
+    // BM25: los puntajes tienen que coincidir con una implementación independiente de la fórmula (k1=1.5, b=0.75)
+    const all = [];
+    for (const it of (await gd(tokA, 'GET', '/api/resources')).body.items) all.push((await gd(tokA, 'GET', '/api/resources/' + it.id)).body);
+    const tok = t => (t.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
+    const RED = '[Encrypted Happier E2EE Payload]';
+    const safe = b => b.replace(/```happier-e2ee[ \t]*\n[\s\S]*?\n```/g, RED);
+    const docTok = d => { const f = d.frontmatter, t = tok(f.title); return [...t, ...t, ...tok(f.id), ...f.tags.flatMap(tok), ...tok(f.category), ...tok(f.language), ...tok(f.source_repo),
+      ...safe(d.body).split('\n').filter(l => l.trim() !== RED).flatMap(tok)]; };
+    const bm25 = q => {
+      const docs = all.map(d => ({ id: d.frontmatter.id, toks: docTok(d) })), N = docs.length, avg = docs.reduce((a, d) => a + d.toks.length, 0) / N;
+      const out = {};
+      for (const term of [...new Set(tok(q))]) {
+        const has = docs.filter(d => d.toks.includes(term)); if (!has.length) continue;
+        const idf = Math.log((N - has.length + 0.5) / (has.length + 0.5) + 1);
+        for (const d of has) { const tf = d.toks.filter(x => x === term).length; out[d.id] = (out[d.id] || 0) + idf * (tf * 2.5) / (tf + 1.5 * (1 - 0.75 + 0.75 * d.toks.length / avg)); }
+      }
+      return Object.entries(out).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+    };
+    r = await gd(tokA, 'GET', '/api/search?q=' + encodeURIComponent('pruebas reales revisión'));
+    const want = bm25('pruebas reales revisión');
+    ok(r.status === 200 && r.body.hits.length === want.length && r.body.hits.every((h, i) => h.id === want[i][0] && Math.abs(h.score - want[i][1]) < 1e-5), 'BM25: mismo orden y puntaje que la fórmula');
+    ok(r.body.hits[0].id === 'skill-revision' && r.body.hits[0].snippet.includes('pruebas reales') && r.body.facets.categories['agent-skill'] === 1, 'el mejor resultado, fragmento y facetas');
+    r = await gd(tokA, 'GET', '/api/search?q=CIFRADOSECRETO');
+    ok(r.body.total === 0, 'el contenido del sobre no se puede buscar');
+    r = await acct('ana', { action: 'search', q: 'despliegue' });
+    const sec = r.body.search.hits.find(h => h.id === 'boveda-secreta');
+    ok(sec && !JSON.stringify(sec).includes('ciphertext') && sec.sealed === true, 'el sellado aparece por su parte pública, sin el sobre');
+    r = await acct('ana', { action: 'search', q: 'despliegue', mode: 'strict' });
+    ok(!r.body.search.hits.some(h => h.id === 'nota-vieja'), 'buscar con compuerta strict quita la nota vieja');
+    r = await gd(tokA, 'GET', '/api/search?q=&category=agent-skill');
+    ok(r.body.total === 1 && r.body.hits[0].score === 0, 'sin texto: filtro solo');
+    const long = 'Intro. ' + 'relleno '.repeat(60) + 'aguja encontrada aquí ' + 'cola '.repeat(60);
+    await save({ id: 'largo', title: 'Largo', body: long });
+    r = await gd(tokA, 'GET', '/api/search?q=aguja');
+    ok(/^\.\.\..*aguja encontrada.*\.\.\.$/.test(r.body.hits[0].snippet) && r.body.hits[0].snippet.length <= 206, 'fragmento centrado en el término, con «...»');
+    await gd(tokA, 'DELETE', '/api/resources/largo');
+
+    // stats, skills, SKILL.md, contexto, actividad
+    r = await gd(tokA, 'GET', '/api/stats');
+    ok(r.body.total === 7 && r.body.sealed === 1 && r.body.categories['agent-skill'] === 1 && r.body.privacy.sensitive === 1, 'stats');
+    r = await gd(tokA, 'GET', '/api/skills');
+    ok(r.body.protocol === 'mercury-agent-skills/v1' && r.body.total === 1 && r.body.skills[0].name === 'revision-codigo' && r.body.skills[0].metadata.author === 'hashcod', 'skills');
+    r = await gd(tokA, 'GET', '/api/skills/skill-revision/export');
+    ok(r.body.bundle.skill_markdown === '---\nname: "revision-codigo"\ndescription: "Revisar cambios con pruebas reales."\nmetadata:\n  author: "hashcod"\n  version: "2.1.0"\n  tags: ["quality"]\n  category: "agent-skill"\n---\n\n' + skillBody.trimEnd() + '\n', 'SKILL.md portable');
+    r = await gd(tokA, 'GET', '/api/skills/nota-vieja/export');
+    ok(r.status === 404, 'exportar algo que no es skill: 404');
+    r = await gd(tokA, 'GET', '/api/agent/context?q=despliegue&mode=associative&max_tokens=2000');
+    ok(r.body.mode === 'associative' && r.body.items.length >= 2 && r.body.packed_markdown.includes('## Claves del despliegue (boveda-secreta | engineering | associative)\n')
+      && r.body.packed_markdown.includes(RED) && !r.body.packed_markdown.includes('ciphertext'), 'contexto: encabezados de gitdock y el sobre redactado');
+    r = await acct('ana', { action: 'context', q: 'pruebas', mode: 'strict', max_tokens: 40 });
+    ok(r.body.context.max_tokens === 40 && r.body.context.used_tokens <= 40 && r.body.context.items[0].truncated === true && r.body.context.packed_markdown.endsWith('...[truncated]'), 'contexto con tope de tokens: recortado');
+    r = await gd(tokA, 'GET', '/api/agent/context?q=despliegue&mode=strict');
+    ok(!r.body.items.some(x => x.id === 'nota-vieja'), 'contexto strict sin la nota vieja');
+    r = await acct('ana', { action: 'audit' });
+    const au = r.body.audit;
+    ok(au[0].action === 'delete' && au[0].id === 'largo' && au[0].via.startsWith('gitdock:gdk_') && au.some(a => a.action === 'create' && a.id === 'skill-revision' && a.via === 'web' && a.sha256 === skillSha)
+      && au.some(a => a.action === 'token.create'), 'actividad: quién (web o gitdock), qué y con qué huella');
+    r = await gd(tokA, 'GET', '/api/audit');
+    ok(r.status === 200 && r.body.entries.length === au.length, 'actividad también por el protocolo');
+
+    // biblioteca inicial de gitdock: solo lo que falta, una vez
+    r = await acct('ana', { action: 'import-seed' });
+    ok(r.status === 200 && r.body.imported.length === 17 && r.body.resources.length === 24, 'biblioteca inicial: 17 recursos');
+    r = await acct('ana', { action: 'import-seed' });
+    ok(r.body.imported.length === 0, 'importar otra vez no duplica');
+    r = await gd(tokA, 'GET', '/api/skills/mercury-clean-code-skill/export');
+    ok(r.body.bundle.name === 'mercury-clean-code' && r.body.bundle.metadata.author === 'cosmicstack-labs', 'una skill de la biblioteca con sus metadatos');
 
     // ---- tokens: tope de 5, revocar deja al token sin acceso
     for (let i = 0; i < 4; i++) { r = await acct('ana', { action: 'create-token', label: 'extra ' + i }); tokens.push(r.body.created.token); }

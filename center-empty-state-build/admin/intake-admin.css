@@ -1,0 +1,53 @@
+/* Admin › Entregas firmadas (IntakeView.jsx): las tarjetas de MrnView (mrn-admin.css) más lo propio de aquí: caras Notionists,
+   filas con la cara, archivos y comprobaciones. Patrón maestro-detalle de Watermelon UI, adaptado a los tokens del panel. */
+.hia-head-icon { background:#f6f5f1; color:#141413; border-color:#e3e0d6; }
+.hia-face { flex:none; width:36px; height:36px; border-radius:50%; overflow:hidden; background:#f1efe8; border:1px solid #e3e0d6; display:block; }
+.hia-face svg { display:block; }
+.hia-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; }
+.hia-row .hmrn-row-main strong { white-space:nowrap; }
+.hia-row .hmrn-row-main small { display:inline-flex; align-items:center; gap:4px; }
+.hia-row .hmrn-row-meta { max-width:none; }
+.hmrn-badge[data-tone=new] { background:#141413; color:#fff; }
+.hmrn-badge[data-tone=bad] { background:#fff1f2; color:#a51c30; }
+.hia-detail { display:grid; gap:12px; }
+.hia-detail-head { display:flex; align-items:center; gap:12px; }
+.hia-detail-head > div { flex:1; min-width:0; display:grid; gap:2px; }
+.hia-detail-head h2 { margin:0; font-size:17px; overflow-wrap:anywhere; }
+.hia-detail-head small { font-size:12px; color:#737373; }
+.hia-detail-head .hia-face { width:48px; height:48px; }
+.hia-detail .hmrn-facts { margin:0; }
+.hia-message { margin:0; padding:10px 12px; border-left:3px solid #e3e0d6; background:#fafafa; border-radius:0 10px 10px 0; font-size:13.5px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.hia-files { list-style:none; margin:0; padding:0; border:1px solid #e5e5e5; border-radius:12px; overflow:hidden; }
+.hia-files li { display:flex; align-items:center; gap:10px; padding:10px 10px 10px 12px; }
+.hia-files li + li { border-top:1px solid #e5e5e5; }
+.hia-files li > svg { flex:none; color:#525252; }
+.hia-file-main { flex:1; min-width:0; display:grid; gap:2px; }
+.hia-file-main strong { font-size:13.5px; overflow-wrap:anywhere; }
+.hia-file-main small { font-size:12px; color:#737373; }
+.hia-files .hadm-btn { flex:none; text-decoration:none; }
+.hia-checks { border:1px solid #e5e5e5; border-radius:12px; padding:0 12px; }
+.hia-checks summary { padding:10px 0; font-size:13px; font-weight:600; cursor:pointer; }
+.hia-checks ul { list-style:none; margin:0 0 8px; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.hia-checks li { display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; font-size:12px; background:#f0faf5; color:#0b6b4f; }
+.hia-checks li[data-tone=bad] { background:#fff5f6; color:#a51c30; }
+.hia-checks .hadm-note { margin:0 0 12px; overflow-wrap:anywhere; }
+.hia-actions { margin:0; align-items:center; }
+.hia-confirm { display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13px; }
+.hia-danger { border-color:#f3c7cd; color:#a51c30; }
+.hia-danger:hover:not(:disabled) { background:#fff5f6; }
+@media (max-width:520px) {
+  .hia .hmrn-head { flex-wrap:wrap; }
+  .hia .hmrn-head > div:nth-child(2) { flex-basis:calc(100% - 58px); }
+  .hia .hmrn-head h1 { font-size:21px; }
+  .hia .hmrn-head > .hadm-btn { margin-left:58px; }
+  .hia-row { grid-template-columns:auto minmax(0,1fr); }
+  .hia-row .hmrn-row-meta { grid-column:2; justify-content:flex-start; text-align:left; }
+  .hia-row .hmrn-row-meta small { width:auto; }
+  .hia .hmrn-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .hia .hmrn-stats strong { font-size:20px; }
+  .hia-files li { flex-wrap:wrap; }
+}
+@media (forced-colors:active) { .hmrn-badge[data-tone] { border:1px solid CanvasText; } }
+/* caras Notionists sin style="" (notionist-face.js): lo mismo, como clases, para el CSP estricto */
+.hnf-lum { mask-type: luminance; }
+.hnf-blend { mix-blend-mode: difference; }

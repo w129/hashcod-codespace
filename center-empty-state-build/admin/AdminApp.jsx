@@ -25,6 +25,7 @@ import DokployView from './DokployView';
 import DokployIcon from './DokployIcon';
 import OpencriptgView, { OpencriptgIcon } from './OpencriptgView';
 import MarketView from './MarketView';
+import IntakeView from './IntakeView';
 import { AreaSpark, MultiLine } from './charts';
 import './admin.css';
 
@@ -44,7 +45,7 @@ const MENU = [
   { id: 'panel', label: 'Panel', current: true },
   { id: 'secciones', group: 'SECCIONES' },
   { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }, { label: 'Invitaciones', view: 'invitaciones' }] },
-  { id: 'negocio', label: 'Negocio', children: [{ label: 'Buscar solicitudes', view: 'buscar' }, { label: 'Suscripciones', view: 'suscripciones' }, { label: 'Gasto RaaS', view: 'gasto-raas' }, { label: 'Precios RaaS', view: 'precios-raas' }, { label: 'Solicitudes de IA', view: 'solicitudes-ia' }, { label: 'Revisar solicitudes', view: 'revisar-solicitudes' }, { label: 'Solicitudes de tokenización', view: 'solicitudes-tokenizacion' }, { label: 'Constancias (PSOT)', view: 'constancias' }, { label: 'Listado DGII (cédulas)', view: 'listado-dgii' }] },
+  { id: 'negocio', label: 'Negocio', children: [{ label: 'Buscar solicitudes', view: 'buscar' }, { label: 'Suscripciones', view: 'suscripciones' }, { label: 'Gasto RaaS', view: 'gasto-raas' }, { label: 'Precios RaaS', view: 'precios-raas' }, { label: 'Solicitudes de IA', view: 'solicitudes-ia' }, { label: 'Revisar solicitudes', view: 'revisar-solicitudes' }, { label: 'Solicitudes de tokenización', view: 'solicitudes-tokenizacion' }, { label: 'Constancias (PSOT)', view: 'constancias' }, { label: 'Listado DGII (cédulas)', view: 'listado-dgii' }, { label: 'Entregas firmadas (D5)', view: 'entregas-firmadas' }] },
   { id: 'infraestructura', label: 'Infraestructura', children: [{ label: 'Servidores', view: 'servidores' }, { label: 'Denuncias', view: 'denuncias' }] },
   { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entrada de la Fábrica HIN', view: 'fabrica-hin' }, { label: 'Entradas de administrador', view: 'entradas-admin' }, { label: 'Registro de actividad', view: 'entradas-admin' }] },  // below everything: build and launch the users' platforms, one Dokploy project per DNI account (DokployView.jsx)
   { id: 'dokploy', label: 'Dokploy', view: 'dokploy', icon: 'dokploy' },
@@ -240,7 +241,7 @@ function Dashboard({ stats }) {
   </div>;
 }
 
-const VIEWS = ['dokploy', 'opencriptg', 'opencriptg-psot', 'mercado', 'mrn', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'gasto-raas', 'precios-raas', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'listado-dgii', 'servidores', 'denuncias', 'fabrica-hin'];
+const VIEWS = ['dokploy', 'opencriptg', 'opencriptg-psot', 'mercado', 'mrn', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'gasto-raas', 'precios-raas', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'listado-dgii', 'entregas-firmadas', 'servidores', 'denuncias', 'fabrica-hin'];
 const viewFromHash = () => { const v = window.location.hash.slice(1); return VIEWS.includes(v) ? v : 'panel'; };
 
 export default function AdminApp() {
@@ -266,6 +267,7 @@ export default function AdminApp() {
         : view === 'solicitudes-tokenizacion' ? <TokenizationRequestsView />
         : view === 'constancias' ? <ConstanciasView />
         : view === 'listado-dgii' ? <DgiiRegistryView />
+        : view === 'entregas-firmadas' ? <IntakeView />
         : view === 'servidores' ? <NodesView />
         : view === 'denuncias' ? <NodeReportsView />
         : view === 'fabrica-hin' ? <FactoryGateView />

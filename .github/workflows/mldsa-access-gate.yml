@@ -291,6 +291,7 @@ jobs:
           node tests/test_title_icons_catalog.mjs
           node tests/test_translate_md.mjs
           node tests/test_skill_export.mjs
+          node tests/test_mcsi_psot.mjs
           php tests/test_admin_actions.php
           node tests/e2e/test_policy_consent_browser.js
           command -v php-cgi >/dev/null || sudo apt-get install -y --no-install-recommends php8.3-cgi >/dev/null   # the tooldock tests serve PHP over HTTPS through CGI

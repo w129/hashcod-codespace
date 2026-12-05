@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.45.0",
+  "version": "200.45.1",
   "channel": "stable",
-  "publishedAt": "2026-12-05T15:48:18Z",
+  "publishedAt": "2026-12-05T16:01:51Z",
   "history": [
+    {
+      "version": "200.45.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-05T16:01:51Z",
+      "title": "Skills de iconos",
+      "changes": [
+        "Las tres skills de iconos del dueño (keylines, curvas Bézier limpias y estilo de plataforma) quedan instaladas y se aplican al crear cualquier icono"
+      ]
+    },
     {
       "version": "200.45.0",
       "channel": "stable",
@@ -509,16 +518,6 @@
       "title": "Sin letrero sobre la mascota",
       "changes": [
         "El panda ya no muestra el letrero de arriba («backend · POST…», «frontend», «listo»); sigue caminando y reaccionando igual."
-      ]
-    },
-    {
-      "version": "200.17.2",
-      "channel": "stable",
-      "publishedAt": "2026-11-28T17:01:15Z",
-      "title": "Números de línea fijos y vista previa completa",
-      "changes": [
-        "Los números de línea del editor se quedan quietos y con fondo: al desplazar el código de lado ya no se ve el texto detrás.",
-        "La vista previa de Markdown en la vista amplia se desplaza y se ve completa hasta abajo, sin cortarse."
       ]
     }
   ]

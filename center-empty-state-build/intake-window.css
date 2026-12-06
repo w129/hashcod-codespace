@@ -3,20 +3,15 @@
    logotipo, «OpencriptG» = 0,582). Zona de archivos, lista y recibo adaptados de Watermelon UI (MIT) y Beautiful UI. */
 .hin-backdrop, .hin, .hin * { box-sizing: border-box; }
 .hin-backdrop {
-  --i-bg: #fff; --i-ink: #141413; --i-soft: #f6f5f1; --i-line: #e3e0d6; --i-line-2: #cfcbbf; --i-mute: #6c6b64; --i-faint: #9a988f;
-  --i-accent: #141413; --i-ok: #166534; --i-ok-bg: #ecfdf3; --i-bad: #b42318; --i-bad-bg: #fef3f2; --i-focus: #2563eb; --i-shadow: 0 24px 64px #0f172a2e, 0 2px 6px #0f172a14;
+  --i-bg: #fff; --i-ink: #141413; --i-soft: #f7f7f5; --i-line: #e5e4e0; --i-line-2: #cecdc7; --i-mute: #565550; --i-faint: #706f69;
+  --i-accent: #141413; --i-ok: #166534; --i-ok-bg: #ecfdf3; --i-bad: #b42318; --i-bad-bg: #fef3f2; --i-focus: #45443e; --i-shadow: 0 24px 64px #0f172a2e, 0 2px 6px #0f172a14;
   --hb: 34px;
+  color-scheme: light;
   position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; padding: 24px 16px; overflow: auto;
   background: color-mix(in srgb, #141413 42%, transparent); backdrop-filter: blur(6px); overscroll-behavior: contain;
 }
-@media (prefers-color-scheme: dark) {
-  .hin-backdrop { --i-bg: #18181a; --i-ink: #f4f3ee; --i-soft: #222225; --i-line: #34343a; --i-line-2: #45454c; --i-mute: #b4b2a9; --i-faint: #8a8880;
-    --i-accent: #f4f3ee; --i-ok: #6ee7a1; --i-ok-bg: #0f2a1c; --i-bad: #ff8a80; --i-bad-bg: #33171a; --i-focus: #7aa7ff; --i-shadow: 0 24px 64px #0008; background: #000a; }
-  .hin-seg button[aria-checked="true"] { background: #34343a; box-shadow: inset 0 0 0 1px #4a4a52; }
-  .hin-brand img { filter: invert(1); }
-}
 .hin {
-  width: min(720px, 100%); max-height: calc(100dvh - 48px); display: flex; flex-direction: column; overflow: hidden;
+  width: min(820px, 100%); max-height: calc(100dvh - 48px); display: flex; flex-direction: column; overflow: hidden;
   color: var(--i-ink); background: var(--i-bg); border: 1px solid var(--i-line); border-radius: 18px; box-shadow: var(--i-shadow);
   font: 14px/1.5 'IBM Plex Sans', system-ui, sans-serif;
 }
@@ -26,7 +21,7 @@
 .hin :focus-visible { outline: 2px solid var(--i-focus); outline-offset: 2px; }
 
 /* cabecera de marca */
-.hin-brand { flex: none; display: flex; align-items: center; justify-content: center; gap: calc(var(--hb) * .6); padding: 22px 24px 18px; border-bottom: 1px solid var(--i-line); background: var(--i-soft); }
+.hin-brand { flex: none; display: flex; align-items: center; justify-content: center; gap: calc(var(--hb) * .6); padding: 22px 24px 18px; border-bottom: 1px solid var(--i-line); background: var(--i-bg); }
 .hin-brand-hashcod { display: block; height: var(--hb); width: auto; }
 .hin-brand-sep { flex: none; width: 1px; height: calc(var(--hb) * .78); background: linear-gradient(180deg, transparent, var(--i-line-2) 20%, var(--i-line-2) 80%, transparent); }
 .hin-brand-ocg { display: inline-flex; align-items: center; gap: calc(var(--hb) * .24); }
@@ -37,6 +32,14 @@
 
 /* cuerpo */
 .hin-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 22px 28px 20px; display: flex; flex-direction: column; gap: 16px; }
+.hin-head {
+  flex: none; display: grid; align-content: center; position: relative; isolation: isolate;
+  min-height: 128px; padding-inline-end: 42%;
+}
+.hin-head::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 auto; width: 39%; pointer-events: none;
+  background: url("/assets/brand/intake-mountain.svg") right center / contain no-repeat;
+}
 .hin-head h2, .hin-done h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
 .hin-lede { margin: 6px 0 0; color: var(--i-mute); max-width: 60ch; }
 .hin-lede b { color: var(--i-ink); font-weight: 600; }
@@ -120,6 +123,10 @@
 
 .hin-turnstile { min-height: 65px; }
 
+@media (max-width: 640px) {
+  .hin-head { min-height: 0; padding: 76px 0 0; }
+  .hin-head::before { inset: 0 0 auto; width: 100%; height: 72px; background-size: auto 72px; background-position: right center; }
+}
 @media (max-width: 600px) {
   .hin-backdrop { padding: 0; place-items: stretch; --hb: 26px; }
   .hin { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; border: 0; }
@@ -132,7 +139,11 @@
 }
 @media (max-width: 380px) { .hin-brand-words small { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hin *, .hin-progress i { transition: none !important; } }
-@media (forced-colors: active) { .hin-face[data-on="true"], .hin-seg button[aria-checked="true"] { outline: 2px solid Highlight; } }
+@media (forced-colors: active) {
+  .hin-head { min-height: 0; padding: 0; }
+  .hin-head::before { display: none; }
+  .hin-face[data-on="true"], .hin-seg button[aria-checked="true"] { outline: 2px solid Highlight; }
+}
 /* caras Notionists sin style="" (notionist-face.js): lo mismo, como clases, para el CSP estricto */
 .hnf-lum { mask-type: luminance; }
 .hnf-blend { mix-blend-mode: difference; }

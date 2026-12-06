@@ -249,7 +249,7 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
         {!!files.length && <ul className="hin-files" aria-label="Archivos para enviar">
           {files.map((x, i) => <li key={`${x.name}-${x.size}`} data-intake="file"><span className="hin-file-name">{x.name}</span><span className="hin-file-size">{fmtBytes(x.size)}</span>
             <button type="button" aria-label={`Quitar ${x.name}`} disabled={busy} onClick={() => setFiles(files.filter((_, j) => j !== i))}>✕</button></li>)}
-          <li className="hin-files-total"><span>{files.length} de {LIMITS.files}</span><span>{fmtBytes(total)} de 25 MB</span></li>
+          <li className="hin-files-total"><span>{files.length} {files.length === 1 ? 'archivo adjunto' : 'archivos adjuntos'}</span><span>{fmtBytes(total)} de 25 MB</span></li>
         </ul>}
 
         {tsRequired && <div ref={tsHost} className="hin-turnstile" role="group" aria-label="Verificación de Cloudflare" aria-describedby={error ? fid('error') : undefined} tabIndex={-1} />}

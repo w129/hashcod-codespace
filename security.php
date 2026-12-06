@@ -374,7 +374,9 @@ function securityIsScannerUa($ua) {
 }
 
 function securityRateDir() {
-    $dir = __DIR__ . '/data_storage/security';
+    // Tests set this so one suite's traffic does not spend the next suite's rate-limit budget.
+    $override = getenv('HASHCOD_SECURITY_DIR');
+    $dir = is_string($override) && $override !== '' ? $override : __DIR__ . '/data_storage/security';
     if (!is_dir($dir)) @mkdir($dir, 0700, true);
     @chmod($dir, 0700);
     return $dir;

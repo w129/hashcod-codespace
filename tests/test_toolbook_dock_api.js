@@ -20,7 +20,7 @@ const tls = trustedTls();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tooldock-'));
   const log = path.join(tmp, 'github.log');
   const github = await httpsPhp({ script: path.join(root, 'tests/fixtures/github-fake.php'), cwd: root, env: { GITHUB_FAKE_LOG: log }, tls });
-  const env = { HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', RENDER: 'true',
+  const env = { HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_CACHE_DIR: path.join(tmp, 'cache'), HASHCOD_SECURITY_DIR: path.join(tmp, 'security'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', RENDER: 'true',
     L8_AUTH_PEPPER: 'p'.repeat(40), APP_ENV: 'test', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'), HASHCOD_OTS_CALENDARS: 'off', REDIS_URL: '',
     HASHCOD_STATE_DATABASE_URL: '', HASHCOD_SEAL_DATABASE_URL: '', HASHCOD_SHARED_CLOUD_URL: 'https://127.0.0.1:9/functions/v1/hashcod-shared-cloud',
     HASHCOD_GITHUB_API: github.url, HASHCOD_GITHUB_AVATARS: github.url, HASHCOD_GITHUB_CA: tls.certPath, GITHUB_TOKEN: 'tok-de-prueba', GH_TOKEN: '' };

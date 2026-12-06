@@ -6,6 +6,7 @@ platformPeriodGuard(true, false);   // autosave: not stopped by a peak pause (pl
 require_once __DIR__ . '/supabase.php';
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/hashcod-workspace-access.php';
+securityBootstrap('api');
 
 const HCWB_MAX_BYTES = 15728640; // 15 MiB, matches the existing image-vault ceiling.
 
@@ -68,7 +69,7 @@ if ($method === 'GET') {
             && (($error['code'] ?? null) === 'NoSuchKey'
                 || ((string)($error['statusCode'] ?? '') === '404'
                     && ($error['message'] ?? null) === 'Object not found'));
-        if ($missing) hcwbJson(['ok' => false, 'error' => 'Workspace asset not found.'], 404);
+        if ($missing) hcwbJson(['ok' => true, 'exists' => false]);
         hcwbJson(['ok' => false, 'error' => 'Workspace storage temporarily unavailable.'], 502);
     }
     $data = $download['data'];

@@ -325,15 +325,15 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     $brandHeroCss=entryAssetUrl($base,'components/entry-brand-hero.css?v=20261127-brand1');
     $brandHashcodLogo=htmlspecialchars($base.'assets/brand/hashcod-codespace-logo.png',ENT_QUOTES,'UTF-8');
     $brandOcgMark=htmlspecialchars($base.'assets/brand/opencriptg-mark.png',ENT_QUOTES,'UTF-8');
-    $branchedMenuCss=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.css?v=20261206-legaldocs1');
-    $branchedMenuJs=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.js?v=20261206-legaldocs1');
-    $centerEmptyStateCss=entryAssetUrl($base,'components/center-empty-state.bundle.css?v=20261104-aiprov1');
-    $centerEmptyStateJs=entryAssetUrl($base,'components/center-empty-state.bundle.js?v=20261104-aiprov1');
+    $branchedMenuCss=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.css?v=20261206-session-wait1');
+    $branchedMenuJs=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.js?v=20261206-session-wait1');
+    $centerEmptyStateCss=entryAssetUrl($base,'components/center-empty-state.bundle.css?v=20261206-session-wait1');
+    $centerEmptyStateJs=entryAssetUrl($base,'components/center-empty-state.bundle.js?v=20261206-session-wait1');
     $agentCursorCss=entryAssetUrl($base,'components/hashcod-agent-cursor.css');
     $agentCursorJs=entryAssetUrl($base,'components/hashcod-agent-cursor.js');
     $webmcpJs=entryAssetUrl($base,'components/hashcod-webmcp.js?v=20261019-webmcp1');
     $mobileCss=htmlspecialchars($base.'components/first-screen-mobile.css?v=20261006-no-horizontal-scroll1',ENT_QUOTES,'UTF-8');
-    $entryBootstrapJs=entryAssetUrl($base,'components/mldsa-access-gate-loader.js?v=20261007-security1');
+    $entryBootstrapJs=entryAssetUrl($base,'components/mldsa-access-gate-loader.js?v=20261206-session-wait1');
     // The retired numeric credential modal is never part of public entry.
     // Paid features remain authorized by the server-confirmed subscription.
     $bodyAttr=$entryIntro

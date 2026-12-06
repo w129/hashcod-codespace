@@ -330,6 +330,11 @@ function rulesExtension(getRules) {
   return [
     EditorView.domEventHandlers({ keydown: e => { caps.lock = Boolean(e.getModifierState?.('CapsLock')); return false; } }),
     Prec.highest(EditorView.inputHandler.of((view, from, to, text) => {
+      // ¡ and ¿ are one character each. They are not brackets: a later close-brackets handler must not pair them.
+      if ((text === '¡' || text === '¿') && view.state.selection.ranges.length === 1 && !view.composing) {
+        view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: from + text.length }, userEvent: 'input.type' });
+        return true;
+      }
       const r = getRules();
       if (!r || text.length !== 1 || view.state.selection.ranges.length !== 1 || view.composing) return false;
       const { state } = view, line = state.doc.lineAt(from), before = state.sliceDoc(line.from, from);

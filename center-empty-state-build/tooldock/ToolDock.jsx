@@ -407,8 +407,9 @@ export default function ToolDock({ tools, onTool }) {
       // y el foco vuelve a su círculo
       if (e.key === 'Escape') {
         if (document.querySelector('dialog[open]')) return;
+        // One Escape leaves the full-screen canvas: closing only the tools menu kept the stage over the page, so the row buttons never received the click.
+        if (expandedRef.current) setExpanded(false);
         if (panelRef.current && stageRef.current?.contains(document.activeElement)) setPanel(false);
-        else if (expandedRef.current) setExpanded(false);
         return;
       }
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.defaultPrevented || isTyping(e) || document.querySelector('dialog[open]')) return;

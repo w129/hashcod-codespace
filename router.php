@@ -356,6 +356,11 @@ if (str_starts_with($bootstrapSyncPath, '/api/skill-chat/')) {
     $bootstrapController = __DIR__ . '/hashcod-file-vault.php';
 } elseif (in_array($bootstrapSyncPath, ['/hashcod-file-vault-fast-upload.php', '/api/hashcod-file-vault-fast-upload'], true)) {
     $bootstrapController = __DIR__ . '/hashcod-file-vault-fast-upload.php';
+} elseif (in_array($bootstrapSyncPath, ['/hashcod-workspace-state.php', '/hashcod-workspace-blob.php', '/hashcod-workspace-image-vault.php'], true)) {
+    // Autosave of the user's own work. The generic web layer denies every *.php path, so these
+    // polls never reached the controller and the browser logged a 404. The period guard above
+    // already ran. Each file calls securityBootstrap('api') so the IP ban still applies.
+    $bootstrapController = __DIR__ . $bootstrapSyncPath;
 } elseif ($bootstrapSyncPath === '/api/hashcod-file-text') {
     // «hashcod ver "archivo"» (Hashcod Command): convierte a texto un archivo ya abierto con su código; no guarda nada.
     $bootstrapController = __DIR__ . '/hashcod-file-text.php';

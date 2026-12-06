@@ -1,7 +1,8 @@
 /* Sherlock panel (SherlockTool.jsx). Palette from the project's logo: navy cap #383C4A, cream face #FDEB96, pipe brown #9A785A.
    Progress bar and result list adapted from Watermelon UI / Beautiful UI patterns; dark mode, phones and reduced motion included. */
 .shk-backdrop{--shk-bg:#fff;--shk-ink:#1f2330;--shk-muted:#5b6070;--shk-line:#e6e3dc;--shk-soft:#faf8f2;--shk-navy:#383c4a;--shk-cream:#fdeb96;--shk-brown:#9a785a;--shk-red:#b42318;
-  position:fixed;inset:0;z-index:2147482000;display:grid;place-items:start center;padding:72px 16px 24px;overflow:auto;background:rgba(20,22,30,.36);backdrop-filter:blur(3px)}
+  position:fixed;inset:0;z-index:2147482000;display:grid;place-items:start center;padding:72px 16px 24px;overflow:auto;background:rgba(20,22,30,.36);backdrop-filter:blur(3px);pointer-events:none}
+.shk-backdrop > *{pointer-events:auto}
 @media (prefers-color-scheme:dark){.shk-backdrop{--shk-bg:#1b1d25;--shk-ink:#f4f2ec;--shk-muted:#a7aab6;--shk-line:#2f323d;--shk-soft:#23252f;--shk-navy:#c9ccd8;--shk-red:#fda29b;background:rgba(0,0,0,.55)}}
 .shk{width:min(560px,100%);max-height:calc(100dvh - 96px);display:flex;flex-direction:column;background:var(--shk-bg);color:var(--shk-ink);border:1px solid var(--shk-line);border-radius:22px;
   box-shadow:0 24px 60px rgba(0,0,0,.2);font:14px/1.5 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;outline:none;overflow:hidden}

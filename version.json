@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.50.0",
+  "version": "200.50.1",
   "channel": "stable",
-  "publishedAt": "2026-12-06T17:09:08Z",
+  "publishedAt": "2026-12-06T20:16:27Z",
   "history": [
+    {
+      "version": "200.50.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-06T20:16:27Z",
+      "title": "El tablero deja de fallar en segundo plano",
+      "changes": [
+        "Las copias del espacio ya no piden archivos que el router ocultaba, y una imagen que no existe no responde 404.",
+        "Los avisos en segundo plano esperan a que la entrada esté activa, sin aflojar la sesión.",
+        "La fila de herramientas puede abrir otra aunque haya un diálogo, y Escape cierra el dock ampliado.",
+        "En Markdown, ¡ y ¿ se escriben una sola vez."
+      ]
+    },
     {
       "version": "200.50.0",
       "channel": "stable",
@@ -518,15 +530,6 @@
       "changes": [
         "Los botones de las IA empiezan arriba, a la altura de los logos de Hashcod Codespace y OpencriptG, y bajan centrados sobre la línea de división.",
         "La fila de Hashcod Command empieza después de la barra para no taparse."
-      ]
-    },
-    {
-      "version": "200.20.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T17:03:14Z",
-      "title": "Barra de IA en vertical sobre la línea de división",
-      "changes": [
-        "Los botones de las IA ahora van en vertical, uno debajo de otro, sobre la línea que divide el menú de Hashcod Command; el nombre sale a su derecha."
       ]
     }
   ]

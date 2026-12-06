@@ -233,6 +233,7 @@
 
         // Reload with the newly stored session so the whole platform initializes
         // through the same authenticated path used by a normal login.
+        try { sessionStorage.setItem('hashcodAuthTransitionReload', '1'); } catch (_) { /* ignore */ }
         window.setTimeout(function () {
             window.location.reload();
         }, 120);

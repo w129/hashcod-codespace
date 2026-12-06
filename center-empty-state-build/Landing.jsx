@@ -1,10 +1,16 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { DitherField } from './DitherField';
 import './landing.css';
 
 // Public visitor-only introduction. The authenticated platform is not changed.
 const DISMISSED_KEY = 'hashcodLandingDone';
 export const START_MODE_KEY = 'hashcodAuthStartMode';
+
+function isPlatformIntroActive() {
+  if (typeof document === 'undefined') return false;
+  const intro = document.getElementById('hashcodPlatformIntro');
+  return Boolean(intro && !intro.classList.contains('is-leaving'));
+}
 
 function go(mode) {
   try {
@@ -27,14 +33,8 @@ function ChatGPTMark() {
 }
 
 export default function Landing({ onDone }) {
-  // The older, full-screen platform intro may still own an inert lock on mobile.
-  // Announce this visitor landing before first paint so it can release that lock.
-  useLayoutEffect(() => {
-    window.dispatchEvent(new Event('hashcod:landing-visible'));
-  }, []);
-
   useEffect(() => {
-    const prevOverflow = document.documentElement.style.overflow;
+    const prevOverflow = document.getElementById('hashcodPlatformIntro') ? '' : document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     document.documentElement.classList.add('hlp-open');
     const done = () => onDone?.();
@@ -69,7 +69,7 @@ export default function Landing({ onDone }) {
   );
 }
 
-/** Display only to visitors before entering the existing account / policy flow. */
+/** Display only to visitors after the first-page welcome button is pressed, before entering the account / policy flow. */
 export function LandingRoot() {
   const [show, setShow] = useState(() => {
     try {
@@ -78,7 +78,24 @@ export function LandingRoot() {
       return true;
     }
   });
+  const [introActive, setIntroActive] = useState(isPlatformIntroActive);
   const [visitor, setVisitor] = useState(null);
+
+  useEffect(() => {
+    if (!introActive) return undefined;
+    const release = () => setIntroActive(false);
+    if (!isPlatformIntroActive()) {
+      release();
+      return undefined;
+    }
+    window.addEventListener('hashcod:platform-intro-enter', release, { once: true });
+    window.addEventListener('hashcod:platform-intro-done', release, { once: true });
+    return () => {
+      window.removeEventListener('hashcod:platform-intro-enter', release);
+      window.removeEventListener('hashcod:platform-intro-done', release);
+    };
+  }, [introActive]);
+
   useEffect(() => {
     if (!show) return undefined;
     let live = true;
@@ -88,6 +105,7 @@ export function LandingRoot() {
       .catch(() => { if (live) setVisitor(false); });
     return () => { live = false; };
   }, [show]);
-  if (!show || !visitor) return null;
+
+  if (!show || !visitor || introActive) return null;
   return <Landing onDone={() => setShow(false)} />;
 }

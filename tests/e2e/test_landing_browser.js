@@ -12,7 +12,7 @@ const title = 'Ready for a shift toward ensuring quality and tokenization in wha
 (async () => {
   const guard = setTimeout(() => { console.error('TIMEOUT'); process.exit(2); }, 150000);
   const server = spawn('php', ['-S', '127.0.0.1:' + port, 'router.php'], { cwd: root, stdio: 'ignore', env: { ...process.env, L8_AUTH_PEPPER: 'p'.repeat(40), HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite') } });
-  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH && { executablePath: process.env.CHROMIUM_PATH }), args: ['--no-sandbox'] });
   try {
     for (let i = 0; i < 60; i++) {
       try { if ((await fetch(base + '/api/public/overview')).ok) break; } catch (_) {}
@@ -75,14 +75,24 @@ const title = 'Ready for a shift toward ensuring quality and tokenization in wha
     assert.equal(errors.length, 0, errors.join('\n'));
     await context.close();
 
-    // Regression: on real mobile browsers the legacy platform intro executes
-    // (navigator.webdriver normally hides it in tests). It used to mark the
-    // React landing mount inert, so buttons looked clickable but ignored taps.
+    // Regression: when the first-page welcome (#hashcodPlatformIntro) is active on entry or reload,
+    // Landing.jsx (.hlp.hdf-landing) must NOT appear until #hashcodPlatformIntroEnter is pressed,
+    // and once pressed its mobile buttons must remain touchable (never inert).
     for (const [name, mode] of [['Sign in', 'login'], ['Create account', 'signup']]) {
       ({ context, page, errors } = await visit({ width: 390, height: 844, forceIntro: true }));
+      const intro = page.locator('#hashcodPlatformIntro');
+      const introEnter = page.locator('#hashcodPlatformIntroEnter');
       landing = page.locator('.hlp.hdf-landing');
+      await introEnter.waitFor({ timeout: 15000 });
+      await page.waitForTimeout(600);
+      assert.equal(await landing.count(), 0, 'DitherField landing must not appear before pressing the first-page button');
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await introEnter.waitFor({ timeout: 15000 });
+      await page.waitForTimeout(600);
+      assert.equal(await landing.count(), 0, 'DitherField landing must not appear after reload before pressing the first-page button');
+      await introEnter.tap();
       await landing.waitFor({ timeout: 25000 });
-      await page.locator('#hashcodPlatformIntro').waitFor({ state: 'detached', timeout: 10000 });
+      await intro.waitFor({ state: 'detached', timeout: 10000 });
       assert.equal(await page.locator('#hashcodLandingMount').evaluate(node => node.inert), false, 'landing mount must not remain inert');
       assert.equal(await landing.evaluate(node => node.closest('[inert]') !== null), false, 'no inert ancestor may swallow touch events');
       const button = landing.getByRole('button', { name });
@@ -94,10 +104,17 @@ const title = 'Ready for a shift toward ensuring quality and tokenization in wha
       await button.tap();
       await landing.waitFor({ state: 'detached', timeout: 10000 });
       assert.equal(await page.evaluate(() => sessionStorage.getItem('hashcodAuthStartMode')), mode, 'mobile touch must select ' + mode);
+      // Reloading again brings back the first page and keeps DitherField hidden until the first-page button is tapped again.
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await introEnter.waitFor({ timeout: 15000 });
+      await page.waitForTimeout(600);
+      assert.equal(await landing.count(), 0, 'Reload after Sign in / Create account shows first page first without DitherField');
+      await introEnter.tap();
+      await landing.waitFor({ timeout: 25000 });
       assert.equal(errors.length, 0, errors.join('\n'));
       await context.close();
     }
-    console.log('PASS DitherField landing: fullscreen, touch login/signup, legacy intro, phone, reduced motion');
+    console.log('PASS DitherField landing: gated behind first-page button on entry & reload, fullscreen, touch login/signup, phone, reduced motion');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { clearTimeout(guard); await browser.close(); server.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })();

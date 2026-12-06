@@ -28,12 +28,14 @@ Pantalla de bienvenida para visitantes sin sesión, antes del flujo de autentica
 - E2E con PHP y Playwright después de compilar React: node tests/e2e/test_landing_browser.js
 - Automatización del PR y de main: .github/workflows/verify-landing-dither.yml
 
-## Compatibilidad táctil con la bienvenida anterior
+## Orden con la primera página (`platform-intro.js`) y comportamiento al recargar
 
-La portada con `DitherField` sustituye a la introducción antigua de `components/platform-intro.js` únicamente cuando `LandingRoot` detecta un visitante sin sesión. `Landing` anuncia `hashcod:landing-visible` mediante `useLayoutEffect`. Al recibirlo, la bienvenida antigua se elimina de inmediato y libera sus bloqueos `inert`.
+La primera página (`#hashcodPlatformIntro`, `components/platform-intro.js`) se muestra siempre al entrar y al recargar la página (salvo restauración del historial atrás/adelante `back_forward` o la recarga interna inmediata tras completar el inicio de sesión `hashcodAuthTransitionReload`).
 
-La bienvenida antigua **nunca debe** marcar `#hashcodLandingMount` como `inert`: antes se mantenía el bloqueo tras pulsar Continuar cuando la política no se había aceptado, lo que hacía que los botones móviles aparecieran pero ignoraran los toques. Se conserva el bloqueo obligatorio de política sobre el resto de la plataforma. Para usuarios con sesión o cuando la portada pública no aparece, la bienvenida antigua conserva su comportamiento.
+Mientras `#hashcodPlatformIntro` permanece abierta, `LandingRoot` mantiene `Landing` (`DitherField`) desmontada (`null`) y **nunca** cierra automáticamente la primera página. Únicamente cuando la persona pulsa el botón de entrada (`#hashcodPlatformIntroEnter`), `platform-intro.js` emite `hashcod:platform-intro-enter` (y `hashcod:platform-intro-done` al terminar la transición) y `LandingRoot` presenta `Landing` a visitantes sin sesión.
+
+La primera página **nunca debe** marcar `#hashcodLandingMount` como `inert`, garantizando que `Sign in` y `Create account` respondan al toque en móvil apenas se levanta `#hashcodPlatformIntro`, mientras se conserva el bloqueo obligatorio de política sobre el resto de la plataforma.
 
 Regresiones:
-- `tests/e2e/test_landing_browser.js` comprueba `Sign in` y `Create account` mediante `.tap()` en contexto móvil, forzando la introducción antigua con `?intro=1` (los navegadores automatizados suelen omitirla).
-- `tests/e2e/test_platform_intro_integrations.cjs` verifica que se libera el bloqueo de la portada sin desbloquear la plataforma hasta aceptar la política.
+- `tests/e2e/test_landing_browser.js` verifica que `Landing` no aparece ni al entrar ni al recargar hasta tocar `#hashcodPlatformIntroEnter`, y comprueba `Sign in` y `Create account` mediante `.tap()` en móvil.
+- `tests/e2e/test_platform_intro_integrations.cjs` verifica que `#hashcodPlatformIntro` reaparece al recargar, no se cierra sola ante eventos externos, omite la portada únicamente en `hashcodAuthTransitionReload` y preserva el bloqueo de política.

@@ -28,6 +28,65 @@
   root.setAttribute('aria-label', 'Bienvenida a Hashcod');
   var stage = doc.createElement('div');
   stage.className = 'hpi-stage';
+  // Paleta atmosférica Charcoal Black (#F7F7F7, #C8C8C8, #7E7E7E, #2B2B2B) con barrido en curva S y grano mate fino.
+  var backdrop = doc.createElement('div');
+  backdrop.className = 'hpi-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  backdrop.innerHTML =
+    '<svg class="hpi-backdrop-svg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+        '<linearGradient id="hpiMidWave" x1="22%" y1="0%" x2="84%" y2="100%">' +
+          '<stop offset="0%" stop-color="#d8d8d8" stop-opacity="0.22"/>' +
+          '<stop offset="36%" stop-color="#c8c8c8" stop-opacity="0.68"/>' +
+          '<stop offset="72%" stop-color="#7e7e7e" stop-opacity="0.92"/>' +
+          '<stop offset="100%" stop-color="#2b2b2b" stop-opacity="0.98"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="hpiDeepWave" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="#2f2f2f"/>' +
+          '<stop offset="52%" stop-color="#252525"/>' +
+          '<stop offset="100%" stop-color="#151515"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="hpiRidgeGlow" x1="0%" y1="100%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="#f7f7f7" stop-opacity="0"/>' +
+          '<stop offset="48%" stop-color="#f7f7f7" stop-opacity="0.52"/>' +
+          '<stop offset="100%" stop-color="#f7f7f7" stop-opacity="0.08"/>' +
+        '</linearGradient>' +
+        '<filter id="hpiSoftBlur" x="-12%" y="-12%" width="124%" height="124%">' +
+          '<feGaussianBlur stdDeviation="28"/>' +
+        '</filter>' +
+        '<filter id="hpiGrainFilter" x="0%" y="0%" width="100%" height="100%">' +
+          '<feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>' +
+          '<feColorMatrix type="saturate" values="0"/>' +
+        '</filter>' +
+      '</defs>' +
+      '<path d="M1320,-40 C1130,205 1055,480 820,640 C570,810 260,715 -60,805 L-60,960 L1660,960 L1660,-40 Z" fill="url(#hpiMidWave)" filter="url(#hpiSoftBlur)"/>' +
+      '<path d="M1298,-20 C1108,225 1035,490 802,645 C558,808 258,718 -40,802" fill="none" stroke="url(#hpiRidgeGlow)" stroke-width="28" filter="url(#hpiSoftBlur)"/>' +
+      '<path d="M-40,740 C240,685 520,768 830,735 C1145,702 1350,602 1640,562 L1640,940 L-40,940 Z" fill="url(#hpiDeepWave)"/>' +
+      '<rect width="1600" height="900" filter="url(#hpiGrainFilter)" opacity="0.055"/>' +
+    '</svg>';
+  stage.appendChild(backdrop);
+
+  // Encuadre lateral bilateral asimétrico de ramas de árbol con hojas negras (tinta monocroma transparente).
+  var trees = doc.createElement('div');
+  trees.className = 'hpi-trees';
+  trees.setAttribute('aria-hidden', 'true');
+  [
+    ['left', 'assets/intro/tree-branch-left.webp?v=1', 767, 886],
+    ['right', 'assets/intro/tree-branch-right.webp?v=1', 798, 686],
+  ].forEach(function (spec) {
+    var branch = doc.createElement('img');
+    branch.className = 'hpi-tree hpi-tree--' + spec[0];
+    branch.src = base + spec[1];
+    branch.alt = '';
+    branch.width = spec[2];
+    branch.height = spec[3];
+    branch.decoding = 'sync';
+    branch.draggable = false;
+    branch.addEventListener('error', function () { branch.hidden = true; }, { once: true });
+    trees.appendChild(branch);
+  });
+  stage.appendChild(trees);
+
   var title = doc.createElement('h1');
   title.className = 'hpi-map-title';
   title.textContent = 'Tokenization';

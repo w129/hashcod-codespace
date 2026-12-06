@@ -24,10 +24,16 @@ async function main() {
       '/components/platform-intro-map.mjs': path.join(root, 'components/platform-intro-map.mjs'),
       '/components/platform-intro-map-data.mjs': path.join(root, 'components/platform-intro-map-data.mjs'),
       '/assets/intro/hashcod-logo.webp': logo,
+      '/assets/intro/tree-branch-left.webp': path.join(root, 'assets/intro/tree-branch-left.webp'),
+      '/assets/intro/tree-branch-right.webp': path.join(root, 'assets/intro/tree-branch-right.webp'),
+      '/favicon.svg': path.join(root, 'favicon.svg'),
     };
-    const file = files[url.pathname];
+    let file = files[url.pathname];
+    if (!file && /^\/assets\/intro\/ai\/[a-z0-9-]+\.svg$/.test(url.pathname)) {
+      file = path.join(root, url.pathname.slice(1));
+    }
     if (!file || !fs.existsSync(file)) { response.writeHead(404); response.end(); return; }
-    response.setHeader('Content-Type', /\.m?js$/.test(file) ? 'application/javascript' : file.endsWith('.css') ? 'text/css' : 'image/webp');
+    response.setHeader('Content-Type', /\.m?js$/.test(file) ? 'application/javascript' : file.endsWith('.css') ? 'text/css' : file.endsWith('.svg') ? 'image/svg+xml' : 'image/webp');
     response.end(fs.readFileSync(file));
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -49,13 +55,23 @@ async function main() {
       await page.setViewportSize({ width, height });
       await page.goto(origin + '/?intro=1');
       await page.waitForSelector('.hpi-world');
+      await page.waitForFunction(() => [...document.querySelectorAll('.hpi-tree')].every(img => img.complete && img.naturalWidth > 0));
       const measurements = await page.evaluate(() => {
         const rect = node => { const b = node.getBoundingClientRect(); return { x: b.x, y: b.y, right: b.right, bottom: b.bottom, width: b.width, height: b.height }; };
         const welcome = document.getElementById('hashcodPlatformIntro');
+        const leftTree = welcome.querySelector('.hpi-tree--left');
+        const rightTree = welcome.querySelector('.hpi-tree--right');
         return {
           root: rect(welcome), stage: rect(welcome.querySelector('.hpi-stage')),
           logo: { ...rect(welcome.querySelector('.hpi-logo')), loaded: welcome.querySelector('.hpi-logo').naturalWidth > 0, filter: getComputedStyle(welcome.querySelector('.hpi-logo')).filter },
           button: { ...rect(document.getElementById('hashcodPlatformIntroEnter')), background: getComputedStyle(document.getElementById('hashcodPlatformIntroEnter')).backgroundColor, ink: getComputedStyle(document.getElementById('hashcodPlatformIntroEnter')).color },
+          backdrop: { exists: !!welcome.querySelector('.hpi-backdrop-svg'), pointerEvents: getComputedStyle(welcome.querySelector('.hpi-backdrop')).pointerEvents },
+          trees: {
+            ariaHidden: welcome.querySelector('.hpi-trees')?.getAttribute('aria-hidden'),
+            pointerEvents: getComputedStyle(welcome.querySelector('.hpi-trees')).pointerEvents,
+            leftLoaded: !!leftTree && leftTree.naturalWidth > 0 && rect(leftTree).width > 0,
+            rightLoaded: !!rightTree && rightTree.naturalWidth > 0 && rect(rightTree).width > 0,
+          },
           map: rect(welcome.querySelector('.hpi-world')), title: welcome.querySelector('.hpi-map-title').textContent,
           background: getComputedStyle(welcome).backgroundColor, overflow: document.documentElement.scrollWidth > innerWidth,
           focused: document.activeElement.id,
@@ -63,7 +79,13 @@ async function main() {
         };
       });
       assert.equal(measurements.title, 'Tokenization');
-      assert.equal(measurements.background, 'rgb(255, 255, 255)');
+      assert.equal(measurements.background, 'rgb(247, 247, 247)', 'Charcoal Black alabaster base canvas');
+      assert.equal(measurements.backdrop.exists, true, 'Charcoal Black SVG backdrop is rendered');
+      assert.equal(measurements.backdrop.pointerEvents, 'none');
+      assert.equal(measurements.trees.ariaHidden, 'true');
+      assert.equal(measurements.trees.pointerEvents, 'none');
+      assert.equal(measurements.trees.leftLoaded, true, 'Left black-leaf tree branch loads cleanly');
+      assert.equal(measurements.trees.rightLoaded, true, 'Right black-leaf tree branch loads cleanly');
       assert.equal(measurements.logo.filter, 'brightness(0)', 'The original transparent logo is rendered black');
       assert.equal(measurements.button.background, 'rgb(0, 0, 0)', 'The continue button is black');
       assert.equal(measurements.button.ink, 'rgb(255, 255, 255)', 'Its arrow stays visible against the black button');
@@ -108,6 +130,11 @@ async function main() {
     await page.clock.runFor(5000);
     assert.equal(await page.locator('.hpi-stage').getAttribute('data-active-country'), 'do');
     assert.equal(await page.locator('.hpi-world-marker.is-visited').count(), 10);
+    assert.deepEqual(
+      await page.evaluate(() => [...document.querySelectorAll('.hpi-tree')].map(el => getComputedStyle(el).animationName)),
+      ['none', 'none'],
+      'Decorative tree sway stops under reduced motion'
+    );
     await page.locator('[data-country="do"]').focus();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('.hpi-world-badge span').textContent(), 'Estados Unidos');

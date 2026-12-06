@@ -1,43 +1,121 @@
-/* Full-screen welcome: original brand colors on white, with a black logo and entry control. */
+/* Full-screen welcome: Charcoal Black monochrome palette (#F7F7F7, #C8C8C8, #7E7E7E, #2B2B2B) with bilateral black-leaf tree framing. */
 .hpi {
   --hpi-m: clamp(14px, 2.4vmin, 32px);
   --hpi-btn: clamp(52px, 8.5vmin, 96px);
+  --hpi-alabaster: #f7f7f7;
+  --hpi-silver: #c8c8c8;
+  --hpi-slate: #7e7e7e;
+  --hpi-charcoal: #2b2b2b;
+  --hpi-obsidian: #141414;
   position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2147483647; overflow: hidden;
-  background: #fff; opacity: 1; transform: none;
+  background: var(--hpi-alabaster); opacity: 1; transform: none;
   animation: hpi-in .6s ease both;
 }
 .hpi-stage { position: absolute; inset: 0; }
 .hpi-enter {
-  position: absolute; right: var(--hpi-m); bottom: var(--hpi-m); z-index: 2; width: var(--hpi-btn); height: var(--hpi-btn);
+  position: absolute; right: var(--hpi-m); bottom: var(--hpi-m); z-index: 4; width: var(--hpi-btn); height: var(--hpi-btn);
   display: grid; place-items: center; padding: 0; cursor: pointer; color: #fff; background: #000;
-  border: 3px solid #000; border-radius: 6px;
-  box-shadow: 0 5px 0 #d4d4d4, 0 0 0 1px #000;
+  border: 2px solid rgba(247, 247, 247, .88); border-radius: 10px;
+  box-shadow: 0 5px 0 #141414, 0 0 0 1px rgba(247, 247, 247, .22), 0 12px 26px rgba(0, 0, 0, .42);
+  transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
   animation: hpi-pulse 2.4s ease-in-out 1s infinite;
 }
 .hpi-enter svg { width: 68%; height: 68%; display: block; }
-.hpi-enter:hover { background: #181818; transform: translateY(2px); box-shadow: 0 3px 0 #d4d4d4, 0 0 0 1px #000; }
-.hpi-enter:active { transform: translateY(5px); box-shadow: 0 0 0 #d4d4d4, 0 0 0 1px #000; }
-.hpi-enter:focus-visible { outline: 3px solid #000; outline-offset: 4px; }
+.hpi-enter:hover { background: #181818; transform: translateY(2px); box-shadow: 0 3px 0 #141414, 0 0 0 1px rgba(247, 247, 247, .35), 0 8px 20px rgba(0, 0, 0, .38); }
+.hpi-enter:active { transform: translateY(5px); box-shadow: 0 0 0 #141414, 0 0 0 1px rgba(247, 247, 247, .42); }
+.hpi-enter:focus-visible { outline: 3px solid var(--hpi-alabaster); outline-offset: 4px; }
 .hpi.is-leaving { opacity: 0; transform: scale(1.04); pointer-events: none; transition: opacity .55s ease, transform .55s ease; }
 @keyframes hpi-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes hpi-pulse { 0%, 100% { box-shadow: 0 5px 0 #d4d4d4, 0 0 0 1px #000, 0 0 0 0 rgba(0, 0, 0, 0); } 50% { box-shadow: 0 5px 0 #d4d4d4, 0 0 0 1px #000, 0 0 0 7px rgba(0, 0, 0, .16); } }
+@keyframes hpi-pulse {
+  0%, 100% { box-shadow: 0 5px 0 #141414, 0 0 0 1px rgba(247, 247, 247, .22), 0 0 0 0 rgba(247, 247, 247, 0); }
+  50% { box-shadow: 0 5px 0 #141414, 0 0 0 1px rgba(247, 247, 247, .35), 0 0 0 7px rgba(247, 247, 247, .18); }
+}
 .hpi-logo {
-  position: absolute; left: var(--hpi-m); top: var(--hpi-m); z-index: 1;
+  position: absolute; left: var(--hpi-m); top: var(--hpi-m); z-index: 4;
   width: clamp(220px, 34vw, 640px); height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none;
   filter: brightness(0);
 }
 .hpi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .hpi, .hpi-enter { animation: none; } .hpi.is-leaving { transition: opacity .01s; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hpi, .hpi-enter, .hpi-tree { animation: none; }
+  .hpi.is-leaving { transition: opacity .01s; transform: none; }
+}
 
-/* The map keeps its world aspect ratio across the entire welcome stage. */
+/* Atmospheric Charcoal Black canvas + sweeping silk wave + fine editorial grain. */
 .hpi-stage {
   isolation: isolate;
-  background: radial-gradient(ellipse at 50% 58%, #fff 35%, #f7f7f7 100%);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 88% 74% at 24% 18%, var(--hpi-alabaster) 0%, rgba(247, 247, 247, .92) 48%, transparent 78%),
+    radial-gradient(ellipse 75% 65% at 88% 12%, #dedede 0%, rgba(200, 200, 200, .52) 46%, transparent 76%),
+    linear-gradient(154deg, var(--hpi-alabaster) 0%, #ededed 34%, #d6d6d6 58%, #909090 79%, var(--hpi-charcoal) 96%);
 }
+.hpi-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hpi-backdrop-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bilateral asymmetric black-leaf tree framing anchored flush to outer edges. */
+.hpi-trees {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hpi-tree {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+  filter: drop-shadow(0 8px 18px rgba(20, 20, 20, .08));
+}
+.hpi-tree--left {
+  left: -4px;
+  top: clamp(114px, 16svh, 198px);
+  width: clamp(220px, 25.5vw, 435px);
+  max-height: 62svh;
+  object-fit: contain;
+  object-position: left center;
+  transform-origin: 0% 34%;
+  animation: hpi-tree-sway-left 10.5s ease-in-out infinite;
+}
+.hpi-tree--right {
+  right: -4px;
+  top: clamp(86px, 11svh, 148px);
+  width: clamp(205px, 23vw, 390px);
+  max-height: 52svh;
+  object-fit: contain;
+  object-position: right center;
+  transform-origin: 100% 32%;
+  animation: hpi-tree-sway-right 12s ease-in-out infinite;
+}
+@keyframes hpi-tree-sway-left {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  50% { transform: rotate(0.75deg) translateY(2px); }
+}
+@keyframes hpi-tree-sway-right {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  50% { transform: rotate(-0.7deg) translateY(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hpi-tree { animation: none; }
+}
+
 .hpi-map-title {
   position: absolute;
   inset: max(104px, 15svh) 12px auto;
-  z-index: 1;
+  z-index: 2;
   margin: 0;
   text-align: center;
   font-family: Inter, system-ui, sans-serif;
@@ -45,13 +123,13 @@
   font-weight: 650;
   letter-spacing: -.065em;
   line-height: 1.05;
-  color: #111;
-  background: linear-gradient(#080808 28%, #767676);
+  color: var(--hpi-obsidian);
+  background: linear-gradient(180deg, #121212 24%, #575757 100%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
   pointer-events: none;
 }
-/* Nube de logos de IA en movimiento (como LogoCloudMarquee): fila infinita, bordes difuminados, pausa al pasar el ratón.
+/* Nube de logos de IA en movimiento (como LogoCloudMarquee): fila infinita en blanco alabastro sobre la onda Charcoal Black.
    Va abajo, a la altura del botón de entrar y sin pasar por debajo de él. */
 .hpi-logos {
   position: absolute;
@@ -59,7 +137,7 @@
   right: calc(var(--hpi-m) + var(--hpi-btn) + 16px);
   bottom: var(--hpi-m);
   height: var(--hpi-btn);
-  z-index: 2;
+  z-index: 3;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -84,15 +162,22 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #111;
+  color: var(--hpi-alabaster);
   font: 600 clamp(15px, 1.35vw, 20px)/1 Inter, system-ui, sans-serif;
   letter-spacing: -.02em;
   white-space: nowrap;
-  opacity: .82;
+  opacity: .9;
   transition: opacity .2s ease;
 }
 .hpi-logos-list li:hover { opacity: 1; }
-.hpi-logos-list img { width: clamp(22px, 2vw, 30px); height: clamp(22px, 2vw, 30px); display: block; user-select: none; -webkit-user-drag: none; }
+.hpi-logos-list img {
+  width: clamp(22px, 2vw, 30px);
+  height: clamp(22px, 2vw, 30px);
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: brightness(0) invert(1);
+}
 @keyframes hpi-logos { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 /* Se mueve siempre sola, también con «movimiento reducido» activado en el sistema (petición del dueño): sin barra de desplazamiento. */
 .hpi-logos { scrollbar-width: none; }
@@ -104,37 +189,51 @@
 .hpi-world {
   position: absolute;
   inset: 11% 0 2%;
+  z-index: 2;
   width: 100%;
   height: 87%;
   overflow: visible;
 }
-.hpi-world-dots { fill: none; stroke: #c8c8c8; stroke-width: .31; stroke-linecap: round; pointer-events: none; }
+.hpi-world-dots { fill: none; stroke: rgba(43, 43, 43, .34); stroke-width: .31; stroke-linecap: round; pointer-events: none; }
 .hpi-world-marker { outline: none; cursor: pointer; }
 .hpi-world-target { fill: transparent; }
-.hpi-world-pin { fill: #929292; pointer-events: none; }
-.hpi-world-marker.is-visited .hpi-world-pin { fill: #181818; }
-.hpi-world-ring { fill: #fff; stroke: #111; stroke-width: .24; opacity: 0; pointer-events: none; }
+.hpi-world-pin { fill: #6c6c6c; pointer-events: none; }
+.hpi-world-marker.is-visited .hpi-world-pin { fill: #1d1d1d; }
+.hpi-world-ring { fill: var(--hpi-alabaster); stroke: var(--hpi-obsidian); stroke-width: .24; opacity: 0; pointer-events: none; }
 .hpi-world-marker[aria-pressed="true"] .hpi-world-ring,
 .hpi-world-marker:focus-visible .hpi-world-ring,
 .hpi-world-marker:hover .hpi-world-ring { opacity: 1; }
-.hpi-world-marker[aria-pressed="true"] .hpi-world-pin { fill: #000; }
+.hpi-world-marker[aria-pressed="true"] .hpi-world-pin { fill: #0a0a0a; }
 .hpi-world-badge {
   position: absolute;
   display: flex;
   align-items: center;
   gap: 7px;
-  z-index: 2;
+  z-index: 3;
   padding: 6px 10px 6px 6px;
+  border: 1px solid rgba(247, 247, 247, .16);
   border-radius: 999px;
-  background: #171717;
-  color: #fff;
-  box-shadow: 0 2px 10px #0002;
+  background: #1a1a1a;
+  color: var(--hpi-alabaster);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .24);
   font: 600 clamp(11px, 1.1vw, 14px)/1 Inter, system-ui, sans-serif;
   white-space: nowrap;
   pointer-events: none;
 }
 .hpi-world-badge img { width: 21px; height: 21px; border-radius: 50%; object-fit: cover; }
 @media (max-width: 650px) {
+  /* En móvil la onda Charcoal Black sube suavemente para respaldar tanto la marquesina como el botón con alto contraste. */
+  .hpi-stage::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--hpi-m) + var(--hpi-btn) + 104px);
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(43, 43, 43, 0) 0%, rgba(43, 43, 43, .88) 26%, var(--hpi-charcoal) 48%, #1a1a1a 100%);
+  }
+  .hpi-tree--left { top: 29svh; width: clamp(104px, 31vw, 168px); max-height: 35svh; opacity: .85; }
+  .hpi-tree--right { top: 26svh; width: clamp(96px, 28vw, 152px); max-height: 31svh; opacity: .82; }
   .hpi-map-title { top: max(92px, 20svh); }
   .hpi-logos { left: 0; right: 0; bottom: calc(var(--hpi-m) + var(--hpi-btn) + 14px); height: 52px; }
   .hpi-world { inset-block: 24% 9%; height: 67%; }
@@ -142,6 +241,8 @@
   .hpi-world-pin { r: .95; }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .hpi-tree--left { top: 22svh; width: clamp(135px, 18vw, 220px); max-height: 52svh; opacity: .86; }
+  .hpi-tree--right { top: 14svh; width: clamp(120px, 16vw, 195px); max-height: 46svh; opacity: .82; }
   .hpi-map-title { top: 18svh; font-size: clamp(25px, 9svh, 45px); }
   .hpi-world { inset-block: 20% 0; height: 80%; }
 }
@@ -150,35 +251,38 @@
    ReleaseBadge de jalco-ui (ui.justinlevine.me, MIT): variante «outline» tamaño lg (h-9, px-4, gap-2.5, text-sm, rounded-md,
    borde + shadow-xs) y su disposición «card» (rounded-lg, p-4, gap-2.5) para el historial. */
 /* Fila de arriba a la derecha: el ticker de HSC y, a su derecha, la versión (cuyo historial se abre debajo de ella). */
-.hpi-topbar { position: absolute; top: var(--hpi-m); right: var(--hpi-m); z-index: 3; display: flex; align-items: flex-start; gap: 10px; }
+.hpi-topbar { position: absolute; top: var(--hpi-m); right: var(--hpi-m); z-index: 4; display: flex; align-items: flex-start; gap: 10px; }
 /* Ticker de Kibo UI (MIT): inline-flex items-center gap-1.5; icono size-7 rounded-full border bg-muted; símbolo font-medium; precio
    text-muted-foreground; alza text-green-600 con triángulo de 12 px. Con borde y altura de la insignia de versión, para que se lean juntos. */
-.hpi-ticker { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 4px; border: 1px solid #e4e4e7; border-radius: 999px;
-  background: #fff; color: #0a0a0a; font: 500 14px/1 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(9, 9, 11, .05); }
-.hpi-ticker-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; overflow: hidden; border: 1px solid #e4e4e7; border-radius: 50%; background: #f4f4f5; }
+.hpi-ticker { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 4px; border: 1px solid rgba(43, 43, 43, .14); border-radius: 999px;
+  background: rgba(247, 247, 247, .88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--hpi-obsidian);
+  font: 500 14px/1 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(43, 43, 43, .06); }
+.hpi-ticker-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; overflow: hidden; border: 1px solid rgba(43, 43, 43, .14); border-radius: 50%; background: #ededed; }
 .hpi-ticker-icon img { display: block; width: 100%; height: 100%; }
 .hpi-ticker-symbol { font-weight: 500; letter-spacing: .01em; }
-.hpi-ticker-price { color: #71717a; font-variant-numeric: tabular-nums; }
+.hpi-ticker-price { color: #5c5c63; font-variant-numeric: tabular-nums; }
 .hpi-ticker-change { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; }
 .hpi-ticker-change.is-up { color: #16a34a; }
 .hpi-ticker-change svg { width: 12px; height: 12px; flex: none; }
 .hpi-release { position: relative; display: grid; justify-items: end;
-  font: 500 14px/1.4 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0a0a0a; }
-.hpi-release-badge { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 6px;
-  background: #fff; color: #0a0a0a; font: inherit; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px rgba(9, 9, 11, .05);
+  font: 500 14px/1.4 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--hpi-obsidian); }
+.hpi-release-badge { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px; border: 1px solid rgba(43, 43, 43, .14); border-radius: 6px;
+  background: rgba(247, 247, 247, .88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--hpi-obsidian);
+  font: inherit; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 10px rgba(43, 43, 43, .06);
   transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
-.hpi-release-badge:hover, .hpi-release.is-open .hpi-release-badge { background: #f4f4f5; border-color: #d4d4d8; }
-.hpi-release-badge:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(10, 10, 10, .25); }
+.hpi-release-badge:hover, .hpi-release.is-open .hpi-release-badge { background: rgba(235, 235, 235, .95); border-color: rgba(43, 43, 43, .28); }
+.hpi-release-badge:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(43, 43, 43, .3); }
 .hpi-release-badge svg { width: 16px; height: 16px; flex: none; }
 .hpi-release-tag { font-variant-numeric: tabular-nums; letter-spacing: -.005em; }
-.hpi-release-divider { width: 1px; height: 14px; flex: none; background: currentColor; opacity: .2; }
-.hpi-release-date { font-size: .8em; opacity: .7; }
+.hpi-release-divider { width: 1px; height: 14px; flex: none; background: currentColor; opacity: .22; }
+.hpi-release-date { font-size: .8em; opacity: .72; }
 .hpi-release-pre, .hpi-release-stable { padding: 1px 4px; border-radius: 4px; font-size: 10px; font-weight: 600; line-height: 1.3; }
 .hpi-release-pre { background: rgba(245, 158, 11, .15); color: #d97706; }
 .hpi-release-stable { background: rgba(34, 197, 94, .14); color: #15803d; }
-.hpi-release-card { position: absolute; top: 100%; right: 0; display: grid; gap: 10px; width: min(340px, calc(100vw - 2 * var(--hpi-m))); margin-top: 8px; padding: 16px; border: 1px solid #e4e4e7;
-  border-radius: 8px; background: #fff; text-align: left; box-shadow: 0 1px 2px rgba(9, 9, 11, .05), 0 18px 40px -18px rgba(9, 9, 11, .28);
+.hpi-release-card { position: absolute; top: 100%; right: 0; display: grid; gap: 10px; width: min(340px, calc(100vw - 2 * var(--hpi-m))); margin-top: 8px; padding: 16px; border: 1px solid rgba(43, 43, 43, .16);
+  border-radius: 8px; background: rgba(247, 247, 247, .97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); text-align: left;
+  box-shadow: 0 2px 6px rgba(9, 9, 11, .06), 0 18px 40px -18px rgba(9, 9, 11, .32);
   animation: hpi-release-in .18s ease; }
 .hpi-release-card[hidden] { display: none; }
 .hpi-release-card-tag { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -187,15 +291,15 @@
 .hpi-release-name { margin: 0; color: #52525b; font-size: 12px; }
 .hpi-release-meta { display: flex; align-items: center; gap: 4px; margin: -4px 0 0; color: #71717a; font-size: 12px; font-variant-numeric: tabular-nums; }
 .hpi-release-meta svg { width: 12px; height: 12px; flex: none; opacity: .6; }
-.hpi-release-changes { display: grid; gap: 6px; margin: 0; padding: 10px 0 0; border-top: 1px solid #f4f4f5; list-style: none; font-size: 12.5px; font-weight: 400; color: #27272a; }
+.hpi-release-changes { display: grid; gap: 6px; margin: 0; padding: 10px 0 0; border-top: 1px solid rgba(43, 43, 43, .1); list-style: none; font-size: 12.5px; font-weight: 400; color: #27272a; }
 .hpi-release-changes li { position: relative; padding-left: 14px; }
-.hpi-release-changes li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: #0a0a0a; }
+.hpi-release-changes li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--hpi-obsidian); }
 .hpi-release-eyebrow { margin: 2px 0 0; color: #71717a; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .hpi-release-older { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12px; }
 .hpi-release-older li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; }
 .hpi-release-older-tag { font-weight: 600; font-variant-numeric: tabular-nums; }
 .hpi-release-older-title { overflow: hidden; color: #52525b; text-overflow: ellipsis; white-space: nowrap; }
-.hpi-release-older-date { color: #a1a1aa; font-size: 11px; white-space: nowrap; }
+.hpi-release-older-date { color: #7e7e7e; font-size: 11px; white-space: nowrap; }
 @keyframes hpi-release-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (max-width: 650px) {
   /* En móvil el logo ocupa el ancho de arriba: la fila va justo debajo de él. */

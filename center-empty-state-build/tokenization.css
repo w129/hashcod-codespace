@@ -1,6 +1,9 @@
 /* DiffTable and RecordsTable visual language from the supplied Beautiful UI examples. */
 .htk-backdrop, .htk-shell, .htk-shell * { box-sizing: border-box; }
 .htk-backdrop { position: fixed; inset: 0; z-index: 2147483640; display: grid; place-items: center; padding: 20px; background: #f5f5f5b8; backdrop-filter: blur(10px); }
+/* The dimmed page must not eat clicks on the tool row. The dialog panel stays clickable. Tokenization opts back into a real modal. */
+.htk-backdrop:not([data-htk-modal]) { pointer-events: none; }
+.htk-backdrop:not([data-htk-modal]) > * { pointer-events: auto; }
 .htk-shell { --htk-line: #ededed; --htk-muted: #6e6e6e; width: min(640px, 100%); max-height: calc(100dvh - 40px); overflow: hidden; display: flex; flex-direction: column; border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; box-shadow: 0 16px 48px #00000014, 0 1px 3px #00000008; color: #202020; text-align: left; font: 400 13px/1.5 Inter, system-ui, sans-serif; }
 .htk-shell--wide { width: min(1080px, 100%); }
 .htk-header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; border-bottom: 1px solid var(--htk-line); }

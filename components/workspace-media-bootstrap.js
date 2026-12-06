@@ -2,8 +2,8 @@
 'use strict';
 var VERSION='20261004-workspace-media1';
 var scripts=[
-  {src:'/components/product-image-cloud-sync.js?v=20261113-workspace-media1',attr:'hashcodProductImageCloud'},
-  {src:'/components/workspace-image-vault-sync.js?v=20261113-workspace-media1',attr:'hashcodImageVaultWorkspace'}
+  {src:'/components/product-image-cloud-sync.js?v=20261206-session-wait1',attr:'hashcodProductImageCloud'},
+  {src:'/components/workspace-image-vault-sync.js?v=20261206-session-wait1',attr:'hashcodImageVaultWorkspace'}
 ];
 function load(item){
   var selector='script[data-'+item.attr.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase();})+']';

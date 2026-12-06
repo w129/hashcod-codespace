@@ -193,5 +193,5 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
 </span></footer></>}
     </motion.section>;
   if (admin) return shell;
-  return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget && !busy) onClose(); }}>{shell}</div>, document.body);
+  return createPortal(<div className="htk-backdrop" data-htk-modal="1" onMouseDown={event => { if (event.target === event.currentTarget && !busy) onClose(); }}>{shell}</div>, document.body);
 }

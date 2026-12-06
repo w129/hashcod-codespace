@@ -1511,6 +1511,17 @@ const FILE_VAULT_META_STORE = "files";
 const FILE_VAULT_BLOB_STORE = "blobs";
 const FILE_VAULT_SHARED = typeof document !== "undefined" && document.body?.dataset?.hashcodSharedWorkspace === "1";
 const FILE_VAULT_ENDPOINT = FILE_VAULT_SHARED ? "/api/hashcod-shared-files" : "/api/hashcod-file-vault";
+function hashcodPeriodReady() {
+  try {
+    if (window.__hashcodPeriodActive === true) return true;
+    const body = document.body;
+    if (!body?.dataset) return false;
+    if (body.dataset.hashcodPeriodExpired === "1" || body.dataset.hashcodPeriodRequired === "1") return false;
+    return Boolean(body.dataset.hashcodPeriodExpiresAt);
+  } catch {
+    return false;
+  }
+}
 
 function fileVaultOpenDb() {
   return new Promise((resolve, reject) => {
@@ -1697,7 +1708,11 @@ async function fileVaultCloudList() {
       "X-Requested-With": "XMLHttpRequest",
     },
   });
-  if (!response.ok) throw new Error("Cloud index unavailable.");
+  if (!response.ok) {
+    const error = new Error("Cloud index unavailable.");
+    error.status = response.status;
+    throw error;
+  }
   const payload = await response.json();
   return Array.isArray(payload.files) ? payload.files : [];
   } finally { window.clearTimeout(timer); }
@@ -1783,6 +1798,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [preview, setPreview] = useState(null);
   const [previewBusy, setPreviewBusy] = useState(false);
   const refreshSequence = useRef(0);
+  const cloudDenied = useRef(false);
+  const openToolRef = useRef(() => {});
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [activeTransfers, setActiveTransfers] = useState([]);
@@ -1872,27 +1889,27 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
 
   // The Toolbook slot 1-1 asks to open the Cuaderno de IA, which works on the files listed here.
   useEffect(() => {
-    const openNotebook = () => setNotebookOpen(true);
-    const openDiagrams = () => setDiagramsOpen(true);
-    const openAnatomy = () => setAnatomyOpen(true);
-    const openDesign = () => setOpenDesignOpen(true);
-    const openBackend = () => setBackendOpen(true);
-    const openDrawdb = () => setDrawdbOpen(true);
-    const openPack = () => setPackOpen(true);
-    const openPi = () => setPiOpen(true);
-    const openBash = () => setBashOpen(true);
-    const openBuilder = () => setBuilderOpen(true);
-    const openOcr = () => setOcrOpen(true);
-    const openWc = () => setWcOpen(true);
-    const openOpencode = () => setOpencodeOpen(true);
-    const openFactory = () => setHinFactoryOpen(true);
-    const openMarkdown = () => setMarkdownOpen(true);
+    const openNotebook = () => openToolRef.current("notebook");
+    const openDiagrams = () => openToolRef.current("diagrams");
+    const openAnatomy = () => openToolRef.current("anatomy");
+    const openDesign = () => openToolRef.current("openDesign");
+    const openBackend = () => openToolRef.current("backend");
+    const openDrawdb = () => openToolRef.current("drawdb");
+    const openPack = () => openToolRef.current("pack");
+    const openPi = () => openToolRef.current("pi");
+    const openBash = () => openToolRef.current("bash");
+    const openBuilder = () => openToolRef.current("builder");
+    const openOcr = () => openToolRef.current("ocr");
+    const openWc = () => openToolRef.current("wc");
+    const openOpencode = () => openToolRef.current("opencode");
+    const openFactory = () => openToolRef.current("hin");
+    const openMarkdown = () => openToolRef.current("markdown");
     window.addEventListener("hashcod:factory-open", openFactory);
     window.addEventListener("hashcod:markdown-open", openMarkdown);
-    const openTwindesk = () => setTwindeskOpen(true);
-    const openAppInstaller = () => setAppInstallerOpen(true);
-    const openDesignSystem = () => setDesignSystemOpen(true);
-    const openOpenFilm = () => setOpenFilmOpen(true);
+    const openTwindesk = () => openToolRef.current("twindesk");
+    const openAppInstaller = () => openToolRef.current("appInstaller");
+    const openDesignSystem = () => openToolRef.current("designSystem");
+    const openOpenFilm = () => openToolRef.current("openFilm");
     window.addEventListener("hashcod:notebook-open", openNotebook);
     window.addEventListener("hashcod:diagrams-open", openDiagrams);
     window.addEventListener("hashcod:anatomy-open", openAnatomy);
@@ -1922,21 +1939,25 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         if(!(detail.file instanceof File)||! /\.(md|markdown)$/i.test(detail.file.name)){detail.reason='Selecciona un documento Markdown válido.';return;}
         if(sendOpenRef.current){detail.reason='Cierra primero la ventana de envío abierta.';return;}
         const next={code:'',markdownOnly:true,file:detail.file};
+        openToolRef.current("send");
         sendOpenRef.current=next;setSendOpen(next);detail.accepted=true;
         recordToolUse('5-2');
         return;
       }
       if(sendOpenRef.current)return;
-      const next={code:typeof detail?.code==='string'?detail.code:''};sendOpenRef.current=next;setSendOpen(next);
+      const next={code:typeof detail?.code==='string'?detail.code:''};
+      openToolRef.current("send");
+      sendOpenRef.current=next;setSendOpen(next);
     };
     const fromHash = () => {
       const match = new RegExp(`^#${SEND_LINK_PARAM}=([A-Za-z0-9-]{6,7})$`).exec(window.location.hash);
       if (!match) return;
+      openToolRef.current("send");
       setSendOpen({ code: match[1] });
       history.replaceState(null, "", window.location.pathname + window.location.search);
     };
     window.addEventListener("hashcod:send-open", openSend);
-    const openNodes = () => setNodesOpen(true);
+    const openNodes = () => openToolRef.current("nodes");
     window.addEventListener("hashcod:nodes-open", openNodes);
     window.addEventListener("hashchange", fromHash);
     fromHash();
@@ -1954,10 +1975,13 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       localRows = null;
     }
     if (sequence === refreshSequence.current && localRows) setFiles(current => fileVaultMerge(localRows, current.filter(file => file.cloud)));
-    try {
-      cloudRows = await fileVaultCloudList();
-    } catch {
-      cloudRows = null;
+    if (hashcodPeriodReady() && !cloudDenied.current) {
+      try {
+        cloudRows = await fileVaultCloudList();
+      } catch (error) {
+        cloudRows = null;
+        if (error && error.status === 403) cloudDenied.current = true;
+      }
     }
     if (sequence === refreshSequence.current) {
       setFiles(current => fileVaultMerge(localRows ?? current.filter(file => file.local), cloudRows ?? current.filter(file => file.cloud)));
@@ -1968,6 +1992,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   useEffect(() => {
     void refresh();
     const onSaved = (event) => {
+      cloudDenied.current = false;
       setNotice(event.detail?.file?.cloud === false
         ? "Saved with code protection on this device. Cloud sync is unavailable."
         : "File stored in cloud.");
@@ -1976,7 +2001,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     window.addEventListener("hashcod:file-vault-saved", onSaved);
     window.addEventListener("focus", refresh);
     window.addEventListener("hashcod:cloud-state-restored", refresh);
-    window.addEventListener("hashcod:platform-period-granted", refresh);
+    const onPeriod = () => { cloudDenied.current = false; void refresh(); };
+    window.addEventListener("hashcod:platform-period-granted", onPeriod);
     const onTransfer = (event) => {
       const { id, pending } = event.detail || {};
       if (!id) return;
@@ -1997,7 +2023,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       window.removeEventListener("hashcod:file-vault-saved", onSaved);
       window.removeEventListener("focus", refresh);
       window.removeEventListener("hashcod:cloud-state-restored", refresh);
-      window.removeEventListener("hashcod:platform-period-granted", refresh);
+      window.removeEventListener("hashcod:platform-period-granted", onPeriod);
       window.removeEventListener("hashcod:file-vault-transfer", onTransfer);
     };
   }, []);
@@ -2308,12 +2334,53 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       )
     : null;
 
+  function openTool(which) {
+    setOpen(which === "files");
+    setPdfToolOpen(which === "pdf");
+    setHinFactoryOpen(which === "hin");
+    setAnalysisLibraryOpen(which === "analysis");
+    setInboxOpen(which === "inbox");
+    setJupyterOpen(which === "jupyter");
+    setManualOpen(which === "manual");
+    setFormsOpen(which === "forms");
+    setSealOpen(which === "seal");
+    setCloudroomOpen(which === "cloudroom");
+    setUbuntuOpen(which === "ubuntu");
+    setMailflareOpen(which === "mailflare");
+    setSherlockOpen(which === "sherlock");
+    setCloudServicesOpen(which === "cloudServices");
+    setNotebookOpen(which === "notebook");
+    setDiagramsOpen(which === "diagrams");
+    setAnatomyOpen(which === "anatomy");
+    setOpenDesignOpen(which === "openDesign");
+    setOpencodeOpen(which === "opencode");
+    setTwindeskOpen(which === "twindesk");
+    setAppInstallerOpen(which === "appInstaller");
+    setDesignSystemOpen(which === "designSystem");
+    setOpenFilmOpen(which === "openFilm");
+    setNodesOpen(which === "nodes");
+    setBackendOpen(which === "backend");
+    setDrawdbOpen(which === "drawdb");
+    setPackOpen(which === "pack");
+    setPiOpen(which === "pi");
+    setBashOpen(which === "bash");
+    setBuilderOpen(which === "builder");
+    setOcrOpen(which === "ocr");
+    setWcOpen(which === "wc");
+    setMarkdownOpen(which === "markdown");
+    setPdfcraftOpen(which === "pdfcraft");
+    setCraftPagerOpen(which === "craft");
+    if (which !== "send") { sendOpenRef.current = null; setSendOpen(null); }
+    if (which === "craft") warmWordcraft();
+  }
+  openToolRef.current = openTool;
+
   return (
     <>
       {FILE_VAULT_SHARED && <StorageQuota active={open} />}
       <div className="hashcod-empty-state-actions-row hashcod-paged-actions-row">
       {actions}
-      <ToolIconPager onOpenPdfcraft={() => setPdfcraftOpen(true)} pdfcraftOpen={pdfcraftOpen} onOpenCraft={() => { warmWordcraft(); setCraftPagerOpen(true); }} craftOpen={craftPagerOpen} />
+      <ToolIconPager onOpenPdfcraft={() => openTool("pdfcraft")} pdfcraftOpen={pdfcraftOpen} onOpenCraft={() => openTool("craft")} craftOpen={craftPagerOpen} />
       <div className="hashcod-paged-actions-row__tools">
       <button
         id="d5FileVaultTrigger"
@@ -2323,7 +2390,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={open ? "true" : "false"}
         title="File storage"
-        onClick={() => { setOpen(true); void refresh(); }}
+        onClick={() => { openTool("files"); void refresh(); }}
       >
         <FileVaultStoreIcon />
       </button>
@@ -2335,7 +2402,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={pdfToolOpen ? "true" : "false"}
         title="Analizar PDF"
-        onClick={() => setPdfToolOpen(true)}
+        onClick={() => openTool("pdf")}
       >
         <PdfExtractIcon />
       </button>
@@ -2347,7 +2414,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={hinFactoryOpen ? "true" : "false"}
         title="Fábrica de mini redes neuronales (HIN)"
-        onClick={() => setHinFactoryOpen(true)}
+        onClick={() => openTool("hin")}
       >
         <HinFactoryIcon />
       </button>
@@ -2359,7 +2426,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={analysisLibraryOpen ? "true" : "false"}
         title="Biblioteca de análisis"
-        onClick={() => setAnalysisLibraryOpen(true)}
+        onClick={() => openTool("analysis")}
       >
         <AnalysisIcon />
       </button>
@@ -2386,7 +2453,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={inboxOpen ? "true" : "false"}
         title={inboxUnread ? `Buzón · ${inboxUnread} sin leer` : "Buzón: lo que te envían desde OpencriptG"}
-        onClick={() => setInboxOpen(true)}
+        onClick={() => openTool("inbox")}
       >
         <InboxIcon />
         {inboxUnread > 0 && <span className="hashcod-seal-dot" aria-hidden="true" />}
@@ -2399,7 +2466,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={jupyterOpen ? "true" : "false"}
         title="Jupyter MFA: cuadernos de Python en tu navegador · RaaS, precio por entrada (se cobra en el servidor al entrar)"
-        onClick={() => setJupyterOpen(true)}
+        onClick={() => openTool("jupyter")}
       >
         <JupyterIcon size={24} />
       </button>}
@@ -2411,7 +2478,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={manualOpen ? "true" : "false"}
         title="Manual y tour de la plataforma"
-        onClick={() => setManualOpen(true)}
+        onClick={() => openTool("manual")}
       >
         <ManualIcon />
       </button>
@@ -2423,7 +2490,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={formsOpen ? "true" : "false"}
         title="Formularios PSOT"
-        onClick={() => setFormsOpen(true)}
+        onClick={() => openTool("forms")}
       >
         <FormsIcon />
       </button>
@@ -2435,7 +2502,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={sealOpen ? "true" : "false"}
         title={sealUnseen ? `Constancias de activos · ${sealUnseen === 1 ? '1 novedad' : `${sealUnseen} novedades`} en tus solicitudes` : "Constancias de activos"}
-        onClick={() => setSealOpen(true)}
+        onClick={() => openTool("seal")}
         data-unseen={sealUnseen || undefined}
       >
         <SealIcon />
@@ -2449,7 +2516,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={cloudroomOpen ? "true" : "false"}
         title="Cloudroom: varios agentes de IA en la misma sala"
-        onClick={() => setCloudroomOpen(true)}
+        onClick={() => openTool("cloudroom")}
       >
         <CloudroomIcon />
       </button>
@@ -2461,7 +2528,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={ubuntuOpen ? "true" : "false"}
         title="Ubuntu Server 24.04 LTS real en tu equipo (Multipass)"
-        onClick={() => setUbuntuOpen(true)}
+        onClick={() => openTool("ubuntu")}
       >
         <UbuntuIcon />
       </button>
@@ -2473,7 +2540,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={mailflareOpen ? "true" : "false"}
         title="Correo @hashcodcodespace.dev (Mailflare)"
-        onClick={() => setMailflareOpen(true)}
+        onClick={() => openTool("mailflare")}
       >
         <MailflareIcon />
       </button>
@@ -2485,11 +2552,11 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         aria-haspopup="dialog"
         aria-expanded={sherlockOpen ? "true" : "false"}
         title="Sherlock: ¿en qué redes existe este nombre de usuario?"
-        onClick={() => setSherlockOpen(true)}
+        onClick={() => openTool("sherlock")}
       >
         <SherlockIcon />
       </button>
-      <button id="d5CloudServicesTrigger" data-raas="m-cloud-services" className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger" type="button" aria-label="Hashcod Cloud Services" aria-haspopup="dialog" aria-expanded={cloudServicesOpen ? "true" : "false"} title="Hashcod Cloud Services: AWS, Azure y Google Cloud" onClick={() => setCloudServicesOpen(true)}><CloudServicesIcon /></button>
+      <button id="d5CloudServicesTrigger" data-raas="m-cloud-services" className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger" type="button" aria-label="Hashcod Cloud Services" aria-haspopup="dialog" aria-expanded={cloudServicesOpen ? "true" : "false"} title="Hashcod Cloud Services: AWS, Azure y Google Cloud" onClick={() => openTool("cloudServices")}><CloudServicesIcon /></button>
       </div>
       <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
       {notice && !open && <p className="hfv-explorer-notice" role="status">{notice}</p>}

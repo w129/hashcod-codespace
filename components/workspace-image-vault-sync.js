@@ -9,6 +9,21 @@ var STORE_NAME='images';
 var running=false;
 var timer=0;
 
+function hashcodPeriodReady(){
+  try{
+    if(window.__hashcodPeriodActive===true)return true;
+    var body=document.body;
+    if(!body||!body.dataset)return false;
+    if(body.dataset.hashcodPeriodExpired==='1'||body.dataset.hashcodPeriodRequired==='1')return false;
+    return !!body.dataset.hashcodPeriodExpiresAt;
+  }catch(e){return false;}
+}
+function hashcodWhenPeriodReady(run){
+  if(hashcodPeriodReady()){run();return;}
+  var once=function(){window.removeEventListener('hashcod:platform-period-granted',once);run();};
+  window.addEventListener('hashcod:platform-period-granted',once);
+}
+
 function openDb(){
   return new Promise(function(resolve,reject){
     if(!window.indexedDB)return reject(new Error('indexeddb_unavailable'));
@@ -46,7 +61,7 @@ async function put(record){
 async function listRemote(){
   var response=await fetch(ENDPOINT+'?action=list',{method:'GET',credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
   var data={};try{data=await response.json();}catch(_){}
-  if(!response.ok||!data.ok)throw new Error(data.error||('image_vault_list_'+response.status));
+  if(!response.ok||!data.ok){var listError=new Error(data.error||('image_vault_list_'+response.status));listError.status=response.status;throw listError;}
   return Array.isArray(data.images)?data.images:[];
 }
 async function getRemote(row){
@@ -82,7 +97,7 @@ function notify(detail){
   try{window.dispatchEvent(new CustomEvent('hashcod:local-save'));}catch(_){}
 }
 async function sync(){
-  if(running||!navigator.onLine)return;
+  if(!hashcodPeriodReady()||running||!navigator.onLine)return;
   running=true;
   try{
     var local=await getAll();
@@ -110,8 +125,9 @@ async function sync(){
       }
     }
     if(uploaded||downloaded)notify({uploaded:uploaded,downloaded:downloaded});
-  }catch(_){
-    // Local IndexedDB remains the offline copy; future passes retry cloud sync.
+  }catch(error){
+    // Local IndexedDB remains the offline copy. A 403 is the period or Premium+ gate: stop polling it.
+    if(error&&error.status===403){clearInterval(timer);timer=0;}
   }finally{running=false;}
 }
 function start(){
@@ -124,7 +140,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 
 window.HashcodImageVaultWorkspace=Object.freeze({version:VERSION,syncNow:sync});
 window.addEventListener('online',sync);
-window.addEventListener('hashcod:code-access-granted',start);
+window.addEventListener('hashcod:code-access-granted',function(){hashcodWhenPeriodReady(start);});
 window.addEventListener('hashcod:local-save',function(){setTimeout(sync,500);});
-if(document.body&&document.body.dataset.hashcodCodeAccessAuthorized==='1')start();
+if(document.body&&document.body.dataset.hashcodCodeAccessAuthorized==='1')hashcodWhenPeriodReady(start);
 })();

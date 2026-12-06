@@ -45,7 +45,14 @@ export default function PlatformPeriod() {
         window.dispatchEvent(new CustomEvent('hashcod:subscription', { detail: subscription }));
         if (data.state === 'active') {
           delete document.body.dataset.hashcodPeriodRequired;
-          if (body) window.dispatchEvent(new CustomEvent('hashcod:platform-period-granted'));
+          document.body.dataset.hashcodPeriodActive = '1';
+          window.__hashcodPeriodActive = true;
+          // Once, including a GET that finds an existing period. Background polls wait for this
+          // instead of calling the server before the session cookie exists.
+          if (!window.__hashcodPeriodGrantedNotified) {
+            window.__hashcodPeriodGrantedNotified = true;
+            window.dispatchEvent(new CustomEvent('hashcod:platform-period-granted'));
+          }
         }
       }
       return data;

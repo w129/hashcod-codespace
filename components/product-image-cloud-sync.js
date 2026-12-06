@@ -11,6 +11,21 @@ var RESTORE_SESSION_KEY='hashcod:product-image:restored-hash';
 var running=false;
 var timer=0;
 
+function hashcodPeriodReady(){
+  try{
+    if(window.__hashcodPeriodActive===true)return true;
+    var body=document.body;
+    if(!body||!body.dataset)return false;
+    if(body.dataset.hashcodPeriodExpired==='1'||body.dataset.hashcodPeriodRequired==='1')return false;
+    return !!body.dataset.hashcodPeriodExpiresAt;
+  }catch(e){return false;}
+}
+function hashcodWhenPeriodReady(run){
+  if(hashcodPeriodReady()){run();return;}
+  var once=function(){window.removeEventListener('hashcod:platform-period-granted',once);run();};
+  window.addEventListener('hashcod:platform-period-granted',once);
+}
+
 function openDb(){
   return new Promise(function(resolve,reject){
     if(!('indexedDB' in window))return reject(new Error('indexeddb_unavailable'));
@@ -65,9 +80,17 @@ async function hashBlob(blob){
 function marker(){try{return localStorage.getItem(HASH_KEY)||'';}catch(_){return '';}}
 function setMarker(value){try{localStorage.setItem(HASH_KEY,String(value||''));}catch(_){} }
 async function remoteGet(){
-  var response=await fetch(ENDPOINT,{method:'GET',credentials:'same-origin',cache:'no-store',headers:{Accept:'image/*'}});
+  var response=await fetch(ENDPOINT,{method:'GET',credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json, image/*'}});
   if(response.status===404)return {exists:false};
-  if(!response.ok)throw new Error('product_image_http_'+response.status);
+  var contentType=String(response.headers.get('content-type')||'');
+  if(contentType.indexOf('application/json')!==-1){
+    var payload={};try{payload=await response.json();}catch(_){}
+    if(response.ok&&payload&&payload.exists===false)return {exists:false};
+    var jsonError=new Error(payload&&payload.error?payload.error:('product_image_http_'+response.status));
+    jsonError.status=response.status;
+    throw jsonError;
+  }
+  if(!response.ok){var httpError=new Error('product_image_http_'+response.status);httpError.status=response.status;throw httpError;}
   var blob=await response.blob();
   var hash=String(response.headers.get('X-Content-SHA256')||'');
   if(!/^[a-f0-9]{64}$/i.test(hash))hash=await hashBlob(blob);
@@ -104,7 +127,7 @@ function reloadOnceForRemote(hash){
   }catch(_){}
 }
 async function sync(){
-  if(running||!navigator.onLine)return;
+  if(!hashcodPeriodReady()||running||!navigator.onLine)return;
   running=true;
   try{
     var local=await getLocal();
@@ -152,8 +175,10 @@ async function sync(){
         setMarker('__deleted__');
       }
     }
-  }catch(_){
-    // Offline/cloud errors never delete local media. The next pass retries.
+  }catch(error){
+    // Offline/cloud errors never delete local media. A 403 is the period or Premium+ gate: stop the loop
+    // instead of logging the same denial every 30s. The period-granted event starts it again.
+    if(error&&error.status===403){clearInterval(timer);timer=0;}
   }finally{running=false;}
 }
 function start(){
@@ -166,6 +191,6 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 
 window.HashcodProductImageCloud=Object.freeze({version:VERSION,syncNow:sync});
 window.addEventListener('online',sync);
-window.addEventListener('hashcod:code-access-granted',start);
-if(document.body&&document.body.dataset.hashcodCodeAccessAuthorized==='1')start();
+window.addEventListener('hashcod:code-access-granted',function(){hashcodWhenPeriodReady(start);});
+if(document.body&&document.body.dataset.hashcodCodeAccessAuthorized==='1')hashcodWhenPeriodReady(start);
 })();

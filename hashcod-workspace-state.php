@@ -7,6 +7,7 @@ require_once __DIR__ . '/supabase.php';
 require_once __DIR__ . '/user-state-store.php';
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/hashcod-workspace-access.php';
+securityBootstrap('api');
 
 const HCWS_APP_ID = 'hashcod-universal-workspace';
 const HCWS_MAX_BODY_BYTES = 2097152;

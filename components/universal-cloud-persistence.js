@@ -3,7 +3,7 @@
 
 var VERSION='20261006-shared-workspace1';
 var ENDPOINT=(document.body&&document.body.dataset.hashcodSharedWorkspace==='1')?'/api/hashcod-shared-state':'/hashcod-workspace-state.php';
-var PRODUCT_IMAGE_SYNC='/components/product-image-cloud-sync.js?v=20261113-workspace-media1';
+var PRODUCT_IMAGE_SYNC='/components/product-image-cloud-sync.js?v=20261206-session-wait1';
 var META_KEY='__hashcod_cloud_meta_v1';
 var APPLIED_REVISION_KEY='hashcod:workspace:applied-revision';
 var MAX_VALUE_BYTES=524288;
@@ -20,6 +20,22 @@ var state={
   pullTimer:0,
   lastError:''
 };
+var periodDenied=false;
+
+function hashcodPeriodReady(){
+  try{
+    if(window.__hashcodPeriodActive===true)return true;
+    var body=document.body;
+    if(!body||!body.dataset)return false;
+    if(body.dataset.hashcodPeriodExpired==='1'||body.dataset.hashcodPeriodRequired==='1')return false;
+    return !!body.dataset.hashcodPeriodExpiresAt;
+  }catch(e){return false;}
+}
+function hashcodWhenPeriodReady(run){
+  if(hashcodPeriodReady()){run();return;}
+  var once=function(){window.removeEventListener('hashcod:platform-period-granted',once);run();};
+  window.addEventListener('hashcod:platform-period-granted',once);
+}
 
 function sensitiveKey(key){
   var k=String(key||'').toLowerCase();
@@ -189,7 +205,7 @@ function applyRemote(entries,revision,allowReload){
   return changed;
 }
 async function pull(options){
-  if(state.syncing)return null;
+  if(!hashcodPeriodReady()||periodDenied||state.syncing)return null;
   state.syncing=true;
   try{
     var data=await request('GET');
@@ -197,6 +213,7 @@ async function pull(options){
     state.lastError='';
     return data;
   }catch(error){
+    if(error&&error.status===403)periodDenied=true;
     state.lastError=String(error&&error.message||error||'pull_failed');
     return null;
   }finally{state.syncing=false;}
@@ -268,11 +285,12 @@ window.HashcodUniversalPersistence=Object.freeze({
   getState:function(){return {ready:state.ready,syncing:state.syncing,dirty:state.dirty,revision:state.revision,lastError:state.lastError};}
 });
 
-window.addEventListener('hashcod:code-access-granted',start);
-window.addEventListener('online',function(){syncNow();});
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')schedulePush(100);else pull({allowReload:false});});
-window.addEventListener('pagehide',function(){markLocalChanges();});
+window.addEventListener('hashcod:code-access-granted',function(){hashcodWhenPeriodReady(start);});
+window.addEventListener('hashcod:platform-period-granted',function(){periodDenied=false;});
+window.addEventListener('online',function(){if(hashcodPeriodReady()&&!periodDenied)syncNow();});
+document.addEventListener('visibilitychange',function(){if(!hashcodPeriodReady()||periodDenied)return;if(document.visibilityState==='hidden')schedulePush(100);else pull({allowReload:false});});
+window.addEventListener('pagehide',function(){if(hashcodPeriodReady()&&!periodDenied)markLocalChanges();});
 
-if(document.body&&document.body.dataset.hashcodCodeAccessAuthorized==='1')start();
+if(document.body&&document.body.dataset.hashcodCodeAccessAuthorized==='1')hashcodWhenPeriodReady(start);
 })();
 

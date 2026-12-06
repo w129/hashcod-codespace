@@ -6,6 +6,7 @@ platformPeriodGuard(true, false);   // autosave: not stopped by a peak pause (pl
 require_once __DIR__ . '/supabase.php';
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/hashcod-workspace-access.php';
+securityBootstrap('api');
 
 const HCWIV_MAX_BYTES = 15728640;
 const HCWIV_META_VAULT = 'hashcod-image-vault';

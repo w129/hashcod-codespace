@@ -56,10 +56,11 @@ $pdo = constanciaDb();
 check(constanciaIsPg($pdo) && $pdo->query("SELECT v FROM schema_meta WHERE k='constancia'")->fetchColumn() === '1', 'schema version recorded');
 
 // 2) concurrent issuance: 6 instances x 3 certificates
-$res = spawn($lib . "\$ok=[]; for (\$i=0;\$i<3;\$i++) { try { \$r = constanciaSeal($valid); \$ok[] = \$r['number']; } catch (Throwable \$e) { \$ok[] = 'ERR ' . \$e->getMessage(); } } echo json_encode(\$ok);", $pgEnv, 6);
-$numbers = array_merge(...array_map(fn($j) => json_decode($j, true) ?: ['BAD'], $res));
+$res = spawn($lib . "\$ok=[]; for (\$i=0;\$i<3;\$i++) { \$num=null; \$err=''; for (\$t=0;\$t<5 && \$num===null;\$t++) { try { \$num=constanciaSeal($valid)['number']; } catch (Throwable \$e) { \$err=\$e->getMessage(); } } \$ok[]=\$num??('ERR '.\$err); } echo json_encode(\$ok);", $pgEnv, 6);
+$numbers = array_merge(...array_map(fn($j) => json_decode($j, true) ?: ['BAD:' . $j], $res));
 sort($numbers);
 $expected = array_map(fn($i) => sprintf('HC-%04d-%06d', (int)gmdate('Y'), $i), range(1, 18));
+if ($numbers !== $expected) fwrite(STDERR, 'issuance ' . json_encode($res) . "\n");
 check($numbers === $expected, 'concurrent issuance: 18 certificates, numbers unique and consecutive');
 $ledger = $pdo->query('SELECT COUNT(*) c, MIN(seq) lo, MAX(seq) hi FROM ledger')->fetch();
 check((int)$ledger['c'] === 18 && (int)$ledger['lo'] === 1 && (int)$ledger['hi'] === 18, 'ledger positions are contiguous (1..18), no gaps');

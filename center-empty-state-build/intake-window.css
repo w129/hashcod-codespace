@@ -3,7 +3,7 @@
    logotipo, «OpencriptG» = 0,582). Zona de archivos, lista y recibo adaptados de Watermelon UI (MIT) y Beautiful UI. */
 .hin-backdrop, .hin, .hin * { box-sizing: border-box; }
 .hin-backdrop {
-  --i-bg: #fff; --i-ink: #141413; --i-soft: #f7f7f5; --i-line: #e5e4e0; --i-line-2: #cecdc7; --i-mute: #565550; --i-faint: #706f69;
+  --i-bg: #fff; --i-ink: #141413; --i-soft: #f7f7f5; --i-line: #e5e4e0; --i-line-2: #cecdc7; --i-mute: #504f4a; --i-faint: #686761;
   --i-accent: #141413; --i-ok: #166534; --i-ok-bg: #ecfdf3; --i-bad: #b42318; --i-bad-bg: #fef3f2; --i-focus: #45443e; --i-shadow: 0 24px 64px #0f172a2e, 0 2px 6px #0f172a14;
   --hb: 34px;
   color-scheme: light;

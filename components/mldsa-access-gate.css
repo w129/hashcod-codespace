@@ -396,6 +396,7 @@
 .documents-window{
   position:relative;
   width:min(980px,calc(100vw - 48px));
+  height:min(720px,calc(100dvh - 48px));
   max-height:min(720px,calc(100dvh - 48px));
   display:flex;
   flex-direction:column;
@@ -575,170 +576,88 @@
 }
 .documents-sheet{
   min-height:0;
-  overflow:auto;
-  padding:20px;
+  overflow:hidden;
+  padding:16px;
   background:#fafafa;
+  display:flex;
+  flex-direction:column;
 }
-.official-document{
-  width:min(100%,680px);
-  margin:0 auto;
-  padding:0;
+.document-viewer{
+  min-height:0;
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
 }
-.official-document-head{
-  display:grid;
-  grid-template-columns:44px minmax(0,1fr) auto;
-  grid-template-rows:auto auto;
-  column-gap:12px;
-  row-gap:3px;
+.document-viewer-bar{
+  display:flex;
   align-items:center;
-  border:1px solid #e5e5e5;
-  border-radius:18px;
-  background:#fff;
-  padding:18px;
-  box-shadow:0 1px 2px rgba(0,0,0,.03);
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
 }
-.official-document-seal{
-  grid-column:1;
-  grid-row:1 / span 2;
-  width:44px;
-  height:44px;
-  display:grid;
-  place-items:center;
-  border:0;
-  border-radius:13px;
-  background:#171717;
-  color:#fff;
-  font:750 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
-  letter-spacing:-.02em;
-}
-.official-document-head h3{
-  grid-column:2;
-  grid-row:1;
+.document-viewer-title{
+  min-width:0;
   margin:0;
+}
+.document-viewer-title strong{
+  display:block;
   color:#171717;
   font-size:14px;
   font-weight:650;
   line-height:1.3;
   letter-spacing:-.01em;
-  text-transform:none;
 }
-.official-document-head p{
-  grid-column:2;
-  grid-row:2;
-  margin:0;
+.document-viewer-title span{
+  display:block;
+  margin-top:2px;
   color:#a3a3a3;
   font-size:11px;
   line-height:16px;
 }
-.document-status{
-  grid-column:3;
-  grid-row:1 / span 2;
+.document-viewer-actions{
+  display:flex;
+  flex:0 0 auto;
+  gap:8px;
+}
+.document-viewer-actions a{
+  min-height:44px;
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  border:1px solid #d1fae5;
+  justify-content:center;
+  border:1px solid #e5e5e5;
   border-radius:999px;
-  background:#ecfdf5;
-  padding:5px 9px;
-  color:#047857;
-  font-size:9px;
-  font-weight:750;
-  line-height:12px;
-  white-space:nowrap;
-}
-.document-status::before{
-  content:"";
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:#10b981;
-  box-shadow:0 0 0 3px rgba(16,185,129,.08);
-}
-.document-fields{
-  margin:12px 0 0;
-  display:grid;
-  gap:4px;
-  border:1px solid #e5e5e5;
-  border-radius:18px;
   background:#fff;
-  padding:6px;
-  box-shadow:0 1px 2px rgba(0,0,0,.025);
+  padding:0 14px;
+  color:#171717;
+  font-size:12px;
+  font-weight:650;
+  line-height:1;
+  text-decoration:none;
 }
-.document-field{
-  display:grid;
-  grid-template-columns:minmax(130px,.72fr) minmax(0,1fr);
-  gap:16px;
-  align-items:center;
-  border-radius:12px;
-  padding:10px 12px;
-  font-size:11px;
-  line-height:16px;
-  transition:background .18s ease,transform .18s ease;
+.document-viewer-actions a:hover{background:#f5f5f5}
+.document-viewer-actions a.document-viewer-download{
+  border-color:#171717;
+  background:#171717;
+  color:#fff;
 }
-.document-field+.document-field{border-top:0}
-.document-field:hover{
-  background:#fafafa;
-  transform:translateX(1px);
+.document-viewer-actions a.document-viewer-download:hover{background:#262626;color:#fff}
+.document-viewer-actions a:focus-visible{
+  outline:2px solid #171717;
+  outline-offset:2px;
 }
-.document-field dt{
-  color:#a3a3a3;
-  font-weight:500;
+.document-viewer-frame{
+  flex:1 1 auto;
+  width:100%;
+  min-height:420px;
+  border:1px solid #e5e5e5;
+  border-radius:16px;
+  background:#fff;
 }
-.document-field dd{
+.document-viewer-fallback{
   margin:0;
-  color:#262626;
-  font-weight:600;
-  overflow-wrap:anywhere;
-}
-.document-description{
-  position:relative;
-  margin:12px 0 0;
-  border:1px solid #e5e5e5;
-  border-radius:16px;
-  background:#fff;
-  padding:16px 16px 16px 44px;
-  color:#525252;
-  font-size:11px;
-  line-height:1.55;
-  box-shadow:0 1px 2px rgba(0,0,0,.025);
-}
-.document-description::before{
-  content:"i";
-  position:absolute;
-  top:15px;
-  left:16px;
-  width:18px;
-  height:18px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  background:#f5f5f5;
   color:#737373;
-  font:700 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
-}
-.document-hash{
-  margin:12px 0 0;
-  border:1px solid #e5e5e5;
-  border-radius:16px;
-  background:#f5f5f5;
-  padding:14px 16px;
-  color:#737373;
-  font:500 9px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;
-  overflow-wrap:anywhere;
-}
-.document-hash strong{
-  display:inline-flex;
-  margin-bottom:5px;
-  color:#404040;
-  font-size:9px;
-  font-weight:750;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-}
-.document-note{
-  margin:10px 2px 0;
-  color:#b3b3b3;
-  font-size:9px;
+  font-size:12px;
   line-height:1.45;
 }
 @keyframes documentsFadeIn{
@@ -756,6 +675,7 @@
   }
   .documents-window{
     width:100%;
+    height:92dvh;
     max-height:92dvh;
     border-right:0;
     border-bottom:0;
@@ -781,27 +701,30 @@
     padding-right:14px;
   }
   .documents-nav-item+.documents-nav-item{margin-top:0}
-  .documents-sheet{padding:12px}
-  .official-document-head{
-    grid-template-columns:40px minmax(0,1fr);
-    padding:14px;
+  .documents-sheet{
+    padding:12px;
+    overflow:auto;
   }
-  .official-document-seal{width:40px;height:40px}
-  .document-status{
-    grid-column:2;
-    grid-row:3;
-    justify-self:start;
-    margin-top:6px;
+  .document-viewer-bar{align-items:stretch}
+  .document-viewer-actions{width:100%}
+  .document-viewer-actions a{flex:1 1 0}
+  .document-viewer-frame{
+    min-height:62dvh;
+    height:62dvh;
   }
-  .document-field{grid-template-columns:1fr;gap:2px}
 }
 @keyframes documentsSlideUp{
   from{opacity:0;transform:translateY(24px)}
   to{opacity:1;transform:translateY(0)}
 }
+/* The floating «Control IA» pill uses the maximum z-index and would cover the certificate on a phone. Step aside while this dialog is open; Ctrl+Alt+P still works. */
+body:has(#d5DocumentsModal:not([hidden])) .hwm-status{
+  visibility:hidden;
+  pointer-events:none;
+}
 @media(prefers-reduced-motion:reduce){
   .documents-backdrop,.documents-window{animation:none!important}
-  .documents-nav-item,.document-field,.documents-close{transition:none!important}
+  .documents-nav-item,.documents-close{transition:none!important}
 }
 
 /* Spectrum UI NumberTicker demo — native adaptation */

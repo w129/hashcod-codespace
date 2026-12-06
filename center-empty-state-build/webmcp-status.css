@@ -22,7 +22,3 @@
 /* While a platform dialog is open, the floating AI-control pill (max z-index) would cover its footer buttons on phones:
    step aside until the dialog closes. Ctrl+Alt+P keeps working. */
 body:has(.htk-backdrop) .hwm-status, body:has(.hrd-backdrop) .hwm-status, body:has(.tdk-stage[data-expanded]) .hwm-status { visibility: hidden; pointer-events: none; }
-/* On a phone this pill uses the maximum z-index and covers the habit card's actions. Sit under that card; Ctrl+Alt+P still opens the control. */
-@media (max-width: 720px) {
-  body:has(.htp) .hwm-status { z-index: 60; }
-}

@@ -204,8 +204,11 @@
   border-radius: 12px; background: var(--htp-text); color: #fff; font-size: 13px; font-weight: 500; box-shadow: 0 12px 30px #0f172a33; text-align: center; }
 
 @media (max-width: 720px) {
-  /* The keyboard mouse is z-index 74, with the account QR under it. The card has to win so «Quitar mi hora» receives the click. */
-  .htp { z-index: 80; }
+  /* The account QR hangs under the keyboard and the AI pill uses the maximum z-index. On a phone both land on
+     «Quitar mi hora», and a z-index on this card cannot climb out of the page. Step those two aside. The keyboard
+     keys stay usable, and Ctrl+Alt+P still opens the AI control. */
+  body:has(.htp) .hwm-status,
+  body:has(.htp) #hashcodAccountQrMount { visibility: hidden; pointer-events: none; }
 }
 @media (max-width: 480px) {
   .htp { padding: 14px 12px; border-radius: 16px; }

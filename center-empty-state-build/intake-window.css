@@ -112,21 +112,20 @@
 .hin-btn { min-height: 42px; padding: 0 16px; border: 1px solid var(--i-line-2); border-radius: 10px; background: var(--i-bg); font-weight: 500; }
 .hin-btn:hover { background: var(--i-soft); }
 
-/* pie: Continuar (Crear desde 0) vuelve a «Inicia sesión» */
-.hin-foot { flex: none; padding: 14px 28px 18px; border-top: 1px solid var(--i-line); background: var(--i-bg); }
-.hin-continue { width: 100%; min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--i-line-2); border-radius: 10px; background: var(--i-bg); }
-.hin-continue span { font-weight: 600; font-size: 15px; }
-.hin-continue small { color: var(--i-mute); font-size: 13px; }
+/* Las acciones siguen visibles mientras se desplaza el formulario. */
+.hin-foot { flex: none; display: flex; gap: 12px; padding: 14px 28px 18px; border-top: 1px solid var(--i-line); background: var(--i-bg); }
+.hin-foot button { flex: 1; font-size: 15px; font-weight: 600; }
+.hin-continue { min-height: 50px; border: 1px solid var(--i-line-2); border-radius: 10px; background: var(--i-bg); }
 .hin-continue:hover:not(:disabled) { background: var(--i-soft); border-color: var(--i-accent); }
 
 .hin-turnstile { min-height: 65px; }
 
 @media (max-width: 600px) {
   .hin-backdrop { padding: 0; place-items: stretch; --hb: 26px; }
-  .hin { width: 100%; max-height: none; min-height: 100dvh; border-radius: 0; border: 0; }
+  .hin { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; border: 0; }
   .hin-brand { padding: 16px; gap: calc(var(--hb) * .45); }
   .hin-body { padding: 18px 16px; }
-  .hin-foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .hin-foot { flex-direction: column; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
   .hin-grid { grid-template-columns: minmax(0, 1fr); }
   .hin-faces { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hin-receipt div { grid-template-columns: minmax(0, 1fr); gap: 2px; }

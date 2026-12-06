@@ -84,8 +84,14 @@ const shots = process.env.TOOLDOCK_SHOTS;
 
     // ---- 1b. expand the canvas to almost the whole screen and back (button, then Escape)
     await page.locator('[data-testid="tooldock-expand"]').click();
-    await page.waitForFunction(() => document.querySelector('.tdk-stage')?.hasAttribute('data-expanded'));
-    await page.waitForTimeout(400);
+    // The entrance starts at scale(.98). Measuring during that frame is 25px short of the 16px inset.
+    await page.waitForFunction(() => {
+      const s = document.querySelector('.tdk-stage');
+      if (!s?.hasAttribute('data-expanded')) return false;
+      if (s.getAnimations().some(a => a.playState === 'running')) return false;
+      const r = s.getBoundingClientRect();
+      return r.width >= innerWidth - 40 && r.height >= innerHeight - 40;
+    });
     const fit = await page.evaluate(() => {
       const s = document.querySelector('.tdk-stage').getBoundingClientRect();
       return { w: s.width, h: s.height, iw: window.innerWidth, ih: window.innerHeight };

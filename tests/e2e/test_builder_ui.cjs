@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const { spawn, execFileSync } = require('node:child_process');
 const path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const root = path.resolve(__dirname, '../..');
+const { openToolbookTools } = require('./lib/toolbook.js');
 const appPort = 41000 + Math.floor(Math.random() * 4000);
 const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { cwd: root, stdio: 'ignore' });
 const target = `http://127.0.0.1:${appPort}/`;
@@ -91,6 +92,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
     // --- Toolbook circle 8 opens it in a FREE period
     await page.goto(target, { waitUntil: 'domcontentloaded' });
+    await openToolbookTools(page);
     const slot = '.htb-slot--tool[data-slot="2-4"]';
     await page.waitForSelector(slot, { timeout: 20000 });
     assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir Constructor visual');

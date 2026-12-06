@@ -68,6 +68,10 @@ Las cinco van detrás de `adminRequire()`. El panel descifra en el navegador: da
 además comprueba el SHA-512 del original con el que puso el remitente. Si un byte guardado cambia (el mensaje, el manifiesto, la firma,
 los datos cifrados, el encapsulado o un trozo de archivo), la vista lo marca «No cuadra» y el archivo alterado no se entrega.
 
+En «Comparar con el original», el administrador elige el archivo de referencia de la entrega y una copia local. Con la firma
+comprobada y la llave cargada, el navegador recupera el original cifrado por la ruta administrativa, lo descifra y compara
+los bytes. El nombre y el formato declarado de la copia no influyen. La copia solo se lee en el navegador.
+
 ## Claves y almacenamiento
 
 - **Firma (ML-DSA-87):** la genera el servidor una vez y la guarda cifrada con `L8_DATA_ENCRYPTION_KEY` (`secretsEncrypt`).

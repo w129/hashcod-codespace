@@ -271,6 +271,9 @@ const shot = (page, name, opts = {}) => shots ? page.screenshot({ path: path.joi
       const detail = view.locator('[data-intake-admin="detail"]'); await detail.waitFor();
       await detail.locator('[data-intake-admin="verify"]').filter({ hasText: 'Firma válida' }).waitFor();
       await detail.locator('[data-intake-admin="locked"]').waitFor();
+      const comparator = detail.locator('[data-intake-admin="compare"]');
+      await comparator.getByText('Carga la llave de esta entrega para comparar un archivo.').waitFor();
+      assert.equal(await comparator.locator('[data-intake-admin="compare-pick"]').count(), 0);
       assert(!(await view.innerText()).includes('María'), 'sin llave no se ve nada personal');
       if (width === 1440) {
         await shot(page, 'admin-locked-1440');
@@ -286,6 +289,23 @@ const shot = (page, name, opts = {}) => shots ? page.screenshot({ path: path.joi
       const text = await detail.innerText();
       for (const v of ['Acme Dominicana SRL', '101234567', 'María Pérez', '+1 809 555 1234', '402-1234567-8', 'Adjunto el contrato.', 'Contrato.pdf', 'nota.txt']) assert(text.includes(v), `el detalle muestra ${v}`);
       assert.equal(await rows.filter({ hasText: 'Acme Dominicana SRL' }).count(), 1, 'la fila toma el nombre ya descifrado');
+      const reference = comparator.locator('[data-intake-admin="compare-reference"]');
+      const picker = comparator.locator('[data-intake-admin="compare-picker"]');
+      const comparison = comparator.locator('[data-intake-admin="compare-result"]');
+      await reference.selectOption('1');
+      const [compareChooser] = await Promise.all([page.waitForEvent('filechooser'), comparator.locator('[data-intake-admin="compare-pick"]').click()]);
+      const [request] = await Promise.all([
+        page.waitForRequest(r => new URL(r.url()).pathname === '/api/admin/intake/file'),
+        compareChooser.setFiles({ name: 'copia-renombrada.txt', mimeType: 'text/plain', buffer: note }),
+      ]);
+      assert.equal(request.method(), 'GET');
+      assert.equal(request.postData(), null, 'la copia elegida no sale del navegador');
+      await comparison.locator('strong').filter({ hasText: 'Coincide con el original' }).waitFor();
+      const edited = Buffer.from(note); edited[0] ^= 1;
+      await picker.setInputFiles({ name: 'nota.txt', mimeType: 'text/plain', buffer: edited });
+      await comparison.locator('strong').filter({ hasText: 'El contenido es diferente' }).waitFor();
+      await reference.selectOption('0');
+      assert.equal(await comparison.count(), 0, 'cambiar el archivo de referencia limpia la comparación');
       const files = detail.locator('[data-intake-admin="file"]');
       for (const [n, name, bytes] of [[1, 'nota.txt', note], ...(width === 1440 ? [[0, 'Contrato.pdf', pdf]] : [])]) {
         const [got] = await Promise.all([page.waitForEvent('download'), files.nth(n).locator('[data-intake-admin="file-get"]').click()]);

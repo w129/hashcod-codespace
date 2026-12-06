@@ -23,10 +23,16 @@ async function scenario(origin) {
   w.clearInterval = timer => { timers.delete(timer); clear(timer); };
   let release;
   w.fetch = url => {
-    if (url === '/api/platform-period') return Promise.resolve(Response.json({ok:true,state:'active',days:10,expiresAt:9999999999,serverNow:Math.floor(Date.now()/1000),subscription:{tier:'pro',expiresAt:9999999999}}));
+    const target = String(url);
+    if (target === '/api/platform-period') return Promise.resolve(Response.json({ok:true,state:'active',days:10,expiresAt:9999999999,serverNow:Math.floor(Date.now()/1000),subscription:{tier:'pro',expiresAt:9999999999}}));
     // The platform checks the account session first; answer it as the real API does for a signed-in account.
-    if (String(url).startsWith('/api/platform-auth?action=session')) return Promise.resolve(Response.json({ ok: true, required: false, signedIn: true, email: 'files@example.com', userId: 'u-files', guest: { active: false, expiresAt: 0 }, serverNow: Math.floor(Date.now() / 1000) }));
-    assert.equal(url, '/api/hashcod-shared-files?action=list');
+    if (target.startsWith('/api/platform-auth?action=session')) return Promise.resolve(Response.json({ ok: true, required: false, signedIn: true, email: 'files@example.com', userId: 'u-files', guest: { active: false, expiresAt: 0 }, serverNow: Math.floor(Date.now() / 1000) }));
+    // Tu hora, the seal badge and the inbox ask on their own. They must not be the request the Files loader waits on.
+    if (target === '/api/platform-peak') return Promise.resolve(Response.json({ ok: false }));
+    if (target === '/api/platform-habit') return Promise.resolve(Response.json({ ok: true, now: Math.floor(Date.now() / 1000), plan: null, grace: 10 }));
+    if (target === '/api/constancia/mine/requests/unseen') return Promise.resolve(Response.json({ ok: true, unseen: 0 }));
+    if (target === '/api/inbox') return Promise.resolve(Response.json({ ok: true, unread: 0, messages: [] }));
+    assert.equal(target, '/api/hashcod-shared-files?action=list');
     return new Promise(resolve => { release = resolve; });
   };
   const loader = () => w.document.querySelector('#d5FilesExplorer .hfv-loading-state');

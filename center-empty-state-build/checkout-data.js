@@ -28,7 +28,7 @@ export function formatCedula(value) {
 // the page reads them with raas-prices.js, never from here.
 export const SEPARATE_EXTRAS = [
   { key: 'psot', raasKey: 'psot-cert', label: 'Certificado PSOT', detail: 'Comprobante de registro con Prueba Sellada de Objeto y Tiempo', priceNote: 'por certificado emitido a tu cuenta' },
-  { key: 'jupyter', raasKey: 'm-jupyter', label: 'Jupyter MFA', detail: 'JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio, abierto a todas las cuentas', priceNote: 'por entrada (30 min)' },
+  { key: 'jupyter', raasKey: 'm-jupyter', label: 'Jupyter MFA', detail: 'JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio, abierto a todas las cuentas' },
 ];
 
 // RaaS: el único plan desde el 2 de diciembre de 2026 (se retiraron Mensual US$20 y Anual US$192): pago por uso. Cada herramienta tiene su

@@ -25,10 +25,10 @@ try {
     $accounts = [['id' => $spender, 'email' => 'gasta@example.com', 'pro' => ['until' => time() + 86400]], ['id' => $idle, 'email' => 'nada@example.com', 'pro' => null]];
     $r = adminRaasSpendReport($accounts, $entries, time());
     $a = $r['accounts'][0];
-    check($a['email'] === 'gasta@example.com' && $a['totalUsd'] === 67.8 && $a['uses'] === 2 && $a['monthUsd'] === 67.8, 'PSOT US$67 + PdfCraft US$0.80 = US$67.80 this month');
-    check($a['months'][0]['tools'] === [['tool' => 'Certificado PSOT', 'uses' => 1, 'usd' => 67.0], ['tool' => 'PdfCraft', 'uses' => 1, 'usd' => 0.8]], 'tools by spend, PSOT grouped without its number');
+    check($a['email'] === 'gasta@example.com' && $a['totalUsd'] === 67.3 && $a['uses'] === 2 && $a['monthUsd'] === 67.3, 'PSOT US$67 + PdfCraft US$0.30 = US$67.30 this month');
+    check($a['months'][0]['tools'] === [['tool' => 'Certificado PSOT', 'uses' => 1, 'usd' => 67.0], ['tool' => 'PdfCraft', 'uses' => 1, 'usd' => 0.3]], 'tools by spend, PSOT grouped without its number');
     check($r['accounts'][1]['email'] === 'nada@example.com' && $r['accounts'][1]['totalUsd'] === 0.0 && $r['accounts'][1]['months'] === [], 'an account that never spent: US$0.00, still listed');
-    check($r['totalUsd'] === 67.8 && $r['spenders'] === 1, 'platform total');
+    check($r['totalUsd'] === 67.3 && $r['spenders'] === 1, 'platform total');
 } finally { foreach ($cleanup as $f) @unlink($f); }
 
 // 2) every month, never cut (the report is pure: entries with their real timestamps from months and years back)

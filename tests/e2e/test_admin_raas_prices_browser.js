@@ -52,10 +52,10 @@ const php = (input = null) => JSON.parse(execFileSync('php', ['-r', `putenv('RED
       await rows.first().waitFor();
       const view = php();
       assert.equal(await rows.count(), view.tools.length, 'every tool is listed');
-      assert.equal(await page.locator('[data-testid="price-range"]').textContent(), 'US$0.15–US$3.00', 'range of the per-use prices');
+      assert.equal(await page.locator('[data-testid="price-range"]').textContent(), 'US$0.10–US$1.99', 'range of the per-use prices');
       const craft = page.locator('[data-testid="price-row"][data-key="3-2"]');
       const input = craft.locator('[data-testid="price-input"]');
-      assert.equal(await input.inputValue(), '3.00');
+      assert.equal(await input.inputValue(), '1.99');
       assert.equal(await input.getAttribute('aria-labelledby') !== null, true, 'the field is named by its tool');
       assert.equal(await craft.locator('[data-testid="price-save"]').count(), 0, 'no «Guardar» until the value changes');
       assert.match(await page.locator('[data-testid="price-key"]').textContent(), /Tu llave se pide una sola vez\. Al guardar el primer precio/, 'says the key is asked once');
@@ -68,7 +68,7 @@ const php = (input = null) => JSON.parse(execFileSync('php', ['-r', `putenv('RED
       assert.equal(posts.length, 0, 'refused in the page');
       // Escape undoes the edit
       await input.press('Escape');
-      assert.equal(await input.inputValue(), '3.00');
+      assert.equal(await input.inputValue(), '1.99');
 
       // save US$2.50
       await input.fill('2,5');
@@ -79,15 +79,15 @@ const php = (input = null) => JSON.parse(execFileSync('php', ['-r', `putenv('RED
       assert.equal(await craft.getAttribute('data-changed'), 'true', 'badge «Cambiado»');
       await page.locator('[data-testid="price-key"][data-state="granted"]').waitFor();
       assert.match(await page.locator('[data-testid="price-key"]').textContent(), /^Llave confirmada\. Cambias precios sin volver a confirmarla hasta el .+ o hasta que cierres la sesión del admin\.$/);
-      assert.match(await craft.locator('.hrp-name small').textContent(), /de partida US\$3\.00 · cambiado el/);
+      assert.match(await craft.locator('.hrp-name small').textContent(), /de partida US\$1\.99 · cambiado el/);
       assert.equal(await input.inputValue(), '2.50');
-      assert.equal(await page.locator('[data-testid="price-range"]').textContent(), 'US$0.15–US$2.50', 'the range follows the new price');
-      assert.match(await page.locator('[data-testid="price-log"] li').first().textContent(), /Hashcod Craft.*US\$3\.00.*US\$2\.50/);
+      assert.equal(await page.locator('[data-testid="price-range"]').textContent(), 'US$0.10–US$2.50', 'the range follows the new price');
+      assert.match(await page.locator('[data-testid="price-log"] li').first().textContent(), /Hashcod Craft.*US\$1\.99.*US\$2\.50/);
       if (shot) await page.screenshot({ path: shot.replace(/\.png$/, `-${width}.png`), fullPage: true });
 
       // back to the starting price
       await craft.locator('[data-testid="price-reset"]').click();
-      await craft.getByText('De vuelta a US$3.00.').waitFor();
+      await craft.getByText('De vuelta a US$1.99.').waitFor();
       assert.deepEqual(posts.at(-1), { key: '3-2', usd: null });
       assert.equal(php().tools.find(t => t.key === '3-2').changed, false);
       assert.equal(await craft.getAttribute('data-changed'), null);
@@ -96,7 +96,8 @@ const php = (input = null) => JSON.parse(execFileSync('php', ['-r', `putenv('RED
       // groups and search
       await page.getByRole('button', { name: /^Cobros del servidor/ }).click();
       assert.deepEqual(await rows.evaluateAll(n => n.map(x => x.dataset.key)), ['m-jupyter', 'psot-cert'], 'what the server charges');
-      assert.match(await page.locator('[data-key="m-jupyter"] .hrp-name small').textContent(), /por entrada/);
+      assert.match(await page.locator('[data-key="m-jupyter"] .hrp-name small').textContent(), /por 3 horas/);
+      assert.equal(await page.locator('[data-key="m-jupyter"] [data-testid="price-input"]').inputValue(), '0.50');
       await page.getByRole('button', { name: /^Todas/ }).click();
       await page.getByPlaceholder('Buscar herramienta').fill('pdf');
       assert.deepEqual((await rows.evaluateAll(n => n.map(x => x.dataset.key))).sort(), ['m-pdf', 'm-pdfcraft'], 'search by name');

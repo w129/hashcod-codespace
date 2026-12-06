@@ -57,7 +57,7 @@ const month = new Date().toISOString().slice(0, 7);
 
     // ---- 2. the report from the real library
     assert.equal(report.accounts[0].email, 'ana@example.com', 'most spent first');
-    assert.equal(report.accounts[0].totalUsd, 72.1, 'Ana: PSOT US$67 + 2 × PdfCraft US$0.80 + US$0.50 + US$3.00 = US$72.10');
+    assert.equal(report.accounts[0].totalUsd, 71.1, 'Ana: PSOT US$67 + 2 × PdfCraft US$0.30 + US$0.50 + US$3.00 = US$71.10');
     assert.deepEqual(report.accounts[0].months.map(m => m.month), [month, '2025-07', '2025-02'], 'every month, back to 2025');
     assert.equal(report.accounts.find(a => a.email === 'sin@example.com').totalUsd, 0, 'an account that never spent');
     assert.ok(report.accounts.find(a => a.deleted)?.totalUsd === 1.67, 'a deleted account keeps its spend');
@@ -82,7 +82,7 @@ const month = new Date().toISOString().slice(0, 7);
       assert.equal(await page.locator('.hrs-bars li').count(), report.months.length, 'one bar per month with spend');
       assert.equal(await page.locator('[data-testid="spend-row"]').count(), 4, 'every account, including the one that never spent and the deleted one');
       const ana = page.locator('[data-testid="spend-row"]').first();
-      assert.match(await ana.textContent(), /ana@example\.comPremium\+.*US\$72\.10/);
+      assert.match(await ana.textContent(), /ana@example\.comPremium\+.*US\$71\.10/);
       const tag = await page.locator('.hrs-premium').first().evaluate(el => ({ bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el).color, plus: parseFloat(getComputedStyle(el.querySelector('b')).fontSize), text: parseFloat(getComputedStyle(el).fontSize) }));
       assert.deepEqual([tag.bg, tag.fg], ['rgb(10, 10, 10)', 'rgb(255, 255, 255)'], 'Premium+: black with white text');
       assert.ok(tag.plus > tag.text, 'its «+» a little bigger');
@@ -92,7 +92,7 @@ const month = new Date().toISOString().slice(0, 7);
       assert.equal(await ana.locator('.hrs-acct-head').getAttribute('aria-expanded'), 'true');
       const months = await ana.locator('.hrs-month-head span:first-child').allTextContents();
       assert.equal(months.length, 3); assert.match(months[1], /^Julio de 2025$|^Julio 2025$/i); assert.match(months[2], /febrero/i);
-      assert.match(await ana.locator('.hrs-month').first().textContent(), /Certificado PSOT1 ×US\$67\.00PdfCraft2 ×US\$1\.60/);
+      assert.match(await ana.locator('.hrs-month').first().textContent(), /Certificado PSOT1 ×US\$67\.00PdfCraft2 ×US\$0\.60/);
       if (process.env.RAAS_SPEND_SHOT) { await page.waitForTimeout(350); await page.screenshot({ path: process.env.RAAS_SPEND_SHOT.replace(/\.png$/, `-${width}.png`), fullPage: true }); }
       // the zero-spend account cannot expand; the deleted one says so
       const sin = page.locator('[data-testid="spend-row"]', { hasText: 'sin@example.com' });
@@ -111,7 +111,7 @@ const month = new Date().toISOString().slice(0, 7);
       assert.equal(await page.locator('[data-testid="spend-row"]').count(), 3, '«Con gasto» hides the account that never spent');
       await page.getByPlaceholder('Buscar por correo').fill('luis');
       assert.equal(await page.locator('[data-testid="spend-row"]').count(), 1);
-      assert.match(await page.locator('[data-testid="spend-row"]').textContent(), /luis@example\.com.*US\$20\.00/);
+      assert.match(await page.locator('[data-testid="spend-row"]').textContent(), /luis@example\.com.*US\$0\.50/);
       await page.getByPlaceholder('Buscar por correo').fill('');
       // CSV: every account × month × tool
       const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'CSV' }).click()]);

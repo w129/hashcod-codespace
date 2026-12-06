@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { raasEntryPriceNote } from '../raas-prices';
 import { fetchWithActionProof } from './adminPasskey';
 import './raas-spend.css';
 import './raas-prices.css';
@@ -14,7 +15,7 @@ import './raas-prices.css';
 const money = n => `US$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const dateText = s => (s ? new Date(s * 1000).toLocaleString('es', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '');
 const GROUPS = [['all', 'Todas'], ['gitbook', 'Gitbook'], ['toolbar', 'Barra de herramientas'], ['server', 'Cobros del servidor']];
-const UNIT = { uso: 'por uso', entrada: 'por entrada (30 min)', certificado: 'por certificado' };
+const UNIT = { uso: 'por uso', certificado: 'por certificado' };
 const parse = text => { const t = String(text).trim().replace(/^US\$/i, '').replace(',', '.'); return /^\d{1,3}(\.\d{0,2})?$/.test(t) ? Number(t) : NaN; };
 
 const SearchIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>;
@@ -51,6 +52,7 @@ function usePrices() {
 function PriceRow({ t, max, index, onSaved }) {
   const reduce = useReducedMotion();
   const id = useId();
+  const unit = t.unit === 'entrada' ? raasEntryPriceNote(t) : UNIT[t.unit];
   const [text, setText] = useState(t.price.toFixed(2));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -66,7 +68,7 @@ function PriceRow({ t, max, index, onSaved }) {
       if (response.status === 403 && !data.error) { window.location.assign('/'); return; }
       if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudo guardar el precio.');
       onSaved(data);
-      setDone(usd === null ? `De vuelta a ${money(t.default)}.` : `Ahora ${money(data.price)} ${UNIT[t.unit]}.`);
+      setDone(usd === null ? `De vuelta a ${money(t.default)}.` : `Ahora ${money(data.price)} ${unit}.`);
     } catch (e) { setError(e?.message || 'No se pudo guardar el precio.'); } finally { setBusy(false); }
   };
   const submit = e => {
@@ -79,12 +81,12 @@ function PriceRow({ t, max, index, onSaved }) {
     initial={reduce || index > 14 ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : Math.min(index, 14) * 0.02, duration: 0.18 }}>
     <div className="hrp-name">
       <strong id={`${id}-n`}>{t.label}</strong>
-      <small>{UNIT[t.unit]}{t.changed ? <> · de partida {money(t.default)}{t.changedAt ? ` · cambiado el ${dateText(t.changedAt)}` : ''}</> : ' · precio de partida'}</small>
+      <small id={`${id}-unit`}>{unit}{t.changed ? <> · de partida {money(t.default)}{t.changedAt ? ` · cambiado el ${dateText(t.changedAt)}` : ''}</> : ' · precio de partida'}</small>
     </div>
     <form className="hrp-edit" onSubmit={submit} noValidate>
       <label className="hrp-money" data-dirty={dirty ? 'true' : undefined} data-invalid={error ? 'true' : undefined}>
         <span aria-hidden="true">US$</span>
-        <input inputMode="decimal" autoComplete="off" value={text} disabled={busy} aria-labelledby={`${id}-n`} aria-describedby={`${id}-s`}
+        <input inputMode="decimal" autoComplete="off" value={text} disabled={busy} aria-labelledby={`${id}-n`} aria-describedby={`${id}-unit ${id}-s`}
           aria-invalid={error ? 'true' : undefined} onChange={e => { setText(e.target.value); setError(''); setDone(''); }}
           onKeyDown={e => { if (e.key === 'Escape' && dirty) { e.preventDefault(); setText(t.price.toFixed(2)); setError(''); } }} data-testid="price-input" />
       </label>

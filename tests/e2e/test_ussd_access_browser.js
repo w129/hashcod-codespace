@@ -120,10 +120,10 @@ const shots = process.env.USSD_SHOTS;
     assert.ok(!fs.readFileSync(ussdFile, 'utf8').includes('"4826"'), 'el PIN no se guarda en claro');
     if (shots) await card.screenshot({ path: path.join(shots, 'ussd-vinculado.png') });
 
-    // gasto y límite reales: límite US$50 en «Tu límite» y una herramienta de US$3 cobrada en la bitácora
+    // gasto y límite reales: límite US$50 en «Tu límite» y una herramienta de US$1.99 cobrada en la bitácora
     assert.equal((await api('/api/platform-raas', { method: 'POST', body: JSON.stringify({ budget: 50 }) })).status, 200);
     assert.equal((await api('/api/platform-raas', { method: 'POST', body: JSON.stringify({ button: '3-2' }) })).status, 200);
-    assert.equal((await api('/api/platform-raas')).body.totalUsd, 3);
+    assert.equal((await api('/api/platform-raas')).body.totalUsd, 1.99);
 
     // el webhook: form-urlencoded y JSON, text/plain, 200
     let r = await dial('');
@@ -132,13 +132,13 @@ const shots = process.env.USSD_SHOTS;
     r = await dial('4826', { json: true });
     assert.deepEqual([r.status, r.body], [200, 'CON Gasto RaaS del mes:\n1. Ver limite y disponible\n2. Ver gasto actual\n3. Resumen completo']);
     assert.match(r.type, /^text\/plain/);
-    assert.equal((await dial('4826*1')).body, 'END Limite: US$50.00\nDisponible: US$47.00');
-    assert.equal((await dial('4826*2', { json: true })).body, 'END Gasto RaaS del mes: US$3.00');
-    assert.equal((await dial('4826*3')).body, 'END Gasto: US$3.00 de US$50.00\nQuedan: US$47.00');
+    assert.equal((await dial('4826*1')).body, 'END Limite: US$50.00\nDisponible: US$48.01');
+    assert.equal((await dial('4826*2', { json: true })).body, 'END Gasto RaaS del mes: US$1.99');
+    assert.equal((await dial('4826*3')).body, 'END Gasto: US$1.99 de US$50.00\nQuedan: US$48.01');
     assert.equal((await dial('4826*7')).body, 'END Opcion no valida.');
     assert.equal((await dial('4826*1', { from: '+18090000001' })).body, 'END Numero no vinculado a ninguna cuenta.');
     // el número sin «+» como lo mandan algunos agregadores
-    assert.equal((await dial('4826*2', { from: phone.slice(1) })).body, 'END Gasto RaaS del mes: US$3.00');
+    assert.equal((await dial('4826*2', { from: phone.slice(1) })).body, 'END Gasto RaaS del mes: US$1.99');
     // USSD_WEBHOOK_SECRET: sin él o con otro, nada
     r = await dial('4826*3', { auth: '' });
     assert.deepEqual([r.status, r.body], [401, 'END No autorizado.']);
@@ -175,7 +175,7 @@ const shots = process.env.USSD_SHOTS;
     await pinIn.fill('2580');
     await save.click();
     await card.locator('[data-testid="ussd-status"][data-status="linked"]').waitFor();
-    assert.equal((await dial('2580*3')).body, 'END Gasto: US$3.00 de US$50.00\nQuedan: US$47.00', 'desbloqueado con el PIN nuevo');
+    assert.equal((await dial('2580*3')).body, 'END Gasto: US$1.99 de US$50.00\nQuedan: US$48.01', 'desbloqueado con el PIN nuevo');
 
     // el número de otra cuenta: rechazado por el servidor
     const other = await api('/api/ussd/vincular', { method: 'POST', body: JSON.stringify({ phone: '+12', pin: '4826' }) });

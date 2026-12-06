@@ -103,53 +103,53 @@ const shots = process.env.PAD_SHOTS;
     await pad.getByRole('button', { name: 'Borrar' }).click();
     assert.equal(await amount.textContent(), 'US$1');
     await pad.getByRole('button', { name: 'Borrar' }).click();
-    await page.keyboard.type('5');
-    assert.equal(await save.textContent(), 'Guardar US$5');
+    await page.keyboard.type('3');
+    assert.equal(await save.textContent(), 'Guardar US$3');
     if (shots) await pad.screenshot({ path: path.join(shots, 'pad-escribiendo.png') });
     await save.click();
     await page.waitForFunction(() => document.querySelector('[data-testid="pad-save"]')?.dataset.state === 'saved', null, { polling: 16 });
-    assert.equal(await save.textContent(), 'Guardado US$5');
-    assert.equal(await note.textContent(), 'Llevas US$0.00 de US$5.00 · quedan US$5.00');
-    assert.equal(await pad.locator('.v-pad__who strong').textContent(), 'Límite US$5.00');
-    assert.equal((await api('/api/platform-raas')).body.budget.limit, 5, 'guardado en el servidor');
+    assert.equal(await save.textContent(), 'Guardado US$3');
+    assert.equal(await note.textContent(), 'Llevas US$0.00 de US$3.00 · quedan US$3.00');
+    assert.equal(await pad.locator('.v-pad__who strong').textContent(), 'Límite US$3.00');
+    assert.equal((await api('/api/platform-raas')).body.budget.limit, 3, 'guardado en el servidor');
     await pad.locator('[data-testid="pad-save"][data-state="empty"]').waitFor({ timeout: 4000 });
 
-    // el tope en el servidor: Craft (US$3) cabe una vez en US$5; la segunda no
+    // el tope en el servidor: Craft (US$1.99) cabe una vez en US$3; la segunda no
     assert.equal((await api('/api/platform-raas', { method: 'POST', body: JSON.stringify({ button: '3-2' }) })).status, 200);
     const over = await api('/api/platform-raas', { method: 'POST', body: JSON.stringify({ button: '3-2' }) });
     assert.equal(over.status, 402); assert.equal(over.body.code, 'raas_budget');
-    assert.equal(over.body.error, 'Llegaste a tu límite de gasto del mes (US$5.00). Súbelo en «Tu límite» para seguir.');
-    assert.equal(over.body.totalUsd, 3, 'lo que pasaría del límite no se cobró');
-    // la pantalla: el teclado lo sabe; con US$3.20 de límite quedan US$0.20 y drawDB (Toolbook) no se abre
+    assert.equal(over.body.error, 'Llegaste a tu límite de gasto del mes (US$3.00). Súbelo en «Tu límite» para seguir.');
+    assert.equal(over.body.totalUsd, 1.99, 'lo que pasaría del límite no se cobró');
+    // la pantalla: el teclado lo sabe; con US$2.09 de límite quedan US$0.10 y drawDB (Toolbook) no se abre
     await page.evaluate(() => window.dispatchEvent(new Event('hashcod:raas-recorded')));
-    await pad.locator('[data-testid="pad-note"]', { hasText: 'quedan US$2.00' }).waitFor();
-    await page.keyboard.type('3.2');
+    await pad.locator('[data-testid="pad-note"]', { hasText: 'quedan US$1.01' }).waitFor();
+    await page.keyboard.type('2.09');
     await save.click();
-    await pad.locator('[data-testid="pad-note"]', { hasText: 'Llevas US$3.00 de US$3.20 · quedan US$0.20' }).waitFor();
+    await pad.locator('[data-testid="pad-note"]', { hasText: 'Llevas US$1.99 de US$2.09 · quedan US$0.10' }).waitFor();
     const drawdb = (await api('/api/platform-raas')).body.prices['1-4'];
-    assert.ok(drawdb.price > 0.2, 'drawDB cuesta más de lo que queda');
+    assert.ok(drawdb.price > 0.10, 'drawDB cuesta más de lo que queda');
     await openToolbookTools(page);
     const slot = page.locator('button.htb-slot--tool[data-slot="1-4"]');
     await slot.waitFor({ timeout: 30000 }); await slot.click();
     const toast = page.locator('#hashcodBudgetToast[data-open="true"]');
     await toast.waitFor();
-    assert.equal(await toast.textContent(), `Llegaste a tu límite de gasto (US$3.20): ${drawdb.label} cuesta US$${drawdb.price.toFixed(2)} y te quedan US$0.20. Súbelo en «Tu límite».`);
+    assert.equal(await toast.textContent(), `Llegaste a tu límite de gasto (US$2.09): ${drawdb.label} cuesta US$${drawdb.price.toFixed(2)} y te quedan US$0.10. Súbelo en «Tu límite».`);
     await page.waitForTimeout(800);
     assert.equal(await page.locator('[role="dialog"]:visible').count(), 0, 'la herramienta no se abrió');
-    assert.equal((await api('/api/platform-raas')).body.totalUsd, 3, 'nada se cobró');
+    assert.equal((await api('/api/platform-raas')).body.totalUsd, 1.99, 'nada se cobró');
     if (shots) await page.screenshot({ path: path.join(shots, 'pad-aviso.png') });
-    // Jupyter MFA (US$20): una entrada nueva no se abre
+    // Jupyter MFA (US$0.50): una entrada nueva no se abre
     const jup = await page.evaluate(() => fetch('/jupyter/lab/index.html').then(async r => ({ status: r.status, text: await r.text() })));
     assert.equal(jup.status, 402); assert.match(jup.text, /Llegaste a tu límite de gasto/); assert.doesNotMatch(jup.text, /JupyterLab/);
-    assert.equal((await api('/api/platform-raas')).body.totalUsd, 3, 'ni se cobró la entrada');
+    assert.equal((await api('/api/platform-raas')).body.totalUsd, 1.99, 'ni se cobró la entrada');
 
-    // quitar el límite: todo como antes (Jupyter entra y cobra US$20)
+    // quitar el límite: todo como antes (Jupyter entra y cobra US$0.50)
     await pad.locator('[data-testid="pad-remove"]').click();
     await pad.locator('.v-pad__who strong', { hasText: 'Sin límite' }).waitFor();
     assert.equal(await pad.locator('[data-testid="pad-remove"]').count(), 0);
     const jup2 = await page.evaluate(() => fetch('/jupyter/lab/index.html').then(async r => ({ status: r.status, text: await r.text() })));
     assert.equal(jup2.status, 200); assert.match(jup2.text, /JupyterLab/);
-    assert.equal((await api('/api/platform-raas')).body.totalUsd, 23, 'sin límite, la entrada se cobra');
+    assert.equal((await api('/api/platform-raas')).body.totalUsd, 2.49, 'sin límite, la entrada se cobra');
     assert.equal((await api('/api/platform-raas')).body.budget.avatar, 'mujer', 'quitar el límite no cambia la cara');
     // otro límite inválido por la API: rechazado
     const bad = await api('/api/platform-raas', { method: 'POST', body: JSON.stringify({ budget: 0 }) });

@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Checkbox, CheckboxIndicator } from '../animate-ui/checkbox';
 import { Highlight, HighlightItem } from '../animate-ui/highlight';
 import { SEPARATE_EXTRAS } from '../checkout-data';
-import { priceText, useRaasPrices } from '../raas-prices';
+import { priceText, raasEntryPriceNote, useRaasPrices } from '../raas-prices';
 import JupyterIcon from '../JupyterIcon';
 import WordcraftIcon from '../WordcraftIcon';
 import PsotIcon from '../PsotIcon';
@@ -129,7 +129,7 @@ function ProTab() {
   </div>;
 }
 
-// Tools assigned per account. Jupyter MFA is open to every account since 2026-12-02 (RaaS, US$20 per entry): nothing to assign.
+// Tools assigned per account. Jupyter MFA is open to every account since 2026-12-02 (RaaS per entry): nothing to assign.
 const ADDON_ICON = { psot: PsotIcon, jupyter: () => <JupyterIcon size={20} />, craft: WordcraftIcon };
 const ADDON_DAYS = { psot: 30, jupyter: 365, craft: 365 };
 const ADDON_SPAN = { psot: '30 días · se renueva cada mes', jupyter: '365 días', craft: '365 días' };
@@ -142,6 +142,7 @@ const addonsOf = account => Object.entries(account.addons || {}).filter(([key, u
 
 function AddonsTab() {
   const prices = useRaasPrices();
+  const jupyterPrice = prices?.['m-jupyter'];
   const reduce = useReducedMotion();
   const id = useId();
   const [state, load] = useAccounts();
@@ -179,7 +180,7 @@ function AddonsTab() {
   return <div className="hadm-sub-stack">
     <section className="hadm-card hadm-sub-card" aria-labelledby={`${id}-a`}>
       <h2 id={`${id}-a`}>Asignar una herramienta aparte</h2>
-      <p className="hadm-note">El certificado PSOT habilita las solicitudes de constancias de la cuenta; cada certificado emitido se cobra a esa cuenta con RaaS{prices?.['psot-cert'] ? ` (${priceText(prices['psot-cert'].price)})` : ''}. Jupyter MFA ya está abierto a todas las cuentas y se cobra por entrada (US$20): no hace falta asignarlo.</p>
+      <p className="hadm-note">El certificado PSOT habilita las solicitudes de constancias de la cuenta; cada certificado emitido se cobra a esa cuenta con RaaS{prices?.['psot-cert'] ? ` (${priceText(prices['psot-cert'].price)})` : ''}. Jupyter MFA ya está abierto a todas las cuentas y se cobra con RaaS{jupyterPrice ? ` (${priceText(jupyterPrice.price)} ${raasEntryPriceNote(jupyterPrice)})` : ''}. El acceso es automático.</p>
       <form className="hadm-form" onSubmit={grant}>
         <label className="hadm-field"><span>Cuenta</span>
           <input type="search" autoComplete="off" placeholder="Escribe al menos 2 letras del correo" value={picked ? picked.email : query} readOnly={!!picked} onChange={e => setQuery(e.target.value)} aria-describedby={`${id}-h`} />

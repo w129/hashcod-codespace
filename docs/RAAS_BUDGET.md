@@ -10,9 +10,9 @@ en RaaS este mes y lo guarda con el botón de abajo. Es un tope real, no un avis
   «Quitar el límite» lo borra.
 - **Frenar:** una herramienta cuyo precio pasaría el límite del mes no se abre y no se cobra:
   - en el navegador (`first-screen-branched-menu-build/lib/budget-gate.js`) sale el aviso «Llegaste a tu límite de gasto…» con lo que
-    cuesta y lo que queda: barra de herramientas, Gitbook, Jupyter MFA y las dos del paginador;
-  - en el servidor, `POST /api/platform-raas` responde **402 `raas_budget`** y no cuenta el uso;
-  - Jupyter MFA no abre una **entrada nueva** (402 con una página que lo explica); la que ya está abierta sigue.
+    cuesta y lo que queda en la barra de herramientas, Gitbook y las dos herramientas del paginador.
+  - en el servidor, `POST /api/platform-raas` responde **402 `raas_budget`** y el uso queda sin cobro.
+  - El servidor de Jupyter MFA verifica el límite para cada entrada nueva. Si la entrada supera el límite, devuelve 402. Puedes reabrir la entrada de tu cuenta durante las 3 horas que cubre el cobro inicial. Los cuadernos abiertos siguen funcionando.
   - Las herramientas gratis nunca se frenan. Los certificados PSOT que emite el administrador no se frenan (no los decide la cuenta).
 - **La cara:** tocarla cambia entre la cara original del componente y una de mujer del mismo estilo; queda guardada en la cuenta.
   Son SVG locales (DiceBear «Notionists» de Zoish, CC0, `lib/notionists-faces.js`): el navegador no pide nada a api.dicebear.com.

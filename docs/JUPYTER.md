@@ -7,6 +7,10 @@
 ([JupyterLite](https://github.com/jupyterlite/jupyterlite) + [Pyodide](https://pyodide.org), BSD-3-Clause). Es el «modo web» del
 paquete *JupyterLab Launcher* que envió el dueño (MIT), integrado en la plataforma en lugar de en GitHub Pages.
 
+## Acceso con RaaS
+
+Jupyter MFA tiene un precio de partida de **US$0.50 por 3 horas**. Cada entrada nueva abre una ventana de 3 horas desde la carga inicial. Durante esa ventana puedes recargar o entrar desde otro navegador con la misma cuenta sin cargos adicionales. Un cuaderno que dejes abierto sigue funcionando sin renovación automática. Si vuelves a cargar Jupyter al vencer la ventana, la nueva entrada se cobra si cabe en tu límite de gasto.
+
 ## Por qué así (y no un servidor JupyterLab)
 
 Un servidor JupyterLab ejecuta el código de cada usuario **en el servidor**. En Railway ese servidor es el mismo que guarda las
@@ -74,7 +78,7 @@ Los archivos que empiezan por punto (`.env`, `.gitignore`) se ven en el explorad
 |---|---|
 | `jupyter-lite/` | Configuración y contenido inicial |
 | `Dockerfile` | `jupyter lite build` (versiones fijadas) → `jupyter/`, la carpeta que coincide con la dirección: Caddy sirve los `.js`/`.wasm`/`.css` directamente desde ahí; la imagen no se construye si faltan la página del lab o su bundle |
-| `jupyter-app.php` | Sirve `/jupyter/` con acceso de cualquier periodo activo (gratis o Pro), rutas contenidas en su carpeta, CSP propia (WebAssembly, workers, solo los scripts en línea de JupyterLite por su SHA-256), solo enmarcable por la plataforma. Abierto a todas las cuentas (sin asignación del administrador); cada entrada cuesta US$20 con RaaS: se cobra a la cuenta al cargar una página de la app (`lab/index.html`…), no en la comprobación HEAD, y una recarga dentro de 30 minutos es la misma entrada (`raasChargeEntry`, `platform-raas-lib.php`; prueba: `tests/e2e/test_jupyter_raas_entry.js`) |
+| `jupyter-app.php` | Sirve `/jupyter/` con acceso de cualquier periodo activo (gratis o Pro), rutas contenidas en su carpeta, CSP propia (WebAssembly, workers, solo los scripts en línea de JupyterLite por su SHA-256), solo enmarcable por la plataforma. El servidor cobra una entrada al cargar una página de la app (`lab/index.html`, entre otras). Las comprobaciones HEAD y las cargas dentro de la ventana vigente son gratuitas (`raasChargeEntry`, `platform-raas-lib.php`; prueba: `tests/e2e/test_jupyter_raas_entry.js`) |
 | `JupyterTool.jsx`, `JupyterIcon.jsx`, `jupyter-tool.css` | Botón (logo oficial de Jupyter, `jupyter/design`, BSD-3-Clause) y ventana a pantalla completa |
 
 ## Pruebas

@@ -6,9 +6,9 @@ const { chromium } = require('playwright');
 const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '../..');
 // the price list the server sends with the summary: the real starting catalog (platform-raas-lib.php), and the same list after an
-// administrator changed two prices (Negocio › Precios RaaS) — the checkout must show whatever the server says, never a hard-coded figure
-const CATALOG = JSON.parse(execFileSync('php', ['-r', "putenv('REDIS_URL'); putenv('L8_SHARED_STATE_URL'); require 'platform-raas-lib.php'; echo json_encode(array_map(fn($i) => ['label' => $i[0], 'price' => $i[1]], raasDefaultCatalog()), JSON_PRESERVE_ZERO_FRACTION);"], { cwd: root, encoding: 'utf8' }));
-const CHANGED = { ...CATALOG, '3-2': { ...CATALOG['3-2'], price: 4.5 }, 'psot-cert': { ...CATALOG['psot-cert'], price: 55 } };
+// administrator changed several prices (Negocio › Precios RaaS) — the checkout must show whatever the server says, never a hard-coded figure
+const CATALOG = JSON.parse(execFileSync('php', ['-r', "putenv('REDIS_URL'); putenv('L8_SHARED_STATE_URL'); require 'platform-raas-lib.php'; echo json_encode(raasSummarize([])['prices'], JSON_PRESERVE_ZERO_FRACTION);"], { cwd: root, encoding: 'utf8' }));
+const CHANGED = { ...CATALOG, '3-2': { ...CATALOG['3-2'], price: 4.5 }, 'psot-cert': { ...CATALOG['psot-cert'], price: 55 }, 'm-jupyter': { ...CATALOG['m-jupyter'], price: 0.55 } };
 async function run() {
   let period, posts = [], failGet = false, raasSummary;
   const EMPTY_RAAS = { ok: true, month: '2027-01', rate: 0.67, items: [], totalClicks: 0, totalUsd: 0, prices: CHANGED };
@@ -81,16 +81,16 @@ async function run() {
       assert.match(await checkout.locator('.hco-totals').textContent(), /Incluido en Premium\+La primera tokenización, sin cargo aparte/);
       // the range and the own-price extras are the server's current prices: the starting ones, or the ones an administrator set
       const changed = raasSummary.prices === CHANGED;
-      assert.equal(await checkout.locator('[data-testid="raas-range"]').textContent(), changed ? 'US$0.15–US$4.50 por uso, según la herramienta' : 'US$0.15–US$3.00 por uso, según la herramienta');
-      assert.match(await checkout.locator('.hco-benefits').textContent(), changed ? /de US\$0\.15 \(Instalador APK\) a US\$4\.50 \(Hashcod Craft\)\. Cada uso se cobra al precio que tenía/ : /de US\$0\.15 \(Instalador APK\) a US\$3\.00 \(Hashcod Craft\)/);
+      assert.equal(await checkout.locator('[data-testid="raas-range"]').textContent(), changed ? 'US$0.10–US$4.50 por uso, según la herramienta' : 'US$0.10–US$1.99 por uso, según la herramienta');
+      assert.match(await checkout.locator('.hco-benefits').textContent(), changed ? /de US\$0\.10 \(Instalador APK\) a US\$4\.50 \(Hashcod Craft\)\. Cada uso se cobra al precio que tenía/ : /de US\$0\.10 \(Instalador APK\) a US\$1\.99 \(Hashcod Craft\)/);
       assert.doesNotMatch(await checkout.locator('.hco-summary').textContent(), /100\.00|US\$0\.80\)|Jupyter MFA está en todas las cuentas a US/);
       // RaaS with their own price (2026-12-02), added to the month's total only when they happen: PSOT certificate and Jupyter MFA
       assert.doesNotMatch(await checkout.locator('.hco-totals').textContent(), /PSOT|Jupyter/);
       const extras = await checkout.locator('.hco-extra').evaluateAll(els => els.map(e => [e.querySelector('strong').textContent, e.querySelector('.hco-extra-price').firstChild.textContent]));
-      assert.deepEqual(extras, [['Certificado PSOT', changed ? 'US$55' : 'US$67'], ['Jupyter MFA', 'US$20']]);
+      assert.deepEqual(extras, [['Certificado PSOT', changed ? 'US$55' : 'US$67'], ['Jupyter MFA', changed ? 'US$0.55' : 'US$0.50']]);
       assert.match(await checkout.locator('.hco-extras').textContent(), /Con precio propio en RaaS[\s\S]*cada certificado PSOT al emitirse a tu cuenta y cada entrada a Jupyter MFA/);
       assert.equal((await checkout.locator('.hco-extra[data-extra="psot"] .hco-extra-price small').textContent()).trim(), 'por certificado emitido a tu cuenta');
-      assert.equal((await checkout.locator('.hco-extra[data-extra="jupyter"] .hco-extra-price small').textContent()).trim(), 'por entrada (30 min)');
+      assert.equal((await checkout.locator('.hco-extra[data-extra="jupyter"] .hco-extra-price small').textContent()).trim(), 'por 3 horas');
       for (const k of ['psot', 'jupyter']) assert.equal(await checkout.locator(`.hco-extra[data-extra="${k}"] .hco-extra-icon svg`).count(), 1, 'icon of ' + k);
       assert.equal(await checkout.locator('.hco-extra[data-extra="jupyter"] svg path[fill="#F37726"]').count(), 2, 'the Jupyter logo');
       if (process.env.CHECKOUT_SHOT) { await checkout.locator(process.env.CHECKOUT_SHOT_AT || '.hco-totals').evaluate(el => el.scrollIntoView({ block: 'start' })); await page.screenshot({ path: process.env.CHECKOUT_SHOT.replace(/\.png$/, `-${width}.png`) }); }

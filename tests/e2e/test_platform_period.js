@@ -10,7 +10,8 @@ async function scenario(origin, offline = false, active = false) {
   w.ResizeObserver = class { observe() {} disconnect() {} unobserve() {} };
   let refresh, failFree = !offline, server = { ok: true, state: 'choose', serverNow: 1000, subscription: { tier: 'free', trial: { active: false } } }, calls = [];
   const nativeInterval = w.setInterval.bind(w);
-  w.setInterval = (f, ms, ...args) => { if (ms === 60000) refresh = f; return nativeInterval(f, ms, ...args); };
+  // «Tu hora» also ticks every minute. Keep the access poll (it skips a hidden tab), not that clock.
+  w.setInterval = (f, ms, ...args) => { if (ms === 60000 && String(f).includes('document.hidden')) refresh = f; return nativeInterval(f, ms, ...args); };
   if (active) {
     Object.assign(w.document.body.dataset, { hashcodPeriodDays: '20', hashcodPeriodExpiresAt: '9999999999', hashcodPeriodNow: '1000' });
     server = { ok: true, state: 'active', days: 20, expiresAt: 9999999999, serverNow: 1000, subscription: { tier: 'free', trial: { active: false } } };

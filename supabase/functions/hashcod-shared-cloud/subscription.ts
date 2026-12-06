@@ -53,7 +53,8 @@ export async function requireAccountPro(action: string, body: any): Promise<bool
 }
 
 export async function requireTools(owner: string, action: string, body: unknown) {
-  if (await requireAccountPro(action, body) || (await trialStatus(owner)).active) return;
+  // A live trial or an administrator's paid grant opens Files and shared state. The short-lived accountPro proof does too.
+  if (await requireAccountPro(action, body) || (await trialStatus(owner)).active || (await subscriptionStatus(owner)).tier === 'pro') return;
   fail(403, 'Esta función requiere Hashcod Pro. Solicita la activación de tu cuenta al administrador.');
 }
 

@@ -160,8 +160,8 @@ async function main() {
     assert.equal(await page.locator('#platform').evaluate(node => node.inert && node.dataset.hpcInert === '1'), true, 'Entry does not bypass policy consent');
     assert.equal(await page.locator('#d5PreviewPolicyFooter').evaluate(node => node.inert), false);
 
-    // The public visitor introduction now replaces the legacy welcome. It must
-    // remain touchable even while the legal-policy lock applies to the workspace.
+    // The visitor DitherField landing mount must never become inert, and the first
+    // page must NEVER auto-dismiss until #hashcodPlatformIntroEnter is pressed.
     await page.goto(origin + '/?intro=1&locked=1');
     await page.evaluate(() => {
       const mount = document.createElement('div');
@@ -170,14 +170,46 @@ async function main() {
       document.body.appendChild(mount);
     });
     assert.equal(await page.locator('#hashcodLandingMount').evaluate(node => node.inert), false,
-      'Legacy welcome must never inert the public landing mount');
+      'First-page welcome must never inert the public landing mount');
     await page.evaluate(() => window.dispatchEvent(new Event('hashcod:landing-visible')));
+    assert.equal(await page.locator('#hashcodPlatformIntro').count(), 1,
+      'Visitor landing event must never auto-dismiss the first page before its button is pressed');
+    const entered = page.evaluate(() => new Promise(resolve => window.addEventListener('hashcod:platform-intro-enter', () => resolve(true), { once: true })));
+    await page.locator('#hashcodPlatformIntroEnter').click();
+    assert.equal(await entered, true, 'Pressing the first-page button announces hashcod:platform-intro-enter');
+    await page.clock.runFor(850);
     await page.waitForSelector('#hashcodPlatformIntro', { state: 'detached' });
     assert.equal(await page.locator('#hashcodLandingMount').evaluate(node => node.inert), false);
     assert.equal(await page.locator('#platform').evaluate(node => node.inert), true,
       'The mandatory policy lock remains enforced on the workspace');
     assert.equal(await page.locator('#d5PreviewPolicyFooter').evaluate(node => node.inert), false,
       'Consent controls remain accessible');
+
+    // Reloading after dismissing must show the first page again (and reset hashcodLandingDone),
+    // except during an explicit post-login hashcodAuthTransitionReload.
+    {
+      const realContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await realContext.addInitScript(() => {
+        Object.defineProperty(navigator, 'webdriver', { get: () => false, configurable: true });
+      });
+      const realPage = await realContext.newPage();
+      await realPage.goto(origin + '/');
+      assert.equal(await realPage.locator('#hashcodPlatformIntro').count(), 1, 'First page shows on initial entry');
+      await realPage.locator('#hashcodPlatformIntroEnter').click();
+      await realPage.waitForSelector('#hashcodPlatformIntro', { state: 'detached' });
+      await realPage.evaluate(() => sessionStorage.setItem('hashcodLandingDone', '1'));
+      await realPage.reload();
+      assert.equal(await realPage.locator('#hashcodPlatformIntro').count(), 1, 'First page shows again on reload');
+      assert.equal(await realPage.evaluate(() => sessionStorage.getItem('hashcodLandingDone')), null, 'Reload resets visitor second-page dismissal');
+      await realPage.locator('#hashcodPlatformIntroEnter').click();
+      await realPage.waitForSelector('#hashcodPlatformIntro', { state: 'detached' });
+      await realPage.evaluate(() => sessionStorage.setItem('hashcodAuthTransitionReload', '1'));
+      await realPage.reload();
+      assert.equal(await realPage.locator('#hashcodPlatformIntro').count(), 0, 'Post-login transition reload skips first page once');
+      await realPage.reload();
+      assert.equal(await realPage.locator('#hashcodPlatformIntro').count(), 1, 'Subsequent user reload shows first page again');
+      await realContext.close();
+    }
 
     await page.route('**/platform-intro-map.mjs?*', route => route.abort());
     await page.goto(origin + '/?intro=1');

@@ -209,11 +209,15 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     setPrivateKey(null); setPrivateKeyName(''); setPrivateKeyError('');
   };
   const goLogin = () => { setFresh(null); setMode('login'); setError(''); setNotice(''); };
+  const reloadIntoSession = () => {
+    try { sessionStorage.setItem('hashcodAuthTransitionReload', '1'); } catch (_) { /* ignore */ }
+    window.location.reload();
+  };
   // The signature counts (and the session starts) only once the person confirms they kept it; the server answers with the problem, if any.
   async function confirmKept() {
     const { ok, data } = await call({ action: 'confirm-recovery' });
     if (!ok) return data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.';
-    if (data.signedIn) { setNotice('Entrando…'); window.location.reload(); return ''; }
+    if (data.signedIn) { setNotice('Entrando…'); reloadIntoSession(); return ''; }
     goLogin(); return '';
   }
 
@@ -223,7 +227,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     if (turnstileRequired && !token) return setError('Completa la verificación de Cloudflare antes de entrar como invitado.');
     setBusy(true); setError(''); setNotice('Abriendo tu acceso de invitado…');
     const { ok, data } = await call({ action: 'guest', turnstileToken: token });
-    if (ok && data.signedIn && data.guest?.active) { window.location.reload(); return; }
+    if (ok && data.signedIn && data.guest?.active) { reloadIntoSession(); return; }
     setBusy(false); setNotice(''); resetTurnstile();
     setError(data?.error || 'No se pudo iniciar el acceso de invitado. Intenta de nuevo.');
   }
@@ -239,7 +243,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
       setBusy(true);
       const { ok, data } = await call({ action: 'pq-login', privateKey });
       setBusy(false);
-      if (ok && data.signedIn) { setNotice('Entrando…'); window.location.reload(); return; }
+      if (ok && data.signedIn) { setNotice('Entrando…'); reloadIntoSession(); return; }
       setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
       return;
     }
@@ -270,7 +274,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     const { ok, data } = recover ? await call({ action: 'recover', code, password }) : await call({ action: mode, email: mail, password, turnstileToken: loginToken });
     if (ok && recover) { setBusy(false); setPassword(''); setAgain(''); setCode(''); setFresh({ code: data.recoveryCode, kind: 'recovered', message: data.message }); return; }
     if (ok && data.recoveryCode) { setBusy(false); setFresh({ code: data.recoveryCode, kind: 'created' }); return; }
-    if (ok && data.signedIn) { setNotice('Entrando…'); window.location.reload(); return; }
+    if (ok && data.signedIn) { setNotice('Entrando…'); reloadIntoSession(); return; }
     setBusy(false);
     if (!recover) resetTurnstile();   // Cloudflare tokens are single-use: get a fresh one for the retry.
     setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
@@ -301,7 +305,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           intro="Es una firma criptográfica ML-DSA-87 única de tu cuenta. Es la única forma de recuperar tu contraseña si la olvidas y se muestra una sola vez: guárdala en un lugar seguro y no la compartas. Tu cuenta la registra cuando confirmas que la guardaste." />}
         {fresh?.kind === 'recovered' && <RecoveryPanel code={fresh.code} title="Contraseña actualizada" action="Ir a iniciar sesión" onDone={confirmKept}
           intro={fresh.message} />}
-        {fresh?.kind === 'pq-created' && <XuDniPanel dni={fresh.dni} privateFile={fresh.privateFile} onContinue={() => { setNotice('Entrando…'); window.location.reload(); }} />}
+        {fresh?.kind === 'pq-created' && <XuDniPanel dni={fresh.dni} privateFile={fresh.privateFile} onContinue={() => { setNotice('Entrando…'); reloadIntoSession(); }} />}
         {!fresh && ai && <AiAccessPanel tabs={tabs} />}
         {!fresh && !ai && <form className="hau-inner" onSubmit={submit} noValidate>
           <h1 id="hau-title">{recover ? 'Recupera tu contraseña' : signup ? 'Crea tu cuenta' : 'Inicia sesión'}</h1>

@@ -46,7 +46,7 @@ html.hlp-open body > :not(#hashcodLandingMount) { visibility: hidden !important;
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -18px -18px;
+  inset: -18px 0;
   background: radial-gradient(ellipse at center, rgba(255,255,255,.86), rgba(255,255,255,.64) 55%, rgba(255,255,255,0) 85%);
   pointer-events: none;
 }

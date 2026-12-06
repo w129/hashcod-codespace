@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'components/platform-intro.js'
       - 'center-empty-state-build/Landing.jsx'
       - 'center-empty-state-build/DitherField.tsx'
       - 'center-empty-state-build/landing.css'
@@ -14,6 +15,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'components/platform-intro.js'
       - 'center-empty-state-build/Landing.jsx'
       - 'center-empty-state-build/DitherField.tsx'
       - 'center-empty-state-build/landing.css'

@@ -9,12 +9,25 @@
   var doc = document, body = doc.body;
   if (!body || doc.getElementById('hashcodPlatformIntro')) return;
 
-  // Once dismissed, remember it for the rest of this browser tab's session (sessionStorage, not a cookie:
-  // a fresh visit later still gets the welcome). Without this, the browser's back/forward cache (bfcache)
-  // can restore this page exactly as it looked before the "Entrar" click — overlay undismissed, from the
-  // top — making it look like the welcome "goes back to the start" every time the user navigates back.
+  // Show the first page on every fresh entry and page reload. Skip it only on browser back/forward
+  // restoration after it was already dismissed in this tab, or during the immediate post-login reload.
   var SEEN_KEY = 'hashcodPlatformIntroSeen';
-  try { if (!forced && sessionStorage.getItem(SEEN_KEY) === '1') return; } catch (e) { /* storage blocked: always show it */ }
+  var AUTH_RELOAD_KEY = 'hashcodAuthTransitionReload';
+  var navEntry = typeof performance !== 'undefined' && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var isBackForward = !!(navEntry && navEntry.type === 'back_forward');
+  var isAuthReload = false;
+  try {
+    if (sessionStorage.getItem(AUTH_RELOAD_KEY) === '1') {
+      sessionStorage.removeItem(AUTH_RELOAD_KEY);
+      isAuthReload = true;
+    }
+  } catch (e) { /* ignore */ }
+  try {
+    if (!forced && (isAuthReload || (isBackForward && sessionStorage.getItem(SEEN_KEY) === '1'))) return;
+    if (!/^#(entrar|crear-cuenta)$/.test(location.hash)) {
+      sessionStorage.removeItem('hashcodLandingDone');
+    }
+  } catch (e) { /* storage blocked: always show it */ }
   function markSeen() { try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* ignore */ } }
 
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><g transform="scale(10.66667)"><path fill="currentColor" d="M12,2c-5.185,0 -9.448,3.947 -9.95,9h6.95v-3l4,4l-4,4v-3h-6.95c0.502,5.053 4.764,9 9.95,9c5.523,0 10,-4.477 10,-10c0,-5.523 -4.477,-10 -10,-10z"/></g></svg>';
@@ -302,6 +315,7 @@
     leaving = true;
     markSeen();
     root.classList.add('is-leaving');
+    window.dispatchEvent(new CustomEvent('hashcod:platform-intro-enter'));
     var finish = function () {
       if (!root.parentNode) return;
       watcher.disconnect();
@@ -314,21 +328,25 @@
         if (policyLocked && node.id !== 'd5PreviewPolicyFooter') { node.dataset.hpcInert = '1'; return; }
         node.inert = false;
       });
-      html.style.overflow = saved[0];
       body.style.overflow = saved[1];
+      if (!html.classList.contains('hlp-open')) {
+        html.style.overflow = saved[0];
+      } else {
+        html.style.overflow = 'hidden';
+      }
       window.dispatchEvent(new CustomEvent('hashcod:platform-intro-done'));
     };
     if (immediate === true) {
-      // The new visitor landing is already mounted: remove the old overlay
-      // synchronously instead of waiting for a transition that blocks taps.
       finish();
     } else {
       root.addEventListener('transitionend', finish, { once: true });
       setTimeout(finish, 800); // also covers reduced-motion / no transition
     }
   }
-  button.addEventListener('click', enter);
-  // React only signals this when the visitor-only DitherField is actually visible.
-  // Signed-in users keep the existing legacy welcome flow unchanged.
-  window.addEventListener('hashcod:landing-visible', function () { enter(true); }, { once: true });
+  button.addEventListener('click', function () { enter(false); });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && !forced) {
+      try { if (sessionStorage.getItem(SEEN_KEY) === '1') enter(true); } catch (_) { /* ignore */ }
+    }
+  });
 })();

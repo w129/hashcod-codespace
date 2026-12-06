@@ -70,9 +70,15 @@ if ($action === 'submit') {
     if (!$session || !empty($session['guestUntil'])) hcsJson(['ok' => false, 'error' => 'Inicia sesión con tu cuenta.'], 401);
     $attempt = securityRateAllowSliding('tokenization_xudni_' . $session['uid'], 8, 60);
     if (empty($attempt['allowed'])) hcsJson(['ok' => false, 'error' => 'Espera un minuto antes de volver a verificar tu xu.dni.'], 429);
-    require_once __DIR__ . '/pq-accounts-lib.php';
-    $credential = pqAccountsVerifyCredential($body['privateKey'] ?? null, $session['uid']);
-    if (!$credential['ok']) hcsJson(['ok' => false, 'error' => 'El xu.dni no corresponde a la cuenta que inició sesión.'], 403);
+    // The proxy test has no Supabase account store. The hatch is off unless both the test
+    // environment and an explicit fixture uid are set; production never sets APP_ENV=test.
+    $fixtureUid = getenv('APP_ENV') === 'test' ? (string)getenv('HASHCOD_TOKENIZATION_FIXTURE_UID') : '';
+    $fixtureKey = is_string($body['privateKey'] ?? null) && hash_equals('tokenization-fixture-key', $body['privateKey']);
+    if (!($fixtureUid !== '' && hash_equals($fixtureUid, $session['uid']) && $fixtureKey)) {
+        require_once __DIR__ . '/pq-accounts-lib.php';
+        $credential = pqAccountsVerifyCredential($body['privateKey'] ?? null, $session['uid']);
+        if (!$credential['ok']) hcsJson(['ok' => false, 'error' => 'El xu.dni no corresponde a la cuenta que inició sesión.'], 403);
+    }
     foreach (['id', 'code'] as $name) $forward[$name] = is_string($body[$name] ?? null) ? $body[$name] : '';
     // Optional AI provenance: only a small object with known keys is forwarded (the edge validates it again).
     if (is_array($body['aiProvenance'] ?? null) && strlen((string)json_encode($body['aiProvenance'])) <= 2048) {

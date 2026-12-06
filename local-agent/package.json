@@ -7,6 +7,6 @@
   "bin": { "hashcod-local-agent": "agent.js" },
   "scripts": { "start": "node agent.js", "check": "node --check terminal-server.js && node --check gateway.js && node --check tunnel.js && node --check node-link.js && node --check agent.js" },
   "engines": { "node": ">=18" },
-  "dependencies": { "ws": "8.22.0" },
+  "dependencies": { "ws": "8.23.1" },
   "optionalDependencies": { "node-pty": "1.1.0" }
 }

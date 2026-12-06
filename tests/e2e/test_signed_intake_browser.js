@@ -173,8 +173,12 @@ const shot = (page, name, opts = {}) => shots ? page.screenshot({ path: path.joi
     await w4.getByLabel('Cédula').fill('40212345678');
     assert.equal(await w4.getByLabel('Cédula').inputValue(), '402-1234567-8', 'la cédula se formatea sola');
     await w4.getByLabel(/Mensaje/).fill('Adjunto el contrato.');
-    await w4.locator('[data-intake="picker"]').setInputFiles([{ name: 'Contrato.pdf', mimeType: 'application/pdf', buffer: pdf }, { name: 'nota.txt', mimeType: 'text/plain', buffer: note }]);
+    const [chooser] = await Promise.all([s4.page.waitForEvent('filechooser'), w4.getByRole('button', { name: 'Arrastra tus archivos aquí o elige' }).click()]);
+    await chooser.setFiles([{ name: 'Contrato.pdf', mimeType: 'application/pdf', buffer: pdf }, { name: 'nota.txt', mimeType: 'text/plain', buffer: note }]);
     assert.equal(await w4.locator('[data-intake="file"]').count(), 2);
+    const attached = w4.getByRole('list', { name: 'Archivos para enviar' });
+    assert.ok(await attached.evaluate(list => list.clientHeight >= list.scrollHeight), 'el formulario deja ver todas las filas de archivos adjuntos');
+    assert.equal(await attached.getByText('2 archivos adjuntos', { exact: true }).count(), 1);
     await shot(s4.page, 'filled-1280');
     await w4.locator('[data-intake="send"]').click();
     await w4.locator('[data-intake="receipt"]').waitFor({ timeout: 30000 });

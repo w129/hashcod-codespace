@@ -231,6 +231,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     assert(JSON.stringify(saved.draft).includes('Planes y precios'));
     // --- reload: work comes back from the database
     await page.reload({ waitUntil: 'domcontentloaded' });
+    await openToolbookTools(page);
     await page.click(slot); await page.waitForSelector('#d5BuilderTool iframe');
     const f2 = page.frameLocator('#d5BuilderTool iframe'), canvas2 = f2.frameLocator('iframe.hbd-frame');
     await canvas2.locator('h1', { hasText: 'Titular editado' }).waitFor({ timeout: 20000 });

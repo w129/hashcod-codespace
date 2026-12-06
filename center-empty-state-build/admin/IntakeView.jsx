@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { AlertCircle, Building2, CheckCircle2, Download, FileText, KeyRound, LoaderCircle, Lock, RefreshCw, Search, ShieldAlert, ShieldCheck, Trash2, Upload, UserRound } from 'lucide-react';
+import { AlertCircle, Building2, CheckCircle2, Download, FileSearch, FileText, KeyRound, LoaderCircle, Lock, RefreshCw, Search, ShieldAlert, ShieldCheck, Trash2, Upload, UserRound } from 'lucide-react';
 import { faceSvg } from '../notionist-face.js';
 import IntakeIcon from '../IntakeIcon';
 import { newAdminKey, openFile, openPersonal, parseAdminKey, saveBlob } from '../intake-crypto.js';
@@ -88,6 +88,52 @@ function KeyPanel({ adminKey, serverKemKey, held, onHeld, onRegistered }) {
   </section>;
 }
 
+function FileComparison({ files, unavailable, readOriginal }) {
+  const picker = useRef(null);
+  const [selected, setSelected] = useState('');
+  const [result, setResult] = useState(null);
+  const reference = files.find(({ file }) => String(file.n) === selected) || files[0];
+  const checking = result?.kind === 'checking';
+
+  async function compare(candidate) {
+    if (!candidate || !reference || checking) return;
+    setResult({ kind: 'checking' });
+    try {
+      const original = await readOriginal(reference.file, reference.meta);
+      const sameSize = candidate.size === original.length;
+      const bytes = sameSize ? new Uint8Array(await candidate.arrayBuffer()) : null;
+      const matches = bytes !== null && original.every((byte, i) => byte === bytes[i]);
+      setResult({ kind: matches ? 'match' : 'different', name: candidate.name });
+    } catch (e) {
+      setResult({ kind: 'error', message: e.message || 'No se pudo comprobar el archivo.' });
+    }
+  }
+
+  return <section className="hia-compare" aria-label="Comparar con el original" data-intake-admin="compare">
+    <h3><FileSearch size={16} aria-hidden="true"/> Comparar con el original</h3>
+    {!reference ? <p className="hadm-note">{unavailable}</p> : <>
+      <p className="hadm-note">Elige una copia para comprobar si su contenido coincide byte por byte. La copia permanece en este navegador.</p>
+      {files.length > 1 && <label className="hia-compare-reference">Archivo de la entrega
+        <select value={String(reference.file.n)} disabled={checking} data-intake-admin="compare-reference"
+          onChange={e => { setSelected(e.target.value); setResult(null); }}>
+          {files.map(({ file, meta }) => <option key={file.n} value={file.n}>{file.n + 1}. {meta.name || 'Archivo sin nombre'}</option>)}
+        </select>
+      </label>}
+      <button type="button" className="hadm-btn" disabled={checking} onClick={() => picker.current?.click()} data-intake-admin="compare-pick">
+        {checking ? <LoaderCircle size={15} className="hmrn-spin" aria-hidden="true"/> : <FileSearch size={15} aria-hidden="true"/>}
+        {checking ? 'Comparando…' : 'Elegir archivo para comparar'}
+      </button>
+      <input ref={picker} type="file" hidden disabled={checking} data-intake-admin="compare-picker"
+        onChange={e => { const candidate = e.target.files[0]; e.target.value = ''; void compare(candidate); }} />
+      {result && result.kind !== 'checking' && <p className="hmrn-msg" role="status" data-intake-admin="compare-result"
+        data-result={result.kind} data-tone={result.kind === 'match' ? 'ok' : result.kind === 'different' ? 'warn' : 'bad'}>
+        {result.kind === 'match' ? <CheckCircle2 size={15} aria-hidden="true"/> : <AlertCircle size={15} aria-hidden="true"/>}
+        {result.kind === 'error' ? result.message : <span><strong>{result.kind === 'match' ? 'Coincide con el original' : 'El contenido es diferente'}</strong> · {result.name}</span>}
+      </p>}
+    </>}
+  </section>;
+}
+
 function Detail({ id, held, onChanged, onDeleted, onOpened }) {
   const [data, setData] = useState(null), [error, setError] = useState(''), [busy, setBusy] = useState(false), [confirm, setConfirm] = useState(false);
   const [plain, setPlain] = useState(null), [plainError, setPlainError] = useState(''), [fileState, setFileState] = useState({});
@@ -116,12 +162,15 @@ function Detail({ id, held, onChanged, onDeleted, onOpened }) {
     try { await json(await fetchWithActionProof(`${ENDPOINT}/delete`, { id }, 'intake-delete', id)); onDeleted(id); }
     catch (e) { setError(e.message); setBusy(false); }
   }
+  async function readOriginal(f, meta) {
+    const r = await fetch(`${ENDPOINT}/file?id=${encodeURIComponent(id)}&n=${f.n}`, { credentials: 'same-origin', cache: 'no-store' });
+    if (!r.ok) throw new Error((await r.json().catch(() => null))?.error || `Error ${r.status}`);
+    return openFile(plain.key, m.eid, f.n, f.nonce, new Uint8Array(await r.arrayBuffer()), meta.sha512);
+  }
   async function getFile(f, meta) {
     setFileState(s => ({ ...s, [f.n]: { busy: true } }));
     try {
-      const r = await fetch(`${ENDPOINT}/file?id=${encodeURIComponent(id)}&n=${f.n}`, { credentials: 'same-origin', cache: 'no-store' });
-      if (!r.ok) throw new Error((await r.json().catch(() => null))?.error || `Error ${r.status}`);
-      const bytes = await openFile(plain.key, m.eid, f.n, f.nonce, new Uint8Array(await r.arrayBuffer()), meta.sha512);
+      const bytes = await readOriginal(f, meta);
       saveBlob(bytes, meta.name || `archivo-${f.n + 1}`, meta.type || 'application/octet-stream');
       setFileState(s => ({ ...s, [f.n]: { done: true } }));
     } catch (e) { setFileState(s => ({ ...s, [f.n]: { error: e.message } })); }
@@ -132,6 +181,14 @@ function Detail({ id, held, onChanged, onDeleted, onOpened }) {
   if (!data) return <section className="hadm-card"><p className="hadm-note"><LoaderCircle size={15} className="hmrn-spin"/> Comprobando la firma…</p></section>;
   const p = plain?.personal || {}, ok = data.verify.ok, empresa = p.holderType === 'empresa';
   const title = plain ? (empresa ? p.company : p.name) : 'Datos cifrados';
+  const comparable = ok && canOpen && plain
+    ? m.files.filter(f => data.verify.checks[`file${f.n}`] === true).map(file => ({ file, meta: p.files?.[file.n] || {} }))
+    : [];
+  const compareUnavailable = !ok ? 'La firma o las huellas del envío no permiten usarlo como referencia.'
+    : !v2 ? 'Esta entrega usa una versión de cifrado anterior.'
+    : !canOpen ? 'Carga la llave de esta entrega para comparar un archivo.'
+    : plainError ? 'No se pudo abrir la referencia de esta entrega.'
+    : plain ? 'Esta entrega no tiene archivos verificados disponibles.' : 'Abriendo la entrega…';
   return <section className="hadm-card hia-detail" aria-label="Detalle del envío" data-intake-admin="detail">
     <header className="hia-detail-head">
       <Face name={m.avatar} id={`d-${id}`} />
@@ -171,6 +228,8 @@ function Detail({ id, held, onChanged, onDeleted, onOpened }) {
           : <span className="hmrn-badge"><Lock size={12}/> Cifrado</span>}
       </li>; })}</ul>
 
+    <FileComparison key={comparable.length > 0 ? 'available' : 'unavailable'}
+      files={comparable} unavailable={compareUnavailable} readOriginal={readOriginal} />
     <details className="hia-checks"><summary>Comprobaciones y cifrado</summary>
       <ul>{Object.entries(data.verify.checks).map(([k, v]) => <li key={k} data-tone={v ? 'ok' : 'bad'}>{v ? <CheckCircle2 size={14}/> : <AlertCircle size={14}/>}{CHECKS[k] || `Archivo ${Number(k.slice(4)) + 1}`}</li>)}</ul>
       <p className="hadm-note">{m.encryption.kem} → {m.encryption.kdf} → {m.encryption.aead}, {m.encryption.by === 'server-migration' ? 'pasado a tu llave desde la versión anterior' : 'cifrado en el navegador de quien envió'}. Para la llave SHA3-256 <span className="hmrn-mono">{short(recipient, 24)}</span>. Firma {m.signature.algorithm} ({m.signature.name}), clave pública SHA3-256 <span className="hmrn-mono">{m.signature.publicKeySha3.slice(0, 24)}…</span></p>

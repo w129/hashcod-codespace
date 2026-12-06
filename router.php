@@ -56,6 +56,12 @@ if ($bootstrapSyncPath === '/manual.pdf') {
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') readfile($manualPdf);
     exit;
 }
+// ONAPI, Registro Mercantil and RNC, embedded in Documents → Documents. Same public treatment as the manual.
+if (preg_match('#^/legal/(onapi|mercantil|rnc)\.pdf$#', $bootstrapSyncPath, $legalDocMatch) === 1) {
+    require_once __DIR__ . '/legal-documents.php';
+    legalDocumentServe($legalDocMatch[1]);
+    exit;
+}
 // Users' servers live on sibling subdomains (s<number>.hashcodcodespace.dev, docs/SERVERS.md). Browsers treat those as the
 // SAME SITE, so they would send the platform's SameSite=Strict cookies with requests a user's server makes to our API.
 // The platform never calls its own API from a subdomain: refuse any such request outright.

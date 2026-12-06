@@ -336,8 +336,10 @@ assert(js.includes("textCardBackdrop.addEventListener('click',closeTextCardModal
 assert(!entry.includes("label: 'Installation'"),'Installation label must be removed');
 // «Inicio» abre el Centro de información (InfoCenter.jsx); los diálogos antiguos (FAQ, Card, Workspace, Text Card, Documents)
 // ya no están en el menú, aunque siguen respondiendo a su evento.
-for(const label of ["label: 'FAQ'","label: 'Card'","label: 'Workspace'","label: 'Text Card'","label: 'Documents'"]) assert(!entry.includes(label),`old menu item still in Inicio: ${label}`);
+for(const label of ["label: 'FAQ'","label: 'Card'","label: 'Workspace'","label: 'Text Card'"]) assert(!entry.includes(label),`old menu item still in Inicio: ${label}`);
+assert(entry.includes("label: 'Documents',\n    value: 'documents'"),'Documents menu leaf missing');
 const infoCenter=fs.readFileSync('first-screen-branched-menu-build/InfoCenter.jsx','utf8');
+assert(!infoCenter.includes("label: 'Documents'"),'Documents stays out of the Centro de información');
 for(const label of ['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Comandos','Atajos','Seguridad','Ayuda']) assert(infoCenter.includes(`label: '${label}'`),`Centro de información section missing: ${label}`);
 assert.equal(pkg.dependencies['@hugeicons/react'],'1.1.9','@hugeicons/react dependency changed');
 assert.equal(pkg.dependencies['@hugeicons/core-free-icons'],'4.3.5','Hugeicons icon package changed');

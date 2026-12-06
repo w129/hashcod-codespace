@@ -45,6 +45,10 @@ const items = [
       { value: 'buttons', label: 'Botones' },
       { value: 'overlays', label: 'Capas' }
     ]
+  },
+  {
+    label: 'Documents',
+    value: 'documents'
   }
 ];
 

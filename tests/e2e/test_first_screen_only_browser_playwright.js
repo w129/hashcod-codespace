@@ -233,7 +233,7 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(state.menu.display,'flex','BranchedMenu must use source flex layout');
     assert.equal(state.menu.paddingLeft,'14px','source rail offset must remain exact');
     assert(state.menu.width<=240.5,'BranchedMenu width prop must remain 240px');
-    assert.deepEqual(state.heads,[{label:'Inicio',expanded:'true'},{label:'Componentes',expanded:'false'}],'defaultOpen={[0]} must remain exact');
+    assert.deepEqual(state.heads,[{label:'Inicio',expanded:'true'},{label:'Componentes',expanded:'false'},{label:'Documents',expanded:null}],'Inicio stays open; Documents is its own menu entry');
     assert.deepEqual(state.labels,['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Comandos','Atajos','Seguridad','Ayuda','Botones','Capas'],'Inicio lists the Centro de información sections');
     assert.equal(state.active,'Inicio rápido','defaultActive is the quick start section');
     assert.equal(state.calendar.exists,true,'calendar must render below the BranchedMenu');

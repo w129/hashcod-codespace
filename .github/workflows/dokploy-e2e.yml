@@ -69,7 +69,7 @@ jobs:
           sudo docker service logs dokploy --tail 120 || true
           sudo docker ps -a || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: dokploy-e2e-report

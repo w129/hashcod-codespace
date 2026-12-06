@@ -81,9 +81,10 @@ async function waitFor(page,predicate,arg,options){
     return { corners: [px(0, 0), px(c.width - 1, 0), px(0, c.height - 1), px(c.width - 1, c.height - 1)], solid: solid / (d.length / 4), black: solid ? black / solid : 0 }; });
   assert.deepEqual(logoPx.corners, [0, 0, 0, 0], 'logo corners are transparent');
   assert(logoPx.solid > 0.05 && logoPx.solid < 0.5 && logoPx.black > 0.99, 'logo ink is opaque and black');
-  assert.equal(await page.$eval('#hashcodPlatformIntro', b => getComputedStyle(b).backgroundColor), 'rgb(255, 255, 255)', 'welcome background is white');
+  assert.equal(await page.$eval('#hashcodPlatformIntro', b => getComputedStyle(b).backgroundColor), 'rgb(247, 247, 247)', 'welcome background uses Charcoal Black alabaster base');
   assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).backgroundColor), 'rgb(0, 0, 0)', 'button background is black');
   assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).color), 'rgb(255, 255, 255)', 'button arrow contrasts with black');
+  await waitFor(page, () => [...document.querySelectorAll('.hpi-tree')].length === 2 && [...document.querySelectorAll('.hpi-tree')].every(i => i.complete && i.naturalWidth > 0), undefined, { timeout: 10000 });
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-map-title').textContent(), 'Tokenization');
   // Abajo ya no está la pregunta: una nube de logos de IA en movimiento (como LogoCloudMarquee)

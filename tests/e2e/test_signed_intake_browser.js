@@ -138,7 +138,12 @@ const shot = (page, name, opts = {}) => shots ? page.screenshot({ path: path.joi
       await win.locator('[data-intake="admin-key"]').waitFor();
       assert.equal(await win.locator('img[src$="hashcod-codespace-logo.png"]').count(), 1, 'logo de la plataforma');
       assert.equal(await win.locator('img[src$="opencriptg-mark.png"]').count(), 1, 'logo de OpencriptG');
-      assert.match(await win.locator('[data-intake="continue"]').innerText(), /Continuar[\s\S]*Crear desde 0/);
+      assert.equal((await win.locator('[data-intake="continue"]').innerText()).trim(), 'Volver al inicio');
+      assert.ok(await win.locator('[data-intake="send"]').evaluate(button => {
+        const rect = button.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return button.form && button.contains(hit);
+      }), `el botón de envío está disponible sin desplazar la ventana en ${w}`);
       await s.page.waitForTimeout(300);
       await shot(s.page, `window-${w}-${scheme}`);
       assert.equal(await s.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `cabe en ${w}`);

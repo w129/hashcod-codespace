@@ -75,6 +75,7 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
   const [f, setF] = useState(EMPTY), [files, setFiles] = useState([]), [errors, setErrors] = useState({}), [error, setError] = useState('');
   const [busy, setBusy] = useState(false), [progress, setProgress] = useState(0), [receipt, setReceipt] = useState(null), [drag, setDrag] = useState(false);
   const root = useRef(null), picker = useRef(null), first = useRef(null);
+  const errorRef = useRef(null);
   const [box, setBox] = useState(null), [step, setStep] = useState('');   // la llave pública del administrador (GET /api/intake)
   useEffect(() => {
     const c = new AbortController();
@@ -86,16 +87,30 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
 
   // Cloudflare Turnstile, si la plataforma lo exige (el mismo motor que ya cargó «Inicia sesión»).
   const tsRequired = turnstile?.enabled === true && !!turnstile?.siteKey;
-  const tsHost = useRef(null), tsWidget = useRef(null), [tsToken, setTsToken] = useState('');
+  const tsHost = useRef(null), tsWidget = useRef(null);
   useEffect(() => {
     if (!tsRequired || receipt) return;
     let live = true;
     loadTurnstile().then(() => {
       if (!live || !tsHost.current || tsWidget.current !== null) return;
-      tsWidget.current = window.turnstile.render(tsHost.current, { sitekey: turnstile.siteKey, callback: t => live && setTsToken(t), 'expired-callback': () => live && setTsToken(''), 'error-callback': () => live && setTsToken('') });
+      tsWidget.current = window.turnstile.render(tsHost.current, {
+        sitekey: turnstile.siteKey,
+        size: window.matchMedia('(max-width: 360px)').matches ? 'compact' : 'normal',
+      });
     }).catch(() => live && setError('No se pudo cargar la verificación de Cloudflare. Recarga la página.'));
     return () => { live = false; if (tsWidget.current !== null) { try { window.turnstile?.remove(tsWidget.current); } catch { /* ya no está */ } tsWidget.current = null; } };
-  }, [tsRequired, receipt]);
+  }, [tsRequired, turnstile?.siteKey, loadTurnstile, receipt]);
+
+  function currentTurnstileToken() {
+    if (tsWidget.current === null) return '';
+    try { return window.turnstile?.getResponse(tsWidget.current) || ''; }
+    catch { return ''; }
+  }
+
+  function showError(message, focus = errorRef) {
+    setError(message);
+    requestAnimationFrame(() => focus.current?.focus());
+  }
 
   // Ventana modal: el foco entra, no se escapa con Tab y Escape vuelve al inicio de sesión.
   useLayoutEffect(() => { first.current?.focus(); }, []);
@@ -131,7 +146,7 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
     const bad = check(f, files);
     setErrors(bad);
     if (Object.keys(bad).length) { setError('Revisa los campos marcados.'); requestAnimationFrame(() => root.current?.querySelector('.is-bad input, .is-bad textarea, .is-bad button')?.focus()); return; }
-    if (tsRequired && !tsToken) { setError('Completa la verificación de Cloudflare antes de enviar.'); return; }
+    if (tsRequired && !currentTurnstileToken()) { showError('Completa la verificación de Cloudflare antes de enviar.', tsHost); return; }
     if (!box?.open) { setError('El buzón del administrador aún no está abierto.'); return; }
     setBusy(true); setError(''); setProgress(0);
     const { avatar, ...rest } = f;
@@ -140,15 +155,21 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
     try {
       sealed = await sealEnvelope({ publicKey: box.encryption.publicKey, fingerprint: box.encryption.fingerprint, avatar, personal, files,
         onStep: (n, t) => setStep(`Cifrando ${n + 1} de ${t}…`) });
-    } catch (err) { setBusy(false); setStep(''); setError(err?.message || 'Este navegador no pudo cifrar el envío.'); return; }
+    } catch (err) { setBusy(false); setStep(''); showError(err?.message || 'Este navegador no pudo cifrar el envío.'); return; }
     setStep('');
+    const tsToken = currentTurnstileToken();
+    if (tsRequired && !tsToken) {
+      setBusy(false);
+      showError('La verificación de Cloudflare expiró. Complétala y vuelve a enviar.', tsHost);
+      return;
+    }
     const { status, data } = await send(sealed.envelope, sealed.cts, tsToken, setProgress);
     setBusy(false);
     // el recibo trae la huella de lo que guardó el servidor: se compara con lo que cifró este navegador
     if (status === 200 && data.ok) { setReceipt({ ...data.receipt, local: sealed.local, matches: data.receipt.files.every((x, n) => x.ctSha512 === sealed.local[n]?.ctSha512) }); return; }
     if (data.fields) setErrors(data.fields);
-    setError(data.error || 'No se pudo enviar. Intenta de nuevo.');
-    if (tsWidget.current !== null) { setTsToken(''); try { window.turnstile?.reset(tsWidget.current); } catch { /* sigue igual */ } }
+    showError(data.error || 'No se pudo enviar. Intenta de nuevo.');
+    if (tsWidget.current !== null) { try { window.turnstile?.reset(tsWidget.current); } catch { /* sigue igual */ } }
   }
 
   const download = () => {
@@ -187,7 +208,7 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
         <button type="button" className="hin-btn" onClick={download} data-intake="download-receipt">Descargar recibo (.json)</button>
       </div>
 
-      : <form className="hin-body" onSubmit={submit} noValidate>
+      : <form id={fid('form')} className="hin-body" onSubmit={submit} noValidate>
         <div className="hin-head">
           <h2 id={fid('title')}>Entrega firmada al administrador</h2>
           <p className="hin-lede">Sube tus archivos con tus datos. <b>Tu navegador</b> los cifra con <b>ML-KEM-1024</b> para la llave del administrador antes de mandarlos, y el servidor firma lo cifrado con <b>Dilithium-5 (ML-DSA-87)</b>: solo el administrador los abre, y cualquier cambio rompe la firma.</p>
@@ -231,16 +252,18 @@ export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
           <li className="hin-files-total"><span>{files.length} de {LIMITS.files}</span><span>{fmtBytes(total)} de 25 MB</span></li>
         </ul>}
 
-        {tsRequired && <div ref={tsHost} className="hin-turnstile" />}
+        {tsRequired && <div ref={tsHost} className="hin-turnstile" role="group" aria-label="Verificación de Cloudflare" aria-describedby={error ? fid('error') : undefined} tabIndex={-1} />}
         {busy && <div className="hin-progress" role="progressbar" aria-label="Enviando" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}><i style={{ transform: `scaleX(${progress})` }} /></div>}
-        {error && <p className="hin-error" role="alert" data-intake="error">{error}</p>}
-        <button type="submit" className="hin-submit" disabled={busy || !box?.open} data-intake="send">{busy ? (step || (progress < 1 ? `Enviando cifrado… ${Math.round(progress * 100)} %` : 'Firmando…')) : !box ? 'Consultando el buzón…' : 'Cifrar y enviar'}</button>
+        {error && <p ref={errorRef} id={fid('error')} className="hin-error" role="alert" tabIndex={-1} data-intake="error">{error}</p>}
       </form>}
 
       <footer className="hin-foot">
         <button type="button" className="hin-continue" onClick={onContinue} disabled={busy} data-intake="continue">
-          <span>Continuar</span><small>(Crear desde 0)</small>
+          Volver al inicio
         </button>
+        {!receipt && <button type="submit" form={fid('form')} className="hin-submit" disabled={busy || !box?.open} data-intake="send">
+          {busy ? (step || (progress < 1 ? `Enviando cifrado… ${Math.round(progress * 100)} %` : 'Firmando…')) : !box ? 'Consultando el buzón…' : 'Cifrar y enviar'}
+        </button>}
       </footer>
     </section>
   </div>, document.body);

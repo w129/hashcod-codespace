@@ -2,8 +2,8 @@
 
 Desde «Inicia sesión», sin cuenta, cualquiera puede mandar archivos al administrador con sus datos. El botón está en la fila de
 «Entrar», junto a WhatsApp y el ticket. Abre una ventana con el logotipo de Hashcod Codespace y el de OpencriptG. En ella se elige
-la cara (8 caras Notionists), si envía una persona o una empresa, los datos y los archivos. Abajo, «Continuar (Crear desde 0)» cierra
-la ventana y vuelve al inicio de sesión.
+la cara (8 caras Notionists), si envía una persona o una empresa, los datos y los archivos. El pie fijo muestra «Cifrar y enviar» para
+entregar los archivos y «Volver al inicio» para cerrar la ventana. Si el servidor acepta la entrega, la ventana muestra el recibo firmado.
 
 **El navegador de quien envía cifra** los datos personales y cada archivo con ML-KEM-1024 + HKDF-SHA256 + AES-256-GCM, para la
 **llave de entregas del administrador**. El servidor solo recibe lo cifrado: no puede leerlo. Lo **firma** con Dilithium-5 (ML-DSA-87)

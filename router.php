@@ -1,5 +1,16 @@
 <?php
 // router.php — front controller PHP (HTML nativo, no Vite/React SPA)
+// TRACE echoes the request. Answer it before any page, proxy or project host can.
+if (strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET')) === 'TRACE') {
+    @ini_set('expose_php', '0');
+    header_remove('X-Powered-By');
+    http_response_code(405);
+    header('Allow: GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS');
+    header('Content-Type: text/plain; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo "Method Not Allowed\n";
+    exit;
+}
 // Tokenized projects are served from their own isolated origin (<slug>.p.<domain>): answer them before ANY platform code
 // runs, so no session, cookie or gate ever touches that origin (constancia-project-serve.php).
 if (strtolower((string)preg_replace('/:\\d+$/', '', $_SERVER['HTTP_HOST'] ?? '')) === 'docs.p.hashcodcodespace.dev') {
@@ -612,6 +623,29 @@ if ($uri === '/.well-known/did.json' || $uri === '/constancias' || $uri === '/ve
 // (re-scanning the QR, or the "Abrir en la app" button on twindesk-pair-page.php) open the
 // installed app directly instead of the browser landing page. The fingerprint must match whatever
 // APK twindesk-download.php actually serves (see that file's header comment).
+// RFC 9116. Caddy does not serve .txt as a static file, so PHP does, including the desktop router.
+if ($uri === '/.well-known/security.txt' || $uri === '/.well-known/security-policy.txt') {
+    $securityText = __DIR__ . $uri;
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+        http_response_code(405);
+        header('Allow: GET, HEAD');
+        header('Content-Type: text/plain; charset=utf-8');
+        echo "Method Not Allowed\n";
+        exit;
+    }
+    if (!is_file($securityText)) {
+        http_response_code(404);
+        header('Content-Type: text/plain; charset=utf-8');
+        echo "Not Found\n";
+        exit;
+    }
+    header('Content-Type: text/plain; charset=utf-8');
+    header('Cache-Control: public, max-age=86400');
+    header('X-Content-Type-Options: nosniff');
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') readfile($securityText);
+    exit;
+}
+
 if ($uri === '/.well-known/assetlinks.json') {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: public, max-age=3600');

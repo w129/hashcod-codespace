@@ -32,8 +32,18 @@ function platformPeriodActive(): bool {
         && is_string($data['token'] ?? null) && $data['token'] !== '';
 }
 function platformProEnds(): ?int {
+    // The period API seals the paid term into this cookie (`proExpiresAt`). Guards read that
+    // signature so a request does not call Supabase. A live account grant can only extend it:
+    // an empty lookup (no admin key, or no grant yet) must not throw away a still-valid term.
+    if (!platformPeriodActive()) return null;
+    $data = platformPeriodData();
+    $signedUntil = is_array($data) ? ($data['proExpiresAt'] ?? null) : null;
+    $signed = is_int($signedUntil) && $signedUntil > time() ? $signedUntil : null;
     $session = hashcodAuthSession();
-    return $session !== null && platformPeriodActive() ? accountProEnds($session['uid']) : null;
+    if ($session === null) return $signed;
+    $account = accountProEnds($session['uid']);
+    if ($account === null) return $signed;
+    return $signed === null ? $account : max($signed, $account);
 }
 function platformProActive(): bool { return platformProEnds() !== null; }
 /**

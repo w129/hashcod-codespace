@@ -71,7 +71,7 @@ const waitFor = async (url, ms = 20000) => { const end = Date.now() + ms; for (;
     assert.equal(await chat.locator('.hai-brand-text').textContent(), 'ClaudeAnthropic');
     assert.equal(await chat.locator('.hai-key-steps a').getAttribute('href'), 'https://console.anthropic.com/settings/keys');
     if (shots) await page.screenshot({ path: path.join(shots, 'ia-clave.png') });
-    await chat.getByLabel(/Tu clave de API de Anthropic/).fill('sk-ant-clave-invalida-de-prueba-0000');
+    await chat.getByLabel(/Tu clave de API de Anthropic/).fill('sk-ant-example-invalid-test-key-0000000000');
     await chat.getByRole('button', { name: 'Conectar Claude' }).click();
     const keyErr = chat.locator('.hai-key .hai-error');
     await keyErr.waitFor({ timeout: 30000 });

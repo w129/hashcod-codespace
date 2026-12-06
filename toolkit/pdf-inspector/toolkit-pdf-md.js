@@ -10,6 +10,10 @@
     const TOOLKIT_PDF_JS_CDN = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs';
     const TOOLKIT_PDF_WORKER_CDN = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs';
     const TOOLKIT_TESSERACT_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    const TOOLKIT_TESSERACT_SRI = 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F';
+    // Same directory the CSP allows. Defaults would also request tesseract.js@v5.1.1 (extra path) and a core version derived from a range string.
+    const TOOLKIT_TESSERACT_WORKER = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js';
+    const TOOLKIT_TESSERACT_CORE = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1';
 
     let toolkitPdfBusy = false;
     let toolkitPdfMarkdown = '';
@@ -130,6 +134,8 @@
         toolkitTesseractReady = new Promise((resolve, reject) => {
             const s = document.createElement('script');
             s.src = TOOLKIT_TESSERACT_CDN;
+            s.integrity = TOOLKIT_TESSERACT_SRI;
+            s.crossOrigin = 'anonymous';
             s.async = true;
             s.onload = () => {
                 if (window.Tesseract) resolve(window.Tesseract);
@@ -171,6 +177,8 @@
         const pdf = await pdfjs.getDocument({ data: arrayBuffer.slice(0) }).promise;
         const maxPages = Math.min(pdf.numPages, 20);
         const worker = await Tesseract.createWorker('spa+eng', 1, {
+            workerPath: TOOLKIT_TESSERACT_WORKER,
+            corePath: TOOLKIT_TESSERACT_CORE,
             logger: (m) => {
                 if (!onProgress || !m) return;
                 if (m.status === 'recognizing text' && typeof m.progress === 'number') {

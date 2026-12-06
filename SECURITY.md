@@ -41,7 +41,7 @@ Todo clon (API y terminal) pasa por `resolveCloneTarget`, que valida con `securi
 - `script-src-attr 'none'`: los controles nativos y sus plantillas dinámicas usan `addEventListener`. Los argumentos son JSON, nunca código evaluado.
 - `wasm-unsafe-eval` permite WebAssembly para Python/PDF en el navegador; `unsafe-eval` de JavaScript sigue prohibido.
 - Los scripts y estilos embebidos reciben un nonce por respuesta. Los estilos creados por los componentes heredan ese nonce.
-- `connect-src` contiene `'self'`, los proveedores específicos utilizados (Turnstile, jsDelivr, GitHub y las APIs del mapa) y únicamente los orígenes HTTPS/WSS de Supabase configurados y el dominio de almacenamiento de ese proyecto. No incluye comodines `https:` ni `wss:`.
+- `connect-src` y `script-src` nombran directorios de jsDelivr, no el host entero: Pyodide 0.28.3, pdf.js 4.8.69, tesseract.js 5.1.1 y su núcleo, los datos de idioma `@tesseract.js-data` y `world-atlas@2` (solo conexión). Jupyter conserva el host porque el núcleo y `%pip` bajan paquetes que no tienen una ruta fija. No hay comodines `https:` ni `wss:`. El resto son Turnstile, GitHub, las APIs del mapa y únicamente los orígenes HTTPS/WSS de Supabase configurados, con el dominio de almacenamiento de ese proyecto.
 - Las imágenes externas están restringidas a los orígenes explícitos de avatares GitHub, Unsplash, Icons8 y el proyecto Supabase configurado.
 - **Excepción pendiente:** `style-src-attr 'unsafe-inline'` permite las numerosas propiedades de layout y animación existentes. Los bloques `<style>` ya no tienen esa excepción. Eliminarla por completo requiere migrar los atributos de estilo y las librerías de animación a clases/hojas de estilos.
 

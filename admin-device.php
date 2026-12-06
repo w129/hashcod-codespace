@@ -227,7 +227,7 @@ function adminAuthorized(): bool {
 
 function adminRequire(): void {
     if (!adminAuthorized()) {
-        adminJson(403, ['ok'=>false, 'error'=>'Acceso administrativo restringido: usa la IP autorizada y la CodeKey Jupyter registrada.']);
+        adminJson(403, ['ok'=>false, 'error'=>'Acceso administrativo restringido.']);
     }
 }
 
@@ -380,7 +380,7 @@ function adminDeviceApi(string $path): void {
     }
 
     if (!$allowed) {
-        adminJson(403, ['ok'=>false, 'error'=>'Estas herramientas requieren la red ' . ADMIN_DEVICE_NETWORK . ' y la CodeKey Jupyter registrada.']);
+        adminJson(403, ['ok'=>false, 'error'=>'Acceso administrativo restringido.']);
     }
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') adminJson(405, ['ok'=>false, 'error'=>'Método no permitido']);
 

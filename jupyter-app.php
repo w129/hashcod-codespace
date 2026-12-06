@@ -6,7 +6,8 @@
  *
  * Built into jupyter/ (the folder matching the address, see the Caddyfile) when the image is built (Dockerfile: `jupyter lite build` with jupyter-lite/), after the web mode of
  * the JupyterLab Launcher package the owner supplied (MIT). Same access rule as the other browser apps: any active platform
- * period (free or Pro). Own CSP: WebAssembly and workers allowed; Pyodide and its scientific packages from cdn.jsdelivr.net;
+ * period (free or Pro). Own CSP: WebAssembly and workers allowed. The main site path-pins jsDelivr; this page
+ * keeps the host because the kernel and `%pip` fetch packages that are not a fixed path. Pyodide and scientific packages from cdn.jsdelivr.net;
  * `%pip install` from PyPI. Framed only by the platform itself.
  */
 const JUPYTER_PREFIX = '/jupyter/';

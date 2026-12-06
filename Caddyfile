@@ -15,6 +15,10 @@
 # Dedicated, reserved apps origin for the browser-only Stirling PDF editor.
 # It has no platform PHP routes, cookies or document-processing API.
 http://apps.p.hashcodcodespace.dev:{$PORT:8000} {
+	@trace method TRACE
+	handle @trace {
+		respond "Method Not Allowed" 405
+	}
 	request_header -Cookie
 	root * /srv/stirling-core
 	encode zstd gzip
@@ -69,12 +73,18 @@ http://apps.p.hashcodcodespace.dev:{$PORT:8000} {
 http://docs.p.hashcodcodespace.dev:{$PORT:8000} {
 	request_header -Cookie
 	header -Set-Cookie
+	@trace method TRACE
+	handle @trace {
+		respond "Method Not Allowed" 405
+	}
+	handle {
 	reverse_proxy 127.0.0.1:8001 {
 		header_up X-L8-Railway-Real-Ip {http.request.header.X-Real-IP}
 		transport http {
 			dial_timeout 3s
 			response_header_timeout 60s
 		}
+	}
 	}
 }
 
@@ -85,6 +95,11 @@ http://*.{$HASHCOD_PROJECTS_DOMAIN:p.hashcodcodespace.dev}:{$PORT:8000}, http://
 	request_header -Cookie
 	header -Set-Cookie
 	encode zstd gzip
+	@trace method TRACE
+	handle @trace {
+		respond "Method Not Allowed" 405
+	}
+	handle {
 	reverse_proxy 127.0.0.1:8001 {
 		# Visitor IP for the per-IP limit of project origins (set replaces any forged value).
 		header_up X-L8-Railway-Real-Ip {http.request.header.X-Real-IP}
@@ -93,10 +108,15 @@ http://*.{$HASHCOD_PROJECTS_DOMAIN:p.hashcodcodespace.dev}:{$PORT:8000}, http://
 			response_header_timeout 60s
 		}
 	}
+	}
 }
 
 # Railway termina TLS en el edge. Caddy solo escucha HTTP interno en $PORT.
 http://:{$PORT:8000} {
+	@trace method TRACE
+	handle @trace {
+		respond "Method Not Allowed" 405
+	}
 	# Health check: Caddy responde cuando PHP está vivo.
 	handle /healthz {
 		rewrite * /robots.txt

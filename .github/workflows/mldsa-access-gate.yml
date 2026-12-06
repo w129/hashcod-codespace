@@ -254,8 +254,10 @@ jobs:
           ! grep -q 'id="d5SavedChatDemo"' /tmp/hashcod-home.html
           ! grep -q 'Saved Messages</h3>' /tmp/hashcod-home.html
           ! grep -q 'Acceso a Hashcod Codespace</h1>' /tmp/hashcod-home.html
-          grep -q 'id="d5RotatingTextHero"' /tmp/hashcod-home.html
-          grep -q '>Crea con </span>' /tmp/hashcod-home.html
+          grep -q 'id="d5BrandHero"' /tmp/hashcod-home.html
+          grep -q 'class="entry-brand-hashcod"' /tmp/hashcod-home.html
+          ! grep -q 'id="d5RotatingTextHero"' /tmp/hashcod-home.html
+          ! grep -q '>Crea con </span>' /tmp/hashcod-home.html
           ! grep -q 'animate-ui-global-cursor.css' /tmp/hashcod-home.html
           ! grep -q 'animate-ui-global-cursor.js' /tmp/hashcod-home.html
           ! grep -q 'id="d5SplashCursorBackground"' /tmp/hashcod-home.html

@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.50.0",
+  "version": "200.50.1",
   "channel": "stable",
-  "publishedAt": "2026-12-06T17:09:08Z",
+  "publishedAt": "2026-12-06T17:27:19Z",
   "history": [
+    {
+      "version": "200.50.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-06T17:27:19Z",
+      "title": "Cabeceras y comprobaciones",
+      "changes": [
+        "La política de contenido solo permite los directorios de jsDelivr que usa la plataforma, y el OCR comprueba el script de tesseract.",
+        "Hay un security.txt provisional y TRACE responde 405.",
+        "El acceso de administrador ya no describe la red ni la clave.",
+        "El plazo Premium+ firmado vuelve a contar, y las dependencias de skill-chat quedan parcheadas."
+      ]
+    },
     {
       "version": "200.50.0",
       "channel": "stable",
@@ -518,15 +530,6 @@
       "changes": [
         "Los botones de las IA empiezan arriba, a la altura de los logos de Hashcod Codespace y OpencriptG, y bajan centrados sobre la línea de división.",
         "La fila de Hashcod Command empieza después de la barra para no taparse."
-      ]
-    },
-    {
-      "version": "200.20.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T17:03:14Z",
-      "title": "Barra de IA en vertical sobre la línea de división",
-      "changes": [
-        "Los botones de las IA ahora van en vertical, uno debajo de otro, sobre la línea que divide el menú de Hashcod Command; el nombre sale a su derecha."
       ]
     }
   ]

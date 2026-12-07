@@ -1226,7 +1226,13 @@ if ($uri === '/' || $uri === '/index.php' || $uri === '/index.html' || $uri === 
     l8_require_html_page('index.php', true);
 }
 
-if ($uri === '/review-scientific-article' || $uri === '/review-scientific-article/') {
+if (
+    $uri === '/review-scientific-article'
+    || $uri === '/review-scientific-article/'
+    || $uri === '/review-scientific-article/access'
+    || $uri === '/review-scientific-article/access/'
+    || $uri === '/review-scientific-article/api/topt'
+) {
     require __DIR__ . '/projects/review-scientific-article/serve.php';
     exit;
 }

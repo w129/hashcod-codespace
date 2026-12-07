@@ -1,0 +1,7 @@
+# Placeholder contact. The repository has no monitored security mailbox.
+# Replace Contact with the inbox the owner actually reads, and create that mailbox, before relying on reports.
+Contact: mailto:security@hashcodcodespace.dev
+Expires: 2027-06-06T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://hashcodcodespace.dev/.well-known/security.txt
+Policy: https://hashcodcodespace.dev/.well-known/security-policy.txt

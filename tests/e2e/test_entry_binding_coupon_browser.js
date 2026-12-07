@@ -99,8 +99,8 @@ const series = Array(9865).fill('1 2 3 4 5 6 7 8').join('\n');
       assert.equal(await page.locator('#d5CodeAccessMount, #d5CodeAccessGate').count(),0,'reload must never restore the retired window');
       assert.equal((await context.request.get(base+'/api/code-access').then(r=>r.json())).bound,true,'legacy server proof remains verifiable');
       const interactionDocument=await page.evaluate(()=>performance.timeOrigin);
-      if(await page.locator('.branched-menu__head').first().getAttribute('aria-expanded')!=='true') await page.locator('.branched-menu__head').first().click();
-      await page.getByRole('button',{name:'FAQ',exact:true}).click();
+      // FAQ left the Inicio menu (Centro de información). The dialog still opens on the same event.
+      await page.evaluate(()=>window.dispatchEvent(new CustomEvent('hashcod:first-screen-branched-menu-select',{detail:{value:'faq'}})));
       await page.locator('#d5FaqCard').waitFor({state:'visible'});
       for(const label of ['General','Desarrollo','Objetivos']) {
         await page.getByRole('tab',{name:label,exact:true}).click();

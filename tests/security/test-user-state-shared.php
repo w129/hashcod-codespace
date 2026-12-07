@@ -20,7 +20,7 @@ $loader = <<<'PHP'
 function l8load(string $dir, string $file, ?string $cutRe = null): void {
     $src = preg_replace('/^<\?php/', '', file_get_contents("$dir/$file"), 1);
     if ($cutRe !== null && preg_match($cutRe, $src, $m, PREG_OFFSET_CAPTURE)) $src = substr($src, 0, $m[0][1]);
-    $src = str_replace('platformPeriodGuard(true);', '', $src);   // the consent/period gate belongs to the HTTP entry, not to the storage functions under test
+    $src = preg_replace('/platformPeriodGuard\([^;]*\);/', '', $src);   // the consent/period gate belongs to the HTTP entry, not to the storage functions under test
     eval(str_replace('__DIR__', var_export($dir, true), $src));
 }
 $_SERVER['HTTP_HOST'] = 'localhost';

@@ -14,7 +14,7 @@ slug: planes
 
 Desde el 2 de diciembre de 2026, Hashcod Pro se paga **solo con RaaS (pago por uso)**. Ya no existen el plan **Mensual de US$20** ni el **Anual de US$192**.
 
-- **Sin cuota fija.** Cada herramienta tiene su precio por uso, de **US$0.15** (las que funcionan en tu navegador) a **US$3.00** (Hashcod Craft). PdfCraft cuesta **US$0.80** por uso. Files, Buzón y Manual no se cobran.
+- **Sin cuota fija.** Los precios de partida por uso van de **US$0.10** a **US$1.99** (Hashcod Craft). PdfCraft parte de **US$0.30** por uso. Files, Buzón y Manual son gratuitos.
 - Cada uso queda en tu bitácora con su importe. Al cerrar el mes pagas **solo lo que usaste**.
 - **Activar no cuesta nada:** si todavía no usaste ninguna herramienta, el pedido de WhatsApp pide la activación por **US$0.00**.
 - Incluye acceso completo a la plataforma, IA y almacenamiento en la nube, **Hashcod Craft** (página 2 del paginador del Toolbook) y la **primera tokenización**. **PdfCraft** (página 1) está en todas las cuentas con la plataforma activa.
@@ -23,7 +23,7 @@ Desde el 2 de diciembre de 2026, Hashcod Pro se paga **solo con RaaS (pago por u
 Con **precio propio en RaaS** (se suman a tu total del mes solo cuando ocurren):
 
 - **Certificado PSOT** (comprobante de registro): **US$67 por cada certificado emitido a tu cuenta**. Se cobra a tu cuenta en el momento en que se emite, aunque lo emita el administrador.
-- **Jupyter MFA** (JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio): **abierto a todas las cuentas**, **US$20 por entrada**. Una entrada dura 30 minutos desde la última carga: recargar o volver a abrirlo dentro de ese tiempo no cobra otra vez.
+- **Jupyter MFA** (JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio) está abierto a todas las cuentas y parte de **US$0.50 por 3 horas**. El plazo empieza con cada entrada nueva. Puedes recargar o volver a abrir Jupyter con la misma cuenta durante esas 3 horas sin cargos adicionales. Si dejas un cuaderno abierto, puedes seguir trabajando sin un cobro automático al vencer el plazo.
 
 Para **solicitar constancias** desde «Mis constancias», el administrador activa el certificado PSOT en tu cuenta. Si Hashcod Pro vence, Hashcod Craft se oculta: tus documentos guardados no se borran y vuelven al renovarlo.
 

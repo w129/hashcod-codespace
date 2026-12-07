@@ -66,8 +66,8 @@ const localDay = (t, timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone, y
     j = await journal();
     const raas = await page.evaluate(() => fetch('/api/platform-raas', { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(r => r.json()));
     assert.equal(j.monthUsd, raas.totalUsd, 'el total de la bitácora cuadra con el cobro RaaS');
-    assert.equal(j.days[0].entries.find(e => e.kind === 'raas').usd, 0.29, 'drawDB: precio de herramienta del navegador');
-    assert.equal(await block.locator('.v-journal__usd').first().textContent(), 'US$0.29');
+    assert.equal(j.days[0].entries.find(e => e.kind === 'raas').usd, 0.20, 'drawDB: precio de herramienta del navegador');
+    assert.equal(await block.locator('.v-journal__usd').first().textContent(), 'US$0.20');
     assert.equal(await block.getByText('Cadena íntegra').count(), 1);
 
     // 2b) La barra de herramientas de la pantalla principal también cobra, cada una con su precio; un doble clic seguido cobra una
@@ -79,11 +79,11 @@ const localDay = (t, timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone, y
     await page.locator('#d5FileVaultTrigger').click(); await page.waitForTimeout(800); await page.keyboard.press('Escape');
     j = await journal();
     const raasToday = j.days[0].entries.filter(e => e.kind === 'raas');
-    assert.deepEqual(raasToday.map(e => [e.label, e.usd]).sort(), [['Abrió Sherlock', 0.59], ['Abrió drawDB', 0.29]], 'Sherlock una vez a US$0.59, Files sin cobro');
+    assert.deepEqual(raasToday.map(e => [e.label, e.usd]).sort(), [['Abrió Sherlock', 0.45], ['Abrió drawDB', 0.20]], 'Sherlock una vez a US$0.45, Files sin cobro');
     const summary = await page.evaluate(() => fetch('/api/platform-raas', { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(r => r.json()));
     assert.equal(summary.pricing, 'per-tool');
-    assert.deepEqual(summary.items.map(i => [i.key, i.count, i.price, i.usd]).sort(), [['1-4', 1, 0.29, 0.29], ['m-sherlock', 1, 0.59, 0.59]]);
-    assert.equal(summary.totalUsd, 0.88); assert.equal(j.monthUsd, 0.88, 'la bitácora cuadra con el cobro');
+    assert.deepEqual(summary.items.map(i => [i.key, i.count, i.price, i.usd]).sort(), [['1-4', 1, 0.20, 0.20], ['m-sherlock', 1, 0.45, 0.45]]);
+    assert.equal(summary.totalUsd, 0.65); assert.equal(j.monthUsd, 0.65, 'la bitácora cuadra con el cobro');
     const bogus = await page.evaluate(() => fetch('/api/platform-raas', { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/json' }, body: JSON.stringify({ button: 'm-inventada' }) }).then(r => r.status));
     assert.equal(bogus, 400, 'una herramienta que no está en el catálogo no se cobra');
 

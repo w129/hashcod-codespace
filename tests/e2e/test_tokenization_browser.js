@@ -35,7 +35,9 @@ const { chromium } = require('playwright');
    await page.addStyleTag({path:path.resolve(__dirname,'../../components/center-empty-state.bundle.css')});
    await page.addScriptTag({path:path.resolve(__dirname,'../../components/center-empty-state.bundle.js')});
    await page.locator('#d5ExpandingAction1').click();
-   await page.locator('.htk-send').click();await page.locator('#htk-phone').fill('+1 809 555 1234');await page.locator('#htk-email').fill('fixture@example.test');await page.locator('#htk-code').fill('chosen-code');
+   await page.locator('.htk-send').click();
+   await page.locator('#htk-dni').setInputFiles({name:'account.dni',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({alg:'test'}))});
+   await page.locator('#htk-code').fill('chosen-code');
    const out=process.env.HASHCOD_TOKENIZATION_SCREENSHOT_DIR;
    if(out){fs.mkdirSync(out,{recursive:true});await page.screenshot({path:path.join(out,`tokenization-form-${width}.png`)});}
    // Optional AI provenance: the prompt is hashed in the browser, only its SHA-512 is sent with the request.
@@ -45,6 +47,7 @@ const { chromium } = require('playwright');
    if(out)await page.screenshot({path:path.join(out,`tokenization-form-ai-${width}.png`),fullPage:true});
    await page.getByRole('button',{name:'Enviar solicitud',exact:true}).click();await page.locator('.htk-notice').waitFor();
    assert.deepEqual(submitBody.aiProvenance,{aiUse:'generated',generator:'Modelo de prueba',humanContribution:'',promptSha512:PROMPT_HASH},'provenance travels with the request');
+   assert.deepEqual(submitBody.privateKey,{alg:'test'});assert.equal(submitBody.code,'chosen-code');assert.equal(submitBody.phone,undefined);assert.equal(submitBody.email,undefined);
    assert(!JSON.stringify(submitBody).includes('alquilar'),'the prompt text never leaves the browser');
    // Accounts only send requests: the private requests area is not reachable from the platform any more.
    assert.equal(await page.getByRole('button',{name:/Área de solicitudes/}).count(),0,'no requests-area button in an account');

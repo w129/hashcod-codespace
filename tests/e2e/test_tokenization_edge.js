@@ -6,7 +6,8 @@ const period = '12345678-1234-1234-1234-123456789abc';
 const mac = async value => crypto.createHmac('sha256', 'only-a-test-secret').update(value).digest('hex');
 let active = true, revision = 'test-revision', saved = null, inserts = 0, provenanceColumn = true, constanciaColumn = true; const mineQueries = [];
 const key = 'only-a-test-administrator-key';
-const core = {
+const proKey = 'only-a-test-pro-key';
+const core = { KEY: proKey,
   fail: (status, message) => { throw Object.assign(Error(message), { status }); }, json: data => Response.json(data),
   mac, equal: (a,b) => a === b, rate: async () => {}, fileId: v => v, code: v => v,
   ticket: async data => JSON.stringify(data), openTicket: async value => {
@@ -33,11 +34,11 @@ const core = {
     if (query.startsWith('insert') && query.includes('ai_provenance')) {
       if (!provenanceColumn) throw Object.assign(new Error('column "ai_provenance" does not exist'), { code: '42703' });
       if (saved) return [];
-      inserts++; saved = {id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',file_id:values[1],file_name:values[2],mime:values[3],size:values[4],price_usd_cents:values[5],phone:values[6],email:values[7],ai_provenance:values[8].json,status:'pending',created_at:'2026-10-07T00:00:00Z',file_available:true}; return [saved];
+      inserts++; saved = {id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',file_id:values[1],file_name:values[2],mime:values[3],size:values[4],price_usd_cents:values[5],phone:'',email:'',ai_provenance:values[6].json,status:'pending',created_at:'2026-10-07T00:00:00Z',file_available:true}; return [saved];
     }
     if (query.startsWith('insert')) {
       if (saved) return [];
-      inserts++; saved = {id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',file_id:values[1],file_name:values[2],mime:values[3],size:values[4],price_usd_cents:values[5],phone:values[6],email:values[7],status:'pending',created_at:'2026-10-07T00:00:00Z',file_available:true}; return [saved];
+      inserts++; saved = {id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',file_id:values[1],file_name:values[2],mime:values[3],size:values[4],price_usd_cents:values[5],phone:'',email:'',status:'pending',created_at:'2026-10-07T00:00:00Z',file_available:true}; return [saved];
     }
     return saved ? [saved] : [];
   }
@@ -49,16 +50,25 @@ function load(name) {
   vm.runInNewContext(source,{ module, exports: module.exports, require:p=>p==='./core.ts'?core:load(p.replace('./','')), crypto:crypto.webcrypto, TextEncoder, Request, Response, Date, console });
   return module.exports;
 }
+async function proProof(action, token) {
+  const expires = Math.floor(Date.now() / 1000) + 60;
+  const subtle = crypto.webcrypto.subtle;
+  const signing = await subtle.importKey('raw', new TextEncoder().encode(proKey), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const bytes = new Uint8Array(await subtle.sign('HMAC', signing, new TextEncoder().encode('hashcod-pro-v1|' + action + '|' + token + '|' + expires)));
+  return { expires, signature: Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('') };
+}
 (async()=>{
  const { tokenization } = load('tokenization.ts');
  const token = period + '.' + await mac('period|'+period), request = new Request('https://test.invalid',{method:'POST'});
  const body = {token,id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test',name:'Spoofed name'};
  await assert.rejects(tokenization('submit',request,{...body,token:''}),e=>e.status===403);
  active=false; await assert.rejects(tokenization('submit',request,body),e=>e.status===403);active=true;
- for(const invalid of [{phone:'abc'},{phone:'+1 2'},{email:'bad'},{email:'a\n@example.test'}]) await assert.rejects(tokenization('submit',request,{...body,...invalid}),e=>e.status===400);
+ // Submit takes the short-lived account grant, not a phone number. Contact left the request when verification moved to xu.dni and the file code.
+ await assert.rejects(tokenization('submit',request,body),e=>e.status===403 && /Hashcod Pro/.test(e.message));
+ body.accountPro = await proProof('tokenization.submit', token);
  await assert.rejects(tokenization('submit',request,{...body,code:'wrong'}),e=>e.status===403);assert.equal(inserts,0);
- const result=await (await tokenization('submit',request,body)).json();
- assert.equal(result.request.status,'pending'); assert(!JSON.stringify(result).includes(body.email));assert(!JSON.stringify(result).includes(body.phone));assert(!JSON.stringify(result).includes(body.code));
+ const result=await (await tokenization('submit',request,{...body,phone:'abc',email:'bad'})).json();
+ assert.equal(result.request.status,'pending'); assert(!JSON.stringify(result).includes('abc'));assert(!JSON.stringify(result).includes('bad'));assert(!JSON.stringify(result).includes(body.email));assert(!JSON.stringify(result).includes(body.phone));assert(!JSON.stringify(result).includes(body.code));
  await tokenization('submit',request,body);assert.equal(inserts,1,'retry must not duplicate requests');assert.notEqual(saved.file_name,body.name);
  const mineEmpty=await(await tokenization('mine',request,{token})).json();assert.deepEqual(mineEmpty.requests.length,1,'the submitted request is listed for its own period');
  await assert.rejects(tokenization('mine',request,{token:''}),e=>e.status===403);
@@ -69,7 +79,7 @@ function load(name) {
  await assert.rejects(tokenization('auth',request,{token,key:'wrong'}),e=>e.status===403);
  await assert.rejects(tokenization('auth',request,{token,key:'a'.repeat(8193)}),e=>e.status===403);
  const auth=await(await tokenization('auth',request,{token,key})).json();
- const list=await(await tokenization('list',request,{token,adminTicket:auth.adminTicket})).json();assert.equal(list.requests[0].email,body.email);assert.equal(list.requests[0].phone,body.phone);assert.equal(list.requests[0].priceUsdCents,1000);
+ const list=await(await tokenization('list',request,{token,adminTicket:auth.adminTicket})).json();assert.equal(list.requests[0].email,'');assert.equal(list.requests[0].phone,'');assert.equal(list.requests[0].priceUsdCents,1000);
  const change = {token, adminTicket:auth.adminTicket, id:saved.id, expectedStatus:'pending', status:'in_progress'};
  await assert.rejects(tokenization('update',request,{...change,adminTicket:undefined}),e=>e.status===403);
  for (const invalid of [{id:'not-a-uuid'},{status:'invented'},{expectedStatus:'invented'}]) await assert.rejects(tokenization('update',request,{...change,...invalid}),e=>e.status===400);
@@ -112,5 +122,5 @@ function load(name) {
  const linked=await(await tokenization('link',request,linkBase)).json();assert.equal(linked.request.constanciaNumber,'HC-2026-000042');
  assert.equal((await(await tokenization('list',request,{token,adminTicket:auth2.adminTicket})).json()).requests[0].constanciaNumber,'HC-2026-000042');
  assert.equal((await(await tokenization('mine',request,{token})).json()).requests[0].constanciaNumber,'HC-2026-000042','the account sees its constancia number');
- console.log('Tokenization Edge: period, code, contacts, canonical metadata, idempotency, private list, expiry, rotation, AI provenance and constancia link OK');
+ console.log('Tokenization Edge: period, account grant, file code, ignored contact, canonical metadata, idempotency, private list, expiry, rotation, AI provenance and constancia link OK');
 })().catch(e=>{console.error(e);process.exitCode=1});

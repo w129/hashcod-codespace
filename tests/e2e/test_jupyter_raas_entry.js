@@ -1,8 +1,8 @@
 'use strict';
 // Jupyter MFA with RaaS (2026-12-02), through the real PHP router and its real guards (no HASHCOD_JUPYTER_OPEN, no HASHCOD_ADDONS_OPEN):
 //  - open to every signed-in account without an assignment; a visitor without an account is still refused;
-//  - an entry is US$20, charged by the server when an app page (lab/index.html) is loaded — not on the HEAD the platform's window
-//    sends first, and not again on a reload inside 30 minutes;
+//  - an entry is US$0.50, charged by the server when an app page (lab/index.html) is loaded — not on the HEAD the platform's window
+//    sends first, and not again on a reload inside three hours;
 //  - the charge belongs to the account: another browser of the same account sees it in /api/platform-raas.
 // The JupyterLite build is a two-page stand-in folder (HASHCOD_JUPYTER_DIR): this test is about access and billing, not JupyterLab.
 const assert = require('node:assert/strict');
@@ -51,23 +51,28 @@ const raasDir = path.join(root, 'data_storage', 'platform-raas');
     const first = await lab(browserA);
     assert.equal(first.status, 200, 'an account without Pro and without any assignment enters Jupyter MFA');
     assert.match(await first.text(), /<p>lab<\/p>/);
-    assert.deepEqual(await jupyterLine(browserA), { key: 'm-jupyter', label: 'Jupyter MFA', count: 1, price: 20, usd: 20 }, 'one entry: US$20');
+    assert.deepEqual(await jupyterLine(browserA), { key: 'm-jupyter', label: 'Jupyter MFA', count: 1, price: 0.50, usd: 0.50 }, 'one entry: US$0.50');
 
     assert.equal((await lab(browserA)).status, 200);
-    assert.equal((await lab(browserB)).status, 200, 'a second browser of the same account inside 30 minutes');
-    assert.equal((await jupyterLine(browserA)).count, 1, 'reloads and a second tab inside 30 minutes are the same entry');
+    assert.equal((await lab(browserB)).status, 200, 'a second browser of the same account inside three hours');
+    assert.equal((await jupyterLine(browserA)).count, 1, 'reloads and a second tab inside three hours are the same entry');
 
-    assert.equal((await jupyterLine(browserB)).usd, 20, 'the charge is the account\'s: another browser of it sees it');
+    assert.equal((await jupyterLine(browserB)).usd, 0.50, 'the charge is the account\'s: another browser of it sees it');
     assert.equal(await jupyterLine(anonymous), null, 'and a browser without that account does not');
 
-    // 31 minutes later (the entry's file, as the server left it, moved back in time): a new entry
+    // Move the initial expiry close to now and verify that opening another browser does not extend it.
     const entry = path.join(raasDir, bucket + '.m-jupyter.entry');
     assert.ok(fs.existsSync(entry), 'the entry window is kept per account');
-    fs.writeFileSync(entry, String(Math.floor(Date.now() / 1000) - 31 * 60));
+    assert.ok(Number(fs.readFileSync(entry, 'utf8').split(':')[1]) >= exp - 86400 + 10800);
+    const almostExpired = `expires:${Math.floor(Date.now() / 1000) + 30}`;
+    fs.writeFileSync(entry, almostExpired);
+    assert.equal((await lab(browserB)).status, 200);
+    assert.equal(fs.readFileSync(entry, 'utf8'), almostExpired, 'the expiry is fixed from the initial charge');
+    fs.writeFileSync(entry, `expires:${Math.floor(Date.now() / 1000) - 1}`);
     assert.equal((await lab(browserB)).status, 200);
     const after = await jupyterLine(browserA);
-    assert.deepEqual([after.count, after.usd], [2, 40], 'after 30 minutes away, entering again is a second entry: US$40');
-    console.log('Jupyter MFA RaaS: open to every account, US$20 per entry charged by the server on the app page, HEAD and reloads inside 30 min free, billed to the account OK');
+    assert.deepEqual([after.count, after.usd], [2, 1], 'after the original three hours, a second entry brings the total to US$1');
+    console.log('Jupyter MFA RaaS: open to every account, US$0.50 per entry charged by the server on the app page, HEAD and reloads inside three hours free, billed to the account OK');
   } finally {
     server.kill();
     for (const f of [bucket + '.json', bucket + '.m-jupyter.entry']) fs.rmSync(path.join(raasDir, f), { force: true });

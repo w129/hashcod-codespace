@@ -11,7 +11,7 @@ export function loadRaasPrices() {
   return pending;
 }
 
-/** {clave: {label, price}} de una respuesta del servidor, o null si no trae precios. */
+/** Precios y, cuando corresponde, duración de la entrada que devuelve el servidor. */
 export function pricesFrom(data) {
   const p = data?.prices;
   return p && typeof p === 'object' && !Array.isArray(p) && Object.values(p).every(x => Number.isFinite(x?.price)) ? p : null;
@@ -25,6 +25,11 @@ export function useRaasPrices() {
 
 /** US$67 / US$0.80: sin decimales cuando el precio es entero. */
 export const priceText = n => `US$${Number(n).toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
+
+export function raasEntryPriceNote(entry) {
+  const hours = entry?.durationSeconds / 3600;
+  return Number.isInteger(hours) && hours > 0 ? `por ${hours} ${hours === 1 ? 'hora' : 'horas'}` : 'por entrada';
+}
 
 // Lo que se cobra aparte, por entrada o por certificado: no cuenta en el rango «por uso».
 export const RAAS_OWN_PRICE_KEYS = Object.freeze(['m-jupyter', 'psot-cert']);

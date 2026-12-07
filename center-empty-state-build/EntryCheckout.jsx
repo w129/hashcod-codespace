@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AFFILIATE_PARTNERS, cedulaChecksumOk, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, RAAS_RATE } from './checkout-data';
-import { perUseRange, priceText, pricesFrom } from './raas-prices';
+import { perUseRange, priceText, pricesFrom, raasEntryPriceNote } from './raas-prices';
 import JupyterIcon from './JupyterIcon';
 import PsotIcon from './PsotIcon';
 import CodecPreview from './CodecPreview';
@@ -144,10 +144,16 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
         <section className="hco-extras" aria-labelledby="hco-extras-title">
           <h2 id="hco-extras-title">Con precio propio en RaaS</h2>
           <p>Se suman a tu total del mes solo cuando ocurren: cada certificado PSOT al emitirse a tu cuenta y cada entrada a Jupyter MFA.</p>
-          {SEPARATE_EXTRAS.map(x => { const Icon = EXTRA_ICON[x.key]; return <div key={x.key} className="hco-extra" data-extra={x.key}>
-            <span className={`hco-extra-icon hco-extra-icon--${x.key}`}><Icon /></span>
-            <span className="hco-extra-name"><strong>{x.label}</strong><small>{x.detail}</small></span>
-            <span className="hco-extra-price" data-testid={`extra-price-${x.key}`}>{prices?.[x.raasKey] ? priceText(prices[x.raasKey].price) : '…'}{x.priceNote && <small>{x.priceNote}</small>}</span></div>; })}
+          {SEPARATE_EXTRAS.map(x => {
+            const Icon = EXTRA_ICON[x.key];
+            const price = prices?.[x.raasKey];
+            const priceNote = x.priceNote ?? raasEntryPriceNote(price);
+            return <div key={x.key} className="hco-extra" data-extra={x.key}>
+              <span className={`hco-extra-icon hco-extra-icon--${x.key}`}><Icon /></span>
+              <span className="hco-extra-name"><strong>{x.label}</strong><small>{x.detail}</small></span>
+              <span className="hco-extra-price" data-testid={`extra-price-${x.key}`}>{price ? priceText(price.price) : '…'}<small>{priceNote}</small></span>
+            </div>;
+          })}
         </section>
         <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>Cada herramienta tiene su precio por uso, según lo que cuesta servirla{range ? `: de ${formatUsd(range.low.price, 2)} (${range.low.label}) a ${formatUsd(range.high.price, 2)} (${range.high.label})` : ''}. Cada uso se cobra al precio que tenía cuando lo hiciste</li><li>Cada uso queda en tu bitácora diaria con su importe; Files, Buzón y Manual no se cobran</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp y el asesor renueva tu acceso</li></ul></div>
         <CodecPreview />

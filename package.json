@@ -9,6 +9,6 @@
   },
   "dependencies": {
     "agent-browser": "^0.34.0",
-    "ws": "^8.21.3"
+    "ws": "^8.23.1"
   }
 }

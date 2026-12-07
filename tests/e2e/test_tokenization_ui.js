@@ -5,6 +5,7 @@ async function until(check) { for (let n = 0; n < 150; n++) { if (check()) retur
 async function scenario(origin) {
  const dom = new JSDOM('<body><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer></body>', { url:origin, runScripts:'dangerously', pretendToBeVisual:true });
  dom.window.TextEncoder = TextEncoder; dom.window.TextDecoder = TextDecoder;   // browsers have them; jsdom does not
+ if (!dom.window.Blob.prototype.text) dom.window.Blob.prototype.text = function () { return new Promise((resolve, reject) => { const reader = new dom.window.FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = () => reject(reader.error); reader.readAsText(this); }); };
  const w=dom.window;w.scrollTo=()=>{};w.matchMedia=()=>({matches:true,addEventListener(){},removeEventListener(){}});w.ResizeObserver=class{observe(){}unobserve(){}disconnect(){}};
  const now=Math.floor(Date.now()/1000);Object.assign(w.document.body.dataset,{hashcodPeriodDays:'10',hashcodPeriodExpiresAt:String(now+864000),hashcodPeriodNow:String(now)});
  const file={id:'fv_testfile123',name:'<img src=x onerror=alert(1)>.pdf',size:4,type:'application/pdf',totpProtected:true,priceUsdCents:1234};
@@ -18,7 +19,7 @@ async function scenario(origin) {
   assert.equal(options.credentials,'same-origin');assert.equal(options.headers['X-Requested-With'],'XMLHttpRequest');
   if(body.action==='submit') {
    saves++;if(failSave)return Response.json({ok:false,error:'No se pudo guardar.'},{status:503});
-   assert.equal(body.code,'chosen-code');assert.equal(body.email,'fixture@example.test');assert.equal(body.phone,'+1 809 555 1234');return Response.json({ok:true,request:{id:'abcdef12-fixture',status:'pending'}});
+   assert.equal(body.code,'chosen-code');assert.deepEqual(body.privateKey,{alg:'test'});assert.equal(body.email,undefined);assert.equal(body.phone,undefined);return Response.json({ok:true,request:{id:'abcdef12-fixture',status:'pending'}});
   }
   if(body.action==='open')return Response.json({ok:true,open:false,code:'area_key_missing',reason:'Agrega la clave del área en Railway.'});
   if(body.action==='auth'){if(body.key!=='test-admin-key')return Response.json({ok:false,error:'Clave incorrecta.'},{status:403});loggedIn=true;return Response.json({ok:true,expiresAt:now+900});}
@@ -35,9 +36,11 @@ async function scenario(origin) {
   await until(()=>w.document.querySelector('#d5ExpandingAction1'));
   w.document.querySelector('#d5ExpandingAction1').click();await until(()=>w.document.querySelector('[data-htk-file-id]'));
   assert.equal(w.document.querySelector('main').inert,true);assert(!w.document.querySelector('#d5TokenizationTool img'),'Filename caused HTML injection');
-  w.document.querySelector('.htk-send').click();await until(()=>w.document.querySelector('#htk-phone'));
-  assert.equal(w.document.activeElement.id,'htk-phone');
-  await set('htk-phone','+1 809 555 1234');await set('htk-email','fixture@example.test');await set('htk-code','chosen-code');submit();submit();
+  w.document.querySelector('.htk-send').click();await until(()=>w.document.querySelector('#htk-dni'));
+  assert.equal(w.document.activeElement.id,'htk-dni');
+  const dni=new w.File([JSON.stringify({alg:'test'})],'account.dni',{type:'application/json'});
+  const dniInput=w.document.getElementById('htk-dni');Object.defineProperty(dniInput,'files',{configurable:true,value:{0:dni,length:1,item:()=>dni}});dniInput.dispatchEvent(new w.Event('change',{bubbles:true}));await wait();
+  await set('htk-code','chosen-code');submit();submit();
   await until(()=>w.document.querySelector('.htk-error'));assert.equal(saves,1,'Double submission was not prevented');assert(w.document.querySelector('#htk-code'),'Failure discarded form');
   failSave=false;submit();await until(()=>w.document.querySelector('.htk-notice'));assert(w.document.querySelector('.htk-send').disabled);assert(!w.document.querySelector('#htk-code'));
   // Accounts only send requests: no way into the private requests area from the platform.
@@ -60,7 +63,7 @@ async function scenario(origin) {
   for(const value of ['in_progress','delayed','awaiting_payment','completed']){await change(value);assert.equal(w.document.querySelector('.htk-status-select').value,value);}
   button('Actualizar').click();await wait();await until(()=>!button('Actualizar').disabled);assert.equal(w.document.querySelector('.htk-status-select').value,'completed');
   failUpdate=true;await change('pending');assert.equal(w.document.querySelector('.htk-status-select').value,'completed');assert(w.document.querySelector('.htk-error'));failUpdate=false;
-  console.log(`Tokenization UI ${origin}: account file selection, contacts, failures, duplicate guard, XSS and focus; admin-only area open without lock, uploaded files listed, key fallback and states OK`);
+  console.log(`Tokenization UI ${origin}: account file selection, xu.dni, failures, duplicate guard, XSS and focus; admin-only area open without lock, uploaded files listed, key fallback and states OK`);
  } finally {dom.window.close();}
 }
 (async()=>{await scenario('https://hashcodcodespace.dev');await scenario('http://127.0.0.1:8000')})().catch(e=>{console.error(e);process.exitCode=1});

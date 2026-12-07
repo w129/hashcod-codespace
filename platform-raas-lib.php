@@ -18,16 +18,9 @@ const RAAS_MONTHS_KEPT = 3;        // current month plus two prior, enough to re
 const RAAS_TTL = 95 * 86400;       // a little over 3 months, so a key never outlives RAAS_MONTHS_KEPT
 
 /**
- * Precio por uso de cada herramienta (US$ por cada vez que se abre de verdad), según lo que cuesta servirla:
- *   0.15–0.29  trabajan solo en tu navegador (no gastan servidor)
- *   0.35–0.59  usan el servidor (procesar, guardar, publicar, buscar)
- *   0.69–0.99  IA, entrenamiento o firma con sello de tiempo
- *   1.19–1.49  varias IA a la vez, máquinas o nubes emuladas
- *   1.00       MCSI skill-creation (decisión del dueño, 2026-12-02)
- *   0.80       PdfCraft · 3.00 Hashcod Craft (decisión del dueño, 2026-12-02; las dos entradas de Craft, Toolbook y paginador, usan «3-2»)
- *  20.00      Jupyter MFA, por entrada (abierto a todas las cuentas; se cobra en el servidor al cargar su página, raasChargeEntry)
- *  67.00      cada certificado PSOT emitido a una cuenta (se cobra a esa cuenta en el servidor al sellarse, constancia.php)
- * Files, Buzón y Manual son la base de la plataforma: no se cobran ni se anotan.
+ * Tarifas de partida en USD: navegador (0.10–0.30), servidor (0.40–0.60), IA (0.39–0.60) y nubes (0.79–0.99).
+ * OpenFilm Studio (1.49) y Hashcod Craft (1.99) se cobran por uso. Jupyter MFA (0.50) se cobra por una ventana de 3 horas.
+ * Cada certificado PSOT emitido cuesta 67.00. Files, Buzón y Manual forman parte de la plataforma.
  * Claves: las del Gitbook (ToolbookPanel.jsx, «1-1»…) y las de la barra de herramientas (data-raas en entry.jsx, «m-…»).
  * Estos son los precios de partida: el administrador puede cambiarlos (Negocio › Precios RaaS, raasSetPrice); raasCatalog() da los vigentes.
  * @return array<string, array{0:string,1:float}> clave => [nombre, precio]
@@ -35,22 +28,34 @@ const RAAS_TTL = 95 * 86400;       // a little over 3 months, so a key never out
 function raasDefaultCatalog(): array {
     return [
         // Toolbook
-        '1-1' => ['Cuaderno de IA', 0.79], '1-2' => ['Diagramas', 0.39], '1-3' => ['Backend', 0.89], '1-4' => ['drawDB', 0.29],
-        '2-1' => ['Empaquetador', 0.25], '2-2' => ['Espacio de agentes', 0.49], '2-3' => ['Hashcod Bash', 0.29], '2-4' => ['Constructor visual', 0.59],
-        '3-1' => ['Escáner OCR', 0.29], '3-2' => ['Hashcod Craft', 3.00], '3-3' => ['Anatomy', 0.79], '3-4' => ['OpenCode', 0.29],
-        '4-1' => ['OpenDesign', 0.59], '4-2' => ['TwinDesk', 0.49], '4-3' => ['Instalador APK', 0.15], '4-4' => ['Sistema de Diseño', 0.29],
-        '5-1' => ['OpenFilm Studio', 0.99], '5-2' => ['Enviar archivos', 0.19], '5-3' => ['Mis servidores', 0.69],
+        '1-1' => ['Cuaderno de IA', 0.49], '1-2' => ['Diagramas', 0.20], '1-3' => ['Backend', 0.60], '1-4' => ['drawDB', 0.20],
+        '2-1' => ['Empaquetador', 0.15], '2-2' => ['Espacio de agentes', 0.49], '2-3' => ['Hashcod Bash', 0.20], '2-4' => ['Constructor visual', 0.45],
+        '3-1' => ['Escáner OCR', 0.20], '3-2' => ['Hashcod Craft', 1.99], '3-3' => ['Anatomy', 0.60], '3-4' => ['OpenCode', 0.30],
+        '4-1' => ['OpenDesign', 0.55], '4-2' => ['TwinDesk', 0.49], '4-3' => ['Instalador APK', 0.10], '4-4' => ['Sistema de Diseño', 0.20],
+        '5-1' => ['OpenFilm Studio', 1.49], '5-2' => ['Enviar archivos', 0.40], '5-3' => ['Mis servidores', 0.50],
         // Barra de herramientas de la pantalla principal
-        'm-pdf' => ['Analizar PDF', 0.35], 'm-hin' => ['Fábrica de miniredes', 0.89], 'm-analysis' => ['Biblioteca de análisis', 0.25],
-        'm-apk' => ['ApkStart', 0.15], 'm-jupyter' => ['Jupyter MFA', 20.00], 'm-forms' => ['Formularios PSOT', 0.20],
-        'm-seal' => ['Constancias de activos', 0.99], 'm-cloudroom' => ['Cloudroom', 1.49], 'm-ubuntu' => ['Ubuntu Server', 0.59],
-        'm-mail' => ['Correo (Mailflare)', 0.15], 'm-sherlock' => ['Sherlock', 0.59], 'm-cloud-services' => ['Hashcod Cloud Services', 1.19],
-        'm-pdfcraft' => ['PdfCraft', 0.80],   // página 1 del paginador: al abrirse de verdad (PdfcraftTool.jsx, onOpened)
-        'm-skills' => ['MCSI skill-creation', 1.00],   // una vez por pestaña, en el primer cambio real (lib/platform-raas.js)
+        'm-pdf' => ['Analizar PDF', 0.25], 'm-hin' => ['Fábrica de miniredes', 0.59], 'm-analysis' => ['Biblioteca de análisis', 0.15],
+        'm-apk' => ['ApkStart', 0.10], 'm-jupyter' => ['Jupyter MFA', 0.50], 'm-forms' => ['Formularios PSOT', 0.15],
+        'm-seal' => ['Constancias de activos', 0.60], 'm-cloudroom' => ['Cloudroom', 0.99], 'm-ubuntu' => ['Ubuntu Server', 0.45],
+        'm-mail' => ['Correo (Mailflare)', 0.40], 'm-sherlock' => ['Sherlock', 0.45], 'm-cloud-services' => ['Hashcod Cloud Services', 0.79],
+        'm-pdfcraft' => ['PdfCraft', 0.30],   // página 1 del paginador: al abrirse de verdad (PdfcraftTool.jsx, onOpened)
+        'm-skills' => ['MCSI skill-creation', 0.60],   // una vez por pestaña, en el primer cambio real (lib/platform-raas.js)
         // Cobros que solo hace el servidor (raasServerOnly): el navegador no puede anotarlos
         'psot-cert' => ['Certificado PSOT', 67.00],
     ];
 }
+// Centavos de la tarifa anterior. Los contadores sin precio y los contadores Redis con esa tarifa siguen siendo legibles.
+const RAAS_LEGACY_PRICE_CENTS = [
+    '1-1' => 79, '1-2' => 39, '1-3' => 89, '1-4' => 29,
+    '2-1' => 25, '2-3' => 29, '2-4' => 59, '3-1' => 29,
+    '3-2' => 300, '3-3' => 79, '3-4' => 29, '4-1' => 59,
+    '4-3' => 15, '4-4' => 29, '5-1' => 99, '5-2' => 19,
+    '5-3' => 69, 'm-pdf' => 35, 'm-hin' => 89, 'm-analysis' => 25,
+    'm-apk' => 15, 'm-jupyter' => 2000, 'm-forms' => 20, 'm-seal' => 99,
+    'm-cloudroom' => 149, 'm-ubuntu' => 59, 'm-mail' => 15, 'm-sherlock' => 59,
+    'm-cloud-services' => 119, 'm-pdfcraft' => 80, 'm-skills' => 100,
+];
+
 // ---- Precios que pone el administrador ----
 // Un solo documento (shared-kv en producción, un archivo sin base de datos): {prices: {clave: centavos}, seen: {clave: [centavos…]},
 // log: [{key, from, to, at, by}]}. «seen» guarda cada precio que tuvo una herramienta, para poder leer los contadores de cada precio
@@ -92,7 +97,8 @@ function raasPriceVariants(string $button): array {
     $default = raasDefaultCatalog()[$button][1] ?? null;
     if ($default === null) return [];
     $seen = array_filter((array)(raasPriceDoc()['seen'][$button] ?? []), 'is_int');
-    return array_values(array_unique(array_merge([raasCents($default)], $seen, [raasCents(raasPrice($button))])));
+    $baseline = raasCents($default);
+    return array_values(array_unique(array_merge([$baseline, RAAS_LEGACY_PRICE_CENTS[$button] ?? $baseline], $seen, [raasCents(raasPrice($button))])));
 }
 
 /** Cambia el precio de una herramienta (null o el de partida: vuelve al de partida). Rige desde ahora; lo ya usado no cambia. */
@@ -139,8 +145,10 @@ function raasPriceAdminView(): array {
     foreach (raasCatalog() as $key => [$label, $price]) {
         $group = in_array($key, raasServerOnly(), true) ? 'server' : (str_starts_with($key, 'm-') ? 'toolbar' : 'gitbook');
         $unit = $key === 'psot-cert' ? 'certificado' : ($key === 'm-jupyter' ? 'entrada' : 'uso');
-        $tools[] = ['key' => $key, 'label' => $label, 'group' => $group, 'unit' => $unit, 'price' => $price, 'default' => $defaults[$key][1],
+        $tool = ['key' => $key, 'label' => $label, 'group' => $group, 'unit' => $unit, 'price' => $price, 'default' => $defaults[$key][1],
             'changed' => raasCents($price) !== raasCents($defaults[$key][1]), 'changedAt' => $changedAt[$key] ?? null];
+        if ($unit === 'entrada') $tool['durationSeconds'] = RAAS_ENTRY_WINDOW;
+        $tools[] = $tool;
     }
     $labels = raasButtons();
     $log = array_map(fn($c) => ['key' => (string)$c['key'], 'label' => $labels[$c['key']] ?? (string)$c['key'], 'from' => (float)$c['from'], 'to' => (float)$c['to'], 'at' => (int)$c['at']],
@@ -150,8 +158,8 @@ function raasPriceAdminView(): array {
 
 /** Claves que solo cobra el servidor: POST /api/platform-raas las rechaza (Jupyter se cobra al cargar, el PSOT al emitirse). */
 function raasServerOnly(): array { return ['m-jupyter', 'psot-cert']; }
-/** Una entrada a Jupyter MFA dura 30 minutos desde la última carga: recargar o volver a abrir dentro de ese tiempo no cobra otra vez. */
-const RAAS_ENTRY_WINDOW = 1800;
+/** Una entrada a Jupyter MFA dura tres horas a partir del cobro inicial. */
+const RAAS_ENTRY_WINDOW = 3 * 3600;
 /** clave => nombre (compatibilidad con quien solo necesita los nombres). */
 function raasButtons(): array { return array_map(fn($item) => $item[0], raasCatalog()); }
 function raasPrice(string $key): float { return (float)(raasCatalog()[$key][1] ?? 0.0); }
@@ -165,7 +173,7 @@ function raasMonthsToCheck(): array {
 }
 
 function raasSummarize(array $byButton): array {
-    // claves «botón@centavos»: usos contados con ese precio; «botón» sola: usos de antes de los precios editables, al precio de partida
+    // Claves «botón@centavos»: usos al precio indicado. «botón» sola: usos anteriores a los precios editables.
     $labels = raasButtons();
     $defaults = raasDefaultCatalog();
     $lines = [];
@@ -174,17 +182,19 @@ function raasSummarize(array $byButton): array {
         if (preg_match('/^([a-z0-9-]+)(?:@(\d{1,6}))?$/D', (string)$raw, $m) !== 1 || !isset($labels[$m[1]])) continue;
         $count = (int)$count;
         if ($count <= 0) continue;
-        $cents = isset($m[2]) ? (int)$m[2] : raasCents($defaults[$m[1]][1]);
+        $cents = isset($m[2]) ? (int)$m[2] : (RAAS_LEGACY_PRICE_CENTS[$m[1]] ?? raasCents($defaults[$m[1]][1]));
         $totalClicks += $count;
         $lines[$m[1] . '@' . $cents] = ['key' => $m[1], 'cents' => $cents, 'count' => ($lines[$m[1] . '@' . $cents]['count'] ?? 0) + $count];
     }
     // una línea por herramienta y precio: si el precio cambió en el mes, cada uso se ve con el que tenía
     $items = array_values(array_map(fn($l) => ['key' => $l['key'], 'label' => $labels[$l['key']], 'count' => $l['count'], 'price' => (float)($l['cents'] / 100), 'usd' => round($l['count'] * $l['cents'] / 100, 2)], $lines));
     usort($items, fn($a, $b) => $b['usd'] <=> $a['usd'] ?: $b['count'] <=> $a['count']);
+    $prices = array_map(fn($item) => ['label' => $item[0], 'price' => $item[1]], raasCatalog());
+    $prices['m-jupyter']['durationSeconds'] = RAAS_ENTRY_WINDOW;
     return [
         'month' => raasCurrentMonth(),
         'pricing' => 'per-tool',            // cada herramienta tiene su precio (raasCatalog); ya no hay una tarifa única
-        'prices' => array_map(fn($item) => ['label' => $item[0], 'price' => $item[1]], raasCatalog()),
+        'prices' => $prices,
         'items' => $items,
         'totalClicks' => $totalClicks,
         'totalUsd' => round(array_sum(array_column($items, 'usd')), 2),
@@ -340,26 +350,36 @@ function raasChargeAccount(array $account, string $button, string $label): array
 
 /**
  * One entry to a tool billed per entry (Jupyter MFA): charged to the signed-in account (the browser without one), at most once per
- * RAAS_ENTRY_WINDOW since the last load, so a reload or a second tab inside that time is the same entry. Returns whether it charged.
+ * RAAS_ENTRY_WINDOW from the initial charge. A reload or a second tab uses the same window without extending it.
  */
 function raasChargeEntry(string $button): bool {
     $buckets = raasSessionBuckets();
-    $bucket = $buckets[0] ?? platformVisitorId();
+    $visitor = platformVisitorId();
+    $bucket = $buckets[0] ?? $visitor;
     // a new entry that would pass the account's monthly limit is not opened (RaasBudgetExceeded); one already open goes on
-    $allowed = raasBudgetAllows(array_merge([platformVisitorId()], $buckets), $bucket, $button);
-    $claim = sharedStateConfigured() ? sharedStateClaim('raas-entry', $bucket . ':' . $button, RAAS_ENTRY_WINDOW) : null;
-    // already claimed: the same entry — push its window forward (same key sharedStateClaim wrote)
-    if ($claim === false) { sharedStateSetEx('claim:raas-entry', $bucket . ':' . $button, '1', RAAS_ENTRY_WINDOW); return false; }
-    if ($claim === true && !$allowed) { sharedStateDel('claim:raas-entry', $bucket . ':' . $button); throw new RaasBudgetExceeded(raasBudgetGet($bucket)['limit']); }
+    $allowed = raasBudgetAllows(array_merge([$visitor], $buckets), $bucket, $button);
+    $claim = null;
+    if (sharedStateConfigured()) {
+        $entryKey = $bucket . ':' . $button;
+        if ($allowed) {
+            $claim = sharedStateClaim('raas-entry', $entryKey, RAAS_ENTRY_WINDOW);
+            if ($claim === false) return false;
+        } elseif (sharedStateGet('claim:raas-entry', $entryKey) !== null) {
+            return false; // A paid entry can continue even if the account reaches its spending limit.
+        }
+    }
     if ($claim === null) {
         $fh = @fopen(raasDir() . '/' . $bucket . '.' . $button . '.entry', 'c+');
         if ($fh === false) return false;
         try {
             flock($fh, LOCK_EX);
-            $last = (int)stream_get_contents($fh);
-            if ($last > 0 && time() - $last < RAAS_ENTRY_WINDOW) { ftruncate($fh, 0); rewind($fh); fwrite($fh, (string)time()); fflush($fh); return false; }
+            $entry = (string)stream_get_contents($fh);
+            $now = time();
+            // The old file stored the last load time. Honor its original 30-minute window.
+            $expiresAt = str_starts_with($entry, 'expires:') ? (int)substr($entry, 8) : (int)$entry + 1800;
+            if ($now < $expiresAt) return false;
             if (!$allowed) throw new RaasBudgetExceeded(raasBudgetGet($bucket)['limit']);
-            ftruncate($fh, 0); rewind($fh); fwrite($fh, (string)time()); fflush($fh);
+            ftruncate($fh, 0); rewind($fh); fwrite($fh, 'expires:' . ($now + RAAS_ENTRY_WINDOW)); fflush($fh);
         } finally { flock($fh, LOCK_UN); fclose($fh); }
     }
     raasRecordClick($bucket, $button);

@@ -172,7 +172,7 @@ const enter = async (octet, device) => {
       assert.equal((await prices(undefined, null, '')).status, 403, 'prices: not the administrator, refused');
       const list = await prices();
       assert.equal(list.status, 200, JSON.stringify(list.json));
-      assert.equal(list.json.tools.find(t => t.key === '3-2').price, 3, 'Hashcod Craft starts at US$3.00');
+      assert.equal(list.json.tools.find(t => t.key === '3-2').price, 1.99, 'Hashcod Craft starts at US$1.99');
       { const r = await prices({ key: '3-2', usd: 2.5 }); assert.equal(r.status, 428, 'a price change needs a proof: ' + JSON.stringify(r.json)); }
       assert.equal((await prices({ key: '3-2', usd: 2.5 }, await prove('raas-price', '1-1'))).status, 428, 'a proof for another tool does not change this one');
       assert.equal((await prices({ key: '3-2', usd: 2.5 }, await prove('raas-payment', '3-2'))).status, 428, 'a proof for another action does not change a price');
@@ -183,10 +183,10 @@ const enter = async (octet, device) => {
       const set = await prices({ key: '3-2', usd: 2.5 }, once);
       assert.equal(set.status, 200, JSON.stringify(set.json));
       assert.equal(set.json.price, 2.5); assert.equal(set.json.tools.find(t => t.key === '3-2').changed, true);
-      assert.deepEqual([set.json.log[0].key, set.json.log[0].from, set.json.log[0].to], ['3-2', 3, 2.5], 'the change is in the history');
+      assert.deepEqual([set.json.log[0].key, set.json.log[0].from, set.json.log[0].to], ['3-2', 1.99, 2.5], 'the change is in the history');
       assert.equal((await prices({ key: '3-2', usd: 2 }, once)).status, 428, 'a price proof works once');
       const back = await prices({ key: '3-2', usd: null }, await prove('raas-price', '3-2'));
-      assert.deepEqual([back.status, back.json.price, back.json.tools.find(t => t.key === '3-2').changed], [200, 3, false], 'reset to the starting price');
+      assert.deepEqual([back.status, back.json.price, back.json.tools.find(t => t.key === '3-2').changed], [200, 1.99, false], 'reset to the starting price');
       // Once per admin session (owner, 2026-12-03): the first price proof also leaves a grant cookie, and then no change of price asks again.
       assert.equal((await prices()).json.keyRequired, true, 'before confirming, the page knows the key will be asked once');
       const ask = (await post('action-challenge', { action: 'raas-price', target: '3-2' }, net(2, session))).json;

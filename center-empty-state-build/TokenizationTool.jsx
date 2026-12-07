@@ -165,7 +165,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
               <small>{ai.prompt ? `Solo se envía su huella: SHA-512 ${sha512Text(ai.prompt.replace(/\r\n?/g, '\n')).slice(0, 24)}…` : 'El texto del prompt no sale de tu equipo: solo se envía su huella SHA-512.'}</small>
             </>}
           </details>
-          <p className="htk-muted">El teléfono y el correo se guardarán únicamente en el área privada de solicitudes.</p></div>
+          <p className="htk-muted">La solicitud queda pendiente de revisión por el administrador.</p></div>
         <footer className="htk-footer"><button className="htk-button" type="button" disabled={busy} onClick={() => { reset(); setView('files'); }}>Volver</button>
           <button className="htk-button htk-button--accent" type="submit" disabled={busy}>{busy ? <LoadingState label="Enviando" /> : <><SendIcon /> Enviar solicitud</>}</button></footer>
       </form>}

@@ -6,7 +6,8 @@
  *
  * Built into jupyter/ (the folder matching the address, see the Caddyfile) when the image is built (Dockerfile: `jupyter lite build` with jupyter-lite/), after the web mode of
  * the JupyterLab Launcher package the owner supplied (MIT). Same access rule as the other browser apps: any active platform
- * period (free or Pro). Own CSP: WebAssembly and workers allowed; Pyodide and its scientific packages from cdn.jsdelivr.net;
+ * period (free or Pro). Own CSP: WebAssembly and workers allowed. The main site path-pins jsDelivr; this page
+ * keeps the host because the kernel and `%pip` fetch packages that are not a fixed path. Pyodide and scientific packages from cdn.jsdelivr.net;
  * `%pip install` from PyPI. Framed only by the platform itself.
  */
 const JUPYTER_PREFIX = '/jupyter/';
@@ -81,7 +82,7 @@ function jupyterAppServe(string $uri): bool {
         foreach (array_unique($m[1]) as $code) if (trim($code) !== '') $hashes .= " 'sha256-" . base64_encode(hash('sha256', $code, true)) . "'";
     }
     jupyterAppHeaders($mimes[$ext] ?? 'application/octet-stream', in_array($ext, ['html', 'json', 'ipynb', 'webmanifest'], true), $hashes);
-    // RaaS (2026-12-02): an entry to Jupyter MFA is US$20, charged when one of its app pages (lab/, notebooks/, tree/…) is loaded —
+    // RaaS opens a paid access window when one of the app pages (lab/, notebooks/, tree/…) is loaded —
     // never on the HEAD the platform's window sends to check access, nor on the preview frame or the files each page pulls in.
     if ($ext === 'html' && !$previewFrame && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && basename($file) === 'index.html' && dirname($file, 2) === $root) {
         require_once __DIR__ . '/platform-raas-lib.php';

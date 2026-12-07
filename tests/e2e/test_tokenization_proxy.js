@@ -13,11 +13,12 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
   else if(action==='tokenization.list'){assert.equal(body.adminTicket,adminTicket);res.end('{"ok":true,"requests":[],"hasMore":false}');}
   else if(action==='tokenization.update'){assert.equal(body.adminTicket,adminTicket);assert.equal(body.id,'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');assert.equal(body.status,'completed');assert.equal(body.expectedStatus,'pending');assert(!('phone' in body));res.end(JSON.stringify({ok:true,request:{id:body.id,status:body.status}}));}
   else if(action==='tokenization.link'){assert.equal(body.adminTicket,adminTicket);linkBodies.push(body);res.end(JSON.stringify({ok:true,request:{id:body.id,constanciaNumber:body.constancia}}));}
-  else if(action==='tokenization.submit'){assert.equal(body.code,'chosen-code');submitBodies.push(body);res.end('{"ok":true,"request":{"id":"fixture","status":"pending"}}');}
+  else if(action==='tokenization.submit'){assert.equal(body.code,'chosen-code');assert.equal('privateKey' in body,false);submitBodies.push(body);res.end('{"ok":true,"request":{"id":"fixture","status":"pending"}}');}
   else {res.statusCode=400;res.end('{"ok":false}');}
  });await new Promise(r=>upstream.listen(0,'127.0.0.1',r));
  const reservation=http.createServer();await new Promise(r=>reservation.listen(0,'127.0.0.1',r));const port=reservation.address().port;await new Promise(r=>reservation.close(r));
- const env={...process.env,APP_ENV:'test',L8_ACCESS_GATE_COOKIE_SECRET:'only-a-test-cookie-secret-'.repeat(3),HASHCOD_TOKENIZATION_ALLOW_TEST_HTTP:'1',RENDER:'true',L8_AUTH_PEPPER:'p'.repeat(40),HASHCOD_TOKENIZATION_AREA_KEY:'test-admin-key',HASHCOD_SHARED_CLOUD_URL:`http://127.0.0.1:${upstream.address().port}/functions/v1/hashcod-shared-cloud`};
+ const fixtureUid='12345678-1234-4234-8234-123456789abc';
+ const env={...process.env,APP_ENV:'test',L8_ACCESS_GATE_COOKIE_SECRET:'only-a-test-cookie-secret-'.repeat(3),HASHCOD_TOKENIZATION_ALLOW_TEST_HTTP:'1',HASHCOD_TOKENIZATION_FIXTURE_UID:fixtureUid,RENDER:'true',L8_AUTH_PEPPER:'p'.repeat(40),HASHCOD_TOKENIZATION_AREA_KEY:'test-admin-key',HASHCOD_SHARED_CLOUD_URL:`http://127.0.0.1:${upstream.address().port}/functions/v1/hashcod-shared-cloud`};
  // A private constancia register for the link action: one vigente and one revoked constancia.
  const sealDb=path.join(require('node:os').tmpdir(),`tok-link-${process.pid}.sqlite`);env.HASHCOD_SEAL_DB=sealDb;
  const row=(n,status)=>`$p->prepare('INSERT INTO constancias (number,year,seq,credential_id,holder_type,holder_name,asset_name,asset_type,version,ai_use,visibility,digest,credential_json,fingerprint,tsa_reply,tsa_gen_time,anchors_json,seal_seed,template_version,ledger_hash,cod,status,created_at) VALUES (?,2026,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')->execute(['${n}',${n.slice(-2)*1},'urn:x','persona_fisica','Ana','a.pdf','output','1','generated','public','00','{}','00','x','2026-11-05T00:00:00Z','[]','00','t','00','x','${status}',time()]);`;
@@ -25,7 +26,9 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
  const base=`http://127.0.0.1:${port}`;
  const script='$_SERVER["HTTP_HOST"]='+JSON.stringify('127.0.0.1:'+port)+';require "platform-period-lib.php";echo mldsaSeal(["kind"=>"platform-period-v1","host"=>mldsaHost(),"state"=>"active","days"=>10,"expiresAt"=>time()+86400,"proExpiresAt"=>time()+86400,"token"=>"server-period-token"]);';
  const consentScript='$_SERVER["HTTP_HOST"]='+JSON.stringify('127.0.0.1:'+port)+';require "policy-consent-lib.php";echo mldsaSeal(["kind"=>"policy-consent-v1","host"=>mldsaHost(),"version"=>POLICY_CONSENT_VERSION,"receipt"=>"0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f","acceptedAt"=>time()]);';
+ const authScript='$_SERVER["HTTP_HOST"]='+JSON.stringify('127.0.0.1:'+port)+';require "platform-auth-lib.php";echo mldsaSeal(["kind"=>"auth-v1","host"=>mldsaHost(),"uid"=>'+JSON.stringify(fixtureUid)+',"email"=>"fixture@example.test","exp"=>time()+3600,"ca"=>time(),"ep"=>0,"guestUntil"=>0]);';
  let cookie='hashcod_platform_period_v1='+execFileSync(phpBin,['-r',script],{cwd:root,env,encoding:'utf8'}).trim()+'; hashcod_policy_consent_v1='+execFileSync(phpBin,['-r',consentScript],{cwd:root,env,encoding:'utf8'}).trim();
+ const accountCookie=cookie+'; hashcod_auth_v1='+execFileSync(phpBin,['-r',authScript],{cwd:root,env,encoding:'utf8'}).trim();
  // The requests area exists only in the admin dashboard: auth/list/update/logout need the administrator credential.
  const adminIp='38.196.115.4',adminCookie='__Host-hashcod_admin_ticket='+execFileSync(phpBin,['-r','require "admin-device.php";echo adminIssueTicket('+JSON.stringify(adminIp)+');'],{cwd:root,env,encoding:'utf8'}).trim();
  const admin={'X-L8-Render-CF-IP':adminIp};
@@ -37,10 +40,12 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
   for(const extra of [{Origin:'https://evil.test'},{'X-Requested-With':''},{'Sec-Fetch-Site':'cross-site'}])assert.equal((await post({action:'submit'},extra)).status,403);
   assert.equal((await post({action:'list',adminTicket:'spoofed'})).status,403);assert.equal(calls.length,0);
   assert.equal((await post({action:'update',id:'fixture',status:'completed',adminTicket:'spoofed'})).status,403);assert.equal(calls.length,0);
-  const submit=await post({action:'submit',token:'spoofed',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test'});assert.equal(submit.status,200);assert((await submit.json()).ok);
-  const withAi=await post({action:'submit',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test',aiProvenance:{aiUse:'generated',generator:'Modelo X',promptSha512:'a'.repeat(128),extra:'dropped'}});assert.equal(withAi.status,200);
+  const anonymous=await post({action:'submit',token:'spoofed',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test'});assert.equal(anonymous.status,401);assert.equal(calls.length,0,'a submit without an account never reaches the worker');
+  const signedIn={Cookie:accountCookie};
+  const submit=await post({action:'submit',token:'spoofed',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test',privateKey:'tokenization-fixture-key'},signedIn);assert.equal(submit.status,200);assert((await submit.json()).ok);
+  const withAi=await post({action:'submit',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test',privateKey:'tokenization-fixture-key',aiProvenance:{aiUse:'generated',generator:'Modelo X',promptSha512:'a'.repeat(128),extra:'dropped'}},signedIn);assert.equal(withAi.status,200);
   assert.deepEqual(submitBodies.at(-1).aiProvenance,{aiUse:'generated',generator:'Modelo X',promptSha512:'a'.repeat(128)},'only the known provenance keys are forwarded');
-  await post({action:'submit',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test',aiProvenance:{aiUse:'generated',generator:'x'.repeat(3000)}});
+  await post({action:'submit',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test',privateKey:'tokenization-fixture-key',aiProvenance:{aiUse:'generated',generator:'x'.repeat(3000)}},signedIn);
   assert(!('aiProvenance' in submitBodies.at(-1)),'an oversized provenance object is not forwarded');
   calls.length-=2; // the two provenance submits above are not part of the call counts checked below
   for(const action of ['open','auth','list','update','logout']){const r=await post({action,key:'test-admin-key'});assert.equal(r.status,403,'an account without the admin credential cannot open the requests area: '+action);assert.equal((await r.json()).code,'admin_required');}

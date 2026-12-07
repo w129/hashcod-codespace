@@ -96,8 +96,24 @@ function securityCspProviderOrigins(): array {
     return array_values(array_unique($origins));
 }
 
+/** jsDelivr paths the SPA actually loads. A source that ends in / matches that directory and below, not the whole CDN. */
+function securityCspJsdelivrScriptSources(): string {
+    return implode(' ', [
+        'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/',
+        'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/',
+        'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/',
+        'https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/',
+    ]);
+}
+
+function securityCspJsdelivrConnectSources(): string {
+    return securityCspJsdelivrScriptSources()
+        . ' https://cdn.jsdelivr.net/npm/@tesseract.js-data/'
+        . ' https://cdn.jsdelivr.net/npm/world-atlas@2/';
+}
+
 function securityCspConnectSources(): string {
-    $sources = ["'self'", 'https://challenges.cloudflare.com', 'https://cdn.jsdelivr.net', 'https://api.github.com', 'https://celestrak.org', 'https://earthquake.usgs.gov', 'https://api.wheretheiss.at', 'https://nominatim.openstreetmap.org', 'https://api.spacexdata.com', 'https://tiles.openfreemap.org'];   // OpenFreeMap: the Ubicación map (style, vector tiles, glyphs, sprites)
+    $sources = ["'self'", 'https://challenges.cloudflare.com', securityCspJsdelivrConnectSources(), 'https://api.github.com', 'https://celestrak.org', 'https://earthquake.usgs.gov', 'https://api.wheretheiss.at', 'https://nominatim.openstreetmap.org', 'https://api.spacexdata.com', 'https://tiles.openfreemap.org'];   // OpenFreeMap: the Ubicación map (style, vector tiles, glyphs, sprites)
     $providers = securityCspProviderOrigins();
     $sources[] = 'wss://hashcod-skill-chat-production.up.railway.app';
     $sources = array_merge($sources, $providers);
@@ -138,8 +154,9 @@ function securityApplyHeaders() {
             "img-src 'self' data: blob: https://avatars.githubusercontent.com https://images.unsplash.com https://img.icons8.com https://tiles.openfreemap.org " . implode(' ', securityCspProviderOrigins()) . "; " .
             "font-src 'self' data: https://fonts.gstatic.com; " .
             "style-src 'self' 'nonce-" . securityCspNonce() . "' https://fonts.googleapis.com; " .
+            // Layout attributes across the shell. Removing this is the migration in SECURITY.md. script-src-attr 'none' still blocks event handlers.
             "style-src-attr 'unsafe-inline'; " .
-            "script-src 'self' 'nonce-" . securityCspNonce() . "' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net; " .
+            "script-src 'self' 'nonce-" . securityCspNonce() . "' 'wasm-unsafe-eval' https://challenges.cloudflare.com " . securityCspJsdelivrScriptSources() . "; " .
             "script-src-attr 'none'; " .
             "connect-src " . securityCspConnectSources() . "; " .
             "frame-src 'self' https://challenges.cloudflare.com https://apps.p.hashcodcodespace.dev" . (securityDeskcommFrameSource() !== '' ? ' ' . securityDeskcommFrameSource() : '') . "; " .
@@ -357,7 +374,9 @@ function securityIsScannerUa($ua) {
 }
 
 function securityRateDir() {
-    $dir = __DIR__ . '/data_storage/security';
+    // Tests set this so one suite's traffic does not spend the next suite's rate-limit budget.
+    $override = getenv('HASHCOD_SECURITY_DIR');
+    $dir = is_string($override) && $override !== '' ? $override : __DIR__ . '/data_storage/security';
     if (!is_dir($dir)) @mkdir($dir, 0700, true);
     @chmod($dir, 0700);
     return $dir;

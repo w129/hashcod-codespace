@@ -715,8 +715,15 @@ function constanciaSeal(array $in): array {
     constanciaBegin($pdo);
     try {
         $year = (int)gmdate('Y');
-        $seq = (int)$pdo->query('SELECT last FROM counters WHERE year=' . $year)->fetchColumn() + 1;
-        $pdo->prepare('INSERT INTO counters (year, last) VALUES (?,?) ON CONFLICT(year) DO UPDATE SET last=excluded.last')->execute([$year, $seq]);
+        if (constanciaIsPg($pdo)) {
+            // One statement, so two instances cannot both read the same last value and then both write it.
+            $up = $pdo->prepare('INSERT INTO counters (year, last) VALUES (?, 1) ON CONFLICT (year) DO UPDATE SET last = counters.last + 1 RETURNING last');
+            $up->execute([$year]);
+            $seq = (int)$up->fetchColumn();
+        } else {
+            $seq = (int)$pdo->query('SELECT last FROM counters WHERE year=' . $year)->fetchColumn() + 1;
+            $pdo->prepare('INSERT INTO counters (year, last) VALUES (?,?) ON CONFLICT(year) DO UPDATE SET last=excluded.last')->execute([$year, $seq]);
+        }
         $number = sprintf('HC-%04d-%06d', $year, $seq);
 
         $holder = ['type' => $c['holderType'], 'name' => $c['holderName']];

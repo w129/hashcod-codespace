@@ -203,6 +203,13 @@
 .htp-toast { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; z-index: 2; max-width: calc(100% - 32px); padding: 10px 14px;
   border-radius: 12px; background: var(--htp-text); color: #fff; font-size: 13px; font-weight: 500; box-shadow: 0 12px 30px #0f172a33; text-align: center; }
 
+@media (max-width: 720px) {
+  /* The account QR hangs under the keyboard and the AI pill uses the maximum z-index. On a phone both land on
+     «Quitar mi hora», and a z-index on this card cannot climb out of the page. Step those two aside. The keyboard
+     keys stay usable, and Ctrl+Alt+P still opens the AI control. */
+  body:has(.htp) .hwm-status,
+  body:has(.htp) #hashcodAccountQrMount { visibility: hidden; pointer-events: none; }
+}
 @media (max-width: 480px) {
   .htp { padding: 14px 12px; border-radius: 16px; }
   .htp-header .htp-btn { width: 100%; }

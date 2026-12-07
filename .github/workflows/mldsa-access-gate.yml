@@ -254,8 +254,10 @@ jobs:
           ! grep -q 'id="d5SavedChatDemo"' /tmp/hashcod-home.html
           ! grep -q 'Saved Messages</h3>' /tmp/hashcod-home.html
           ! grep -q 'Acceso a Hashcod Codespace</h1>' /tmp/hashcod-home.html
-          grep -q 'id="d5RotatingTextHero"' /tmp/hashcod-home.html
-          grep -q '>Crea con </span>' /tmp/hashcod-home.html
+          grep -q 'id="d5BrandHero"' /tmp/hashcod-home.html
+          grep -q 'class="entry-brand-hashcod"' /tmp/hashcod-home.html
+          ! grep -q 'id="d5RotatingTextHero"' /tmp/hashcod-home.html
+          ! grep -q '>Crea con </span>' /tmp/hashcod-home.html
           ! grep -q 'animate-ui-global-cursor.css' /tmp/hashcod-home.html
           ! grep -q 'animate-ui-global-cursor.js' /tmp/hashcod-home.html
           ! grep -q 'id="d5SplashCursorBackground"' /tmp/hashcod-home.html
@@ -292,7 +294,7 @@ jobs:
           php tests/test_platform_habit.php
           php tests/test_platform_ussd.php
           php tests/test_platform_sms.php
-          python3 -c 'import pqcrypto' 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages pqcrypto==1.0.0   # Entrega firmada: ML-KEM-1024 y ML-DSA-87 de verdad
+          python3 -I -c 'import pqcrypto' 2>/dev/null || sudo python3 -m pip install --quiet --break-system-packages pqcrypto==1.0.0   # Entrega firmada: the test runs python -I, which does not see a --user install
           python3 -c 'import cryptography' 2>/dev/null || sudo apt-get install -y --no-install-recommends python3-cryptography >/dev/null   # Entrega firmada v2: el cliente de la prueba cifra como el navegador
           php tests/test_signed_intake.php
           node tests/test_habit_planner_math.mjs

@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const http = require('node:http');
-const { spawn } = require('node:child_process');
+const { spawn, execFileSync } = require('node:child_process');
 const path = require('node:path');
 
 // Exercise the real PHP facade. The upstream is isolated: this test never
@@ -134,8 +134,11 @@ async function main() {
     const freeBuilder = await fetch(base + '/api/hashcod-builder', { method: 'POST', headers: { ...headers, Cookie: cookie }, body: JSON.stringify({ action: 'list' }) }); assert.equal(freeBuilder.status, 200, 'free periods can build');
     assert.equal((await fetch(base + '/api/hashcod-shared-storage', { headers: { Cookie: cookie } })).status, 200, 'free periods see their storage meter');
     assert.equal((await fetch(base + '/api/hashcod-builder', { method: 'POST', headers })).status, 403, 'no session, no builder');
-    assert.equal((await periodPost({entry:'pro',code:'123456',paid:true,token:'forged'})).status,403);
-    const paid=await periodPost({entry:'pro',code:'654321',price:0,plan:'yearly',token:'forged'}); assert.equal(paid.status,200); cookie=paid.headers.get('set-cookie').split(';')[0];
+    assert.equal((await periodPost({entry:'pro',code:'123456',paid:true,token:'forged'})).status,410, 'a browser cannot activate Premium+');
+    assert.equal((await periodPost({entry:'pro',code:'654321',price:0,plan:'yearly',token:'forged'})).status,410, 'a browser cannot activate Premium+ with any code');
+    // Premium+ now comes from the signed term on the period cookie (an administrator grant), not from this checkout.
+    const proScript = '$_SERVER["HTTP_HOST"]=' + JSON.stringify('127.0.0.1:' + port) + ';require "platform-period-lib.php";echo mldsaSeal(["kind"=>"platform-period-v1","host"=>mldsaHost(),"token"=>' + JSON.stringify(period.token) + ',"state"=>"active","days"=>20,"expiresAt"=>time()+86400,"proExpiresAt"=>time()+86400]);';
+    cookie = 'hashcod_platform_period_v1=' + execFileSync('php', ['-r', proScript], { cwd: root, env: process.env, encoding: 'utf8' }).trim();
     for (const [id, bytes] of [['json', jsonFile], ['text', textFile]]) {
       const response = await post({ id, code: 'chosen-code' });
       assert.equal(response.status, 200);

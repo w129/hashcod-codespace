@@ -13,11 +13,27 @@ try {
   fs.copyFileSync(path.join(root, 'router.php'), path.join(fixture, 'router.php'));
   fs.copyFileSync(path.join(root, 'platform-period-lib.php'), path.join(fixture, 'platform-period-lib.php'));
   fs.copyFileSync(path.join(root, 'policy-consent-lib.php'), path.join(fixture, 'policy-consent-lib.php'));
+  fs.copyFileSync(path.join(root, 'platform-policies.php'), path.join(fixture, 'platform-policies.php'));
+  fs.copyFileSync(path.join(root, 'account-pro-lib.php'), path.join(fixture, 'account-pro-lib.php'));
   // router.php runs the VPN gate first; this fixture isolates the upload routes, so the gate never blocks here.
   fs.writeFileSync(path.join(fixture, 'vpn-gate-lib.php'), `<?php
 function vpnGateStatusApi(): void { exit; }
 function vpnGateBlocks(string $path): ?array { return null; }
 function vpnGateRespond(array $verdict, string $path): void { exit; }
+`);
+  // Project hosts are answered before any platform route. This fixture only checks the upload routes.
+  fs.writeFileSync(path.join(fixture, 'constancia-project-serve.php'), `<?php
+function constanciaProjectHostServe(): void {}
+`);
+  // The debt gate runs before every route. Its own tests cover it; here it stays open.
+  fs.writeFileSync(path.join(fixture, 'raas-debt-lib.php'), `<?php
+function raasDebtApi(): void { exit; }
+function raasDebtRouterGate(string $path): void {}
+function raasDebtNotBlocked(): void {}
+`);
+  // Tool routes consult the peak pause. Its own tests cover it; here it stays open.
+  fs.writeFileSync(path.join(fixture, 'platform-peak-lib.php'), `<?php
+function peakGuard(): void {}
 `);
   // Account sign-in and guest invites are tested elsewhere: here the visitor is signed in and is not a guest.
   fs.writeFileSync(path.join(fixture, 'platform-auth-lib.php'), `<?php

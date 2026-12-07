@@ -2,7 +2,7 @@
 declare(strict_types=1);
 // RaaS charges the server makes itself (2026-12-02), against the real library with its file storage (no Redis):
 //  - each PSOT certificate issued to an account is US$67, counted in that account's bucket (not the administrator's browser);
-//  - each entry to Jupyter MFA is US$20, once per 30 minutes since the last load (a reload inside that time is the same entry);
+//  - each entry to Jupyter MFA is US$0.50 for three hours from the initial charge (a reload inside that time is the same entry);
 //  - the browser cannot record either key itself (raasServerOnly), and a summary adds this browser and the account together.
 putenv('REDIS_URL'); putenv('L8_SHARED_STATE_URL');
 require dirname(__DIR__) . '/platform-raas-lib.php';
@@ -12,8 +12,8 @@ function line(array $summary, string $key): ?array { foreach ($summary['items'] 
 
 check(!sharedStateConfigured(), 'test runs on the file storage');
 check(raasPrice('psot-cert') === 67.0 && raasButtons()['psot-cert'] === 'Certificado PSOT', 'PSOT certificate: US$67');
-check(raasPrice('m-jupyter') === 20.0 && raasButtons()['m-jupyter'] === 'Jupyter MFA', 'Jupyter MFA: US$20 per entry');
-check(raasPrice('3-2') === 3.0 && raasPrice('m-pdfcraft') === 0.8, 'earlier prices unchanged');
+check(raasPrice('m-jupyter') === 0.50 && raasButtons()['m-jupyter'] === 'Jupyter MFA', 'Jupyter MFA: US$0.50 per three hours');
+check(raasPrice('3-2') === 1.99 && raasPrice('m-pdfcraft') === 0.30, 'current Craft prices');
 check(raasServerOnly() === ['m-jupyter', 'psot-cert'], 'only the server records Jupyter entries and PSOT certificates');
 
 $uid = sprintf('%08x-0000-4000-8000-%012x', random_int(0, 0xffffffff), random_int(0, 0xffffffffffff));
@@ -43,14 +43,17 @@ $entry = raasDir() . '/' . $visitor . '.m-jupyter.entry';
 $files = [raasFile($visitor), $entry];
 try {
     check(raasChargeEntry('m-jupyter') === true, 'first load of Jupyter MFA: charged');
-    check(raasChargeEntry('m-jupyter') === false, 'reload inside 30 minutes: same entry, not charged');
-    check(line(raasRead($visitor), 'm-jupyter')['usd'] === 20.0, 'one entry = US$20');
-    file_put_contents($entry, (string)(time() - RAAS_ENTRY_WINDOW - 5));
-    check(raasChargeEntry('m-jupyter') === true, 'after 30 minutes without loading it: a new entry');
+    $expiresAt = time() + 60;
+    file_put_contents($entry, 'expires:' . $expiresAt);
+    check(raasChargeEntry('m-jupyter') === false, 'reload inside three hours: same entry');
+    check(file_get_contents($entry) === 'expires:' . $expiresAt, 'a reload leaves the original expiry untouched');
+    check(line(raasRead($visitor), 'm-jupyter')['usd'] === 0.50, 'one entry = US$0.50');
+    file_put_contents($entry, 'expires:' . (time() - 5));
+    check(raasChargeEntry('m-jupyter') === true, 'after the original three hours: a new entry');
     raasChargeAccount(['uid' => $uid, 'email' => 'cuenta@example.com'], 'psot-cert', 'x');
     $files[] = raasFile(raasAccountBucket($uid));
     $both = raasReadMany([$visitor, raasAccountBucket($uid)]);
-    check(line($both, 'm-jupyter')['count'] === 2 && line($both, 'psot-cert')['count'] === 1 && $both['totalUsd'] === 107.0, 'browser + account together: 2 × US$20 + US$67 = US$107');
+    check(line($both, 'm-jupyter')['count'] === 2 && line($both, 'psot-cert')['count'] === 1 && $both['totalUsd'] === 68.0, 'browser + account together: 2 × US$0.50 + US$67 = US$68');
 } finally {
     foreach ($files as $f) if (is_file($f)) @unlink($f);
 }

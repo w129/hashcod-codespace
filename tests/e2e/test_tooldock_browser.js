@@ -84,10 +84,21 @@ const shots = process.env.TOOLDOCK_SHOTS;
 
     // ---- 1b. expand the canvas to almost the whole screen and back (button, then Escape)
     await page.locator('[data-testid="tooldock-expand"]').click();
-    await page.waitForFunction(() => document.querySelector('.tdk-stage')?.hasAttribute('data-expanded'));
-    await page.waitForTimeout(400);
+    // The entrance starts at scale(.98). Measuring during that frame is 25px short of the 16px inset.
+    await page.waitForFunction(() => {
+      const s = document.querySelector('.tdk-stage');
+      if (!s?.hasAttribute('data-expanded')) return false;
+      if (s.getAnimations().some(a => a.playState === 'running')) return false;
+      const r = s.getBoundingClientRect();
+      return r.width >= innerWidth - 40 && r.height >= innerHeight - 40;
+    });
+    const fit = await page.evaluate(() => {
+      const s = document.querySelector('.tdk-stage').getBoundingClientRect();
+      return { w: s.width, h: s.height, iw: window.innerWidth, ih: window.innerHeight };
+    });
+    // The expanded canvas is inset 16px. innerWidth already excludes a classic scrollbar, so the budget is that inset.
+    assert.ok(fit.w >= fit.iw - 40 && fit.h >= fit.ih - 40, `expanded: ${Math.round(fit.w)}×${Math.round(fit.h)} of ${fit.iw}×${fit.ih}`);
     const big = await stage.boundingBox();
-    assert.ok(big.width >= 1280 - 40 && big.height >= 900 - 40, `expanded: ${Math.round(big.width)}×${Math.round(big.height)}`);
     const bigBar = await page.locator('.tdk-bar').boundingBox();
     assert.ok(bigBar.y + bigBar.height <= big.y + big.height && bigBar.y + bigBar.height > big.y + big.height - 40, 'the dock follows the bottom of the bigger canvas');
     // the fixed buttons at the bottom of the page (Cerrar sesión, consent bar, Control IA) stay behind the open canvas

@@ -1,0 +1,13 @@
+Hashcod Codespace — divulgación de vulnerabilidades
+====================================================
+
+Si encuentras un problema de seguridad en https://hashcodcodespace.dev o en la aplicación de escritorio, escribe a security@hashcodcodespace.dev. Esa dirección es un contacto provisional: el repositorio no tiene un buzón de seguridad confirmado, y el propietario debe sustituirla por uno que sí lea.
+
+Incluye qué ocurre, cómo reproducirlo y el impacto. No publiques el detalle hasta que haya una corrección, y no accedas a datos de otras personas para demostrarlo.
+
+Hashcod Codespace — vulnerability disclosure
+============================================
+
+Report a security problem in https://hashcodcodespace.dev or the desktop app to security@hashcodcodespace.dev. That address is a placeholder: the repository does not name a confirmed security mailbox, and the owner should replace it with one they read.
+
+Describe what happens, how to reproduce it, and the impact. Do not publish the details until a fix exists, and do not access other people's data to demonstrate it.

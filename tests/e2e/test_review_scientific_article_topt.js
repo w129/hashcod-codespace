@@ -251,6 +251,10 @@ async function run() {
     const toptCookie = cookies.find((c) => c.name === 'rsa_topt_access_v1');
     assert.ok(toptCookie && toptCookie.httpOnly && toptCookie.sameSite === 'Strict');
 
+    // Revisiting /access while already unlocked must redirect straight to /dashboard
+    await page.goto(`${baseUrl}/review-scientific-article/access`, { waitUntil: 'networkidle' });
+    assert.ok(page.url().endsWith('/review-scientific-article/dashboard'), `Expected redirect to /dashboard, got ${page.url()}`);
+
     // Run scientific topic search on Dashboard
     await page.locator('#rsaTopicInput').fill('clinical triage reproducibility');
     const [researchResp] = await Promise.all([

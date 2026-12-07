@@ -369,6 +369,12 @@ Return ONLY valid JSON (no markdown fences) in Spanish with this exact top-level
       }
     }
   ],
+  "aiSynthesis": {
+    "headline": "Titular ejecutivo sobre el estado de la evidencia del tema buscado",
+    "overview": "Síntesis analítica en español (2-4 oraciones) redactada por la IA sobre los artículos recuperados, el patrón metodológico dominante según Sampieri 6ª Ed. y el grado de reproducibilidad.",
+    "searchStrategy": ["Criterios y fuentes analizadas (OpenAlex, arXiv, GitHub)"],
+    "keyTakeaways": ["Hallazgo clave 1 citando ART-01", "Hallazgo clave 2 citando ART-02"]
+  },
   "collectionSummary": {
     "contradictoryFindings": ["string"],
     "sharedDataStudies": ["string"],
@@ -489,9 +495,11 @@ function rsaServerConfiguredProviders(): array {
     return $out;
 }
 
-function rsaInvokeProvider(string $provider, string $model, string $apiKey, string $systemPrompt, string $userMsg): ?array {
+function rsaInvokeProvider(string $provider, string $model, string $apiKey, string $systemPrompt, string $userMsg): array {
     $providers = rsaAiProviders();
-    if (!isset($providers[$provider])) return null;
+    if (!isset($providers[$provider])) {
+        return ['ok' => false, 'status' => 400, 'reason' => 'Proveedor no soportado.'];
+    }
     $meta = $providers[$provider];
     $style = $meta['style'];
 
@@ -502,13 +510,20 @@ function rsaInvokeProvider(string $provider, string $model, string $apiKey, stri
             'contents' => [['role' => 'user', 'parts' => [['text' => $userMsg]]]],
             'generationConfig' => [
                 'temperature' => 0.15,
+                'maxOutputTokens' => 6000,
                 'responseMimeType' => 'application/json',
             ],
         ]);
-        if (!$res['ok']) return null;
+        if (!$res['ok']) {
+            return ['ok' => false, 'status' => $res['status'], 'reason' => rsaFriendlyAiError($provider, $res['status'])];
+        }
         $parsed = json_decode($res['body'], true);
         $text = (string)($parsed['candidates'][0]['content']['parts'][0]['text'] ?? '');
-        return rsaExtractJsonObject($text);
+        $decoded = rsaExtractJsonObject($text);
+        if ($decoded === null) {
+            return ['ok' => false, 'status' => 502, 'reason' => 'La respuesta de ' . $meta['label'] . ' no devolvió JSON válido.'];
+        }
+        return ['ok' => true, 'data' => $decoded];
     }
 
     if ($style === 'anthropic') {
@@ -517,15 +532,21 @@ function rsaInvokeProvider(string $provider, string $model, string $apiKey, stri
             'anthropic-version: 2023-06-01',
         ], [
             'model' => $model,
-            'max_tokens' => 4096,
+            'max_tokens' => 6000,
             'temperature' => 0.15,
             'system' => $systemPrompt,
             'messages' => [['role' => 'user', 'content' => $userMsg]],
         ]);
-        if (!$res['ok']) return null;
+        if (!$res['ok']) {
+            return ['ok' => false, 'status' => $res['status'], 'reason' => rsaFriendlyAiError($provider, $res['status'])];
+        }
         $parsed = json_decode($res['body'], true);
         $text = (string)($parsed['content'][0]['text'] ?? '');
-        return rsaExtractJsonObject($text);
+        $decoded = rsaExtractJsonObject($text);
+        if ($decoded === null) {
+            return ['ok' => false, 'status' => 502, 'reason' => 'La respuesta de ' . $meta['label'] . ' no devolvió JSON válido.'];
+        }
+        return ['ok' => true, 'data' => $decoded];
     }
 
     // OpenAI-compatible (Groq, OpenRouter, OpenAI)
@@ -536,6 +557,7 @@ function rsaInvokeProvider(string $provider, string $model, string $apiKey, stri
     }
     $body = [
         'model' => $model,
+        'max_tokens' => 6000,
         'temperature' => 0.15,
         'messages' => [
             ['role' => 'system', 'content' => $systemPrompt],
@@ -546,13 +568,33 @@ function rsaInvokeProvider(string $provider, string $model, string $apiKey, stri
         $body['response_format'] = ['type' => 'json_object'];
     }
     $res = rsaHttpPostJson($meta['url'], $headers, $body);
-    if (!$res['ok']) return null;
+    if (!$res['ok']) {
+        return ['ok' => false, 'status' => $res['status'], 'reason' => rsaFriendlyAiError($provider, $res['status'])];
+    }
     $parsed = json_decode($res['body'], true);
     $text = (string)($parsed['choices'][0]['message']['content'] ?? '');
-    return rsaExtractJsonObject($text);
+    $decoded = rsaExtractJsonObject($text);
+    if ($decoded === null) {
+        return ['ok' => false, 'status' => 502, 'reason' => 'La respuesta de ' . $meta['label'] . ' no devolvió JSON válido.'];
+    }
+    return ['ok' => true, 'data' => $decoded];
 }
 
-function rsaCallLlmAudit(string $topic, string $approachFilter, array $papers): ?array {
+function rsaFriendlyAiError(string $provider, int $status): string {
+    $label = rsaAiProviders()[$provider]['label'] ?? ucfirst($provider);
+    if ($status === 401 || $status === 403) {
+        return $label . ' rechazó la API key (HTTP ' . $status . '). Verifica que la clave sea correcta y esté activa.';
+    }
+    if ($status === 429) {
+        return $label . ' alcanzó temporalmente su límite de solicitudes (HTTP 429).';
+    }
+    if ($status === 0) {
+        return 'No se pudo conectar a tiempo con ' . $label . '.';
+    }
+    return $label . ' devolvió un error temporal (HTTP ' . $status . ').';
+}
+
+function rsaCallLlmAudit(string $topic, string $approachFilter, array $papers): array {
     $inputPayload = [
         'topic' => $topic,
         'requestedApproach' => $approachFilter,
@@ -575,31 +617,67 @@ function rsaCallLlmAudit(string $topic, string $approachFilter, array $papers): 
     $userMsg = "Audita estrictamente la siguiente colección de artículos científicos según la rúbrica Sampieri 6ª Ed.:\n"
         . json_encode($inputPayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     $systemPrompt = rsaSampieriSystemPrompt();
+    $lastNotice = '';
 
     // 1. User-supplied BYOK key (AES-256-GCM encrypted inside HttpOnly cookie) takes priority
     $userKey = rsaReadUserAiKey();
     if ($userKey !== null) {
-        $decoded = rsaInvokeProvider($userKey['provider'], $userKey['model'], $userKey['apiKey'], $systemPrompt, $userMsg);
-        if ($decoded !== null) {
+        $attempt = rsaInvokeProvider($userKey['provider'], $userKey['model'], $userKey['apiKey'], $systemPrompt, $userMsg);
+        if (!empty($attempt['ok'])) {
             return [
+                'ok' => true,
                 'engine' => $userKey['provider'] . ':' . $userKey['model'] . ' (tu API key)',
-                'data' => $decoded,
+                'aiStatus' => [
+                    'usedAi' => true,
+                    'provider' => $userKey['provider'],
+                    'model' => $userKey['model'],
+                    'source' => 'user_key',
+                    'notice' => '',
+                ],
+                'data' => $attempt['data'],
             ];
         }
+        $lastNotice = (string)($attempt['reason'] ?? 'No se pudo completar con tu API key.');
     }
 
     // 2. Server-side environment keys (Groq first, then OpenRouter, Gemini, OpenAI, Anthropic)
     foreach (rsaServerConfiguredProviders() as $cfg) {
-        $decoded = rsaInvokeProvider($cfg['provider'], $cfg['model'], $cfg['apiKey'], $systemPrompt, $userMsg);
-        if ($decoded !== null) {
+        $attempt = rsaInvokeProvider($cfg['provider'], $cfg['model'], $cfg['apiKey'], $systemPrompt, $userMsg);
+        if (!empty($attempt['ok'])) {
             return [
+                'ok' => true,
                 'engine' => $cfg['provider'] . ':' . $cfg['model'],
-                'data' => $decoded,
+                'aiStatus' => [
+                    'usedAi' => true,
+                    'provider' => $cfg['provider'],
+                    'model' => $cfg['model'],
+                    'source' => 'server_env',
+                    'notice' => $lastNotice,
+                ],
+                'data' => $attempt['data'],
             ];
+        }
+        if ($lastNotice === '') {
+            $lastNotice = (string)($attempt['reason'] ?? '');
         }
     }
 
-    return null;
+    if ($lastNotice === '') {
+        $lastNotice = 'No hay una API key de Groq u otro proveedor configurada todavía; añade tu clave gratuita de Groq en «Configurar API Key» para activar la síntesis generativa con IA.';
+    }
+
+    return [
+        'ok' => false,
+        'engine' => 'deterministic-sampieri-6ed',
+        'aiStatus' => [
+            'usedAi' => false,
+            'provider' => 'deterministic',
+            'model' => 'sampieri-6ed-local',
+            'source' => 'deterministic',
+            'notice' => $lastNotice,
+        ],
+        'data' => null,
+    ];
 }
 
 function rsaAiKeyHandleApi(): void {
@@ -717,6 +795,15 @@ function rsaExtractJsonObject(string $raw): ?array {
     $decoded = json_decode($clean, true);
     if (is_array($decoded) && is_array($decoded['reports'] ?? null)) {
         return $decoded;
+    }
+    $first = strpos($clean, '{');
+    $last = strrpos($clean, '}');
+    if ($first !== false && $last !== false && $last > $first) {
+        $slice = substr($clean, $first, $last - $first + 1);
+        $decoded = json_decode($slice, true);
+        if (is_array($decoded) && is_array($decoded['reports'] ?? null)) {
+            return $decoded;
+        }
     }
     return null;
 }
@@ -981,8 +1068,41 @@ function rsaBuildDeterministicAudit(string $topic, array $papers): array {
         'Declaración explícita de muestreo, potencia estadística y control de sesgos conforme a Sampieri 6ª Ed.',
     ];
 
+    $takeaways = [];
+    $withCode = 0;
+    foreach ($reports as $rep) {
+        $aid = (string)($rep['articleId'] ?? 'ART');
+        $app = (string)($rep['sampieri']['approach'] ?? 'Cuantitativo');
+        $dec = (string)($rep['recommendation']['decision'] ?? 'Revisión mayor');
+        $firstClaim = (string)($rep['mainClaims'][0] ?? '');
+        if ($firstClaim !== '') {
+            $takeaways[] = sprintf('%s (%s · %s): %s', $aid, $app, $dec, rsaTruncateWords($firstClaim, 24));
+        }
+    }
+    foreach ($papers as $p) {
+        if (!empty($p['githubLinks'])) $withCode++;
+    }
+
+    $aiSynthesis = [
+        'headline' => sprintf('Síntesis científica de "%s" (%d artículos auditados)', $topic, count($reports)),
+        'overview' => sprintf(
+            'Se recuperaron y auditaron %d artículos científicos sobre "%s" bajo la metodología de Hernández-Sampieri (6ª Ed.). %d de %d estudios incluyen enlace público a repositorio de código en sus metadatos; cada afirmación fue trazada a su identificador y ubicación exacta.',
+            count($reports),
+            $topic,
+            $withCode,
+            count($reports)
+        ),
+        'searchStrategy' => [
+            'Consulta bibliográfica en OpenAlex + arXiv con filtro de resumen disponible.',
+            'Detección automática de repositorios GitHub y datasets compartidos.',
+            'Auditoría de coherencia diseño–afirmación–muestreo según Sampieri (6ª Ed.).',
+        ],
+        'keyTakeaways' => $takeaways,
+    ];
+
     return [
         'reports' => $reports,
+        'aiSynthesis' => $aiSynthesis,
         'collectionSummary' => [
             'contradictoryFindings' => $contradictions,
             'sharedDataStudies' => $sharedData,
@@ -1053,6 +1173,8 @@ function rsaResearchHandleApi(): void {
             'ok' => true,
             'topic' => $topic,
             'engine' => 'none',
+            'aiStatus' => ['usedAi' => false, 'provider' => 'none', 'model' => '', 'source' => 'none', 'notice' => ''],
+            'aiSynthesis' => null,
             'sourcesQueried' => $fetched['sourcesQueried'],
             'articles' => [],
             'collectionSummary' => [
@@ -1067,8 +1189,9 @@ function rsaResearchHandleApi(): void {
     }
 
     $aiResult = rsaCallLlmAudit($topic, $approach, $papers);
-    if ($aiResult !== null) {
-        $engine = $aiResult['engine'];
+    $aiStatus = $aiResult['aiStatus'];
+    if (!empty($aiResult['ok']) && is_array($aiResult['data'] ?? null)) {
+        $engine = (string)$aiResult['engine'];
         $audit = $aiResult['data'];
     } else {
         $engine = 'deterministic-sampieri-6ed';
@@ -1116,11 +1239,21 @@ function rsaResearchHandleApi(): void {
         ];
     }
 
+    $aiSynthesis = is_array($audit['aiSynthesis'] ?? null) ? $audit['aiSynthesis'] : null;
+    if ($aiSynthesis === null) {
+        if ($fallbackAll === null) {
+            $fallbackAll = rsaBuildDeterministicAudit($topic, $papers);
+        }
+        $aiSynthesis = $fallbackAll['aiSynthesis'];
+    }
+
     rsaToptJson(200, [
         'ok' => true,
         'topic' => $topic,
         'approachFilter' => $approach,
         'engine' => $engine,
+        'aiStatus' => $aiStatus,
+        'aiSynthesis' => $aiSynthesis,
         'methodology' => 'Hernández-Sampieri, Fernández-Collado & Baptista-Lucio (6ª Ed.)',
         'sourcesQueried' => $fetched['sourcesQueried'],
         'articles' => $articlesOut,

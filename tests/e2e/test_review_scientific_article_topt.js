@@ -304,7 +304,14 @@ async function run() {
     assert.equal(researchResp.status(), 200);
     await page.locator('.rsa-report').waitFor({ state: 'visible' });
 
-    // Verify Collection Summary + 7-section Sampieri report + GitHub toolkit
+    // Verify AI Search & Synthesis Card + Collection Summary + 7-section Sampieri report + GitHub toolkit
+    const aiCardText = await page.locator('.rsa-ai-card').innerText();
+    assert.ok(aiCardText.includes('Búsqueda y síntesis hecha por IA'), 'Expected AI search synthesis card heading');
+    assert.ok(aiCardText.toUpperCase().includes('HALLAZGOS CLAVE DE LA BÚSQUEDA'), 'Expected AI key takeaways section');
+    if (CAPTURE_DIR) {
+      await page.locator('.rsa-ai-card').screenshot({ path: path.join(CAPTURE_DIR, 'rsa_ai_search_card_1440.png') });
+    }
+
     const collectionText = await page.locator('.rsa-collection').innerText();
     assert.ok(collectionText.includes('Resumen de la colección'));
     assert.ok(collectionText.includes('MIMIC-IV'), 'Expected shared MIMIC-IV dataset detection');

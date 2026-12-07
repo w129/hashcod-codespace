@@ -148,6 +148,257 @@
     form.appendChild(controls);
     section.appendChild(form);
 
+    // Collapsible AI provider & BYOK API Key panel (Groq default + user-supplied key)
+    var aiEndpoint = opts.aiKeyEndpoint || '/review-scientific-article/api/ai-key';
+    var defaultModels = {
+      groq: 'llama-3.3-70b-versatile',
+      openrouter: 'meta-llama/llama-3.3-70b-instruct:free',
+      gemini: 'gemini-2.0-flash',
+      openai: 'gpt-4o-mini',
+      anthropic: 'claude-sonnet-4-20250514',
+    };
+
+    var drawer = document.createElement('details');
+    drawer.className = 'rsa-ai-drawer';
+    if (opts.openAiDrawer) drawer.open = true;
+
+    var summary = document.createElement('summary');
+    summary.className = 'rsa-ai-drawer__summary';
+
+    var summaryLeft = document.createElement('span');
+    summaryLeft.className = 'rsa-ai-drawer__status';
+    summaryLeft.appendChild(iconSvg('code-verify', 'rsa-ic rsa-ic--sm'));
+    var statusBadge = document.createElement('span');
+    statusBadge.id = 'rsaAiStatusText';
+    statusBadge.textContent = 'Motor IA: Groq (llama-3.3-70b-versatile) · puedes añadir tu propia API key';
+    summaryLeft.appendChild(statusBadge);
+
+    var summaryRight = document.createElement('span');
+    summaryRight.className = 'rsa-ai-drawer__toggle';
+    summaryRight.textContent = 'Configurar API Key (Groq / propia)';
+
+    summary.appendChild(summaryLeft);
+    summary.appendChild(summaryRight);
+    drawer.appendChild(summary);
+
+    var drawerBody = document.createElement('div');
+    drawerBody.className = 'rsa-ai-drawer__body';
+
+    var guide = document.createElement('ol');
+    guide.className = 'rsa-ai-drawer__steps';
+
+    var step1 = document.createElement('li');
+    step1.appendChild(document.createTextNode('Obtén una clave gratuita en '));
+    var groqLink = document.createElement('a');
+    groqLink.href = 'https://console.groq.com/keys';
+    groqLink.target = '_blank';
+    groqLink.rel = 'noopener noreferrer';
+    groqLink.textContent = 'Groq Console';
+    step1.appendChild(groqLink);
+    step1.appendChild(document.createTextNode(' (recomendado, modelo '));
+    var codeModel = document.createElement('code');
+    codeModel.textContent = 'llama-3.3-70b-versatile';
+    step1.appendChild(codeModel);
+    step1.appendChild(document.createTextNode('), o usa '));
+    var orLink = document.createElement('a');
+    orLink.href = 'https://openrouter.ai/keys';
+    orLink.target = '_blank';
+    orLink.rel = 'noopener noreferrer';
+    orLink.textContent = 'OpenRouter';
+    step1.appendChild(orLink);
+    step1.appendChild(document.createTextNode(' / '));
+    var gemLink = document.createElement('a');
+    gemLink.href = 'https://aistudio.google.com/app/apikey';
+    gemLink.target = '_blank';
+    gemLink.rel = 'noopener noreferrer';
+    gemLink.textContent = 'Google AI Studio';
+    step1.appendChild(gemLink);
+    step1.appendChild(document.createTextNode('.'));
+
+    var step2 = document.createElement('li');
+    step2.textContent = 'Selecciona el proveedor, pega tu API key abajo y pulsa «Guardar clave».';
+
+    var step3 = document.createElement('li');
+    step3.textContent = 'Tu clave se cifra en servidor (cookie HttpOnly temporal de 2 h, nunca se guarda en localStorage ni en el repositorio) y puedes quitarla en cualquier momento.';
+
+    guide.appendChild(step1);
+    guide.appendChild(step2);
+    guide.appendChild(step3);
+    drawerBody.appendChild(guide);
+
+    var keyForm = document.createElement('form');
+    keyForm.className = 'rsa-ai-drawer__form';
+    keyForm.setAttribute('autocomplete', 'off');
+    keyForm.setAttribute('novalidate', '');
+
+    var provSelect = document.createElement('select');
+    provSelect.className = 'rsa-search__select';
+    provSelect.id = 'rsaAiProvider';
+    provSelect.setAttribute('aria-label', 'Proveedor de IA');
+    [
+      ['groq', 'Groq (Recomendado · gratis)'],
+      ['openrouter', 'OpenRouter (:free)'],
+      ['gemini', 'Google Gemini'],
+      ['openai', 'OpenAI'],
+      ['anthropic', 'Anthropic Claude'],
+    ].forEach(function (pair) {
+      var o = document.createElement('option');
+      o.value = pair[0];
+      o.textContent = pair[1];
+      provSelect.appendChild(o);
+    });
+
+    var modelInput = document.createElement('input');
+    modelInput.type = 'text';
+    modelInput.id = 'rsaAiModel';
+    modelInput.className = 'rsa-ai-drawer__input';
+    modelInput.placeholder = 'Modelo (ej. llama-3.3-70b-versatile)';
+    modelInput.value = defaultModels.groq;
+    modelInput.setAttribute('aria-label', 'Modelo de IA');
+    modelInput.maxLength = 96;
+
+    var keyInput = document.createElement('input');
+    keyInput.type = 'password';
+    keyInput.id = 'rsaAiKeyInput';
+    keyInput.className = 'rsa-ai-drawer__input rsa-ai-drawer__input--key';
+    keyInput.placeholder = 'Pega tu API key aquí (ej. gsk_…)';
+    keyInput.setAttribute('aria-label', 'Tu API key de IA');
+    keyInput.setAttribute('autocomplete', 'new-password');
+    keyInput.maxLength = 256;
+
+    var saveKeyBtn = document.createElement('button');
+    saveKeyBtn.type = 'submit';
+    saveKeyBtn.id = 'rsaAiSaveBtn';
+    saveKeyBtn.className = 'rsa-btn';
+    saveKeyBtn.textContent = 'Guardar clave';
+
+    var clearKeyBtn = document.createElement('button');
+    clearKeyBtn.type = 'button';
+    clearKeyBtn.id = 'rsaAiClearBtn';
+    clearKeyBtn.className = 'rsa-btn rsa-btn--ghost';
+    clearKeyBtn.textContent = 'Quitar clave';
+    clearKeyBtn.hidden = true;
+
+    keyForm.appendChild(provSelect);
+    keyForm.appendChild(modelInput);
+    keyForm.appendChild(keyInput);
+    keyForm.appendChild(saveKeyBtn);
+    keyForm.appendChild(clearKeyBtn);
+    drawerBody.appendChild(keyForm);
+
+    var keyFeedback = document.createElement('p');
+    keyFeedback.className = 'rsa-ai-drawer__msg';
+    keyFeedback.id = 'rsaAiKeyFeedback';
+    keyFeedback.setAttribute('role', 'status');
+    keyFeedback.setAttribute('aria-live', 'polite');
+    drawerBody.appendChild(keyFeedback);
+
+    drawer.appendChild(drawerBody);
+    section.appendChild(drawer);
+
+    provSelect.addEventListener('change', function () {
+      modelInput.value = defaultModels[provSelect.value] || '';
+      keyInput.placeholder = provSelect.value === 'groq'
+        ? 'Pega tu API key de Groq (gsk_…)'
+        : 'Pega tu API key aquí';
+    });
+
+    function applyAiStatus(info) {
+      if (!info || !info.ok) return;
+      if (info.hasUserKey) {
+        statusBadge.textContent = 'Motor IA: Tu API key (' + info.provider + ' · ' + info.model + ')';
+        clearKeyBtn.hidden = false;
+        if (info.provider && defaultModels[info.provider]) {
+          provSelect.value = info.provider;
+        }
+        if (info.model) modelInput.value = info.model;
+      } else if (info.serverProvider) {
+        statusBadge.textContent = 'Motor IA: ' + info.serverProvider + ' (' + info.serverModel + ', servidor) · puedes usar tu propia clave';
+        clearKeyBtn.hidden = true;
+      } else {
+        statusBadge.textContent = 'Motor IA: Respaldo local Sampieri 6ª Ed. · añade tu clave Groq gratis para IA avanzada';
+        clearKeyBtn.hidden = true;
+      }
+    }
+
+    function loadAiStatus() {
+      if (opts.disableAiFetch || typeof fetch !== 'function') return;
+      fetch(aiEndpoint, { method: 'GET', credentials: 'same-origin', cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d) applyAiStatus(d); })
+        .catch(function () {});
+    }
+
+    keyForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      var rawKey = keyInput.value.trim();
+      if (rawKey.length < 16) {
+        keyFeedback.textContent = 'Introduce una API key válida (mínimo 16 caracteres, sin espacios).';
+        keyFeedback.className = 'rsa-ai-drawer__msg is-error';
+        keyInput.focus();
+        return;
+      }
+      saveKeyBtn.disabled = true;
+      keyFeedback.textContent = 'Cifrando y guardando clave en sesión segura…';
+      keyFeedback.className = 'rsa-ai-drawer__msg';
+      try {
+        var res = await fetch(aiEndpoint, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+          body: JSON.stringify({
+            provider: provSelect.value,
+            model: modelInput.value.trim(),
+            apiKey: rawKey,
+          }),
+        });
+        var data = null;
+        try { data = await res.json(); } catch (_) { data = null; }
+        if (res.ok && data && data.ok) {
+          keyInput.value = '';
+          applyAiStatus(data);
+          keyFeedback.textContent = 'API key guardada y cifrada para esta sesión (' + data.provider + ' · ' + data.model + ').';
+          keyFeedback.className = 'rsa-ai-drawer__msg is-ok';
+        } else {
+          keyFeedback.textContent = (data && data.error) || 'No se pudo guardar la API key.';
+          keyFeedback.className = 'rsa-ai-drawer__msg is-error';
+        }
+      } catch (_) {
+        keyFeedback.textContent = 'Error de red al guardar la API key.';
+        keyFeedback.className = 'rsa-ai-drawer__msg is-error';
+      } finally {
+        saveKeyBtn.disabled = false;
+      }
+    });
+
+    clearKeyBtn.addEventListener('click', async function () {
+      clearKeyBtn.disabled = true;
+      try {
+        var res = await fetch(aiEndpoint, {
+          method: 'DELETE',
+          credentials: 'same-origin',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        });
+        var data = null;
+        try { data = await res.json(); } catch (_) { data = null; }
+        if (res.ok && data && data.ok) {
+          applyAiStatus(data);
+          keyFeedback.textContent = 'Clave propia eliminada. Se usará la configuración del servidor.';
+          keyFeedback.className = 'rsa-ai-drawer__msg';
+        }
+      } catch (_) {
+        keyFeedback.textContent = 'No se pudo eliminar la clave.';
+        keyFeedback.className = 'rsa-ai-drawer__msg is-error';
+      } finally {
+        clearKeyBtn.disabled = false;
+      }
+    });
+
+    loadAiStatus();
+
     function setBusy(busy) {
       input.disabled = busy;
       approachSelect.disabled = busy;

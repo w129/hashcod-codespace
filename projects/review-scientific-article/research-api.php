@@ -2,10 +2,13 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/topt-gate.php';
+require_once __DIR__ . '/../../secrets.php';
 
 const RSA_RESEARCH_MAX_BODY = 4096;
 const RSA_RESEARCH_HTTP_TIMEOUT = 10;
 const RSA_RESEARCH_AI_TIMEOUT = 28;
+const RSA_AI_KEY_COOKIE = 'rsa_ai_key_v1';
+const RSA_AI_KEY_TTL = 7200;
 
 /**
  * Curated open-source GitHub repositories that support each stage of
@@ -375,6 +378,180 @@ Return ONLY valid JSON (no markdown fences) in Spanish with this exact top-level
 PROMPT;
 }
 
+function rsaAiProviders(): array {
+    return [
+        'groq' => [
+            'label' => 'Groq',
+            'defaultModel' => trim((string)secretGet('RSA_GROQ_MODEL', 'llama-3.3-70b-versatile')),
+            'url' => 'https://api.groq.com/openai/v1/chat/completions',
+            'style' => 'openai',
+        ],
+        'openrouter' => [
+            'label' => 'OpenRouter',
+            'defaultModel' => trim((string)secretGet('RSA_OPENROUTER_MODEL', 'meta-llama/llama-3.3-70b-instruct:free')),
+            'url' => 'https://openrouter.ai/api/v1/chat/completions',
+            'style' => 'openrouter',
+        ],
+        'gemini' => [
+            'label' => 'Google Gemini',
+            'defaultModel' => trim((string)secretGet('RSA_GEMINI_MODEL', 'gemini-2.0-flash')),
+            'url' => 'https://generativelanguage.googleapis.com/v1beta/models/',
+            'style' => 'gemini',
+        ],
+        'openai' => [
+            'label' => 'OpenAI',
+            'defaultModel' => trim((string)secretGet('RSA_OPENAI_MODEL', 'gpt-4o-mini')),
+            'url' => 'https://api.openai.com/v1/chat/completions',
+            'style' => 'openai',
+        ],
+        'anthropic' => [
+            'label' => 'Anthropic',
+            'defaultModel' => trim((string)secretGet('RSA_ANTHROPIC_MODEL', 'claude-sonnet-4-20250514')),
+            'url' => 'https://api.anthropic.com/v1/messages',
+            'style' => 'anthropic',
+        ],
+    ];
+}
+
+function rsaValidModelName(string $model): bool {
+    return $model !== '' && strlen($model) <= 96 && (bool)preg_match('/^[A-Za-z0-9._:\/-]+$/', $model);
+}
+
+function rsaSetUserAiKey(string $provider, string $model, string $apiKey): void {
+    $now = time();
+    $exp = $now + RSA_AI_KEY_TTL;
+    $sealed = mldsaSeal([
+        'kind' => RSA_AI_KEY_COOKIE,
+        'iat' => $now,
+        'exp' => $exp,
+        'host' => mldsaHost(),
+        'ua' => mldsaUa(),
+        'proof' => rsaToptProof(),
+        'provider' => $provider,
+        'model' => $model,
+        'key' => secretsEncrypt($apiKey),
+    ]);
+    mldsaCookie(RSA_AI_KEY_COOKIE, $sealed, $exp);
+    $_COOKIE[RSA_AI_KEY_COOKIE] = $sealed;
+}
+
+function rsaReadUserAiKey(): ?array {
+    $raw = (string)($_COOKIE[RSA_AI_KEY_COOKIE] ?? '');
+    if ($raw === '' || strlen($raw) > 8192) return null;
+    $data = mldsaOpen($raw);
+    if (!is_array($data)) return null;
+    if (($data['kind'] ?? '') !== RSA_AI_KEY_COOKIE) return null;
+    if ((int)($data['exp'] ?? 0) <= time()) return null;
+    if (!hash_equals((string)($data['host'] ?? ''), mldsaHost())) return null;
+    if (!hash_equals((string)($data['ua'] ?? ''), mldsaUa())) return null;
+    if (!hash_equals((string)($data['proof'] ?? ''), rsaToptProof())) return null;
+
+    $provider = (string)($data['provider'] ?? '');
+    $providers = rsaAiProviders();
+    if (!isset($providers[$provider])) return null;
+    $key = secretsDecrypt((string)($data['key'] ?? ''));
+    if (!is_string($key) || $key === '') return null;
+    $model = (string)($data['model'] ?? '');
+    if (!rsaValidModelName($model)) {
+        $model = $providers[$provider]['defaultModel'];
+    }
+    return [
+        'provider' => $provider,
+        'model' => $model,
+        'apiKey' => $key,
+    ];
+}
+
+function rsaClearUserAiKey(): void {
+    mldsaCookie(RSA_AI_KEY_COOKIE, '', time() - 3600);
+    unset($_COOKIE[RSA_AI_KEY_COOKIE]);
+}
+
+function rsaServerConfiguredProviders(): array {
+    $out = [];
+    $providers = rsaAiProviders();
+    $candidates = [
+        'groq' => trim((string)secretGet('GROQ_API_KEY', '')),
+        'openrouter' => trim((string)secretGet('OPENROUTER_API_KEY', '')),
+        'gemini' => trim((string)(secretGet('GEMINI_API_KEY', '') ?: secretGet('GOOGLE_API_KEY', ''))),
+        'openai' => trim((string)secretGet('OPENAI_API_KEY', '')),
+        'anthropic' => trim((string)secretGet('ANTHROPIC_API_KEY', '')),
+    ];
+    foreach ($candidates as $name => $key) {
+        if ($key !== '') {
+            $out[] = [
+                'provider' => $name,
+                'model' => $providers[$name]['defaultModel'],
+                'apiKey' => $key,
+            ];
+        }
+    }
+    return $out;
+}
+
+function rsaInvokeProvider(string $provider, string $model, string $apiKey, string $systemPrompt, string $userMsg): ?array {
+    $providers = rsaAiProviders();
+    if (!isset($providers[$provider])) return null;
+    $meta = $providers[$provider];
+    $style = $meta['style'];
+
+    if ($style === 'gemini') {
+        $url = $meta['url'] . rawurlencode($model) . ':generateContent?key=' . rawurlencode($apiKey);
+        $res = rsaHttpPostJson($url, [], [
+            'systemInstruction' => ['parts' => [['text' => $systemPrompt]]],
+            'contents' => [['role' => 'user', 'parts' => [['text' => $userMsg]]]],
+            'generationConfig' => [
+                'temperature' => 0.15,
+                'responseMimeType' => 'application/json',
+            ],
+        ]);
+        if (!$res['ok']) return null;
+        $parsed = json_decode($res['body'], true);
+        $text = (string)($parsed['candidates'][0]['content']['parts'][0]['text'] ?? '');
+        return rsaExtractJsonObject($text);
+    }
+
+    if ($style === 'anthropic') {
+        $res = rsaHttpPostJson($meta['url'], [
+            'x-api-key: ' . $apiKey,
+            'anthropic-version: 2023-06-01',
+        ], [
+            'model' => $model,
+            'max_tokens' => 4096,
+            'temperature' => 0.15,
+            'system' => $systemPrompt,
+            'messages' => [['role' => 'user', 'content' => $userMsg]],
+        ]);
+        if (!$res['ok']) return null;
+        $parsed = json_decode($res['body'], true);
+        $text = (string)($parsed['content'][0]['text'] ?? '');
+        return rsaExtractJsonObject($text);
+    }
+
+    // OpenAI-compatible (Groq, OpenRouter, OpenAI)
+    $headers = ['Authorization: Bearer ' . $apiKey];
+    if ($style === 'openrouter') {
+        $headers[] = 'HTTP-Referer: https://hashcodcodespace.dev/review-scientific-article';
+        $headers[] = 'X-Title: Hashcod Review Scientific Article';
+    }
+    $body = [
+        'model' => $model,
+        'temperature' => 0.15,
+        'messages' => [
+            ['role' => 'system', 'content' => $systemPrompt],
+            ['role' => 'user', 'content' => $userMsg],
+        ],
+    ];
+    if ($provider !== 'openrouter') {
+        $body['response_format'] = ['type' => 'json_object'];
+    }
+    $res = rsaHttpPostJson($meta['url'], $headers, $body);
+    if (!$res['ok']) return null;
+    $parsed = json_decode($res['body'], true);
+    $text = (string)($parsed['choices'][0]['message']['content'] ?? '');
+    return rsaExtractJsonObject($text);
+}
+
 function rsaCallLlmAudit(string $topic, string $approachFilter, array $papers): ?array {
     $inputPayload = [
         'topic' => $topic,
@@ -397,82 +574,140 @@ function rsaCallLlmAudit(string $topic, string $approachFilter, array $papers): 
     ];
     $userMsg = "Audita estrictamente la siguiente colección de artículos científicos según la rúbrica Sampieri 6ª Ed.:\n"
         . json_encode($inputPayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-
     $systemPrompt = rsaSampieriSystemPrompt();
 
-    // 1. Gemini (server-side env)
-    $geminiKey = trim((string)(secretGet('GEMINI_API_KEY', '') ?: secretGet('GOOGLE_API_KEY', '')));
-    if ($geminiKey !== '') {
-        $model = trim((string)secretGet('RSA_GEMINI_MODEL', 'gemini-2.0-flash'));
-        $url = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($model) . ':generateContent?key=' . rawurlencode($geminiKey);
-        $res = rsaHttpPostJson($url, [], [
-            'systemInstruction' => ['parts' => [['text' => $systemPrompt]]],
-            'contents' => [['role' => 'user', 'parts' => [['text' => $userMsg]]]],
-            'generationConfig' => [
-                'temperature' => 0.15,
-                'responseMimeType' => 'application/json',
-            ],
-        ]);
-        if ($res['ok']) {
-            $parsed = json_decode($res['body'], true);
-            $text = (string)($parsed['candidates'][0]['content']['parts'][0]['text'] ?? '');
-            $decoded = rsaExtractJsonObject($text);
-            if ($decoded !== null) {
-                return ['engine' => 'gemini:' . $model, 'data' => $decoded];
-            }
+    // 1. User-supplied BYOK key (AES-256-GCM encrypted inside HttpOnly cookie) takes priority
+    $userKey = rsaReadUserAiKey();
+    if ($userKey !== null) {
+        $decoded = rsaInvokeProvider($userKey['provider'], $userKey['model'], $userKey['apiKey'], $systemPrompt, $userMsg);
+        if ($decoded !== null) {
+            return [
+                'engine' => $userKey['provider'] . ':' . $userKey['model'] . ' (tu API key)',
+                'data' => $decoded,
+            ];
         }
     }
 
-    // 2. OpenAI (server-side env)
-    $openaiKey = trim((string)secretGet('OPENAI_API_KEY', ''));
-    if ($openaiKey !== '') {
-        $model = trim((string)secretGet('RSA_OPENAI_MODEL', 'gpt-4o-mini'));
-        $res = rsaHttpPostJson('https://api.openai.com/v1/chat/completions', [
-            'Authorization: Bearer ' . $openaiKey,
-        ], [
-            'model' => $model,
-            'temperature' => 0.15,
-            'response_format' => ['type' => 'json_object'],
-            'messages' => [
-                ['role' => 'system', 'content' => $systemPrompt],
-                ['role' => 'user', 'content' => $userMsg],
-            ],
-        ]);
-        if ($res['ok']) {
-            $parsed = json_decode($res['body'], true);
-            $text = (string)($parsed['choices'][0]['message']['content'] ?? '');
-            $decoded = rsaExtractJsonObject($text);
-            if ($decoded !== null) {
-                return ['engine' => 'openai:' . $model, 'data' => $decoded];
-            }
-        }
-    }
-
-    // 3. Anthropic (server-side env)
-    $anthropicKey = trim((string)secretGet('ANTHROPIC_API_KEY', ''));
-    if ($anthropicKey !== '') {
-        $model = trim((string)secretGet('RSA_ANTHROPIC_MODEL', 'claude-sonnet-4-20250514'));
-        $res = rsaHttpPostJson('https://api.anthropic.com/v1/messages', [
-            'x-api-key: ' . $anthropicKey,
-            'anthropic-version: 2023-06-01',
-        ], [
-            'model' => $model,
-            'max_tokens' => 4096,
-            'temperature' => 0.15,
-            'system' => $systemPrompt,
-            'messages' => [['role' => 'user', 'content' => $userMsg]],
-        ]);
-        if ($res['ok']) {
-            $parsed = json_decode($res['body'], true);
-            $text = (string)($parsed['content'][0]['text'] ?? '');
-            $decoded = rsaExtractJsonObject($text);
-            if ($decoded !== null) {
-                return ['engine' => 'anthropic:' . $model, 'data' => $decoded];
-            }
+    // 2. Server-side environment keys (Groq first, then OpenRouter, Gemini, OpenAI, Anthropic)
+    foreach (rsaServerConfiguredProviders() as $cfg) {
+        $decoded = rsaInvokeProvider($cfg['provider'], $cfg['model'], $cfg['apiKey'], $systemPrompt, $userMsg);
+        if ($decoded !== null) {
+            return [
+                'engine' => $cfg['provider'] . ':' . $cfg['model'],
+                'data' => $decoded,
+            ];
         }
     }
 
     return null;
+}
+
+function rsaAiKeyHandleApi(): void {
+    $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
+    if ($method === 'OPTIONS') {
+        header('Allow: GET, POST, DELETE, OPTIONS');
+        http_response_code(204);
+        return;
+    }
+    if (!rsaToptAuthorized()) {
+        rsaToptJson(401, ['ok' => false, 'code' => 'topt_required', 'error' => 'TOPT verification required.']);
+        return;
+    }
+
+    $providers = rsaAiProviders();
+    $serverConfigured = rsaServerConfiguredProviders();
+    $serverPrimary = $serverConfigured[0] ?? null;
+
+    if ($method === 'GET') {
+        $userKey = rsaReadUserAiKey();
+        $providerDefaults = [];
+        foreach ($providers as $k => $v) {
+            $providerDefaults[$k] = [
+                'label' => $v['label'],
+                'defaultModel' => $v['defaultModel'],
+            ];
+        }
+        rsaToptJson(200, [
+            'ok' => true,
+            'hasUserKey' => $userKey !== null,
+            'provider' => $userKey['provider'] ?? ($serverPrimary['provider'] ?? 'groq'),
+            'model' => $userKey['model'] ?? ($serverPrimary['model'] ?? $providers['groq']['defaultModel']),
+            'serverProvider' => $serverPrimary['provider'] ?? null,
+            'serverModel' => $serverPrimary['model'] ?? null,
+            'providers' => $providerDefaults,
+        ]);
+        return;
+    }
+
+    $secFetchSite = strtolower(trim((string)($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '')));
+    if (
+        !mldsaOriginAllowed()
+        || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0
+        || in_array($secFetchSite, ['cross-site', 'same-site'], true)
+    ) {
+        rsaToptJson(403, ['ok' => false, 'error' => 'Same-origin request required.']);
+        return;
+    }
+
+    if ($method === 'DELETE') {
+        rsaClearUserAiKey();
+        rsaToptJson(200, [
+            'ok' => true,
+            'hasUserKey' => false,
+            'serverProvider' => $serverPrimary['provider'] ?? null,
+            'serverModel' => $serverPrimary['model'] ?? null,
+        ]);
+        return;
+    }
+
+    if ($method !== 'POST') {
+        header('Allow: GET, POST, DELETE, OPTIONS');
+        rsaToptJson(405, ['ok' => false, 'error' => 'Method not allowed.']);
+        return;
+    }
+
+    $rate = securityRateAllowSliding('rsa_ai_key_save', 10, 300);
+    if (empty($rate['allowed'])) {
+        $retry = max(1, (int)($rate['retry_after'] ?? 60));
+        header('Retry-After: ' . $retry);
+        rsaToptJson(429, ['ok' => false, 'error' => 'Too many key updates. Please wait a moment.']);
+        return;
+    }
+
+    $raw = file_get_contents('php://input', false, null, 0, 2048);
+    $body = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($body)) {
+        rsaToptJson(400, ['ok' => false, 'error' => 'Invalid JSON body.']);
+        return;
+    }
+
+    $provider = strtolower(trim((string)($body['provider'] ?? 'groq')));
+    if (!isset($providers[$provider])) {
+        rsaToptJson(400, ['ok' => false, 'error' => 'Proveedor no soportado.']);
+        return;
+    }
+
+    $apiKey = trim((string)($body['apiKey'] ?? ''));
+    if (strlen($apiKey) < 16 || strlen($apiKey) > 256 || preg_match('/\s/', $apiKey)) {
+        rsaToptJson(400, ['ok' => false, 'error' => 'Introduce una API key válida (sin espacios, mínimo 16 caracteres).']);
+        return;
+    }
+
+    $model = trim((string)($body['model'] ?? ''));
+    if ($model === '') {
+        $model = $providers[$provider]['defaultModel'];
+    } elseif (!rsaValidModelName($model)) {
+        rsaToptJson(400, ['ok' => false, 'error' => 'Nombre de modelo inválido.']);
+        return;
+    }
+
+    rsaSetUserAiKey($provider, $model, $apiKey);
+    rsaToptJson(200, [
+        'ok' => true,
+        'hasUserKey' => true,
+        'provider' => $provider,
+        'model' => $model,
+    ]);
 }
 
 function rsaExtractJsonObject(string $raw): ?array {

@@ -1235,6 +1235,7 @@ if (
     || $uri === '/review-scientific-article/dashboard/'
     || $uri === '/review-scientific-article/api/topt'
     || $uri === '/review-scientific-article/api/research'
+    || $uri === '/review-scientific-article/api/ai-key'
 ) {
     require __DIR__ . '/projects/review-scientific-article/serve.php';
     exit;

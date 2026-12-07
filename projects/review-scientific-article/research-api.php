@@ -388,7 +388,7 @@ function rsaAiProviders(): array {
     return [
         'groq' => [
             'label' => 'Groq',
-            'defaultModel' => trim((string)secretGet('RSA_GROQ_MODEL', 'llama-3.3-70b-versatile')),
+            'defaultModel' => trim((string)secretGet('RSA_GROQ_MODEL', 'openai/gpt-oss-120b')),
             'url' => 'https://api.groq.com/openai/v1/chat/completions',
             'style' => 'openai',
         ],
@@ -423,6 +423,21 @@ function rsaValidModelName(string $model): bool {
     return $model !== '' && strlen($model) <= 96 && (bool)preg_match('/^[A-Za-z0-9._:\/-]+$/', $model);
 }
 
+function rsaNormalizeProviderModel(string $provider, string $model): string {
+    $providers = rsaAiProviders();
+    $fallback = $providers[$provider]['defaultModel'] ?? $model;
+    if (!rsaValidModelName($model)) {
+        return $fallback;
+    }
+    if ($provider === 'groq') {
+        $deprecated = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3-32b', 'meta-llama/llama-4-scout-17b-16e-instruct'];
+        if (in_array(strtolower($model), $deprecated, true)) {
+            return $fallback;
+        }
+    }
+    return $model;
+}
+
 function rsaSetUserAiKey(string $provider, string $model, string $apiKey): void {
     $now = time();
     $exp = $now + RSA_AI_KEY_TTL;
@@ -434,7 +449,7 @@ function rsaSetUserAiKey(string $provider, string $model, string $apiKey): void 
         'ua' => mldsaUa(),
         'proof' => rsaToptProof(),
         'provider' => $provider,
-        'model' => $model,
+        'model' => rsaNormalizeProviderModel($provider, $model),
         'key' => secretsEncrypt($apiKey),
     ]);
     mldsaCookie(RSA_AI_KEY_COOKIE, $sealed, $exp);
@@ -457,10 +472,7 @@ function rsaReadUserAiKey(): ?array {
     if (!isset($providers[$provider])) return null;
     $key = secretsDecrypt((string)($data['key'] ?? ''));
     if (!is_string($key) || $key === '') return null;
-    $model = (string)($data['model'] ?? '');
-    if (!rsaValidModelName($model)) {
-        $model = $providers[$provider]['defaultModel'];
-    }
+    $model = rsaNormalizeProviderModel($provider, (string)($data['model'] ?? ''));
     return [
         'provider' => $provider,
         'model' => $model,
@@ -555,35 +567,54 @@ function rsaInvokeProvider(string $provider, string $model, string $apiKey, stri
         $headers[] = 'HTTP-Referer: https://hashcodcodespace.dev/review-scientific-article';
         $headers[] = 'X-Title: Hashcod Review Scientific Article';
     }
-    $body = [
-        'model' => $model,
-        'max_tokens' => 6000,
-        'temperature' => 0.15,
-        'messages' => [
-            ['role' => 'system', 'content' => $systemPrompt],
-            ['role' => 'user', 'content' => $userMsg],
-        ],
-    ];
-    if ($provider !== 'openrouter') {
-        $body['response_format'] = ['type' => 'json_object'];
+    $modelsToTry = [$model];
+    if ($provider === 'groq') {
+        foreach (['openai/gpt-oss-120b', 'openai/gpt-oss-20b'] as $fb) {
+            if (!in_array($fb, $modelsToTry, true)) {
+                $modelsToTry[] = $fb;
+            }
+        }
     }
-    $res = rsaHttpPostJson($meta['url'], $headers, $body);
-    if (!$res['ok']) {
-        return ['ok' => false, 'status' => $res['status'], 'reason' => rsaFriendlyAiError($provider, $res['status'])];
+
+    $lastStatus = 0;
+    foreach ($modelsToTry as $tryModel) {
+        $body = [
+            'model' => $tryModel,
+            'max_tokens' => 6000,
+            'temperature' => 0.15,
+            'messages' => [
+                ['role' => 'system', 'content' => $systemPrompt],
+                ['role' => 'user', 'content' => $userMsg],
+            ],
+        ];
+        if ($provider !== 'openrouter') {
+            $body['response_format'] = ['type' => 'json_object'];
+        }
+        $res = rsaHttpPostJson($meta['url'], $headers, $body);
+        $lastStatus = $res['status'];
+        if (!$res['ok']) {
+            if ($provider === 'groq' && in_array($res['status'], [400, 404], true)) {
+                continue;
+            }
+            return ['ok' => false, 'status' => $res['status'], 'reason' => rsaFriendlyAiError($provider, $res['status'])];
+        }
+        $parsed = json_decode($res['body'], true);
+        $text = (string)($parsed['choices'][0]['message']['content'] ?? '');
+        $decoded = rsaExtractJsonObject($text);
+        if ($decoded !== null) {
+            return ['ok' => true, 'model' => $tryModel, 'data' => $decoded];
+        }
     }
-    $parsed = json_decode($res['body'], true);
-    $text = (string)($parsed['choices'][0]['message']['content'] ?? '');
-    $decoded = rsaExtractJsonObject($text);
-    if ($decoded === null) {
-        return ['ok' => false, 'status' => 502, 'reason' => 'La respuesta de ' . $meta['label'] . ' no devolvió JSON válido.'];
-    }
-    return ['ok' => true, 'data' => $decoded];
+    return ['ok' => false, 'status' => $lastStatus ?: 502, 'reason' => rsaFriendlyAiError($provider, $lastStatus ?: 502)];
 }
 
 function rsaFriendlyAiError(string $provider, int $status): string {
     $label = rsaAiProviders()[$provider]['label'] ?? ucfirst($provider);
     if ($status === 401 || $status === 403) {
         return $label . ' rechazó la API key (HTTP ' . $status . '). Verifica que la clave sea correcta y esté activa.';
+    }
+    if ($status === 404) {
+        return $label . ' indicó que el modelo seleccionado no está disponible en tu plan (HTTP 404). Prueba con openai/gpt-oss-120b o openai/gpt-oss-20b.';
     }
     if ($status === 429) {
         return $label . ' alcanzó temporalmente su límite de solicitudes (HTTP 429).';
@@ -624,13 +655,14 @@ function rsaCallLlmAudit(string $topic, string $approachFilter, array $papers): 
     if ($userKey !== null) {
         $attempt = rsaInvokeProvider($userKey['provider'], $userKey['model'], $userKey['apiKey'], $systemPrompt, $userMsg);
         if (!empty($attempt['ok'])) {
+            $usedModel = (string)($attempt['model'] ?? $userKey['model']);
             return [
                 'ok' => true,
-                'engine' => $userKey['provider'] . ':' . $userKey['model'] . ' (tu API key)',
+                'engine' => $userKey['provider'] . ':' . $usedModel . ' (tu API key)',
                 'aiStatus' => [
                     'usedAi' => true,
                     'provider' => $userKey['provider'],
-                    'model' => $userKey['model'],
+                    'model' => $usedModel,
                     'source' => 'user_key',
                     'notice' => '',
                 ],
@@ -644,13 +676,14 @@ function rsaCallLlmAudit(string $topic, string $approachFilter, array $papers): 
     foreach (rsaServerConfiguredProviders() as $cfg) {
         $attempt = rsaInvokeProvider($cfg['provider'], $cfg['model'], $cfg['apiKey'], $systemPrompt, $userMsg);
         if (!empty($attempt['ok'])) {
+            $usedModel = (string)($attempt['model'] ?? $cfg['model']);
             return [
                 'ok' => true,
-                'engine' => $cfg['provider'] . ':' . $cfg['model'],
+                'engine' => $cfg['provider'] . ':' . $usedModel,
                 'aiStatus' => [
                     'usedAi' => true,
                     'provider' => $cfg['provider'],
-                    'model' => $cfg['model'],
+                    'model' => $usedModel,
                     'source' => 'server_env',
                     'notice' => $lastNotice,
                 ],

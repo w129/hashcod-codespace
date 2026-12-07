@@ -22,7 +22,8 @@ if ($action === 'check') {
     if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados intentos. Espera un minuto.'], 429);
     $slug = is_string($_GET['slug'] ?? null) ? strtolower(trim($_GET['slug'])) : '';
     if (!hatchShareSlugValid($slug)) hcsJson(['ok' => true, 'valid' => false, 'available' => false]);
-    hcsJson(['ok' => true, 'valid' => true, 'available' => hatchShareGet($slug) === null]);
+    $available = !in_array($slug, HATCH_SHARE_RESERVED_SLUGS, true) && hatchShareGet($slug) === null;
+    hcsJson(['ok' => true, 'valid' => true, 'available' => $available]);
 }
 
 if ($action !== 'create') hcsJson(['ok' => false, 'error' => 'Acción no soportada.'], 400);

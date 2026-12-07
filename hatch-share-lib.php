@@ -12,6 +12,7 @@ const HATCH_SHARE_TTL = 63072000; // ~2 years; Redis SET requires a TTL, so this
 const HATCH_SHARE_MAX_CODE_BYTES = 80000;
 const HATCH_SHARE_MAX_FILENAME = 120;
 const HATCH_SHARE_MAX_LABEL = 80;
+const HATCH_SHARE_RESERVED_SLUGS = ['review-scientific-article'];
 
 function hatchShareSlugValid(string $slug): bool {
     return (bool)preg_match('/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/', $slug);
@@ -31,6 +32,7 @@ function hatchShareFile(string $slug): string { return hatchShareDir() . '/' . $
  */
 function hatchShareCreate(string $slug, array $payload): string {
     if (!hatchShareSlugValid($slug)) return 'invalid';
+    if (in_array($slug, HATCH_SHARE_RESERVED_SLUGS, true)) return 'taken';
     if (array_key_exists('files', $payload) || ($payload['kind'] ?? null) === 'tust') {
         $payload = hatchShareTustPayload($payload);
         if ($payload === null) return 'invalid';

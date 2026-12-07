@@ -247,68 +247,253 @@
   .hpi-world { inset-block: 20% 0; height: 80%; }
 }
 
-/* Control de versiones arriba a la derecha (platform-intro.js › releaseBadge, docs/VERSIONS.md).
-   ReleaseBadge de jalco-ui (ui.justinlevine.me, MIT): variante «outline» tamaño lg (h-9, px-4, gap-2.5, text-sm, rounded-md,
-   borde + shadow-xs) y su disposición «card» (rounded-lg, p-4, gap-2.5) para el historial. */
-/* Fila de arriba a la derecha: el ticker de HSC y, a su derecha, la versión (cuyo historial se abre debajo de ella). */
+/* Fila de arriba a la derecha en acabado Liquid Glass: refracción óptica de lente (#hpiLiquidGlassFilter),
+   menisco especular cilíndrico, dispersión prismática sutil en el hombro curvo y onda refractiva al pulsar. */
 .hpi-topbar { position: absolute; top: var(--hpi-m); right: var(--hpi-m); z-index: 4; display: flex; align-items: flex-start; gap: 10px; }
-/* Ticker de Kibo UI (MIT): inline-flex items-center gap-1.5; icono size-7 rounded-full border bg-muted; símbolo font-medium; precio
-   text-muted-foreground; alza text-green-600 con triángulo de 12 px. Con borde y altura de la insignia de versión, para que se lean juntos. */
-.hpi-ticker { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 4px; border: 1px solid rgba(43, 43, 43, .14); border-radius: 999px;
-  background: rgba(247, 247, 247, .88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--hpi-obsidian);
-  font: 500 14px/1 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; white-space: nowrap;
-  box-shadow: 0 2px 10px rgba(43, 43, 43, .06); }
-.hpi-ticker-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; overflow: hidden; border: 1px solid rgba(43, 43, 43, .14); border-radius: 50%; background: #ededed; }
+
+.hpi-ticker,
+.hpi-release-badge {
+  --lg-x: 24%;
+  --lg-y: 16%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .58);
+  background:
+    radial-gradient(120% 155% at var(--lg-x) var(--lg-y), rgba(255, 255, 255, .52) 0%, rgba(255, 255, 255, .14) 38%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(176deg, rgba(255, 255, 255, .32) 0%, rgba(255, 255, 255, .08) 48%, rgba(224, 231, 240, .22) 100%);
+  box-shadow:
+    0 0 0 .75px rgba(20, 24, 31, .25),
+    0 11px 24px -7px rgba(14, 18, 24, .20),
+    0 2.5px 6px rgba(14, 18, 24, .10),
+    0 7px 14px -6px rgba(255, 255, 255, .66),
+    inset 0 1.75px 1.25px rgba(255, 255, 255, .98),
+    inset 1.5px 0 1.75px rgba(255, 255, 255, .80),
+    inset 0 -1.75px 2px rgba(255, 255, 255, .88),
+    inset -1.5px 0 1.75px rgba(255, 255, 255, .70),
+    inset 0 5px 8px -3px rgba(16, 20, 28, .13),
+    inset 0 -4px 7px -3px rgba(16, 20, 28, .08);
+  -webkit-backdrop-filter: blur(14px) saturate(1.62) brightness(1.03);
+  backdrop-filter: blur(14px) saturate(1.62) brightness(1.03);
+}
+@supports (backdrop-filter: url(#hpiLiquidGlassFilter)) {
+  .hpi-ticker,
+  .hpi-release-badge {
+    backdrop-filter: url(#hpiLiquidGlassFilter) blur(9px) saturate(1.65) brightness(1.03);
+  }
+}
+
+/* Hombro refractivo con dispersión prismática microscópica confinada al labio curvo de 1.25 px. */
+.hpi-ticker::before,
+.hpi-release-badge::before,
+.hpi-release-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  background: linear-gradient(
+    126deg,
+    rgba(255, 255, 255, .98) 0%,
+    rgba(186, 230, 253, .72) 20%,
+    rgba(255, 255, 255, .18) 48%,
+    rgba(253, 230, 188, .56) 79%,
+    rgba(187, 247, 208, .50) 91%,
+    rgba(255, 255, 255, .96) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Tubo especular superior difuminado hacia las puntas curvas (sin bordes duros internos). */
+.hpi-ticker::after,
+.hpi-release-badge::after {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 1px;
+  height: 44%;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .64) 0%, rgba(255, 255, 255, .14) 54%, rgba(255, 255, 255, 0) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+/* Ticker de Kibo UI (MIT) en cápsula Liquid Glass. */
+.hpi-ticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px 0 4px;
+  border-radius: 999px;
+  color: var(--hpi-obsidian);
+  font: 500 14px/1 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
+}
+.hpi-ticker-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .86);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, .36) 58%, rgba(226, 232, 240, .54) 100%);
+  box-shadow:
+    0 0 0 .5px rgba(22, 26, 33, .16),
+    0 2px 5px rgba(15, 18, 24, .10),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, .98),
+    inset 0 -1.5px 2px rgba(22, 26, 33, .10);
+}
 .hpi-ticker-icon img { display: block; width: 100%; height: 100%; }
-.hpi-ticker-symbol { font-weight: 500; letter-spacing: .01em; }
-.hpi-ticker-price { color: #5c5c63; font-variant-numeric: tabular-nums; }
-.hpi-ticker-change { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; }
+.hpi-ticker-symbol { font-weight: 560; letter-spacing: .01em; text-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+.hpi-ticker-price { color: #52525b; font-variant-numeric: tabular-nums; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+.hpi-ticker-change { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; font-weight: 560; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
 .hpi-ticker-change.is-up { color: #16a34a; }
 .hpi-ticker-change svg { width: 12px; height: 12px; flex: none; }
-.hpi-release { position: relative; display: grid; justify-items: end;
-  font: 500 14px/1.4 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--hpi-obsidian); }
-.hpi-release-badge { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px; border: 1px solid rgba(43, 43, 43, .14); border-radius: 6px;
-  background: rgba(247, 247, 247, .88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--hpi-obsidian);
-  font: inherit; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 10px rgba(43, 43, 43, .06);
-  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
-.hpi-release-badge:hover, .hpi-release.is-open .hpi-release-badge { background: rgba(235, 235, 235, .95); border-color: rgba(43, 43, 43, .28); }
-.hpi-release-badge:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(43, 43, 43, .3); }
+
+/* ReleaseBadge (jalco-ui, MIT) en lente Liquid Glass interactiva con onda de presión. */
+.hpi-release {
+  position: relative;
+  display: grid;
+  justify-items: end;
+  font: 500 14px/1.4 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--hpi-obsidian);
+}
+.hpi-release-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 11px;
+  color: var(--hpi-obsidian);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+  transition: transform .16s cubic-bezier(.22, 1, .36, 1), background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.hpi-release-badge:hover,
+.hpi-release.is-open .hpi-release-badge {
+  border-color: rgba(255, 255, 255, .86);
+  background:
+    radial-gradient(125% 165% at var(--lg-x) var(--lg-y), rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .28) 38%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(174deg, rgba(255, 255, 255, .56) 0%, rgba(255, 255, 255, .22) 48%, rgba(236, 242, 248, .38) 100%);
+  box-shadow:
+    0 0 0 .75px rgba(22, 26, 33, .28),
+    0 12px 26px -7px rgba(15, 18, 24, .22),
+    0 3px 8px rgba(15, 18, 24, .10),
+    0 8px 16px -6px rgba(255, 255, 255, .72),
+    inset 0 2px 1.5px rgba(255, 255, 255, 1),
+    inset 1.5px 0 1.75px rgba(255, 255, 255, .84),
+    inset 0 -2px 2.25px rgba(255, 255, 255, .92),
+    inset -1.5px 0 2px rgba(255, 255, 255, .72),
+    inset 0 4px 6px -2px rgba(18, 22, 30, .08);
+}
+.hpi-release-badge:active { transform: translateY(1px) scale(.988); }
+.hpi-release-badge:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, .92),
+    0 0 0 4px rgba(20, 20, 20, .42),
+    inset 0 1.75px 1.25px rgba(255, 255, 255, .98);
+}
+.hpi-release-badge.is-rippling::after {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--press-x, 50%) var(--press-y, 50%), rgba(255, 255, 255, .92) 0%, rgba(186, 230, 253, .55) 26%, rgba(255, 255, 255, 0) 64%);
+  animation: hpi-glass-ripple .7s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+@keyframes hpi-glass-ripple {
+  0% { opacity: .95; transform: scale(.32); }
+  100% { opacity: 0; transform: scale(2.15); }
+}
 .hpi-release-badge svg { width: 16px; height: 16px; flex: none; }
-.hpi-release-tag { font-variant-numeric: tabular-nums; letter-spacing: -.005em; }
-.hpi-release-divider { width: 1px; height: 14px; flex: none; background: currentColor; opacity: .22; }
-.hpi-release-date { font-size: .8em; opacity: .72; }
-.hpi-release-pre, .hpi-release-stable { padding: 1px 4px; border-radius: 4px; font-size: 10px; font-weight: 600; line-height: 1.3; }
-.hpi-release-pre { background: rgba(245, 158, 11, .15); color: #d97706; }
-.hpi-release-stable { background: rgba(34, 197, 94, .14); color: #15803d; }
-.hpi-release-card { position: absolute; top: 100%; right: 0; display: grid; gap: 10px; width: min(340px, calc(100vw - 2 * var(--hpi-m))); margin-top: 8px; padding: 16px; border: 1px solid rgba(43, 43, 43, .16);
-  border-radius: 8px; background: rgba(247, 247, 247, .97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); text-align: left;
-  box-shadow: 0 2px 6px rgba(9, 9, 11, .06), 0 18px 40px -18px rgba(9, 9, 11, .32);
-  animation: hpi-release-in .18s ease; }
+.hpi-release-tag { font-variant-numeric: tabular-nums; letter-spacing: -.005em; font-weight: 540; }
+.hpi-release-divider { width: 1px; height: 14px; flex: none; background: currentColor; opacity: .24; }
+.hpi-release-date { font-size: .8em; opacity: .76; }
+.hpi-release-pre, .hpi-release-stable { padding: 1px 5px; border-radius: 999px; font-size: 10px; font-weight: 600; line-height: 1.3; }
+.hpi-release-pre { background: rgba(245, 158, 11, .18); color: #b45309; }
+.hpi-release-stable { background: rgba(34, 197, 94, .18); color: #15803d; }
+
+/* Tarjeta desplegable de versiones en panel Liquid Glass de alta legibilidad. */
+.hpi-release-card {
+  --lg-x: 28%;
+  --lg-y: 12%;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 10px;
+  width: min(340px, calc(100vw - 2 * var(--hpi-m)));
+  margin-top: 8px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 120% at var(--lg-x) var(--lg-y), rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .36) 45%, rgba(255, 255, 255, 0) 76%),
+    linear-gradient(172deg, rgba(252, 253, 255, .76) 0%, rgba(244, 247, 250, .58) 54%, rgba(238, 242, 247, .70) 100%);
+  text-align: left;
+  box-shadow:
+    0 0 0 .75px rgba(22, 26, 33, .20),
+    0 22px 46px -16px rgba(9, 12, 18, .34),
+    0 4px 12px rgba(9, 12, 18, .08),
+    inset 0 1.75px 1.5px rgba(255, 255, 255, .98),
+    inset 0 -1.5px 2px rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: blur(20px) saturate(1.62) brightness(1.04);
+  backdrop-filter: blur(20px) saturate(1.62) brightness(1.04);
+  animation: hpi-release-in .2s cubic-bezier(.22, 1, .36, 1);
+}
+@supports (backdrop-filter: url(#hpiLiquidGlassFilter)) {
+  .hpi-release-card {
+    backdrop-filter: url(#hpiLiquidGlassFilter) blur(16px) saturate(1.65) brightness(1.04);
+  }
+}
 .hpi-release-card[hidden] { display: none; }
 .hpi-release-card-tag { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.hpi-release-card-tag svg { width: 16px; height: 16px; flex: none; opacity: .7; }
+.hpi-release-card-tag svg { width: 16px; height: 16px; flex: none; opacity: .74; }
 .hpi-release-card-tag strong { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.hpi-release-name { margin: 0; color: #52525b; font-size: 12px; }
-.hpi-release-meta { display: flex; align-items: center; gap: 4px; margin: -4px 0 0; color: #71717a; font-size: 12px; font-variant-numeric: tabular-nums; }
-.hpi-release-meta svg { width: 12px; height: 12px; flex: none; opacity: .6; }
-.hpi-release-changes { display: grid; gap: 6px; margin: 0; padding: 10px 0 0; border-top: 1px solid rgba(43, 43, 43, .1); list-style: none; font-size: 12.5px; font-weight: 400; color: #27272a; }
+.hpi-release-name { margin: 0; color: #3f3f46; font-size: 12px; }
+.hpi-release-meta { display: flex; align-items: center; gap: 4px; margin: -4px 0 0; color: #52525b; font-size: 12px; font-variant-numeric: tabular-nums; }
+.hpi-release-meta svg { width: 12px; height: 12px; flex: none; opacity: .68; }
+.hpi-release-changes { display: grid; gap: 6px; margin: 0; padding: 10px 0 0; border-top: 1px solid rgba(24, 28, 34, .10); list-style: none; font-size: 12.5px; font-weight: 450; color: #18181b; }
 .hpi-release-changes li { position: relative; padding-left: 14px; }
 .hpi-release-changes li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--hpi-obsidian); }
-.hpi-release-eyebrow { margin: 2px 0 0; color: #71717a; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.hpi-release-eyebrow { margin: 2px 0 0; color: #52525b; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .hpi-release-older { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12px; }
 .hpi-release-older li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; }
 .hpi-release-older-tag { font-weight: 600; font-variant-numeric: tabular-nums; }
-.hpi-release-older-title { overflow: hidden; color: #52525b; text-overflow: ellipsis; white-space: nowrap; }
-.hpi-release-older-date { color: #7e7e7e; font-size: 11px; white-space: nowrap; }
-@keyframes hpi-release-in { from { opacity: 0; transform: translateY(-4px); } }
+.hpi-release-older-title { overflow: hidden; color: #3f3f46; text-overflow: ellipsis; white-space: nowrap; }
+.hpi-release-older-date { color: #52525b; font-size: 11px; white-space: nowrap; }
+@keyframes hpi-release-in { from { opacity: 0; transform: translateY(-5px) scale(.985); } }
 @media (max-width: 650px) {
   /* En móvil el logo ocupa el ancho de arriba: la fila va justo debajo de él. */
   .hpi-topbar { top: calc(var(--hpi-m) + clamp(220px, 34vw, 640px) * 154 / 778 + 10px); gap: 6px; }
   .hpi-ticker { gap: 4px; height: 28px; padding: 0 8px 0 2px; font-size: 12px; }
   .hpi-ticker-icon { width: 22px; height: 22px; }
   .hpi-ticker-price { display: none; }
-  .hpi-release-badge { gap: 6px; height: 28px; padding: 0 10px; font-size: 12px; }
+  .hpi-release-badge { gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px; font-size: 12px; }
   .hpi-release-badge svg { width: 14px; height: 14px; }
   .hpi-release-divider, .hpi-release-date { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .hpi-release-card { animation: none; } .hpi-release-badge { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hpi-release-card,
+  .hpi-release-badge.is-rippling::after { animation: none; }
+  .hpi-release-badge { transition: none; }
+  .hpi-release-badge:active { transform: none; }
+}

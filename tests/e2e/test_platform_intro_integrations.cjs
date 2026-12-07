@@ -15,7 +15,10 @@ async function main() {
     response.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'");
     if (url.pathname === '/') {
       response.setHeader('Content-Type', 'text/html; charset=utf-8');
-      response.end(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/platform-intro.css"></head><body${url.searchParams.has('locked') ? ' class="hpc-locked"' : ''}><script src="/components/platform-intro.js"></script><main id="platform"><button id="platformAction">Platform</button><div class="hpi-integration-card" id="outsideCard">Outside</div></main><aside inert id="alreadyInert">Preexisting lock</aside><footer id="d5PreviewPolicyFooter">Policy</footer></body></html>`);
+      const releaseJson = url.searchParams.has('release')
+        ? '<script id="hashcodRelease" type="application/json">{"version":"200.50.1","channel":"stable","publishedAt":"2026-12-06T18:00:00Z","history":[{"version":"200.50.1","title":"Liquid Glass","publishedAt":"2026-12-06T18:00:00Z","changes":["Efecto Liquid Glass en barra superior."]}]}</script>'
+        : '';
+      response.end(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/platform-intro.css"></head><body${url.searchParams.has('locked') ? ' class="hpc-locked"' : ''}>${releaseJson}<script src="/components/platform-intro.js"></script><main id="platform"><button id="platformAction">Platform</button><div class="hpi-integration-card" id="outsideCard">Outside</div></main><aside inert id="alreadyInert">Preexisting lock</aside><footer id="d5PreviewPolicyFooter">Policy</footer></body></html>`);
       return;
     }
     const files = {
@@ -115,6 +118,37 @@ async function main() {
     assert(logoInk.opaque > 100 && logoInk.black / logoInk.opaque > .99, 'Rendered logo ink is black');
     assert.equal(logoInk.cornerAlpha, 0, 'The logo retains its transparent background');
     assert(requests.every(url => url.startsWith(origin + '/')), 'Map and flags load locally');
+
+    // Liquid Glass topbar: SVG displacement filter, backdrop-filter refraction, pointer glint, and press wave ripple.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(origin + '/?intro=1&release=1');
+    await page.waitForSelector('#hashcodReleaseBadge');
+    const lgCheck = await page.evaluate(() => {
+      const filter = document.getElementById('hpiLiquidGlassFilter');
+      const ticker = document.querySelector('.hpi-ticker');
+      const badge = document.getElementById('hashcodReleaseBadge');
+      const card = document.getElementById('hashcodReleaseCard');
+      const bf = el => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter || '';
+      return {
+        hasFilter: !!filter && !!filter.querySelector('feDisplacementMap'),
+        tickerBf: bf(ticker),
+        badgeBf: bf(badge),
+        cardBf: bf(card),
+        greenColor: getComputedStyle(document.querySelector('.hpi-ticker-change')).color,
+      };
+    });
+    assert.equal(lgCheck.hasFilter, true, 'SVG Liquid Glass displacement filter is mounted');
+    assert(lgCheck.tickerBf.includes('blur('), 'Ticker uses Liquid Glass backdrop-filter');
+    assert(lgCheck.badgeBf.includes('blur('), 'Release badge uses Liquid Glass backdrop-filter');
+    assert(lgCheck.cardBf.includes('blur('), 'Release card uses Liquid Glass backdrop-filter');
+    assert.equal(lgCheck.greenColor, 'rgb(22, 163, 74)', 'Semantic green ticker delta is preserved');
+    const badgeBox = await page.locator('#hashcodReleaseBadge').boundingBox();
+    await page.mouse.move(badgeBox.x + badgeBox.width * 0.75, badgeBox.y + badgeBox.height * 0.4);
+    assert.notEqual(await page.locator('#hashcodReleaseBadge').evaluate(el => el.style.getPropertyValue('--lg-x')), '', 'Pointer glint tracks cursor across Liquid Glass');
+    await page.mouse.down();
+    assert.equal(await page.locator('#hashcodReleaseBadge').evaluate(el => el.classList.contains('is-rippling')), true, 'Pressing release badge triggers refractive release ripple');
+    await page.mouse.up();
+
     const codes = ['do', 'us', 'jp', 'kr', 'ae', 'in', 'ma', 'co', 'ar', 'cl'];
     await page.clock.install();
     await page.goto(origin + '/?intro=1');

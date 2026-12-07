@@ -179,9 +179,120 @@
     return { element: section };
   }
 
+  function createAiDiscoveredArticles(options) {
+    var opts = options || {};
+    var items = Array.isArray(opts.articles) ? opts.articles : [];
+
+    var section = document.createElement('section');
+    section.className = 'rsa-collection';
+    section.setAttribute('aria-label', 'Artículos científicos buscados por la IA');
+
+    var head = document.createElement('div');
+    head.className = 'rsa-section-head';
+
+    var title = document.createElement('h2');
+    title.className = 'rsa-section-title';
+    title.appendChild(icon('search-lens', 'rsa-ic'));
+    title.appendChild(document.createTextNode('Artículos científicos buscados por la IA'));
+    head.appendChild(title);
+
+    var badge = document.createElement('span');
+    badge.className = 'rsa-badge rsa-badge--muted';
+    badge.textContent = items.length + ' fuentes complementarias (fuera de OpenAlex/arXiv)';
+    head.appendChild(badge);
+    section.appendChild(head);
+
+    if (!items.length) {
+      var emptyP = document.createElement('p');
+      emptyP.className = 'rsa-ai-card__overview';
+      emptyP.textContent = 'No se propusieron artículos adicionales en esta búsqueda.';
+      section.appendChild(emptyP);
+      return { element: section };
+    }
+
+    var grid = document.createElement('div');
+    grid.className = 'rsa-ai-articles-grid';
+
+    items.forEach(function (art) {
+      var card = document.createElement('article');
+      card.className = 'rsa-ai-article';
+
+      var top = document.createElement('div');
+      top.className = 'rsa-report__badges';
+
+      var verBadge = document.createElement('span');
+      verBadge.className = art.verified ? 'rsa-badge rsa-badge--ok' : 'rsa-badge rsa-badge--muted';
+      verBadge.appendChild(icon(art.verified ? 'verdict-supported' : 'evidence-pin', 'rsa-ic rsa-ic--sm'));
+      verBadge.appendChild(document.createTextNode(art.verificationStatus || 'Propuesto por IA'));
+      top.appendChild(verBadge);
+
+      if (art.approachSampieri) {
+        var appBadge = document.createElement('span');
+        appBadge.className = 'rsa-badge';
+        appBadge.textContent = String(art.approachSampieri);
+        top.appendChild(appBadge);
+      }
+
+      if (art.year) {
+        var yrBadge = document.createElement('span');
+        yrBadge.className = 'rsa-badge rsa-badge--muted';
+        yrBadge.textContent = String(art.year);
+        top.appendChild(yrBadge);
+      }
+      card.appendChild(top);
+
+      var h3 = document.createElement('h3');
+      h3.className = 'rsa-ai-article__title';
+      var href = /^https?:\/\//i.test(String(art.url || '')) ? String(art.url) : '';
+      if (href) {
+        var a = document.createElement('a');
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = (art.title || 'Artículo sin título') + ' ↗';
+        h3.appendChild(a);
+      } else {
+        h3.textContent = art.title || 'Artículo sin título';
+      }
+      card.appendChild(h3);
+
+      var meta = document.createElement('p');
+      meta.className = 'rsa-ai-article__meta';
+      var authors = Array.isArray(art.authors) && art.authors.length ? art.authors.join(', ') : 'Autores por verificar';
+      meta.textContent = authors + (art.venue ? ' · ' + art.venue : '') + (art.doi ? ' · DOI: ' + art.doi : '');
+      card.appendChild(meta);
+
+      if (art.whyRelevant) {
+        var why = document.createElement('p');
+        why.className = 'rsa-ai-article__text';
+        var b1 = document.createElement('strong');
+        b1.textContent = 'Por qué lo seleccionó la IA: ';
+        why.appendChild(b1);
+        why.appendChild(document.createTextNode(String(art.whyRelevant)));
+        card.appendChild(why);
+      }
+
+      if (art.keyFinding) {
+        var kf = document.createElement('p');
+        kf.className = 'rsa-ai-article__text';
+        var b2 = document.createElement('strong');
+        b2.textContent = 'Hallazgo principal: ';
+        kf.appendChild(b2);
+        kf.appendChild(document.createTextNode(String(art.keyFinding)));
+        card.appendChild(kf);
+      }
+
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    return { element: section };
+  }
+
   root.HashcodRsaCollectionSummary = {
     create: createCollectionSummary,
     createAiSearch: createAiSearchSummary,
+    createAiDiscovered: createAiDiscoveredArticles,
     createToolkit: createGithubToolkit,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

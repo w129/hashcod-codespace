@@ -13,6 +13,14 @@
     lines.push('- **Fuentes consultadas:** ' + (payload.sourcesQueried || []).join(', '));
     lines.push('');
 
+    if (payload.aiSynthesis) {
+      lines.push('## Búsqueda y síntesis hecha por IA');
+      if (payload.aiSynthesis.headline) lines.push('**' + payload.aiSynthesis.headline + '**');
+      if (payload.aiSynthesis.overview) lines.push(payload.aiSynthesis.overview);
+      (payload.aiSynthesis.keyTakeaways || []).forEach(function (x) { lines.push('- ' + x); });
+      lines.push('');
+    }
+
     var cs = payload.collectionSummary || {};
     lines.push('## Resumen de la colección');
     lines.push('### Hallazgos contradictorios');
@@ -81,6 +89,7 @@
     var emptyState = document.getElementById('rsaEmptyState');
     var resultsWrap = document.getElementById('rsaResults');
     var metaStrip = document.getElementById('rsaMetaStrip');
+    var aiSearchMount = document.getElementById('rsaAiSearchMount');
     var collectionMount = document.getElementById('rsaCollectionMount');
     var articleListMount = document.getElementById('rsaArticleList');
     var toolkitMount = document.getElementById('rsaToolkitMount');
@@ -139,6 +148,15 @@
       rightMeta.textContent = 'Motor: ' + (payload.engine || 'Sampieri 6ª Ed.');
       metaStrip.appendChild(leftMeta);
       metaStrip.appendChild(rightMeta);
+
+      if (aiSearchMount && typeof root.HashcodRsaCollectionSummary.createAiSearch === 'function') {
+        aiSearchMount.innerHTML = '';
+        aiSearchMount.appendChild(root.HashcodRsaCollectionSummary.createAiSearch({
+          aiSynthesis: payload.aiSynthesis,
+          aiStatus: payload.aiStatus,
+          engine: payload.engine,
+        }).element);
+      }
 
       collectionMount.innerHTML = '';
       collectionMount.appendChild(root.HashcodRsaCollectionSummary.create({

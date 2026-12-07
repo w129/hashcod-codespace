@@ -540,6 +540,40 @@
     color: #3f3f46;
 }
 
+/* AI Search & Synthesis Card */
+.rsa-ai-card {
+    border: 1.5px solid var(--ink, #121212);
+    background: #fff;
+    padding: clamp(1.15rem, 2.5vw, 1.65rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.rsa-ai-card__headline {
+    margin: 0;
+    font: 400 clamp(1.25rem, 2.2vw, 1.55rem)/1.2 var(--serif, "Instrument Serif", Georgia, serif);
+    letter-spacing: -0.01em;
+    color: var(--ink, #121212);
+}
+
+.rsa-ai-card__overview {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: #27272a;
+}
+
+.rsa-ai-card__notice {
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid rgba(146, 64, 14, 0.3);
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
 /* Collection Summary Panel */
 .rsa-collection {
     border: 1px solid rgba(18, 18, 18, 0.16);

@@ -118,8 +118,70 @@
     return { element: box };
   }
 
+  function createAiSearchSummary(options) {
+    var opts = options || {};
+    var syn = opts.aiSynthesis || {};
+    var status = opts.aiStatus || {};
+
+    var section = document.createElement('section');
+    section.className = 'rsa-ai-card';
+    section.setAttribute('aria-label', 'Búsqueda y síntesis hecha por IA');
+
+    var head = document.createElement('div');
+    head.className = 'rsa-section-head';
+
+    var title = document.createElement('h2');
+    title.className = 'rsa-section-title';
+    title.appendChild(icon('microscope-audit', 'rsa-ic'));
+    title.appendChild(document.createTextNode('Búsqueda y síntesis hecha por IA'));
+    head.appendChild(title);
+
+    var badge = document.createElement('span');
+    if (status.usedAi) {
+      badge.className = 'rsa-badge rsa-badge--ok';
+      badge.appendChild(icon('verdict-supported', 'rsa-ic rsa-ic--sm'));
+      badge.appendChild(document.createTextNode('IA activa · ' + (opts.engine || status.provider || 'Groq')));
+    } else {
+      badge.className = 'rsa-badge rsa-badge--warn';
+      badge.appendChild(icon('verdict-partial', 'rsa-ic rsa-ic--sm'));
+      badge.appendChild(document.createTextNode('Modo respaldo local · Sampieri 6ª Ed.'));
+    }
+    head.appendChild(badge);
+    section.appendChild(head);
+
+    if (syn.headline) {
+      var h3 = document.createElement('h3');
+      h3.className = 'rsa-ai-card__headline';
+      h3.textContent = String(syn.headline);
+      section.appendChild(h3);
+    }
+
+    if (syn.overview) {
+      var p = document.createElement('p');
+      p.className = 'rsa-ai-card__overview';
+      p.textContent = String(syn.overview);
+      section.appendChild(p);
+    }
+
+    if (status.notice) {
+      var notice = document.createElement('p');
+      notice.className = 'rsa-ai-card__notice';
+      notice.textContent = String(status.notice);
+      section.appendChild(notice);
+    }
+
+    var grid = document.createElement('div');
+    grid.className = 'rsa-split-grid';
+    grid.appendChild(buildListBox('Hallazgos clave de la búsqueda', syn.keyTakeaways));
+    grid.appendChild(buildListBox('Estrategia y fuentes analizadas', syn.searchStrategy));
+    section.appendChild(grid);
+
+    return { element: section };
+  }
+
   root.HashcodRsaCollectionSummary = {
     create: createCollectionSummary,
+    createAiSearch: createAiSearchSummary,
     createToolkit: createGithubToolkit,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

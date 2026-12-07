@@ -149,14 +149,53 @@
     gap: 2rem;
 }
 
-/* Hero & Search Bar */
+/* Hero & Search Bar — MengTo woodland mountains & black-leaf trees framing */
 .rsa-search {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     border: 1px solid rgba(18, 18, 18, 0.14);
-    background: #fff;
+    background: var(--paper, #f8f7f3);
     padding: clamp(1.25rem, 3vw, 2rem);
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
+}
+
+.rsa-search::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image: url("/projects/review-scientific-article/assets/topt-mountains-trees.webp");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: right 84%;
+    opacity: 0.28;
+    filter: contrast(1.06);
+}
+
+/* Adaptive editorial veil: preserves high contrast under left-aligned text & controls while letting mountains/trees show on the right and lower edges */
+.rsa-search::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            102deg,
+            rgba(255, 255, 255, 0.88) 0%,
+            rgba(255, 255, 255, 0.72) 48%,
+            rgba(248, 247, 243, 0.24) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.35) 0%,
+            rgba(248, 247, 243, 0.08) 65%,
+            rgba(248, 247, 243, 0.38) 100%
+        );
 }
 
 .rsa-search__header {
@@ -173,7 +212,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #52525b;
+    color: #3f3f46;
 }
 
 .rsa-search__title {
@@ -187,7 +226,7 @@
     max-inline-size: 74ch;
     font-size: 0.95rem;
     line-height: 1.55;
-    color: #3f3f46;
+    color: #27272a;
 }
 
 .rsa-search__form {
@@ -208,7 +247,9 @@
     display: flex;
     align-items: center;
     border: 1px solid rgba(18, 18, 18, 0.34);
-    background: var(--paper, #f8f7f3);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     padding-inline: 0.85rem;
     gap: 0.6rem;
 }
@@ -767,6 +808,20 @@
 }
 
 @media (max-width: 42rem) {
+    .rsa-search::before {
+        opacity: 0.18;
+        background-position: center bottom;
+    }
+
+    .rsa-search::after {
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0.78) 62%,
+            rgba(248, 247, 243, 0.42) 100%
+        );
+    }
+
     .rsa-search__bar {
         flex-direction: column;
     }

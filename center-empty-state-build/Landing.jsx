@@ -154,11 +154,21 @@ export default function Landing({ onDone }) {
             <a
               href="#hlp-top"
               className="hlp-brand"
-              aria-label="Hashcod Codespace"
+              aria-label="Hashcod Codespace — PSOT Registro de comprobación"
               onClick={(e) => { e.preventDefault(); }}
             >
-              <HashcodMark className="hlp-brand-mark" />
-              <span className="hlp-brand-name">Hashcod</span>
+              <img
+                src="/assets/brand/hashcod-codespace-logo.png"
+                width="519"
+                height="142"
+                alt="Hashcod Codespace"
+                className="hlp-brand-logo"
+                decoding="async"
+              />
+              <span className="hlp-brand-psot-lockup" aria-hidden="true">
+                <span className="hlp-brand-psot-badge">PSOT</span>
+                <span className="hlp-brand-psot-label">Registro de comprobación</span>
+              </span>
             </a>
 
             <nav className="hlp-nav-links" aria-label="Primary">

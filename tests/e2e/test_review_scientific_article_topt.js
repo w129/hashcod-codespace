@@ -256,7 +256,11 @@ async function run() {
     assert.ok(page.url().endsWith('/review-scientific-article/dashboard'), `Expected redirect to /dashboard, got ${page.url()}`);
 
     // Run scientific topic search on Dashboard
-    await page.locator('#rsaTopicInput').fill('clinical triage reproducibility');
+    await page.locator('#rsaTopicInput').fill('LLM clinical diagnosis reproducibility');
+    if (CAPTURE_DIR) {
+      fs.mkdirSync(CAPTURE_DIR, { recursive: true });
+      await page.locator('.rsa-search').screenshot({ path: path.join(CAPTURE_DIR, 'rsa_search_card_1440.png') });
+    }
     const [researchResp] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/review-scientific-article/api/research') && r.request().method() === 'POST'),
       page.locator('.rsa-search button[type="submit"]').click(),

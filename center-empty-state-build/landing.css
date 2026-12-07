@@ -281,15 +281,17 @@ html.hlp-open body > :not(#hashcodLandingMount) { visibility: hidden !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
   height: 20px;
+  padding: 0 7px;
   border-radius: 3px;
   background: #f25216;
   color: #fff;
-  font-family: var(--hlp-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+}
+
+.hlp-nist-logo {
+  display: block;
+  height: 9.5px;
+  width: auto;
 }
 
 .hlp-h1 {
@@ -420,9 +422,27 @@ html.hlp-open body > :not(#hashcodLandingMount) { visibility: hidden !important;
 }
 
 .hlp-standard-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.hlp-standard-item svg.hlp-std-nist {
+  width: auto;
+  height: 11px;
+}
+
+.hlp-standard-item svg.hlp-std-openssl {
+  width: auto;
+  height: 12px;
+}
+
+.hlp-standard-item .hlp-std-img {
   width: 17px;
   height: 17px;
+  object-fit: contain;
   flex-shrink: 0;
+  filter: brightness(0) saturate(100%) invert(11%) sepia(38%) saturate(2675%) hue-rotate(339deg) brightness(86%) contrast(96%);
 }
 
 .hlp-standard-item.is-faded {

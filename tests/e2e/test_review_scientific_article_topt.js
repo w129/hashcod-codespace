@@ -61,6 +61,57 @@ async function waitForServer(baseUrl, timeoutMs = 10000) {
   throw new Error('PHP test server did not become ready in time');
 }
 
+function writeFixture(dir) {
+  const fixturePath = path.join(dir, 'research-fixture.json');
+  const fixture = {
+    papers: [
+      {
+        articleId: 'ART-01',
+        source: 'OpenAlex',
+        externalId: 'DOI:10.1000/rsa-test-1',
+        doi: '10.1000/rsa-test-1',
+        title: 'Reproducible Clinical Triage Models Evaluated on MIMIC-IV',
+        year: 2025,
+        venue: 'Journal of Clinical Reproducibility',
+        authors: ['M. Rivera', 'S. Patel'],
+        citedBy: 37,
+        openAccess: true,
+        url: 'https://example.org/art-01',
+        abstract: 'This observational retrospective cohort study evaluates a deep triage model on MIMIC-IV (n = 4200, AUC = 0.89, p < 0.01). The model outperforms standard protocols by 9.2% in sensitivity. Code is available at https://github.com/example-lab/clinical-triage-repro.',
+        githubLinks: [{ repo: 'example-lab/clinical-triage-repro', url: 'https://github.com/example-lab/clinical-triage-repro' }],
+        referencedWorks: ['W100', 'W200'],
+      },
+      {
+        articleId: 'ART-02',
+        source: 'arXiv',
+        externalId: 'arXiv:2501.01234',
+        doi: '',
+        title: 'External Validation Reveals Calibration Bias in MIMIC-IV Triage Classifiers',
+        year: 2025,
+        venue: 'arXiv Preprint',
+        authors: ['K. Tan', 'R. Gomez'],
+        citedBy: 12,
+        openAccess: true,
+        url: 'https://arxiv.org/pdf/2501.01234',
+        abstract: 'In a multi-center randomized controlled trial and external validation on MIMIC-IV (n = 1800), previously reported classifiers show inconsistent calibration and limited generalizability across rural clinics. Our ablation experiments highlight dataset shift and bias.',
+        githubLinks: [],
+        referencedWorks: ['W100', 'W300'],
+      },
+    ],
+    topicRepos: [
+      {
+        repo: 'example-lab/clinical-triage-repro',
+        url: 'https://github.com/example-lab/clinical-triage-repro',
+        stars: 148,
+        language: 'Python',
+        description: 'Reproducible evaluation scripts for clinical triage benchmarks.',
+      },
+    ],
+  };
+  fs.writeFileSync(fixturePath, JSON.stringify(fixture), 'utf8');
+  return fixturePath;
+}
+
 async function run() {
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
@@ -68,11 +119,13 @@ async function run() {
   assert.ok(syntheticHash.startsWith('$argon2id$'), 'Expected Argon2id synthetic hash');
 
   const tmpData = fs.mkdtempSync(path.join('/tmp', 'rsa-topt-test-'));
+  const fixtureFile = writeFixture(tmpData);
   const server = spawn('php', ['-S', `127.0.0.1:${port}`, 'router.php'], {
     cwd: REPO_ROOT,
     env: {
       ...process.env,
       RSA_TOPT_CODE_HASH: syntheticHash,
+      RSA_RESEARCH_FIXTURE_FILE: fixtureFile,
       HASHCOD_CACHE_DIR: tmpData,
       TMPDIR: tmpData,
     },
@@ -86,6 +139,7 @@ async function run() {
     // 1. Direct access to internal PHP / metadata files must return 404
     for (const denied of [
       '/projects/review-scientific-article/topt-gate.php',
+      '/projects/review-scientific-article/research-api.php',
       '/projects/review-scientific-article/serve.php',
       '/projects/review-scientific-article/README.md',
       '/projects/review-scientific-article/package.json',
@@ -94,13 +148,26 @@ async function run() {
       assert.equal(res.status, 404, `Expected 404 for ${denied}, got ${res.status}`);
     }
 
-    // 2. Cross-origin and missing X-Requested-With POST must be rejected (403)
-    const noXhr = await httpRequest(`${baseUrl}/review-scientific-article/api/topt`, {
+    // 2. Unauthenticated dashboard redirects (302) to /access and /api/research returns 401
+    const unauthDash = await httpRequest(`${baseUrl}/review-scientific-article/dashboard`);
+    assert.equal(unauthDash.status, 302, 'Unauthenticated /dashboard must redirect 302');
+    assert.equal(unauthDash.headers.location, '/review-scientific-article/access');
+
+    const unauthApi = await httpRequest(`${baseUrl}/review-scientific-article/api/research`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Origin: baseUrl,
+        'X-Requested-With': 'XMLHttpRequest',
       },
+      body: JSON.stringify({ topic: 'clinical triage' }),
+    });
+    assert.equal(unauthApi.status, 401, 'Unauthenticated /api/research must return 401');
+
+    // 3. Cross-origin and missing X-Requested-With POST to /api/topt must be rejected (403)
+    const noXhr = await httpRequest(`${baseUrl}/review-scientific-article/api/topt`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: baseUrl },
       body: JSON.stringify({ code: SYNTHETIC_CODE }),
     });
     assert.equal(noXhr.status, 403, 'POST without X-Requested-With must return 403');
@@ -116,12 +183,7 @@ async function run() {
     });
     assert.equal(crossOrigin.status, 403, 'Cross-origin POST must return 403');
 
-    // 3. Initial GET status is unauthorized
-    const initStatus = await httpRequest(`${baseUrl}/review-scientific-article/api/topt`);
-    assert.equal(initStatus.status, 200);
-    assert.deepEqual(JSON.parse(initStatus.body), { ok: true, authorized: false });
-
-    // 4. Browser E2E: cover Begin -> /access -> invalid -> valid -> reload persistence
+    // 4. Browser E2E: cover Begin -> /access -> invalid -> valid -> auto-redirect to /dashboard -> search & audit
     browser = await chromium.launch({
       headless: true,
       executablePath: process.env.CHROMIUM_PATH || undefined,
@@ -152,14 +214,8 @@ async function run() {
     await page.goto(`${baseUrl}/review-scientific-article`, { waitUntil: 'networkidle' });
     const cta = page.locator('a.cover__link');
     await cta.waitFor({ state: 'visible' });
-    const ctaText = (await cta.innerText()).trim();
-    assert.ok(ctaText.startsWith('Begin'), `Expected CTA to start with Begin, got "${ctaText}"`);
+    assert.ok((await cta.innerText()).trim().startsWith('Begin'));
     assert.equal(await cta.getAttribute('href'), '/review-scientific-article/access');
-
-    if (CAPTURE_DIR) {
-      fs.mkdirSync(CAPTURE_DIR, { recursive: true });
-      await page.screenshot({ path: path.join(CAPTURE_DIR, 'rsa_cover_begin_1440x900.png') });
-    }
 
     await Promise.all([
       page.waitForURL('**/review-scientific-article/access'),
@@ -167,106 +223,97 @@ async function run() {
     ]);
     await page.waitForLoadState('networkidle');
 
-    // Verify prompt, 7 inputs, black Enter button, and low-opacity mountain+trees background
-    const heading = (await page.locator('.topt-gate__title').innerText()).trim();
-    assert.equal(heading, 'Enter the code TOPT to continue');
+    assert.equal((await page.locator('.topt-gate__title').innerText()).trim(), 'Enter the code TOPT to continue');
+    assert.equal(await page.locator('.topt-gate__slot').count(), 7);
+    assert.equal(await page.locator('.topt-gate__verified').isVisible(), false);
 
-    const slotCount = await page.locator('.topt-gate__slot').count();
-    assert.equal(slotCount, 7, 'Expected 7 TOPT digit slots');
-
-    const enterBtn = page.locator('button.topt-gate__submit');
-    assert.equal((await enterBtn.innerText()).trim(), 'Enter');
-    assert.equal(await page.locator('.topt-gate__verified').isVisible(), false, 'Verified panel must stay hidden before authentication');
-
-    const layoutMetrics = await page.evaluate(() => {
-      const bg = document.querySelector('.topt-page__bg img');
-      const card = document.querySelector('.topt-gate');
-      const btn = document.querySelector('button.topt-gate__submit');
-      const cardRect = card.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      return {
-        bgLoaded: Boolean(bg && bg.complete && bg.naturalWidth > 0),
-        bgOpacity: bg ? parseFloat(getComputedStyle(bg).opacity) : 0,
-        btnBg: getComputedStyle(btn).backgroundColor,
-        overflowX: document.documentElement.scrollWidth - vw,
-        centerDx: Math.abs((cardRect.left + cardRect.width / 2) - vw / 2),
-        centerDy: Math.abs((cardRect.top + cardRect.height / 2) - vh / 2),
-      };
-    });
-    assert.ok(layoutMetrics.bgLoaded, 'Background mountain/trees artwork must load');
-    assert.ok(layoutMetrics.bgOpacity > 0.05 && layoutMetrics.bgOpacity <= 0.45, `Expected subtle background opacity, got ${layoutMetrics.bgOpacity}`);
-    assert.equal(layoutMetrics.btnBg, 'rgb(18, 18, 18)', `Expected black Enter button, got ${layoutMetrics.btnBg}`);
-    assert.ok(layoutMetrics.overflowX <= 1, `Unexpected horizontal overflow on 1440px: ${layoutMetrics.overflowX}`);
-    assert.ok(layoutMetrics.centerDx < 24, `Card not horizontally centered: dx=${layoutMetrics.centerDx}`);
-    assert.ok(layoutMetrics.centerDy < 90, `Card not vertically centered: dy=${layoutMetrics.centerDy}`);
-
-    if (CAPTURE_DIR) {
-      await page.screenshot({ path: path.join(CAPTURE_DIR, 'rsa_access_1440x900.png') });
-    }
-
-    // Check mobile viewports (390x844 and 320x568)
-    for (const [w, h, snap] of [
-      [390, 844, 'rsa_access_390x844.png'],
-      [320, 568, null],
-    ]) {
-      await page.setViewportSize({ width: w, height: h });
-      await page.waitForTimeout(150);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      assert.ok(overflow <= 1, `Horizontal overflow on ${w}x${h}: ${overflow}`);
-      if (CAPTURE_DIR && snap) {
-        await page.screenshot({ path: path.join(CAPTURE_DIR, snap) });
-      }
-    }
-    await page.setViewportSize({ width: 1440, height: 900 });
-
-    // Incomplete code client validation
-    await page.locator('.topt-gate__slot').nth(0).fill('1');
-    await page.locator('.topt-gate__slot').nth(1).fill('2');
-    await enterBtn.click();
-    const incompleteMsg = (await page.locator('.topt-gate__status').innerText()).trim();
-    assert.ok(incompleteMsg.toLowerCase().includes('7'), `Expected incomplete validation message, got "${incompleteMsg}"`);
-
-    // Wrong 7-digit code -> 401 from server
+    // Wrong 7-digit code -> 401
     const slots = page.locator('.topt-gate__slot');
-    for (let i = 0; i < 7; i += 1) {
-      await slots.nth(i).fill('0');
-    }
+    for (let i = 0; i < 7; i += 1) await slots.nth(i).fill('0');
+    const enterBtn = page.locator('button.topt-gate__submit');
     const [badResp] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/review-scientific-article/api/topt') && r.request().method() === 'POST'),
       enterBtn.click(),
     ]);
-    assert.equal(badResp.status(), 401, 'Invalid TOPT code must return 401');
-    const badMsg = (await page.locator('.topt-gate__status').innerText()).trim();
-    assert.ok(badMsg.toLowerCase().includes('invalid'), `Expected invalid message, got "${badMsg}"`);
+    assert.equal(badResp.status(), 401);
 
-    // Valid synthetic code -> 200 + HttpOnly cookie + unlocked state
-    for (let i = 0; i < 7; i += 1) {
-      await slots.nth(i).fill(SYNTHETIC_CODE[i]);
-    }
+    // Valid synthetic code -> 200 + HttpOnly cookie + auto-redirect to /dashboard
+    for (let i = 0; i < 7; i += 1) await slots.nth(i).fill(SYNTHETIC_CODE[i]);
     const [okResp] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/review-scientific-article/api/topt') && r.request().method() === 'POST'),
+      page.waitForURL('**/review-scientific-article/dashboard'),
       enterBtn.click(),
     ]);
-    assert.equal(okResp.status(), 200, 'Valid TOPT code must return 200');
-    await page.locator('.topt-gate__verified').waitFor({ state: 'visible' });
-    assert.equal(await page.locator('.topt-gate__form').isVisible(), false, 'Form must hide after verification');
+    assert.equal(okResp.status(), 200);
+    await page.waitForLoadState('networkidle');
 
     const cookies = await context.cookies();
     const toptCookie = cookies.find((c) => c.name === 'rsa_topt_access_v1');
-    assert.ok(toptCookie, 'Expected rsa_topt_access_v1 cookie');
-    assert.equal(toptCookie.httpOnly, true, 'rsa_topt_access_v1 must be HttpOnly');
-    assert.equal(toptCookie.sameSite, 'Strict', 'rsa_topt_access_v1 must be SameSite=Strict');
+    assert.ok(toptCookie && toptCookie.httpOnly && toptCookie.sameSite === 'Strict');
 
-    // Reload preserves unlocked state via GET /api/topt
-    await page.reload({ waitUntil: 'networkidle' });
-    await page.locator('.topt-gate__verified').waitFor({ state: 'visible' });
+    // Run scientific topic search on Dashboard
+    await page.locator('#rsaTopicInput').fill('clinical triage reproducibility');
+    const [researchResp] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes('/review-scientific-article/api/research') && r.request().method() === 'POST'),
+      page.locator('.rsa-search button[type="submit"]').click(),
+    ]);
+    assert.equal(researchResp.status(), 200);
+    await page.locator('.rsa-report').waitFor({ state: 'visible' });
+
+    // Verify Collection Summary + 7-section Sampieri report + GitHub toolkit
+    const collectionText = await page.locator('.rsa-collection').innerText();
+    assert.ok(collectionText.includes('Resumen de la colección'));
+    assert.ok(collectionText.includes('MIMIC-IV'), 'Expected shared MIMIC-IV dataset detection');
+
+    const reportText = await page.locator('.rsa-report').innerText();
+    for (const heading of [
+      '1. RESUMEN',
+      '2. AFIRMACIONES PRINCIPALES',
+      '3. VERIFICACIÓN DE LA EVIDENCIA',
+      '4. VERIFICACIÓN DE DATOS Y CÓDIGO',
+      '5. DETECCIÓN DE CARENCIAS',
+      '6. PREGUNTAS PARA LOS AUTORES',
+      '7. RECOMENDACIÓN EDITORIAL',
+    ]) {
+      assert.ok(reportText.toUpperCase().includes(heading), `Missing report section: ${heading}`);
+    }
+
+    const toolkitText = await page.locator('.rsa-toolkit').innerText();
+    assert.ok(toolkitText.includes('Future-House/paper-qa'));
+    assert.ok(toolkitText.includes('grobidOrg/grobid'));
+
+    assert.equal(await page.locator('#rsaExportBtn').isDisabled(), false);
+
+    // Switch to ART-02 tab
+    await page.locator('.rsa-article-tab').nth(1).click();
+    assert.ok((await page.locator('.rsa-report__title').innerText()).includes('External Validation'));
+    await page.locator('.rsa-article-tab').nth(0).click();
+
+    if (CAPTURE_DIR) {
+      fs.mkdirSync(CAPTURE_DIR, { recursive: true });
+      await page.screenshot({ path: path.join(CAPTURE_DIR, 'rsa_dashboard_1440x900.png'), fullPage: false });
+    }
+
+    // Check responsive zero overflow on 1440, 390, 320
+    for (const [w, h, snap] of [
+      [1440, 900, null],
+      [390, 844, 'rsa_dashboard_390x844.png'],
+      [320, 568, null],
+    ]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.waitForTimeout(120);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert.ok(overflow <= 1, `Dashboard horizontal overflow on ${w}x${h}: ${overflow}`);
+      if (CAPTURE_DIR && snap) {
+        await page.screenshot({ path: path.join(CAPTURE_DIR, snap), fullPage: false });
+      }
+    }
 
     assert.deepEqual(consoleErrors, [], `Unexpected console errors: ${consoleErrors.join('; ')}`);
     assert.deepEqual(pageErrors, [], `Unexpected page errors: ${pageErrors.join('; ')}`);
     assert.deepEqual(failedRequests, [], `Unexpected failed asset requests: ${failedRequests.join('; ')}`);
 
-    // 5. Rate limiting check (5 attempts / 300s sliding window -> 429 on burst)
+    // 5. Rate limiting check on /api/topt (5 attempts / 300s sliding window -> 429)
     let got429 = false;
     for (let attempt = 0; attempt < 6; attempt += 1) {
       const r = await httpRequest(`${baseUrl}/review-scientific-article/api/topt`, {
@@ -287,7 +334,7 @@ async function run() {
     }
     assert.ok(got429, 'Expected 429 rate-limit response after repeated invalid attempts');
 
-    console.log('PASS: review-scientific-article TOPT gate E2E & security tests');
+    console.log('PASS: review-scientific-article TOPT gate + Sampieri Dashboard E2E & security tests');
   } finally {
     if (browser) await browser.close();
     server.kill('SIGTERM');

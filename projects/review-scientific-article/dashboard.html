@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Dashboard de auditoría científica con trazabilidad de evidencia, verificación de datos y código y metodología Sampieri 6ª Ed.">
+    <title>Dashboard — Review Scientific Article</title>
+    <link rel="icon" href="/favicon-tab.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/projects/review-scientific-article/cover.css">
+    <link rel="stylesheet" href="/projects/review-scientific-article/icons/icons.css">
+    <link rel="stylesheet" href="/projects/review-scientific-article/components/dashboard.css">
+</head>
+<body>
+    <div class="rsa-dash">
+        <header class="rsa-dash__topbar">
+            <a class="rsa-dash__brand" href="/review-scientific-article">
+                <img src="/assets/icons/icons8/ios-filled/svg/ciencias-biologia/microscope.svg" alt="" width="24" height="24">
+                <span>hashcod/review article science</span>
+            </a>
+            <div class="rsa-dash__topbar-actions">
+                <span class="rsa-badge rsa-badge--ok">
+                    <svg class="rsa-ic rsa-ic--sm" aria-hidden="true"><use href="/projects/review-scientific-article/icons/sprite.svg#verdict-supported"></use></svg>
+                    TOPT verificado
+                </span>
+                <button type="button" id="rsaExportBtn" class="rsa-btn rsa-btn--ghost" disabled>
+                    <svg class="rsa-ic rsa-ic--sm" aria-hidden="true"><use href="/projects/review-scientific-article/icons/sprite.svg#export-report"></use></svg>
+                    Exportar MD
+                </button>
+            </div>
+        </header>
+
+        <main class="rsa-dash__main">
+            <div id="rsaSearchMount"></div>
+
+            <div id="rsaStatusBanner" class="rsa-status-banner" role="status" aria-live="polite" hidden></div>
+
+            <section id="rsaEmptyState" class="rsa-empty" aria-label="Estado inicial">
+                <svg class="rsa-ic" style="inline-size:2rem;block-size:2rem;" aria-hidden="true"><use href="/projects/review-scientific-article/icons/sprite.svg#microscope-audit"></use></svg>
+                <h2>Audita afirmaciones, datos y código con trazabilidad exacta</h2>
+                <p>Escribe cualquier tema arriba para recuperar artículos científicos reales (OpenAlex y arXiv), detectar repositorios de código en GitHub y generar informes estructurados según Hernández-Sampieri (6ª Ed.) más el resumen de toda la colección.</p>
+            </section>
+
+            <section id="rsaResults" class="rsa-results" aria-label="Resultados de auditoría" hidden>
+                <div id="rsaMetaStrip" class="rsa-meta-strip"></div>
+                <div id="rsaCollectionMount"></div>
+                <div class="rsa-workspace">
+                    <div class="rsa-sidebar">
+                        <div id="rsaArticleList" class="rsa-article-list" role="tablist" aria-label="Artículos auditados"></div>
+                        <div id="rsaToolkitMount"></div>
+                    </div>
+                    <div id="rsaReportMount"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/projects/review-scientific-article/components/search-bar.js" defer></script>
+    <script src="/projects/review-scientific-article/components/collection-summary.js" defer></script>
+    <script src="/projects/review-scientific-article/components/article-audit-card.js" defer></script>
+    <script src="/projects/review-scientific-article/components/dashboard.js" defer></script>
+</body>
+</html>

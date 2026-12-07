@@ -67,15 +67,18 @@
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
 
+    var redirectUrl = opts.redirectUrl || '/review-scientific-article/dashboard';
+    var redirectOnVerify = Boolean(opts.redirectOnVerify);
+
     var verifiedBox = document.createElement('div');
     verifiedBox.className = 'topt-gate__verified';
     verifiedBox.hidden = true;
     var verifiedText = document.createElement('p');
-    verifiedText.textContent = 'TOPT verified. Your session is unlocked for Review Scientific Article.';
+    verifiedText.textContent = 'TOPT verified. Opening the Scientific Audit Dashboard…';
     var continueLink = document.createElement('a');
     continueLink.className = 'topt-gate__submit';
-    continueLink.href = '/review-scientific-article';
-    continueLink.textContent = 'Continue';
+    continueLink.href = redirectUrl;
+    continueLink.textContent = 'Open Dashboard';
     continueLink.style.textDecoration = 'none';
     verifiedBox.appendChild(verifiedText);
     verifiedBox.appendChild(continueLink);
@@ -230,6 +233,11 @@
         if (result && result.ok) {
           setBusy(false);
           showVerified(result.message || '');
+          if (redirectOnVerify && typeof window !== 'undefined' && window.location) {
+            window.setTimeout(function () {
+              window.location.assign(redirectUrl);
+            }, 260);
+          }
           return;
         }
         setBusy(false);
@@ -263,8 +271,11 @@
     var mount = document.getElementById('rsaToptGate');
     if (!mount || mount.dataset.mounted === '1') return;
     mount.dataset.mounted = '1';
+    var targetUrl = mount.dataset.redirect || '/review-scientific-article/dashboard';
     var gate = createToptGate({
       endpoint: mount.dataset.endpoint || DEFAULT_ENDPOINT,
+      redirectUrl: targetUrl,
+      redirectOnVerify: true,
     });
     mount.appendChild(gate.element);
     gate.focus();

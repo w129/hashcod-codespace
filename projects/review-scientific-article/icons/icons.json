@@ -1,0 +1,231 @@
+{
+  "name": "rsa-editorial",
+  "package": {
+    "name": "@hashcod/rsa-icons"
+  },
+  "description": "Original monochrome editorial outline icon library for Review Scientific Article (Sampieri 6th Ed. Audit Dashboard).",
+  "style": {
+    "name": "outline",
+    "grid": 24,
+    "live": 20,
+    "paint": "stroke",
+    "prefix": "rsa-ic",
+    "stroke": {
+      "width": 1.6,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    "radius": {
+      "outer": 1.5,
+      "inner": 0.5
+    },
+    "tones": {
+      "line": {
+        "fallbackOpacity": 1
+      }
+    },
+    "palette": {
+      "light": {
+        "default": {
+          "line": { "hex": "#121212", "token": "--ink" }
+        },
+        "hover": {
+          "line": "#33302C"
+        },
+        "active": {
+          "line": "#121212"
+        },
+        "disabled": {
+          "line": "#A1A1AA"
+        }
+      }
+    },
+    "sizes": [16, 20, 24],
+    "darkMode": "none",
+    "rationale": [
+      {
+        "decision": "monochrome ink #121212 on paper #f8f7f3",
+        "because": "Matches the cover and TOPT gate tokens directly",
+        "source": "projects/review-scientific-article/cover.css:19-20"
+      },
+      {
+        "decision": "1.6px outline stroke with crisp 1.5 outer radius",
+        "because": "Balances Instrument Serif editorial typography with sharp 0-2px UI controls",
+        "source": "projects/review-scientific-article/components/topt-gate.css:106"
+      }
+    ],
+    "context": {
+      "font": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "radius": 2,
+      "brand": "#121212",
+      "onBrand": "#FFFFFF",
+      "surface": "#F8F7F3",
+      "sidebar": "#F1EFE9",
+      "text": "#121212",
+      "border": "#D8D4CA"
+    }
+  },
+  "icons": [
+    {
+      "name": "search-lens",
+      "label": "Search scientific topics",
+      "group": "search",
+      "tags": ["search", "query", "literature", "discover"],
+      "shapes": [
+        { "tone": "line", "type": "circle", "cx": 10.5, "cy": 10.5, "r": 6.5 },
+        { "tone": "line", "type": "line", "x1": 15.3, "y1": 15.3, "x2": 20.5, "y2": 20.5 },
+        { "tone": "line", "type": "path", "d": "M8 10.5h5" },
+        { "tone": "line", "type": "path", "d": "M10.5 8v5" }
+      ]
+    },
+    {
+      "name": "article-doc",
+      "label": "Scientific article",
+      "group": "review",
+      "tags": ["paper", "manuscript", "article", "pdf"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M6 3h8.5L19 7.5V21H6z" },
+        { "tone": "line", "type": "path", "d": "M14.5 3v4.5H19" },
+        { "tone": "line", "type": "line", "x1": 9, "y1": 11.5, "x2": 16, "y2": 11.5 },
+        { "tone": "line", "type": "line", "x1": 9, "y1": 15, "x2": 16, "y2": 15 },
+        { "tone": "line", "type": "line", "x1": 9, "y1": 18, "x2": 13, "y2": 18 }
+      ]
+    },
+    {
+      "name": "microscope-audit",
+      "label": "Sampieri 6th Ed. audit",
+      "group": "review",
+      "tags": ["methodology", "sampieri", "science", "audit"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M9 4h3v7H9z" },
+        { "tone": "line", "type": "line", "x1": 8, "y1": 14, "x2": 15, "y2": 14 },
+        { "tone": "line", "type": "path", "d": "M12 7.5a6.5 6.5 0 0 1 4.5 11.5" },
+        { "tone": "line", "type": "line", "x1": 5, "y1": 20, "x2": 19, "y2": 20 },
+        { "tone": "line", "type": "line", "x1": 10.5, "y1": 11, "x2": 10.5, "y2": 14 }
+      ]
+    },
+    {
+      "name": "evidence-pin",
+      "label": "Evidence traceability",
+      "group": "traceability",
+      "tags": ["citation", "location", "page", "figure", "table"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M12 20.5s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" },
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 10.5, "r": 2.2 }
+      ]
+    },
+    {
+      "name": "code-verify",
+      "label": "Data and code verification",
+      "group": "verification",
+      "tags": ["code", "reproducibility", "dataset", "verify"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M8 7L3.5 12 8 17" },
+        { "tone": "line", "type": "path", "d": "M16 7l4.5 5-4.5 5" },
+        { "tone": "line", "type": "line", "x1": 13.5, "y1": 5.5, "x2": 10.5, "y2": 18.5 }
+      ]
+    },
+    {
+      "name": "verdict-supported",
+      "label": "Supported verdict",
+      "group": "verdict",
+      "tags": ["supported", "verified", "pass", "check"],
+      "shapes": [
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "path", "d": "M8.3 12.2l2.5 2.5 5-5.2" }
+      ]
+    },
+    {
+      "name": "verdict-partial",
+      "label": "Partially supported verdict",
+      "group": "verdict",
+      "tags": ["partial", "overclaimed", "caution"],
+      "shapes": [
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "line", "x1": 8.5, "y1": 12, "x2": 15.5, "y2": 12 }
+      ]
+    },
+    {
+      "name": "verdict-unsupported",
+      "label": "Unsupported verdict",
+      "group": "verdict",
+      "tags": ["unsupported", "fail", "reject"],
+      "shapes": [
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "line", "x1": 9, "y1": 9, "x2": 15, "y2": 15 },
+        { "tone": "line", "type": "line", "x1": 15, "y1": 9, "x2": 9, "y2": 15 }
+      ]
+    },
+    {
+      "name": "verdict-unevaluable",
+      "label": "Cannot evaluate verdict",
+      "group": "verdict",
+      "tags": ["unknown", "missing", "unevaluable"],
+      "shapes": [
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "path", "d": "M9.6 9.5a2.5 2.5 0 0 1 4.7 1.1c0 1.4-2.3 1.8-2.3 3.2" },
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 16.7, "r": 0.6 }
+      ]
+    },
+    {
+      "name": "gap-warning",
+      "label": "Gaps and missing evidence",
+      "group": "review",
+      "tags": ["gap", "warning", "missing", "risk"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M12 3.8L20.5 19H3.5z" },
+        { "tone": "line", "type": "line", "x1": 12, "y1": 9.5, "x2": 12, "y2": 14 },
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 16.6, "r": 0.5 }
+      ]
+    },
+    {
+      "name": "author-questions",
+      "label": "Questions for authors",
+      "group": "review",
+      "tags": ["questions", "authors", "peer-review", "dialogue"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M4.5 5.5h15v10.5H10l-4 3.5V16H4.5z" },
+        { "tone": "line", "type": "line", "x1": 8.5, "y1": 9.5, "x2": 15.5, "y2": 9.5 },
+        { "tone": "line", "type": "line", "x1": 8.5, "y1": 12.5, "x2": 13.5, "y2": 12.5 }
+      ]
+    },
+    {
+      "name": "collection-synthesis",
+      "label": "Collection synthesis",
+      "group": "synthesis",
+      "tags": ["collection", "compare", "contradictions", "network"],
+      "shapes": [
+        { "tone": "line", "type": "rect", "x": 3.5, "y": 4, "width": 6, "height": 6, "rx": 1 },
+        { "tone": "line", "type": "rect", "x": 14.5, "y": 4, "width": 6, "height": 6, "rx": 1 },
+        { "tone": "line", "type": "rect", "x": 9, "y": 14, "width": 6, "height": 6, "rx": 1 },
+        { "tone": "line", "type": "line", "x1": 9.5, "y1": 7, "x2": 14.5, "y2": 7 },
+        { "tone": "line", "type": "line", "x1": 6.5, "y1": 10, "x2": 10.5, "y2": 14 },
+        { "tone": "line", "type": "line", "x1": 17.5, "y1": 10, "x2": 13.5, "y2": 14 }
+      ]
+    },
+    {
+      "name": "github-repo",
+      "label": "Code repository",
+      "group": "verification",
+      "tags": ["git", "branch", "repository", "open-source"],
+      "shapes": [
+        { "tone": "line", "type": "circle", "cx": 7, "cy": 6, "r": 2 },
+        { "tone": "line", "type": "circle", "cx": 17, "cy": 8, "r": 2 },
+        { "tone": "line", "type": "circle", "cx": 7, "cy": 18, "r": 2 },
+        { "tone": "line", "type": "line", "x1": 7, "y1": 8, "x2": 7, "y2": 16 },
+        { "tone": "line", "type": "path", "d": "M17 10v1.5a3.5 3.5 0 0 1-3.5 3.5H7" }
+      ]
+    },
+    {
+      "name": "export-report",
+      "label": "Export review report",
+      "group": "actions",
+      "tags": ["export", "download", "markdown", "json"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M12 4.5v10.5" },
+        { "tone": "line", "type": "path", "d": "M8.2 11.2L12 15l3.8-3.8" },
+        { "tone": "line", "type": "path", "d": "M4.5 15.5v4h15v-4" }
+      ]
+    }
+  ]
+}

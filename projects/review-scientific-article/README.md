@@ -14,4 +14,11 @@ Al integrar cambios en `main`, Railway despliega la nueva versión y la URL púb
   - Aplica comprobación de mismo origen (`mldsaOriginAllowed()` + `X-Requested-With: XMLHttpRequest` + `Sec-Fetch-Site`), límite deslizante (`5` intentos cada `5` minutos, `429 Retry-After`) y cookie firmada `HttpOnly; SameSite=Strict` (`rsa_topt_access_v1`) sellada con `mldsaSeal()`.
   - Para rotar el código en cualquier momento sin tocar el repositorio, define la variable de entorno `RSA_TOPT_CODE_HASH` en Railway con el hash Argon2id de `hash_hmac('sha256', 'topt|' . $code, 'hashcod-review-scientific-article-topt-v1')`. Al cambiar el hash, las cookies emitidas con el hash anterior quedan invalidadas automáticamente.
 
+### Dashboard de Auditoría Científica (`/review-scientific-article/dashboard`)
+
+- **Acceso protegido por TOPT**: tras verificar el código en `/review-scientific-article/access`, el flujo redirige automáticamente a `/review-scientific-article/dashboard`. Cualquier petición sin cookie `rsa_topt_access_v1` válida redirige (`302`) a `/access` y la API `/review-scientific-article/api/research` responde `401`.
+- **Componentes Storybook (CSF3)**: `components/search-bar.{js,stories.js}`, `components/article-audit-card.{js,stories.js}`, `components/collection-summary.{js,stories.js}` y `components/dashboard.{js,css}`.
+- **Iconos vectoriales originales (`generate-icons`)**: biblioteca original de 14 iconos SVG monocromáticos en `icons/` (`icons.json`, `sprite.svg`, `svg/`, `icons.css`, `manifest.json`), validada con `generate-icons/scripts/validate.py`.
+- **Motor de búsqueda y auditoría Sampieri 6ª Ed.** (`research-api.php`): consulta OpenAlex, arXiv y GitHub desde el servidor; ejecuta la rúbrica de Hernández-Sampieri (6ª Ed.) con el proveedor de IA configurado en entorno (`GEMINI_API_KEY`, `OPENAI_API_KEY` o `ANTHROPIC_API_KEY`) y dispone de un analizador determinista basado en evidencia si no hay clave de IA configurada.
+
 Cuando agregues recursos que el navegador deba cargar o nuevas rutas de API, define de forma explícita sus URL públicas y cómo las servirá Caddy o el enrutador PHP. Comprueba la integración tanto en la web como en el entorno local de escritorio.

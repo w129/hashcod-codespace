@@ -1,5 +1,7 @@
 import '../cover.css';
+import '../icons/icons.css';
 import '../components/topt-gate.css';
+import '../components/dashboard.css';
 import '../components/topt-gate.js';
 
 /** @type { import('@storybook/html').Preview } */

@@ -71,10 +71,8 @@
           '<feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>' +
           '<feColorMatrix type="saturate" values="0"/>' +
         '</filter>' +
-        '<filter id="hpiLiquidGlassFilter" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">' +
-          '<feTurbulence type="fractalNoise" baseFrequency="0.015 0.048" numOctaves="2" seed="7" result="lensNoise"/>' +
-          '<feGaussianBlur in="lensNoise" stdDeviation="3.5" result="smoothLens"/>' +
-          '<feDisplacementMap in="SourceGraphic" in2="smoothLens" scale="6" xChannelSelector="R" yChannelSelector="G"/>' +
+        '<filter id="hpiIconAlpha" color-interpolation-filters="sRGB">' +
+          '<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.3333 -0.3333 -0.3334 1 0"/>' +
         '</filter>' +
       '</defs>' +
       '<path d="M1320,-40 C1130,205 1055,480 820,640 C570,810 260,715 -60,805 L-60,960 L1660,960 L1660,-40 Z" fill="url(#hpiMidWave)" filter="url(#hpiSoftBlur)"/>' +
@@ -274,24 +272,6 @@
     wrap.appendChild(card);
     topbar.appendChild(wrap);
 
-    var rippleTimer = 0;
-    function triggerRipple(clientX, clientY) {
-      if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var r = badge.getBoundingClientRect();
-      var px = (clientX != null && r.width) ? ((clientX - r.left) / r.width) * 100 : 50;
-      var py = (clientY != null && r.height) ? ((clientY - r.top) / r.height) * 100 : 50;
-      badge.style.setProperty('--press-x', Math.max(8, Math.min(92, px)).toFixed(1) + '%');
-      badge.style.setProperty('--press-y', Math.max(12, Math.min(88, py)).toFixed(1) + '%');
-      badge.classList.remove('is-rippling');
-      void badge.offsetWidth;
-      badge.classList.add('is-rippling');
-      clearTimeout(rippleTimer);
-      rippleTimer = setTimeout(function () { badge.classList.remove('is-rippling'); }, 720);
-    }
-    badge.addEventListener('pointerdown', function (e) { triggerRipple(e.clientX, e.clientY); }, { passive: true });
-    badge.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') triggerRipple(null, null);
-    });
     function setOpen(open) {
       card.hidden = !open;
       badge.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -303,27 +283,6 @@
       if (e.key === 'Escape' && !card.hidden) { e.preventDefault(); e.stopPropagation(); setOpen(false); badge.focus(); }
     });
   })();
-
-  // Reflejo especular rasante que acompaña al puntero sobre las cápsulas Liquid Glass de arriba a la derecha.
-  topbar.addEventListener('pointermove', function (e) {
-    if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var targets = topbar.querySelectorAll('.hpi-ticker, .hpi-release-badge, .hpi-release-card:not([hidden])');
-    for (var i = 0; i < targets.length; i++) {
-      var glass = targets[i], r = glass.getBoundingClientRect();
-      if (!r.width || !r.height) continue;
-      var x = Math.max(-20, Math.min(120, ((e.clientX - r.left) / r.width) * 100));
-      var y = Math.max(-40, Math.min(140, ((e.clientY - r.top) / r.height) * 100));
-      glass.style.setProperty('--lg-x', x.toFixed(1) + '%');
-      glass.style.setProperty('--lg-y', y.toFixed(1) + '%');
-    }
-  }, { passive: true });
-  topbar.addEventListener('pointerleave', function () {
-    var targets = topbar.querySelectorAll('.hpi-ticker, .hpi-release-badge, .hpi-release-card');
-    for (var i = 0; i < targets.length; i++) {
-      targets[i].style.removeProperty('--lg-x');
-      targets[i].style.removeProperty('--lg-y');
-    }
-  }, { passive: true });
   // Child of <html>, not of <body>: a transform, filter or contain on <body> (or an ancestor) would otherwise become the containing block of
   // this fixed overlay and shrink it to the body's box, leaving a strip of the platform visible beside and below the welcome.
   doc.documentElement.appendChild(root);

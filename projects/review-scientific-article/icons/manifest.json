@@ -1,0 +1,174 @@
+{
+  "name": "@hashcod/rsa-icons",
+  "style": "outline",
+  "framework": "svg",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "search-lens",
+      "label": "Search scientific topics",
+      "group": "search",
+      "tags": [
+        "search",
+        "query",
+        "literature",
+        "discover"
+      ],
+      "component": "SearchLensIcon"
+    },
+    {
+      "name": "article-doc",
+      "label": "Scientific article",
+      "group": "review",
+      "tags": [
+        "paper",
+        "manuscript",
+        "article",
+        "pdf"
+      ],
+      "component": "ArticleDocIcon"
+    },
+    {
+      "name": "microscope-audit",
+      "label": "Sampieri 6th Ed. audit",
+      "group": "review",
+      "tags": [
+        "methodology",
+        "sampieri",
+        "science",
+        "audit"
+      ],
+      "component": "MicroscopeAuditIcon"
+    },
+    {
+      "name": "evidence-pin",
+      "label": "Evidence traceability",
+      "group": "traceability",
+      "tags": [
+        "citation",
+        "location",
+        "page",
+        "figure",
+        "table"
+      ],
+      "component": "EvidencePinIcon"
+    },
+    {
+      "name": "code-verify",
+      "label": "Data and code verification",
+      "group": "verification",
+      "tags": [
+        "code",
+        "reproducibility",
+        "dataset",
+        "verify"
+      ],
+      "component": "CodeVerifyIcon"
+    },
+    {
+      "name": "verdict-supported",
+      "label": "Supported verdict",
+      "group": "verdict",
+      "tags": [
+        "supported",
+        "verified",
+        "pass",
+        "check"
+      ],
+      "component": "VerdictSupportedIcon"
+    },
+    {
+      "name": "verdict-partial",
+      "label": "Partially supported verdict",
+      "group": "verdict",
+      "tags": [
+        "partial",
+        "overclaimed",
+        "caution"
+      ],
+      "component": "VerdictPartialIcon"
+    },
+    {
+      "name": "verdict-unsupported",
+      "label": "Unsupported verdict",
+      "group": "verdict",
+      "tags": [
+        "unsupported",
+        "fail",
+        "reject"
+      ],
+      "component": "VerdictUnsupportedIcon"
+    },
+    {
+      "name": "verdict-unevaluable",
+      "label": "Cannot evaluate verdict",
+      "group": "verdict",
+      "tags": [
+        "unknown",
+        "missing",
+        "unevaluable"
+      ],
+      "component": "VerdictUnevaluableIcon"
+    },
+    {
+      "name": "gap-warning",
+      "label": "Gaps and missing evidence",
+      "group": "review",
+      "tags": [
+        "gap",
+        "warning",
+        "missing",
+        "risk"
+      ],
+      "component": "GapWarningIcon"
+    },
+    {
+      "name": "author-questions",
+      "label": "Questions for authors",
+      "group": "review",
+      "tags": [
+        "questions",
+        "authors",
+        "peer-review",
+        "dialogue"
+      ],
+      "component": "AuthorQuestionsIcon"
+    },
+    {
+      "name": "collection-synthesis",
+      "label": "Collection synthesis",
+      "group": "synthesis",
+      "tags": [
+        "collection",
+        "compare",
+        "contradictions",
+        "network"
+      ],
+      "component": "CollectionSynthesisIcon"
+    },
+    {
+      "name": "github-repo",
+      "label": "Code repository",
+      "group": "verification",
+      "tags": [
+        "git",
+        "branch",
+        "repository",
+        "open-source"
+      ],
+      "component": "GithubRepoIcon"
+    },
+    {
+      "name": "export-report",
+      "label": "Export review report",
+      "group": "actions",
+      "tags": [
+        "export",
+        "download",
+        "markdown",
+        "json"
+      ],
+      "component": "ExportReportIcon"
+    }
+  ]
+}

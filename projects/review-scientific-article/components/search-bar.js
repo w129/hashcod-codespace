@@ -151,7 +151,7 @@
     // Collapsible AI provider & BYOK API Key panel (Groq default + user-supplied key)
     var aiEndpoint = opts.aiKeyEndpoint || '/review-scientific-article/api/ai-key';
     var defaultModels = {
-      groq: 'llama-3.3-70b-versatile',
+      groq: 'openai/gpt-oss-120b',
       openrouter: 'meta-llama/llama-3.3-70b-instruct:free',
       gemini: 'gemini-2.0-flash',
       openai: 'gpt-4o-mini',
@@ -170,7 +170,7 @@
     summaryLeft.appendChild(iconSvg('code-verify', 'rsa-ic rsa-ic--sm'));
     var statusBadge = document.createElement('span');
     statusBadge.id = 'rsaAiStatusText';
-    statusBadge.textContent = 'Motor IA: Groq (llama-3.3-70b-versatile) · puedes añadir tu propia API key';
+    statusBadge.textContent = 'Motor IA: Groq (openai/gpt-oss-120b) · puedes añadir tu propia API key';
     summaryLeft.appendChild(statusBadge);
 
     var summaryRight = document.createElement('span');
@@ -197,7 +197,7 @@
     step1.appendChild(groqLink);
     step1.appendChild(document.createTextNode(' (recomendado, modelo '));
     var codeModel = document.createElement('code');
-    codeModel.textContent = 'llama-3.3-70b-versatile';
+    codeModel.textContent = 'openai/gpt-oss-120b';
     step1.appendChild(codeModel);
     step1.appendChild(document.createTextNode('), o usa '));
     var orLink = document.createElement('a');
@@ -252,7 +252,7 @@
     modelInput.type = 'text';
     modelInput.id = 'rsaAiModel';
     modelInput.className = 'rsa-ai-drawer__input';
-    modelInput.placeholder = 'Modelo (ej. llama-3.3-70b-versatile)';
+    modelInput.placeholder = 'Modelo (ej. openai/gpt-oss-120b)';
     modelInput.value = defaultModels.groq;
     modelInput.setAttribute('aria-label', 'Modelo de IA');
     modelInput.maxLength = 96;

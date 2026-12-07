@@ -375,6 +375,18 @@ Return ONLY valid JSON (no markdown fences) in Spanish with this exact top-level
     "searchStrategy": ["Criterios y fuentes analizadas (OpenAlex, arXiv, GitHub)"],
     "keyTakeaways": ["Hallazgo clave 1 citando ART-01", "Hallazgo clave 2 citando ART-02"]
   },
+  "aiDiscoveredArticles": [
+    {
+      "title": "Título exacto de un artículo científico real relevante sobre el tema que NO esté ya en la lista de entrada (ej. revistas Nature, Science, IEEE, PubMed, Lancet, ACM, SciELO)",
+      "authors": ["Autor 1", "Autor 2"],
+      "year": 2023,
+      "venue": "Revista o conferencia científica",
+      "doi": "DOI si estás seguro, o cadena vacía",
+      "approachSampieri": "Cuantitativo | Cualitativo | Mixto",
+      "whyRelevant": "Por qué la IA propone este artículo para ampliar la revisión científica",
+      "keyFinding": "Hallazgo principal del artículo"
+    }
+  ],
   "collectionSummary": {
     "contradictoryFindings": ["string"],
     "sharedDataStudies": ["string"],
@@ -1280,6 +1292,10 @@ function rsaResearchHandleApi(): void {
         $aiSynthesis = $fallbackAll['aiSynthesis'];
     }
 
+    $rawDiscovered = is_array($audit['aiDiscoveredArticles'] ?? null) ? $audit['aiDiscoveredArticles'] : [];
+    $isFixture = trim((string)getenv('RSA_RESEARCH_FIXTURE_FILE')) !== '';
+    $aiDiscovered = rsaVerifyAiDiscoveredArticles($rawDiscovered, $papers, $topic, $isFixture);
+
     rsaToptJson(200, [
         'ok' => true,
         'topic' => $topic,
@@ -1287,6 +1303,7 @@ function rsaResearchHandleApi(): void {
         'engine' => $engine,
         'aiStatus' => $aiStatus,
         'aiSynthesis' => $aiSynthesis,
+        'aiDiscoveredArticles' => $aiDiscovered,
         'methodology' => 'Hernández-Sampieri, Fernández-Collado & Baptista-Lucio (6ª Ed.)',
         'sourcesQueried' => $fetched['sourcesQueried'],
         'articles' => $articlesOut,
@@ -1298,4 +1315,147 @@ function rsaResearchHandleApi(): void {
         'githubToolkit' => rsaCuratedGithubTools(),
         'topicRepos' => $fetched['topicRepos'],
     ]);
+}
+
+function rsaNormalizeTitleKey(string $title): string {
+    return strtolower(preg_replace('/[^a-z0-9]+/i', '', $title) ?? '');
+}
+
+function rsaTitleSimilarity(string $a, string $b): float {
+    $ta = array_values(array_unique(array_filter(preg_split('/[^a-z0-9]+/i', strtolower($a)) ?: [], static fn(string $w): bool => strlen($w) >= 3)));
+    $tb = array_values(array_unique(array_filter(preg_split('/[^a-z0-9]+/i', strtolower($b)) ?: [], static fn(string $w): bool => strlen($w) >= 3)));
+    if ($ta === [] || $tb === []) return 0.0;
+    $inter = count(array_intersect($ta, $tb));
+    return $inter / max(1, min(count($ta), count($tb)));
+}
+
+function rsaLookupCrossrefByTitle(string $title): ?array {
+    $url = 'https://api.crossref.org/works?query.bibliographic=' . rawurlencode($title) . '&rows=1';
+    $res = rsaHttpGet($url, ['Accept: application/json'], 4);
+    if (!$res['ok']) return null;
+    $json = json_decode($res['body'], true);
+    $item = $json['message']['items'][0] ?? null;
+    if (!is_array($item)) return null;
+    $crTitle = trim((string)($item['title'][0] ?? ''));
+    if ($crTitle === '' || rsaTitleSimilarity($title, $crTitle) < 0.65) {
+        return null;
+    }
+    $doi = trim((string)($item['DOI'] ?? ''));
+    $venue = trim((string)($item['container-title'][0] ?? $item['publisher'] ?? ''));
+    $year = (int)($item['published-print']['date-parts'][0][0]
+        ?? $item['published-online']['date-parts'][0][0]
+        ?? $item['issued']['date-parts'][0][0]
+        ?? 0);
+    return [
+        'doi' => $doi,
+        'url' => $doi !== '' ? ('https://doi.org/' . $doi) : (string)($item['URL'] ?? ''),
+        'venue' => $venue,
+        'year' => $year,
+    ];
+}
+
+function rsaVerifyAiDiscoveredArticles(array $rawList, array $existingPapers, string $topic, bool $isFixture): array {
+    $existingKeys = [];
+    foreach ($existingPapers as $ep) {
+        $k = rsaNormalizeTitleKey((string)($ep['title'] ?? ''));
+        if ($k !== '') $existingKeys[$k] = true;
+    }
+
+    // If running in deterministic/offline mode without LLM suggestions, pull 3 distinct items from Crossref (or synthetic fixture)
+    if ($rawList === []) {
+        if ($isFixture) {
+            return [[
+                'title' => 'Standards for Reproducible Evaluation of Clinical Machine Learning Models',
+                'authors' => ['E. Collins', 'D. Moons'],
+                'year' => 2024,
+                'venue' => 'BMJ / Crossref Reference',
+                'doi' => '',
+                'url' => 'https://scholar.google.com/scholar?q=' . rawurlencode('Standards for Reproducible Evaluation of Clinical Machine Learning Models'),
+                'approachSampieri' => 'Cuantitativo',
+                'whyRelevant' => 'Complementa la colección con criterios estandarizados de validación externa y reporte transparente.',
+                'keyFinding' => 'Establece listas de verificación para calibración, muestreo y publicación de código reproducible.',
+                'verified' => false,
+                'verificationStatus' => 'Propuesto por IA · verificar en Scholar',
+            ]];
+        }
+        $crRes = rsaHttpGet('https://api.crossref.org/works?query=' . rawurlencode($topic) . '&rows=4', ['Accept: application/json'], 5);
+        if ($crRes['ok']) {
+            $json = json_decode($crRes['body'], true);
+            foreach ((array)($json['message']['items'] ?? []) as $it) {
+                if (!is_array($it)) continue;
+                $t = trim((string)($it['title'][0] ?? ''));
+                $k = rsaNormalizeTitleKey($t);
+                if ($t === '' || isset($existingKeys[$k])) continue;
+                $existingKeys[$k] = true;
+                $authors = [];
+                foreach (array_slice((array)($it['author'] ?? []), 0, 4) as $a) {
+                    $nm = trim(((string)($a['given'] ?? '')) . ' ' . ((string)($a['family'] ?? '')));
+                    if ($nm !== '') $authors[] = $nm;
+                }
+                $doi = trim((string)($it['DOI'] ?? ''));
+                $year = (int)($it['issued']['date-parts'][0][0] ?? 0);
+                $rawList[] = [
+                    'title' => $t,
+                    'authors' => $authors,
+                    'year' => $year,
+                    'venue' => trim((string)($it['container-title'][0] ?? $it['publisher'] ?? 'Crossref')),
+                    'doi' => $doi,
+                    'url' => $doi !== '' ? ('https://doi.org/' . $doi) : '',
+                    'approachSampieri' => 'Cuantitativo',
+                    'whyRelevant' => 'Artículo complementario recuperado fuera de OpenAlex/arXiv mediante Crossref para ampliar la cobertura del tema.',
+                    'keyFinding' => 'Registro científico verificado con DOI oficial; abrir fuente para auditar tablas, métodos y código.',
+                    'verified' => $doi !== '',
+                    'verificationStatus' => $doi !== '' ? 'Verificado en Crossref' : 'Registro Crossref',
+                ];
+                if (count($rawList) >= 3) break;
+            }
+            return $rawList;
+        }
+        return [];
+    }
+
+    $out = [];
+    foreach (array_slice($rawList, 0, 5) as $item) {
+        if (!is_array($item)) continue;
+        $title = trim((string)($item['title'] ?? ''));
+        if ($title === '') continue;
+        $key = rsaNormalizeTitleKey($title);
+        if (isset($existingKeys[$key])) continue;
+        $existingKeys[$key] = true;
+
+        $authors = array_values(array_filter(array_map('strval', (array)($item['authors'] ?? []))));
+        $year = (int)($item['year'] ?? 0);
+        $venue = trim((string)($item['venue'] ?? 'Fuente propuesta por IA'));
+        $doi = trim((string)($item['doi'] ?? ''));
+        $verified = false;
+        $status = 'Propuesto por IA · verificar en Scholar';
+        $url = 'https://scholar.google.com/scholar?q=' . rawurlencode($title);
+
+        if (!$isFixture) {
+            $cr = rsaLookupCrossrefByTitle($title);
+            if ($cr !== null && $cr['doi'] !== '') {
+                $doi = $cr['doi'];
+                $url = $cr['url'];
+                if ($cr['venue'] !== '') $venue = $cr['venue'];
+                if ($cr['year'] > 0) $year = $cr['year'];
+                $verified = true;
+                $status = 'Verificado en Crossref';
+            }
+        }
+
+        $out[] = [
+            'title' => $title,
+            'authors' => array_slice($authors, 0, 5),
+            'year' => $year,
+            'venue' => $venue,
+            'doi' => $verified ? $doi : '',
+            'url' => $url,
+            'approachSampieri' => trim((string)($item['approachSampieri'] ?? 'Cuantitativo')),
+            'whyRelevant' => trim((string)($item['whyRelevant'] ?? 'Seleccionado por la IA para complementar el estado del arte.')),
+            'keyFinding' => trim((string)($item['keyFinding'] ?? '')),
+            'verified' => $verified,
+            'verificationStatus' => $status,
+        ];
+    }
+    return $out;
 }

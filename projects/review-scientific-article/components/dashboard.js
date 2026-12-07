@@ -21,6 +21,14 @@
       lines.push('');
     }
 
+    if (Array.isArray(payload.aiDiscoveredArticles) && payload.aiDiscoveredArticles.length) {
+      lines.push('## Artículos científicos buscados por la IA');
+      payload.aiDiscoveredArticles.forEach(function (a) {
+        lines.push('- **' + a.title + '** (' + (a.year || 's/f') + ', ' + (a.venue || '') + ') [' + (a.verificationStatus || 'IA') + '] — ' + (a.whyRelevant || ''));
+      });
+      lines.push('');
+    }
+
     var cs = payload.collectionSummary || {};
     lines.push('## Resumen de la colección');
     lines.push('### Hallazgos contradictorios');
@@ -90,6 +98,7 @@
     var resultsWrap = document.getElementById('rsaResults');
     var metaStrip = document.getElementById('rsaMetaStrip');
     var aiSearchMount = document.getElementById('rsaAiSearchMount');
+    var aiArticlesMount = document.getElementById('rsaAiArticlesMount');
     var collectionMount = document.getElementById('rsaCollectionMount');
     var articleListMount = document.getElementById('rsaArticleList');
     var toolkitMount = document.getElementById('rsaToolkitMount');
@@ -155,6 +164,13 @@
           aiSynthesis: payload.aiSynthesis,
           aiStatus: payload.aiStatus,
           engine: payload.engine,
+        }).element);
+      }
+
+      if (aiArticlesMount && typeof root.HashcodRsaCollectionSummary.createAiDiscovered === 'function') {
+        aiArticlesMount.innerHTML = '';
+        aiArticlesMount.appendChild(root.HashcodRsaCollectionSummary.createAiDiscovered({
+          articles: payload.aiDiscoveredArticles || [],
         }).element);
       }
 

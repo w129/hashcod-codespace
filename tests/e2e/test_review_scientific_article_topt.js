@@ -312,7 +312,11 @@ async function run() {
       await page.locator('.rsa-ai-card').screenshot({ path: path.join(CAPTURE_DIR, 'rsa_ai_search_card_1440.png') });
     }
 
-    const collectionText = await page.locator('.rsa-collection').innerText();
+    const aiArticlesText = await page.locator('#rsaAiArticlesMount').innerText();
+    assert.ok(aiArticlesText.includes('Artículos científicos buscados por la IA'), 'Expected AI-discovered articles section');
+    assert.ok((await page.locator('.rsa-ai-article').count()) >= 1, 'Expected at least 1 AI-discovered article card');
+
+    const collectionText = await page.locator('#rsaCollectionMount').innerText();
     assert.ok(collectionText.includes('Resumen de la colección'));
     assert.ok(collectionText.includes('MIMIC-IV'), 'Expected shared MIMIC-IV dataset detection');
 

@@ -216,6 +216,10 @@ async function run() {
     await cta.waitFor({ state: 'visible' });
     assert.ok((await cta.innerText()).trim().startsWith('Begin'));
     assert.equal(await cta.getAttribute('href'), '/review-scientific-article/access');
+    if (CAPTURE_DIR) {
+      fs.mkdirSync(CAPTURE_DIR, { recursive: true });
+      await page.screenshot({ path: path.join(CAPTURE_DIR, 'rsa_cover_begin_1440x900.png'), fullPage: false });
+    }
 
     await Promise.all([
       page.waitForURL('**/review-scientific-article/access'),

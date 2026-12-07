@@ -33,6 +33,46 @@ html.hlp-open body > :not(#hashcodLandingMount) { visibility: hidden !important;
   text-rendering: optimizeLegibility;
 }
 
+.hlp.hdf-landing::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.hlp.hdf-landing::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+
+.hlp.hdf-landing::-webkit-scrollbar-thumb {
+  background: #52525b;
+  border-radius: 999px;
+  border: 2px solid #0a0a0b;
+}
+
+.hlp.hdf-landing::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+.hlp.hdf-landing::-webkit-scrollbar-thumb:active {
+  background: #e4e4e7;
+}
+
+.hlp.hdf-landing::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.hlp.hdf-landing::-webkit-scrollbar-corner {
+  background: #0a0a0b;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .hlp.hdf-landing {
+    scrollbar-width: thin;
+    scrollbar-color: #52525b #0a0a0b;
+  }
+}
+
 .hlp.hdf-landing *,
 .hlp.hdf-landing *::before,
 .hlp.hdf-landing *::after {

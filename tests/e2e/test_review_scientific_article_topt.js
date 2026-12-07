@@ -255,6 +255,37 @@ async function run() {
     await page.goto(`${baseUrl}/review-scientific-article/access`, { waitUntil: 'networkidle' });
     assert.ok(page.url().endsWith('/review-scientific-article/dashboard'), `Expected redirect to /dashboard, got ${page.url()}`);
 
+    // Test Groq / BYOK API key drawer inside .rsa-search
+    const dummyKey = 'gsk_test_synthetic_0123456789abcdef';
+    await page.locator('.rsa-ai-drawer__summary').click();
+    await page.locator('#rsaAiKeyInput').fill(dummyKey);
+    const [saveKeyResp] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes('/review-scientific-article/api/ai-key') && r.request().method() === 'POST'),
+      page.locator('#rsaAiSaveBtn').click(),
+    ]);
+    assert.equal(saveKeyResp.status(), 200, 'Saving synthetic BYOK key must return 200');
+    const saveKeyJson = await saveKeyResp.json();
+    assert.equal(saveKeyJson.hasUserKey, true);
+    assert.equal(saveKeyJson.provider, 'groq');
+    assert.ok(!JSON.stringify(saveKeyJson).includes(dummyKey), 'API must never echo raw key back');
+
+    const cookiesAfterKey = await context.cookies();
+    const aiCookie = cookiesAfterKey.find((c) => c.name === 'rsa_ai_key_v1');
+    assert.ok(aiCookie && aiCookie.httpOnly && aiCookie.sameSite === 'Strict', 'rsa_ai_key_v1 must be HttpOnly SameSite=Strict');
+
+    if (CAPTURE_DIR) {
+      fs.mkdirSync(CAPTURE_DIR, { recursive: true });
+      await page.locator('.rsa-search').screenshot({ path: path.join(CAPTURE_DIR, 'rsa_search_card_ai_drawer_1440.png') });
+    }
+
+    // Clear synthetic key so research test runs cleanly against local deterministic fixture
+    const [delKeyResp] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes('/review-scientific-article/api/ai-key') && r.request().method() === 'DELETE'),
+      page.locator('#rsaAiClearBtn').click(),
+    ]);
+    assert.equal(delKeyResp.status(), 200, 'Deleting BYOK key must return 200');
+    await page.locator('.rsa-ai-drawer__summary').click();
+
     // Run scientific topic search on Dashboard
     await page.locator('#rsaTopicInput').fill('LLM clinical diagnosis reproducibility');
     if (CAPTURE_DIR) {
@@ -264,7 +295,7 @@ async function run() {
     }
     const [researchResp] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/review-scientific-article/api/research') && r.request().method() === 'POST'),
-      page.locator('.rsa-search button[type="submit"]').click(),
+      page.locator('.rsa-search__form button[type="submit"]').click(),
     ]);
     assert.equal(researchResp.status(), 200);
     await page.locator('.rsa-report').waitFor({ state: 'visible' });

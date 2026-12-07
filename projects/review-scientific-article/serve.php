@@ -15,6 +15,12 @@ if ($reqPath === '/review-scientific-article/api/research') {
     return;
 }
 
+if ($reqPath === '/review-scientific-article/api/ai-key') {
+    require_once __DIR__ . '/research-api.php';
+    rsaAiKeyHandleApi();
+    return;
+}
+
 if ($reqPath === '/review-scientific-article/dashboard' || $reqPath === '/review-scientific-article/dashboard/') {
     require_once __DIR__ . '/topt-gate.php';
     if (!rsaToptAuthorized()) {

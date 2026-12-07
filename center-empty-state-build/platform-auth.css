@@ -6,7 +6,29 @@ body.hau-open { overflow: hidden !important; }
 .hau button { cursor: pointer; color: inherit; }
 .hau button:disabled { cursor: wait; }
 .hau button:focus-visible, .hau a:focus-visible, .hau input:focus-visible { outline: 2px solid #141413; outline-offset: 2px; }
-.hau-brand { flex: 1 1 420px; min-width: 0; padding: 48px 56px; display: flex; flex-direction: column; gap: 36px; background: #141413; color: #fff; }
+.hau-brand { position: relative; overflow: hidden; isolation: isolate; flex: 1 1 420px; min-width: 0; padding: 48px 56px; display: flex; flex-direction: column; gap: 36px; background: #141413; color: #fff; }
+.hau-brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("/assets/auth/halftone-colosseum-white.webp?v=1");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  opacity: 0.28;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.hau-brand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(20, 20, 19, 0.56) 0%, rgba(20, 20, 19, 0.24) 48%, rgba(20, 20, 19, 0.48) 100%);
+  pointer-events: none;
+}
+.hau-brand > * { position: relative; z-index: 1; }
 .hau-brand-intro { min-width: 0; }
 .hau-logo { display: block; width: min(360px, 100%); height: auto; color: #fff; }
 .hau-pitch { margin-top: 48px; }

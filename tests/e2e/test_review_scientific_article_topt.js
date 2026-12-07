@@ -259,6 +259,7 @@ async function run() {
     await page.locator('#rsaTopicInput').fill('LLM clinical diagnosis reproducibility');
     if (CAPTURE_DIR) {
       fs.mkdirSync(CAPTURE_DIR, { recursive: true });
+      await page.screenshot({ path: path.join(CAPTURE_DIR, 'rsa_dashboard_backdrop_1440.png'), fullPage: false });
       await page.locator('.rsa-search').screenshot({ path: path.join(CAPTURE_DIR, 'rsa_search_card_1440.png') });
     }
     const [researchResp] = await Promise.all([

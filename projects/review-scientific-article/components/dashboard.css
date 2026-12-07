@@ -2,6 +2,8 @@
    Paper-and-ink design system matching cover.css (--paper: #f8f7f3, --ink: #121212). */
 
 .rsa-dash {
+    position: relative;
+    isolation: isolate;
     min-block-size: 100vh;
     min-block-size: 100svh;
     display: flex;
@@ -9,6 +11,35 @@
     background: var(--paper, #f8f7f3);
     color: var(--ink, #121212);
     font-family: var(--sans, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+
+/* MengTo editorial full-page backdrop: misty monochrome mountains & still lakes at the same opacity as the search card */
+.rsa-dash::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image: url("/projects/review-scientific-article/assets/dashboard-mountains-lakes.webp");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center bottom;
+    opacity: 0.28;
+    filter: contrast(1.06);
+}
+
+.rsa-dash::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(248, 247, 243, 0.45) 0%,
+        rgba(248, 247, 243, 0.14) 52%,
+        rgba(248, 247, 243, 0.06) 100%
+    );
 }
 
 .rsa-dash__topbar {
@@ -808,6 +839,10 @@
 }
 
 @media (max-width: 42rem) {
+    .rsa-dash::before {
+        opacity: 0.18;
+    }
+
     .rsa-search::before {
         opacity: 0.18;
         background-position: center bottom;

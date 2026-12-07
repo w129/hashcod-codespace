@@ -169,6 +169,18 @@
         "json"
       ],
       "component": "ExportReportIcon"
+    },
+    {
+      "name": "log-out",
+      "label": "Log out",
+      "group": "actions",
+      "tags": [
+        "logout",
+        "signout",
+        "exit",
+        "session"
+      ],
+      "component": "LogOutIcon"
     }
   ]
 }

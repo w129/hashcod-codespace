@@ -226,6 +226,17 @@
         { "tone": "line", "type": "path", "d": "M8.2 11.2L12 15l3.8-3.8" },
         { "tone": "line", "type": "path", "d": "M4.5 15.5v4h15v-4" }
       ]
+    },
+    {
+      "name": "log-out",
+      "label": "Log out",
+      "group": "actions",
+      "tags": ["logout", "signout", "exit", "session"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M10.5 4.5H5.5v15h5" },
+        { "tone": "line", "type": "path", "d": "M14.5 8.2L18.5 12l-4 3.8" },
+        { "tone": "line", "type": "line", "x1": 9.5, "y1": 12, "x2": 18.5, "y2": 12 }
+      ]
     }
   ]
 }

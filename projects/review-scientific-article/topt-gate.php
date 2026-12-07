@@ -69,10 +69,17 @@ function rsaToptJson(int $status, array $payload): void {
     echo json_encode($payload, JSON_UNESCAPED_SLASHES);
 }
 
+function rsaToptRevoke(): void {
+    mldsaCookie(RSA_TOPT_COOKIE_NAME, '', time() - 3600);
+    unset($_COOKIE[RSA_TOPT_COOKIE_NAME]);
+    mldsaCookie('rsa_ai_key_v1', '', time() - 3600);
+    unset($_COOKIE['rsa_ai_key_v1']);
+}
+
 function rsaToptHandleApi(): void {
     $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
     if ($method === 'OPTIONS') {
-        header('Allow: GET, POST, OPTIONS');
+        header('Allow: GET, POST, DELETE, OPTIONS');
         http_response_code(204);
         return;
     }
@@ -80,8 +87,8 @@ function rsaToptHandleApi(): void {
         rsaToptJson(200, ['ok' => true, 'authorized' => rsaToptAuthorized()]);
         return;
     }
-    if ($method !== 'POST') {
-        header('Allow: GET, POST, OPTIONS');
+    if ($method !== 'POST' && $method !== 'DELETE') {
+        header('Allow: GET, POST, DELETE, OPTIONS');
         rsaToptJson(405, ['ok' => false, 'error' => 'Method not allowed.']);
         return;
     }
@@ -93,6 +100,12 @@ function rsaToptHandleApi(): void {
         || in_array($secFetchSite, ['cross-site', 'same-site'], true)
     ) {
         rsaToptJson(403, ['ok' => false, 'error' => 'Same-origin request required.']);
+        return;
+    }
+
+    if ($method === 'DELETE') {
+        rsaToptRevoke();
+        rsaToptJson(200, ['ok' => true, 'authorized' => false]);
         return;
     }
 

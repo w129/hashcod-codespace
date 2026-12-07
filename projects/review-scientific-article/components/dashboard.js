@@ -237,6 +237,23 @@
         if (latestPayload) exportMarkdown(latestPayload);
       });
     }
+
+    var logoutBtn = document.getElementById('rsaLogoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', async function () {
+        logoutBtn.disabled = true;
+        try {
+          await fetch('/review-scientific-article/api/topt', {
+            method: 'DELETE',
+            credentials: 'same-origin',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          });
+        } catch (_) {
+          // Redirect regardless so the user leaves the dashboard view cleanly
+        }
+        window.location.assign('/review-scientific-article');
+      });
+    }
   }
 
   if (typeof document !== 'undefined') {

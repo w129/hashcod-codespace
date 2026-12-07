@@ -349,6 +349,25 @@ async function run() {
       }
     }
 
+    // Test Log out button: clears session cookie, returns to cover, and requires TOPT again on Begin
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const logoutBtn = page.locator('#rsaLogoutBtn');
+    await logoutBtn.waitFor({ state: 'visible' });
+    const [logoutResp] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes('/review-scientific-article/api/topt') && r.request().method() === 'DELETE'),
+      page.waitForURL((u) => u.pathname === '/review-scientific-article'),
+      logoutBtn.click(),
+    ]);
+    assert.equal(logoutResp.status(), 200, 'DELETE /api/topt logout must return 200');
+    await page.locator('a.cover__link').waitFor({ state: 'visible' });
+
+    await Promise.all([
+      page.waitForURL('**/review-scientific-article/access'),
+      page.locator('a.cover__link').click(),
+    ]);
+    await page.locator('.topt-gate__slot').first().waitFor({ state: 'visible' });
+    assert.equal(await page.locator('.topt-gate__verified').isVisible(), false, 'After logout, /access must require TOPT again');
+
     assert.deepEqual(consoleErrors, [], `Unexpected console errors: ${consoleErrors.join('; ')}`);
     assert.deepEqual(pageErrors, [], `Unexpected page errors: ${pageErrors.join('; ')}`);
     assert.deepEqual(failedRequests, [], `Unexpected failed asset requests: ${failedRequests.join('; ')}`);

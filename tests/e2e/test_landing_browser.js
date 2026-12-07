@@ -1,4 +1,4 @@
-// Browser regression: first-screen dither and both xu.dni account routes.
+// Browser regression: neoclassical second-screen landing and both xu.dni account routes.
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { spawn } = require('node:child_process');
@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '../..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hdf-test-'));
 const port = 19300 + Math.floor(Math.random() * 300);
 const base = 'http://127.0.0.1:' + port;
-const title = 'Ready for a shift toward ensuring quality and tokenization in what you create with AI?';
+const title = 'Ensure quality & tokenization in what you create with AI.';
 
 (async () => {
   const guard = setTimeout(() => { console.error('TIMEOUT'); process.exit(2); }, 150000);
@@ -32,17 +32,17 @@ const title = 'Ready for a shift toward ensuring quality and tokenization in wha
     let landing = page.locator('.hlp.hdf-landing');
     await landing.waitFor({ timeout: 25000 });
     assert.equal(await landing.locator('h1').innerText(), title);
-    assert.match(await landing.locator('.hdf-subtitle').innerText(), /100 billion platforms created by AI/);
-    assert.match(await landing.locator('.hdf-subtitle').innerText(), /Less than 50%!/);
-    assert.equal(await landing.getByRole('img', { name: 'ChatGPT' }).count(), 1);
-    assert.equal(await landing.locator('.hdf-field-layer').count(), 1, 'WebGL canvas / CSS fallback');
-    assert.equal(await landing.locator('header, footer, .hlp-hero, .hlp-nav').count(), 0);
+    assert.match(await landing.locator('.hlp-subtitle').innerText(), /Hashcod Codespace validates, seals, and tokenizes AI-built platforms/);
+    assert.equal(await landing.locator('.hlp-hero-sculpture').count(), 1, 'neoclassical hero sculpture artwork');
+    assert.equal(await landing.locator('.hlp-card').count(), 3, 'three platform overview cards');
+    assert.equal(await landing.locator('.hlp-nav').count(), 1, 'editorial top nav');
     const bounds = await landing.evaluate(n => { const r = n.getBoundingClientRect(); return { w: r.width, h: r.height }; });
     assert.equal(Math.round(bounds.w), 1440);
     assert.equal(Math.round(bounds.h), 900);
     const signIn = landing.getByRole('button', { name: 'Sign in' });
     const create = landing.getByRole('button', { name: 'Create account' });
-    assert.equal(await signIn.evaluate(n => getComputedStyle(n).backgroundColor), 'rgb(17, 17, 17)');
+    assert.equal(await create.evaluate(n => getComputedStyle(n).backgroundColor), 'rgb(255, 255, 255)');
+    assert((await signIn.boundingBox()).height >= 44);
     assert((await create.boundingBox()).height >= 44);
     assert.equal(errors.length, 0, errors.join('\n'));
     await create.click();

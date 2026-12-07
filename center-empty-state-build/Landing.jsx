@@ -6,7 +6,7 @@ import './landing.css';
 const DISMISSED_KEY = 'hashcodLandingDone';
 export const START_MODE_KEY = 'hashcodAuthStartMode';
 
-const HERO_ART_SRC = '/assets/landing/hashcod-neoclassical-hero.webp';
+const HERO_ART_SRC = '/assets/landing/hashcod-neoclassical-hero.webp?v=2';
 
 function isPlatformIntroActive() {
   if (typeof document === 'undefined') return false;

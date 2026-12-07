@@ -590,9 +590,10 @@ function rsaInvokeProvider(string $provider, string $model, string $apiKey, stri
 
     $lastStatus = 0;
     foreach ($modelsToTry as $tryModel) {
+        $maxTokens = ($provider === 'groq') ? 3500 : 5000;
         $body = [
             'model' => $tryModel,
-            'max_tokens' => 6000,
+            'max_tokens' => $maxTokens,
             'temperature' => 0.15,
             'messages' => [
                 ['role' => 'system', 'content' => $systemPrompt],
@@ -605,7 +606,8 @@ function rsaInvokeProvider(string $provider, string $model, string $apiKey, stri
         $res = rsaHttpPostJson($meta['url'], $headers, $body);
         $lastStatus = $res['status'];
         if (!$res['ok']) {
-            if ($provider === 'groq' && in_array($res['status'], [400, 404], true)) {
+            if ($provider === 'groq' && in_array($res['status'], [400, 404, 413, 429], true)) {
+                // On 413 (request too large for TPM), also retry once with smaller max_tokens on the next model
                 continue;
             }
             return ['ok' => false, 'status' => $res['status'], 'reason' => rsaFriendlyAiError($provider, $res['status'])];
@@ -628,6 +630,9 @@ function rsaFriendlyAiError(string $provider, int $status): string {
     if ($status === 404) {
         return $label . ' indicó que el modelo seleccionado no está disponible en tu plan (HTTP 404). Prueba con openai/gpt-oss-120b o openai/gpt-oss-20b.';
     }
+    if ($status === 413) {
+        return $label . ' indicó que la consulta superó el límite de tokens por minuto de tu plan (HTTP 413). Prueba reduciendo «Artículos» a 2 o 3.';
+    }
     if ($status === 429) {
         return $label . ' alcanzó temporalmente su límite de solicitudes (HTTP 429).';
     }
@@ -648,12 +653,12 @@ function rsaCallLlmAudit(string $topic, string $approachFilter, array $papers): 
                 'title' => $p['title'],
                 'year' => $p['year'],
                 'venue' => $p['venue'],
-                'authors' => $p['authors'],
+                'authors' => array_slice((array)($p['authors'] ?? []), 0, 3),
                 'citedBy' => $p['citedBy'],
                 'openAccess' => $p['openAccess'],
                 'url' => $p['url'],
                 'githubLinks' => $p['githubLinks'],
-                'abstract' => $p['abstract'],
+                'abstract' => mb_substr((string)($p['abstract'] ?? ''), 0, 900),
             ];
         }, $papers),
     ];

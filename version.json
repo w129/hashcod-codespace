@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.51.0",
+  "version": "200.51.1",
   "channel": "stable",
-  "publishedAt": "2026-12-07T12:23:47Z",
+  "publishedAt": "2026-12-07T12:50:00Z",
   "history": [
+    {
+      "version": "200.51.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-07T12:50:00Z",
+      "title": "Proyecto de revisión de artículos científicos",
+      "changes": [
+        "La página pública, su lógica y las instrucciones de desarrollo se organizan en una carpeta propia."
+      ]
+    },
     {
       "version": "200.51.0",
       "channel": "stable",
@@ -517,18 +526,6 @@
         "Editor: el teclado ES/EN respeta el carácter que ya da el sistema, la ventanita de Trace abre siempre y la barra amplia cabe entera",
         "Exportar Markdown a PNG/PDF sin bloqueos de la CSP",
         "Límites por clave y por minuto funcionan también con php-cgi; pruebas de constancias y de sesión de administrador al día"
-      ]
-    },
-    {
-      "version": "200.21.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T17:46:26Z",
-      "title": "Chat de IA en cada botón de la barra",
-      "changes": [
-        "Al tocar una IA de la barra se abre su chat con su color, clave propia en tu navegador y respuestas en vivo",
-        "Relevo de Hashcod en Go para Claude, ChatGPT, Gemini, Mistral, DeepSeek, Grok, Meta AI, Perplexity, Qwen y Copilot (GitHub Models)",
-        "Agente con los archivos del editor de código: lee solo y crea o cambia solo con tu aprobación, viendo las diferencias",
-        "Selector de modelo con la lista real del proveedor, medidor de contexto y fuentes, adaptados de KokonutUI"
       ]
     }
   ]

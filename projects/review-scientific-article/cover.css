@@ -1,0 +1,175 @@
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("assets/instrument-serif-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("assets/instrument-serif-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    --paper: #f8f7f3;
+    --ink: #121212;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+}
+
+.cover {
+    position: relative;
+    min-block-size: 100vh;
+    min-block-size: 100svh;
+    isolation: isolate;
+}
+
+.cover__art {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    block-size: 77%;
+    mask-image: linear-gradient(transparent, #000 18%);
+    pointer-events: none;
+}
+
+.cover__art img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+}
+
+.cover__header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-inline: clamp(1rem, 3.1vw, 4.5rem);
+    padding-block: 1.15rem 0.9rem;
+    border-block-end: 1px solid #8d8981;
+    font: 400 clamp(1.35rem, 2.1vw, 2rem) / 1 var(--serif);
+}
+
+.cover__header img {
+    flex: none;
+    inline-size: 1.45rem;
+    block-size: auto;
+}
+
+.cover__content {
+    max-inline-size: 64rem;
+    margin-inline: auto;
+    padding: clamp(3.5rem, 11.5svh, 8.5rem) 1rem 2rem;
+    text-align: center;
+}
+
+.cover__content h1 {
+    margin: 0;
+    font: 400 clamp(4.5rem, 8.5vw, 8rem) / 0.89 var(--serif);
+    letter-spacing: -0.04em;
+}
+
+.cover__content em {
+    display: block;
+    font-style: italic;
+    letter-spacing: -0.025em;
+}
+
+.cover__content p {
+    max-inline-size: 42rem;
+    margin: 1.35rem auto 0;
+    font-size: clamp(1rem, 1.55vw, 1.375rem);
+    line-height: 1.5;
+}
+
+.cover__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-block-size: 3.4rem;
+    margin-block-start: 1.9rem;
+    padding: 0.8rem 1.65rem;
+    background: var(--ink);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.cover__link span {
+    font-size: 1.35em;
+    line-height: 0.85;
+}
+
+.cover__link:hover {
+    background: #33302c;
+}
+
+.cover__link:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+}
+
+@media (max-width: 42rem), (max-width: 64rem) and (orientation: portrait) {
+    :root {
+        --paper: #f7f6f3;
+    }
+
+    .cover__art {
+        block-size: 70%;
+    }
+}
+
+@media (max-width: 42rem) {
+    .cover__header {
+        padding-block: 1.1rem 0.9rem;
+    }
+
+    .cover__art {
+        block-size: min(65%, 133.4vw);
+    }
+
+    .cover__art img {
+        object-position: center top;
+    }
+
+    .cover__content {
+        padding-block-start: clamp(2rem, 7.4svh, 5.5rem);
+    }
+
+    .cover__content h1 {
+        font-size: clamp(2.7rem, 12.4vw, 4.5rem);
+    }
+
+    .cover__content p {
+        max-inline-size: 28ch;
+        margin-block-start: 1.1rem;
+        font-size: clamp(1rem, 4.4vw, 1.125rem);
+    }
+
+    .cover__link {
+        min-block-size: 2.9rem;
+        margin-block-start: 1.4rem;
+        padding-inline: 1.35rem;
+        font-size: 1rem;
+    }
+}

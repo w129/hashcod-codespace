@@ -119,35 +119,32 @@ async function main() {
     assert.equal(logoInk.cornerAlpha, 0, 'The logo retains its transparent background');
     assert(requests.every(url => url.startsWith(origin + '/')), 'Map and flags load locally');
 
-    // Liquid Glass topbar: SVG displacement filter, backdrop-filter refraction, pointer glint, and press wave ripple.
+    // Backgroundless topbar: ticker, ticker icon, and release badge have no background, border, or shadow (even on hover/open).
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(origin + '/?intro=1&release=1');
     await page.waitForSelector('#hashcodReleaseBadge');
-    const lgCheck = await page.evaluate(() => {
-      const filter = document.getElementById('hpiLiquidGlassFilter');
-      const ticker = document.querySelector('.hpi-ticker');
-      const badge = document.getElementById('hashcodReleaseBadge');
-      const card = document.getElementById('hashcodReleaseCard');
-      const bf = el => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter || '';
+    const readTopbarChrome = () => page.evaluate(() => {
+      const inspect = sel => {
+        const cs = getComputedStyle(document.querySelector(sel));
+        return { bg: cs.backgroundColor, bgImg: cs.backgroundImage, border: cs.borderTopWidth, shadow: cs.boxShadow };
+      };
       return {
-        hasFilter: !!filter && !!filter.querySelector('feDisplacementMap'),
-        tickerBf: bf(ticker),
-        badgeBf: bf(badge),
-        cardBf: bf(card),
+        ticker: inspect('.hpi-ticker'),
+        icon: inspect('.hpi-ticker-icon'),
+        badge: inspect('#hashcodReleaseBadge'),
         greenColor: getComputedStyle(document.querySelector('.hpi-ticker-change')).color,
       };
     });
-    assert.equal(lgCheck.hasFilter, true, 'SVG Liquid Glass displacement filter is mounted');
-    assert(lgCheck.tickerBf.includes('blur('), 'Ticker uses Liquid Glass backdrop-filter');
-    assert(lgCheck.badgeBf.includes('blur('), 'Release badge uses Liquid Glass backdrop-filter');
-    assert(lgCheck.cardBf.includes('blur('), 'Release card uses Liquid Glass backdrop-filter');
-    assert.equal(lgCheck.greenColor, 'rgb(22, 163, 74)', 'Semantic green ticker delta is preserved');
-    const badgeBox = await page.locator('#hashcodReleaseBadge').boundingBox();
-    await page.mouse.move(badgeBox.x + badgeBox.width * 0.75, badgeBox.y + badgeBox.height * 0.4);
-    assert.notEqual(await page.locator('#hashcodReleaseBadge').evaluate(el => el.style.getPropertyValue('--lg-x')), '', 'Pointer glint tracks cursor across Liquid Glass');
-    await page.mouse.down();
-    assert.equal(await page.locator('#hashcodReleaseBadge').evaluate(el => el.classList.contains('is-rippling')), true, 'Pressing release badge triggers refractive release ripple');
-    await page.mouse.up();
+    const chromeDefault = await readTopbarChrome();
+    for (const key of ['ticker', 'icon', 'badge']) {
+      assert.deepEqual(chromeDefault[key], { bg: 'rgba(0, 0, 0, 0)', bgImg: 'none', border: '0px', shadow: 'none' }, `${key} has no background, border, or shadow`);
+    }
+    assert.equal(chromeDefault.greenColor, 'rgb(22, 163, 74)', 'Semantic green ticker delta is preserved');
+    await page.locator('#hashcodReleaseBadge').hover();
+    await page.locator('#hashcodReleaseBadge').click();
+    const chromeOpen = await readTopbarChrome();
+    assert.deepEqual(chromeOpen.badge, { bg: 'rgba(0, 0, 0, 0)', bgImg: 'none', border: '0px', shadow: 'none' }, 'Release badge stays backgroundless when hovered and open');
+    await page.locator('#hashcodReleaseBadge').click();
 
     const codes = ['do', 'us', 'jp', 'kr', 'ae', 'in', 'ma', 'co', 'ar', 'cl'];
     await page.clock.install();

@@ -1226,6 +1226,18 @@ if ($uri === '/' || $uri === '/index.php' || $uri === '/index.html' || $uri === 
     l8_require_html_page('index.php', true);
 }
 
+if ($uri === '/review-scientific-article' || $uri === '/review-scientific-article/') {
+    l8_html_headers();
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if ($method === 'GET') {
+        readfile(__DIR__ . '/review-scientific-article.html');
+    } elseif ($method !== 'HEAD') {
+        header('Allow: GET, HEAD, OPTIONS');
+        http_response_code(405);
+    }
+    exit;
+}
+
 // Páginas HTML enrutadas (nunca servir el .php crudo por allowlist)
 $routedPages = [
     '/admin-device-setup' => 'admin-device-setup.php',

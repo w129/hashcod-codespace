@@ -1,0 +1,257 @@
+/* Editorial TOPT Access Gate — Review Scientific Article
+   Centered verification bar over subtle low-opacity monochrome mountains & black-leaf trees. */
+
+.topt-page {
+    position: relative;
+    min-block-size: 100vh;
+    min-block-size: 100svh;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--paper, #f8f7f3);
+    color: var(--ink, #121212);
+}
+
+.topt-page__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.topt-page__bg img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    opacity: 0.27;
+    filter: contrast(1.06);
+}
+
+/* Soft center breathing veil so the centered TOPT gate stays razor-sharp on any screen ratio. */
+.topt-page__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse 62% 54% at 50% 48%,
+        rgba(248, 247, 243, 0.86) 0%,
+        rgba(248, 247, 243, 0.42) 55%,
+        rgba(248, 247, 243, 0) 100%
+    );
+}
+
+.topt-page__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.topt-page__brand:focus-visible {
+    outline: 2px solid var(--ink, #121212);
+    outline-offset: 4px;
+}
+
+.topt-page__main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 6svh, 4.5rem) 1.25rem clamp(3rem, 9svh, 6rem);
+}
+
+/* Reusable TOPT Gate Component (also rendered in Storybook CSF3 stories). */
+.topt-gate {
+    inline-size: min(100%, 34rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.topt-gate__title {
+    margin: 0;
+    font: 400 clamp(2.1rem, 4.6vw, 3.35rem) / 1.02 var(--serif, "Instrument Serif", Georgia, serif);
+    letter-spacing: -0.025em;
+    color: var(--ink, #121212);
+    text-wrap: balance;
+}
+
+.topt-gate__form {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block-start: clamp(1.6rem, 3.6svh, 2.35rem);
+}
+
+.topt-gate__slots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.42rem, 1.4vw, 0.72rem);
+    inline-size: 100%;
+}
+
+.topt-gate__slot {
+    appearance: none;
+    inline-size: clamp(2.35rem, 10.2vw, 3.55rem);
+    block-size: clamp(3rem, 12.2vw, 4.15rem);
+    padding: 0;
+    border: 1px solid rgba(18, 18, 18, 0.34);
+    border-radius: 2px;
+    background: rgba(248, 247, 243, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: var(--ink, #121212);
+    font-family: var(--sans, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    caret-color: var(--ink, #121212);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.topt-gate__slot:hover:not(:disabled) {
+    border-color: rgba(18, 18, 18, 0.68);
+}
+
+.topt-gate__slot:focus {
+    outline: none;
+    border-color: var(--ink, #121212);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 0 0 1px var(--ink, #121212), 0 8px 20px -12px rgba(18, 18, 18, 0.32);
+    transform: translateY(-1px);
+}
+
+.topt-gate__slot.is-filled {
+    border-color: rgba(18, 18, 18, 0.78);
+    background: rgba(255, 255, 255, 0.88);
+}
+
+.topt-gate.is-error .topt-gate__slot {
+    border-color: #991b1b;
+    box-shadow: 0 0 0 1px rgba(153, 27, 27, 0.25);
+}
+
+.topt-gate__slot:disabled {
+    opacity: 0.62;
+    cursor: not-allowed;
+}
+
+.topt-gate__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-inline-size: 11.5rem;
+    min-block-size: 3.3rem;
+    margin-block-start: clamp(1.5rem, 3.2svh, 2rem);
+    padding: 0.8rem 2.2rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink, #121212);
+    color: #fff;
+    font-family: var(--sans, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.14s ease, opacity 0.16s ease;
+}
+
+.topt-gate__submit:hover:not(:disabled) {
+    background: #33302c;
+}
+
+.topt-gate__submit:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.topt-gate__submit:focus-visible {
+    outline: 2px solid var(--ink, #121212);
+    outline-offset: 4px;
+}
+
+.topt-gate__submit:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.topt-gate__status {
+    min-block-size: 1.5rem;
+    margin: 1rem 0 0;
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: #52525b;
+}
+
+.topt-gate__status.is-error {
+    color: #991b1b;
+    font-weight: 500;
+}
+
+.topt-gate__status.is-success {
+    color: #166534;
+    font-weight: 500;
+}
+
+.topt-gate__form[hidden],
+.topt-gate__verified[hidden] {
+    display: none;
+}
+
+.topt-gate__verified {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+    margin-block-start: 1.4rem;
+}
+
+.topt-gate__verified p {
+    margin: 0;
+    max-inline-size: 34ch;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #3f3f46;
+}
+
+.topt-gate__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 24rem) {
+    .topt-gate__slots {
+        gap: 0.32rem;
+    }
+
+    .topt-gate__slot {
+        inline-size: 2.15rem;
+        block-size: 2.85rem;
+        font-size: 1.15rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topt-gate__slot,
+    .topt-gate__submit {
+        transition: none;
+    }
+
+    .topt-gate__slot:focus,
+    .topt-gate__submit:active:not(:disabled) {
+        transform: none;
+    }
+}

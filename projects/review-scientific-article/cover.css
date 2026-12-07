@@ -93,8 +93,12 @@ body {
 }
 
 .cover__content p {
-    max-inline-size: 42rem;
+    inline-size: fit-content;
+    max-inline-size: min(100%, 42rem);
     margin: 1.35rem auto 0;
+    padding: 0.35rem 0.95rem;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 14px rgba(255, 255, 255, 0.92);
     font-size: clamp(1rem, 1.55vw, 1.375rem);
     line-height: 1.5;
 }

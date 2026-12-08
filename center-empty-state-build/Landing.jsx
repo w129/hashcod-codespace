@@ -184,6 +184,54 @@ const RENTAL_COMPANIES = [
   { id: 'databricks', label: 'Databricks' },
 ];
 
+const RENTAL_PLANS = [
+  {
+    id: '5h',
+    duration: '5h',
+    tag: '5 HOURS',
+    label: 'Short Sprint',
+    price: '117',
+    currency: 'US$',
+    featured: false,
+    desc: 'Focused workspace rental for rapid validation, audit seals, and token custody.',
+    perks: [
+      'Full Hashcod Codespace access',
+      'SHA-512 Merkle & ML-DSA-87 seals',
+      'Isolated employee session',
+    ],
+  },
+  {
+    id: '15h',
+    duration: '15h',
+    tag: '15 HOURS',
+    label: 'Recommended',
+    price: '322',
+    currency: 'US$',
+    featured: true,
+    desc: 'Extended multi-session access for deep AI platform verification and release signing.',
+    perks: [
+      'Full Hashcod Codespace access',
+      'Priority post-quantum seal engine',
+      'Multi-artifact custody & export',
+    ],
+  },
+  {
+    id: '24h',
+    duration: '24h',
+    tag: '24 HOURS',
+    label: 'Full Day',
+    price: '467',
+    currency: 'US$',
+    featured: false,
+    desc: 'Continuous 24-hour sovereign workspace for end-to-end engineering and certification.',
+    perks: [
+      'Uninterrupted 24h platform access',
+      'Complete deterministic audit trail',
+      'Verified employee-only custody',
+    ],
+  },
+];
+
 // Segmented vertical bars for Card 1 ("Tokenization Coverage").
 const COVERAGE_BARS = [
   ...Array.from({ length: 7 }, (_, i) => ({ key: `d-${i}`, group: 'draft' })),
@@ -490,6 +538,61 @@ export default function Landing({ onDone }) {
                   Store, inspect, and audit all project artifacts in one sovereign workspace. Access verified builds anytime.
                 </p>
               </article>
+            </div>
+          </section>
+
+          {/* Platform Rental Pricing Section */}
+          <section id="hlp-pricing" className="hlp-pricing" aria-labelledby="hlp-pricing-title">
+            <div className="hlp-section-pill">
+              <HashcodMark className="hlp-pill-mark" />
+              <span>Platform Rental</span>
+            </div>
+
+            <h2 id="hlp-pricing-title" className="hlp-h2">
+              <span className="hlp-h2-dark">Flexible access</span>{' '}
+              <span className="hlp-h2-muted">for</span>
+              <br />
+              <span className="hlp-h2-muted">verified enterprise teams.</span>
+            </h2>
+
+            <div className="hlp-pricing-grid">
+              {RENTAL_PLANS.map((plan) => (
+                <article
+                  key={plan.id}
+                  className={`hlp-plan${plan.featured ? ' is-featured' : ''}`}
+                >
+                  <div className="hlp-plan-top">
+                    <span className="hlp-plan-tag">{plan.tag}</span>
+                    <span className="hlp-plan-badge">{plan.label}</span>
+                  </div>
+
+                  <div className="hlp-plan-price">
+                    <strong className="hlp-plan-amount">{plan.price}</strong>
+                    <span className="hlp-plan-currency">{plan.currency}</span>
+                    <span className="hlp-plan-period">/ {plan.duration}</span>
+                  </div>
+
+                  <p className="hlp-plan-desc">{plan.desc}</p>
+
+                  <ul className="hlp-plan-perks">
+                    {plan.perks.map((perk) => (
+                      <li key={perk}>
+                        <span className="hlp-plan-check" aria-hidden="true">✓</span>
+                        <span>{perk}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    type="button"
+                    className={`hlp-plan-cta${plan.featured ? ' is-featured' : ''}`}
+                    onClick={() => go('signup')}
+                  >
+                    <span aria-hidden="true">→</span>
+                    <span>Rent {plan.duration}</span>
+                  </button>
+                </article>
+              ))}
             </div>
           </section>
 

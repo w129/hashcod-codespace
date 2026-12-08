@@ -48,6 +48,21 @@ function HashcodMark({ className = 'hlp-brand-mark' }) {
   );
 }
 
+/** NIST-style connected geometric wordmark for DIKTATCART. */
+function DiktatcartWordmark({ className = 'hlp-eyebrow-wordmark' }) {
+  return (
+    <svg className={className} viewBox="0 0 1244 164" fill="currentColor" role="img" aria-label="DIKTATCART" xmlns="http://www.w3.org/2000/svg">
+      <path fillRule="evenodd" d="M0 2H64C108 2 134 32 134 82C134 132 108 162 64 162H0V2ZM34 34V130H62C87 130 100 112 100 82C100 52 87 34 62 34H34Z" />
+      <path d="M154 2H188V162H154V2Z" />
+      <path d="M210 2H244V68L302 2H434V34H385V162H351V34H318L272 85L330 162H288L244 102V162H210V2Z" />
+      <path fillRule="evenodd" d="M478 2H508L568 162H532L520 128H466L454 162H418L478 2ZM493 44L476 96H510L493 44Z" />
+      <path d="M562 2H816V34H704C684 34 674 46 674 64V100C674 118 684 130 704 130H816V162H698C660 162 640 138 640 100V64C640 49 644 40 650 34H622V162H588V34H562V2Z" />
+      <path fillRule="evenodd" d="M886 2H916L976 162H940L928 128H874L862 162H826L886 2ZM901 44L884 96H918L901 44Z" />
+      <path fillRule="evenodd" d="M992 2H1244V34H1192V162H1158V34H1114C1122 42 1126 53 1126 66C1126 89 1112 106 1090 112L1130 162H1090L1054 116H1026V162H992V2ZM1026 34V84H1072C1086 84 1094 76 1094 60C1094 44 1086 34 1072 34H1026Z" />
+    </svg>
+  );
+}
+
 /** Authentic / logo-style emblems for each cryptographic standard in the custody strip. */
 function StandardIcon({ kind }) {
   switch (kind) {
@@ -204,10 +219,10 @@ export default function Landing({ onDone }) {
             <div className="hlp-hero-copy">
               <div className="hlp-eyebrow">
                 <span>Secured by</span>
-                <span className="hlp-eyebrow-badge" aria-label="Hashcod Codespace">
-                  <HashcodMark className="hlp-eyebrow-mark" />
+                <span className="hlp-eyebrow-badge">
+                  <DiktatcartWordmark className="hlp-eyebrow-wordmark" />
                 </span>
-                <span>ML-DSA-87 · SHA-512</span>
+                <span>QSL-81328 | V1</span>
               </div>
 
               <h1 className="hlp-h1">

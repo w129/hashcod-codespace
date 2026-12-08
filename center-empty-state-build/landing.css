@@ -394,8 +394,13 @@ html.hlp-open body > :not(#hashcodLandingMount) { visibility: hidden !important;
 
 /* Standards / Architecture Strip */
 .hlp-standards {
-  padding: 20px 36px 52px;
+  padding: 20px 36px 40px;
   text-align: center;
+}
+
+.hlp-standards--companies {
+  padding-top: 8px;
+  padding-bottom: 52px;
 }
 
 .hlp-standards-caption {

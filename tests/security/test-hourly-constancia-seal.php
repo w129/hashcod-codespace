@@ -37,23 +37,23 @@ $validFrom = '2026-12-08T12:00:00Z';
 
 $codes = constanciaBuildCryptoCodes('HC-2026-000001', $digest, $merkle, $validFrom, $keypair);
 check(count($codes) === 3, 'constanciaBuildCryptoCodes returns exactly 3 mandatory codes');
-check($codes[0]['label'] === 'Dilithium-5 (ML-DSA-87)', 'code 1 is Dilithium-5 (ML-DSA-87)');
-check($codes[1]['label'] === 'HMAC-SHA-512', 'code 2 is HMAC-SHA-512');
-check($codes[2]['label'] === 'AES-256-GCM', 'code 3 is AES-256-GCM');
+check($codes[0]['label'] === 'AES-256-GCM' && $codes[0]['kind'] === 'text', 'code 1 is AES-256-GCM as text');
+check($codes[1]['label'] === 'HMAC-SHA-512' && $codes[1]['kind'] === 'qr', 'code 2 is HMAC-SHA-512 as QR');
+check($codes[2]['label'] === 'Dilithium-5 (ML-DSA-87)' && $codes[2]['kind'] === 'barcode', 'code 3 is Dilithium-5 as Code 128 barcode');
 
-check(str_contains($codes[0]['value'], 'ALG:ML-DSA-87'), 'Dilithium-5 value identifies ML-DSA-87');
-check(preg_match('/MAC:[0-9A-F]{128}/', $codes[1]['value']) === 1, 'HMAC-SHA-512 value has 128-hex MAC');
-check(str_contains($codes[2]['value'], 'ALG:AES-256-GCM') && str_contains($codes[2]['value'], 'IV:') && str_contains($codes[2]['value'], 'TAG:'), 'AES-256-GCM value has IV and TAG');
+check(str_contains($codes[0]['value'], 'ALG:AES-256-GCM') && str_contains($codes[0]['value'], 'IV:') && str_contains($codes[0]['value'], 'TAG:'), 'AES-256-GCM value has IV and TAG');
+check(preg_match('/MAC:[0-9A-F]{128}/', $codes[1]['value']) === 1, 'HMAC-SHA-512 QR value has 128-hex MAC');
+check(preg_match('/^D5-[0-9A-F]{32}$/', $codes[2]['value']) === 1, 'Dilithium-5 barcode is valid <=48 ASCII Code 128 string');
 
 // All 3 codes must pass constanciaValidateCodes() cleanly
 [$validated, $vErrors] = constanciaValidateCodes($codes);
 check($vErrors === [] && is_array($validated) && count($validated) === 3, 'all 3 mandatory crypto codes pass constanciaValidateCodes()');
 
-// Different constancia numbers produce distinct HMAC and Dilithium-5 values
-$codes2 = constanciaBuildCryptoCodes('HC-2026-000002', $digest, $merkle, $validFrom, $keypair);
-check($codes[0]['value'] !== $codes2[0]['value'], 'Dilithium-5 code differs per constancia number');
-check($codes[1]['value'] !== $codes2[1]['value'], 'HMAC-SHA-512 code differs per constancia number');
-check($codes[2]['value'] !== $codes2[2]['value'], 'AES-256-GCM ciphertext/IV differs per call');
+// Even for IDENTICAL inputs (same file/timestamp/number), every issuance produces 3 completely distinct codes
+$codes2 = constanciaBuildCryptoCodes('HC-2026-000001', $digest, $merkle, $validFrom, $keypair);
+check($codes[0]['value'] !== $codes2[0]['value'], 'AES-256-GCM text is always unique per issuance');
+check($codes[1]['value'] !== $codes2[1]['value'], 'HMAC-SHA-512 QR is always unique per issuance');
+check($codes[2]['value'] !== $codes2[2]['value'], 'Dilithium-5 barcode is always unique per issuance');
 
 // constanciaMergeMandatoryCodes deduplicates and caps at CONSTANCIA_CODES_MAX (6)
 $custom = [
@@ -65,7 +65,7 @@ $custom = [
 ];
 $merged = constanciaMergeMandatoryCodes($custom, $codes);
 check(count($merged) === CONSTANCIA_CODES_MAX, 'merged codes capped at CONSTANCIA_CODES_MAX (6)');
-check($merged[0]['label'] === 'Dilithium-5 (ML-DSA-87)' && $merged[1]['label'] === 'HMAC-SHA-512' && $merged[2]['label'] === 'AES-256-GCM', 'mandatory 3 codes come first in order');
+check($merged[0]['label'] === 'AES-256-GCM' && $merged[1]['label'] === 'HMAC-SHA-512' && $merged[2]['label'] === 'Dilithium-5 (ML-DSA-87)', 'mandatory 3 codes come first in order');
 check($merged[1]['value'] !== 'spoofed', 'caller cannot spoof mandatory HMAC-SHA-512 code');
 
 // ── 1b. Real physical PDF rendering & Page 3 verification (when reportlab/pypdf/PIL are available) ──

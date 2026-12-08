@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './landing.css';
+import RentalPricingSection from './RentalPricingSection';
 
 // Public visitor-only introduction (second screen after #hashcodPlatformIntro).
 // The authenticated platform is not changed.
@@ -557,59 +558,16 @@ export default function Landing({ onDone }) {
           </section>
 
           {/* Platform Rental Pricing Section */}
-          <section id="hlp-pricing" className="hlp-pricing" aria-labelledby="hlp-pricing-title">
-            <div className="hlp-section-pill">
-              <HashcodMark className="hlp-pill-mark" />
-              <span>Platform Rental</span>
-            </div>
-
-            <h2 id="hlp-pricing-title" className="hlp-h2">
-              <span className="hlp-h2-dark">Flexible access</span>{' '}
-              <span className="hlp-h2-muted">for</span>
-              <br />
-              <span className="hlp-h2-muted">verified enterprise teams.</span>
-            </h2>
-
-            <div className="hlp-pricing-grid">
-              {RENTAL_PLANS.map((plan) => (
-                <article
-                  key={plan.id}
-                  className={`hlp-plan${plan.featured ? ' is-featured' : ''}`}
-                >
-                  <div className="hlp-plan-top">
-                    <span className="hlp-plan-tag">{plan.tag}</span>
-                    <span className="hlp-plan-badge">{plan.label}</span>
-                  </div>
-
-                  <div className="hlp-plan-price">
-                    <strong className="hlp-plan-amount">{plan.price}</strong>
-                    <span className="hlp-plan-currency">{plan.currency}</span>
-                    <span className="hlp-plan-period">/ {plan.duration}</span>
-                  </div>
-
-                  <p className="hlp-plan-desc">{plan.desc}</p>
-
-                  <ul className="hlp-plan-perks">
-                    {plan.perks.map((perk) => (
-                      <li key={perk}>
-                        <span className="hlp-plan-check" aria-hidden="true">✓</span>
-                        <span>{perk}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <button
-                    type="button"
-                    className={`hlp-plan-cta${plan.featured ? ' is-featured' : ''}`}
-                    onClick={() => go('signup', plan.id)}
-                  >
-                    <span aria-hidden="true">→</span>
-                    <span>Rent {plan.duration}</span>
-                  </button>
-                </article>
-              ))}
-            </div>
-          </section>
+          <RentalPricingSection
+            plans={RENTAL_PLANS}
+            pill={
+              <div className="hlp-section-pill">
+                <HashcodMark className="hlp-pill-mark" />
+                <span>Platform Rental</span>
+              </div>
+            }
+            onSelectPlan={(planId) => go('signup', planId)}
+          />
 
           {/* Subtle Editorial Footer */}
           <footer className="hlp-footer">

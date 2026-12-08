@@ -117,6 +117,10 @@ if ($action === 'submit') {
         // Índice automático de la tokenización en el Mercado (hashcod-market-tokenization.php): nace en 100 con la solicitud.
         try { tokIndexRecord($result['request']['id'], ['status' => (string)($result['request']['status'] ?? 'pending'), 'at' => $result['request']['createdAt'] ?? null, 'uid' => $session['uid']]); }
         catch (Throwable $error) { error_log('[market-tokenization] index unavailable: ' . get_class($error)); }
+        $rental = hashcodAuthRentalActive($session);
+        $result['canIssue'] = $rental !== null;
+        $result['rental'] = $rental;
+        hcsJson($result, $response['status'] >= 200 && $response['status'] < 300 ? $response['status'] : 200);
     }
     hcsForwardResponse($response);
 }

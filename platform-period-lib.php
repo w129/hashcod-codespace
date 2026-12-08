@@ -61,7 +61,8 @@ function platformToolsActive(): bool { return platformProActive() || platformTri
 function platformPaidGuard(): void {
     policyConsentGuard();
     require_once __DIR__ . '/raas-debt-lib.php'; raasDebtNotBlocked();   // cuenta bloqueada por deuda RaaS: nada responde (docs/RAAS_DEBT.md)
-    if (platformPeriodActive() && platformProActive()) return;
+    require_once __DIR__ . '/platform-auth-lib.php';
+    if (platformPeriodActive() && (platformProActive() || hashcodAuthRentalActive() !== null)) return;
     http_response_code(403);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');

@@ -4,7 +4,9 @@ import { motion, useReducedMotion } from 'motion/react';
 import LoadingState from './LoadingState';
 import { sha512Text } from './seal-hash';
 import { offerSealPrefill } from './seal-prefill';
+import RentalSealModal from './RentalSealModal';
 import './tokenization.css';
+import './seal-tool.css';
 
 export function TokenizationIcon() {
   return <svg className="htk-tool-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M 12 1.1894531 L 11.341797 1.5976562 L 9.3476562 2.8339844 L 6.2324219 3.0625 L 5.0546875 5.953125 L 2.6679688 7.96875 L 3.4140625 11 L 2.6679688 14.03125 L 3.5 14.732422 L 0 18.232422 L 0 19.714844 L 3.2539062 20.746094 L 4.2851562 24 L 5.7675781 24 L 10.121094 19.646484 L 12 20.810547 L 13.878906 19.646484 L 18.232422 24 L 19.714844 24 L 20.746094 20.746094 L 24 19.714844 L 24 18.232422 L 20.5 14.732422 L 21.332031 14.03125 L 20.585938 11 L 21.332031 7.96875 L 18.945312 5.953125 L 17.767578 3.0625 L 14.652344 2.8339844 L 12 1.1894531 z M 12 4.1308594 L 13.857422 5.2832031 L 16.037109 5.4414062 L 16.863281 7.4667969 L 18.533203 8.8769531 L 18.009766 11 L 18.533203 13.123047 L 16.863281 14.533203 L 16.037109 16.558594 L 13.857422 16.716797 L 12 17.869141 L 10.142578 16.716797 L 7.9628906 16.558594 L 7.1367188 14.533203 L 5.4667969 13.123047 L 5.9902344 11 L 5.4667969 8.8769531 L 7.1367188 7.4667969 L 7.9628906 5.4414062 L 10.142578 5.2832031 L 12 4.1308594 z M 12 7 C 10.770834 7 9.6913304 7.5059445 9.0039062 8.2792969 C 8.3164822 9.0526493 8 10.034722 8 11 C 8 11.965278 8.3164822 12.947351 9.0039062 13.720703 C 9.6913304 14.494056 10.770834 15 12 15 C 13.229166 15 14.30867 14.494056 14.996094 13.720703 C 15.683518 12.947351 16 11.965278 16 11 C 16 10.034722 15.683518 9.0526493 14.996094 8.2792969 C 14.30867 7.5059445 13.229166 7 12 7 z M 12 9.5 C 12.604166 9.5 12.899664 9.6815555 13.128906 9.9394531 C 13.358148 10.197351 13.5 10.590278 13.5 11 C 13.5 11.409722 13.358148 11.802649 13.128906 12.060547 C 12.899664 12.318444 12.604166 12.5 12 12.5 C 11.395834 12.5 11.100336 12.318444 10.871094 12.060547 C 10.641852 11.802649 10.5 11.409722 10.5 11 C 10.5 10.590278 10.641852 10.197351 10.871094 9.9394531 C 11.100336 9.6815555 11.395834 9.5 12 9.5 z M 5.2480469 16.519531 L 6.2324219 18.9375 L 7.2226562 19.009766 L 5.7832031 20.449219 L 5.2460938 18.753906 L 3.5507812 18.216797 L 5.2480469 16.519531 z M 18.751953 16.519531 L 20.449219 18.216797 L 18.753906 18.753906 L 18.216797 20.449219 L 16.777344 19.009766 L 17.767578 18.9375 L 18.751953 16.519531 z" /></svg>;
@@ -37,6 +39,8 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
   const [rows, setRows] = useState([]), [offset, setOffset] = useState(0), [more, setMore] = useState(false), [search, setSearch] = useState('');
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [submitted, setSubmitted] = useState(new Set());
+  const [emitModal, setEmitModal] = useState(null);
+  const [issuedCert, setIssuedCert] = useState(null);
   const [ai, setAi] = useState(NO_AI);
   const [revokeId,setRevokeId]=useState(''),[revokeReason,setRevokeReason]=useState('');
   const dialog = useRef(null), lastOpen = useRef(0), pending = useRef(false), controller = useRef(null), alive = useRef(true), expiry = useRef(null);
@@ -118,7 +122,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}
       onKeyDown={event => {
         if (admin) return;
-        if (event.key === 'Escape') { event.preventDefault(); if (!busy) onClose(); }
+        if (event.key === 'Escape') { event.preventDefault(); if (emitModal) setEmitModal(null); else if (!busy) onClose(); }
         if (event.key !== 'Tab') return;
         const nodes = Array.from(dialog.current.querySelectorAll('button,input,select')).filter(n => !n.disabled);
         if (event.shiftKey && document.activeElement === nodes[0]) { event.preventDefault(); nodes.at(-1)?.focus(); }
@@ -128,7 +132,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
         <h2 id="htk-title">{view === 'requests' || view === 'opening' || view === 'closed' ? 'Solicitudes de tokenización' : view === 'auth' ? 'Área privada de solicitudes' : view === 'contact' ? 'Enviar solicitud' : 'Solicitar tokenización'}</h2></div></div>
         {!admin && <button className="htk-icon-button" type="button" aria-label="Cerrar tokenización" disabled={busy} onClick={onClose}>×</button>}</header>
       {error && <p className="htk-error" role="alert">{error}</p>}
-      {notice && ['files', 'requests'].includes(view) && <p className="htk-notice" role="status">{notice}</p>}
+      {notice && ['files', 'requests'].includes(view) && <p className="htk-notice" role="status">{notice}{issuedCert && <> · <a href={`/api/constancia/mine/file/${issuedCert.number}.pdf`} download>Descargar PDF ({issuedCert.number})</a></>}</p>}
       {view === 'files' && <><div className="htk-card-bar"><span>Archivos disponibles</span><button type="button" className="htk-button" disabled={loading} onClick={onRefresh}>Actualizar</button></div>
         <div className="htk-scroll"><table className="htk-files-table"><thead><tr><th>Archivo</th><th>Estado</th><th><span className="htk-sr-only">Enviar</span></th></tr></thead>
           <tbody>{files.map(file => <tr key={file.id} data-htk-file-id={file.id} className={submitted.has(file.id) ? 'htk-sent-row' : ''}>
@@ -144,10 +148,18 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
         if (!dniFile || dniFile.size > 12000) throw new Error('Selecciona tu archivo xu.dni.');
         let privateKey;
         try { privateKey = JSON.parse(await dniFile.text()); } catch { throw new Error('Ese archivo no es un xu.dni válido.'); }
+        const sentName = selected.name;
+        const sentAi = ai.aiUse || 'none';
         const data = await request({ action: 'submit', id: selected.id, privateKey, code, aiProvenance: provenancePayload(ai) });
         if (!alive.current) return;
-        setSubmitted(current => new Set([...current, selected.id])); setCode(''); setDniFile(null); setAi(NO_AI);
-        setNotice(`Solicitud guardada: ${selected.name}. Pendiente de revisión (${data.request.id.slice(0, 8)}).`); setView('files');
+        setSubmitted(current => new Set([...current, selected.id])); setCode(''); setDniFile(null); setAi(NO_AI); setIssuedCert(null);
+        setNotice(data.canIssue
+          ? `Solicitud guardada: ${sentName}. Completa tus datos en la ventana para emitir tu certificado.`
+          : `Solicitud guardada: ${sentName}. Pendiente de revisión (${data.request.id.slice(0, 8)}).`);
+        setView('files');
+        if (data.canIssue) {
+          setEmitModal({ rental: data.rental || null, assetName: sentName.replace(/\.[^.]+$/, ''), aiUse: sentAi });
+        }
         window.dispatchEvent(new CustomEvent('hashcod:requests-changed'));
       }); }}>
         <div className="htk-form-body"><p className="htk-selected"><span className="htk-file-mark">↗</span><span>{selected.name}<small>{bytes(selected.size)}</small></span></p>
@@ -193,5 +205,23 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
 </span></footer></>}
     </motion.section>;
   if (admin) return shell;
-  return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget && !busy) onClose(); }}>{shell}</div>, document.body);
+  return createPortal(
+    <div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget && !busy && !emitModal) onClose(); }}>
+      {shell}
+      {emitModal && (
+        <RentalSealModal
+          rental={emitModal.rental}
+          initialAssetName={emitModal.assetName}
+          initialAiUse={emitModal.aiUse}
+          onClose={() => setEmitModal(null)}
+          onIssued={res => {
+            setEmitModal(null);
+            setIssuedCert(res);
+            setNotice(`Constancia ${res.number} emitida (hoja 3: Dilithium-5, HMAC-SHA-512 y AES-256-GCM).`);
+          }}
+        />
+      )}
+    </div>,
+    document.body,
+  );
 }

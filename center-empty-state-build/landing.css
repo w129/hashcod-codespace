@@ -287,17 +287,17 @@ html.hlp-open body > :not(#hashcodLandingMount) { visibility: hidden !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
   height: 20px;
+  padding: 0 7px;
   border-radius: 3px;
   background: #ffffff;
   color: #09090b;
 }
 
-.hlp-eyebrow-mark {
+.hlp-eyebrow-wordmark {
   display: block;
-  width: 13px;
-  height: 13px;
+  height: 9px;
+  width: auto;
 }
 
 .hlp-h1 {

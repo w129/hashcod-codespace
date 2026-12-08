@@ -287,17 +287,17 @@ html.hlp-open body > :not(#hashcodLandingMount) { visibility: hidden !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 20px;
   height: 20px;
-  padding: 0 7px;
   border-radius: 3px;
   background: #ffffff;
   color: #09090b;
 }
 
-.hlp-nist-logo {
+.hlp-eyebrow-mark {
   display: block;
-  height: 9.5px;
-  width: auto;
+  width: 13px;
+  height: 13px;
 }
 
 .hlp-h1 {

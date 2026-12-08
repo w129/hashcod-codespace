@@ -208,8 +208,8 @@ export default function Landing({ onDone }) {
             <div className="hlp-hero-copy">
               <div className="hlp-eyebrow">
                 <span>Secured by</span>
-                <span className="hlp-eyebrow-badge">
-                  <NistLogo className="hlp-nist-logo" />
+                <span className="hlp-eyebrow-badge" aria-label="Hashcod Codespace">
+                  <HashcodMark className="hlp-eyebrow-mark" />
                 </span>
                 <span>ML-DSA-87 · SHA-512</span>
               </div>

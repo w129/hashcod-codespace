@@ -269,3 +269,11 @@ El cursor visual de IA se carga desde la entrada PHP canónica junto al puente
 WebMCP, también en el runtime loopback de escritorio. No depende de APIs nativas
 ni servicios externos. La prueba de navegador cubre `127.0.0.1`; la publicación
 del instalador Windows sigue dependiendo del workflow de desktop de `main`.
+
+### Parity note: Per-plan 5-minute rotating rental codes (`5h`, `15h`, `24h`)
+
+- Same canonical source in both hosted and local desktop (`127.0.0.1`) editions: `rental-codes-lib.php` uses pure PHP `hash_hmac('sha3-256', ...)` with zero Python/`pqcrypto` or shared-disk dependencies, falling back automatically from optional `HASHCOD_RENTAL_CODE_SECRET` to a domain-separated derivation of `secretsVaultMasterKey()` (`L8_VAULT_MASTER_KEY` on Railway, persisted `data_storage/security/.vault_master` on Windows Desktop).
+- `GET /api/admin/rental-codes` is whitelisted in `$periodBootstrapRoute` and guarded by `adminRequire()`, working identically with hosted admin tickets/passkeys and the desktop loopback bridge (`HASHCOD_DESKTOP=1` + `X-Hashcod-Desktop-Token`).
+- The signup WhatsApp callout (`"To rent, call"` + `WhatsAppMark` linking to `https://wa.me/18294721257?text=...`) uses standard `target="_blank" rel="noopener noreferrer"`, which Electron opens externally via `shell.openExternal`.
+- Verified with `php tests/security/test-rental-codes.php` and Playwright E2E `tests/e2e/test_rental_plan_signup_browser.js` against `127.0.0.1`; native Windows installer execution remains covered by `.github/workflows/desktop-release.yml`.
+

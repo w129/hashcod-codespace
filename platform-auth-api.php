@@ -12,6 +12,7 @@ require_once __DIR__ . '/policy-consent-lib.php';
 require_once __DIR__ . '/platform-session-alert-lib.php';
 require_once __DIR__ . '/cloudflare-turnstile.php';
 require_once __DIR__ . '/pq-accounts-lib.php';
+require_once __DIR__ . '/rental-codes-lib.php';
 require_once __DIR__ . '/admin-device.php';
 
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
@@ -179,20 +180,28 @@ if ($action === 'pq-invite') {
 }
 
 if ($action === 'pq-signup') {
-    // Open sign-up: one tap creates the account. No invitation, no e-mail, no password — the server mints a fresh, random hybrid key
-    // pair (ML-DSA-87 / Dilithium-5 + Ed448) that no other account has, and hands its secret half back once as the person's xu.dni.
-    // The account starts on the free trial; Pro is assigned by the administrator. Guarded by Cloudflare Turnstile when configured,
-    // and by two limits per visitor (burst and daily) so accounts cannot be created in bulk.
+    // Rental-code gated sign-up: requires a valid hourly plan (5h, 15h, 24h) and its active 5-minute rotating code
+    // before minting the account's hybrid key pair (ML-DSA-87 / Dilithium-5 + Ed448). Guarded by Cloudflare Turnstile
+    // when configured, a code-attempt rate limit, and burst/daily account-creation limits.
     policyConsentGuard();
-    hashcodAuthLimit('auth-pq-signup', 4, 600);
-    hashcodAuthLimit('auth-pq-signup-day', 12, 86400);
+    hashcodAuthLimit('auth-pq-signup-code', 12, 600);
     if (cfTurnstileIsEnabled()) {
         $cfToken = (string)($body['turnstileToken'] ?? $body['cf_turnstile_response'] ?? '');
         if ($cfToken === '') hcsJson(['ok' => false, 'error' => 'Completa la verificación de Cloudflare antes de continuar.'], 403);
         $cfResult = cfTurnstileVerify($cfToken);
         if (empty($cfResult['ok'])) hcsJson(['ok' => false, 'error' => 'No se pudo confirmar la verificación de Cloudflare. Vuelve a marcar la casilla e intenta de nuevo.', 'turnstileFailed' => true], 403);
     }
-    $created = pqAccountsCreate();
+    $rentalPlan = is_string($body['rentalPlan'] ?? null) ? $body['rentalPlan'] : '';
+    if (!rentalPlanValid($rentalPlan)) {
+        hcsJson(['ok' => false, 'error' => 'Selecciona un plan de alquiler válido (5h, 15h o 24h).'], 400);
+    }
+    $rentalCode = is_string($body['rentalCode'] ?? null) ? $body['rentalCode'] : '';
+    if (!rentalCodeVerify($rentalPlan, $rentalCode)) {
+        hcsJson(['ok' => false, 'error' => 'Código inválido o expirado para este plan. Solicita el código vigente.'], 403);
+    }
+    hashcodAuthLimit('auth-pq-signup', 4, 600);
+    hashcodAuthLimit('auth-pq-signup-day', 12, 86400);
+    $created = pqAccountsCreate($rentalPlan);
     if (!$created['ok']) hcsJson(['ok' => false, 'error' => $created['error']], 503);
     // The DNI (not a real e-mail) is what the rest of the app shows as "the account": it goes in the
     // same cookie slot hashcodAuthStart has always used for the e-mail.
@@ -200,7 +209,7 @@ if ($action === 'pq-signup') {
     hashcodAuthRecordLogin($created['uid'], 'e');
     sessionAlertNote($created['uid']);
     // Only the secret half is handed over (the file the person keeps as xu.dni); the public half stays with the account on the server.
-    hcsJson(['ok' => true, 'signedIn' => true, 'dni' => $created['dni'], 'privateFile' => $created['private_file']]);
+    hcsJson(['ok' => true, 'signedIn' => true, 'dni' => $created['dni'], 'privateFile' => $created['private_file'], 'rental' => $created['rental']]);
 }
 
 if ($action === 'pq-login') {

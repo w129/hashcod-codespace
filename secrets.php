@@ -324,5 +324,6 @@ function secretsKnownNames() {
         'L8_REQUIRE_AUTH_MUTATIONS',
         'OPENCLAW_WEBHOOK_SECRET',
         'WS_SECRET',
+        'HASHCOD_RENTAL_CODE_SECRET',
     ];
 }

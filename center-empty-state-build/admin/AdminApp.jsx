@@ -7,6 +7,7 @@ import HashcodLogo from '../HashcodLogo';
 import AccountsView from './AccountsView';
 import SessionsView from './SessionsView';
 import InvitationsView from './InvitationsView';
+import RentalCodesView, { RentalCodesWidget } from './RentalCodesView';
 import SubscriptionsView from './SubscriptionsView';
 import RaasSpendView from './RaasSpendView';
 import RaasPricesView from './RaasPricesView';
@@ -44,7 +45,7 @@ const GROUP_ICON = { usuarios: ICON.users, negocio: ICON.bag, infraestructura: '
 const MENU = [
   { id: 'panel', label: 'Panel', current: true },
   { id: 'secciones', group: 'SECCIONES' },
-  { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }, { label: 'Invitaciones', view: 'invitaciones' }] },
+  { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }, { label: 'Invitaciones', view: 'invitaciones' }, { label: 'Códigos de alquiler', view: 'codigos-alquiler' }] },
   { id: 'negocio', label: 'Negocio', children: [{ label: 'Buscar solicitudes', view: 'buscar' }, { label: 'Suscripciones', view: 'suscripciones' }, { label: 'Gasto RaaS', view: 'gasto-raas' }, { label: 'Precios RaaS', view: 'precios-raas' }, { label: 'Solicitudes de IA', view: 'solicitudes-ia' }, { label: 'Revisar solicitudes', view: 'revisar-solicitudes' }, { label: 'Solicitudes de tokenización', view: 'solicitudes-tokenizacion' }, { label: 'Constancias (PSOT)', view: 'constancias' }, { label: 'Listado DGII (cédulas)', view: 'listado-dgii' }, { label: 'Entregas firmadas (D5)', view: 'entregas-firmadas' }] },
   { id: 'infraestructura', label: 'Infraestructura', children: [{ label: 'Servidores', view: 'servidores' }, { label: 'Denuncias', view: 'denuncias' }] },
   { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entrada de la Fábrica HIN', view: 'fabrica-hin' }, { label: 'Entradas de administrador', view: 'entradas-admin' }, { label: 'Registro de actividad', view: 'entradas-admin' }] },  // below everything: build and launch the users' platforms, one Dokploy project per DNI account (DokployView.jsx)
@@ -228,6 +229,7 @@ function Dashboard({ stats }) {
   const w = change(stats.new.d7, stats.new.prev7), m = change(stats.new.d30, stats.new.prev30);
   return <div className="hadm-grid">
     {stats.truncated && <p className="hadm-warning" role="status">Se muestran solo las primeras 20.000 cuentas: las cifras pueden quedar por debajo del total real.</p>}
+    <RentalCodesWidget />
     <div className="hadm-col hadm-col--a">
       <div className="hadm-two">
         <StatCard id="total" title="Usuarios registrados" value={nf.format(stats.total)} note={`+${nf.format(stats.new.d7)} esta semana`} trend={w.dir} data={last30.map(d => d.total)} />
@@ -241,7 +243,7 @@ function Dashboard({ stats }) {
   </div>;
 }
 
-const VIEWS = ['dokploy', 'opencriptg', 'opencriptg-psot', 'mercado', 'mrn', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'gasto-raas', 'precios-raas', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'listado-dgii', 'entregas-firmadas', 'servidores', 'denuncias', 'fabrica-hin'];
+const VIEWS = ['dokploy', 'opencriptg', 'opencriptg-psot', 'mercado', 'mrn', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'codigos-alquiler', 'suscripciones', 'gasto-raas', 'precios-raas', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'listado-dgii', 'entregas-firmadas', 'servidores', 'denuncias', 'fabrica-hin'];
 const viewFromHash = () => { const v = window.location.hash.slice(1); return VIEWS.includes(v) ? v : 'panel'; };
 
 export default function AdminApp() {
@@ -259,6 +261,7 @@ export default function AdminApp() {
         : view === 'cuentas' ? <AccountsView />
         : view === 'sesiones' ? <SessionsView />
         : view === 'invitaciones' ? <InvitationsView />
+        : view === 'codigos-alquiler' ? <RentalCodesView />
         : view === 'suscripciones' ? <SubscriptionsView />
         : view === 'gasto-raas' ? <RaasSpendView />
         : view === 'precios-raas' ? <RaasPricesView />
@@ -277,7 +280,7 @@ export default function AdminApp() {
         : view === 'mercado' ? <MarketView />
         : view === 'mrn' ? <MrnView />
         : state.data ? <Dashboard stats={state.data} />
-        : <div className="hadm-grid"><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>
+        : <div className="hadm-grid"><RentalCodesWidget /><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>
             {state.status === 'error' ? <><p className="hadm-error-text" role="alert">{state.error}</p><button type="button" className="hadm-leave" onClick={load}>Reintentar</button></> : <p className="hadm-note">Leyendo las cuentas registradas.</p>}
           </Card></div>}
       {state.status === 'error' && state.data && <p className="hadm-warning" role="alert">No se pudo actualizar: {state.error}</p>}

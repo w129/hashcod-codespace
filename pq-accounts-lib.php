@@ -468,7 +468,14 @@ function pqAccountsConsumeInvitation($invitationJson): array {
  * address to send a confirmation to). Returns the two downloadable key-file envelopes plus the DNI, or
  * ['ok'=>false,'error'=>...].
  */
-function pqAccountsCreate(): array {
+function pqAccountsCreate(?string $rentalPlan = null): array {
+    require_once __DIR__ . '/rental-codes-lib.php';
+    $rental = null;
+    if ($rentalPlan !== null && isset(RENTAL_PLANS[$rentalPlan])) {
+        $now = time();
+        $hours = (int)RENTAL_PLANS[$rentalPlan]['hours'];
+        $rental = ['plan' => $rentalPlan, 'hours' => $hours, 'startedAt' => $now, 'expiresAt' => $now + $hours * 3600];
+    }
     $dni = null; $mldsaKp = null; $ed448Kp = null; $mldsaPub = null; $ed448Pub = null;
     for ($attempt = 0; $attempt < 5 && $dni === null; $attempt++) {
         $mldsaKp = pqAccountsKeygen();
@@ -486,10 +493,14 @@ function pqAccountsCreate(): array {
 
     $password = bin2hex(random_bytes(32));
     $email = pqAccountsSyntheticEmail($dni);
-    $created = hashcodAuthAdmin('POST', '/users', [
+    $userPayload = [
         'email' => $email, 'password' => $password, 'email_confirm' => true,
         'user_metadata' => ['hashcod_dni' => pqAccountsFormatDni($dni)],
-    ]);
+    ];
+    if ($rental !== null) {
+        $userPayload['app_metadata'] = ['hashcod_rental' => $rental];
+    }
+    $created = hashcodAuthAdmin('POST', '/users', $userPayload);
     if ($created['status'] < 200 || $created['status'] >= 300) {
         return ['ok' => false, 'error' => 'No se pudo crear la cuenta. Intenta de nuevo.'];
     }
@@ -501,6 +512,9 @@ function pqAccountsCreate(): array {
         'mldsa_public_key_b64' => $mldsaKp['public_key_b64'], 'ed448_public_key_b64' => $ed448Kp['public_key_b64'],
         'encrypted_password' => secretsEncrypt($password), 'created_at' => time(),
     ];
+    if ($rental !== null) {
+        $record['rental'] = $rental;
+    }
     if (!pqAccountsAtomicWrite(pqAccountsAccountPath($dni), (string)json_encode($record, JSON_UNESCAPED_SLASHES))) {
         return ['ok' => false, 'error' => 'No se pudo guardar tu cuenta. Intenta de nuevo.'];
     }
@@ -513,7 +527,7 @@ function pqAccountsCreate(): array {
     // The Admin API above creates the user but doesn't hand back a session; ask for one explicitly.
     $login = hashcodAuthRequest('POST', '/token?grant_type=password', ['email' => $email, 'password' => $password]);
     $sessionUser = is_array($login['data']['user'] ?? null) ? $login['data']['user'] : ['id' => $uid, 'email' => $email];
-    return ['ok' => true, 'uid' => $uid, 'dni' => pqAccountsFormatDni($dni), 'user' => $sessionUser, 'public_file' => $publicFile, 'private_file' => $privateFile];
+    return ['ok' => true, 'uid' => $uid, 'dni' => pqAccountsFormatDni($dni), 'user' => $sessionUser, 'public_file' => $publicFile, 'private_file' => $privateFile, 'rental' => $rental];
 }
 
 /**

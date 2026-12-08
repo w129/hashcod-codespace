@@ -170,3 +170,19 @@ body.hau-open { overflow: hidden !important; }
 .hau-keydrop-zone:has(.hau-keydrop-icon) .hau-keydrop-icon { flex: none; }
 @media (max-width: 560px) { .hau-create-button { width: 116px; height: 116px; border-radius: 24px; } .hau-create-icon { width: 98px; height: 98px; } }
 @media (prefers-reduced-motion: reduce) { .hau-create-button { transition: none; } .hau-create-button:hover:not(:disabled) { transform: none; } }
+
+/* Rental plan selection + 5-minute rotating code gate on Create Account */
+.hau-rental-gate { width: 100%; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.hau-rental-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.hau-rental-plan { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; padding: 6px 4px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #334155; font-size: 13px; font-weight: 600; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.hau-rental-plan small { font-size: 11px; font-weight: 500; color: #64748b; }
+.hau-rental-plan:hover:not(:disabled) { border-color: #141413; background: #f8fafc; }
+.hau-rental-plan[aria-pressed="true"] { background: #141413; border-color: #141413; color: #fff; }
+.hau-rental-plan[aria-pressed="true"] small { color: #cbd5e1; }
+.hau-rental-code-input { font-family: 'IBM Plex Mono', ui-monospace, monospace !important; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-align: center; }
+.hau-rent-call { margin: 2px 0 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; font-size: 13px; font-weight: 500; color: #334155; }
+.hau-rent-wa { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 4px; border-radius: 8px; border: 1px solid #d9d6cc; background: #fff; text-decoration: none; vertical-align: middle; }
+.hau-rent-wa:hover { background: #f1efe8; border-color: #40c351; }
+.hau-rent-wa:focus-visible { outline: 2px solid #40c351; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .hau-rental-plan { transition: none; } }
+

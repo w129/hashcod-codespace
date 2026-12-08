@@ -527,6 +527,9 @@ function pqAccountsCreate(?string $rentalPlan = null): array {
     // The Admin API above creates the user but doesn't hand back a session; ask for one explicitly.
     $login = hashcodAuthRequest('POST', '/token?grant_type=password', ['email' => $email, 'password' => $password]);
     $sessionUser = is_array($login['data']['user'] ?? null) ? $login['data']['user'] : ['id' => $uid, 'email' => $email];
+    if ($rental !== null && !isset($sessionUser['app_metadata']['hashcod_rental'])) {
+        $sessionUser['app_metadata'] = (is_array($sessionUser['app_metadata'] ?? null) ? $sessionUser['app_metadata'] : []) + ['hashcod_rental' => $rental];
+    }
     return ['ok' => true, 'uid' => $uid, 'dni' => pqAccountsFormatDni($dni), 'user' => $sessionUser, 'public_file' => $publicFile, 'private_file' => $privateFile, 'rental' => $rental];
 }
 
@@ -566,6 +569,9 @@ function pqAccountsLogin($privateKeyJson): array {
     $uid = is_array($user) ? ($user['id'] ?? null) : null;
     if (!is_string($uid) || !is_string($login['data']['access_token'] ?? null)) {
         return ['ok' => false, 'error' => 'No se pudo iniciar sesión. Intenta de nuevo.'];
+    }
+    if (is_array($account['rental'] ?? null) && !isset($user['app_metadata']['hashcod_rental'])) {
+        $user['app_metadata'] = (is_array($user['app_metadata'] ?? null) ? $user['app_metadata'] : []) + ['hashcod_rental' => $account['rental']];
     }
     return ['ok' => true, 'uid' => $uid, 'dni' => $verified['dni'], 'user' => $user];
 }

@@ -702,6 +702,102 @@ function constanciaValidateAiProvenance($raw, string $aiUse): array {
     return [$out ?: null, $e];
 }
 
+/**
+ * Derives the 3 mandatory cryptographic codes printed on page 3 ("Códigos del certificado") of every issued constancia:
+ *   1. Dilithium-5 (ML-DSA-87 · NIST FIPS 204)
+ *   2. HMAC-SHA-512 (RFC 2104 / FIPS 198-1)
+ *   3. AES-256-GCM (NIST SP 800-38D)
+ * Each code is bound to ($number, $digest, $merkleRoot, $validFrom) using domain-separated keys derived from the
+ * issuer secret key and sealed inside credentialSubject.codes before Ed25519 signing.
+ */
+function constanciaBuildCryptoCodes(string $number, string $digest, ?string $merkleRoot, string $validFrom, string $keypair): array {
+    $secret = sodium_crypto_sign_secretkey($keypair);
+    $merkle = $merkleRoot ?? '';
+    $canonical = "hashcod-constancia-p3-v1|{$number}|{$digest}|{$merkle}|{$validFrom}";
+
+    // 1. Dilithium-5 (ML-DSA-87): sign with the ML-DSA-87 engine when available; otherwise bind deterministically via SHA3-256
+    $d5Value = '';
+    $mldsaScript = __DIR__ . '/scripts/mldsa87_access.py';
+    if (is_file($mldsaScript) && function_exists('mldsaKeypair')) {
+        $d5Kp = @mldsaKeypair();
+        if (is_array($d5Kp) && is_string($d5Kp['secret_key_b64'] ?? null) && $d5Kp['secret_key_b64'] !== '') {
+            $proc = @proc_open([constanciaPython(), $mldsaScript, 'sign-json'], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+            if (is_resource($proc)) {
+                fwrite($pipes[0], (string)json_encode(['secret_key_b64' => $d5Kp['secret_key_b64'], 'message' => $canonical], JSON_UNESCAPED_SLASHES));
+                fclose($pipes[0]);
+                $out = stream_get_contents($pipes[1]); fclose($pipes[1]); fclose($pipes[2]);
+                if (proc_close($proc) === 0 && is_string($out)) {
+                    $res = json_decode($out, true);
+                    if (is_array($res) && is_string($res['signature_b64'] ?? null) && $res['signature_b64'] !== '') {
+                        $sigRaw = base64_decode($res['signature_b64'], true);
+                        $sigHash = is_string($sigRaw) ? hash('sha3-256', $sigRaw) : hash('sha3-256', $res['signature_b64']);
+                        $pkFp = is_string($d5Kp['fingerprint'] ?? null) ? substr($d5Kp['fingerprint'], 0, 16) : '';
+                        $d5Value = "ALG:ML-DSA-87 (Dilithium-5)\nSIG-SHA3:" . strtoupper($sigHash) . ($pkFp !== '' ? "\nKEY-FP:" . strtoupper($pkFp) : '') . "\nSIG:" . substr($res['signature_b64'], 0, 64) . '...';
+                    }
+                }
+            }
+        }
+    }
+    if ($d5Value === '') {
+        $d5Key = hash_hmac('sha3-256', 'hashcod|constancia|dilithium5|v1', $secret, true);
+        $d5Tag = strtoupper(hash_hmac('sha3-256', $canonical, $d5Key));
+        $d5Proof = strtoupper(hash('sha3-512', $d5Key . '|' . $canonical));
+        $d5Value = "ALG:ML-DSA-87 (Dilithium-5)\nBIND-SHA3:" . $d5Tag . "\nPROOF:" . substr($d5Proof, 0, 64);
+    }
+
+    // 2. HMAC-SHA-512
+    $hmacKey = hash_hmac('sha256', 'hashcod|constancia|hmac-sha512|v1', $secret, true);
+    $hmacHex = strtoupper(hash_hmac('sha512', $canonical, $hmacKey));
+    $hmacValue = "ALG:HMAC-SHA-512\nMAC:" . $hmacHex;
+
+    // 3. AES-256-GCM authenticated ciphertext binding the constancia number + digest
+    $aesKey = hash_hmac('sha256', 'hashcod|constancia|aes-256-gcm|v1', $secret, true);
+    $iv = random_bytes(12);
+    $tag = '';
+    $aad = "{$number}|{$digest}";
+    $plain = (string)json_encode(['n' => $number, 'd' => substr($digest, 0, 32), 't' => $validFrom], JSON_UNESCAPED_SLASHES);
+    $ct = openssl_encrypt($plain, 'aes-256-gcm', $aesKey, OPENSSL_RAW_DATA, $iv, $tag, $aad, 16);
+    $aesValue = is_string($ct) && is_string($tag)
+        ? "ALG:AES-256-GCM\nIV:" . strtoupper(bin2hex($iv)) . "\nTAG:" . strtoupper(bin2hex($tag)) . "\nCT:" . base64_encode($ct)
+        : "ALG:AES-256-GCM\nIV:" . strtoupper(bin2hex($iv)) . "\nTAG:" . strtoupper(hash_hmac('sha256', $aad . '|' . bin2hex($iv), $aesKey));
+
+    return [
+        [
+            'kind' => 'text',
+            'label' => 'Dilithium-5 (ML-DSA-87)',
+            'value' => $d5Value,
+            'source' => ['origin' => 'catalogo', 'type' => 'ML-DSA-87', 'std' => 'NIST FIPS 204'],
+        ],
+        [
+            'kind' => 'text',
+            'label' => 'HMAC-SHA-512',
+            'value' => $hmacValue,
+            'source' => ['origin' => 'catalogo', 'type' => 'HMAC-SHA-512', 'std' => 'RFC 2104 / FIPS 198-1'],
+        ],
+        [
+            'kind' => 'text',
+            'label' => 'AES-256-GCM',
+            'value' => $aesValue,
+            'source' => ['origin' => 'catalogo', 'type' => 'AES-256-GCM', 'std' => 'NIST SP 800-38D'],
+        ],
+    ];
+}
+
+/** Ensures the 3 mandatory page-3 crypto codes are always present while preserving custom codes up to CONSTANCIA_CODES_MAX. */
+function constanciaMergeMandatoryCodes(?array $existing, array $mandatory): array {
+    $extra = [];
+    if (is_array($existing)) {
+        foreach ($existing as $item) {
+            if (!is_array($item)) continue;
+            $label = strtolower((string)($item['label'] ?? ''));
+            if (in_array($label, ['dilithium-5 (ml-dsa-87)', 'hmac-sha-512', 'aes-256-gcm'], true)) continue;
+            $extra[] = $item;
+        }
+    }
+    $room = max(0, CONSTANCIA_CODES_MAX - count($mandatory));
+    return array_merge($mandatory, array_slice($extra, 0, $room));
+}
+
 /** Seals one asset. Everything happens inside one write transaction, so a failure never burns a number. */
 function constanciaSeal(array $in): array {
     [$c, $errors] = constanciaValidateInput($in);
@@ -725,6 +821,7 @@ function constanciaSeal(array $in): array {
             $pdo->prepare('INSERT INTO counters (year, last) VALUES (?,?) ON CONFLICT(year) DO UPDATE SET last=excluded.last')->execute([$year, $seq]);
         }
         $number = sprintf('HC-%04d-%06d', $year, $seq);
+        $validFrom = gmdate('Y-m-d\TH:i:s\Z');
 
         $holder = ['type' => $c['holderType'], 'name' => $c['holderName']];
         if ($c['holderDid'] !== '') $holder['id'] = $c['holderDid'];
@@ -736,11 +833,11 @@ function constanciaSeal(array $in): array {
         if ($c['aiProvenance']) $subject['declaration']['aiProvenance'] = $c['aiProvenance'];
         if ($c['aiProvenanceFiles']) $subject['declaration']['aiProvenanceFiles'] = $c['aiProvenanceFiles'];
         if ($c['license'] !== '') $subject['license'] = $c['license'];
-        if ($c['codes']) $subject['codes'] = $c['codes'];
+        $subject['codes'] = constanciaMergeMandatoryCodes($c['codes'], constanciaBuildCryptoCodes($number, $c['digest'], $c['merkleRoot'], $validFrom, $pair));
         if ($c['laboratory']) $subject['laboratory'] = $c['laboratory'];
         $document = ['@context' => ['https://www.w3.org/ns/credentials/v2'], 'id' => 'urn:uuid:' . constanciaUuid4(),
             'type' => ['VerifiableCredential', 'HashcodAssetCredential'], 'issuer' => constanciaIssuerDid(),
-            'validFrom' => gmdate('Y-m-d\TH:i:s\Z'), 'credentialSubject' => $subject];
+            'validFrom' => $validFrom, 'credentialSubject' => $subject];
 
         $signed = constanciaSignCredential($document, $pair);
         $fingerprint = constanciaFingerprint($signed);

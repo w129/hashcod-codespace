@@ -558,3 +558,26 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .hadm-psot-cta-go { flex:none; font-size:13px; font-weight:600; white-space:nowrap; padding:7px 12px; border-radius:999px; background:#f4f4f5; border:1px solid #e5e5e5; }
 @media (max-width:640px) { .hadm-psot-cta { flex-wrap:wrap; } .hadm-psot-cta-go { margin-left:54px; } }
 @media (prefers-reduced-motion:reduce) { .hadm-psot-cta { transition:none; } .hadm-psot-cta:hover { transform:none; } }
+
+/* Usuarios › Códigos de alquiler (live 5-minute rotating codes for 5h, 15h, 24h) */
+.hrcv-card { display: grid; gap: 16px; }
+.hrcv-card--widget { grid-column: 1 / -1; }
+.hrcv-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.hrcv-head h2 { margin: 0 0 4px; font-size: 16px; }
+.hrcv-head .hadm-note { margin: 0; }
+.hrcv-refresh { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.hrcv-grid { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hrcv-plan { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--hadm-line-2); border-radius: 12px; background: #fafafa; }
+.hrcv-plan--featured { border-color: var(--hadm-brand); background: #fff; }
+.hrcv-plan-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
+.hrcv-plan-badge { display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 999px; background: var(--hadm-brand); color: #fff; font: 700 12px/1.3 'IBM Plex Mono', ui-monospace, monospace; }
+.hrcv-plan-label { font-size: 13px; font-weight: 600; color: var(--hadm-ink); }
+.hrcv-plan-price { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--hadm-ink-3); font-variant-numeric: tabular-nums; }
+.hrcv-code-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hrcv-code { flex: 1 1 auto; min-width: 0; padding: 11px 14px; border-radius: 10px; background: var(--hadm-brand); color: #fff; font: 700 20px/1.1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .12em; text-align: center; overflow-wrap: anywhere; }
+.hrcv-copy { flex: none; min-height: 38px; padding: 0 14px; font-size: 13px; }
+.hrcv-countdown { display: flex; flex-direction: column; gap: 6px; }
+.hrcv-bar { width: 100%; }
+.hrcv-countdown-text { font: 600 11.5px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--hadm-ink-3); }
+@media (max-width: 900px) { .hrcv-grid { grid-template-columns: 1fr; } }
+

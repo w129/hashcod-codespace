@@ -86,10 +86,11 @@ const edge = http.createServer((req, res) => {
       await context.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
       return context;
     };
+    const rentalCode5h = () => execFileSync('php', ['-r', "require 'rental-codes-lib.php'; echo rentalCodesCurrent()['codes']['5h']['code'];"], { cwd: root, encoding: 'utf8', env }).trim();
     const post = (context, data) => context.request.post(target + 'api/platform-auth', { data, headers: { Origin: origin } });
     const signedIn = (page, dni) => page.waitForFunction(d => !document.getElementById('hashcodAuth') && (document.querySelector('.hpa-account')?.textContent || '').includes(d), dni, { timeout: 25000 });
 
-    // One tap creates an account and downloads its xu.dni; returns {dni, file, json}
+    // Entering the active plan code and tapping the palace icon creates an account and downloads its xu.dni; returns {dni, file, json}
     const create = async (width, name) => {
       const context = await newContext(width);
       const page = await context.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
@@ -103,7 +104,7 @@ const edge = http.createServer((req, res) => {
       assert(/Arrastra tu xu\.dni/.test(await dialog.locator('.hau-keydrop-zone').innerText()));
       assert.equal(await dialog.getByRole('button', { name: 'Olvidaste', exact: false }).count(), 0, 'no password recovery link');
       if (width === 1280) await page.screenshot({ path: path.join(shots, 'xu-dni-login-1280.png') });
-      // --- create: one icon, no invitation
+      // --- create: rental plan code gate + palace icon, no invitation file box
       await dialog.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
       const button = dialog.locator('.hau-create-button');
       await button.waitFor();
@@ -111,6 +112,7 @@ const edge = http.createServer((req, res) => {
       assert.equal(await button.locator('svg.hau-create-icon path').count(), 17, 'the supplied palace icon');
       const [bb, cb] = await Promise.all([button.boundingBox(), dialog.locator('.hau-create').boundingBox()]);
       assert(Math.abs((bb.x + bb.width / 2) - (cb.x + cb.width / 2)) < 2, 'the icon button is centered in its box');
+      await dialog.locator('#hau-rental-code').fill(rentalCode5h());
       await page.screenshot({ path: path.join(shots, `xu-dni-create-${width}.png`) });
       const [download] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), button.click()]);
       assert.equal(download.suggestedFilename(), 'xu.dni', 'the file handed over is named xu.dni');
@@ -183,11 +185,11 @@ const edge = http.createServer((req, res) => {
     assert.deepEqual([sess.providers.github, sess.providers.email], [false, false], 'no providers offered although the project has them on');
     // --- sign-up cannot be done in bulk: 4 per 10 minutes per visitor
     const bulk = await newContext(1280, '10.250.250.' + crypto.randomInt(1, 250)); const codes = [];
-    for (let i = 0; i < 5; i++) codes.push((await post(bulk, { action: 'pq-signup' })).status());
+    for (let i = 0; i < 5; i++) codes.push((await post(bulk, { action: 'pq-signup', rentalPlan: '5h', rentalCode: rentalCode5h() })).status());
     assert.deepEqual(codes, [200, 200, 200, 200, 429], 'the fifth account in a row is refused: ' + codes);
     assert.equal((await context_request_cross(bulk, target)).status(), 403, 'another site cannot create accounts');
-    console.log('xu.dni accounts (Chromium, real ML-DSA-87 + Ed448): no GitHub/e-mail on screen or server; one tap on the palace icon creates the account and downloads xu.dni; keys differ per account (4896-byte Dilithium-5 secret), only public keys stored; free trial, no Pro; xu.dni signs in; forged and junk files refused; sign-up rate limited and same-origin; 1280 and 390 px');
+    console.log('xu.dni accounts (Chromium, real ML-DSA-87 + Ed448): no GitHub/e-mail on screen or server; rental code + palace icon creates the account and downloads xu.dni; keys differ per account (4896-byte Dilithium-5 secret), only public keys stored; free trial, no Pro; xu.dni signs in; forged and junk files refused; sign-up rate limited and same-origin; 1280 and 390 px');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { if (browser) await browser.close(); app.kill(); stub.close(); edge.close(); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
 })();
-function context_request_cross(context, target) { return context.request.post(target + 'api/platform-auth', { data: { action: 'pq-signup' }, headers: { Origin: 'https://evil.example' } }); }
+function context_request_cross(context, target) { return context.request.post(target + 'api/platform-auth', { data: { action: 'pq-signup', rentalPlan: '5h', rentalCode: 'AAAA-BBBB' }, headers: { Origin: 'https://evil.example' } }); }

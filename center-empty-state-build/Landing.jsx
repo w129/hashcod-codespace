@@ -5,6 +5,7 @@ import './landing.css';
 // The authenticated platform is not changed.
 const DISMISSED_KEY = 'hashcodLandingDone';
 export const START_MODE_KEY = 'hashcodAuthStartMode';
+export const START_PLAN_KEY = 'hashcodAuthRentalPlan';
 
 const HERO_ART_SRC = '/assets/landing/hashcod-neoclassical-hero.webp?v=2';
 
@@ -14,14 +15,16 @@ function isPlatformIntroActive() {
   return Boolean(intro && !intro.classList.contains('is-leaving'));
 }
 
-function go(mode) {
+function go(mode, plan = null) {
   try {
     sessionStorage.setItem(DISMISSED_KEY, '1');
     sessionStorage.setItem(START_MODE_KEY, mode);
+    if (plan) sessionStorage.setItem(START_PLAN_KEY, plan);
+    else sessionStorage.removeItem(START_PLAN_KEY);
   } catch (_) {
     // Storage can be disabled; still open the existing authentication flow.
   }
-  window.dispatchEvent(new CustomEvent('hashcod:landing-done', { detail: { mode } }));
+  window.dispatchEvent(new CustomEvent('hashcod:landing-done', { detail: { mode, plan } }));
 }
 
 function scrollToSection(id) {
@@ -598,7 +601,7 @@ export default function Landing({ onDone }) {
                   <button
                     type="button"
                     className={`hlp-plan-cta${plan.featured ? ' is-featured' : ''}`}
-                    onClick={() => go('signup')}
+                    onClick={() => go('signup', plan.id)}
                   >
                     <span aria-hidden="true">→</span>
                     <span>Rent {plan.duration}</span>

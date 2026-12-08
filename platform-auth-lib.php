@@ -46,8 +46,10 @@ function hashcodAuthSession(): ?array {
     if (!is_array($d) || ($d['kind'] ?? '') !== 'auth-v1' || !hash_equals((string)($d['host'] ?? ''), mldsaHost())) return null;
     if (!is_int($d['exp'] ?? null) || $d['exp'] <= time()) return null;
     if (!is_string($d['uid'] ?? null) || preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D', $d['uid']) !== 1) return null;
+    $rental = hashcodAuthRentalFromArray($d['rental'] ?? null);
     $session = ['uid' => $d['uid'], 'email' => is_string($d['email'] ?? null) ? $d['email'] : '', 'exp' => $d['exp'],
-        'ca' => is_int($d['ca'] ?? null) ? $d['ca'] : 0, 'ep' => is_int($d['ep'] ?? null) ? $d['ep'] : 0, 'guestUntil' => is_int($d['guestUntil'] ?? null) ? $d['guestUntil'] : 0];
+        'ca' => is_int($d['ca'] ?? null) ? $d['ca'] : 0, 'ep' => is_int($d['ep'] ?? null) ? $d['ep'] : 0, 'guestUntil' => is_int($d['guestUntil'] ?? null) ? $d['guestUntil'] : 0,
+        'rental' => $rental];
     if ($session['guestUntil'] > 0 && ($session['guestUntil'] <= time() || $session['exp'] > $session['guestUntil'])) return null;
     return hashcodAuthStillValid($session) ? $session : null;
 }
@@ -55,6 +57,32 @@ function hashcodAuthSession(): ?array {
 /** True when no account is needed, or the visitor has one. */
 function hashcodAuthOk(): bool {
     return !hashcodAuthRequired() || hashcodAuthSession() !== null;
+}
+
+/** Validates an hourly rental metadata record (5h, 15h, 24h) from trusted server state or sealed session cookie. */
+function hashcodAuthRentalFromArray($raw): ?array {
+    if (!is_array($raw)) return null;
+    $plan = $raw['plan'] ?? null;
+    $hours = $raw['hours'] ?? null;
+    $startedAt = $raw['startedAt'] ?? null;
+    $expiresAt = $raw['expiresAt'] ?? null;
+    if (!is_string($plan) || !in_array($plan, ['5h', '15h', '24h'], true)) return null;
+    if (!is_int($hours) || $hours <= 0 || !is_int($startedAt) || !is_int($expiresAt) || $expiresAt <= $startedAt) return null;
+    return ['plan' => $plan, 'hours' => $hours, 'startedAt' => $startedAt, 'expiresAt' => $expiresAt];
+}
+
+/** Trusted admin metadata for hourly rental plans (5h, 15h, 24h). */
+function hashcodAuthRental(array $user): ?array {
+    return hashcodAuthRentalFromArray($user['app_metadata']['hashcod_rental'] ?? null);
+}
+
+/** Returns the active hourly rental plan for the session (or null for RaaS, free, guest, or expired hourly plans). */
+function hashcodAuthRentalActive(?array $session = null): ?array {
+    $session ??= hashcodAuthSession();
+    if ($session === null) return null;
+    $rental = hashcodAuthRentalFromArray($session['rental'] ?? null);
+    if ($rental === null || $rental['expiresAt'] <= time()) return null;
+    return $rental;
 }
 
 /** Trusted admin metadata; the original 72-hour window is never extended by a login. */
@@ -69,12 +97,15 @@ function hashcodAuthGuestUntil(array $user): int {
 function hashcodAuthFields(array $user): array {
     $created = is_string($user['created_at'] ?? null) ? strtotime($user['created_at']) : false;
     $epoch = $user['app_metadata']['hashcod_epoch'] ?? 0;
-    return ['ca' => isset($user['app_metadata']['hashcod_guest']) ? 0 : ($created !== false ? (int)$created : 0), 'ep' => is_int($epoch) ? $epoch : 0, 'guestUntil' => hashcodAuthGuestUntil($user)];
+    return ['ca' => isset($user['app_metadata']['hashcod_guest']) ? 0 : ($created !== false ? (int)$created : 0), 'ep' => is_int($epoch) ? $epoch : 0, 'guestUntil' => hashcodAuthGuestUntil($user), 'rental' => hashcodAuthRental($user)];
 }
 
-function hashcodAuthStartRaw(string $uid, string $email, int $ca, int $ep, int $guestUntil = 0): void {
+function hashcodAuthStartRaw(string $uid, string $email, int $ca, int $ep, int $guestUntil = 0, ?array $rental = null): void {
     $exp = $guestUntil > 0 ? min(time() + HASHCOD_AUTH_TTL, $guestUntil) : time() + HASHCOD_AUTH_TTL;
-    mldsaCookie(HASHCOD_AUTH_COOKIE, mldsaSeal(['kind' => 'auth-v1', 'host' => mldsaHost(), 'uid' => $uid, 'email' => $email, 'exp' => $exp, 'ca' => $ca, 'ep' => $ep, 'guestUntil' => $guestUntil]), $exp);
+    $payload = ['kind' => 'auth-v1', 'host' => mldsaHost(), 'uid' => $uid, 'email' => $email, 'exp' => $exp, 'ca' => $ca, 'ep' => $ep, 'guestUntil' => $guestUntil];
+    $cleanRental = hashcodAuthRentalFromArray($rental);
+    if ($cleanRental !== null) $payload['rental'] = $cleanRental;
+    mldsaCookie(HASHCOD_AUTH_COOKIE, mldsaSeal($payload), $exp);
     // The account was just checked by the login itself: record the "yes" for this session.
     if (function_exists('l8CacheSet') && hashcodAuthAdminKey() !== '') l8CacheSet(hashcodAuthLiveKey($uid, $ep), ['ok' => true], hashcodAuthRevalidateSeconds());
 }
@@ -82,7 +113,7 @@ function hashcodAuthStartRaw(string $uid, string $email, int $ca, int $ep, int $
 /** $user is the GoTrue user object. */
 function hashcodAuthStart(string $uid, string $email, array $user = []): void {
     $f = hashcodAuthFields($user);
-    hashcodAuthStartRaw($uid, $email, $f['ca'], $f['ep'], $f['guestUntil']);
+    hashcodAuthStartRaw($uid, $email, $f['ca'], $f['ep'], $f['guestUntil'], $f['rental']);
 }
 
 /**

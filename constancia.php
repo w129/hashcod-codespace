@@ -329,7 +329,7 @@ function constanciaHandleApi($uri): bool {
 
     // ----- account: free for any signed-in account (no signature); only the approved constancias assigned to it
     if ($path === 'mine' || str_starts_with($path, 'mine/')) {
-        if ($method !== 'GET' && !(in_array($path, ['mine/requests', 'mine/requests/seen', 'mine/projects', 'mine/projects/file', 'mine/servers'], true) && $method === 'POST')) { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        if ($method !== 'GET' && !(in_array($path, ['mine/requests', 'mine/requests/seen', 'mine/projects', 'mine/projects/file', 'mine/servers', 'mine/seal'], true) && $method === 'POST')) { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         require_once __DIR__ . '/platform-auth-lib.php';
         $session = hashcodAuthSession();
         if ($session === null) { constanciaJson(['ok' => false, 'code' => 'signin_required', 'error' => 'Inicia sesión con tu cuenta para ver tus constancias.'], 401); return true; }
@@ -459,9 +459,62 @@ function constanciaHandleApi($uri): bool {
             }
             return true;
         }
+        // Direct self-service certificate issuance: strictly gated to accounts signed in with an active hourly rental plan (5h, 15h, 24h).
+        if ($path === 'mine/seal') {
+            if ($method !== 'POST') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+            if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') { constanciaJson(['ok' => false, 'error' => 'Same-origin request required.'], 403); return true; }
+            $rental = hashcodAuthRentalActive($session);
+            if ($rental === null) {
+                constanciaJson(['ok' => false, 'code' => 'rental_plan_required', 'error' => 'Solo las cuentas que entraron con un plan por horas activo (5h, 15h o 24h) pueden emitir certificados.'], 403);
+                return true;
+            }
+            if (function_exists('securityRateAllowSliding') && empty(securityRateAllowSliding('constancia_mine_seal_' . substr(hash('sha256', (string)$session['uid']), 0, 16), 20, 3600)['allowed'])) {
+                constanciaJson(['ok' => false, 'error' => 'Demasiadas emisiones. Inténtalo más tarde.'], 429);
+                return true;
+            }
+            $body = constanciaBody(1048576);
+            if ($body === null) { constanciaJson(['ok' => false, 'error' => 'Solicitud no válida.'], 400); return true; }
+            unset($body['ownerEmail'], $body['laboratory']);
+            try {
+                $result = constanciaSeal($body);
+            } catch (InvalidArgumentException $e) {
+                constanciaJson(['ok' => false, 'error' => 'Revisa los campos marcados.', 'code' => 'invalid', 'fields' => json_decode($e->getMessage(), true) ?: []], 422);
+                return true;
+            } catch (RuntimeException $e) {
+                $map = ['issuer_not_configured' => 'Falta configurar la llave del emisor (HASHCOD_SEAL_ED25519_SEED_B64).', 'tsa_not_configured' => 'Falta configurar la autoridad de sello de tiempo (HASHCOD_TSA_URL).',
+                    'tsa_unreachable' => 'La autoridad de sello de tiempo no respondió; no se emitió ninguna constancia.', 'tsa_query' => 'Este entorno no tiene el comando openssl necesario para el sello de tiempo.', 'tsa_rejected' => 'La autoridad de sello de tiempo rechazó la solicitud.'];
+                $code = $e->getMessage();
+                error_log('constancia mine/seal failed: ' . $code);
+                constanciaJson(['ok' => false, 'error' => $map[$code] ?? 'No se pudo emitir la constancia.', 'code' => $code], str_ends_with($code, 'not_configured') ? 503 : 502);
+                return true;
+            } catch (Throwable $e) {
+                error_log('constancia mine/seal error: ' . $e->getMessage());
+                constanciaJson(['ok' => false, 'error' => 'No se pudo emitir la constancia.', 'code' => 'internal'], 500);
+                return true;
+            }
+            $owner = ['uid' => (string)$session['uid'], 'email' => (string)$session['email']];
+            constanciaAssignOwner(constanciaDb(), $result['number'], $owner);
+            $row = constanciaRowByNumber(constanciaDb(), $result['number']);
+            $pdfReady = false;
+            try { constanciaStoredPdf($row); $pdfReady = true; } catch (Throwable) { /* PDF can be regenerated on download */ }
+            constanciaJson([
+                'ok' => true,
+                'number' => $result['number'],
+                'fingerprint' => $result['fingerprint'],
+                'digest' => $result['digest'],
+                'merkleRoot' => $result['merkleRoot'],
+                'genTimeUtc' => gmdate('Y-m-d H:i:s', strtotime($result['genTime'])) . ' UTC',
+                'genTimeAst' => constanciaAstTime($result['genTime']),
+                'verifyUrl' => constanciaVerifyUrl($result['number']),
+                'pdfReady' => $pdfReady,
+                'rental' => $rental,
+            ], 201);
+            return true;
+        }
         if ($path === 'mine') {
             // The owner's own constancias: links, the badge snippet and the signed AI provenance (also for private ones).
             require_once __DIR__ . '/constancia-ots.php';
+            $rental = hashcodAuthRentalActive($session);
             $items = array_map(static function (array $row): array {
                 $declaration = (json_decode((string)$row['credential_json'], true) ?: [])['credentialSubject']['declaration'] ?? [];
                 unset($row['credential_json']);
@@ -474,7 +527,7 @@ function constanciaHandleApi($uri): bool {
             // pending Bitcoin anchors of this account are checked after the response (at most once an hour each)
             $due = array_values(array_intersect(array_column(array_filter($items, fn($i) => $i['otsReady'] && $i['otsHeight'] === null), 'number'), constanciaOtsPendingDue($pdo, 3600)));
             constanciaOtsUpgradeLater($due);
-            constanciaJson(['ok' => true, 'items' => $items]);
+            constanciaJson(['ok' => true, 'items' => $items, 'canIssue' => $rental !== null, 'rental' => $rental]);
             return true;
         }
         // con deuda RaaS no se descarga nada de la cuenta (ver el PDF en la página sí)

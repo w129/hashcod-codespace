@@ -14,6 +14,7 @@ import SealSummary from './SealSummary';
 import HscWallet from './HscWallet';
 import SealProject from './SealProject';
 import { SealRequestsQueue, SealSelfRequest, MyRequestsList, RequestUpdates } from './SealRequests';
+import RentalSealModal from './RentalSealModal';
 import { useAddons } from './addons-state';
 import { SEPARATE_EXTRAS } from './checkout-data';
 import { priceText, useRaasPrices } from './raas-prices';
@@ -58,8 +59,10 @@ const dateText = value => { const d = value ? new Date(String(value).replace(' '
 
 /** Accounts: the approved constancias destined to the signed-in account. No signature, nothing to fabricate. */
 function MyConstancias({ onClose }) {
-  const [state, setState] = useState({ status: 'loading', items: [], error: '' });
-  const [asking, setAsking] = useState(false);     // self-service request form
+  const [state, setState] = useState({ status: 'loading', items: [], canIssue: false, rental: null, error: '' });
+  const [asking, setAsking] = useState(false);     // legacy admin-queue request form
+  const [emitOpen, setEmitOpen] = useState(false); // hourly-plan direct issuance modal («ventanita»)
+  const [justIssued, setJustIssued] = useState(null);
   // the PSOT certificate is sold apart: asking for a constancia needs an administrator's assignment (account-addons-lib.php)
   const psot = useAddons().includes('psot');
   const psotExtra = SEPARATE_EXTRAS.find(x => x.key === 'psot');
@@ -83,17 +86,17 @@ function MyConstancias({ onClose }) {
     const [{ status, data }, hosted] = await Promise.all([api('/mine').catch(() => ({ status: 0, data: {} })), api('/mine/projects').catch(() => ({ status: 0, data: {} }))]);
     if (!alive.current) return;
     if (hosted.data.ok) setProjects({ byNumber: Object.fromEntries(hosted.data.projects.map(p => [p.number, p])), domain: hosted.data.domain, limits: hosted.data.limits, ready: hosted.data.ready !== false });
-    if (status === 401) { setState({ status: 'signin', items: [], error: data.error || '' }); return; }
+    if (status === 401) { setState({ status: 'signin', items: [], canIssue: false, rental: null, error: data.error || '' }); return; }
     if (!data.ok) { setState(s => ({ ...s, status: 'error', error: data.error || 'No se pudieron leer tus constancias.' })); return; }
-    setState({ status: 'ok', items: data.items, error: '' });
+    setState({ status: 'ok', items: data.items, canIssue: data.canIssue === true, rental: data.rental || null, error: '' });
   }, []);
   useEffect(() => { alive.current = true; load(); return () => { alive.current = false; }; }, [load]);
   useEffect(() => {
     const previous = document.body.style.overflow; document.body.style.overflow = 'hidden';
-    const onKey = event => { if (event.key === 'Escape') { if (pdf) setPdf(null); else if (projectOf) setProjectOf(''); else onClose(); } };
+    const onKey = event => { if (event.key === 'Escape') { if (emitOpen) setEmitOpen(false); else if (pdf) setPdf(null); else if (projectOf) setProjectOf(''); else onClose(); } };
     window.addEventListener('keydown', onKey);
     return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey); };
-  }, [onClose, pdf, projectOf]);
+  }, [onClose, emitOpen, pdf, projectOf]);
   useEffect(() => { dialog.current?.querySelector('[data-autofocus]')?.focus(); }, [state.status, pdf, projectOf]);
   const projectItem = projectOf ? state.items.find(i => i.number === projectOf) : null;
   const projectChanged = (number, project, action) => setProjects(current => {
@@ -125,16 +128,25 @@ function MyConstancias({ onClose }) {
       : asking ? <SealSelfRequest onCancel={() => setAsking(false)} onSent={() => { setAsking(false); setRequestsTick(t => t + 1); }} />
       : <div className="hst-body" aria-busy={state.status === 'loading'}>
         <p className="htk-muted">Constancias de integridad aprobadas para tu cuenta. Cada una es una credencial firmada con sello de tiempo, verificable por cualquiera con su enlace o con <code>hcod verify</code>.</p>
-        {state.status !== 'signin' && (psot ? <div className="hst-actions hst-actions--start"><button type="button" className="htk-button htk-button--primary" onClick={() => setAsking(true)}>Solicitar una constancia</button>
-          <small className="htk-muted">Tu archivo no se sube: se calcula su huella aquí y el administrador emite la constancia sobre ella.</small></div>
-          : <div className="hst-addon-note" role="note" data-testid="psot-locked"><b>El certificado PSOT se contrata aparte</b>
-            <p className="htk-muted">{psotPrice}. Pídelo al asesor por WhatsApp: cuando el administrador lo active en tu cuenta podrás solicitar constancias aquí. Las que ya tienes siguen disponibles abajo.</p></div>)}
+        {state.status !== 'signin' && state.status !== 'loading' && (state.canIssue ? (
+          <div className="hst-actions hst-actions--start" data-testid="rental-emit-bar">
+            <button type="button" className="htk-button htk-button--primary" data-testid="rental-emit-open" onClick={() => setEmitOpen(true)}>Enviar / emitir constancia</button>
+            <span className="hst-plan-pill">Plan {state.rental?.plan} activo</span>
+            <small className="htk-muted">Se abrirá una ventana para poner tus datos. La hoja 3 del PDF incluye automáticamente Dilithium-5, HMAC-SHA-512 y AES-256-GCM.</small>
+          </div>
+        ) : (
+          <div className="hst-addon-note" role="note" data-testid="rental-emit-locked">
+            <b>Emisión de certificados disponible solo con plan por horas</b>
+            <p className="htk-muted">Solo las cuentas que entraron con un plan por horas (5h, 15h o 24h) pueden emitir certificados directamente.{psot ? '' : ` ${psotPrice}.`} Tus constancias aprobadas siguen disponibles abajo.</p>
+          </div>
+        ))}
+        {justIssued && <p className="htk-notice" role="status" data-testid="rental-emit-success">Constancia <b>{justIssued.number}</b> emitida con Dilithium-5, HMAC-SHA-512 y AES-256-GCM en la hoja 3. <a href={file(justIssued.number, 'pdf')} download>Descargar PDF</a></p>}
         {state.status !== 'signin' && <RequestUpdates tick={requestsTick} />}
         {state.status === 'loading' && <ul className="hst-list hst-list--skeleton" aria-hidden="true">{[0, 1].map(i => <li key={i}><span /><span /></li>)}</ul>}
         {state.status === 'signin' && <div className="hst-empty"><b>Inicia sesión con tu cuenta</b><p className="htk-muted">{state.error || 'Tus constancias se muestran cuando entras con la cuenta a la que fueron destinadas.'}</p></div>}
         {state.status === 'error' && <p className="htk-error" role="alert">{state.error} <button type="button" className="htk-button" onClick={load}>Reintentar</button></p>}
         {['ok', 'refreshing'].includes(state.status) && state.items.length === 0 && <div className="hst-empty"><b>Aún no tienes constancias aprobadas</b>
-          <p className="htk-muted">Cuando el administrador emita una constancia para tu cuenta, aparecerá aquí lista para descargar y verificar.</p></div>}
+          <p className="htk-muted">{state.canIssue ? 'Usa «Enviar / emitir constancia» arriba para emitir tu primer certificado.' : 'Cuando tengas una constancia emitida para tu cuenta, aparecerá aquí lista para descargar y verificar.'}</p></div>}
         {state.items.length > 0 && <p className="hst-mine-note htk-muted" role="note"><b>Todo viaja en el PDF.</b> Cada PDF lleva dentro el paquete <code>.cod</code> y la credencial de contenido firmada (origen digital y procedencia de IA): quien solo reciba el PDF puede extraerlos y verificarlos sin esta plataforma.</p>}
         {state.items.length > 0 && <ul className="hst-list hst-mine" aria-label="Mis constancias">
           {state.items.map((item, i) => <motion.li key={item.number} initial={reduce ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : Math.min(i, 8) * .03 }}>
@@ -172,8 +184,15 @@ function MyConstancias({ onClose }) {
         </ul>}
         {state.status !== 'signin' && <MyRequestsList tick={requestsTick} />}
       </div>}
-      <footer className="htk-footer"><span className="htk-muted">Credencial W3C firmada (Ed25519) con sello de tiempo RFC 3161. Verificable en línea y con <code>hcod verify</code>.</span></footer>
+      <footer className="htk-footer"><span className="htk-muted">Credencial W3C firmada (Ed25519) con sello de tiempo RFC 3161 · Hoja 3: Dilithium-5, HMAC-SHA-512 y AES-256-GCM.</span></footer>
     </motion.section>
+    {emitOpen && state.canIssue && (
+      <RentalSealModal
+        rental={state.rental}
+        onClose={() => setEmitOpen(false)}
+        onIssued={res => { setEmitOpen(false); setJustIssued(res); load(); }}
+      />
+    )}
   </div>, document.body);
 }
 

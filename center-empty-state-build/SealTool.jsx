@@ -15,6 +15,7 @@ import HscWallet from './HscWallet';
 import SealProject from './SealProject';
 import { SealRequestsQueue, SealSelfRequest, MyRequestsList, RequestUpdates } from './SealRequests';
 import RentalSealModal from './RentalSealModal';
+import QslBadge from './QslBadge';
 import { useAddons } from './addons-state';
 import { SEPARATE_EXTRAS } from './checkout-data';
 import { priceText, useRaasPrices } from './raas-prices';
@@ -140,7 +141,10 @@ function MyConstancias({ onClose }) {
             <p className="htk-muted">Solo las cuentas que entraron con un plan por horas (5h, 15h o 24h) pueden emitir certificados directamente.{psot ? '' : ` ${psotPrice}.`} Tus constancias aprobadas siguen disponibles abajo.</p>
           </div>
         ))}
-        {justIssued && <p className="htk-notice" role="status" data-testid="rental-emit-success">Constancia <b>{justIssued.number}</b> emitida con Dilithium-5, HMAC-SHA-512 y AES-256-GCM en la hoja 3. <a href={file(justIssued.number, 'pdf')} download>Descargar PDF</a></p>}
+        {justIssued && <div className="htk-notice" role="status" data-testid="rental-emit-success">
+          <div>Constancia <b>{justIssued.number}</b> emitida (hoja 3: AES-256-GCM texto · HMAC-SHA-512 QR · Dilithium-5 barras · Líneas QSL). <a href={file(justIssued.number, 'pdf')} download>Descargar PDF</a></div>
+          {justIssued.qsl && <QslBadge qsl={justIssued.qsl} compact />}
+        </div>}
         {state.status !== 'signin' && <RequestUpdates tick={requestsTick} />}
         {state.status === 'loading' && <ul className="hst-list hst-list--skeleton" aria-hidden="true">{[0, 1].map(i => <li key={i}><span /><span /></li>)}</ul>}
         {state.status === 'signin' && <div className="hst-empty"><b>Inicia sesión con tu cuenta</b><p className="htk-muted">{state.error || 'Tus constancias se muestran cuando entras con la cuenta a la que fueron destinadas.'}</p></div>}
@@ -165,6 +169,7 @@ function MyConstancias({ onClose }) {
               {projects.limits && (item.status === 'vigente' || projects.byNumber[item.number]) && <button type="button" className="htk-button hst-project-open" onClick={() => setProjectOf(item.number)}
                 title="Aloja los archivos de esta constancia en su propia dirección https">{projects.byNumber[item.number] ? (projects.byNumber[item.number].status === 'published' ? 'Proyecto · publicado' : projects.byNumber[item.number].status === 'taken_down' ? 'Proyecto · retirado' : 'Proyecto · borrador') : 'Publicar como proyecto'}</button>}
             </div>
+            {item.qsl && <QslBadge qsl={item.qsl} />}
             <div className="hst-share" role="group" aria-label={`Compartir ${item.number}`}>
               <button type="button" className="hst-share-btn" onClick={() => copy(`${item.number}:link`, item.verifyUrl.replace(/\?.*$/, ''))}>{copied === `${item.number}:link` ? 'Enlace copiado' : copied === `${item.number}:link:fail` ? 'No se pudo copiar' : 'Copiar enlace de verificación'}</button>
               <button type="button" className="hst-share-btn" onClick={() => copy(`${item.number}:badge`, item.badgeSnippet)}>{copied === `${item.number}:badge` ? 'Código copiado' : copied === `${item.number}:badge:fail` ? 'No se pudo copiar' : 'Copiar insignia para tu web'}</button>

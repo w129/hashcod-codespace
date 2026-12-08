@@ -68,7 +68,30 @@ check(count($merged) === CONSTANCIA_CODES_MAX, 'merged codes capped at CONSTANCI
 check($merged[0]['label'] === 'AES-256-GCM' && $merged[1]['label'] === 'HMAC-SHA-512' && $merged[2]['label'] === 'Dilithium-5 (ML-DSA-87)', 'mandatory 3 codes come first in order');
 check($merged[1]['value'] !== 'spoofed', 'caller cannot spoof mandatory HMAC-SHA-512 code');
 
-// ── 1b. Real physical PDF rendering & Page 3 verification (when reportlab/pypdf/PIL are available) ──
+// ── 1b. QSL / SIL-188 complex vector lines & 3-step label tests ──
+require_once $root . '/qsl-lines-lib.php';
+$secretBytes = sodium_crypto_sign_secretkey($keypair);
+$qsl1 = qslGenerate('HC-2026-000001', $digest, $merkle, 'Ana Pérez', 'Obra de Prueba', $validFrom, $secretBytes, 'V');
+check($qsl1['protocol'] === QSL_SIL188_PROTOCOL, 'QSL protocol matches QSL-SIL-188/v1');
+check($qsl1['lines'] >= 2 && $qsl1['lines'] <= 4, 'QSL lines count in {2,3,4}');
+check($qsl1['separations'] >= 2, 'QSL base track has >= 2 separations');
+check($qsl1['blocks'] === $qsl1['lines'] * $qsl1['separations'], 'QSL SIL-188 vertical product equals L * S');
+check($qsl1['formula'] === "{$qsl1['lines']}/{$qsl1['separations']} = {$qsl1['blocks']}bq/{$qsl1['upperGroups']}", 'QSL formula matches SIL-188 notation');
+check(preg_match('/^QSL[A-Z]*-20261208V-[234]S\d+-[0-9A-F]{6}$/', $qsl1['label']) === 1, 'QSL label follows 3-step format with YYYYMMDD + V');
+check((float)$qsl1['norm'] > 0 && (float)$qsl1['phaseRad'] >= 0 && (float)$qsl1['phaseRad'] < 6.29, 'QSL complex C^4 norm and phase are valid');
+check(count($qsl1['tracks']) === $qsl1['lines'], 'QSL tracks count equals L');
+
+// Strict uniqueness across 50 issuances even with identical inputs
+$seenLabels = [];
+$seenFps = [];
+for ($n = 0; $n < 50; $n++) {
+    $q = qslGenerate('HC-2026-000001', $digest, $merkle, 'Ana Pérez', 'Obra de Prueba', $validFrom, $secretBytes, 'V');
+    $seenLabels[$q['label']] = true;
+    $seenFps[$q['vectorFp']] = true;
+}
+check(count($seenLabels) === 50 && count($seenFps) === 50, '50 identical-input QSL generations yield 50 unique labels & vector fingerprints');
+
+// ── 1c. Real physical PDF rendering & Page 3 verification (when reportlab/pypdf/PIL are available) ──
 $pyBin = constanciaPython();
 $hasPdfDeps = false;
 $depProbe = @proc_open([$pyBin, '-c', 'import reportlab, pypdf, PIL'], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $dp);
@@ -90,6 +113,7 @@ if ($hasPdfDeps) {
             'declaration' => ['authorship' => true, 'aiUse' => 'none', 'text' => CONSTANCIA_DECLARATION],
             'visibility' => 'public',
             'codes' => $codes,
+            'qsl' => $qsl1,
         ],
     ];
     $signedDoc = constanciaSignCredential($doc, $keypair);
@@ -119,7 +143,7 @@ if ($hasPdfDeps) {
     $pdfBytes = constanciaRenderPdf($fakeRow);
     check(strncmp($pdfBytes, '%PDF-', 5) === 0 && strlen($pdfBytes) > 5000, 'constanciaRenderPdf generates a real physical PDF (' . strlen($pdfBytes) . ' bytes)');
 
-    // Inspect the generated PDF with pypdf: must have >= 3 pages, and page 3 must contain Dilithium-5, HMAC-SHA-512, and AES-256-GCM
+    // Inspect the generated PDF with pypdf: must have 3 pages, and page 3 must contain all 3 crypto codes + QSL lines & label
     $inspect = @proc_open(
         [$pyBin, '-c', 'import io, json, sys; from pypdf import PdfReader; r = PdfReader(io.BytesIO(sys.stdin.buffer.read())); print(json.dumps({"pages": len(r.pages), "p3": r.pages[2].extract_text() if len(r.pages) >= 3 else ""}))'],
         [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
@@ -135,6 +159,7 @@ if ($hasPdfDeps) {
     check(str_contains($p3, 'Dilithium-5 (ML-DSA-87)'), 'PDF page 3 physically contains Dilithium-5 (ML-DSA-87)');
     check(str_contains($p3, 'HMAC-SHA-512'), 'PDF page 3 physically contains HMAC-SHA-512');
     check(str_contains($p3, 'AES-256-GCM'), 'PDF page 3 physically contains AES-256-GCM');
+    check(str_contains($p3, 'SIL-188') && str_contains($p3, $qsl1['label']) && str_contains($p3, $qsl1['formula']), 'PDF page 3 physically contains QSL SIL-188 lines, formula, and user label');
 }
 
 // ── 2. Unit tests: hashcodAuthRentalFromArray / hashcodAuthRentalActive ──

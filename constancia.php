@@ -171,6 +171,7 @@ function constanciaPublicView(array $row, ?string $h = null): array {
         $view['aiProvenance'] = $credential['credentialSubject']['declaration']['aiProvenance'] ?? null;
         $view['aiProvenanceFiles'] = $credential['credentialSubject']['declaration']['aiProvenanceFiles'] ?? null;
         $view['codes'] = $credential['credentialSubject']['codes'] ?? null;   // QR, Code 128 and text codes printed on the certificate (signed)
+        $view['qsl'] = $credential['credentialSubject']['qsl'] ?? null;       // QSL / SIL-188 horizontal vector lines + user label (signed)
         $view['laboratory'] = $credential['credentialSubject']['laboratory'] ?? null;   // OpencriptG issuance + DVC-FP/1 fingerprint (signed)
     }
     return $view;
@@ -508,6 +509,7 @@ function constanciaHandleApi($uri): bool {
                 'verifyUrl' => constanciaVerifyUrl($result['number']),
                 'pdfReady' => $pdfReady,
                 'rental' => $rental,
+                'qsl' => $result['qsl'] ?? null,
             ], 201);
             return true;
         }
@@ -516,12 +518,15 @@ function constanciaHandleApi($uri): bool {
             require_once __DIR__ . '/constancia-ots.php';
             $rental = hashcodAuthRentalActive($session);
             $items = array_map(static function (array $row): array {
-                $declaration = (json_decode((string)$row['credential_json'], true) ?: [])['credentialSubject']['declaration'] ?? [];
+                $subject = (json_decode((string)$row['credential_json'], true) ?: [])['credentialSubject'] ?? [];
+                $declaration = $subject['declaration'] ?? [];
+                $qsl = is_array($subject['qsl'] ?? null) ? $subject['qsl'] : null;
                 unset($row['credential_json']);
                 $verify = constanciaVerifyUrl($row['number']);
                 $ots = constanciaOtsProof(constanciaDb(), $row['number']);
                 return $row + ['otsReady' => (bool)$ots, 'otsHeight' => $ots && $ots['status'] === 'complete' ? (int)$ots['bitcoin_height'] : null, 'verifyUrl' => constanciaVerifyUrl($row['number'], $row['fingerprint']), 'aiUseLabel' => CONSTANCIA_AI_USE[$row['ai_use']] ?? $row['ai_use'],
                     'aiProvenance' => $declaration['aiProvenance'] ?? null, 'aiProvenanceFiles' => $declaration['aiProvenanceFiles'] ?? null,
+                    'qsl' => $qsl,
                     'badgeSnippet' => '<a href="' . $verify . '" target="_blank" rel="noopener"><img src="https://' . constanciaDomain() . '/badge/' . $row['number'] . '.svg" alt="Constancia ' . $row['number'] . ' verificable en Hashcod" height="20"></a>'];
             }, constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email']));
             // pending Bitcoin anchors of this account are checked after the response (at most once an hour each)

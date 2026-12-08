@@ -832,6 +832,9 @@ function constanciaSeal(array $in): array {
         if ($c['aiProvenanceFiles']) $subject['declaration']['aiProvenanceFiles'] = $c['aiProvenanceFiles'];
         if ($c['license'] !== '') $subject['license'] = $c['license'];
         $subject['codes'] = constanciaMergeMandatoryCodes($c['codes'], constanciaBuildCryptoCodes($number, $c['digest'], $c['merkleRoot'], $validFrom, $pair));
+        require_once __DIR__ . '/qsl-lines-lib.php';
+        $qsl = qslGenerate($number, $c['digest'], $c['merkleRoot'], $c['holderName'], $c['assetName'], $validFrom, sodium_crypto_sign_secretkey($pair), 'V');
+        $subject['qsl'] = $qsl;
         if ($c['laboratory']) $subject['laboratory'] = $c['laboratory'];
         $document = ['@context' => ['https://www.w3.org/ns/credentials/v2'], 'id' => 'urn:uuid:' . constanciaUuid4(),
             'type' => ['VerifiableCredential', 'HashcodAssetCredential'], 'issuer' => constanciaIssuerDid(),
@@ -876,7 +879,7 @@ function constanciaSeal(array $in): array {
     constanciaWebhookNotify('constancia.issued', $number);   // signed webhooks for integrators, after the response
     require_once __DIR__ . '/constancia-ots.php';
     constanciaOtsLater($number);   // OpenTimestamps (Bitcoin) anchoring of the signed credential, after the response
-    return ['number' => $number, 'fingerprint' => $fingerprint, 'genTime' => $stamp['genTime'], 'digest' => $c['digest'], 'merkleRoot' => $c['merkleRoot']];
+    return ['number' => $number, 'fingerprint' => $fingerprint, 'genTime' => $stamp['genTime'], 'digest' => $c['digest'], 'merkleRoot' => $c['merkleRoot'], 'qsl' => $qsl];
 }
 
 function constanciaVerifyUrl(string $number, ?string $fingerprint = null): string {
@@ -925,6 +928,7 @@ function constanciaRenderPdf(array $row): string {
         'aiProvenanceFiles' => count($signed['credentialSubject']['declaration']['aiProvenanceFiles'] ?? []),
         // codes chosen in OpencriptG › PSOT: read from the signed credential (never from a separate column)
         'codes' => array_values(array_filter($signed['credentialSubject']['codes'] ?? [], 'is_array')),
+        'qsl' => is_array($signed['credentialSubject']['qsl'] ?? null) ? $signed['credentialSubject']['qsl'] : null,
         'laboratory' => is_array($signed['credentialSubject']['laboratory'] ?? null) ? $signed['credentialSubject']['laboratory'] : null,
         'anchorsOk' => count(array_filter(json_decode((string)($row['anchors_json'] ?? '[]'), true) ?: [], fn($a) => is_array($a) && ($a['status'] ?? '') === 'ok')),
         'template' => (string)($row['template_version'] ?? CONSTANCIA_TEMPLATE_VERSION),

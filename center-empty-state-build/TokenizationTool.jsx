@@ -5,6 +5,7 @@ import LoadingState from './LoadingState';
 import { sha512Text } from './seal-hash';
 import { offerSealPrefill } from './seal-prefill';
 import RentalSealModal from './RentalSealModal';
+import QslBadge from './QslBadge';
 import './tokenization.css';
 import './seal-tool.css';
 
@@ -132,7 +133,10 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
         <h2 id="htk-title">{view === 'requests' || view === 'opening' || view === 'closed' ? 'Solicitudes de tokenización' : view === 'auth' ? 'Área privada de solicitudes' : view === 'contact' ? 'Enviar solicitud' : 'Solicitar tokenización'}</h2></div></div>
         {!admin && <button className="htk-icon-button" type="button" aria-label="Cerrar tokenización" disabled={busy} onClick={onClose}>×</button>}</header>
       {error && <p className="htk-error" role="alert">{error}</p>}
-      {notice && ['files', 'requests'].includes(view) && <p className="htk-notice" role="status">{notice}{issuedCert && <> · <a href={`/api/constancia/mine/file/${issuedCert.number}.pdf`} download>Descargar PDF ({issuedCert.number})</a></>}</p>}
+      {notice && ['files', 'requests'].includes(view) && <div className="htk-notice" role="status">
+        <div>{notice}{issuedCert && <> · <a href={`/api/constancia/mine/file/${issuedCert.number}.pdf`} download>Descargar PDF ({issuedCert.number})</a></>}</div>
+        {issuedCert?.qsl && <QslBadge qsl={issuedCert.qsl} compact />}
+      </div>}
       {view === 'files' && <><div className="htk-card-bar"><span>Archivos disponibles</span><button type="button" className="htk-button" disabled={loading} onClick={onRefresh}>Actualizar</button></div>
         <div className="htk-scroll"><table className="htk-files-table"><thead><tr><th>Archivo</th><th>Estado</th><th><span className="htk-sr-only">Enviar</span></th></tr></thead>
           <tbody>{files.map(file => <tr key={file.id} data-htk-file-id={file.id} className={submitted.has(file.id) ? 'htk-sent-row' : ''}>

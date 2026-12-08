@@ -421,6 +421,64 @@ def code_pages(codes):
     return pages
 
 
+def draw_qsl_card(c, qsl, x, y_top, cw, ch):
+    """Draws the signed QSL / SIL-188 horizontal vector lines card on page 3 with a 24-bq graph grid."""
+    card(c, x, y_top, cw, ch)
+    label = str(qsl.get("label") or "")
+    formula = str(qsl.get("formula") or "")
+    status = "Validado (V)" if str(qsl.get("status") or "V") == "V" else "Denegado (D)"
+    norm = qsl.get("norm", 0)
+    phase = qsl.get("phaseRad", 0)
+    fp = str(qsl.get("vectorFp") or "")[:16]
+    grid_n = max(12, int(qsl.get("gridBlocks") or 24))
+    tracks = [t for t in (qsl.get("tracks") or []) if isinstance(t, list)]
+
+    c.setFont("Serif-Bold", 7); c.setFillColorRGB(*NAVY)
+    c.drawString(x + 14, y_top - 18, "LÍNEAS QSL · SISTEMA SIL-188 (VECTORIAL C4)")
+    c.setFont("Mono-Bold", 7.5); c.setFillColorRGB(*INK)
+    c.drawRightString(x + cw - 14, y_top - 18, "ETIQUETA: " + label)
+
+    # Subtle 24-column graph paper box
+    gx, gw = x + 14, cw - 28
+    gy_top, gh = y_top - 28, ch - 60
+    gy_bot = gy_top - gh
+    c.saveState()
+    c.setFillColorRGB(.975, .975, .968); c.setStrokeColorRGB(*LINE); c.setLineWidth(.5)
+    c.roundRect(gx, gy_bot, gw, gh, 6, stroke=1, fill=1)
+    # Graph paper vertical & horizontal rulings
+    c.setStrokeColorRGB(.90, .90, .88); c.setLineWidth(.35)
+    col_w = (gw - 16) / float(grid_n)
+    for col in range(grid_n + 1):
+        xx = gx + 8 + col * col_w
+        c.line(xx, gy_bot + 4, xx, gy_top - 4)
+    row_count = max(2, len(tracks))
+    for r in range(1, row_count):
+        yy = gy_bot + (gh * r) / float(row_count)
+        c.line(gx + 6, yy, gx + gw - 6, yy)
+
+    # Horizontal QSL vector line tracks (thick crisp obsidian bars)
+    c.setStrokeColorRGB(*INK); c.setLineWidth(2.6); c.setLineCap(1)
+    pad_y = 14
+    span_y = max(12, gh - 2 * pad_y)
+    for idx, segs in enumerate(tracks):
+        ty = gy_top - pad_y - (span_y * idx / float(max(1, len(tracks) - 1))) if len(tracks) > 1 else gy_bot + gh / 2.0
+        for seg in segs:
+            if not isinstance(seg, list) or len(seg) != 2:
+                continue
+            s_bq, e_bq = float(seg[0]), float(seg[1])
+            x1 = gx + 8 + max(0.0, min(float(grid_n), s_bq)) * col_w + 1.5
+            x2 = gx + 8 + max(0.0, min(float(grid_n), e_bq)) * col_w - 1.5
+            if x2 > x1:
+                c.line(x1, ty, x2, ty)
+    c.restoreState()
+
+    # Mathematical metadata & SIL-188 formula footer
+    c.setFont("Mono-Bold", 7.2); c.setFillColorRGB(*INK)
+    c.drawString(x + 14, y_top - ch + 20, f"SIL-188: {formula}   ·   Estado: {status}")
+    c.setFont("Mono", 5.9); c.setFillColorRGB(*MUTED)
+    c.drawString(x + 14, y_top - ch + 9, f"||z||2 = {norm}  ·  Phi(z) = {phase} rad  ·  Vector FP {fp}  ·  {grid_n} bq")
+
+
 def page_codes(c, req, rows, page):
     """Codes chosen in OpencriptG › PSOT (signed in credentialSubject.codes), in their order, from page 3 on."""
     frame(c, page, req["_pages"], req)
@@ -437,6 +495,11 @@ def page_codes(c, req, rows, page):
         for slot, idx in enumerate(r):
             draw_code_card(c, codes[idx], idx, len(codes), 58 + slot * (cw + CODES_GAP), y_top, cw, ch)
         y_top -= ch + CODES_GAP
+    qsl = req.get("qsl")
+    if page == 3 and isinstance(qsl, dict) and qsl.get("tracks"):
+        qsl_h = min(148, max(108, y_top - CODES_FLOOR))
+        if y_top - qsl_h >= CODES_FLOOR - 4:
+            draw_qsl_card(c, qsl, 58, y_top, full, qsl_h)
 
 
 ORIGINS = {"catalogo": "Catálogo OpencriptG", "historial": "Historial de OpencriptG", "manual": "Escrito a mano"}

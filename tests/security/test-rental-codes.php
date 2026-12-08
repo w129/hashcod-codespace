@@ -244,6 +244,22 @@ try {
     $rExpired = httpCall('POST', "{$origin}/api/platform-auth", $signupHeaders, json_encode(['action' => 'pq-signup', 'rentalPlan' => '24h', 'rentalCode' => $expiredCode]));
     check($rExpired['status'] === 403, 'pq-signup rejects expired 24h code with 403');
     check(!str_contains($rExpired['body'], $live24), 'expired-code 403 never leaks expected 24h code');
+
+    // Look-alike billing values are NOT RaaS: they still need a valid plan + code.
+    // (Kept to 3 calls: with the 8 above and the RaaS call below this run uses exactly the 12/600s code-attempt budget.)
+    foreach (['RAAS', "raas\x00"] as $fake) {
+        $rFake = httpCall('POST', "{$origin}/api/platform-auth", $signupHeaders, json_encode(['action' => 'pq-signup', 'billing' => $fake]));
+        check($rFake['status'] === 400, 'pq-signup treats billing ' . json_encode($fake) . ' as non-RaaS (400)');
+    }
+    $rFakeArr = httpCall('POST', "{$origin}/api/platform-auth", $signupHeaders, json_encode(['action' => 'pq-signup', 'billing' => ['raas']]));
+    check($rFakeArr['status'] === 400, 'pq-signup treats array billing as non-RaaS (400)');
+
+    // RaaS (exact): no rental code required — passes the plan/code gate and reaches account creation
+    // (200 with a real auth backend, 503 when GoTrue/keygen is unavailable in this sandbox; never 400/403)
+    $rRaas = httpCall('POST', "{$origin}/api/platform-auth", $signupHeaders, json_encode(['action' => 'pq-signup', 'billing' => 'raas']));
+    check(!in_array($rRaas['status'], [400, 403], true), 'pq-signup billing=raas skips the rental code gate (got ' . $rRaas['status'] . ')');
+    check(in_array($rRaas['status'], [200, 503], true), 'pq-signup billing=raas reaches account creation');
+    check(!str_contains($rRaas['body'], $live5) && !str_contains($rRaas['body'], $live15) && !str_contains($rRaas['body'], $live24), 'RaaS signup response never leaks any rental code');
 } finally {
     foreach ($pipes as $p) {
         if (is_resource($p)) fclose($p);

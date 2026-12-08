@@ -186,3 +186,14 @@ body.hau-open { overflow: hidden !important; }
 .hau-rent-wa:focus-visible { outline: 2px solid #40c351; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .hau-rental-plan { transition: none; } }
 
+/* «Continuar con RaaS»: account without rental code, pay-per-use activation from the checkout */
+.hau-raas-or { display: flex; align-items: center; gap: 10px; width: 100%; margin: 6px 0 0; color: #6b6a63; font-size: 12px; }
+.hau-raas-or::before, .hau-raas-or::after { content: ''; flex: 1; height: 1px; background: #d9d6cc; }
+.hau-raas-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 16px; border: 1.5px solid #141413; border-radius: 10px;
+  background: #fff; color: #141413; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .16s ease, color .16s ease; }
+.hau-raas-button:hover:not(:disabled) { background: #141413; color: #fff; }
+.hau-raas-button:focus-visible { outline: 2px solid #141413; outline-offset: 3px; }
+.hau-raas-button:disabled { opacity: .5; cursor: not-allowed; }
+.hau-raas-note { margin: 0; font-size: 12px; line-height: 1.45; color: #6b6a63; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .hau-raas-button { transition: none; } }
+

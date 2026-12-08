@@ -181,8 +181,10 @@ if ($action === 'pq-invite') {
 
 if ($action === 'pq-signup') {
     // Rental-code gated sign-up: requires a valid hourly plan (5h, 15h, 24h) and its active 5-minute rotating code
-    // before minting the account's hybrid key pair (ML-DSA-87 / Dilithium-5 + Ed448). Guarded by Cloudflare Turnstile
-    // when configured, a code-attempt rate limit, and burst/daily account-creation limits.
+    // before minting the account's hybrid key pair (ML-DSA-87 / Dilithium-5 + Ed448) — or, with billing === 'raas'
+    // exactly, no code: the account starts on free access and Premium+ RaaS (pay per use) is activated from the
+    // checkout by the administrator, as open sign-up always worked. Guarded by Cloudflare Turnstile when configured,
+    // a code-attempt rate limit, and burst/daily account-creation limits on both paths.
     policyConsentGuard();
     hashcodAuthLimit('auth-pq-signup-code', 12, 600);
     if (cfTurnstileIsEnabled()) {
@@ -191,13 +193,17 @@ if ($action === 'pq-signup') {
         $cfResult = cfTurnstileVerify($cfToken);
         if (empty($cfResult['ok'])) hcsJson(['ok' => false, 'error' => 'No se pudo confirmar la verificación de Cloudflare. Vuelve a marcar la casilla e intenta de nuevo.', 'turnstileFailed' => true], 403);
     }
-    $rentalPlan = is_string($body['rentalPlan'] ?? null) ? $body['rentalPlan'] : '';
-    if (!rentalPlanValid($rentalPlan)) {
-        hcsJson(['ok' => false, 'error' => 'Selecciona un plan de alquiler válido (5h, 15h o 24h).'], 400);
-    }
-    $rentalCode = is_string($body['rentalCode'] ?? null) ? $body['rentalCode'] : '';
-    if (!rentalCodeVerify($rentalPlan, $rentalCode)) {
-        hcsJson(['ok' => false, 'error' => 'Código inválido o expirado para este plan. Solicita el código vigente.'], 403);
+    $raasSignup = ($body['billing'] ?? null) === 'raas';
+    $rentalPlan = null;
+    if (!$raasSignup) {
+        $rentalPlan = is_string($body['rentalPlan'] ?? null) ? $body['rentalPlan'] : '';
+        if (!rentalPlanValid($rentalPlan)) {
+            hcsJson(['ok' => false, 'error' => 'Selecciona un plan de alquiler válido (5h, 15h o 24h) o continúa con RaaS.'], 400);
+        }
+        $rentalCode = is_string($body['rentalCode'] ?? null) ? $body['rentalCode'] : '';
+        if (!rentalCodeVerify($rentalPlan, $rentalCode)) {
+            hcsJson(['ok' => false, 'error' => 'Código inválido o expirado para este plan. Solicita el código vigente.'], 403);
+        }
     }
     hashcodAuthLimit('auth-pq-signup', 4, 600);
     hashcodAuthLimit('auth-pq-signup-day', 12, 86400);

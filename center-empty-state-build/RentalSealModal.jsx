@@ -25,17 +25,17 @@ const fmtSize = n => (n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048
  * Computes the file SHA-512 / Merkle root locally and POSTs to /api/constancia/mine/seal,
  * which always seals Dilithium-5 (ML-DSA-87), HMAC-SHA-512, and AES-256-GCM onto page 3 of the PDF.
  */
-export default function RentalSealModal({ rental, onClose, onIssued }) {
+export default function RentalSealModal({ rental, onClose, onIssued, initialAssetName = '', initialAiUse = 'none' }) {
   const [form, setForm] = useState({
     holderType: 'persona_fisica',
     holderName: '',
     taxId: '',
-    assetName: '',
+    assetName: initialAssetName,
     assetType: 'output',
     version: '1',
     license: '',
     description: '',
-    aiUse: 'none',
+    aiUse: AI_USE[initialAiUse] ? initialAiUse : 'none',
     visibility: 'public',
     declaration: false,
   });

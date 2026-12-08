@@ -496,7 +496,7 @@ function constanciaHandleApi($uri): bool {
             constanciaAssignOwner(constanciaDb(), $result['number'], $owner);
             $row = constanciaRowByNumber(constanciaDb(), $result['number']);
             $pdfReady = false;
-            try { constanciaStoredPdf($row); $pdfReady = true; } catch (Throwable) { /* PDF can be regenerated on download */ }
+            try { constanciaStoredPdf($row); $pdfReady = true; } catch (Throwable $pdfErr) { error_log('constancia mine/seal pdf render failed: ' . $pdfErr->getMessage()); }
             constanciaJson([
                 'ok' => true,
                 'number' => $result['number'],

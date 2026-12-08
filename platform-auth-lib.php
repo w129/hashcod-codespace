@@ -81,6 +81,32 @@ function hashcodAuthRentalActive(?array $session = null): ?array {
     $session ??= hashcodAuthSession();
     if ($session === null) return null;
     $rental = hashcodAuthRentalFromArray($session['rental'] ?? null);
+    // Pre-deploy sessions may not carry `rental` in the cookie yet: check local account record or GoTrue once per 60 s.
+    if ($rental === null && is_string($session['uid'] ?? null) && $session['uid'] !== '') {
+        $cacheKey = 'hashcod_auth_rental_v1_' . hash('sha256', $session['uid']);
+        $cached = function_exists('l8CacheGet') ? l8CacheGet($cacheKey) : null;
+        if (is_array($cached) && array_key_exists('rental', $cached)) {
+            $rental = hashcodAuthRentalFromArray($cached['rental']);
+        } else {
+            if (is_file(__DIR__ . '/pq-accounts-lib.php')) {
+                require_once __DIR__ . '/pq-accounts-lib.php';
+                $dni = pqAccountsNormalizeDni($session['email'] ?? null);
+                if ($dni !== null) {
+                    $acc = pqAccountsReadJson(pqAccountsAccountPath($dni));
+                    if (is_array($acc) && hash_equals((string)($acc['uid'] ?? ''), $session['uid'])) {
+                        $rental = hashcodAuthRentalFromArray($acc['rental'] ?? null);
+                    }
+                }
+            }
+            if ($rental === null && hashcodAuthAdminKey() !== '') {
+                $r = hashcodAuthAdmin('GET', '/users/' . rawurlencode($session['uid']), null, 3);
+                if ($r['status'] === 200 && is_array($r['data'])) {
+                    $rental = hashcodAuthRental($r['data']);
+                }
+            }
+            if (function_exists('l8CacheSet')) l8CacheSet($cacheKey, ['rental' => $rental], 60);
+        }
+    }
     if ($rental === null || $rental['expiresAt'] <= time()) return null;
     return $rental;
 }

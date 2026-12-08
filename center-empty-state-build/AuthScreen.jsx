@@ -248,6 +248,24 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     setError(data?.error || 'No se pudo iniciar el acceso de invitado. Intenta de nuevo.');
   }
 
+  // One request for both ways of creating an account: rental plan + its current code, or RaaS (pay per use, no code).
+  async function requestSignup(extra) {
+    const signupToken = currentTurnstileToken();
+    if (turnstileRequired && !signupToken) return setError('Completa la verificación de Cloudflare antes de crear tu cuenta.');
+    setBusy(true); setError(''); setNotice('Creando tu cuenta y tu xu.dni…');
+    const { ok, data } = await call({ action: 'pq-signup', turnstileToken: signupToken, ...extra });
+    setBusy(false); setNotice('');
+    if (ok && data.signedIn && data.privateFile) { setFresh({ kind: 'pq-created', dni: data.dni, privateFile: data.privateFile }); return; }
+    resetTurnstile();
+    setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
+  }
+
+  // RaaS: the account is created without a rental code and starts on free access; Premium+ RaaS is activated from the checkout.
+  async function signupWithRaas() {
+    if (busy) return;
+    await requestSignup({ billing: 'raas' });
+  }
+
   async function submit(event) {
     event.preventDefault();
     if (busy) return;
@@ -264,18 +282,12 @@ export default function AuthScreen({ providers, available = true, recovery = fal
       return;
     }
 
-    // Creating an account requires the active 5-minute rotating code for the selected hourly rental plan.
+    // Creating an account requires the active 5-minute rotating code for the selected hourly rental plan
+    // (or the separate «Continuar con RaaS» button, which needs no code).
     if (signup) {
       const trimmedCode = rentalCode.trim();
       if (!trimmedCode) return setError('Ingresa el código de alquiler vigente para este plan.');
-      const signupToken = currentTurnstileToken();
-      if (turnstileRequired && !signupToken) return setError('Completa la verificación de Cloudflare antes de crear tu cuenta.');
-      setBusy(true); setNotice('Creando tu cuenta y tu xu.dni…');
-      const { ok, data } = await call({ action: 'pq-signup', turnstileToken: signupToken, rentalPlan, rentalCode: trimmedCode });
-      setBusy(false); setNotice('');
-      if (ok && data.signedIn && data.privateFile) { setFresh({ kind: 'pq-created', dni: data.dni, privateFile: data.privateFile }); return; }
-      resetTurnstile();
-      setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
+      await requestSignup({ rentalPlan, rentalCode: trimmedCode });
       return;
     }
 
@@ -375,6 +387,11 @@ export default function AuthScreen({ providers, available = true, recovery = fal
             </button>
             <p className="hau-create-title">{busy ? 'Creando tu cuenta…' : 'Toca para crear tu cuenta'}</p>
             <p className="hau-keydrop-hint">Ingresa el código vigente de tu plan ({rentalPlan}) para recibir tu <b>xu.dni</b> (Dilithium-5 / ML-DSA-87) e iniciar sesión.</p>
+            <div className="hau-raas-or" aria-hidden="true"><span>o</span></div>
+            <button type="button" className="hau-raas-button" data-testid="signup-raas" onClick={signupWithRaas} disabled={busy || (turnstileRequired && !turnstileToken)} aria-label="Continuar con RaaS, pago por uso, sin código de alquiler">
+              <span>Continuar con RaaS · pago por uso</span><span aria-hidden="true">→</span>
+            </button>
+            <p className="hau-raas-note">Sin código: tu cuenta empieza con acceso gratuito y activas Premium+ RaaS cuando quieras. Pagas solo lo que usas.</p>
           </div>}
           {useKey && <KeyFileDrop label="Tu xu.dni" hint="El archivo xu.dni que descargaste cuando creaste tu cuenta." file={privateKeyName} error={privateKeyError} disabled={busy}
             icon={<XuDniIcon className="hau-keydrop-icon" />} emptyText="Arrastra tu xu.dni aquí o haz clic para elegirlo" accept=".dni,.json,application/json"

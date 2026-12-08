@@ -195,6 +195,21 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         assert.equal(resp.status(), 403, 'cross-plan 5h code rejected for 15h by backend');
         const errText = await dialog.locator('.hau-error').innerText();
         assert.ok(errText.length > 0 && !errText.includes(live15h), 'backend error shown without leaking 15h code');
+
+        // «Continuar con RaaS» button sends billing='raas' and bypasses the rental-code gate (never 400/403)
+        const raasBtn = dialog.locator('[data-testid="signup-raas"]');
+        await raasBtn.waitFor({ timeout: 5000 });
+        await dialog.locator('#hau-rental-code').fill('');
+        const [raasReq, raasResp] = await Promise.all([
+          page.waitForRequest((req) => req.url().includes('/api/platform-auth') && req.method() === 'POST'),
+          page.waitForResponse((r) => r.url().includes('/api/platform-auth') && r.request().method() === 'POST'),
+          raasBtn.click(),
+        ]);
+        const raasPayload = JSON.parse(raasReq.postData() || '{}');
+        assert.equal(raasPayload.action, 'pq-signup', 'RaaS button triggers pq-signup');
+        assert.equal(raasPayload.billing, 'raas', 'RaaS button sends billing="raas"');
+        assert.equal(raasPayload.rentalCode, undefined, 'RaaS signup omits rentalCode');
+        assert.ok(raasResp.status() !== 400 && raasResp.status() !== 403, `RaaS signup skips rental-code gate (status ${raasResp.status()})`);
       }
 
       await context.close();

@@ -433,16 +433,6 @@ html.hlp-open body > :not(#hashcodLandingMount) { visibility: hidden !important;
   flex-shrink: 0;
 }
 
-.hlp-standard-item svg.hlp-std-nist {
-  width: auto;
-  height: 11px;
-}
-
-.hlp-standard-item svg.hlp-std-openssl {
-  width: auto;
-  height: 12px;
-}
-
 .hlp-standard-item .hlp-std-img {
   width: 17px;
   height: 17px;

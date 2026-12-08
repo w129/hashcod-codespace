@@ -68,6 +68,75 @@ check(count($merged) === CONSTANCIA_CODES_MAX, 'merged codes capped at CONSTANCI
 check($merged[0]['label'] === 'Dilithium-5 (ML-DSA-87)' && $merged[1]['label'] === 'HMAC-SHA-512' && $merged[2]['label'] === 'AES-256-GCM', 'mandatory 3 codes come first in order');
 check($merged[1]['value'] !== 'spoofed', 'caller cannot spoof mandatory HMAC-SHA-512 code');
 
+// ── 1b. Real physical PDF rendering & Page 3 verification (when reportlab/pypdf/PIL are available) ──
+$pyBin = constanciaPython();
+$hasPdfDeps = false;
+$depProbe = @proc_open([$pyBin, '-c', 'import reportlab, pypdf, PIL'], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $dp);
+if (is_resource($depProbe)) {
+    fclose($dp[0]); fclose($dp[1]); fclose($dp[2]);
+    $hasPdfDeps = (proc_close($depProbe) === 0);
+}
+if ($hasPdfDeps) {
+    $doc = [
+        '@context' => ['https://www.w3.org/ns/credentials/v2'],
+        'id' => 'urn:uuid:' . constanciaUuid4(),
+        'type' => ['VerifiableCredential', 'HashcodAssetCredential'],
+        'issuer' => constanciaIssuerDid(),
+        'validFrom' => $validFrom,
+        'credentialSubject' => [
+            'constancia' => 'HC-2026-000001',
+            'holder' => ['type' => 'persona_fisica', 'name' => 'Ana Pérez'],
+            'asset' => ['name' => 'Obra de Prueba', 'type' => 'output', 'version' => '1.0', 'digest' => ['alg' => 'SHA-512', 'value' => $digest], 'merkleRoot' => null],
+            'declaration' => ['authorship' => true, 'aiUse' => 'none', 'text' => CONSTANCIA_DECLARATION],
+            'visibility' => 'public',
+            'codes' => $codes,
+        ],
+    ];
+    $signedDoc = constanciaSignCredential($doc, $keypair);
+    $fp = constanciaFingerprint($signedDoc);
+    $cod = constanciaBuildCod(['credential.json' => constanciaJcs($signedDoc)]);
+    $fakeRow = [
+        'number' => 'HC-2026-000001',
+        'credential_json' => json_encode($signedDoc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        'merkle_root' => null,
+        'tsa_gen_time' => $validFrom,
+        'tsa_name' => 'Sectigo TSA',
+        'tsa_url' => 'https://timestamp.sectigo.com',
+        'holder_name' => 'Ana Pérez',
+        'asset_name' => 'Obra de Prueba',
+        'asset_type' => 'output',
+        'version' => '1.0',
+        'description' => 'Constancia de prueba',
+        'license' => '',
+        'ai_use' => 'none',
+        'digest' => $digest,
+        'fingerprint' => $fp,
+        'seal_seed' => $fp,
+        'cod' => $cod,
+        'visibility' => 'public',
+        'status' => 'vigente',
+    ];
+    $pdfBytes = constanciaRenderPdf($fakeRow);
+    check(strncmp($pdfBytes, '%PDF-', 5) === 0 && strlen($pdfBytes) > 5000, 'constanciaRenderPdf generates a real physical PDF (' . strlen($pdfBytes) . ' bytes)');
+
+    // Inspect the generated PDF with pypdf: must have >= 3 pages, and page 3 must contain Dilithium-5, HMAC-SHA-512, and AES-256-GCM
+    $inspect = @proc_open(
+        [$pyBin, '-c', 'import io, json, sys; from pypdf import PdfReader; r = PdfReader(io.BytesIO(sys.stdin.buffer.read())); print(json.dumps({"pages": len(r.pages), "p3": r.pages[2].extract_text() if len(r.pages) >= 3 else ""}))'],
+        [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+        $ip
+    );
+    check(is_resource($inspect), 'pypdf inspector launched');
+    fwrite($ip[0], $pdfBytes); fclose($ip[0]);
+    $insOut = stream_get_contents($ip[1]); fclose($ip[1]); fclose($ip[2]);
+    check(proc_close($inspect) === 0, 'pypdf parsed rendered PDF cleanly');
+    $pdfInfo = json_decode((string)$insOut, true);
+    check(is_array($pdfInfo) && ($pdfInfo['pages'] ?? 0) === 3, 'rendered PDF has exactly 3 pages');
+    $p3 = (string)($pdfInfo['p3'] ?? '');
+    check(str_contains($p3, 'Dilithium-5 (ML-DSA-87)'), 'PDF page 3 physically contains Dilithium-5 (ML-DSA-87)');
+    check(str_contains($p3, 'HMAC-SHA-512'), 'PDF page 3 physically contains HMAC-SHA-512');
+    check(str_contains($p3, 'AES-256-GCM'), 'PDF page 3 physically contains AES-256-GCM');
+}
+
 // ── 2. Unit tests: hashcodAuthRentalFromArray / hashcodAuthRentalActive ──
 $now = time();
 check(hashcodAuthRentalFromArray(['plan' => '5h', 'hours' => 5, 'startedAt' => $now - 60, 'expiresAt' => $now + 3600]) !== null, 'valid 5h rental accepted');

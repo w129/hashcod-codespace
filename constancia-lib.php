@@ -899,7 +899,11 @@ function constanciaCapabilities(): array {
 
 /* ---------- PDF ---------- */
 
-function constanciaPython(): string { return is_executable('/opt/l8-py/bin/python') ? '/opt/l8-py/bin/python' : 'python3'; }
+function constanciaPython(): string {
+    $custom = constanciaEnv('HASHCOD_PYTHON_BIN');
+    if ($custom !== '' && is_executable($custom)) return $custom;
+    return is_executable('/opt/l8-py/bin/python') ? '/opt/l8-py/bin/python' : 'python3';
+}
 
 /** Renders the constancia PDF (with the .cod embedded) for a constancias row. Throws RuntimeException on failure. */
 function constanciaRenderPdf(array $row): string {

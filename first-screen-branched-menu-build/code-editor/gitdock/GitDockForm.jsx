@@ -50,7 +50,7 @@ export default function GitDockForm({ initial, ids, onSave, onCancel, busy, curr
     if (d.source_url && !/^https:\/\//i.test(d.source_url)) return setError('El enlace de la fuente tiene que empezar por https://');
     if (d.valid_from && d.valid_to && d.valid_from > d.valid_to) return setError('«Válido hasta» tiene que ser después de «Válido desde».');
     if (d.superseded_by === d.id) return setError('Un recurso no se puede reemplazar a sí mismo.');
-    if (new Blob([d.body]).size > 256 * 1024) return setError('El cuerpo pasa de 256 KB, el máximo de GitDock.');
+    if (new Blob([d.body]).size > 256 * 1024) return setError('El cuerpo pasa de 256 KB, el máximo de Dock.');
     let body = d.body;
     if (canSeal && d.seal) {
       if (pass.a.length < 8) return setError('La frase del sello necesita al menos 8 caracteres.');
@@ -70,7 +70,7 @@ export default function GitDockForm({ initial, ids, onSave, onCancel, busy, curr
   const mode = MODES.find(m => m[0] === d.recall_mode);
   return <form className="hgdw-form" onSubmit={submit} noValidate aria-label={d.edit ? `Editar ${d.title}` : 'Nuevo recurso'}>
     <div className="hgdw-form-head">
-      <div><h3>{d.edit ? 'Editar recurso' : 'Nuevo recurso'}</h3><p>{d.edit ? <>Cambias <code>{d.id}</code>. Si alguien lo cambió mientras tanto, GitDock no lo pisa.</> : 'Se guarda en tu bóveda y gitdock.exe lo baja en su próxima sincronización.'}</p></div>
+      <div><h3>{d.edit ? 'Editar recurso' : 'Nuevo recurso'}</h3><p>{d.edit ? <>Cambias <code>{d.id}</code>. Si alguien lo cambió mientras tanto, Dock no lo pisa.</> : 'Se guarda en tu bóveda y gitdock.exe lo baja en su próxima sincronización.'}</p></div>
       {!d.edit && current?.doc && <button type="button" className="hgd-btn" onClick={() => set({ body: current.doc, title: d.title || current.title, ...(d.autoId ? { id: slugify(current.name.replace(/\.(md|markdown)$/i, '')) } : {}) })}>Usar «{current.name}»</button>}
     </div>
     {error && <p className="hgd-note" role="alert">{error}</p>}
@@ -143,7 +143,7 @@ export default function GitDockForm({ initial, ids, onSave, onCancel, busy, curr
     <div className="hgdw-form-foot">
       <button type="button" className="hgd-btn hgd-btn--ghost" onClick={onCancel}>Cancelar</button>
       <button type="submit" className="hgd-btn hgd-btn--primary" data-gitdock="save" disabled={busy || sealing} aria-busy={busy || sealing}>
-        {sealing ? 'Sellando…' : busy ? 'Guardando…' : d.edit ? 'Guardar cambios' : 'Guardar en GitDock'}</button>
+        {sealing ? 'Sellando…' : busy ? 'Guardando…' : d.edit ? 'Guardar cambios' : 'Guardar en Dock'}</button>
     </div>
   </form>;
 }

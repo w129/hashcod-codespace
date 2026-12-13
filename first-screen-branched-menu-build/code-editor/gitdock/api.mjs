@@ -21,7 +21,7 @@ export async function call(body) {
   try { d = await res.json(); } catch { /* respuesta vacía o la página de error de un proxy */ }
   if (!res.ok || !d?.ok) {
     const gateway = [502, 503, 504].includes(res.status);
-    const msg = d?.error || (res.status === 401 ? 'Inicia sesión en tu cuenta de Hashcod para usar GitDock.' : gateway ? 'Hashcod no responde ahora.' : 'GitDock no respondió. Intenta de nuevo.');
+    const msg = d?.error || (res.status === 401 ? 'Inicia sesión en tu cuenta de Hashcod para usar Dock.' : gateway ? 'Hashcod no responde ahora.' : 'Dock no respondió. Intenta de nuevo.');
     throw new GitDockError(msg, { code: d?.code || (res.status === 401 ? 'login' : ''), status: res.status, network: gateway && !d?.code });
   }
   return d;

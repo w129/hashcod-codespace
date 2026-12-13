@@ -45,7 +45,7 @@ async function openEnvelope(json, passphrase) {
   let env;
   try { env = JSON.parse(json); } catch { throw new Error('El sobre está dañado (su JSON no se puede leer).'); }
   if (!env || typeof env !== 'object') throw new Error('El sobre está dañado.');
-  if (env.alg !== 'AES-256-GCM' || env.kdf !== 'PBKDF2WithHmacSHA256') throw new Error('Este sobre usa un cifrado que GitDock no conoce.');
+  if (env.alg !== 'AES-256-GCM' || env.kdf !== 'PBKDF2WithHmacSHA256') throw new Error('Este sobre usa un cifrado que Dock no conoce.');
   const it = env.iterations, tag = env.tag_bits ?? 128;
   if (!Number.isInteger(it) || it < 1 || it > 1000000) throw new Error('El sobre está dañado (iteraciones no válidas).');
   if (tag !== 128) throw new Error('El sobre está dañado (etiqueta GCM no válida).');

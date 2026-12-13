@@ -2,14 +2,14 @@
 
 Hashcod habla el protocolo de **gitdock** (el programa de escritorio `gitdock.exe` con su base SQLite sin conexión y su consola TUI):
 la plataforma es el servidor HTTPS + WSS, así que gitdock se sincroniza con tu cuenta sin montar otro servidor. Cada cuenta tiene su
-bóveda de recursos Markdown; en el MCSI skill-creation, el botón **GitDock** de la barra de Markdown (la computadora retro, a la
+bóveda de recursos Markdown; en el MCSI skill-creation, el botón **Dock** de la barra de Markdown (la computadora retro, a la
 derecha del traductor) abre la ventana completa: sube el archivo abierto, abre lo que gitdock subió y hace todo lo demás de gitdock.
 
 ## Todo gitdock dentro del MCSI (sin gitdock.exe)
 
 El botón de la barra abre directamente la ventana completa con todo lo que hace gitdock, sin instalar nada (ya no hay ventanita
 intermedia). Por pedido del dueño, su título es **solo el icono** (la computadora retro), sin nombre a la vista; el nombre accesible
-queda en `aria-label`. En la cabecera, **Subir este archivo** sube el `.md` abierto tal como está en el editor (también lo no guardado);
+queda en `aria-label` («Dock»). En la cabecera, **Subir este archivo** sube el `.md` abierto tal como está en el editor (también lo no guardado);
 abrir algo en el editor desde la ventana la cierra para que se vea el archivo.
 
 | Sección | Qué hace |
@@ -30,7 +30,7 @@ para decidir («Subir mi versión» o «Descartar»), como la cola `pendiente_de
 
 ## Conectar gitdock.exe
 
-1. En el editor, abre un `.md`, pulsa **GitDock**, ve a **Conectar** y crea un token («Crear token»). Cópialo: se muestra **una sola vez**; aquí solo se
+1. En el editor, abre un `.md`, pulsa **Dock**, ve a **Conectar** y crea un token («Crear token»). Cópialo: se muestra **una sola vez**; aquí solo se
    guarda su huella SHA-256.
 2. En la carpeta de gitdock, en PowerShell (la ventana trae estos comandos con tu dirección y tu token):
 

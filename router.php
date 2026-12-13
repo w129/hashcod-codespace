@@ -54,8 +54,6 @@ raasDebtRouterGate($bootstrapSyncPath);
 if ($bootstrapSyncPath === '/hfm/preview') { require __DIR__ . '/hfm-qr-page.php'; exit; }
 // MCSI skill-creation en su propia página (Jupyter MFA › Other › «MCSI skill-creation» la abre en una pestaña). skills-editor-page.php
 if ($bootstrapSyncPath === '/skills-editor') { require_once __DIR__ . '/skills-editor-page.php'; skillsEditorPageServe(); }
-// CCS con el editor MCSI ya dentro de la página. ccs-page.php
-if ($bootstrapSyncPath === '/ccs' || $bootstrapSyncPath === '/ccs/') { require_once __DIR__ . '/ccs-page.php'; ccsPageServe(); }
 if ($bootstrapSyncPath === '/validar') { require_once __DIR__ . '/account-qr-page.php'; accountQrPageServe(); }
 // The platform manual (PDF, public): opened from the «Manual» button and the end of the guided tour.
 if ($bootstrapSyncPath === '/manual.pdf') {

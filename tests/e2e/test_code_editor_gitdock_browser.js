@@ -74,7 +74,8 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     // 1) el botón, a la derecha del traductor; icono lineal
     const btn = card.locator('.hce-md-btn[data-md="gitdock"]');
     assert.equal(await card.locator('.hce-md-btn[data-md="translate"]').evaluate(b => b.nextElementSibling?.getAttribute('data-md')), 'gitdock', 'justo a la derecha del traductor');
-    assert.equal(await btn.getAttribute('aria-label'), 'GitDock: sincronizar con gitdock.exe');
+    assert.equal(await btn.getAttribute('aria-label'), 'Dock: sincronizar con gitdock.exe');
+    assert.equal(await btn.getAttribute('title'), 'Dock: tus .md, skills y memoria para agentes');
     assert.equal(await btn.locator('svg[stroke="currentColor"][fill="none"]').count(), 1, 'icono lineal');
     assert.equal(await btn.locator('svg [fill]:not([fill="none"])').count(), 0, 'sin rellenos');
 
@@ -110,7 +111,7 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
 
     // 4) subir el .md abierto (botón de la cabecera de la ventana)
     await win.locator('[data-gitdock="push"]').click();
-    await toast('Subido a GitDock como «skill»');
+    await toast('Subido a Dock como «skill»');
     await win.locator('[data-gitdock="reader"] h3', { hasText: 'Guía de GitDock' }).waitFor();
     let r = await protocol('GET', '/api/resources/skill');
     assert.equal(r.status, 200);

@@ -65,8 +65,9 @@ const shots = process.env.EDITOR_SHOTS;
     await win.waitFor();
     assert.equal(await page.locator('.hgd-popover').count(), 0, 'sin ventanita intermedia');
     const winHead = (await win.locator('.hgdw-head').innerText()).trim();
-    assert.ok(!/gitdock/i.test(winHead), 'el título de la ventana no muestra el nombre: ' + winHead);
+    assert.ok(!/dock/i.test(winHead), 'el título de la ventana no muestra el nombre: ' + winHead);
     assert.equal(await win.locator('.hgdw-head .hgdw-logo svg').count(), 1, 'el título de la ventana es el icono');
+    assert.equal(await win.getAttribute('aria-label'), 'Dock');
     assert.equal(await win.getAttribute('aria-modal'), 'true');
 
     // 2) vacía → biblioteca inicial (17)

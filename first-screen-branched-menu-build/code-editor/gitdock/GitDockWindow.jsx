@@ -289,7 +289,7 @@ export default function GitDockWindow({ dark, getCurrent, onOpen: openFile, onTo
   };
   const push = () => {
     const c = getCurrent?.(); if (!c) return;
-    act('push', { action: 'push', name: c.name, title: gitdockTitle(c.name, c.doc), body: c.doc }, r => { onToast?.(`Subido a GitDock como «${r.pushed.id}».`); setSelected(r.pushed.id); setDraft(null); setTab('vault'); });
+    act('push', { action: 'push', name: c.name, title: gitdockTitle(c.name, c.doc), body: c.doc }, r => { onToast?.(`Subido a Dock como «${r.pushed.id}».`); setSelected(r.pushed.id); setDraft(null); setTab('vault'); });
   };
   const go = t => { setTab(t); setNote(''); if (t === 'new') setDraft(d => (d && !d.edit ? d : emptyDraft(getCurrent ? { ...getCurrent() } : null))); };
   const edit = d => { setDraft(d); setTab('new'); setNote(''); };
@@ -312,7 +312,7 @@ export default function GitDockWindow({ dark, getCurrent, onOpen: openFile, onTo
                     <Connect d={d} busy={busy} act={act} onToast={onToast} headingId="hgdw-connect-h" title="Tokens y comandos" /></div>;
 
   return createPortal(<div className="hce-modal-backdrop hgdw-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
-    <div ref={dialog} className={`hgdw${dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label="GitDock" onKeyDown={keys} data-gitdock="window">
+    <div ref={dialog} className={`hgdw${dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label="Dock" onKeyDown={keys} data-gitdock="window">
       <header className="hgdw-head">
         {/* El título es solo el icono (pedido del dueño): sin nombre a la vista; el nombre accesible está en aria-label del diálogo. */}
         <span className="hgd-logo hgdw-logo" aria-hidden="true"><MarkdownGitDockIcon size={20} /></span>

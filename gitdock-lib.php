@@ -7,7 +7,7 @@ declare(strict_types=1);
  *
  * Diferencias con el servidor de referencia, a propósito:
  * - Multicuenta: cada cuenta de Hashcod tiene su propia bóveda; el token Bearer dice de quién es. Sin token no hay bóveda, así que
- *   todo (menos /api/health) pide token. Los tokens los crea la persona en el MCSI skill-creation (botón GitDock de la barra de
+ *   todo (menos /api/health) pide token. Los tokens los crea la persona en el MCSI skill-creation (botón Dock de la barra de
  *   Markdown), se muestran UNA vez y aquí solo se guarda su huella SHA-256.
  * - WSS (/gitdock/api/ws) lo atiende el relevo en Go (ai-relay/gitdock_ws.go): PHP no mantiene conexiones abiertas.
  * - Límites: 300 recursos, 256 KiB por recurso, 6 MiB por bóveda, 5 tokens por cuenta.
@@ -94,7 +94,7 @@ function gdVaultUpdate(string $owner, callable $fn) {
     gdMutate(GD_NS_VAULT, $owner, function (?string $raw) use ($fn, &$result) {
         [$next, $result] = $fn(gdVaultDecode($raw));
         $json = (string)json_encode($next, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        if (strlen($json) > GD_MAX_VAULT) throw new GdError('vault_full', 'Tu bóveda de GitDock llegó a su tamaño máximo (6 MiB): borra algún recurso.', 413);
+        if (strlen($json) > GD_MAX_VAULT) throw new GdError('vault_full', 'Tu bóveda de Dock llegó a su tamaño máximo (6 MiB): borra algún recurso.', 413);
         return $json;
     });
     return $result;
@@ -133,7 +133,7 @@ function gdCreateToken(string $owner, string $label, string $via = 'web'): array
     $id = bin2hex(random_bytes(6));
     $hash = gdTokenHash($token);
     gdVaultUpdate($owner, function (array $v) use ($id, $hash, $label, $token, $via) {
-        if (count($v['tokens']) >= GD_MAX_TOKENS) throw new GdError('too_many_tokens', 'Ya tienes 5 tokens de GitDock: revoca uno que no uses.', 409);
+        if (count($v['tokens']) >= GD_MAX_TOKENS) throw new GdError('too_many_tokens', 'Ya tienes 5 tokens de Dock: revoca uno que no uses.', 409);
         $v['tokens'][] = ['id' => $id, 'hash' => $hash, 'label' => $label, 'prefix' => substr($token, 0, 9), 'created' => time(), 'lastUsed' => 0];
         gdAudit($v, 'token.create', $label, $via);
         return [$v, null];
@@ -268,7 +268,7 @@ function gdUpsert(string $owner, array $p, bool $create, string $via = 'gitdock'
         // guardar «sobre» una versión concreta: si alguien la cambió mientras tanto, no se pisa (la bandeja sin conexión lo usa)
         if ($baseSha !== null && ($old['sha256'] ?? '') !== $baseSha) throw new GdError('stale', "«$id» cambió en la bóveda desde que lo abriste.", 409);
         $p += ($old !== null ? array_intersect_key($old, gdExtDefaults()) : []) + gdExtDefaults();
-        if ($old === null && count($v['resources']) >= GD_MAX_RESOURCES) throw new GdError('vault_full', 'Tu bóveda de GitDock llegó a 300 recursos: borra alguno.', 413);
+        if ($old === null && count($v['resources']) >= GD_MAX_RESOURCES) throw new GdError('vault_full', 'Tu bóveda de Dock llegó a 300 recursos: borra alguno.', 413);
         $integ = gdIntegrity($p['body']);
         $now = gdNow();
         $v['resources'][$id] = $p + ['sha256' => $integ['sha256'], 'crc32' => $integ['crc32'], 'created_at' => $old['created_at'] ?? $now, 'updated_at' => $now];

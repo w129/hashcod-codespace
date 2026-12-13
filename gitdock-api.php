@@ -134,7 +134,7 @@ function gitdockAccountServe(): never {
     if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') hcsJson(['ok' => false, 'error' => 'Petición de otro sitio.'], 403);
     securityBootstrap('api');
     $session = hashcodAuthSession();
-    if ($session === null || ($session['guestUntil'] ?? 0) !== 0) hcsJson(['ok' => false, 'code' => 'login', 'error' => 'Inicia sesión en tu cuenta de Hashcod para conectar GitDock.'], 401);
+    if ($session === null || ($session['guestUntil'] ?? 0) !== 0) hcsJson(['ok' => false, 'code' => 'login', 'error' => 'Inicia sesión en tu cuenta de Hashcod para conectar Dock.'], 401);
     $owner = 'u:' . strtolower((string)$session['uid']);
     // la dirección que gitdock.exe usa: este mismo sitio (con su puerto si no es el 443)
     $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
@@ -169,7 +169,7 @@ function gitdockAccountServe(): never {
             $asOf = gdAsOf($str('as_of'));
             if ($action === 'get') {
                 $res = gdResource($v, $str('id'), gdMode($str('mode')), $asOf);
-                if ($res === null) throw new GdError('not_found', 'Ese recurso ya no está en tu bóveda de GitDock.', 404);
+                if ($res === null) throw new GdError('not_found', 'Ese recurso ya no está en tu bóveda de Dock.', 404);
                 hcsJson(['ok' => true, 'resource' => $res]);
             }
             if ($action === 'recall') hcsJson(['ok' => true, 'recall' => gdRecall($v['resources'], $filters, $str('mode'), $asOf)]);
@@ -216,7 +216,7 @@ function gitdockAccountServe(): never {
             $extra = ['pushed' => gdUpsert($owner, $p, false, 'web')];
         } elseif ($action === 'pull') {
             $res = gdResource(gdVault($owner), (string)($in['id'] ?? ''));
-            if ($res === null) throw new GdError('not_found', 'Ese recurso ya no está en tu bóveda de GitDock.', 404);
+            if ($res === null) throw new GdError('not_found', 'Ese recurso ya no está en tu bóveda de Dock.', 404);
             $extra = ['resource' => ['id' => $res['frontmatter']['id'], 'title' => $res['frontmatter']['title'], 'body' => $res['body'], 'sha256' => $res['frontmatter']['sha256']]];
         } elseif ($action === 'delete') {
             gdDelete($owner, (string)($in['id'] ?? ''), 'web');
@@ -228,6 +228,6 @@ function gitdockAccountServe(): never {
         hcsJson(['ok' => false, 'code' => $e->codeName, 'error' => $e->getMessage()], $e->status === 422 ? 400 : $e->status);
     } catch (Throwable $e) {
         error_log('[gitdock] ' . get_class($e) . ': ' . $e->getMessage());
-        hcsJson(['ok' => false, 'error' => 'GitDock no está disponible ahora. Intenta de nuevo.'], 503);
+        hcsJson(['ok' => false, 'error' => 'Dock no está disponible ahora. Intenta de nuevo.'], 503);
     }
 }

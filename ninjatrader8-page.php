@@ -11,6 +11,25 @@ function ninjatrader8SourcePath(): string
     return __DIR__ . '/ninjatrader8/RiskControlCash.cs';
 }
 
+function ninjatrader8ExtraScripts(): array
+{
+    return [
+        ['file' => 'RccPriorDay.cs', 'name' => 'RCC Día previo', 'about' => 'Dibuja el máximo, el mínimo y el cierre del día anterior.'],
+        ['file' => 'RccApertura.cs', 'name' => 'RCC Apertura', 'about' => 'Dibuja el precio de apertura de la sesión.'],
+        ['file' => 'RccContratos.cs', 'name' => 'RCC Contratos', 'about' => 'Escribe cuántos contratos caben en el riesgo, con el valor del punto del instrumento.'],
+    ];
+}
+
+function ninjatrader8AllowedSource(string $file): ?string
+{
+    if (!preg_match('/^[A-Za-z0-9]+\.cs$/', $file)) return null;
+    $allowed = ['RiskControlCash.cs' => true];
+    foreach (ninjatrader8ExtraScripts() as $script) $allowed[$script['file']] = true;
+    if (!isset($allowed[$file])) return null;
+    $path = __DIR__ . '/ninjatrader8/' . $file;
+    return is_file($path) ? $path : null;
+}
+
 function ninjatrader8Bars(string $source): array
 {
     preg_match_all('/#region Barra (\d+) - ([^\r\n]+)\R(.*?)#endregion/s', $source, $matches, PREG_SET_ORDER);
@@ -121,12 +140,12 @@ function ninjatrader8PageHtml(): string
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css">'
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=2">'
         . '</head><body><main class="sheet">';
     $html .= '<header class="mast"><div class="mark">' . $mark . '</div><div>'
         . '<p class="kicker">NinjaTrader 8</p><h1>Risk Control Cash</h1>'
         . '<p class="lead">Entras tú. El indicador calcula los contratos, coloca el stop y el objetivo, y vigila el límite del día. El código de abajo es el archivo que se compila dentro de NinjaTrader.</p>'
-        . '<div class="actions"><button class="primary" type="button" id="copy-file">Copiar para NinjaTrader</button>'
+        . '<div class="actions"><button class="primary" type="button" id="copy-file" data-copy-file="/ninjatrader8/RiskControlCash.cs">Copiar para NinjaTrader</button>'
         . '<a class="button" href="/ninjatrader8/RiskControlCash.cs" download="RiskControlCash.cs">Descargar RiskControlCash.cs</a></div>'
         . '</div></header>';
     $html .= '<ol class="steps"><li><span>01</span> Copia el archivo en Documentos\\NinjaTrader 8\\bin\\Custom\\Indicators\\</li>'
@@ -157,9 +176,19 @@ function ninjatrader8PageHtml(): string
             . htmlspecialchars($bar['about'], ENT_QUOTES, 'UTF-8') . '</span></span></summary><pre>'
             . htmlspecialchars($bar['code'], ENT_QUOTES, 'UTF-8') . '</pre><div class="bar-tools"><button type="button" data-copy-block>Copiar bloque</button></div></details>';
     }
-    $html .= '</section><section class="notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. Risk Control Cash no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
+    $html .= '</section><section class="more" aria-label="Más scripts"><h2>Más scripts para el gráfico</h2>'
+        . '<p>Se guardan en la misma carpeta Indicators y se compilan con el mismo F5. Aparecen en Indicators con el nombre de la tarjeta. No envían órdenes.</p><div class="scripts">';
+    foreach (ninjatrader8ExtraScripts() as $script) {
+        $href = '/ninjatrader8/' . rawurlencode($script['file']);
+        $html .= '<article class="script"><h3>' . htmlspecialchars($script['name'], ENT_QUOTES, 'UTF-8') . '</h3><p>'
+            . htmlspecialchars($script['about'], ENT_QUOTES, 'UTF-8') . '</p><div class="actions"><button type="button" data-copy-file="'
+            . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">Copiar</button><a class="button" href="'
+            . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '" download="' . htmlspecialchars($script['file'], ENT_QUOTES, 'UTF-8')
+            . '">Descargar</a></div></article>';
+    }
+    $html .= '</div></section><section class="notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. Risk Control Cash no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
     $html .= '</main><footer>Precio: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt">CCXT</a> (MIT), solo lectura de tickers públicos. La interfaz toma el ritmo de las barras y el copiado de Animate UI, y el papel punteado de una libreta.</footer>'
-        . '<script src="/ninjatrader8/size.js"></script><script src="/ninjatrader8/panel.js"></script></body></html>';
+        . '<script src="/ninjatrader8/size.js"></script><script src="/ninjatrader8/panel.js?v=2"></script></body></html>';
     return $html;
 }
 
@@ -206,17 +235,10 @@ function ninjatrader8ServeQuote(): void
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }
 
-function ninjatrader8ServeSource(string $method): void
+function ninjatrader8ServeSource(string $method, string $path, string $file): void
 {
-    $path = ninjatrader8SourcePath();
-    if (!is_file($path)) {
-        http_response_code(404);
-        header('Content-Type: text/plain; charset=utf-8');
-        if ($method !== 'HEAD') echo "Not Found\n";
-        return;
-    }
     header('Content-Type: text/plain; charset=utf-8');
-    header('Content-Disposition: inline; filename="RiskControlCash.cs"');
+    header('Content-Disposition: inline; filename="' . $file . '"');
     if ($method !== 'HEAD') readfile($path);
 }
 
@@ -239,8 +261,15 @@ function ninjatrader8Serve(): void
         ninjatrader8ServeQuote();
         return;
     }
-    if ($path === '/ninjatrader8/RiskControlCash.cs') {
-        ninjatrader8ServeSource($method);
+    if (preg_match('#^/ninjatrader8/([A-Za-z0-9]+\.cs)$#', $path, $match) === 1) {
+        $file = ninjatrader8AllowedSource($match[1]);
+        if ($file === null) {
+            http_response_code(404);
+            header('Content-Type: text/plain; charset=utf-8');
+            if ($method !== 'HEAD') echo "Not Found\n";
+            return;
+        }
+        ninjatrader8ServeSource($method, $file, $match[1]);
         return;
     }
     http_response_code(200);

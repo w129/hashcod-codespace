@@ -116,7 +116,7 @@ button:focus-visible, .button:focus-visible, input:focus-visible, summary:focus-
 button.primary, .button.primary { background: var(--ink); color: #fff; }
 button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-.steps, .calc, .bars, .notice { margin-top: 28px; }
+.steps, .calc, .bars, .more, .notice { margin-top: 28px; }
 
 .steps {
   display: grid;
@@ -246,6 +246,37 @@ input {
 
 .bar-tools { display: flex; justify-content: flex-end; padding: 0 14px 12px; }
 
+.more h2 {
+  margin: 0 0 8px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 32px;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.more > p { margin: 0; max-width: 68ch; color: var(--muted); }
+
+.scripts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.script {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.script h3 { margin: 0; font-size: 16px; }
+.script p { margin: 0; color: var(--muted); font-size: 14px; }
+.script .actions { margin-top: auto; }
+
 .notice {
   padding-top: 8px;
   border-top: 1px solid var(--line);
@@ -263,7 +294,7 @@ footer {
 @media (max-width: 800px) {
   .sheet { padding: 22px 16px; }
   .sheet::before { display: none; }
-  .steps, #calc, .fields { grid-template-columns: 1fr; }
+  .steps, #calc, .fields, .scripts { grid-template-columns: 1fr; }
   .mast { grid-template-columns: 1fr; }
   .bar pre { padding-left: 14px; }
 }

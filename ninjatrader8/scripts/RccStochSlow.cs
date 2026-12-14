@@ -41,11 +41,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.DarkOrange, "%D");
 				AddLine(Brushes.Crimson, 80, "80");
 				AddLine(Brushes.ForestGreen, 20, "20");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccStochSlowGuia", "RCC Estocástico Lento\nCampos: Periodo K=14 | Periodo D=3 | Suavizado=3\nEsperado: Estocástico suavizado (14, 3, 3) con bandas 80/20 para menor ruido intradía.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < PeriodK + PeriodD + Smooth) return;
 			var st = Stochastics(PeriodD, PeriodK, Smooth);
 			Values[0][0] = st.K[0];
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Suavizado", Order = 3, GroupName = "Parametros")]
 		public int Smooth { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccStochSlow[] cacheRccStochSlow;
-		public RccStochSlow RccStochSlow(int periodK, int periodD, int smooth)
+		public RccStochSlow RccStochSlow(int periodK, int periodD, int smooth, bool mostrarGuia)
 		{
-			return RccStochSlow(Input, periodK, periodD, smooth);
+			return RccStochSlow(Input, periodK, periodD, smooth, mostrarGuia);
 		}
 
-		public RccStochSlow RccStochSlow(ISeries<double> input, int periodK, int periodD, int smooth)
+		public RccStochSlow RccStochSlow(ISeries<double> input, int periodK, int periodD, int smooth, bool mostrarGuia)
 		{
 			if (cacheRccStochSlow != null)
 				for (int idx = 0; idx < cacheRccStochSlow.Length; idx++)
-					if (cacheRccStochSlow[idx] != null && cacheRccStochSlow[idx].PeriodK == periodK && cacheRccStochSlow[idx].PeriodD == periodD && cacheRccStochSlow[idx].Smooth == smooth && cacheRccStochSlow[idx].EqualsInput(input))
+					if (cacheRccStochSlow[idx] != null && cacheRccStochSlow[idx].PeriodK == periodK && cacheRccStochSlow[idx].PeriodD == periodD && cacheRccStochSlow[idx].Smooth == smooth && cacheRccStochSlow[idx].MostrarGuia == mostrarGuia && cacheRccStochSlow[idx].EqualsInput(input))
 						return cacheRccStochSlow[idx];
-			return CacheIndicator<RccStochSlow>(new RccStochSlow() { PeriodK = periodK, PeriodD = periodD, Smooth = smooth }, input, ref cacheRccStochSlow);
+			return CacheIndicator<RccStochSlow>(new RccStochSlow() { PeriodK = periodK, PeriodD = periodD, Smooth = smooth, MostrarGuia = mostrarGuia }, input, ref cacheRccStochSlow);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccStochSlow RccStochSlow(int periodK, int periodD, int smooth)
+		public Indicators.RccStochSlow RccStochSlow(int periodK, int periodD, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccStochSlow(Input, periodK, periodD, smooth);
+			return indicator.RccStochSlow(Input, periodK, periodD, smooth, mostrarGuia);
 		}
 
-		public Indicators.RccStochSlow RccStochSlow(ISeries<double> input, int periodK, int periodD, int smooth)
+		public Indicators.RccStochSlow RccStochSlow(ISeries<double> input, int periodK, int periodD, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccStochSlow(input, periodK, periodD, smooth);
+			return indicator.RccStochSlow(input, periodK, periodD, smooth, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccStochSlow RccStochSlow(int periodK, int periodD, int smooth)
+		public Indicators.RccStochSlow RccStochSlow(int periodK, int periodD, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccStochSlow(Input, periodK, periodD, smooth);
+			return indicator.RccStochSlow(Input, periodK, periodD, smooth, mostrarGuia);
 		}
 
-		public Indicators.RccStochSlow RccStochSlow(ISeries<double> input, int periodK, int periodD, int smooth)
+		public Indicators.RccStochSlow RccStochSlow(ISeries<double> input, int periodK, int periodD, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccStochSlow(input, periodK, periodD, smooth);
+			return indicator.RccStochSlow(input, periodK, periodD, smooth, mostrarGuia);
 		}
 	}
 }

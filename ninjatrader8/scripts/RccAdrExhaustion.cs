@@ -41,11 +41,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 1;
 				AddPlot(Brushes.Crimson, "ADR High");
 				AddPlot(Brushes.ForestGreen, "ADR Low");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccAdrExhaustionGuia", "RCC Agotamiento ADR\nCampos: Periodo=10 | Factor=1\nEsperado: Proyecta sobre el gráfico los límites diarios de agotamiento basados en ADR 10.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar == 0) { sHigh = High[0]; sLow = Low[0]; sOpen = Open[0]; return; }
 			if (Bars.IsFirstBarOfSession) { dayRanges.Add(sHigh - sLow); if (dayRanges.Count > Period) dayRanges.RemoveAt(0); sHigh = High[0]; sLow = Low[0]; sOpen = Open[0]; }
 			else { if (High[0] > sHigh) sHigh = High[0]; if (Low[0] < sLow) sLow = Low[0]; }
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccAdrExhaustion[] cacheRccAdrExhaustion;
-		public RccAdrExhaustion RccAdrExhaustion(int period, double multiplier)
+		public RccAdrExhaustion RccAdrExhaustion(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccAdrExhaustion(Input, period, multiplier);
+			return RccAdrExhaustion(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccAdrExhaustion RccAdrExhaustion(ISeries<double> input, int period, double multiplier)
+		public RccAdrExhaustion RccAdrExhaustion(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccAdrExhaustion != null)
 				for (int idx = 0; idx < cacheRccAdrExhaustion.Length; idx++)
-					if (cacheRccAdrExhaustion[idx] != null && cacheRccAdrExhaustion[idx].Period == period && Math.Abs(cacheRccAdrExhaustion[idx].Multiplier - multiplier) < 1e-9 && cacheRccAdrExhaustion[idx].EqualsInput(input))
+					if (cacheRccAdrExhaustion[idx] != null && cacheRccAdrExhaustion[idx].Period == period && Math.Abs(cacheRccAdrExhaustion[idx].Multiplier - multiplier) < 1e-9 && cacheRccAdrExhaustion[idx].MostrarGuia == mostrarGuia && cacheRccAdrExhaustion[idx].EqualsInput(input))
 						return cacheRccAdrExhaustion[idx];
-			return CacheIndicator<RccAdrExhaustion>(new RccAdrExhaustion() { Period = period, Multiplier = multiplier }, input, ref cacheRccAdrExhaustion);
+			return CacheIndicator<RccAdrExhaustion>(new RccAdrExhaustion() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccAdrExhaustion);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccAdrExhaustion RccAdrExhaustion(int period, double multiplier)
+		public Indicators.RccAdrExhaustion RccAdrExhaustion(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAdrExhaustion(Input, period, multiplier);
+			return indicator.RccAdrExhaustion(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccAdrExhaustion RccAdrExhaustion(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccAdrExhaustion RccAdrExhaustion(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAdrExhaustion(input, period, multiplier);
+			return indicator.RccAdrExhaustion(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccAdrExhaustion RccAdrExhaustion(int period, double multiplier)
+		public Indicators.RccAdrExhaustion RccAdrExhaustion(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAdrExhaustion(Input, period, multiplier);
+			return indicator.RccAdrExhaustion(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccAdrExhaustion RccAdrExhaustion(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccAdrExhaustion RccAdrExhaustion(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAdrExhaustion(input, period, multiplier);
+			return indicator.RccAdrExhaustion(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

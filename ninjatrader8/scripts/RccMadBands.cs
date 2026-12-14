@@ -36,14 +36,17 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 21;
 				Multiplier = 2.5;
-				AddPlot(Brushes.Black, "Mediana");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "Mediana");
 				AddPlot(Brushes.SteelBlue, "UpperMAD");
 				AddPlot(Brushes.SteelBlue, "LowerMAD");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMadBandsGuia", "RCC Bandas Mediana ± MAD\nCampos: Periodo=21 | Multiplicador / Umbral=2.5\nEsperado: Bandas robustas construidas con Mediana ± 2.5× Desviación Absoluta Mediana (MAD).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double[] arr = new double[Period];
 			for (int i = 0; i < Period; i++) arr[i] = Close[i];
@@ -66,6 +69,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -75,18 +81,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMadBands[] cacheRccMadBands;
-		public RccMadBands RccMadBands(int period, double multiplier)
+		public RccMadBands RccMadBands(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccMadBands(Input, period, multiplier);
+			return RccMadBands(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccMadBands RccMadBands(ISeries<double> input, int period, double multiplier)
+		public RccMadBands RccMadBands(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccMadBands != null)
 				for (int idx = 0; idx < cacheRccMadBands.Length; idx++)
-					if (cacheRccMadBands[idx] != null && cacheRccMadBands[idx].Period == period && Math.Abs(cacheRccMadBands[idx].Multiplier - multiplier) < 1e-9 && cacheRccMadBands[idx].EqualsInput(input))
+					if (cacheRccMadBands[idx] != null && cacheRccMadBands[idx].Period == period && Math.Abs(cacheRccMadBands[idx].Multiplier - multiplier) < 1e-9 && cacheRccMadBands[idx].MostrarGuia == mostrarGuia && cacheRccMadBands[idx].EqualsInput(input))
 						return cacheRccMadBands[idx];
-			return CacheIndicator<RccMadBands>(new RccMadBands() { Period = period, Multiplier = multiplier }, input, ref cacheRccMadBands);
+			return CacheIndicator<RccMadBands>(new RccMadBands() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccMadBands);
 		}
 	}
 }
@@ -95,14 +101,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMadBands RccMadBands(int period, double multiplier)
+		public Indicators.RccMadBands RccMadBands(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMadBands(Input, period, multiplier);
+			return indicator.RccMadBands(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccMadBands RccMadBands(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccMadBands RccMadBands(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMadBands(input, period, multiplier);
+			return indicator.RccMadBands(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -111,14 +117,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMadBands RccMadBands(int period, double multiplier)
+		public Indicators.RccMadBands RccMadBands(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMadBands(Input, period, multiplier);
+			return indicator.RccMadBands(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccMadBands RccMadBands(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccMadBands RccMadBands(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMadBands(input, period, multiplier);
+			return indicator.RccMadBands(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

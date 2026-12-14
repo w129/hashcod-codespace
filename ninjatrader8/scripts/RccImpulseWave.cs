@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 1.6;
 				AddPlot(new Stroke(Brushes.ForestGreen, 3), PlotStyle.TriangleUp, "ImpBull");
 				AddPlot(new Stroke(Brushes.Crimson, 3), PlotStyle.TriangleDown, "ImpBear");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccImpulseWaveGuia", "RCC Velas de Impulso ATR\nCampos: Periodo ATR=14 | Mult ATR=1.6\nEsperado: Resalta desplazamientos fuertes cuyo cuerpo supera 1.6 veces el ATR.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < AtrPeriod) return;
 			double body = Math.Abs(Close[0] - Open[0]);
 			if (body < ATR(AtrPeriod)[0] * Multiplier) return;
@@ -58,6 +61,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1.0, double.MaxValue)]
 		[Display(Name = "Mult ATR", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -67,18 +73,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccImpulseWave[] cacheRccImpulseWave;
-		public RccImpulseWave RccImpulseWave(int atrPeriod, double multiplier)
+		public RccImpulseWave RccImpulseWave(int atrPeriod, double multiplier, bool mostrarGuia)
 		{
-			return RccImpulseWave(Input, atrPeriod, multiplier);
+			return RccImpulseWave(Input, atrPeriod, multiplier, mostrarGuia);
 		}
 
-		public RccImpulseWave RccImpulseWave(ISeries<double> input, int atrPeriod, double multiplier)
+		public RccImpulseWave RccImpulseWave(ISeries<double> input, int atrPeriod, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccImpulseWave != null)
 				for (int idx = 0; idx < cacheRccImpulseWave.Length; idx++)
-					if (cacheRccImpulseWave[idx] != null && cacheRccImpulseWave[idx].AtrPeriod == atrPeriod && Math.Abs(cacheRccImpulseWave[idx].Multiplier - multiplier) < 1e-9 && cacheRccImpulseWave[idx].EqualsInput(input))
+					if (cacheRccImpulseWave[idx] != null && cacheRccImpulseWave[idx].AtrPeriod == atrPeriod && Math.Abs(cacheRccImpulseWave[idx].Multiplier - multiplier) < 1e-9 && cacheRccImpulseWave[idx].MostrarGuia == mostrarGuia && cacheRccImpulseWave[idx].EqualsInput(input))
 						return cacheRccImpulseWave[idx];
-			return CacheIndicator<RccImpulseWave>(new RccImpulseWave() { AtrPeriod = atrPeriod, Multiplier = multiplier }, input, ref cacheRccImpulseWave);
+			return CacheIndicator<RccImpulseWave>(new RccImpulseWave() { AtrPeriod = atrPeriod, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccImpulseWave);
 		}
 	}
 }
@@ -87,14 +93,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccImpulseWave RccImpulseWave(int atrPeriod, double multiplier)
+		public Indicators.RccImpulseWave RccImpulseWave(int atrPeriod, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccImpulseWave(Input, atrPeriod, multiplier);
+			return indicator.RccImpulseWave(Input, atrPeriod, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccImpulseWave RccImpulseWave(ISeries<double> input, int atrPeriod, double multiplier)
+		public Indicators.RccImpulseWave RccImpulseWave(ISeries<double> input, int atrPeriod, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccImpulseWave(input, atrPeriod, multiplier);
+			return indicator.RccImpulseWave(input, atrPeriod, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccImpulseWave RccImpulseWave(int atrPeriod, double multiplier)
+		public Indicators.RccImpulseWave RccImpulseWave(int atrPeriod, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccImpulseWave(Input, atrPeriod, multiplier);
+			return indicator.RccImpulseWave(Input, atrPeriod, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccImpulseWave RccImpulseWave(ISeries<double> input, int atrPeriod, double multiplier)
+		public Indicators.RccImpulseWave RccImpulseWave(ISeries<double> input, int atrPeriod, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccImpulseWave(input, atrPeriod, multiplier);
+			return indicator.RccImpulseWave(input, atrPeriod, multiplier, mostrarGuia);
 		}
 	}
 }

@@ -45,11 +45,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.Crimson, "OR Low");
 				AddPlot(Brushes.SteelBlue, "Ext +1x");
 				AddPlot(Brushes.SteelBlue, "Ext -1x");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccInitialBalanceGuia", "RCC Initial Balance 60m\nCampos: Minutos rango apertura=60\nEsperado: Primera hora de sesión (IB High / IB Low) más extensiones de 1.5x y 2.0x.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || !initialized)
 			{
 				sessionStart = Time[0];
@@ -74,6 +77,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Minutos rango apertura", Order = 1, GroupName = "Parametros")]
 		public int Minutes { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -83,18 +89,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccInitialBalance[] cacheRccInitialBalance;
-		public RccInitialBalance RccInitialBalance(int minutes)
+		public RccInitialBalance RccInitialBalance(int minutes, bool mostrarGuia)
 		{
-			return RccInitialBalance(Input, minutes);
+			return RccInitialBalance(Input, minutes, mostrarGuia);
 		}
 
-		public RccInitialBalance RccInitialBalance(ISeries<double> input, int minutes)
+		public RccInitialBalance RccInitialBalance(ISeries<double> input, int minutes, bool mostrarGuia)
 		{
 			if (cacheRccInitialBalance != null)
 				for (int idx = 0; idx < cacheRccInitialBalance.Length; idx++)
-					if (cacheRccInitialBalance[idx] != null && cacheRccInitialBalance[idx].Minutes == minutes && cacheRccInitialBalance[idx].EqualsInput(input))
+					if (cacheRccInitialBalance[idx] != null && cacheRccInitialBalance[idx].Minutes == minutes && cacheRccInitialBalance[idx].MostrarGuia == mostrarGuia && cacheRccInitialBalance[idx].EqualsInput(input))
 						return cacheRccInitialBalance[idx];
-			return CacheIndicator<RccInitialBalance>(new RccInitialBalance() { Minutes = minutes }, input, ref cacheRccInitialBalance);
+			return CacheIndicator<RccInitialBalance>(new RccInitialBalance() { Minutes = minutes, MostrarGuia = mostrarGuia }, input, ref cacheRccInitialBalance);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccInitialBalance RccInitialBalance(int minutes)
+		public Indicators.RccInitialBalance RccInitialBalance(int minutes, bool mostrarGuia)
 		{
-			return indicator.RccInitialBalance(Input, minutes);
+			return indicator.RccInitialBalance(Input, minutes, mostrarGuia);
 		}
 
-		public Indicators.RccInitialBalance RccInitialBalance(ISeries<double> input, int minutes)
+		public Indicators.RccInitialBalance RccInitialBalance(ISeries<double> input, int minutes, bool mostrarGuia)
 		{
-			return indicator.RccInitialBalance(input, minutes);
+			return indicator.RccInitialBalance(input, minutes, mostrarGuia);
 		}
 	}
 }
@@ -119,14 +125,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccInitialBalance RccInitialBalance(int minutes)
+		public Indicators.RccInitialBalance RccInitialBalance(int minutes, bool mostrarGuia)
 		{
-			return indicator.RccInitialBalance(Input, minutes);
+			return indicator.RccInitialBalance(Input, minutes, mostrarGuia);
 		}
 
-		public Indicators.RccInitialBalance RccInitialBalance(ISeries<double> input, int minutes)
+		public Indicators.RccInitialBalance RccInitialBalance(ISeries<double> input, int minutes, bool mostrarGuia)
 		{
-			return indicator.RccInitialBalance(input, minutes);
+			return indicator.RccInitialBalance(input, minutes, mostrarGuia);
 		}
 	}
 }

@@ -36,14 +36,17 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 20;
 				Multiplier = 2;
-				AddPlot(Brushes.Black, "SMA");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "SMA");
 				AddPlot(Brushes.DarkOrange, "Upper");
 				AddPlot(Brushes.DarkOrange, "Lower");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccStdDevChannelGuia", "RCC Bandas Desviación Std\nCampos: Periodo=20 | Sigma=2\nEsperado: SMA 20 con bandas dinámicas de desviación estándar a ±2σ.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double m = SMA(Period)[0];
 			double sd = StdDev(Period)[0] * Multiplier;
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.5, double.MaxValue)]
 		[Display(Name = "Sigma", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccStdDevChannel[] cacheRccStdDevChannel;
-		public RccStdDevChannel RccStdDevChannel(int period, double multiplier)
+		public RccStdDevChannel RccStdDevChannel(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccStdDevChannel(Input, period, multiplier);
+			return RccStdDevChannel(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccStdDevChannel RccStdDevChannel(ISeries<double> input, int period, double multiplier)
+		public RccStdDevChannel RccStdDevChannel(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccStdDevChannel != null)
 				for (int idx = 0; idx < cacheRccStdDevChannel.Length; idx++)
-					if (cacheRccStdDevChannel[idx] != null && cacheRccStdDevChannel[idx].Period == period && Math.Abs(cacheRccStdDevChannel[idx].Multiplier - multiplier) < 1e-9 && cacheRccStdDevChannel[idx].EqualsInput(input))
+					if (cacheRccStdDevChannel[idx] != null && cacheRccStdDevChannel[idx].Period == period && Math.Abs(cacheRccStdDevChannel[idx].Multiplier - multiplier) < 1e-9 && cacheRccStdDevChannel[idx].MostrarGuia == mostrarGuia && cacheRccStdDevChannel[idx].EqualsInput(input))
 						return cacheRccStdDevChannel[idx];
-			return CacheIndicator<RccStdDevChannel>(new RccStdDevChannel() { Period = period, Multiplier = multiplier }, input, ref cacheRccStdDevChannel);
+			return CacheIndicator<RccStdDevChannel>(new RccStdDevChannel() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccStdDevChannel);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccStdDevChannel RccStdDevChannel(int period, double multiplier)
+		public Indicators.RccStdDevChannel RccStdDevChannel(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccStdDevChannel(Input, period, multiplier);
+			return indicator.RccStdDevChannel(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccStdDevChannel RccStdDevChannel(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccStdDevChannel RccStdDevChannel(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccStdDevChannel(input, period, multiplier);
+			return indicator.RccStdDevChannel(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccStdDevChannel RccStdDevChannel(int period, double multiplier)
+		public Indicators.RccStdDevChannel RccStdDevChannel(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccStdDevChannel(Input, period, multiplier);
+			return indicator.RccStdDevChannel(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccStdDevChannel RccStdDevChannel(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccStdDevChannel RccStdDevChannel(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccStdDevChannel(input, period, multiplier);
+			return indicator.RccStdDevChannel(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

@@ -37,16 +37,19 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ParamA = 500;
 				ParamB = 20;
 				ParamC = 2;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMaxLossGuardGuia", "RCC Alerta Límite Diario\nCampos: Parametro principal=500 | Parametro secundario=20 | Parametro auxiliar=2\nEsperado: Calcula cuántos stops completos caben dentro de tu pérdida máxima diaria permitida.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double pv = Instrument.MasterInstrument.PointValue;
 			double costPerTrade = Math.Max(1.0, ParamB * pv * Math.Max(1.0, ParamC));
 			int trades = (int)Math.Floor(ParamA / costPerTrade);
 			string txt = string.Format(CultureInfo.InvariantCulture, "Limite ${0:0} | Riesgo/op ${1:0.00} | Cupo: {2} stops", ParamA, costPerTrade, trades);
-			Draw.TextFixed(this, "RccMaxLossGuard", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccMaxLossGuard", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Parametro auxiliar", Order = 3, GroupName = "Parametros")]
 		public double ParamC { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMaxLossGuard[] cacheRccMaxLossGuard;
-		public RccMaxLossGuard RccMaxLossGuard(double paramA, double paramB, double paramC)
+		public RccMaxLossGuard RccMaxLossGuard(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return RccMaxLossGuard(Input, paramA, paramB, paramC);
+			return RccMaxLossGuard(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public RccMaxLossGuard RccMaxLossGuard(ISeries<double> input, double paramA, double paramB, double paramC)
+		public RccMaxLossGuard RccMaxLossGuard(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
 			if (cacheRccMaxLossGuard != null)
 				for (int idx = 0; idx < cacheRccMaxLossGuard.Length; idx++)
-					if (cacheRccMaxLossGuard[idx] != null && Math.Abs(cacheRccMaxLossGuard[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccMaxLossGuard[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccMaxLossGuard[idx].ParamC - paramC) < 1e-9 && cacheRccMaxLossGuard[idx].EqualsInput(input))
+					if (cacheRccMaxLossGuard[idx] != null && Math.Abs(cacheRccMaxLossGuard[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccMaxLossGuard[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccMaxLossGuard[idx].ParamC - paramC) < 1e-9 && cacheRccMaxLossGuard[idx].MostrarGuia == mostrarGuia && cacheRccMaxLossGuard[idx].EqualsInput(input))
 						return cacheRccMaxLossGuard[idx];
-			return CacheIndicator<RccMaxLossGuard>(new RccMaxLossGuard() { ParamA = paramA, ParamB = paramB, ParamC = paramC }, input, ref cacheRccMaxLossGuard);
+			return CacheIndicator<RccMaxLossGuard>(new RccMaxLossGuard() { ParamA = paramA, ParamB = paramB, ParamC = paramC, MostrarGuia = mostrarGuia }, input, ref cacheRccMaxLossGuard);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMaxLossGuard RccMaxLossGuard(double paramA, double paramB, double paramC)
+		public Indicators.RccMaxLossGuard RccMaxLossGuard(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccMaxLossGuard(Input, paramA, paramB, paramC);
+			return indicator.RccMaxLossGuard(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccMaxLossGuard RccMaxLossGuard(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccMaxLossGuard RccMaxLossGuard(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccMaxLossGuard(input, paramA, paramB, paramC);
+			return indicator.RccMaxLossGuard(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMaxLossGuard RccMaxLossGuard(double paramA, double paramB, double paramC)
+		public Indicators.RccMaxLossGuard RccMaxLossGuard(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccMaxLossGuard(Input, paramA, paramB, paramC);
+			return indicator.RccMaxLossGuard(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccMaxLossGuard RccMaxLossGuard(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccMaxLossGuard RccMaxLossGuard(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccMaxLossGuard(input, paramA, paramB, paramC);
+			return indicator.RccMaxLossGuard(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }

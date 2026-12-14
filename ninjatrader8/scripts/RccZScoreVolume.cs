@@ -39,11 +39,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(new Stroke(Brushes.DarkOrange, 2), PlotStyle.Bar, "ZVol");
 				AddLine(Brushes.Crimson, 2, "+Z");
 				AddLine(Brushes.Gray, 0, "0");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccZScoreVolumeGuia", "RCC Z-Score del Volumen\nCampos: Periodo=20 | Multiplicador / Umbral=2\nEsperado: Detecta anomalías estadísticas de volumen por encima de +2σ sobre su media móvil.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double sd = StdDev(Volume, Period)[0];
 			Values[0][0] = sd > 1e-9 ? (Volume[0] - SMA(Volume, Period)[0]) / sd : 0.0;
@@ -57,6 +60,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -66,18 +72,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccZScoreVolume[] cacheRccZScoreVolume;
-		public RccZScoreVolume RccZScoreVolume(int period, double multiplier)
+		public RccZScoreVolume RccZScoreVolume(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccZScoreVolume(Input, period, multiplier);
+			return RccZScoreVolume(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccZScoreVolume RccZScoreVolume(ISeries<double> input, int period, double multiplier)
+		public RccZScoreVolume RccZScoreVolume(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccZScoreVolume != null)
 				for (int idx = 0; idx < cacheRccZScoreVolume.Length; idx++)
-					if (cacheRccZScoreVolume[idx] != null && cacheRccZScoreVolume[idx].Period == period && Math.Abs(cacheRccZScoreVolume[idx].Multiplier - multiplier) < 1e-9 && cacheRccZScoreVolume[idx].EqualsInput(input))
+					if (cacheRccZScoreVolume[idx] != null && cacheRccZScoreVolume[idx].Period == period && Math.Abs(cacheRccZScoreVolume[idx].Multiplier - multiplier) < 1e-9 && cacheRccZScoreVolume[idx].MostrarGuia == mostrarGuia && cacheRccZScoreVolume[idx].EqualsInput(input))
 						return cacheRccZScoreVolume[idx];
-			return CacheIndicator<RccZScoreVolume>(new RccZScoreVolume() { Period = period, Multiplier = multiplier }, input, ref cacheRccZScoreVolume);
+			return CacheIndicator<RccZScoreVolume>(new RccZScoreVolume() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccZScoreVolume);
 		}
 	}
 }
@@ -86,14 +92,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccZScoreVolume RccZScoreVolume(int period, double multiplier)
+		public Indicators.RccZScoreVolume RccZScoreVolume(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccZScoreVolume(Input, period, multiplier);
+			return indicator.RccZScoreVolume(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccZScoreVolume RccZScoreVolume(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccZScoreVolume RccZScoreVolume(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccZScoreVolume(input, period, multiplier);
+			return indicator.RccZScoreVolume(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -102,14 +108,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccZScoreVolume RccZScoreVolume(int period, double multiplier)
+		public Indicators.RccZScoreVolume RccZScoreVolume(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccZScoreVolume(Input, period, multiplier);
+			return indicator.RccZScoreVolume(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccZScoreVolume RccZScoreVolume(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccZScoreVolume RccZScoreVolume(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccZScoreVolume(input, period, multiplier);
+			return indicator.RccZScoreVolume(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

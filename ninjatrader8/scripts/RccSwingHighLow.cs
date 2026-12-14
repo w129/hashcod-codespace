@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Strength = 5;
 				AddPlot(Brushes.Crimson, "SwingHigh");
 				AddPlot(Brushes.ForestGreen, "SwingLow");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccSwingHighLowGuia", "RCC Swings Fractales\nCampos: Fuerza fractal=5\nEsperado: Detecta y traza los últimos pivotes estructurales Swing High y Swing Low confirmados.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Strength * 2 + 1) return;
 			bool isH = true, isL = true;
 			double pivotH = High[Strength], pivotL = Low[Strength];
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Fuerza fractal", Order = 1, GroupName = "Parametros")]
 		public int Strength { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccSwingHighLow[] cacheRccSwingHighLow;
-		public RccSwingHighLow RccSwingHighLow(int strength)
+		public RccSwingHighLow RccSwingHighLow(int strength, bool mostrarGuia)
 		{
-			return RccSwingHighLow(Input, strength);
+			return RccSwingHighLow(Input, strength, mostrarGuia);
 		}
 
-		public RccSwingHighLow RccSwingHighLow(ISeries<double> input, int strength)
+		public RccSwingHighLow RccSwingHighLow(ISeries<double> input, int strength, bool mostrarGuia)
 		{
 			if (cacheRccSwingHighLow != null)
 				for (int idx = 0; idx < cacheRccSwingHighLow.Length; idx++)
-					if (cacheRccSwingHighLow[idx] != null && cacheRccSwingHighLow[idx].Strength == strength && cacheRccSwingHighLow[idx].EqualsInput(input))
+					if (cacheRccSwingHighLow[idx] != null && cacheRccSwingHighLow[idx].Strength == strength && cacheRccSwingHighLow[idx].MostrarGuia == mostrarGuia && cacheRccSwingHighLow[idx].EqualsInput(input))
 						return cacheRccSwingHighLow[idx];
-			return CacheIndicator<RccSwingHighLow>(new RccSwingHighLow() { Strength = strength }, input, ref cacheRccSwingHighLow);
+			return CacheIndicator<RccSwingHighLow>(new RccSwingHighLow() { Strength = strength, MostrarGuia = mostrarGuia }, input, ref cacheRccSwingHighLow);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccSwingHighLow RccSwingHighLow(int strength)
+		public Indicators.RccSwingHighLow RccSwingHighLow(int strength, bool mostrarGuia)
 		{
-			return indicator.RccSwingHighLow(Input, strength);
+			return indicator.RccSwingHighLow(Input, strength, mostrarGuia);
 		}
 
-		public Indicators.RccSwingHighLow RccSwingHighLow(ISeries<double> input, int strength)
+		public Indicators.RccSwingHighLow RccSwingHighLow(ISeries<double> input, int strength, bool mostrarGuia)
 		{
-			return indicator.RccSwingHighLow(input, strength);
+			return indicator.RccSwingHighLow(input, strength, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccSwingHighLow RccSwingHighLow(int strength)
+		public Indicators.RccSwingHighLow RccSwingHighLow(int strength, bool mostrarGuia)
 		{
-			return indicator.RccSwingHighLow(Input, strength);
+			return indicator.RccSwingHighLow(Input, strength, mostrarGuia);
 		}
 
-		public Indicators.RccSwingHighLow RccSwingHighLow(ISeries<double> input, int strength)
+		public Indicators.RccSwingHighLow RccSwingHighLow(ISeries<double> input, int strength, bool mostrarGuia)
 		{
-			return indicator.RccSwingHighLow(input, strength);
+			return indicator.RccSwingHighLow(input, strength, mostrarGuia);
 		}
 	}
 }

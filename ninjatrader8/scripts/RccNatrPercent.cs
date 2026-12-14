@@ -35,12 +35,15 @@ namespace NinjaTrader.NinjaScript.Indicators
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
 				Period = 14;
-				AddPlot(Brushes.DarkSlateBlue, "NATR%");
+				AddPlot(Brushes.DeepSkyBlue, "NATR%");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccNatrPercentGuia", "RCC NATR Porcentual\nCampos: Periodo ATR=14\nEsperado: ATR normalizado como porcentaje del precio de cierre para comparar mercados.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period || Math.Abs(Close[0]) < 1e-9) return;
 			Values[0][0] = (ATR(Period)[0] / Close[0]) * 100.0;
 		}
@@ -49,6 +52,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo ATR", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -58,18 +64,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccNatrPercent[] cacheRccNatrPercent;
-		public RccNatrPercent RccNatrPercent(int period)
+		public RccNatrPercent RccNatrPercent(int period, bool mostrarGuia)
 		{
-			return RccNatrPercent(Input, period);
+			return RccNatrPercent(Input, period, mostrarGuia);
 		}
 
-		public RccNatrPercent RccNatrPercent(ISeries<double> input, int period)
+		public RccNatrPercent RccNatrPercent(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccNatrPercent != null)
 				for (int idx = 0; idx < cacheRccNatrPercent.Length; idx++)
-					if (cacheRccNatrPercent[idx] != null && cacheRccNatrPercent[idx].Period == period && cacheRccNatrPercent[idx].EqualsInput(input))
+					if (cacheRccNatrPercent[idx] != null && cacheRccNatrPercent[idx].Period == period && cacheRccNatrPercent[idx].MostrarGuia == mostrarGuia && cacheRccNatrPercent[idx].EqualsInput(input))
 						return cacheRccNatrPercent[idx];
-			return CacheIndicator<RccNatrPercent>(new RccNatrPercent() { Period = period }, input, ref cacheRccNatrPercent);
+			return CacheIndicator<RccNatrPercent>(new RccNatrPercent() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccNatrPercent);
 		}
 	}
 }
@@ -78,14 +84,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccNatrPercent RccNatrPercent(int period)
+		public Indicators.RccNatrPercent RccNatrPercent(int period, bool mostrarGuia)
 		{
-			return indicator.RccNatrPercent(Input, period);
+			return indicator.RccNatrPercent(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccNatrPercent RccNatrPercent(ISeries<double> input, int period)
+		public Indicators.RccNatrPercent RccNatrPercent(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccNatrPercent(input, period);
+			return indicator.RccNatrPercent(input, period, mostrarGuia);
 		}
 	}
 }
@@ -94,14 +100,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccNatrPercent RccNatrPercent(int period)
+		public Indicators.RccNatrPercent RccNatrPercent(int period, bool mostrarGuia)
 		{
-			return indicator.RccNatrPercent(Input, period);
+			return indicator.RccNatrPercent(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccNatrPercent RccNatrPercent(ISeries<double> input, int period)
+		public Indicators.RccNatrPercent RccNatrPercent(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccNatrPercent(input, period);
+			return indicator.RccNatrPercent(input, period, mostrarGuia);
 		}
 	}
 }

@@ -37,7 +37,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
 				Period = 14;
-				AddPlot(new Stroke(Brushes.MidnightBlue, 2), PlotStyle.Line, "McGinley");
+				AddPlot(new Stroke(Brushes.DodgerBlue, 2), PlotStyle.Line, "McGinley");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -47,6 +48,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMcGinleyGuia", "RCC McGinley Dynamic\nCampos: Periodo McGinley=14\nEsperado: Media dinámica de McGinley que ajusta su velocidad automáticamente a la volatilidad del precio.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar == 0) { md[0] = Close[0]; Values[0][0] = Close[0]; return; }
 			double prev = md[1] > 1e-9 ? md[1] : Close[0];
 			double ratio = Close[0] / prev;
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo McGinley", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMcGinley[] cacheRccMcGinley;
-		public RccMcGinley RccMcGinley(int period)
+		public RccMcGinley RccMcGinley(int period, bool mostrarGuia)
 		{
-			return RccMcGinley(Input, period);
+			return RccMcGinley(Input, period, mostrarGuia);
 		}
 
-		public RccMcGinley RccMcGinley(ISeries<double> input, int period)
+		public RccMcGinley RccMcGinley(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccMcGinley != null)
 				for (int idx = 0; idx < cacheRccMcGinley.Length; idx++)
-					if (cacheRccMcGinley[idx] != null && cacheRccMcGinley[idx].Period == period && cacheRccMcGinley[idx].EqualsInput(input))
+					if (cacheRccMcGinley[idx] != null && cacheRccMcGinley[idx].Period == period && cacheRccMcGinley[idx].MostrarGuia == mostrarGuia && cacheRccMcGinley[idx].EqualsInput(input))
 						return cacheRccMcGinley[idx];
-			return CacheIndicator<RccMcGinley>(new RccMcGinley() { Period = period }, input, ref cacheRccMcGinley);
+			return CacheIndicator<RccMcGinley>(new RccMcGinley() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccMcGinley);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMcGinley RccMcGinley(int period)
+		public Indicators.RccMcGinley RccMcGinley(int period, bool mostrarGuia)
 		{
-			return indicator.RccMcGinley(Input, period);
+			return indicator.RccMcGinley(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccMcGinley RccMcGinley(ISeries<double> input, int period)
+		public Indicators.RccMcGinley RccMcGinley(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccMcGinley(input, period);
+			return indicator.RccMcGinley(input, period, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMcGinley RccMcGinley(int period)
+		public Indicators.RccMcGinley RccMcGinley(int period, bool mostrarGuia)
 		{
-			return indicator.RccMcGinley(Input, period);
+			return indicator.RccMcGinley(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccMcGinley RccMcGinley(ISeries<double> input, int period)
+		public Indicators.RccMcGinley RccMcGinley(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccMcGinley(input, period);
+			return indicator.RccMcGinley(input, period, mostrarGuia);
 		}
 	}
 }

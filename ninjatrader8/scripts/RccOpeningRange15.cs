@@ -45,11 +45,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.Crimson, "OR Low");
 				AddPlot(Brushes.SteelBlue, "Ext +1x");
 				AddPlot(Brushes.SteelBlue, "Ext -1x");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccOpeningRange15Guia", "RCC Rango Apertura 15m\nCampos: Minutos rango apertura=15\nEsperado: Dibuja el Opening Range de 15 minutos con punto medio de equilibrio.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || !initialized)
 			{
 				sessionStart = Time[0];
@@ -74,6 +77,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Minutos rango apertura", Order = 1, GroupName = "Parametros")]
 		public int Minutes { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -83,18 +89,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccOpeningRange15[] cacheRccOpeningRange15;
-		public RccOpeningRange15 RccOpeningRange15(int minutes)
+		public RccOpeningRange15 RccOpeningRange15(int minutes, bool mostrarGuia)
 		{
-			return RccOpeningRange15(Input, minutes);
+			return RccOpeningRange15(Input, minutes, mostrarGuia);
 		}
 
-		public RccOpeningRange15 RccOpeningRange15(ISeries<double> input, int minutes)
+		public RccOpeningRange15 RccOpeningRange15(ISeries<double> input, int minutes, bool mostrarGuia)
 		{
 			if (cacheRccOpeningRange15 != null)
 				for (int idx = 0; idx < cacheRccOpeningRange15.Length; idx++)
-					if (cacheRccOpeningRange15[idx] != null && cacheRccOpeningRange15[idx].Minutes == minutes && cacheRccOpeningRange15[idx].EqualsInput(input))
+					if (cacheRccOpeningRange15[idx] != null && cacheRccOpeningRange15[idx].Minutes == minutes && cacheRccOpeningRange15[idx].MostrarGuia == mostrarGuia && cacheRccOpeningRange15[idx].EqualsInput(input))
 						return cacheRccOpeningRange15[idx];
-			return CacheIndicator<RccOpeningRange15>(new RccOpeningRange15() { Minutes = minutes }, input, ref cacheRccOpeningRange15);
+			return CacheIndicator<RccOpeningRange15>(new RccOpeningRange15() { Minutes = minutes, MostrarGuia = mostrarGuia }, input, ref cacheRccOpeningRange15);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccOpeningRange15 RccOpeningRange15(int minutes)
+		public Indicators.RccOpeningRange15 RccOpeningRange15(int minutes, bool mostrarGuia)
 		{
-			return indicator.RccOpeningRange15(Input, minutes);
+			return indicator.RccOpeningRange15(Input, minutes, mostrarGuia);
 		}
 
-		public Indicators.RccOpeningRange15 RccOpeningRange15(ISeries<double> input, int minutes)
+		public Indicators.RccOpeningRange15 RccOpeningRange15(ISeries<double> input, int minutes, bool mostrarGuia)
 		{
-			return indicator.RccOpeningRange15(input, minutes);
+			return indicator.RccOpeningRange15(input, minutes, mostrarGuia);
 		}
 	}
 }
@@ -119,14 +125,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccOpeningRange15 RccOpeningRange15(int minutes)
+		public Indicators.RccOpeningRange15 RccOpeningRange15(int minutes, bool mostrarGuia)
 		{
-			return indicator.RccOpeningRange15(Input, minutes);
+			return indicator.RccOpeningRange15(Input, minutes, mostrarGuia);
 		}
 
-		public Indicators.RccOpeningRange15 RccOpeningRange15(ISeries<double> input, int minutes)
+		public Indicators.RccOpeningRange15 RccOpeningRange15(ISeries<double> input, int minutes, bool mostrarGuia)
 		{
-			return indicator.RccOpeningRange15(input, minutes);
+			return indicator.RccOpeningRange15(input, minutes, mostrarGuia);
 		}
 	}
 }

@@ -42,16 +42,19 @@ namespace NinjaTrader.NinjaScript.Indicators
 				DrawOnPricePanel = true;
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
-				AddPlot(Brushes.Black, "Pivot");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "Pivot");
 				AddPlot(Brushes.Crimson, "R1");
 				AddPlot(Brushes.DarkOrange, "R2");
 				AddPlot(Brushes.ForestGreen, "S1");
 				AddPlot(Brushes.Teal, "S2");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccFloorPivotsGuia", "RCC Pivotes Clásicos\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Calcula Punto Pivote, R1, R2, S1 y S2 diarios con el máximo, mínimo y cierre previo.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar == 0) { curHigh = High[0]; curLow = Low[0]; curClose = Close[0]; return; }
 			if (Bars.IsFirstBarOfSession)
 			{
@@ -74,6 +77,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			Values[4][0] = pp - rng;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -83,18 +89,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccFloorPivots[] cacheRccFloorPivots;
-		public RccFloorPivots RccFloorPivots()
+		public RccFloorPivots RccFloorPivots(bool mostrarGuia)
 		{
-			return RccFloorPivots(Input);
+			return RccFloorPivots(Input, mostrarGuia);
 		}
 
-		public RccFloorPivots RccFloorPivots(ISeries<double> input)
+		public RccFloorPivots RccFloorPivots(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccFloorPivots != null)
 				for (int idx = 0; idx < cacheRccFloorPivots.Length; idx++)
-					if (cacheRccFloorPivots[idx] != null && cacheRccFloorPivots[idx].EqualsInput(input))
+					if (cacheRccFloorPivots[idx] != null && cacheRccFloorPivots[idx].MostrarGuia == mostrarGuia && cacheRccFloorPivots[idx].EqualsInput(input))
 						return cacheRccFloorPivots[idx];
-			return CacheIndicator<RccFloorPivots>(new RccFloorPivots(), input, ref cacheRccFloorPivots);
+			return CacheIndicator<RccFloorPivots>(new RccFloorPivots() { MostrarGuia = mostrarGuia }, input, ref cacheRccFloorPivots);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccFloorPivots RccFloorPivots()
+		public Indicators.RccFloorPivots RccFloorPivots(bool mostrarGuia)
 		{
-			return indicator.RccFloorPivots(Input);
+			return indicator.RccFloorPivots(Input, mostrarGuia);
 		}
 
-		public Indicators.RccFloorPivots RccFloorPivots(ISeries<double> input)
+		public Indicators.RccFloorPivots RccFloorPivots(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccFloorPivots(input);
+			return indicator.RccFloorPivots(input, mostrarGuia);
 		}
 	}
 }
@@ -119,14 +125,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccFloorPivots RccFloorPivots()
+		public Indicators.RccFloorPivots RccFloorPivots(bool mostrarGuia)
 		{
-			return indicator.RccFloorPivots(Input);
+			return indicator.RccFloorPivots(Input, mostrarGuia);
 		}
 
-		public Indicators.RccFloorPivots RccFloorPivots(ISeries<double> input)
+		public Indicators.RccFloorPivots RccFloorPivots(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccFloorPivots(input);
+			return indicator.RccFloorPivots(input, mostrarGuia);
 		}
 	}
 }

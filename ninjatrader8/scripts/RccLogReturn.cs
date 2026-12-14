@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 100;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "LogRet%");
 				AddLine(Brushes.Gray, 0, "0");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccLogReturnGuia", "RCC Retorno Logarítmico\nCampos: Periodo=1 | Multiplicador / Umbral=100\nEsperado: Retorno logarítmico barra a barra expresado en puntos porcentuales (×100).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period || Close[Period] <= 0 || Close[0] <= 0) return;
 			double v = Math.Log(Close[0] / Close[Period]) * Multiplier;
 			Values[0][0] = v;
@@ -57,6 +60,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -66,18 +72,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccLogReturn[] cacheRccLogReturn;
-		public RccLogReturn RccLogReturn(int period, double multiplier)
+		public RccLogReturn RccLogReturn(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccLogReturn(Input, period, multiplier);
+			return RccLogReturn(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccLogReturn RccLogReturn(ISeries<double> input, int period, double multiplier)
+		public RccLogReturn RccLogReturn(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccLogReturn != null)
 				for (int idx = 0; idx < cacheRccLogReturn.Length; idx++)
-					if (cacheRccLogReturn[idx] != null && cacheRccLogReturn[idx].Period == period && Math.Abs(cacheRccLogReturn[idx].Multiplier - multiplier) < 1e-9 && cacheRccLogReturn[idx].EqualsInput(input))
+					if (cacheRccLogReturn[idx] != null && cacheRccLogReturn[idx].Period == period && Math.Abs(cacheRccLogReturn[idx].Multiplier - multiplier) < 1e-9 && cacheRccLogReturn[idx].MostrarGuia == mostrarGuia && cacheRccLogReturn[idx].EqualsInput(input))
 						return cacheRccLogReturn[idx];
-			return CacheIndicator<RccLogReturn>(new RccLogReturn() { Period = period, Multiplier = multiplier }, input, ref cacheRccLogReturn);
+			return CacheIndicator<RccLogReturn>(new RccLogReturn() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccLogReturn);
 		}
 	}
 }
@@ -86,14 +92,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccLogReturn RccLogReturn(int period, double multiplier)
+		public Indicators.RccLogReturn RccLogReturn(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccLogReturn(Input, period, multiplier);
+			return indicator.RccLogReturn(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccLogReturn RccLogReturn(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccLogReturn RccLogReturn(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccLogReturn(input, period, multiplier);
+			return indicator.RccLogReturn(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -102,14 +108,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccLogReturn RccLogReturn(int period, double multiplier)
+		public Indicators.RccLogReturn RccLogReturn(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccLogReturn(Input, period, multiplier);
+			return indicator.RccLogReturn(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccLogReturn RccLogReturn(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccLogReturn RccLogReturn(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccLogReturn(input, period, multiplier);
+			return indicator.RccLogReturn(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

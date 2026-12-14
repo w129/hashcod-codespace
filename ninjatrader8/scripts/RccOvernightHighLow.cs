@@ -41,11 +41,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				EndHHMM = 930;
 				AddPlot(Brushes.ForestGreen, "WindowHigh");
 				AddPlot(Brushes.Crimson, "WindowLow");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccOvernightHighLowGuia", "RCC Máximo/Mínimo Globex\nCampos: Inicio HHMM=1800 | Fin HHMM=930\nEsperado: Dibuja el máximo y mínimo de la sesión nocturna Globex (18:00–09:30).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			bool inside = StartHHMM < EndHHMM ? (hhmm >= StartHHMM && hhmm < EndHHMM) : (hhmm >= StartHHMM || hhmm < EndHHMM);
 			if (inside && !inW) { wH = High[0]; wL = Low[0]; hasW = true; }
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, int.MaxValue)]
 		[Display(Name = "Fin HHMM", Order = 2, GroupName = "Parametros")]
 		public int EndHHMM { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccOvernightHighLow[] cacheRccOvernightHighLow;
-		public RccOvernightHighLow RccOvernightHighLow(int startHHMM, int endHHMM)
+		public RccOvernightHighLow RccOvernightHighLow(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return RccOvernightHighLow(Input, startHHMM, endHHMM);
+			return RccOvernightHighLow(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public RccOvernightHighLow RccOvernightHighLow(ISeries<double> input, int startHHMM, int endHHMM)
+		public RccOvernightHighLow RccOvernightHighLow(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
 			if (cacheRccOvernightHighLow != null)
 				for (int idx = 0; idx < cacheRccOvernightHighLow.Length; idx++)
-					if (cacheRccOvernightHighLow[idx] != null && cacheRccOvernightHighLow[idx].StartHHMM == startHHMM && cacheRccOvernightHighLow[idx].EndHHMM == endHHMM && cacheRccOvernightHighLow[idx].EqualsInput(input))
+					if (cacheRccOvernightHighLow[idx] != null && cacheRccOvernightHighLow[idx].StartHHMM == startHHMM && cacheRccOvernightHighLow[idx].EndHHMM == endHHMM && cacheRccOvernightHighLow[idx].MostrarGuia == mostrarGuia && cacheRccOvernightHighLow[idx].EqualsInput(input))
 						return cacheRccOvernightHighLow[idx];
-			return CacheIndicator<RccOvernightHighLow>(new RccOvernightHighLow() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccOvernightHighLow);
+			return CacheIndicator<RccOvernightHighLow>(new RccOvernightHighLow() { StartHHMM = startHHMM, EndHHMM = endHHMM, MostrarGuia = mostrarGuia }, input, ref cacheRccOvernightHighLow);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccOvernightHighLow RccOvernightHighLow(int startHHMM, int endHHMM)
+		public Indicators.RccOvernightHighLow RccOvernightHighLow(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccOvernightHighLow(Input, startHHMM, endHHMM);
+			return indicator.RccOvernightHighLow(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccOvernightHighLow RccOvernightHighLow(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccOvernightHighLow RccOvernightHighLow(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccOvernightHighLow(input, startHHMM, endHHMM);
+			return indicator.RccOvernightHighLow(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccOvernightHighLow RccOvernightHighLow(int startHHMM, int endHHMM)
+		public Indicators.RccOvernightHighLow RccOvernightHighLow(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccOvernightHighLow(Input, startHHMM, endHHMM);
+			return indicator.RccOvernightHighLow(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccOvernightHighLow RccOvernightHighLow(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccOvernightHighLow RccOvernightHighLow(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccOvernightHighLow(input, startHHMM, endHHMM);
+			return indicator.RccOvernightHighLow(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }

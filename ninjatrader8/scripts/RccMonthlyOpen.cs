@@ -37,16 +37,22 @@ namespace NinjaTrader.NinjaScript.Indicators
 				DrawOnPricePanel = true;
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
-				AddPlot(new Stroke(Brushes.Black, 2), PlotStyle.Line, "MonthlyOpen");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "MonthlyOpen");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMonthlyOpenGuia", "RCC Apertura Mensual\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Traza la línea de apertura del mes en curso para sesgo macro inmediato.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Time[0].Month != lastMonth) { lastMonth = Time[0].Month; monthOpen = Open[0]; }
 			Values[0][0] = monthOpen;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -56,18 +62,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMonthlyOpen[] cacheRccMonthlyOpen;
-		public RccMonthlyOpen RccMonthlyOpen()
+		public RccMonthlyOpen RccMonthlyOpen(bool mostrarGuia)
 		{
-			return RccMonthlyOpen(Input);
+			return RccMonthlyOpen(Input, mostrarGuia);
 		}
 
-		public RccMonthlyOpen RccMonthlyOpen(ISeries<double> input)
+		public RccMonthlyOpen RccMonthlyOpen(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccMonthlyOpen != null)
 				for (int idx = 0; idx < cacheRccMonthlyOpen.Length; idx++)
-					if (cacheRccMonthlyOpen[idx] != null && cacheRccMonthlyOpen[idx].EqualsInput(input))
+					if (cacheRccMonthlyOpen[idx] != null && cacheRccMonthlyOpen[idx].MostrarGuia == mostrarGuia && cacheRccMonthlyOpen[idx].EqualsInput(input))
 						return cacheRccMonthlyOpen[idx];
-			return CacheIndicator<RccMonthlyOpen>(new RccMonthlyOpen(), input, ref cacheRccMonthlyOpen);
+			return CacheIndicator<RccMonthlyOpen>(new RccMonthlyOpen() { MostrarGuia = mostrarGuia }, input, ref cacheRccMonthlyOpen);
 		}
 	}
 }
@@ -76,14 +82,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMonthlyOpen RccMonthlyOpen()
+		public Indicators.RccMonthlyOpen RccMonthlyOpen(bool mostrarGuia)
 		{
-			return indicator.RccMonthlyOpen(Input);
+			return indicator.RccMonthlyOpen(Input, mostrarGuia);
 		}
 
-		public Indicators.RccMonthlyOpen RccMonthlyOpen(ISeries<double> input)
+		public Indicators.RccMonthlyOpen RccMonthlyOpen(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccMonthlyOpen(input);
+			return indicator.RccMonthlyOpen(input, mostrarGuia);
 		}
 	}
 }
@@ -92,14 +98,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMonthlyOpen RccMonthlyOpen()
+		public Indicators.RccMonthlyOpen RccMonthlyOpen(bool mostrarGuia)
 		{
-			return indicator.RccMonthlyOpen(Input);
+			return indicator.RccMonthlyOpen(Input, mostrarGuia);
 		}
 
-		public Indicators.RccMonthlyOpen RccMonthlyOpen(ISeries<double> input)
+		public Indicators.RccMonthlyOpen RccMonthlyOpen(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccMonthlyOpen(input);
+			return indicator.RccMonthlyOpen(input, mostrarGuia);
 		}
 	}
 }

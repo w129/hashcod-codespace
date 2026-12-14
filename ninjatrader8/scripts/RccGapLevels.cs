@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				AddPlot(Brushes.Crimson, "PrevClose");
 				AddPlot(Brushes.RoyalBlue, "SessionOpen");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccGapLevelsGuia", "RCC Hueco de Apertura (Gap)\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Marca el cierre previo y la apertura actual resaltando el tamaño del hueco en puntos.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar == 0) { curOpen = Open[0]; return; }
 			if (Bars.IsFirstBarOfSession) { prevClose = Close[1]; curOpen = Open[0]; hasGap = true; }
 			if (!hasGap) return;
@@ -52,6 +55,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			Values[1][0] = curOpen;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -61,18 +67,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccGapLevels[] cacheRccGapLevels;
-		public RccGapLevels RccGapLevels()
+		public RccGapLevels RccGapLevels(bool mostrarGuia)
 		{
-			return RccGapLevels(Input);
+			return RccGapLevels(Input, mostrarGuia);
 		}
 
-		public RccGapLevels RccGapLevels(ISeries<double> input)
+		public RccGapLevels RccGapLevels(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccGapLevels != null)
 				for (int idx = 0; idx < cacheRccGapLevels.Length; idx++)
-					if (cacheRccGapLevels[idx] != null && cacheRccGapLevels[idx].EqualsInput(input))
+					if (cacheRccGapLevels[idx] != null && cacheRccGapLevels[idx].MostrarGuia == mostrarGuia && cacheRccGapLevels[idx].EqualsInput(input))
 						return cacheRccGapLevels[idx];
-			return CacheIndicator<RccGapLevels>(new RccGapLevels(), input, ref cacheRccGapLevels);
+			return CacheIndicator<RccGapLevels>(new RccGapLevels() { MostrarGuia = mostrarGuia }, input, ref cacheRccGapLevels);
 		}
 	}
 }
@@ -81,14 +87,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccGapLevels RccGapLevels()
+		public Indicators.RccGapLevels RccGapLevels(bool mostrarGuia)
 		{
-			return indicator.RccGapLevels(Input);
+			return indicator.RccGapLevels(Input, mostrarGuia);
 		}
 
-		public Indicators.RccGapLevels RccGapLevels(ISeries<double> input)
+		public Indicators.RccGapLevels RccGapLevels(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccGapLevels(input);
+			return indicator.RccGapLevels(input, mostrarGuia);
 		}
 	}
 }
@@ -97,14 +103,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccGapLevels RccGapLevels()
+		public Indicators.RccGapLevels RccGapLevels(bool mostrarGuia)
 		{
-			return indicator.RccGapLevels(Input);
+			return indicator.RccGapLevels(Input, mostrarGuia);
 		}
 
-		public Indicators.RccGapLevels RccGapLevels(ISeries<double> input)
+		public Indicators.RccGapLevels RccGapLevels(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccGapLevels(input);
+			return indicator.RccGapLevels(input, mostrarGuia);
 		}
 	}
 }

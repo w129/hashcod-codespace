@@ -37,14 +37,17 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ParamA = 1000;
 				ParamB = 60;
 				ParamC = 0;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccProfitLockZoneGuia", "RCC Zona Bloqueo Beneficio\nCampos: Parametro principal=1000 | Parametro secundario=60 | Parametro auxiliar=0\nEsperado: Calcula el piso de protección de ganancias diarias para asegurar tu objetivo de sesión.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double lockUsd = ParamA * (Math.Min(95.0, Math.Max(10.0, ParamB)) / 100.0);
 			string txt = string.Format(CultureInfo.InvariantCulture, "Meta dia ${0:0} | Piso protegido ${1:0} ({2:0}%)", ParamA, lockUsd, ParamB);
-			Draw.TextFixed(this, "RccProfitLockZone", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccProfitLockZone", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Parametro auxiliar", Order = 3, GroupName = "Parametros")]
 		public double ParamC { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccProfitLockZone[] cacheRccProfitLockZone;
-		public RccProfitLockZone RccProfitLockZone(double paramA, double paramB, double paramC)
+		public RccProfitLockZone RccProfitLockZone(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return RccProfitLockZone(Input, paramA, paramB, paramC);
+			return RccProfitLockZone(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public RccProfitLockZone RccProfitLockZone(ISeries<double> input, double paramA, double paramB, double paramC)
+		public RccProfitLockZone RccProfitLockZone(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
 			if (cacheRccProfitLockZone != null)
 				for (int idx = 0; idx < cacheRccProfitLockZone.Length; idx++)
-					if (cacheRccProfitLockZone[idx] != null && Math.Abs(cacheRccProfitLockZone[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccProfitLockZone[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccProfitLockZone[idx].ParamC - paramC) < 1e-9 && cacheRccProfitLockZone[idx].EqualsInput(input))
+					if (cacheRccProfitLockZone[idx] != null && Math.Abs(cacheRccProfitLockZone[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccProfitLockZone[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccProfitLockZone[idx].ParamC - paramC) < 1e-9 && cacheRccProfitLockZone[idx].MostrarGuia == mostrarGuia && cacheRccProfitLockZone[idx].EqualsInput(input))
 						return cacheRccProfitLockZone[idx];
-			return CacheIndicator<RccProfitLockZone>(new RccProfitLockZone() { ParamA = paramA, ParamB = paramB, ParamC = paramC }, input, ref cacheRccProfitLockZone);
+			return CacheIndicator<RccProfitLockZone>(new RccProfitLockZone() { ParamA = paramA, ParamB = paramB, ParamC = paramC, MostrarGuia = mostrarGuia }, input, ref cacheRccProfitLockZone);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccProfitLockZone RccProfitLockZone(double paramA, double paramB, double paramC)
+		public Indicators.RccProfitLockZone RccProfitLockZone(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccProfitLockZone(Input, paramA, paramB, paramC);
+			return indicator.RccProfitLockZone(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccProfitLockZone RccProfitLockZone(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccProfitLockZone RccProfitLockZone(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccProfitLockZone(input, paramA, paramB, paramC);
+			return indicator.RccProfitLockZone(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccProfitLockZone RccProfitLockZone(double paramA, double paramB, double paramC)
+		public Indicators.RccProfitLockZone RccProfitLockZone(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccProfitLockZone(Input, paramA, paramB, paramC);
+			return indicator.RccProfitLockZone(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccProfitLockZone RccProfitLockZone(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccProfitLockZone RccProfitLockZone(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccProfitLockZone(input, paramA, paramB, paramC);
+			return indicator.RccProfitLockZone(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }

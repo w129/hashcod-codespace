@@ -41,11 +41,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddLine(Brushes.Crimson, 70, "Sobrecompra");
 				AddLine(Brushes.Gray, 50, "Medio");
 				AddLine(Brushes.ForestGreen, 30, "Sobreventa");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccRsiZonesGuia", "RCC RSI Zonas 70/30\nCampos: Periodo RSI=14 | Sobrecompra=70 | Sobreventa=30\nEsperado: RSI clásico con zonas de sobrecompra (70), sobreventa (30) y línea media de sesgo en 50.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double val = RSI(Period, 3)[0];
 			Values[0][0] = val;
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, double.MaxValue)]
 		[Display(Name = "Sobreventa", Order = 3, GroupName = "Parametros")]
 		public double Oversold { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccRsiZones[] cacheRccRsiZones;
-		public RccRsiZones RccRsiZones(int period, double overbought, double oversold)
+		public RccRsiZones RccRsiZones(int period, double overbought, double oversold, bool mostrarGuia)
 		{
-			return RccRsiZones(Input, period, overbought, oversold);
+			return RccRsiZones(Input, period, overbought, oversold, mostrarGuia);
 		}
 
-		public RccRsiZones RccRsiZones(ISeries<double> input, int period, double overbought, double oversold)
+		public RccRsiZones RccRsiZones(ISeries<double> input, int period, double overbought, double oversold, bool mostrarGuia)
 		{
 			if (cacheRccRsiZones != null)
 				for (int idx = 0; idx < cacheRccRsiZones.Length; idx++)
-					if (cacheRccRsiZones[idx] != null && cacheRccRsiZones[idx].Period == period && Math.Abs(cacheRccRsiZones[idx].Overbought - overbought) < 1e-9 && Math.Abs(cacheRccRsiZones[idx].Oversold - oversold) < 1e-9 && cacheRccRsiZones[idx].EqualsInput(input))
+					if (cacheRccRsiZones[idx] != null && cacheRccRsiZones[idx].Period == period && Math.Abs(cacheRccRsiZones[idx].Overbought - overbought) < 1e-9 && Math.Abs(cacheRccRsiZones[idx].Oversold - oversold) < 1e-9 && cacheRccRsiZones[idx].MostrarGuia == mostrarGuia && cacheRccRsiZones[idx].EqualsInput(input))
 						return cacheRccRsiZones[idx];
-			return CacheIndicator<RccRsiZones>(new RccRsiZones() { Period = period, Overbought = overbought, Oversold = oversold }, input, ref cacheRccRsiZones);
+			return CacheIndicator<RccRsiZones>(new RccRsiZones() { Period = period, Overbought = overbought, Oversold = oversold, MostrarGuia = mostrarGuia }, input, ref cacheRccRsiZones);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccRsiZones RccRsiZones(int period, double overbought, double oversold)
+		public Indicators.RccRsiZones RccRsiZones(int period, double overbought, double oversold, bool mostrarGuia)
 		{
-			return indicator.RccRsiZones(Input, period, overbought, oversold);
+			return indicator.RccRsiZones(Input, period, overbought, oversold, mostrarGuia);
 		}
 
-		public Indicators.RccRsiZones RccRsiZones(ISeries<double> input, int period, double overbought, double oversold)
+		public Indicators.RccRsiZones RccRsiZones(ISeries<double> input, int period, double overbought, double oversold, bool mostrarGuia)
 		{
-			return indicator.RccRsiZones(input, period, overbought, oversold);
+			return indicator.RccRsiZones(input, period, overbought, oversold, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccRsiZones RccRsiZones(int period, double overbought, double oversold)
+		public Indicators.RccRsiZones RccRsiZones(int period, double overbought, double oversold, bool mostrarGuia)
 		{
-			return indicator.RccRsiZones(Input, period, overbought, oversold);
+			return indicator.RccRsiZones(Input, period, overbought, oversold, mostrarGuia);
 		}
 
-		public Indicators.RccRsiZones RccRsiZones(ISeries<double> input, int period, double overbought, double oversold)
+		public Indicators.RccRsiZones RccRsiZones(ISeries<double> input, int period, double overbought, double oversold, bool mostrarGuia)
 		{
-			return indicator.RccRsiZones(input, period, overbought, oversold);
+			return indicator.RccRsiZones(input, period, overbought, oversold, mostrarGuia);
 		}
 	}
 }

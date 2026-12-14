@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.RoyalBlue, "UltimateOsc");
 				AddLine(Brushes.Crimson, 70, "70");
 				AddLine(Brushes.ForestGreen, 30, "30");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccUltimateOscGuia", "RCC Ultimate Oscillator\nCampos: Rapido=7 | Medio=14 | Lento=28\nEsperado: Combina presión compradora en 3 horizontes (7, 14 y 28) para reducir señales falsas.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Slow + 2) return;
 			Values[0][0] = UltimateOscillator(Fast, Intermediate, Slow)[0];
 		}
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(8, int.MaxValue)]
 		[Display(Name = "Lento", Order = 3, GroupName = "Parametros")]
 		public int Slow { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccUltimateOsc[] cacheRccUltimateOsc;
-		public RccUltimateOsc RccUltimateOsc(int fast, int intermediate, int slow)
+		public RccUltimateOsc RccUltimateOsc(int fast, int intermediate, int slow, bool mostrarGuia)
 		{
-			return RccUltimateOsc(Input, fast, intermediate, slow);
+			return RccUltimateOsc(Input, fast, intermediate, slow, mostrarGuia);
 		}
 
-		public RccUltimateOsc RccUltimateOsc(ISeries<double> input, int fast, int intermediate, int slow)
+		public RccUltimateOsc RccUltimateOsc(ISeries<double> input, int fast, int intermediate, int slow, bool mostrarGuia)
 		{
 			if (cacheRccUltimateOsc != null)
 				for (int idx = 0; idx < cacheRccUltimateOsc.Length; idx++)
-					if (cacheRccUltimateOsc[idx] != null && cacheRccUltimateOsc[idx].Fast == fast && cacheRccUltimateOsc[idx].Intermediate == intermediate && cacheRccUltimateOsc[idx].Slow == slow && cacheRccUltimateOsc[idx].EqualsInput(input))
+					if (cacheRccUltimateOsc[idx] != null && cacheRccUltimateOsc[idx].Fast == fast && cacheRccUltimateOsc[idx].Intermediate == intermediate && cacheRccUltimateOsc[idx].Slow == slow && cacheRccUltimateOsc[idx].MostrarGuia == mostrarGuia && cacheRccUltimateOsc[idx].EqualsInput(input))
 						return cacheRccUltimateOsc[idx];
-			return CacheIndicator<RccUltimateOsc>(new RccUltimateOsc() { Fast = fast, Intermediate = intermediate, Slow = slow }, input, ref cacheRccUltimateOsc);
+			return CacheIndicator<RccUltimateOsc>(new RccUltimateOsc() { Fast = fast, Intermediate = intermediate, Slow = slow, MostrarGuia = mostrarGuia }, input, ref cacheRccUltimateOsc);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccUltimateOsc RccUltimateOsc(int fast, int intermediate, int slow)
+		public Indicators.RccUltimateOsc RccUltimateOsc(int fast, int intermediate, int slow, bool mostrarGuia)
 		{
-			return indicator.RccUltimateOsc(Input, fast, intermediate, slow);
+			return indicator.RccUltimateOsc(Input, fast, intermediate, slow, mostrarGuia);
 		}
 
-		public Indicators.RccUltimateOsc RccUltimateOsc(ISeries<double> input, int fast, int intermediate, int slow)
+		public Indicators.RccUltimateOsc RccUltimateOsc(ISeries<double> input, int fast, int intermediate, int slow, bool mostrarGuia)
 		{
-			return indicator.RccUltimateOsc(input, fast, intermediate, slow);
+			return indicator.RccUltimateOsc(input, fast, intermediate, slow, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccUltimateOsc RccUltimateOsc(int fast, int intermediate, int slow)
+		public Indicators.RccUltimateOsc RccUltimateOsc(int fast, int intermediate, int slow, bool mostrarGuia)
 		{
-			return indicator.RccUltimateOsc(Input, fast, intermediate, slow);
+			return indicator.RccUltimateOsc(Input, fast, intermediate, slow, mostrarGuia);
 		}
 
-		public Indicators.RccUltimateOsc RccUltimateOsc(ISeries<double> input, int fast, int intermediate, int slow)
+		public Indicators.RccUltimateOsc RccUltimateOsc(ISeries<double> input, int fast, int intermediate, int slow, bool mostrarGuia)
 		{
-			return indicator.RccUltimateOsc(input, fast, intermediate, slow);
+			return indicator.RccUltimateOsc(input, fast, intermediate, slow, mostrarGuia);
 		}
 	}
 }

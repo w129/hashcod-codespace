@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 0.5;
 				AddPlot(Brushes.RoyalBlue, "Hurst");
 				AddLine(Brushes.Gray, 0.5, "Random 0.5");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccHurstProxyGuia", "RCC Exponente Hurst Proxy\nCampos: Periodo=32 | Multiplicador / Umbral=0.5\nEsperado: Estima persistencia (>0.5 tendencia) vs antipersistencia (<0.5 reversión a la media).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 1) return;
 			double mean = 0;
 			double[] r = new double[Period];
@@ -63,6 +66,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -72,18 +78,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccHurstProxy[] cacheRccHurstProxy;
-		public RccHurstProxy RccHurstProxy(int period, double multiplier)
+		public RccHurstProxy RccHurstProxy(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccHurstProxy(Input, period, multiplier);
+			return RccHurstProxy(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccHurstProxy RccHurstProxy(ISeries<double> input, int period, double multiplier)
+		public RccHurstProxy RccHurstProxy(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccHurstProxy != null)
 				for (int idx = 0; idx < cacheRccHurstProxy.Length; idx++)
-					if (cacheRccHurstProxy[idx] != null && cacheRccHurstProxy[idx].Period == period && Math.Abs(cacheRccHurstProxy[idx].Multiplier - multiplier) < 1e-9 && cacheRccHurstProxy[idx].EqualsInput(input))
+					if (cacheRccHurstProxy[idx] != null && cacheRccHurstProxy[idx].Period == period && Math.Abs(cacheRccHurstProxy[idx].Multiplier - multiplier) < 1e-9 && cacheRccHurstProxy[idx].MostrarGuia == mostrarGuia && cacheRccHurstProxy[idx].EqualsInput(input))
 						return cacheRccHurstProxy[idx];
-			return CacheIndicator<RccHurstProxy>(new RccHurstProxy() { Period = period, Multiplier = multiplier }, input, ref cacheRccHurstProxy);
+			return CacheIndicator<RccHurstProxy>(new RccHurstProxy() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccHurstProxy);
 		}
 	}
 }
@@ -92,14 +98,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccHurstProxy RccHurstProxy(int period, double multiplier)
+		public Indicators.RccHurstProxy RccHurstProxy(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccHurstProxy(Input, period, multiplier);
+			return indicator.RccHurstProxy(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccHurstProxy RccHurstProxy(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccHurstProxy RccHurstProxy(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccHurstProxy(input, period, multiplier);
+			return indicator.RccHurstProxy(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -108,14 +114,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccHurstProxy RccHurstProxy(int period, double multiplier)
+		public Indicators.RccHurstProxy RccHurstProxy(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccHurstProxy(Input, period, multiplier);
+			return indicator.RccHurstProxy(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccHurstProxy RccHurstProxy(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccHurstProxy RccHurstProxy(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccHurstProxy(input, period, multiplier);
+			return indicator.RccHurstProxy(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

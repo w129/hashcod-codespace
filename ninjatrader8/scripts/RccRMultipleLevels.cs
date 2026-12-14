@@ -37,16 +37,19 @@ namespace NinjaTrader.NinjaScript.Indicators
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
 				StopPoints = 20;
-				AddPlot(Brushes.Black, "Ancla");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "Ancla");
 				AddPlot(Brushes.ForestGreen, "+1R");
 				AddPlot(Brushes.Teal, "+2R");
 				AddPlot(Brushes.RoyalBlue, "+3R");
 				AddPlot(Brushes.Crimson, "-1R");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccRMultipleLevelsGuia", "RCC Proyección 1R / 2R / 3R\nCampos: Stop en puntos=20\nEsperado: Traza objetivos 1R, 2R y 3R sobre el gráfico a partir de la apertura y un stop en puntos.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0) anchor = Open[0];
 			Values[0][0] = anchor;
 			Values[1][0] = anchor + StopPoints;
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.25, double.MaxValue)]
 		[Display(Name = "Stop en puntos", Order = 1, GroupName = "Parametros")]
 		public double StopPoints { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccRMultipleLevels[] cacheRccRMultipleLevels;
-		public RccRMultipleLevels RccRMultipleLevels(double stopPoints)
+		public RccRMultipleLevels RccRMultipleLevels(double stopPoints, bool mostrarGuia)
 		{
-			return RccRMultipleLevels(Input, stopPoints);
+			return RccRMultipleLevels(Input, stopPoints, mostrarGuia);
 		}
 
-		public RccRMultipleLevels RccRMultipleLevels(ISeries<double> input, double stopPoints)
+		public RccRMultipleLevels RccRMultipleLevels(ISeries<double> input, double stopPoints, bool mostrarGuia)
 		{
 			if (cacheRccRMultipleLevels != null)
 				for (int idx = 0; idx < cacheRccRMultipleLevels.Length; idx++)
-					if (cacheRccRMultipleLevels[idx] != null && Math.Abs(cacheRccRMultipleLevels[idx].StopPoints - stopPoints) < 1e-9 && cacheRccRMultipleLevels[idx].EqualsInput(input))
+					if (cacheRccRMultipleLevels[idx] != null && Math.Abs(cacheRccRMultipleLevels[idx].StopPoints - stopPoints) < 1e-9 && cacheRccRMultipleLevels[idx].MostrarGuia == mostrarGuia && cacheRccRMultipleLevels[idx].EqualsInput(input))
 						return cacheRccRMultipleLevels[idx];
-			return CacheIndicator<RccRMultipleLevels>(new RccRMultipleLevels() { StopPoints = stopPoints }, input, ref cacheRccRMultipleLevels);
+			return CacheIndicator<RccRMultipleLevels>(new RccRMultipleLevels() { StopPoints = stopPoints, MostrarGuia = mostrarGuia }, input, ref cacheRccRMultipleLevels);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccRMultipleLevels RccRMultipleLevels(double stopPoints)
+		public Indicators.RccRMultipleLevels RccRMultipleLevels(double stopPoints, bool mostrarGuia)
 		{
-			return indicator.RccRMultipleLevels(Input, stopPoints);
+			return indicator.RccRMultipleLevels(Input, stopPoints, mostrarGuia);
 		}
 
-		public Indicators.RccRMultipleLevels RccRMultipleLevels(ISeries<double> input, double stopPoints)
+		public Indicators.RccRMultipleLevels RccRMultipleLevels(ISeries<double> input, double stopPoints, bool mostrarGuia)
 		{
-			return indicator.RccRMultipleLevels(input, stopPoints);
+			return indicator.RccRMultipleLevels(input, stopPoints, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccRMultipleLevels RccRMultipleLevels(double stopPoints)
+		public Indicators.RccRMultipleLevels RccRMultipleLevels(double stopPoints, bool mostrarGuia)
 		{
-			return indicator.RccRMultipleLevels(Input, stopPoints);
+			return indicator.RccRMultipleLevels(Input, stopPoints, mostrarGuia);
 		}
 
-		public Indicators.RccRMultipleLevels RccRMultipleLevels(ISeries<double> input, double stopPoints)
+		public Indicators.RccRMultipleLevels RccRMultipleLevels(ISeries<double> input, double stopPoints, bool mostrarGuia)
 		{
-			return indicator.RccRMultipleLevels(input, stopPoints);
+			return indicator.RccRMultipleLevels(input, stopPoints, mostrarGuia);
 		}
 	}
 }

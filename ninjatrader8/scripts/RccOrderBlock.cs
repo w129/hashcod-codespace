@@ -41,11 +41,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ImpulseMult = 1.8;
 				AddPlot(Brushes.ForestGreen, "BullOB");
 				AddPlot(Brushes.Crimson, "BearOB");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccOrderBlockGuia", "RCC Order Blocks Proxy\nCampos: Periodo ATR=14 | Mult impulso=1.8\nEsperado: Marca la última vela contraria previa a un desplazamiento impulsivo superior a 1.8 ATR.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < AtrPeriod + 2) return;
 			double atr = ATR(AtrPeriod)[0];
 			if ((Close[0] - Open[0]) >= atr * ImpulseMult && Close[1] < Open[1]) lastBullOb = Open[1];
@@ -62,6 +65,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1.0, double.MaxValue)]
 		[Display(Name = "Mult impulso", Order = 2, GroupName = "Parametros")]
 		public double ImpulseMult { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -71,18 +77,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccOrderBlock[] cacheRccOrderBlock;
-		public RccOrderBlock RccOrderBlock(int atrPeriod, double impulseMult)
+		public RccOrderBlock RccOrderBlock(int atrPeriod, double impulseMult, bool mostrarGuia)
 		{
-			return RccOrderBlock(Input, atrPeriod, impulseMult);
+			return RccOrderBlock(Input, atrPeriod, impulseMult, mostrarGuia);
 		}
 
-		public RccOrderBlock RccOrderBlock(ISeries<double> input, int atrPeriod, double impulseMult)
+		public RccOrderBlock RccOrderBlock(ISeries<double> input, int atrPeriod, double impulseMult, bool mostrarGuia)
 		{
 			if (cacheRccOrderBlock != null)
 				for (int idx = 0; idx < cacheRccOrderBlock.Length; idx++)
-					if (cacheRccOrderBlock[idx] != null && cacheRccOrderBlock[idx].AtrPeriod == atrPeriod && Math.Abs(cacheRccOrderBlock[idx].ImpulseMult - impulseMult) < 1e-9 && cacheRccOrderBlock[idx].EqualsInput(input))
+					if (cacheRccOrderBlock[idx] != null && cacheRccOrderBlock[idx].AtrPeriod == atrPeriod && Math.Abs(cacheRccOrderBlock[idx].ImpulseMult - impulseMult) < 1e-9 && cacheRccOrderBlock[idx].MostrarGuia == mostrarGuia && cacheRccOrderBlock[idx].EqualsInput(input))
 						return cacheRccOrderBlock[idx];
-			return CacheIndicator<RccOrderBlock>(new RccOrderBlock() { AtrPeriod = atrPeriod, ImpulseMult = impulseMult }, input, ref cacheRccOrderBlock);
+			return CacheIndicator<RccOrderBlock>(new RccOrderBlock() { AtrPeriod = atrPeriod, ImpulseMult = impulseMult, MostrarGuia = mostrarGuia }, input, ref cacheRccOrderBlock);
 		}
 	}
 }
@@ -91,14 +97,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccOrderBlock RccOrderBlock(int atrPeriod, double impulseMult)
+		public Indicators.RccOrderBlock RccOrderBlock(int atrPeriod, double impulseMult, bool mostrarGuia)
 		{
-			return indicator.RccOrderBlock(Input, atrPeriod, impulseMult);
+			return indicator.RccOrderBlock(Input, atrPeriod, impulseMult, mostrarGuia);
 		}
 
-		public Indicators.RccOrderBlock RccOrderBlock(ISeries<double> input, int atrPeriod, double impulseMult)
+		public Indicators.RccOrderBlock RccOrderBlock(ISeries<double> input, int atrPeriod, double impulseMult, bool mostrarGuia)
 		{
-			return indicator.RccOrderBlock(input, atrPeriod, impulseMult);
+			return indicator.RccOrderBlock(input, atrPeriod, impulseMult, mostrarGuia);
 		}
 	}
 }
@@ -107,14 +113,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccOrderBlock RccOrderBlock(int atrPeriod, double impulseMult)
+		public Indicators.RccOrderBlock RccOrderBlock(int atrPeriod, double impulseMult, bool mostrarGuia)
 		{
-			return indicator.RccOrderBlock(Input, atrPeriod, impulseMult);
+			return indicator.RccOrderBlock(Input, atrPeriod, impulseMult, mostrarGuia);
 		}
 
-		public Indicators.RccOrderBlock RccOrderBlock(ISeries<double> input, int atrPeriod, double impulseMult)
+		public Indicators.RccOrderBlock RccOrderBlock(ISeries<double> input, int atrPeriod, double impulseMult, bool mostrarGuia)
 		{
-			return indicator.RccOrderBlock(input, atrPeriod, impulseMult);
+			return indicator.RccOrderBlock(input, atrPeriod, impulseMult, mostrarGuia);
 		}
 	}
 }

@@ -36,17 +36,20 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 14;
 				Multiplier = 10;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccPipCounterGuia", "RCC Contador de Pips\nCampos: Periodo=14 | Factor=10\nEsperado: Muestra el rango actual y promedio en pips/ticks adaptado al tamaño mínimo de precio.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double pipSize = Math.Max(1e-9, TickSize * Multiplier);
 			double curPips = (High[0] - Low[0]) / pipSize;
 			double atrPips = ATR(Period)[0] / pipSize;
 			string txt = string.Format(CultureInfo.InvariantCulture, "Barra: {0:0.0} pips | ATR({1}): {2:0.0} pips", curPips, Period, atrPips);
-			Draw.TextFixed(this, "RccPipCounter", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccPipCounter", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -57,6 +60,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -66,18 +72,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccPipCounter[] cacheRccPipCounter;
-		public RccPipCounter RccPipCounter(int period, double multiplier)
+		public RccPipCounter RccPipCounter(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccPipCounter(Input, period, multiplier);
+			return RccPipCounter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccPipCounter RccPipCounter(ISeries<double> input, int period, double multiplier)
+		public RccPipCounter RccPipCounter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccPipCounter != null)
 				for (int idx = 0; idx < cacheRccPipCounter.Length; idx++)
-					if (cacheRccPipCounter[idx] != null && cacheRccPipCounter[idx].Period == period && Math.Abs(cacheRccPipCounter[idx].Multiplier - multiplier) < 1e-9 && cacheRccPipCounter[idx].EqualsInput(input))
+					if (cacheRccPipCounter[idx] != null && cacheRccPipCounter[idx].Period == period && Math.Abs(cacheRccPipCounter[idx].Multiplier - multiplier) < 1e-9 && cacheRccPipCounter[idx].MostrarGuia == mostrarGuia && cacheRccPipCounter[idx].EqualsInput(input))
 						return cacheRccPipCounter[idx];
-			return CacheIndicator<RccPipCounter>(new RccPipCounter() { Period = period, Multiplier = multiplier }, input, ref cacheRccPipCounter);
+			return CacheIndicator<RccPipCounter>(new RccPipCounter() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccPipCounter);
 		}
 	}
 }
@@ -86,14 +92,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccPipCounter RccPipCounter(int period, double multiplier)
+		public Indicators.RccPipCounter RccPipCounter(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPipCounter(Input, period, multiplier);
+			return indicator.RccPipCounter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccPipCounter RccPipCounter(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccPipCounter RccPipCounter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPipCounter(input, period, multiplier);
+			return indicator.RccPipCounter(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -102,14 +108,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccPipCounter RccPipCounter(int period, double multiplier)
+		public Indicators.RccPipCounter RccPipCounter(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPipCounter(Input, period, multiplier);
+			return indicator.RccPipCounter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccPipCounter RccPipCounter(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccPipCounter RccPipCounter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPipCounter(input, period, multiplier);
+			return indicator.RccPipCounter(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

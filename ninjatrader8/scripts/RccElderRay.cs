@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(new Stroke(Brushes.ForestGreen, 2), PlotStyle.Bar, "BullPower");
 				AddPlot(new Stroke(Brushes.Crimson, 2), PlotStyle.Bar, "BearPower");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccElderRayGuia", "RCC Elder Ray Bull/Bear\nCampos: Periodo EMA=13\nEsperado: Poder alcista (High - EMA) y bajista (Low - EMA) de Alexander Elder.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double e = EMA(Period)[0];
 			Values[0][0] = High[0] - e;
@@ -53,6 +56,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo EMA", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -62,18 +68,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccElderRay[] cacheRccElderRay;
-		public RccElderRay RccElderRay(int period)
+		public RccElderRay RccElderRay(int period, bool mostrarGuia)
 		{
-			return RccElderRay(Input, period);
+			return RccElderRay(Input, period, mostrarGuia);
 		}
 
-		public RccElderRay RccElderRay(ISeries<double> input, int period)
+		public RccElderRay RccElderRay(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccElderRay != null)
 				for (int idx = 0; idx < cacheRccElderRay.Length; idx++)
-					if (cacheRccElderRay[idx] != null && cacheRccElderRay[idx].Period == period && cacheRccElderRay[idx].EqualsInput(input))
+					if (cacheRccElderRay[idx] != null && cacheRccElderRay[idx].Period == period && cacheRccElderRay[idx].MostrarGuia == mostrarGuia && cacheRccElderRay[idx].EqualsInput(input))
 						return cacheRccElderRay[idx];
-			return CacheIndicator<RccElderRay>(new RccElderRay() { Period = period }, input, ref cacheRccElderRay);
+			return CacheIndicator<RccElderRay>(new RccElderRay() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccElderRay);
 		}
 	}
 }
@@ -82,14 +88,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccElderRay RccElderRay(int period)
+		public Indicators.RccElderRay RccElderRay(int period, bool mostrarGuia)
 		{
-			return indicator.RccElderRay(Input, period);
+			return indicator.RccElderRay(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccElderRay RccElderRay(ISeries<double> input, int period)
+		public Indicators.RccElderRay RccElderRay(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccElderRay(input, period);
+			return indicator.RccElderRay(input, period, mostrarGuia);
 		}
 	}
 }
@@ -98,14 +104,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccElderRay RccElderRay(int period)
+		public Indicators.RccElderRay RccElderRay(int period, bool mostrarGuia)
 		{
-			return indicator.RccElderRay(Input, period);
+			return indicator.RccElderRay(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccElderRay RccElderRay(ISeries<double> input, int period)
+		public Indicators.RccElderRay RccElderRay(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccElderRay(input, period);
+			return indicator.RccElderRay(input, period, mostrarGuia);
 		}
 	}
 }

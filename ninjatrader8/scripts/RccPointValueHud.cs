@@ -36,16 +36,19 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 10;
 				Multiplier = 1;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccPointValueHudGuia", "RCC Ficha Puntos y Ticks\nCampos: Periodo=10 | Factor=1\nEsperado: Muestra valor del punto, ticks por punto y costo por 10 ticks en la esquina del gráfico.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double pv = Instrument.MasterInstrument.PointValue;
 			double tpp = 1.0 / Math.Max(1e-9, TickSize);
 			double costN = Period * TickSize * pv;
 			string txt = string.Format(CultureInfo.InvariantCulture, "Punto ${0:0.00} | {1:0} ticks/pt | {2} ticks = ${3:0.00}", pv, tpp, Period, costN);
-			Draw.TextFixed(this, "RccPointValueHud", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccPointValueHud", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -56,6 +59,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -65,18 +71,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccPointValueHud[] cacheRccPointValueHud;
-		public RccPointValueHud RccPointValueHud(int period, double multiplier)
+		public RccPointValueHud RccPointValueHud(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccPointValueHud(Input, period, multiplier);
+			return RccPointValueHud(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccPointValueHud RccPointValueHud(ISeries<double> input, int period, double multiplier)
+		public RccPointValueHud RccPointValueHud(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccPointValueHud != null)
 				for (int idx = 0; idx < cacheRccPointValueHud.Length; idx++)
-					if (cacheRccPointValueHud[idx] != null && cacheRccPointValueHud[idx].Period == period && Math.Abs(cacheRccPointValueHud[idx].Multiplier - multiplier) < 1e-9 && cacheRccPointValueHud[idx].EqualsInput(input))
+					if (cacheRccPointValueHud[idx] != null && cacheRccPointValueHud[idx].Period == period && Math.Abs(cacheRccPointValueHud[idx].Multiplier - multiplier) < 1e-9 && cacheRccPointValueHud[idx].MostrarGuia == mostrarGuia && cacheRccPointValueHud[idx].EqualsInput(input))
 						return cacheRccPointValueHud[idx];
-			return CacheIndicator<RccPointValueHud>(new RccPointValueHud() { Period = period, Multiplier = multiplier }, input, ref cacheRccPointValueHud);
+			return CacheIndicator<RccPointValueHud>(new RccPointValueHud() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccPointValueHud);
 		}
 	}
 }
@@ -85,14 +91,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccPointValueHud RccPointValueHud(int period, double multiplier)
+		public Indicators.RccPointValueHud RccPointValueHud(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPointValueHud(Input, period, multiplier);
+			return indicator.RccPointValueHud(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccPointValueHud RccPointValueHud(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccPointValueHud RccPointValueHud(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPointValueHud(input, period, multiplier);
+			return indicator.RccPointValueHud(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -101,14 +107,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccPointValueHud RccPointValueHud(int period, double multiplier)
+		public Indicators.RccPointValueHud RccPointValueHud(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPointValueHud(Input, period, multiplier);
+			return indicator.RccPointValueHud(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccPointValueHud RccPointValueHud(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccPointValueHud RccPointValueHud(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPointValueHud(input, period, multiplier);
+			return indicator.RccPointValueHud(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

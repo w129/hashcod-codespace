@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 20;
 				Multiplier = 1;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMultiLevelPivotGuia", "RCC Brújula Apertura + VWAP\nCampos: Periodo=20 | Factor=1\nEsperado: Resumen visual en vivo de la posición del precio frente a Apertura, VWAP y EMA 20.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0) { cumPv = 0; cumVol = 0; sOpen = Open[0]; }
 			double tp = (High[0] + Low[0] + Close[0]) / 3.0;
 			double v = Math.Max(1.0, Volume[0]);
@@ -51,7 +54,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			double vwap = cumPv / cumVol;
 			double ema = EMA(Period)[0];
 			string txt = string.Format(CultureInfo.InvariantCulture, "Apertura:{0} | VWAP:{1} | EMA:{2}", Close[0] >= sOpen ? "+" : "-", Close[0] >= vwap ? "+" : "-", Close[0] >= ema ? "+" : "-");
-			Draw.TextFixed(this, "RccMultiLevelPivot", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccMultiLevelPivot", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -62,6 +65,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -71,18 +77,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMultiLevelPivot[] cacheRccMultiLevelPivot;
-		public RccMultiLevelPivot RccMultiLevelPivot(int period, double multiplier)
+		public RccMultiLevelPivot RccMultiLevelPivot(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccMultiLevelPivot(Input, period, multiplier);
+			return RccMultiLevelPivot(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccMultiLevelPivot RccMultiLevelPivot(ISeries<double> input, int period, double multiplier)
+		public RccMultiLevelPivot RccMultiLevelPivot(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccMultiLevelPivot != null)
 				for (int idx = 0; idx < cacheRccMultiLevelPivot.Length; idx++)
-					if (cacheRccMultiLevelPivot[idx] != null && cacheRccMultiLevelPivot[idx].Period == period && Math.Abs(cacheRccMultiLevelPivot[idx].Multiplier - multiplier) < 1e-9 && cacheRccMultiLevelPivot[idx].EqualsInput(input))
+					if (cacheRccMultiLevelPivot[idx] != null && cacheRccMultiLevelPivot[idx].Period == period && Math.Abs(cacheRccMultiLevelPivot[idx].Multiplier - multiplier) < 1e-9 && cacheRccMultiLevelPivot[idx].MostrarGuia == mostrarGuia && cacheRccMultiLevelPivot[idx].EqualsInput(input))
 						return cacheRccMultiLevelPivot[idx];
-			return CacheIndicator<RccMultiLevelPivot>(new RccMultiLevelPivot() { Period = period, Multiplier = multiplier }, input, ref cacheRccMultiLevelPivot);
+			return CacheIndicator<RccMultiLevelPivot>(new RccMultiLevelPivot() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccMultiLevelPivot);
 		}
 	}
 }
@@ -91,14 +97,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMultiLevelPivot RccMultiLevelPivot(int period, double multiplier)
+		public Indicators.RccMultiLevelPivot RccMultiLevelPivot(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMultiLevelPivot(Input, period, multiplier);
+			return indicator.RccMultiLevelPivot(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccMultiLevelPivot RccMultiLevelPivot(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccMultiLevelPivot RccMultiLevelPivot(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMultiLevelPivot(input, period, multiplier);
+			return indicator.RccMultiLevelPivot(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -107,14 +113,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMultiLevelPivot RccMultiLevelPivot(int period, double multiplier)
+		public Indicators.RccMultiLevelPivot RccMultiLevelPivot(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMultiLevelPivot(Input, period, multiplier);
+			return indicator.RccMultiLevelPivot(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccMultiLevelPivot RccMultiLevelPivot(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccMultiLevelPivot RccMultiLevelPivot(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMultiLevelPivot(input, period, multiplier);
+			return indicator.RccMultiLevelPivot(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

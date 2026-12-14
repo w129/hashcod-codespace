@@ -43,6 +43,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.RoyalBlue, "MassIndex");
 				AddLine(Brushes.Crimson, 27.0, "Bulge 27");
 				AddLine(Brushes.ForestGreen, 26.5, "Trigger 26.5");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -54,6 +55,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMassIndexGuia", "RCC Mass Index Reversión\nCampos: EMA=9 | Suma=25\nEsperado: Suma de razones EMA del rango para detectar abultamientos de reversión sobre 27.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			rng[0] = Math.Max(TickSize, High[0] - Low[0]);
 			e1[0] = EMA(rng, EmaPeriod)[0];
 			double e2 = EMA(e1, EmaPeriod)[0];
@@ -72,6 +75,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(5, int.MaxValue)]
 		[Display(Name = "Suma", Order = 2, GroupName = "Parametros")]
 		public int SumPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -81,18 +87,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMassIndex[] cacheRccMassIndex;
-		public RccMassIndex RccMassIndex(int emaPeriod, int sumPeriod)
+		public RccMassIndex RccMassIndex(int emaPeriod, int sumPeriod, bool mostrarGuia)
 		{
-			return RccMassIndex(Input, emaPeriod, sumPeriod);
+			return RccMassIndex(Input, emaPeriod, sumPeriod, mostrarGuia);
 		}
 
-		public RccMassIndex RccMassIndex(ISeries<double> input, int emaPeriod, int sumPeriod)
+		public RccMassIndex RccMassIndex(ISeries<double> input, int emaPeriod, int sumPeriod, bool mostrarGuia)
 		{
 			if (cacheRccMassIndex != null)
 				for (int idx = 0; idx < cacheRccMassIndex.Length; idx++)
-					if (cacheRccMassIndex[idx] != null && cacheRccMassIndex[idx].EmaPeriod == emaPeriod && cacheRccMassIndex[idx].SumPeriod == sumPeriod && cacheRccMassIndex[idx].EqualsInput(input))
+					if (cacheRccMassIndex[idx] != null && cacheRccMassIndex[idx].EmaPeriod == emaPeriod && cacheRccMassIndex[idx].SumPeriod == sumPeriod && cacheRccMassIndex[idx].MostrarGuia == mostrarGuia && cacheRccMassIndex[idx].EqualsInput(input))
 						return cacheRccMassIndex[idx];
-			return CacheIndicator<RccMassIndex>(new RccMassIndex() { EmaPeriod = emaPeriod, SumPeriod = sumPeriod }, input, ref cacheRccMassIndex);
+			return CacheIndicator<RccMassIndex>(new RccMassIndex() { EmaPeriod = emaPeriod, SumPeriod = sumPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccMassIndex);
 		}
 	}
 }
@@ -101,14 +107,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMassIndex RccMassIndex(int emaPeriod, int sumPeriod)
+		public Indicators.RccMassIndex RccMassIndex(int emaPeriod, int sumPeriod, bool mostrarGuia)
 		{
-			return indicator.RccMassIndex(Input, emaPeriod, sumPeriod);
+			return indicator.RccMassIndex(Input, emaPeriod, sumPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccMassIndex RccMassIndex(ISeries<double> input, int emaPeriod, int sumPeriod)
+		public Indicators.RccMassIndex RccMassIndex(ISeries<double> input, int emaPeriod, int sumPeriod, bool mostrarGuia)
 		{
-			return indicator.RccMassIndex(input, emaPeriod, sumPeriod);
+			return indicator.RccMassIndex(input, emaPeriod, sumPeriod, mostrarGuia);
 		}
 	}
 }
@@ -117,14 +123,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMassIndex RccMassIndex(int emaPeriod, int sumPeriod)
+		public Indicators.RccMassIndex RccMassIndex(int emaPeriod, int sumPeriod, bool mostrarGuia)
 		{
-			return indicator.RccMassIndex(Input, emaPeriod, sumPeriod);
+			return indicator.RccMassIndex(Input, emaPeriod, sumPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccMassIndex RccMassIndex(ISeries<double> input, int emaPeriod, int sumPeriod)
+		public Indicators.RccMassIndex RccMassIndex(ISeries<double> input, int emaPeriod, int sumPeriod, bool mostrarGuia)
 		{
-			return indicator.RccMassIndex(input, emaPeriod, sumPeriod);
+			return indicator.RccMassIndex(input, emaPeriod, sumPeriod, mostrarGuia);
 		}
 	}
 }

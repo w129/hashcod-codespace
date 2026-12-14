@@ -41,11 +41,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 1;
 				AddPlot(Brushes.DarkOrange, "Crosses");
 				AddLine(Brushes.Crimson, 6, "Chop");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccVwapCrossCounterGuia", "RCC Contador Cruces VWAP\nCampos: Periodo=1 | Factor=1\nEsperado: Cuenta cruces del VWAP en la sesión: muchos cruces advierten día lateral (chop).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0) { cumPv = 0; cumVol = 0; crosses = 0; prevVwap = Close[0]; }
 			double tp = (High[0] + Low[0] + Close[0]) / 3.0;
 			double v = Math.Max(1.0, Volume[0]);
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccVwapCrossCounter[] cacheRccVwapCrossCounter;
-		public RccVwapCrossCounter RccVwapCrossCounter(int period, double multiplier)
+		public RccVwapCrossCounter RccVwapCrossCounter(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccVwapCrossCounter(Input, period, multiplier);
+			return RccVwapCrossCounter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccVwapCrossCounter RccVwapCrossCounter(ISeries<double> input, int period, double multiplier)
+		public RccVwapCrossCounter RccVwapCrossCounter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccVwapCrossCounter != null)
 				for (int idx = 0; idx < cacheRccVwapCrossCounter.Length; idx++)
-					if (cacheRccVwapCrossCounter[idx] != null && cacheRccVwapCrossCounter[idx].Period == period && Math.Abs(cacheRccVwapCrossCounter[idx].Multiplier - multiplier) < 1e-9 && cacheRccVwapCrossCounter[idx].EqualsInput(input))
+					if (cacheRccVwapCrossCounter[idx] != null && cacheRccVwapCrossCounter[idx].Period == period && Math.Abs(cacheRccVwapCrossCounter[idx].Multiplier - multiplier) < 1e-9 && cacheRccVwapCrossCounter[idx].MostrarGuia == mostrarGuia && cacheRccVwapCrossCounter[idx].EqualsInput(input))
 						return cacheRccVwapCrossCounter[idx];
-			return CacheIndicator<RccVwapCrossCounter>(new RccVwapCrossCounter() { Period = period, Multiplier = multiplier }, input, ref cacheRccVwapCrossCounter);
+			return CacheIndicator<RccVwapCrossCounter>(new RccVwapCrossCounter() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccVwapCrossCounter);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccVwapCrossCounter RccVwapCrossCounter(int period, double multiplier)
+		public Indicators.RccVwapCrossCounter RccVwapCrossCounter(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccVwapCrossCounter(Input, period, multiplier);
+			return indicator.RccVwapCrossCounter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccVwapCrossCounter RccVwapCrossCounter(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccVwapCrossCounter RccVwapCrossCounter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccVwapCrossCounter(input, period, multiplier);
+			return indicator.RccVwapCrossCounter(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccVwapCrossCounter RccVwapCrossCounter(int period, double multiplier)
+		public Indicators.RccVwapCrossCounter RccVwapCrossCounter(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccVwapCrossCounter(Input, period, multiplier);
+			return indicator.RccVwapCrossCounter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccVwapCrossCounter RccVwapCrossCounter(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccVwapCrossCounter RccVwapCrossCounter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccVwapCrossCounter(input, period, multiplier);
+			return indicator.RccVwapCrossCounter(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

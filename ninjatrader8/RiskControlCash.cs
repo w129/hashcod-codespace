@@ -15,6 +15,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -236,26 +237,40 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private void BuildPanel()
 		{
 			if (!MostrarPanel || ChartControl == null || panel != null) return;
-			panel = new Grid { Width = 360, Margin = new Thickness(12), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+			panel = new Grid { Width = 376, Margin = new Thickness(12), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
 			Border card = new Border
 			{
-				Background = new SolidColorBrush(Color.FromRgb(247, 244, 236)),
-				BorderBrush = new SolidColorBrush(Color.FromRgb(217, 209, 195)),
-				BorderThickness = new Thickness(1),
-				CornerRadius = new CornerRadius(8),
-				Padding = new Thickness(12)
+				Background = Brushes.White,
+				BorderBrush = new SolidColorBrush(Color.FromRgb(212, 212, 216)),
+				BorderThickness = new Thickness(1.5),
+				CornerRadius = new CornerRadius(12),
+				Padding = new Thickness(14)
 			};
+			TextElement.SetForeground(card, Brushes.Black);
 			StackPanel stack = new StackPanel();
-			TextBlock title = new TextBlock { Text = "ShadowRiskControl  ·  " + Instrument.MasterInstrument.Name, FontWeight = FontWeights.SemiBold, Cursor = Cursors.SizeAll, Margin = new Thickness(0, 0, 0, 8) };
-			title.MouseLeftButtonDown += DragTitle;
-			stack.Children.Add(title);
-			redBar = new TextBlock { Foreground = Brushes.White, Background = new SolidColorBrush(Color.FromRgb(157, 52, 40)), Padding = new Thickness(8, 6, 8, 6), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), Visibility = Visibility.Collapsed };
+			Border header = new Border
+			{
+				BorderBrush = new SolidColorBrush(Color.FromRgb(228, 228, 231)),
+				BorderThickness = new Thickness(0, 0, 0, 1),
+				Padding = new Thickness(0, 0, 0, 8),
+				Margin = new Thickness(0, 0, 0, 10),
+				Cursor = Cursors.SizeAll
+			};
+			header.MouseLeftButtonDown += DragTitle;
+			StackPanel headerStack = new StackPanel();
+			TextBlock title = new TextBlock { Text = "ShadowRiskControl  ·  " + Instrument.MasterInstrument.Name, Foreground = Brushes.Black, FontSize = 15, FontWeight = FontWeights.Bold };
+			TextBlock subtitle = new TextBlock { Text = "Arrastra aqui  ·  F9 Compra  ·  F10 Venta  ·  F11 Cierra  ·  F12 BE", Foreground = new SolidColorBrush(Color.FromRgb(39, 39, 42)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0) };
+			headerStack.Children.Add(title);
+			headerStack.Children.Add(subtitle);
+			header.Child = headerStack;
+			stack.Children.Add(header);
+			redBar = new TextBlock { Foreground = Brushes.White, Background = new SolidColorBrush(Color.FromRgb(185, 28, 28)), Padding = new Thickness(10, 7, 10, 7), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), Visibility = Visibility.Collapsed };
 			stack.Children.Add(redBar);
-			accountList = new StackPanel();
-			stack.Children.Add(Section("Cuentas", accountList));
+			accountList = new StackPanel { Margin = new Thickness(2, 4, 2, 4) };
+			stack.Children.Add(Section("Cuentas", accountList, false));
 			RebuildAccounts();
-			buyButton = ActionButton("Comprar", Color.FromRgb(29, 107, 67));
-			sellButton = ActionButton("Vender", Color.FromRgb(157, 52, 40));
+			buyButton = ActionButton("Comprar", Color.FromRgb(21, 128, 61));
+			sellButton = ActionButton("Vender", Color.FromRgb(185, 28, 28));
 			buyButton.Click += delegate { SubmitEntry(OrderAction.Buy); };
 			sellButton.Click += delegate { SubmitEntry(OrderAction.Sell); };
 			stack.Children.Add(Row(buyButton, sellButton));
@@ -266,26 +281,24 @@ namespace NinjaTrader.NinjaScript.Indicators
 			toEntry.Click += delegate { MoveStopsToEntry(); };
 			cancelWait.Click += delegate { CancelPending(); };
 			stack.Children.Add(Row(flat, toEntry, cancelWait));
-			sizeModeButton = SmallButton("Cantidad fija");
-			sizeModeButton.Click += delegate { sizeByRisk = !sizeByRisk; sizeModeButton.Content = sizeByRisk ? "Riesgo por porcentaje" : "Cantidad fija"; SaveSettings(); RefreshProjection(); };
+			sizeModeButton = ToggleButton("Cantidad fija");
+			sizeModeButton.Click += delegate { sizeByRisk = !sizeByRisk; sizeModeButton.Content = sizeByRisk ? "Modo: Riesgo por porcentaje" : "Modo: Cantidad fija"; SaveSettings(); RefreshProjection(); };
 			stack.Children.Add(sizeModeButton);
 			qtyBox = NumBox("1");
 			riskBox = NumBox("0.50");
 			stopBox = NumBox("40");
 			rrBox = NumBox("2.00");
-			stack.Children.Add(Labeled("Cantidad", qtyBox));
-			stack.Children.Add(Labeled("Riesgo %", riskBox));
-			stack.Children.Add(Labeled("Stop (puntos)", stopBox));
-			stack.Children.Add(Labeled("Objetivo R:R", rrBox));
-			targetButton = SmallButton("Objetivo activo");
+			stack.Children.Add(Row(Labeled("Cantidad", qtyBox), Labeled("Riesgo %", riskBox)));
+			stack.Children.Add(Row(Labeled("Stop (puntos)", stopBox), Labeled("Objetivo R:R", rrBox)));
+			targetButton = ToggleButton("Objetivo activo");
 			targetButton.Click += delegate { targetOn = !targetOn; targetButton.Content = targetOn ? "Objetivo activo" : "Sin objetivo"; SaveSettings(); RefreshProjection(); };
 			stack.Children.Add(targetButton);
-			projectionText = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 8) };
-			stack.Children.Add(projectionText);
-			pendingModeButton = SmallButton("Distancia en puntos");
+			projectionText = new TextBlock { Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+			stack.Children.Add(InfoBox(projectionText, Color.FromRgb(244, 244, 245)));
+			pendingModeButton = ToggleButton("Distancia en puntos");
 			pendingModeButton.Click += delegate { pendingByPrice = !pendingByPrice; pendingModeButton.Content = pendingByPrice ? "Precio exacto" : "Distancia en puntos"; SaveSettings(); };
 			distanceBox = NumBox("40");
-			stack.Children.Add(Section("Ordenes en espera", StackOf(pendingModeButton, Labeled("Distancia / Precio", distanceBox))));
+			stack.Children.Add(Section("Ordenes en espera", StackOf(pendingModeButton, Labeled("Distancia / Precio", distanceBox)), false));
 			Button buyStop = SmallButton("Compra stop");
 			Button sellStop = SmallButton("Venta stop");
 			Button buyLimit = SmallButton("Compra limite");
@@ -296,14 +309,12 @@ namespace NinjaTrader.NinjaScript.Indicators
 			sellLimit.Click += delegate { SubmitPending(OrderAction.Sell, OrderType.Limit); };
 			stack.Children.Add(Row(buyStop, sellStop));
 			stack.Children.Add(Row(buyLimit, sellLimit));
-			pendingCount = new TextBlock { Margin = new Thickness(0, 4, 0, 8), Text = "Sin ordenes en espera" };
-			stack.Children.Add(pendingCount);
-			positionText = new TextBlock { Text = "Sin posicion abierta", Margin = new Thickness(0, 4, 0, 4) };
-			accountText = new TextBlock { Margin = new Thickness(0, 0, 0, 8) };
-			stack.Children.Add(positionText);
-			stack.Children.Add(accountText);
-			beButton = SmallButton("Break even automatico");
-			trailButton = SmallButton("Trailing automatico");
+			pendingCount = new TextBlock { Foreground = Brushes.Black, FontSize = 12, Margin = new Thickness(0, 0, 0, 3), Text = "Sin ordenes en espera" };
+			positionText = new TextBlock { Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 3), Text = "Sin posicion abierta" };
+			accountText = new TextBlock { Foreground = Brushes.Black, FontSize = 12, FontWeight = FontWeights.SemiBold };
+			stack.Children.Add(InfoBox(StackOf(pendingCount, positionText, accountText), Color.FromRgb(250, 250, 250)));
+			beButton = ToggleButton("Break even automatico");
+			trailButton = ToggleButton("Trailing automatico");
 			beButton.Click += delegate { beOn = !beOn; beButton.Content = beOn ? "Break even automatico" : "Break even apagado"; SaveSettings(); };
 			trailButton.Click += delegate { trailOn = !trailOn; trailButton.Content = trailOn ? "Trailing automatico" : "Trailing apagado"; SaveSettings(); };
 			beTriggerBox = NumBox("20");
@@ -311,9 +322,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			trailStartBox = NumBox("30");
 			trailDistBox = NumBox("20");
 			trailStepBox = NumBox("2");
-			stack.Children.Add(Section("Gestion automatica del stop", StackOf(beButton, Labeled("Mueve a los", beTriggerBox), Labeled("Deja el stop en", beOffsetBox), trailButton, Labeled("Arranca a los", trailStartBox), Labeled("Distancia", trailDistBox), Labeled("Paso minimo", trailStepBox))));
-			limitsButton = SmallButton("Limites activos");
-			closeModeButton = SmallButton("Solo bloquea");
+			stack.Children.Add(Section("Gestion automatica del stop", StackOf(beButton, Row(Labeled("Mueve a los (pts)", beTriggerBox), Labeled("Deja stop en (+pts)", beOffsetBox)), trailButton, Row(Labeled("Arranca (pts)", trailStartBox), Labeled("Distancia", trailDistBox)), Labeled("Paso minimo (pts)", trailStepBox)), false));
+			limitsButton = ToggleButton("Limites activos");
+			closeModeButton = ToggleButton("Solo bloquea");
 			limitsButton.Click += delegate { limitsOn = !limitsOn; limitsButton.Content = limitsOn ? "Limites activos" : "Limites apagados"; SaveSettings(); };
 			closeModeButton.Click += delegate { flattenOnLock = !flattenOnLock; closeModeButton.Content = flattenOnLock ? "Cierra todo al saltar" : "Solo bloquea"; SaveSettings(); };
 			lossBox = NumBox("500");
@@ -321,13 +332,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 			maxOrderBox = NumBox("5");
 			maxPosBox = NumBox("10");
 			resetBox = NumBox("09:30");
-			stack.Children.Add(Section("Limites del dia", StackOf(limitsButton, Labeled("Perdida maxima", lossBox), Labeled("Objetivo del dia", goalBox), Labeled("Maximo por orden", maxOrderBox), Labeled("Maximo en posicion", maxPosBox), closeModeButton, Labeled("Hora de reinicio", resetBox))));
+			stack.Children.Add(Section("Limites del dia", StackOf(limitsButton, Row(Labeled("Perdida max ($)", lossBox), Labeled("Objetivo dia ($)", goalBox)), Row(Labeled("Max por orden", maxOrderBox), Labeled("Max en posicion", maxPosBox)), closeModeButton, Labeled("Hora reinicio (HH:mm)", resetBox)), false));
 			Button export = SmallButton("Exportar el diario a CSV");
 			export.Click += delegate { ExportJournal(); };
 			stack.Children.Add(export);
-			statusLine = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0), FontSize = 12 };
+			statusLine = new TextBlock { Foreground = Brushes.Black, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 8), FontSize = 11.5 };
 			stack.Children.Add(statusLine);
-			card.Child = new ScrollViewer { Content = stack, MaxHeight = 720, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+			stack.Children.Add(Section("Guia: que poner y que esperar", BuildFieldGuide(), true));
+			card.Child = new ScrollViewer { Content = stack, MaxHeight = 740, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
 			panel.Children.Add(card);
 			UserControlCollection.Add(panel);
 			ChartControl.PreviewKeyDown += OnChartKey;
@@ -335,7 +347,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			timer.Tick += delegate { Watch(); };
 			timer.Start();
 			ApplyLoadedBoxes();
-			SetStatus(isManager ? "F9 compra, F10 venta, F11 cierra, F12 lleva a entrada." : "Indicador duplicado: otra instancia gestiona " + Instrument.MasterInstrument.Name + ".");
+			SetStatus(isManager ? "Listo: F9 compra, F10 venta, F11 cierra, F12 lleva stop a entrada." : "Indicador duplicado: otra instancia gestiona " + Instrument.MasterInstrument.Name + ".");
 			Watch();
 		}
 
@@ -998,7 +1010,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			accountList.Children.Clear();
 			foreach (Account account in Account.All)
 			{
-				CheckBox box = new CheckBox { Content = account.Name, IsChecked = accountList.Children.Count == 0, Margin = new Thickness(0, 2, 0, 2) };
+				CheckBox box = new CheckBox { Content = account.Name, Foreground = Brushes.Black, FontWeight = FontWeights.SemiBold, FontSize = 12, IsChecked = accountList.Children.Count == 0, Margin = new Thickness(0, 3, 0, 3) };
 				box.Checked += delegate { SaveSettings(); };
 				box.Unchecked += delegate { SaveSettings(); };
 				accountList.Children.Add(box);
@@ -1289,32 +1301,135 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private static Button ActionButton(string text, Color color)
 		{
-			return new Button { Content = text, Height = 44, Margin = new Thickness(0, 0, 6, 6), Background = new SolidColorBrush(color), Foreground = Brushes.White, BorderThickness = new Thickness(0), FontWeight = FontWeights.SemiBold };
+			return new Button
+			{
+				Content = text,
+				Height = 42,
+				Margin = new Thickness(0, 0, 0, 6),
+				Background = new SolidColorBrush(color),
+				Foreground = Brushes.White,
+				BorderBrush = new SolidColorBrush(color),
+				BorderThickness = new Thickness(1),
+				FontSize = 13.5,
+				FontWeight = FontWeights.Bold,
+				HorizontalAlignment = HorizontalAlignment.Stretch
+			};
 		}
 
 		private static Button SmallButton(string text)
 		{
-			return new Button { Content = text, Height = 36, Margin = new Thickness(0, 0, 6, 6), Padding = new Thickness(8, 0, 8, 0) };
+			return new Button
+			{
+				Content = text,
+				Height = 34,
+				Margin = new Thickness(0, 0, 0, 6),
+				Padding = new Thickness(8, 0, 8, 0),
+				Background = new SolidColorBrush(Color.FromRgb(244, 244, 245)),
+				Foreground = Brushes.Black,
+				BorderBrush = new SolidColorBrush(Color.FromRgb(212, 212, 216)),
+				BorderThickness = new Thickness(1),
+				FontSize = 12,
+				FontWeight = FontWeights.SemiBold,
+				HorizontalAlignment = HorizontalAlignment.Stretch
+			};
+		}
+
+		private static Button ToggleButton(string text)
+		{
+			return new Button
+			{
+				Content = text,
+				Height = 34,
+				Margin = new Thickness(0, 0, 0, 8),
+				Padding = new Thickness(10, 0, 10, 0),
+				Background = new SolidColorBrush(Color.FromRgb(244, 244, 245)),
+				Foreground = Brushes.Black,
+				BorderBrush = Brushes.Black,
+				BorderThickness = new Thickness(1),
+				FontSize = 12,
+				FontWeight = FontWeights.Bold,
+				HorizontalAlignment = HorizontalAlignment.Stretch
+			};
 		}
 
 		private static TextBox NumBox(string value)
 		{
-			return new TextBox { Text = value, Height = 32, Margin = new Thickness(0, 0, 0, 6) };
+			TextBox box = new TextBox
+			{
+				Text = value,
+				Height = 32,
+				Margin = new Thickness(0, 2, 0, 8),
+				Padding = new Thickness(8, 4, 8, 4),
+				Background = Brushes.White,
+				Foreground = Brushes.Black,
+				CaretBrush = Brushes.Black,
+				BorderBrush = new SolidColorBrush(Color.FromRgb(161, 161, 170)),
+				BorderThickness = new Thickness(1),
+				FontSize = 13,
+				FontWeight = FontWeights.SemiBold,
+				VerticalContentAlignment = VerticalAlignment.Center
+			};
+			// Evita que NinjaTrader 8 capture los digitos y abra el buscador de instrumentos ("Press esc to cancel").
+			box.PreviewMouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
+			{
+				TextBox tb = s as TextBox;
+				if (tb != null && !tb.IsKeyboardFocusWithin)
+				{
+					tb.Focus();
+					Keyboard.Focus(tb);
+					tb.SelectAll();
+					e.Handled = true;
+				}
+			};
+			box.PreviewKeyDown += delegate(object s, KeyEventArgs e)
+			{
+				if (e.Key == Key.Escape)
+				{
+					Keyboard.ClearFocus();
+					e.Handled = true;
+				}
+			};
+			box.KeyDown += delegate(object s, KeyEventArgs e) { e.Handled = true; };
+			box.KeyUp += delegate(object s, KeyEventArgs e) { e.Handled = true; };
+			box.TextInput += delegate(object s, TextCompositionEventArgs e) { e.Handled = true; };
+			return box;
 		}
 
 		private static UIElement Labeled(string label, TextBox box)
 		{
 			StackPanel row = new StackPanel();
-			row.Children.Add(new TextBlock { Text = label, FontSize = 12 });
+			row.Children.Add(new TextBlock { Text = label, Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.SemiBold });
 			row.Children.Add(box);
 			return row;
 		}
 
-		private static StackPanel Row(params UIElement[] items)
+		private static Border InfoBox(UIElement content, Color bg)
 		{
-			StackPanel row = new StackPanel { Orientation = Orientation.Horizontal };
-			foreach (UIElement item in items) row.Children.Add(item);
-			return row;
+			return new Border
+			{
+				Background = new SolidColorBrush(bg),
+				BorderBrush = new SolidColorBrush(Color.FromRgb(212, 212, 216)),
+				BorderThickness = new Thickness(1),
+				CornerRadius = new CornerRadius(8),
+				Padding = new Thickness(10, 8, 10, 8),
+				Margin = new Thickness(0, 2, 0, 8),
+				Child = content
+			};
+		}
+
+		private static Grid Row(params UIElement[] items)
+		{
+			Grid grid = new Grid();
+			for (int i = 0; i < items.Length; i++)
+			{
+				grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+				FrameworkElement fe = items[i] as FrameworkElement;
+				if (fe != null && i > 0)
+					fe.Margin = new Thickness(fe.Margin.Left + 6, fe.Margin.Top, fe.Margin.Right, fe.Margin.Bottom);
+				Grid.SetColumn(items[i], i);
+				grid.Children.Add(items[i]);
+			}
+			return grid;
 		}
 
 		private static StackPanel StackOf(params UIElement[] items)
@@ -1324,9 +1439,59 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return stack;
 		}
 
-		private static Expander Section(string title, UIElement body)
+		private static Border Section(string title, UIElement body, bool expanded)
 		{
-			return new Expander { Header = title, IsExpanded = false, Content = body, Margin = new Thickness(0, 0, 0, 6) };
+			Expander exp = new Expander
+			{
+				Header = new TextBlock { Text = title, Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.Bold },
+				Foreground = Brushes.Black,
+				Background = Brushes.Transparent,
+				IsExpanded = expanded,
+				Content = new Border { Padding = new Thickness(0, 6, 0, 0), Child = body }
+			};
+			return new Border
+			{
+				Background = new SolidColorBrush(Color.FromRgb(250, 250, 250)),
+				BorderBrush = new SolidColorBrush(Color.FromRgb(228, 228, 231)),
+				BorderThickness = new Thickness(1),
+				CornerRadius = new CornerRadius(8),
+				Padding = new Thickness(8, 6, 8, 6),
+				Margin = new Thickness(0, 0, 0, 8),
+				Child = exp
+			};
+		}
+
+		private static UIElement BuildFieldGuide()
+		{
+			StackPanel guide = new StackPanel();
+			guide.Children.Add(GuideHeading("Que abre cada componente y por que:"));
+			guide.Children.Add(GuideLine("• Cuentas: despliega tus cuentas (ej. Sim101) para marcar en cual operar."));
+			guide.Children.Add(GuideLine("• Comprar (F9) / Vender (F10): abre entrada a mercado + Stop + Objetivo OCO."));
+			guide.Children.Add(GuideLine("• Cerrar todo (F11) / A entrada (F12) / Anular espera: cierran, protegen en BE o borran pendientes."));
+			guide.Children.Add(GuideLine("• Modo Cantidad fija / Riesgo %: alterna entre contratos fijos o calculo automatico por % de saldo."));
+			guide.Children.Add(GuideLine("• Ordenes en espera: despliega distancia o precio para Compra/Venta Stop y Limite."));
+			guide.Children.Add(GuideLine("• Gestion automatica del stop: despliega reglas de Break Even y Trailing automatico."));
+			guide.Children.Add(GuideLine("• Limites del dia: despliega perdida maxima, meta diaria, topes y reinicio."));
+			guide.Children.Add(GuideLine("• Exportar diario CSV: guarda tus operaciones cerradas en Documentos\\NinjaTrader 8\\RiskControlCash\\."));
+			guide.Children.Add(GuideHeading("Que poner en cada campo:"));
+			guide.Children.Add(GuideLine("• Cantidad: contratos fijos (ej. 1). Riesgo %: ej. 0.50 (= 0.5% por trade)."));
+			guide.Children.Add(GuideLine("• Stop (puntos): ej. 40 en MNQ/NQ o 10 en ES. Objetivo R:R: ej. 2.00 (= 2x el stop)."));
+			guide.Children.Add(GuideLine("• Limites: perdida maxima en $ (ej. 500), max por orden (5), max en posicion (10)."));
+			guide.Children.Add(GuideHeading("Que esperar al ejecutar:"));
+			guide.Children.Add(GuideLine("• Proyeccion: muestra contratos, $ en riesgo y $ objetivo antes de entrar."));
+			guide.Children.Add(GuideLine("• Estado en vivo: posicion abierta, puntos (+/-) y PnL de hoy. Si tocas el limite sale barra roja."));
+			guide.Children.Add(GuideLine("• Cuadro 'Press esc to cancel': es el buscador de simbolos de NinjaTrader si escribes fuera de un campo; haz clic dentro de la caja blanca y pulsa Esc si aparece."));
+			return guide;
+		}
+
+		private static TextBlock GuideHeading(string text)
+		{
+			return new TextBlock { Text = text, Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 4, 0, 3) };
+		}
+
+		private static TextBlock GuideLine(string text)
+		{
+			return new TextBlock { Text = text, Foreground = Brushes.Black, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 2) };
 		}
 
 		#region Properties

@@ -37,13 +37,16 @@ namespace NinjaTrader.NinjaScript.Indicators
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
 				AddPlot(Brushes.SteelBlue, "Q75");
-				AddPlot(Brushes.Black, "Q50");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "Q50");
 				AddPlot(Brushes.SteelBlue, "Q25");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccQuarterLevelsGuia", "RCC Cuartos de Rango 25/75\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Divide el rango del día en 25%, 50% y 75% para lectura rápida de zonas operativas.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0) { sHigh = High[0]; sLow = Low[0]; }
 			else { if (High[0] > sHigh) sHigh = High[0]; if (Low[0] < sLow) sLow = Low[0]; }
 			double rng = sHigh - sLow;
@@ -52,6 +55,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			Values[2][0] = sLow + rng * 0.25;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -61,18 +67,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccQuarterLevels[] cacheRccQuarterLevels;
-		public RccQuarterLevels RccQuarterLevels()
+		public RccQuarterLevels RccQuarterLevels(bool mostrarGuia)
 		{
-			return RccQuarterLevels(Input);
+			return RccQuarterLevels(Input, mostrarGuia);
 		}
 
-		public RccQuarterLevels RccQuarterLevels(ISeries<double> input)
+		public RccQuarterLevels RccQuarterLevels(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccQuarterLevels != null)
 				for (int idx = 0; idx < cacheRccQuarterLevels.Length; idx++)
-					if (cacheRccQuarterLevels[idx] != null && cacheRccQuarterLevels[idx].EqualsInput(input))
+					if (cacheRccQuarterLevels[idx] != null && cacheRccQuarterLevels[idx].MostrarGuia == mostrarGuia && cacheRccQuarterLevels[idx].EqualsInput(input))
 						return cacheRccQuarterLevels[idx];
-			return CacheIndicator<RccQuarterLevels>(new RccQuarterLevels(), input, ref cacheRccQuarterLevels);
+			return CacheIndicator<RccQuarterLevels>(new RccQuarterLevels() { MostrarGuia = mostrarGuia }, input, ref cacheRccQuarterLevels);
 		}
 	}
 }
@@ -81,14 +87,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccQuarterLevels RccQuarterLevels()
+		public Indicators.RccQuarterLevels RccQuarterLevels(bool mostrarGuia)
 		{
-			return indicator.RccQuarterLevels(Input);
+			return indicator.RccQuarterLevels(Input, mostrarGuia);
 		}
 
-		public Indicators.RccQuarterLevels RccQuarterLevels(ISeries<double> input)
+		public Indicators.RccQuarterLevels RccQuarterLevels(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccQuarterLevels(input);
+			return indicator.RccQuarterLevels(input, mostrarGuia);
 		}
 	}
 }
@@ -97,14 +103,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccQuarterLevels RccQuarterLevels()
+		public Indicators.RccQuarterLevels RccQuarterLevels(bool mostrarGuia)
 		{
-			return indicator.RccQuarterLevels(Input);
+			return indicator.RccQuarterLevels(Input, mostrarGuia);
 		}
 
-		public Indicators.RccQuarterLevels RccQuarterLevels(ISeries<double> input)
+		public Indicators.RccQuarterLevels RccQuarterLevels(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccQuarterLevels(input);
+			return indicator.RccQuarterLevels(input, mostrarGuia);
 		}
 	}
 }

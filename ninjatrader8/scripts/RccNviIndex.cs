@@ -39,6 +39,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				SignalPeriod = 25;
 				AddPlot(Brushes.RoyalBlue, "NVI");
 				AddPlot(Brushes.DarkOrange, "Signal");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -48,6 +49,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccNviIndexGuia", "RCC Negative Volume Index\nCampos: Periodo senal=25\nEsperado: Rastrea el movimiento en días/barras donde el volumen cae (flujo institucional tranquilo).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < 1 || Math.Abs(Close[1]) < 1e-9) { nvi[0] = 1000.0; return; }
 			nvi[0] = Volume[0] < Volume[1] ? nvi[1] * (1.0 + (Close[0] - Close[1]) / Close[1]) : nvi[1];
 			Values[0][0] = nvi[0];
@@ -58,6 +61,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo senal", Order = 1, GroupName = "Parametros")]
 		public int SignalPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -67,18 +73,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccNviIndex[] cacheRccNviIndex;
-		public RccNviIndex RccNviIndex(int signalPeriod)
+		public RccNviIndex RccNviIndex(int signalPeriod, bool mostrarGuia)
 		{
-			return RccNviIndex(Input, signalPeriod);
+			return RccNviIndex(Input, signalPeriod, mostrarGuia);
 		}
 
-		public RccNviIndex RccNviIndex(ISeries<double> input, int signalPeriod)
+		public RccNviIndex RccNviIndex(ISeries<double> input, int signalPeriod, bool mostrarGuia)
 		{
 			if (cacheRccNviIndex != null)
 				for (int idx = 0; idx < cacheRccNviIndex.Length; idx++)
-					if (cacheRccNviIndex[idx] != null && cacheRccNviIndex[idx].SignalPeriod == signalPeriod && cacheRccNviIndex[idx].EqualsInput(input))
+					if (cacheRccNviIndex[idx] != null && cacheRccNviIndex[idx].SignalPeriod == signalPeriod && cacheRccNviIndex[idx].MostrarGuia == mostrarGuia && cacheRccNviIndex[idx].EqualsInput(input))
 						return cacheRccNviIndex[idx];
-			return CacheIndicator<RccNviIndex>(new RccNviIndex() { SignalPeriod = signalPeriod }, input, ref cacheRccNviIndex);
+			return CacheIndicator<RccNviIndex>(new RccNviIndex() { SignalPeriod = signalPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccNviIndex);
 		}
 	}
 }
@@ -87,14 +93,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccNviIndex RccNviIndex(int signalPeriod)
+		public Indicators.RccNviIndex RccNviIndex(int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccNviIndex(Input, signalPeriod);
+			return indicator.RccNviIndex(Input, signalPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccNviIndex RccNviIndex(ISeries<double> input, int signalPeriod)
+		public Indicators.RccNviIndex RccNviIndex(ISeries<double> input, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccNviIndex(input, signalPeriod);
+			return indicator.RccNviIndex(input, signalPeriod, mostrarGuia);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccNviIndex RccNviIndex(int signalPeriod)
+		public Indicators.RccNviIndex RccNviIndex(int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccNviIndex(Input, signalPeriod);
+			return indicator.RccNviIndex(Input, signalPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccNviIndex RccNviIndex(ISeries<double> input, int signalPeriod)
+		public Indicators.RccNviIndex RccNviIndex(ISeries<double> input, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccNviIndex(input, signalPeriod);
+			return indicator.RccNviIndex(input, signalPeriod, mostrarGuia);
 		}
 	}
 }

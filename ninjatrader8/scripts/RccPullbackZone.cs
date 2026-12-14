@@ -36,14 +36,17 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 20;
 				Multiplier = 0.5;
-				AddPlot(Brushes.Black, "EMA");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "EMA");
 				AddPlot(Brushes.SteelBlue, "ZoneHigh");
 				AddPlot(Brushes.SteelBlue, "ZoneLow");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccPullbackZoneGuia", "RCC Zona Pullback EMA 20\nCampos: Periodo=20 | Factor=0.5\nEsperado: Dibuja la zona institucional EMA 20 ± 0.5 ATR para entradas en retrocesos ordenados.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double e = EMA(Period)[0];
 			double b = ATR(Period)[0] * Multiplier;
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccPullbackZone[] cacheRccPullbackZone;
-		public RccPullbackZone RccPullbackZone(int period, double multiplier)
+		public RccPullbackZone RccPullbackZone(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccPullbackZone(Input, period, multiplier);
+			return RccPullbackZone(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccPullbackZone RccPullbackZone(ISeries<double> input, int period, double multiplier)
+		public RccPullbackZone RccPullbackZone(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccPullbackZone != null)
 				for (int idx = 0; idx < cacheRccPullbackZone.Length; idx++)
-					if (cacheRccPullbackZone[idx] != null && cacheRccPullbackZone[idx].Period == period && Math.Abs(cacheRccPullbackZone[idx].Multiplier - multiplier) < 1e-9 && cacheRccPullbackZone[idx].EqualsInput(input))
+					if (cacheRccPullbackZone[idx] != null && cacheRccPullbackZone[idx].Period == period && Math.Abs(cacheRccPullbackZone[idx].Multiplier - multiplier) < 1e-9 && cacheRccPullbackZone[idx].MostrarGuia == mostrarGuia && cacheRccPullbackZone[idx].EqualsInput(input))
 						return cacheRccPullbackZone[idx];
-			return CacheIndicator<RccPullbackZone>(new RccPullbackZone() { Period = period, Multiplier = multiplier }, input, ref cacheRccPullbackZone);
+			return CacheIndicator<RccPullbackZone>(new RccPullbackZone() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccPullbackZone);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccPullbackZone RccPullbackZone(int period, double multiplier)
+		public Indicators.RccPullbackZone RccPullbackZone(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPullbackZone(Input, period, multiplier);
+			return indicator.RccPullbackZone(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccPullbackZone RccPullbackZone(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccPullbackZone RccPullbackZone(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPullbackZone(input, period, multiplier);
+			return indicator.RccPullbackZone(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccPullbackZone RccPullbackZone(int period, double multiplier)
+		public Indicators.RccPullbackZone RccPullbackZone(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPullbackZone(Input, period, multiplier);
+			return indicator.RccPullbackZone(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccPullbackZone RccPullbackZone(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccPullbackZone RccPullbackZone(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPullbackZone(input, period, multiplier);
+			return indicator.RccPullbackZone(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

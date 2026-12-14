@@ -37,15 +37,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ParamA = 5000;
 				ParamB = 500;
 				ParamC = 0.8;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMarginEstimatorGuia", "RCC Estimador de Margen\nCampos: Parametro principal=5000 | Parametro secundario=500 | Parametro auxiliar=0.8\nEsperado: Calcula el máximo de contratos permitidos según capital disponible y margen por contrato.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double usable = ParamA * Math.Min(1.0, Math.Max(0.1, ParamC));
 			int maxC = ParamB > 0 ? (int)Math.Floor(usable / ParamB) : 0;
 			string txt = string.Format(CultureInfo.InvariantCulture, "Margen util ${0:0} | Max seguro: {1} contratos", usable, maxC);
-			Draw.TextFixed(this, "RccMarginEstimator", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccMarginEstimator", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Parametro auxiliar", Order = 3, GroupName = "Parametros")]
 		public double ParamC { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMarginEstimator[] cacheRccMarginEstimator;
-		public RccMarginEstimator RccMarginEstimator(double paramA, double paramB, double paramC)
+		public RccMarginEstimator RccMarginEstimator(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return RccMarginEstimator(Input, paramA, paramB, paramC);
+			return RccMarginEstimator(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public RccMarginEstimator RccMarginEstimator(ISeries<double> input, double paramA, double paramB, double paramC)
+		public RccMarginEstimator RccMarginEstimator(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
 			if (cacheRccMarginEstimator != null)
 				for (int idx = 0; idx < cacheRccMarginEstimator.Length; idx++)
-					if (cacheRccMarginEstimator[idx] != null && Math.Abs(cacheRccMarginEstimator[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccMarginEstimator[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccMarginEstimator[idx].ParamC - paramC) < 1e-9 && cacheRccMarginEstimator[idx].EqualsInput(input))
+					if (cacheRccMarginEstimator[idx] != null && Math.Abs(cacheRccMarginEstimator[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccMarginEstimator[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccMarginEstimator[idx].ParamC - paramC) < 1e-9 && cacheRccMarginEstimator[idx].MostrarGuia == mostrarGuia && cacheRccMarginEstimator[idx].EqualsInput(input))
 						return cacheRccMarginEstimator[idx];
-			return CacheIndicator<RccMarginEstimator>(new RccMarginEstimator() { ParamA = paramA, ParamB = paramB, ParamC = paramC }, input, ref cacheRccMarginEstimator);
+			return CacheIndicator<RccMarginEstimator>(new RccMarginEstimator() { ParamA = paramA, ParamB = paramB, ParamC = paramC, MostrarGuia = mostrarGuia }, input, ref cacheRccMarginEstimator);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMarginEstimator RccMarginEstimator(double paramA, double paramB, double paramC)
+		public Indicators.RccMarginEstimator RccMarginEstimator(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccMarginEstimator(Input, paramA, paramB, paramC);
+			return indicator.RccMarginEstimator(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccMarginEstimator RccMarginEstimator(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccMarginEstimator RccMarginEstimator(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccMarginEstimator(input, paramA, paramB, paramC);
+			return indicator.RccMarginEstimator(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMarginEstimator RccMarginEstimator(double paramA, double paramB, double paramC)
+		public Indicators.RccMarginEstimator RccMarginEstimator(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccMarginEstimator(Input, paramA, paramB, paramC);
+			return indicator.RccMarginEstimator(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccMarginEstimator RccMarginEstimator(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccMarginEstimator RccMarginEstimator(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccMarginEstimator(input, paramA, paramB, paramC);
+			return indicator.RccMarginEstimator(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }

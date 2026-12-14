@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Period = 12;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "ROC%");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccRocImpulseGuia", "RCC ROC Impulso %\nCampos: Periodo ROC=12\nEsperado: Tasa de cambio porcentual (Rate of Change) con línea cero para medir aceleración.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double r = ROC(Period)[0];
 			Values[0][0] = r;
@@ -52,6 +55,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Periodo ROC", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -61,18 +67,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccRocImpulse[] cacheRccRocImpulse;
-		public RccRocImpulse RccRocImpulse(int period)
+		public RccRocImpulse RccRocImpulse(int period, bool mostrarGuia)
 		{
-			return RccRocImpulse(Input, period);
+			return RccRocImpulse(Input, period, mostrarGuia);
 		}
 
-		public RccRocImpulse RccRocImpulse(ISeries<double> input, int period)
+		public RccRocImpulse RccRocImpulse(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccRocImpulse != null)
 				for (int idx = 0; idx < cacheRccRocImpulse.Length; idx++)
-					if (cacheRccRocImpulse[idx] != null && cacheRccRocImpulse[idx].Period == period && cacheRccRocImpulse[idx].EqualsInput(input))
+					if (cacheRccRocImpulse[idx] != null && cacheRccRocImpulse[idx].Period == period && cacheRccRocImpulse[idx].MostrarGuia == mostrarGuia && cacheRccRocImpulse[idx].EqualsInput(input))
 						return cacheRccRocImpulse[idx];
-			return CacheIndicator<RccRocImpulse>(new RccRocImpulse() { Period = period }, input, ref cacheRccRocImpulse);
+			return CacheIndicator<RccRocImpulse>(new RccRocImpulse() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccRocImpulse);
 		}
 	}
 }
@@ -81,14 +87,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccRocImpulse RccRocImpulse(int period)
+		public Indicators.RccRocImpulse RccRocImpulse(int period, bool mostrarGuia)
 		{
-			return indicator.RccRocImpulse(Input, period);
+			return indicator.RccRocImpulse(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccRocImpulse RccRocImpulse(ISeries<double> input, int period)
+		public Indicators.RccRocImpulse RccRocImpulse(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccRocImpulse(input, period);
+			return indicator.RccRocImpulse(input, period, mostrarGuia);
 		}
 	}
 }
@@ -97,14 +103,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccRocImpulse RccRocImpulse(int period)
+		public Indicators.RccRocImpulse RccRocImpulse(int period, bool mostrarGuia)
 		{
-			return indicator.RccRocImpulse(Input, period);
+			return indicator.RccRocImpulse(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccRocImpulse RccRocImpulse(ISeries<double> input, int period)
+		public Indicators.RccRocImpulse RccRocImpulse(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccRocImpulse(input, period);
+			return indicator.RccRocImpulse(input, period, mostrarGuia);
 		}
 	}
 }

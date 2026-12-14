@@ -38,6 +38,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				StartHHMM = 1545;
 				EndHHMM = 1600;
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -48,6 +49,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccEndOfDayAlertGuia", "RCC Aviso Fin de Sesión\nCampos: Inicio HHMM=1545 | Fin HHMM=1600\nEsperado: Resalta los últimos 15 minutos antes del cierre (15:45–16:00) para evitar overnight.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			if (hhmm >= StartHHMM && hhmm <= EndHHMM)
 				BackBrush = zoneBrush;
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, int.MaxValue)]
 		[Display(Name = "Fin HHMM", Order = 2, GroupName = "Parametros")]
 		public int EndHHMM { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccEndOfDayAlert[] cacheRccEndOfDayAlert;
-		public RccEndOfDayAlert RccEndOfDayAlert(int startHHMM, int endHHMM)
+		public RccEndOfDayAlert RccEndOfDayAlert(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return RccEndOfDayAlert(Input, startHHMM, endHHMM);
+			return RccEndOfDayAlert(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public RccEndOfDayAlert RccEndOfDayAlert(ISeries<double> input, int startHHMM, int endHHMM)
+		public RccEndOfDayAlert RccEndOfDayAlert(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
 			if (cacheRccEndOfDayAlert != null)
 				for (int idx = 0; idx < cacheRccEndOfDayAlert.Length; idx++)
-					if (cacheRccEndOfDayAlert[idx] != null && cacheRccEndOfDayAlert[idx].StartHHMM == startHHMM && cacheRccEndOfDayAlert[idx].EndHHMM == endHHMM && cacheRccEndOfDayAlert[idx].EqualsInput(input))
+					if (cacheRccEndOfDayAlert[idx] != null && cacheRccEndOfDayAlert[idx].StartHHMM == startHHMM && cacheRccEndOfDayAlert[idx].EndHHMM == endHHMM && cacheRccEndOfDayAlert[idx].MostrarGuia == mostrarGuia && cacheRccEndOfDayAlert[idx].EqualsInput(input))
 						return cacheRccEndOfDayAlert[idx];
-			return CacheIndicator<RccEndOfDayAlert>(new RccEndOfDayAlert() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccEndOfDayAlert);
+			return CacheIndicator<RccEndOfDayAlert>(new RccEndOfDayAlert() { StartHHMM = startHHMM, EndHHMM = endHHMM, MostrarGuia = mostrarGuia }, input, ref cacheRccEndOfDayAlert);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(int startHHMM, int endHHMM)
+		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccEndOfDayAlert(Input, startHHMM, endHHMM);
+			return indicator.RccEndOfDayAlert(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccEndOfDayAlert(input, startHHMM, endHHMM);
+			return indicator.RccEndOfDayAlert(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(int startHHMM, int endHHMM)
+		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccEndOfDayAlert(Input, startHHMM, endHHMM);
+			return indicator.RccEndOfDayAlert(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccEndOfDayAlert(input, startHHMM, endHHMM);
+			return indicator.RccEndOfDayAlert(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }

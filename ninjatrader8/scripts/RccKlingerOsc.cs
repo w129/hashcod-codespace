@@ -42,6 +42,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.RoyalBlue, "KVO");
 				AddPlot(Brushes.DarkOrange, "Signal");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -51,6 +52,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccKlingerOscGuia", "RCC Oscilador Klinger\nCampos: Rapida=34 | Lenta=55 | Senal=13\nEsperado: KVO de flujo de volumen de largo vs corto plazo con línea de señal EMA 13.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < 1) { vf[0] = 0; return; }
 			double hlc0 = High[0] + Low[0] + Close[0];
 			double hlc1 = High[1] + Low[1] + Close[1];
@@ -74,6 +77,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Senal", Order = 3, GroupName = "Parametros")]
 		public int SignalPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -83,18 +89,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccKlingerOsc[] cacheRccKlingerOsc;
-		public RccKlingerOsc RccKlingerOsc(int fastPeriod, int slowPeriod, int signalPeriod)
+		public RccKlingerOsc RccKlingerOsc(int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
-			return RccKlingerOsc(Input, fastPeriod, slowPeriod, signalPeriod);
+			return RccKlingerOsc(Input, fastPeriod, slowPeriod, signalPeriod, mostrarGuia);
 		}
 
-		public RccKlingerOsc RccKlingerOsc(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod)
+		public RccKlingerOsc RccKlingerOsc(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
 			if (cacheRccKlingerOsc != null)
 				for (int idx = 0; idx < cacheRccKlingerOsc.Length; idx++)
-					if (cacheRccKlingerOsc[idx] != null && cacheRccKlingerOsc[idx].FastPeriod == fastPeriod && cacheRccKlingerOsc[idx].SlowPeriod == slowPeriod && cacheRccKlingerOsc[idx].SignalPeriod == signalPeriod && cacheRccKlingerOsc[idx].EqualsInput(input))
+					if (cacheRccKlingerOsc[idx] != null && cacheRccKlingerOsc[idx].FastPeriod == fastPeriod && cacheRccKlingerOsc[idx].SlowPeriod == slowPeriod && cacheRccKlingerOsc[idx].SignalPeriod == signalPeriod && cacheRccKlingerOsc[idx].MostrarGuia == mostrarGuia && cacheRccKlingerOsc[idx].EqualsInput(input))
 						return cacheRccKlingerOsc[idx];
-			return CacheIndicator<RccKlingerOsc>(new RccKlingerOsc() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod, SignalPeriod = signalPeriod }, input, ref cacheRccKlingerOsc);
+			return CacheIndicator<RccKlingerOsc>(new RccKlingerOsc() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod, SignalPeriod = signalPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccKlingerOsc);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccKlingerOsc RccKlingerOsc(int fastPeriod, int slowPeriod, int signalPeriod)
+		public Indicators.RccKlingerOsc RccKlingerOsc(int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccKlingerOsc(Input, fastPeriod, slowPeriod, signalPeriod);
+			return indicator.RccKlingerOsc(Input, fastPeriod, slowPeriod, signalPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccKlingerOsc RccKlingerOsc(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod)
+		public Indicators.RccKlingerOsc RccKlingerOsc(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccKlingerOsc(input, fastPeriod, slowPeriod, signalPeriod);
+			return indicator.RccKlingerOsc(input, fastPeriod, slowPeriod, signalPeriod, mostrarGuia);
 		}
 	}
 }
@@ -119,14 +125,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccKlingerOsc RccKlingerOsc(int fastPeriod, int slowPeriod, int signalPeriod)
+		public Indicators.RccKlingerOsc RccKlingerOsc(int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccKlingerOsc(Input, fastPeriod, slowPeriod, signalPeriod);
+			return indicator.RccKlingerOsc(Input, fastPeriod, slowPeriod, signalPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccKlingerOsc RccKlingerOsc(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod)
+		public Indicators.RccKlingerOsc RccKlingerOsc(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccKlingerOsc(input, fastPeriod, slowPeriod, signalPeriod);
+			return indicator.RccKlingerOsc(input, fastPeriod, slowPeriod, signalPeriod, mostrarGuia);
 		}
 	}
 }

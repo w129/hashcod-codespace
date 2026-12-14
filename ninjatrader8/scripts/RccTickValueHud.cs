@@ -37,15 +37,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ParamA = 1;
 				ParamB = 0;
 				ParamC = 0;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccTickValueHudGuia", "RCC Ficha del Instrumento\nCampos: Parametro principal=1 | Parametro secundario=0 | Parametro auxiliar=0\nEsperado: Muestra TickSize, valor por tick, valor por punto y nombre del instrumento activo.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double pv = Instrument.MasterInstrument.PointValue;
 			double tv = TickSize * pv;
 			string txt = string.Format(CultureInfo.InvariantCulture, "{0} | Tick {1} (${2:0.00}) | Punto ${3:0.00}", Instrument.MasterInstrument.Name, TickSize, tv, pv);
-			Draw.TextFixed(this, "RccTickValueHud", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccTickValueHud", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Parametro auxiliar", Order = 3, GroupName = "Parametros")]
 		public double ParamC { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccTickValueHud[] cacheRccTickValueHud;
-		public RccTickValueHud RccTickValueHud(double paramA, double paramB, double paramC)
+		public RccTickValueHud RccTickValueHud(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return RccTickValueHud(Input, paramA, paramB, paramC);
+			return RccTickValueHud(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public RccTickValueHud RccTickValueHud(ISeries<double> input, double paramA, double paramB, double paramC)
+		public RccTickValueHud RccTickValueHud(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
 			if (cacheRccTickValueHud != null)
 				for (int idx = 0; idx < cacheRccTickValueHud.Length; idx++)
-					if (cacheRccTickValueHud[idx] != null && Math.Abs(cacheRccTickValueHud[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccTickValueHud[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccTickValueHud[idx].ParamC - paramC) < 1e-9 && cacheRccTickValueHud[idx].EqualsInput(input))
+					if (cacheRccTickValueHud[idx] != null && Math.Abs(cacheRccTickValueHud[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccTickValueHud[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccTickValueHud[idx].ParamC - paramC) < 1e-9 && cacheRccTickValueHud[idx].MostrarGuia == mostrarGuia && cacheRccTickValueHud[idx].EqualsInput(input))
 						return cacheRccTickValueHud[idx];
-			return CacheIndicator<RccTickValueHud>(new RccTickValueHud() { ParamA = paramA, ParamB = paramB, ParamC = paramC }, input, ref cacheRccTickValueHud);
+			return CacheIndicator<RccTickValueHud>(new RccTickValueHud() { ParamA = paramA, ParamB = paramB, ParamC = paramC, MostrarGuia = mostrarGuia }, input, ref cacheRccTickValueHud);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccTickValueHud RccTickValueHud(double paramA, double paramB, double paramC)
+		public Indicators.RccTickValueHud RccTickValueHud(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccTickValueHud(Input, paramA, paramB, paramC);
+			return indicator.RccTickValueHud(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccTickValueHud RccTickValueHud(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccTickValueHud RccTickValueHud(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccTickValueHud(input, paramA, paramB, paramC);
+			return indicator.RccTickValueHud(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccTickValueHud RccTickValueHud(double paramA, double paramB, double paramC)
+		public Indicators.RccTickValueHud RccTickValueHud(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccTickValueHud(Input, paramA, paramB, paramC);
+			return indicator.RccTickValueHud(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccTickValueHud RccTickValueHud(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccTickValueHud RccTickValueHud(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccTickValueHud(input, paramA, paramB, paramC);
+			return indicator.RccTickValueHud(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }

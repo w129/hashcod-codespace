@@ -36,11 +36,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 20;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Line, "DEMA");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccDemaSlopeGuia", "RCC DEMA Direccional\nCampos: Periodo=20\nEsperado: Doble media exponencial (DEMA 20) coloreada en vivo por dirección de la pendiente.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 2) return;
 			double cur = DEMA(Period)[0];
 			double prev = DEMA(Period)[1];
@@ -52,6 +55,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -61,18 +67,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccDemaSlope[] cacheRccDemaSlope;
-		public RccDemaSlope RccDemaSlope(int period)
+		public RccDemaSlope RccDemaSlope(int period, bool mostrarGuia)
 		{
-			return RccDemaSlope(Input, period);
+			return RccDemaSlope(Input, period, mostrarGuia);
 		}
 
-		public RccDemaSlope RccDemaSlope(ISeries<double> input, int period)
+		public RccDemaSlope RccDemaSlope(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccDemaSlope != null)
 				for (int idx = 0; idx < cacheRccDemaSlope.Length; idx++)
-					if (cacheRccDemaSlope[idx] != null && cacheRccDemaSlope[idx].Period == period && cacheRccDemaSlope[idx].EqualsInput(input))
+					if (cacheRccDemaSlope[idx] != null && cacheRccDemaSlope[idx].Period == period && cacheRccDemaSlope[idx].MostrarGuia == mostrarGuia && cacheRccDemaSlope[idx].EqualsInput(input))
 						return cacheRccDemaSlope[idx];
-			return CacheIndicator<RccDemaSlope>(new RccDemaSlope() { Period = period }, input, ref cacheRccDemaSlope);
+			return CacheIndicator<RccDemaSlope>(new RccDemaSlope() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccDemaSlope);
 		}
 	}
 }
@@ -81,14 +87,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccDemaSlope RccDemaSlope(int period)
+		public Indicators.RccDemaSlope RccDemaSlope(int period, bool mostrarGuia)
 		{
-			return indicator.RccDemaSlope(Input, period);
+			return indicator.RccDemaSlope(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccDemaSlope RccDemaSlope(ISeries<double> input, int period)
+		public Indicators.RccDemaSlope RccDemaSlope(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccDemaSlope(input, period);
+			return indicator.RccDemaSlope(input, period, mostrarGuia);
 		}
 	}
 }
@@ -97,14 +103,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccDemaSlope RccDemaSlope(int period)
+		public Indicators.RccDemaSlope RccDemaSlope(int period, bool mostrarGuia)
 		{
-			return indicator.RccDemaSlope(Input, period);
+			return indicator.RccDemaSlope(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccDemaSlope RccDemaSlope(ISeries<double> input, int period)
+		public Indicators.RccDemaSlope RccDemaSlope(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccDemaSlope(input, period);
+			return indicator.RccDemaSlope(input, period, mostrarGuia);
 		}
 	}
 }

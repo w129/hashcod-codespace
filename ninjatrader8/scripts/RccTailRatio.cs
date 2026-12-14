@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 1;
 				AddPlot(Brushes.RoyalBlue, "TailRatio");
 				AddLine(Brushes.Gray, 1.0, "1.0");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccTailRatioGuia", "RCC Ratio de Colas\nCampos: Periodo=40 | Multiplicador / Umbral=1\nEsperado: Compara magnitud de las mayores ganancias frente a las mayores caídas en la ventana.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 1) return;
 			double[] r = new double[Period];
 			for (int i = 0; i < Period; i++) r[i] = Close[i] - Close[i + 1];
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccTailRatio[] cacheRccTailRatio;
-		public RccTailRatio RccTailRatio(int period, double multiplier)
+		public RccTailRatio RccTailRatio(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccTailRatio(Input, period, multiplier);
+			return RccTailRatio(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccTailRatio RccTailRatio(ISeries<double> input, int period, double multiplier)
+		public RccTailRatio RccTailRatio(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccTailRatio != null)
 				for (int idx = 0; idx < cacheRccTailRatio.Length; idx++)
-					if (cacheRccTailRatio[idx] != null && cacheRccTailRatio[idx].Period == period && Math.Abs(cacheRccTailRatio[idx].Multiplier - multiplier) < 1e-9 && cacheRccTailRatio[idx].EqualsInput(input))
+					if (cacheRccTailRatio[idx] != null && cacheRccTailRatio[idx].Period == period && Math.Abs(cacheRccTailRatio[idx].Multiplier - multiplier) < 1e-9 && cacheRccTailRatio[idx].MostrarGuia == mostrarGuia && cacheRccTailRatio[idx].EqualsInput(input))
 						return cacheRccTailRatio[idx];
-			return CacheIndicator<RccTailRatio>(new RccTailRatio() { Period = period, Multiplier = multiplier }, input, ref cacheRccTailRatio);
+			return CacheIndicator<RccTailRatio>(new RccTailRatio() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccTailRatio);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccTailRatio RccTailRatio(int period, double multiplier)
+		public Indicators.RccTailRatio RccTailRatio(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTailRatio(Input, period, multiplier);
+			return indicator.RccTailRatio(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccTailRatio RccTailRatio(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccTailRatio RccTailRatio(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTailRatio(input, period, multiplier);
+			return indicator.RccTailRatio(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccTailRatio RccTailRatio(int period, double multiplier)
+		public Indicators.RccTailRatio RccTailRatio(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTailRatio(Input, period, multiplier);
+			return indicator.RccTailRatio(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccTailRatio RccTailRatio(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccTailRatio RccTailRatio(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTailRatio(input, period, multiplier);
+			return indicator.RccTailRatio(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

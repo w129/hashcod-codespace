@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.RoyalBlue, "PPO");
 				AddPlot(Brushes.DarkOrange, "Signal");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccPpoSpreadGuia", "RCC PPO Porcentual\nCampos: Rapida=12 | Lenta=26 | Senal=9\nEsperado: Percentage Price Oscillator comparable entre distintos instrumentos y niveles de precio.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < SlowPeriod + SignalPeriod) return;
 			double s = EMA(SlowPeriod)[0];
 			double ppo = Math.Abs(s) > 1e-9 ? ((EMA(FastPeriod)[0] - s) / s) * 100.0 : 0.0;
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Senal", Order = 3, GroupName = "Parametros")]
 		public int SignalPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccPpoSpread[] cacheRccPpoSpread;
-		public RccPpoSpread RccPpoSpread(int fastPeriod, int slowPeriod, int signalPeriod)
+		public RccPpoSpread RccPpoSpread(int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
-			return RccPpoSpread(Input, fastPeriod, slowPeriod, signalPeriod);
+			return RccPpoSpread(Input, fastPeriod, slowPeriod, signalPeriod, mostrarGuia);
 		}
 
-		public RccPpoSpread RccPpoSpread(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod)
+		public RccPpoSpread RccPpoSpread(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
 			if (cacheRccPpoSpread != null)
 				for (int idx = 0; idx < cacheRccPpoSpread.Length; idx++)
-					if (cacheRccPpoSpread[idx] != null && cacheRccPpoSpread[idx].FastPeriod == fastPeriod && cacheRccPpoSpread[idx].SlowPeriod == slowPeriod && cacheRccPpoSpread[idx].SignalPeriod == signalPeriod && cacheRccPpoSpread[idx].EqualsInput(input))
+					if (cacheRccPpoSpread[idx] != null && cacheRccPpoSpread[idx].FastPeriod == fastPeriod && cacheRccPpoSpread[idx].SlowPeriod == slowPeriod && cacheRccPpoSpread[idx].SignalPeriod == signalPeriod && cacheRccPpoSpread[idx].MostrarGuia == mostrarGuia && cacheRccPpoSpread[idx].EqualsInput(input))
 						return cacheRccPpoSpread[idx];
-			return CacheIndicator<RccPpoSpread>(new RccPpoSpread() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod, SignalPeriod = signalPeriod }, input, ref cacheRccPpoSpread);
+			return CacheIndicator<RccPpoSpread>(new RccPpoSpread() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod, SignalPeriod = signalPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccPpoSpread);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccPpoSpread RccPpoSpread(int fastPeriod, int slowPeriod, int signalPeriod)
+		public Indicators.RccPpoSpread RccPpoSpread(int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccPpoSpread(Input, fastPeriod, slowPeriod, signalPeriod);
+			return indicator.RccPpoSpread(Input, fastPeriod, slowPeriod, signalPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccPpoSpread RccPpoSpread(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod)
+		public Indicators.RccPpoSpread RccPpoSpread(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccPpoSpread(input, fastPeriod, slowPeriod, signalPeriod);
+			return indicator.RccPpoSpread(input, fastPeriod, slowPeriod, signalPeriod, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccPpoSpread RccPpoSpread(int fastPeriod, int slowPeriod, int signalPeriod)
+		public Indicators.RccPpoSpread RccPpoSpread(int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccPpoSpread(Input, fastPeriod, slowPeriod, signalPeriod);
+			return indicator.RccPpoSpread(Input, fastPeriod, slowPeriod, signalPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccPpoSpread RccPpoSpread(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod)
+		public Indicators.RccPpoSpread RccPpoSpread(ISeries<double> input, int fastPeriod, int slowPeriod, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccPpoSpread(input, fastPeriod, slowPeriod, signalPeriod);
+			return indicator.RccPpoSpread(input, fastPeriod, slowPeriod, signalPeriod, mostrarGuia);
 		}
 	}
 }

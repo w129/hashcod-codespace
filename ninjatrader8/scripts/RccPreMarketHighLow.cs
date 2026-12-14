@@ -41,11 +41,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				EndHHMM = 930;
 				AddPlot(Brushes.ForestGreen, "WindowHigh");
 				AddPlot(Brushes.Crimson, "WindowLow");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccPreMarketHighLowGuia", "RCC Máximo/Mínimo Pre-Market\nCampos: Inicio HHMM=400 | Fin HHMM=930\nEsperado: Traza los extremos construidos antes de las 09:30 como referencias de apertura.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			bool inside = StartHHMM < EndHHMM ? (hhmm >= StartHHMM && hhmm < EndHHMM) : (hhmm >= StartHHMM || hhmm < EndHHMM);
 			if (inside && !inW) { wH = High[0]; wL = Low[0]; hasW = true; }
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, int.MaxValue)]
 		[Display(Name = "Fin HHMM", Order = 2, GroupName = "Parametros")]
 		public int EndHHMM { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccPreMarketHighLow[] cacheRccPreMarketHighLow;
-		public RccPreMarketHighLow RccPreMarketHighLow(int startHHMM, int endHHMM)
+		public RccPreMarketHighLow RccPreMarketHighLow(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return RccPreMarketHighLow(Input, startHHMM, endHHMM);
+			return RccPreMarketHighLow(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public RccPreMarketHighLow RccPreMarketHighLow(ISeries<double> input, int startHHMM, int endHHMM)
+		public RccPreMarketHighLow RccPreMarketHighLow(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
 			if (cacheRccPreMarketHighLow != null)
 				for (int idx = 0; idx < cacheRccPreMarketHighLow.Length; idx++)
-					if (cacheRccPreMarketHighLow[idx] != null && cacheRccPreMarketHighLow[idx].StartHHMM == startHHMM && cacheRccPreMarketHighLow[idx].EndHHMM == endHHMM && cacheRccPreMarketHighLow[idx].EqualsInput(input))
+					if (cacheRccPreMarketHighLow[idx] != null && cacheRccPreMarketHighLow[idx].StartHHMM == startHHMM && cacheRccPreMarketHighLow[idx].EndHHMM == endHHMM && cacheRccPreMarketHighLow[idx].MostrarGuia == mostrarGuia && cacheRccPreMarketHighLow[idx].EqualsInput(input))
 						return cacheRccPreMarketHighLow[idx];
-			return CacheIndicator<RccPreMarketHighLow>(new RccPreMarketHighLow() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccPreMarketHighLow);
+			return CacheIndicator<RccPreMarketHighLow>(new RccPreMarketHighLow() { StartHHMM = startHHMM, EndHHMM = endHHMM, MostrarGuia = mostrarGuia }, input, ref cacheRccPreMarketHighLow);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(int startHHMM, int endHHMM)
+		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccPreMarketHighLow(Input, startHHMM, endHHMM);
+			return indicator.RccPreMarketHighLow(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccPreMarketHighLow(input, startHHMM, endHHMM);
+			return indicator.RccPreMarketHighLow(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(int startHHMM, int endHHMM)
+		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccPreMarketHighLow(Input, startHHMM, endHHMM);
+			return indicator.RccPreMarketHighLow(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccPreMarketHighLow(input, startHHMM, endHHMM);
+			return indicator.RccPreMarketHighLow(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }

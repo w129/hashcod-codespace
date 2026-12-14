@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "Momentum");
 				AddPlot(new Stroke(Brushes.Crimson, 3), PlotStyle.Dot, "Squeeze");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccTtmSqueezeGuia", "RCC Compresión BB/Keltner\nCampos: Periodo=20 | BB mult=2 | Keltner mult=1.5\nEsperado: Detecta cuando Bollinger entra dentro de Keltner (squeeze) y grafica el momentum de salida.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double bbHalf = StdDev(Period)[0] * BbMult;
 			double kcHalf = ATR(Period)[0] * KcMult;
@@ -69,6 +72,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.5, double.MaxValue)]
 		[Display(Name = "Keltner mult", Order = 3, GroupName = "Parametros")]
 		public double KcMult { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -78,18 +84,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccTtmSqueeze[] cacheRccTtmSqueeze;
-		public RccTtmSqueeze RccTtmSqueeze(int period, double bbMult, double kcMult)
+		public RccTtmSqueeze RccTtmSqueeze(int period, double bbMult, double kcMult, bool mostrarGuia)
 		{
-			return RccTtmSqueeze(Input, period, bbMult, kcMult);
+			return RccTtmSqueeze(Input, period, bbMult, kcMult, mostrarGuia);
 		}
 
-		public RccTtmSqueeze RccTtmSqueeze(ISeries<double> input, int period, double bbMult, double kcMult)
+		public RccTtmSqueeze RccTtmSqueeze(ISeries<double> input, int period, double bbMult, double kcMult, bool mostrarGuia)
 		{
 			if (cacheRccTtmSqueeze != null)
 				for (int idx = 0; idx < cacheRccTtmSqueeze.Length; idx++)
-					if (cacheRccTtmSqueeze[idx] != null && cacheRccTtmSqueeze[idx].Period == period && Math.Abs(cacheRccTtmSqueeze[idx].BbMult - bbMult) < 1e-9 && Math.Abs(cacheRccTtmSqueeze[idx].KcMult - kcMult) < 1e-9 && cacheRccTtmSqueeze[idx].EqualsInput(input))
+					if (cacheRccTtmSqueeze[idx] != null && cacheRccTtmSqueeze[idx].Period == period && Math.Abs(cacheRccTtmSqueeze[idx].BbMult - bbMult) < 1e-9 && Math.Abs(cacheRccTtmSqueeze[idx].KcMult - kcMult) < 1e-9 && cacheRccTtmSqueeze[idx].MostrarGuia == mostrarGuia && cacheRccTtmSqueeze[idx].EqualsInput(input))
 						return cacheRccTtmSqueeze[idx];
-			return CacheIndicator<RccTtmSqueeze>(new RccTtmSqueeze() { Period = period, BbMult = bbMult, KcMult = kcMult }, input, ref cacheRccTtmSqueeze);
+			return CacheIndicator<RccTtmSqueeze>(new RccTtmSqueeze() { Period = period, BbMult = bbMult, KcMult = kcMult, MostrarGuia = mostrarGuia }, input, ref cacheRccTtmSqueeze);
 		}
 	}
 }
@@ -98,14 +104,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccTtmSqueeze RccTtmSqueeze(int period, double bbMult, double kcMult)
+		public Indicators.RccTtmSqueeze RccTtmSqueeze(int period, double bbMult, double kcMult, bool mostrarGuia)
 		{
-			return indicator.RccTtmSqueeze(Input, period, bbMult, kcMult);
+			return indicator.RccTtmSqueeze(Input, period, bbMult, kcMult, mostrarGuia);
 		}
 
-		public Indicators.RccTtmSqueeze RccTtmSqueeze(ISeries<double> input, int period, double bbMult, double kcMult)
+		public Indicators.RccTtmSqueeze RccTtmSqueeze(ISeries<double> input, int period, double bbMult, double kcMult, bool mostrarGuia)
 		{
-			return indicator.RccTtmSqueeze(input, period, bbMult, kcMult);
+			return indicator.RccTtmSqueeze(input, period, bbMult, kcMult, mostrarGuia);
 		}
 	}
 }
@@ -114,14 +120,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccTtmSqueeze RccTtmSqueeze(int period, double bbMult, double kcMult)
+		public Indicators.RccTtmSqueeze RccTtmSqueeze(int period, double bbMult, double kcMult, bool mostrarGuia)
 		{
-			return indicator.RccTtmSqueeze(Input, period, bbMult, kcMult);
+			return indicator.RccTtmSqueeze(Input, period, bbMult, kcMult, mostrarGuia);
 		}
 
-		public Indicators.RccTtmSqueeze RccTtmSqueeze(ISeries<double> input, int period, double bbMult, double kcMult)
+		public Indicators.RccTtmSqueeze RccTtmSqueeze(ISeries<double> input, int period, double bbMult, double kcMult, bool mostrarGuia)
 		{
-			return indicator.RccTtmSqueeze(input, period, bbMult, kcMult);
+			return indicator.RccTtmSqueeze(input, period, bbMult, kcMult, mostrarGuia);
 		}
 	}
 }

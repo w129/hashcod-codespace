@@ -18,6 +18,7 @@ $enumSizePos = strpos($source, 'public enum RccCopySize');
 $enumStopPos = strpos($source, 'public enum RccCopyStop');
 check($nsPos !== false && $enumUnitPos !== false && $enumSizePos !== false && $enumStopPos !== false && $enumUnitPos < $nsPos && $enumSizePos < $nsPos && $enumStopPos < $nsPos, 'enums de NinjaScriptProperty fuera de Indicators para evitar CS0246 al compilar F5');
 check(str_contains($source, 'internal class RccFill') && !str_contains($source, 'internal struct RccFill'), 'RccFill es class y no struct para evitar CS1654 en foreach');
+check(str_contains($source, 'TextElement.SetForeground(card, Brushes.Black)') && str_contains($source, 'Foreground = Brushes.Black') && str_contains($source, 'BuildFieldGuide()') && str_contains($source, 'Guia: que poner y que esperar') && str_contains($source, 'box.TextInput +=') && str_contains($source, 'Keyboard.Focus(tb)'), 'panel ShadowRiskControl usa texto negro puro, guia integrada y bloquea rebote de teclas');
 check(str_contains($source, 'BoxLine("qty"') && str_contains($source, 'pendingByPrice='), 'los números del panel se guardan por instrumento');
 check(substr_count($source, '#region Barra') === 9, 'nueve barras de código');
 $bars = ninjatrader8Bars($source);

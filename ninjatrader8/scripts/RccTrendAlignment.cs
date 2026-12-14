@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 1;
 				AddPlot(new Stroke(Brushes.ForestGreen, 2), PlotStyle.Bar, "Align4");
 				AddLine(Brushes.Gray, 0, "0");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccTrendAlignmentGuia", "RCC Alineación 4 EMAs\nCampos: Periodo=200 | Factor=1\nEsperado: Puntúa de -4 a +4 la alineación simultánea de EMA 9, 21, 50 y 200.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			int sc = 0;
 			sc += Close[0] > EMA(9)[0] ? 1 : -1;
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccTrendAlignment[] cacheRccTrendAlignment;
-		public RccTrendAlignment RccTrendAlignment(int period, double multiplier)
+		public RccTrendAlignment RccTrendAlignment(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccTrendAlignment(Input, period, multiplier);
+			return RccTrendAlignment(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccTrendAlignment RccTrendAlignment(ISeries<double> input, int period, double multiplier)
+		public RccTrendAlignment RccTrendAlignment(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccTrendAlignment != null)
 				for (int idx = 0; idx < cacheRccTrendAlignment.Length; idx++)
-					if (cacheRccTrendAlignment[idx] != null && cacheRccTrendAlignment[idx].Period == period && Math.Abs(cacheRccTrendAlignment[idx].Multiplier - multiplier) < 1e-9 && cacheRccTrendAlignment[idx].EqualsInput(input))
+					if (cacheRccTrendAlignment[idx] != null && cacheRccTrendAlignment[idx].Period == period && Math.Abs(cacheRccTrendAlignment[idx].Multiplier - multiplier) < 1e-9 && cacheRccTrendAlignment[idx].MostrarGuia == mostrarGuia && cacheRccTrendAlignment[idx].EqualsInput(input))
 						return cacheRccTrendAlignment[idx];
-			return CacheIndicator<RccTrendAlignment>(new RccTrendAlignment() { Period = period, Multiplier = multiplier }, input, ref cacheRccTrendAlignment);
+			return CacheIndicator<RccTrendAlignment>(new RccTrendAlignment() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccTrendAlignment);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccTrendAlignment RccTrendAlignment(int period, double multiplier)
+		public Indicators.RccTrendAlignment RccTrendAlignment(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTrendAlignment(Input, period, multiplier);
+			return indicator.RccTrendAlignment(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccTrendAlignment RccTrendAlignment(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccTrendAlignment RccTrendAlignment(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTrendAlignment(input, period, multiplier);
+			return indicator.RccTrendAlignment(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccTrendAlignment RccTrendAlignment(int period, double multiplier)
+		public Indicators.RccTrendAlignment RccTrendAlignment(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTrendAlignment(Input, period, multiplier);
+			return indicator.RccTrendAlignment(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccTrendAlignment RccTrendAlignment(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccTrendAlignment RccTrendAlignment(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTrendAlignment(input, period, multiplier);
+			return indicator.RccTrendAlignment(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

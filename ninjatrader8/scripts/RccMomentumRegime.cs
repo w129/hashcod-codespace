@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 1;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "Cuadrante");
 				AddLine(Brushes.Gray, 0, "0");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMomentumRegimeGuia", "RCC Cuadrante Tendencia×Momento\nCampos: Periodo=20 | Factor=1\nEsperado: Clasifica el mercado en 4 estados: Impulso (+2), Pausa (+1), Rebote (-1) o Caída (-2).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 2) return;
 			bool upTrend = Close[0] > EMA(Period)[0];
 			bool upMom = RSI(14, 3)[0] >= 50.0;
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMomentumRegime[] cacheRccMomentumRegime;
-		public RccMomentumRegime RccMomentumRegime(int period, double multiplier)
+		public RccMomentumRegime RccMomentumRegime(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccMomentumRegime(Input, period, multiplier);
+			return RccMomentumRegime(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccMomentumRegime RccMomentumRegime(ISeries<double> input, int period, double multiplier)
+		public RccMomentumRegime RccMomentumRegime(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccMomentumRegime != null)
 				for (int idx = 0; idx < cacheRccMomentumRegime.Length; idx++)
-					if (cacheRccMomentumRegime[idx] != null && cacheRccMomentumRegime[idx].Period == period && Math.Abs(cacheRccMomentumRegime[idx].Multiplier - multiplier) < 1e-9 && cacheRccMomentumRegime[idx].EqualsInput(input))
+					if (cacheRccMomentumRegime[idx] != null && cacheRccMomentumRegime[idx].Period == period && Math.Abs(cacheRccMomentumRegime[idx].Multiplier - multiplier) < 1e-9 && cacheRccMomentumRegime[idx].MostrarGuia == mostrarGuia && cacheRccMomentumRegime[idx].EqualsInput(input))
 						return cacheRccMomentumRegime[idx];
-			return CacheIndicator<RccMomentumRegime>(new RccMomentumRegime() { Period = period, Multiplier = multiplier }, input, ref cacheRccMomentumRegime);
+			return CacheIndicator<RccMomentumRegime>(new RccMomentumRegime() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccMomentumRegime);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMomentumRegime RccMomentumRegime(int period, double multiplier)
+		public Indicators.RccMomentumRegime RccMomentumRegime(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMomentumRegime(Input, period, multiplier);
+			return indicator.RccMomentumRegime(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccMomentumRegime RccMomentumRegime(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccMomentumRegime RccMomentumRegime(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMomentumRegime(input, period, multiplier);
+			return indicator.RccMomentumRegime(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMomentumRegime RccMomentumRegime(int period, double multiplier)
+		public Indicators.RccMomentumRegime RccMomentumRegime(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMomentumRegime(Input, period, multiplier);
+			return indicator.RccMomentumRegime(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccMomentumRegime RccMomentumRegime(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccMomentumRegime RccMomentumRegime(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMomentumRegime(input, period, multiplier);
+			return indicator.RccMomentumRegime(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

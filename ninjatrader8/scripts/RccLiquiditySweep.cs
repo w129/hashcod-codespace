@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Lookback = 20;
 				AddPlot(new Stroke(Brushes.ForestGreen, 3), PlotStyle.TriangleUp, "SweepLow");
 				AddPlot(new Stroke(Brushes.Crimson, 3), PlotStyle.TriangleDown, "SweepHigh");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccLiquiditySweepGuia", "RCC Barrido de Liquidez\nCampos: Ventana liquidez=20\nEsperado: Detecta velas que barren el máximo/mínimo de 20 barras y cierran de regreso dentro del rango.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Lookback + 1) return;
 			double prevH = MAX(High, Lookback)[1];
 			double prevL = MIN(Low, Lookback)[1];
@@ -53,6 +56,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(5, int.MaxValue)]
 		[Display(Name = "Ventana liquidez", Order = 1, GroupName = "Parametros")]
 		public int Lookback { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -62,18 +68,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccLiquiditySweep[] cacheRccLiquiditySweep;
-		public RccLiquiditySweep RccLiquiditySweep(int lookback)
+		public RccLiquiditySweep RccLiquiditySweep(int lookback, bool mostrarGuia)
 		{
-			return RccLiquiditySweep(Input, lookback);
+			return RccLiquiditySweep(Input, lookback, mostrarGuia);
 		}
 
-		public RccLiquiditySweep RccLiquiditySweep(ISeries<double> input, int lookback)
+		public RccLiquiditySweep RccLiquiditySweep(ISeries<double> input, int lookback, bool mostrarGuia)
 		{
 			if (cacheRccLiquiditySweep != null)
 				for (int idx = 0; idx < cacheRccLiquiditySweep.Length; idx++)
-					if (cacheRccLiquiditySweep[idx] != null && cacheRccLiquiditySweep[idx].Lookback == lookback && cacheRccLiquiditySweep[idx].EqualsInput(input))
+					if (cacheRccLiquiditySweep[idx] != null && cacheRccLiquiditySweep[idx].Lookback == lookback && cacheRccLiquiditySweep[idx].MostrarGuia == mostrarGuia && cacheRccLiquiditySweep[idx].EqualsInput(input))
 						return cacheRccLiquiditySweep[idx];
-			return CacheIndicator<RccLiquiditySweep>(new RccLiquiditySweep() { Lookback = lookback }, input, ref cacheRccLiquiditySweep);
+			return CacheIndicator<RccLiquiditySweep>(new RccLiquiditySweep() { Lookback = lookback, MostrarGuia = mostrarGuia }, input, ref cacheRccLiquiditySweep);
 		}
 	}
 }
@@ -82,14 +88,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccLiquiditySweep RccLiquiditySweep(int lookback)
+		public Indicators.RccLiquiditySweep RccLiquiditySweep(int lookback, bool mostrarGuia)
 		{
-			return indicator.RccLiquiditySweep(Input, lookback);
+			return indicator.RccLiquiditySweep(Input, lookback, mostrarGuia);
 		}
 
-		public Indicators.RccLiquiditySweep RccLiquiditySweep(ISeries<double> input, int lookback)
+		public Indicators.RccLiquiditySweep RccLiquiditySweep(ISeries<double> input, int lookback, bool mostrarGuia)
 		{
-			return indicator.RccLiquiditySweep(input, lookback);
+			return indicator.RccLiquiditySweep(input, lookback, mostrarGuia);
 		}
 	}
 }
@@ -98,14 +104,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccLiquiditySweep RccLiquiditySweep(int lookback)
+		public Indicators.RccLiquiditySweep RccLiquiditySweep(int lookback, bool mostrarGuia)
 		{
-			return indicator.RccLiquiditySweep(Input, lookback);
+			return indicator.RccLiquiditySweep(Input, lookback, mostrarGuia);
 		}
 
-		public Indicators.RccLiquiditySweep RccLiquiditySweep(ISeries<double> input, int lookback)
+		public Indicators.RccLiquiditySweep RccLiquiditySweep(ISeries<double> input, int lookback, bool mostrarGuia)
 		{
-			return indicator.RccLiquiditySweep(input, lookback);
+			return indicator.RccLiquiditySweep(input, lookback, mostrarGuia);
 		}
 	}
 }

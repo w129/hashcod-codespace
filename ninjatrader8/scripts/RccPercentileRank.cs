@@ -39,11 +39,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.RoyalBlue, "Percentil%");
 				AddLine(Brushes.Crimson, 90, "90%");
 				AddLine(Brushes.ForestGreen, 10, "10%");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccPercentileRankGuia", "RCC Rango Percentil\nCampos: Periodo=50 | Multiplicador / Umbral=1\nEsperado: Posición porcentual (0–100) del cierre actual dentro de las últimas 50 barras.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			int below = 0;
 			for (int i = 1; i <= Period; i++) if (Close[i] <= Close[0]) below++;
@@ -58,6 +61,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -67,18 +73,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccPercentileRank[] cacheRccPercentileRank;
-		public RccPercentileRank RccPercentileRank(int period, double multiplier)
+		public RccPercentileRank RccPercentileRank(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccPercentileRank(Input, period, multiplier);
+			return RccPercentileRank(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccPercentileRank RccPercentileRank(ISeries<double> input, int period, double multiplier)
+		public RccPercentileRank RccPercentileRank(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccPercentileRank != null)
 				for (int idx = 0; idx < cacheRccPercentileRank.Length; idx++)
-					if (cacheRccPercentileRank[idx] != null && cacheRccPercentileRank[idx].Period == period && Math.Abs(cacheRccPercentileRank[idx].Multiplier - multiplier) < 1e-9 && cacheRccPercentileRank[idx].EqualsInput(input))
+					if (cacheRccPercentileRank[idx] != null && cacheRccPercentileRank[idx].Period == period && Math.Abs(cacheRccPercentileRank[idx].Multiplier - multiplier) < 1e-9 && cacheRccPercentileRank[idx].MostrarGuia == mostrarGuia && cacheRccPercentileRank[idx].EqualsInput(input))
 						return cacheRccPercentileRank[idx];
-			return CacheIndicator<RccPercentileRank>(new RccPercentileRank() { Period = period, Multiplier = multiplier }, input, ref cacheRccPercentileRank);
+			return CacheIndicator<RccPercentileRank>(new RccPercentileRank() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccPercentileRank);
 		}
 	}
 }
@@ -87,14 +93,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccPercentileRank RccPercentileRank(int period, double multiplier)
+		public Indicators.RccPercentileRank RccPercentileRank(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPercentileRank(Input, period, multiplier);
+			return indicator.RccPercentileRank(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccPercentileRank RccPercentileRank(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccPercentileRank RccPercentileRank(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPercentileRank(input, period, multiplier);
+			return indicator.RccPercentileRank(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccPercentileRank RccPercentileRank(int period, double multiplier)
+		public Indicators.RccPercentileRank RccPercentileRank(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPercentileRank(Input, period, multiplier);
+			return indicator.RccPercentileRank(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccPercentileRank RccPercentileRank(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccPercentileRank RccPercentileRank(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccPercentileRank(input, period, multiplier);
+			return indicator.RccPercentileRank(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 0.7;
 				AddPlot(Brushes.ForestGreen, "R2");
 				AddLine(Brushes.Gray, 0.7, "Limpio");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccRSquaredTrendGuia", "RCC R² Calidad Tendencia\nCampos: Periodo=20 | Multiplicador / Umbral=0.7\nEsperado: Coeficiente de determinación R² (0 a 1) que mide qué tan lineal y limpia es la tendencia.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
 			for (int i = 0; i < Period; i++)
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccRSquaredTrend[] cacheRccRSquaredTrend;
-		public RccRSquaredTrend RccRSquaredTrend(int period, double multiplier)
+		public RccRSquaredTrend RccRSquaredTrend(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccRSquaredTrend(Input, period, multiplier);
+			return RccRSquaredTrend(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccRSquaredTrend RccRSquaredTrend(ISeries<double> input, int period, double multiplier)
+		public RccRSquaredTrend RccRSquaredTrend(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccRSquaredTrend != null)
 				for (int idx = 0; idx < cacheRccRSquaredTrend.Length; idx++)
-					if (cacheRccRSquaredTrend[idx] != null && cacheRccRSquaredTrend[idx].Period == period && Math.Abs(cacheRccRSquaredTrend[idx].Multiplier - multiplier) < 1e-9 && cacheRccRSquaredTrend[idx].EqualsInput(input))
+					if (cacheRccRSquaredTrend[idx] != null && cacheRccRSquaredTrend[idx].Period == period && Math.Abs(cacheRccRSquaredTrend[idx].Multiplier - multiplier) < 1e-9 && cacheRccRSquaredTrend[idx].MostrarGuia == mostrarGuia && cacheRccRSquaredTrend[idx].EqualsInput(input))
 						return cacheRccRSquaredTrend[idx];
-			return CacheIndicator<RccRSquaredTrend>(new RccRSquaredTrend() { Period = period, Multiplier = multiplier }, input, ref cacheRccRSquaredTrend);
+			return CacheIndicator<RccRSquaredTrend>(new RccRSquaredTrend() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccRSquaredTrend);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccRSquaredTrend RccRSquaredTrend(int period, double multiplier)
+		public Indicators.RccRSquaredTrend RccRSquaredTrend(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccRSquaredTrend(Input, period, multiplier);
+			return indicator.RccRSquaredTrend(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccRSquaredTrend RccRSquaredTrend(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccRSquaredTrend RccRSquaredTrend(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccRSquaredTrend(input, period, multiplier);
+			return indicator.RccRSquaredTrend(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccRSquaredTrend RccRSquaredTrend(int period, double multiplier)
+		public Indicators.RccRSquaredTrend RccRSquaredTrend(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccRSquaredTrend(Input, period, multiplier);
+			return indicator.RccRSquaredTrend(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccRSquaredTrend RccRSquaredTrend(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccRSquaredTrend RccRSquaredTrend(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccRSquaredTrend(input, period, multiplier);
+			return indicator.RccRSquaredTrend(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

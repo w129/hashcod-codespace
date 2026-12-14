@@ -323,6 +323,18 @@ mod tests {
                     spec.class_name
                 );
             }
+            assert!(
+                code.contains("public bool MostrarGuia { get; set; }")
+                    && code.contains("TextPosition.BottomLeft, Brushes.Black")
+                    && code.contains("Brushes.Black, Brushes.White, 96"),
+                "{} must render black-text white-card on-chart guide",
+                spec.class_name
+            );
+            assert!(
+                !code.contains("AddPlot(Brushes.Black,") && !code.contains("new Stroke(Brushes.Black,"),
+                "{} must not use invisible black chart plot lines",
+                spec.class_name
+            );
         }
     }
 

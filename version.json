@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.59.2",
+  "version": "200.60.0",
   "channel": "stable",
-  "publishedAt": "2026-12-14T21:24:00Z",
+  "publishedAt": "2026-12-14T21:52:00Z",
   "history": [
+    {
+      "version": "200.60.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-14T21:52:00Z",
+      "title": "Diseño mejorado, letras en negro y guía en gráfico en los 204 scripts NT8",
+      "changes": [
+        "Rediseñado el panel WPF de ShadowRiskControl con tarjeta blanca, letras en negro puro inmunes al tema oscuro de NinjaTrader 8, filas uniformes y sección integrada 'Guia: que poner y que esperar'.",
+        "Mejorado el contraste de líneas y tarjetas HUD (texto negro sobre fondo blanco) y añadida guía automática en gráfico (MostrarGuia) con campos y resultado esperado en todos los scripts RCC."
+      ]
+    },
     {
       "version": "200.59.2",
       "channel": "stable",

@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				SignalPeriod = 20;
 				AddPlot(Brushes.RoyalBlue, "ADL");
 				AddPlot(Brushes.DarkOrange, "Signal");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccAccumDistGuia", "RCC Acumulación/Distribución\nCampos: Periodo senal=20\nEsperado: Línea A/D clásica con media móvil de señal para detectar divergencias.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < SignalPeriod) return;
 			Values[0][0] = ADL()[0];
 			Values[1][0] = EMA(ADL(), SignalPeriod)[0];
@@ -51,6 +54,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo senal", Order = 1, GroupName = "Parametros")]
 		public int SignalPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -60,18 +66,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccAccumDist[] cacheRccAccumDist;
-		public RccAccumDist RccAccumDist(int signalPeriod)
+		public RccAccumDist RccAccumDist(int signalPeriod, bool mostrarGuia)
 		{
-			return RccAccumDist(Input, signalPeriod);
+			return RccAccumDist(Input, signalPeriod, mostrarGuia);
 		}
 
-		public RccAccumDist RccAccumDist(ISeries<double> input, int signalPeriod)
+		public RccAccumDist RccAccumDist(ISeries<double> input, int signalPeriod, bool mostrarGuia)
 		{
 			if (cacheRccAccumDist != null)
 				for (int idx = 0; idx < cacheRccAccumDist.Length; idx++)
-					if (cacheRccAccumDist[idx] != null && cacheRccAccumDist[idx].SignalPeriod == signalPeriod && cacheRccAccumDist[idx].EqualsInput(input))
+					if (cacheRccAccumDist[idx] != null && cacheRccAccumDist[idx].SignalPeriod == signalPeriod && cacheRccAccumDist[idx].MostrarGuia == mostrarGuia && cacheRccAccumDist[idx].EqualsInput(input))
 						return cacheRccAccumDist[idx];
-			return CacheIndicator<RccAccumDist>(new RccAccumDist() { SignalPeriod = signalPeriod }, input, ref cacheRccAccumDist);
+			return CacheIndicator<RccAccumDist>(new RccAccumDist() { SignalPeriod = signalPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccAccumDist);
 		}
 	}
 }
@@ -80,14 +86,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccAccumDist RccAccumDist(int signalPeriod)
+		public Indicators.RccAccumDist RccAccumDist(int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccAccumDist(Input, signalPeriod);
+			return indicator.RccAccumDist(Input, signalPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccAccumDist RccAccumDist(ISeries<double> input, int signalPeriod)
+		public Indicators.RccAccumDist RccAccumDist(ISeries<double> input, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccAccumDist(input, signalPeriod);
+			return indicator.RccAccumDist(input, signalPeriod, mostrarGuia);
 		}
 	}
 }
@@ -96,14 +102,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccAccumDist RccAccumDist(int signalPeriod)
+		public Indicators.RccAccumDist RccAccumDist(int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccAccumDist(Input, signalPeriod);
+			return indicator.RccAccumDist(Input, signalPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccAccumDist RccAccumDist(ISeries<double> input, int signalPeriod)
+		public Indicators.RccAccumDist RccAccumDist(ISeries<double> input, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccAccumDist(input, signalPeriod);
+			return indicator.RccAccumDist(input, signalPeriod, mostrarGuia);
 		}
 	}
 }

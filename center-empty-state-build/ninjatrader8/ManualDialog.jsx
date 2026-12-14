@@ -293,6 +293,14 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
                   Selecciona todo con <code>Ctrl + A</code> y bórralo por completo antes de pegar el
                   script.
                 </dd>
+                <dt>Se abre el cuadro "Press esc to cancel" (All / Crypto / Future) al escribir</dt>
+                <dd>
+                  Es el buscador rápido de instrumentos del gráfico de NinjaTrader 8 cuando escribes
+                  fuera de una caja de texto o las teclas rebotan al gráfico. Pulsa{' '}
+                  <strong>Esc</strong> para cerrarlo; la última versión de{' '}
+                  <strong>ShadowRiskControl</strong> ya captura el foco y bloquea el rebote de
+                  teclas en todos sus campos.
+                </dd>
                 <dt>No aparece en la lista de Indicators</dt>
                 <dd>
                   Pulsa <strong>F5</strong> en NinjaScript Editor y revisa la tabla inferior de

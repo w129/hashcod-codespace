@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ToleranceTicks = 3;
 				AddPlot(new Stroke(Brushes.ForestGreen, 3), PlotStyle.Dot, "DoubleLow");
 				AddPlot(new Stroke(Brushes.Crimson, 3), PlotStyle.Dot, "DoubleHigh");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMicroDoubleGuia", "RCC Micro Doble Techo/Suelo\nCampos: Ventana=12 | Tolerancia ticks=3\nEsperado: Identifica pruebas repetidas a un mismo nivel extremo dentro de la ventana reciente.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Lookback + 2) return;
 			double tol = ToleranceTicks * TickSize;
 			double hi = MAX(High, Lookback)[2];
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Tolerancia ticks", Order = 2, GroupName = "Parametros")]
 		public int ToleranceTicks { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMicroDouble[] cacheRccMicroDouble;
-		public RccMicroDouble RccMicroDouble(int lookback, int toleranceTicks)
+		public RccMicroDouble RccMicroDouble(int lookback, int toleranceTicks, bool mostrarGuia)
 		{
-			return RccMicroDouble(Input, lookback, toleranceTicks);
+			return RccMicroDouble(Input, lookback, toleranceTicks, mostrarGuia);
 		}
 
-		public RccMicroDouble RccMicroDouble(ISeries<double> input, int lookback, int toleranceTicks)
+		public RccMicroDouble RccMicroDouble(ISeries<double> input, int lookback, int toleranceTicks, bool mostrarGuia)
 		{
 			if (cacheRccMicroDouble != null)
 				for (int idx = 0; idx < cacheRccMicroDouble.Length; idx++)
-					if (cacheRccMicroDouble[idx] != null && cacheRccMicroDouble[idx].Lookback == lookback && cacheRccMicroDouble[idx].ToleranceTicks == toleranceTicks && cacheRccMicroDouble[idx].EqualsInput(input))
+					if (cacheRccMicroDouble[idx] != null && cacheRccMicroDouble[idx].Lookback == lookback && cacheRccMicroDouble[idx].ToleranceTicks == toleranceTicks && cacheRccMicroDouble[idx].MostrarGuia == mostrarGuia && cacheRccMicroDouble[idx].EqualsInput(input))
 						return cacheRccMicroDouble[idx];
-			return CacheIndicator<RccMicroDouble>(new RccMicroDouble() { Lookback = lookback, ToleranceTicks = toleranceTicks }, input, ref cacheRccMicroDouble);
+			return CacheIndicator<RccMicroDouble>(new RccMicroDouble() { Lookback = lookback, ToleranceTicks = toleranceTicks, MostrarGuia = mostrarGuia }, input, ref cacheRccMicroDouble);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMicroDouble RccMicroDouble(int lookback, int toleranceTicks)
+		public Indicators.RccMicroDouble RccMicroDouble(int lookback, int toleranceTicks, bool mostrarGuia)
 		{
-			return indicator.RccMicroDouble(Input, lookback, toleranceTicks);
+			return indicator.RccMicroDouble(Input, lookback, toleranceTicks, mostrarGuia);
 		}
 
-		public Indicators.RccMicroDouble RccMicroDouble(ISeries<double> input, int lookback, int toleranceTicks)
+		public Indicators.RccMicroDouble RccMicroDouble(ISeries<double> input, int lookback, int toleranceTicks, bool mostrarGuia)
 		{
-			return indicator.RccMicroDouble(input, lookback, toleranceTicks);
+			return indicator.RccMicroDouble(input, lookback, toleranceTicks, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMicroDouble RccMicroDouble(int lookback, int toleranceTicks)
+		public Indicators.RccMicroDouble RccMicroDouble(int lookback, int toleranceTicks, bool mostrarGuia)
 		{
-			return indicator.RccMicroDouble(Input, lookback, toleranceTicks);
+			return indicator.RccMicroDouble(Input, lookback, toleranceTicks, mostrarGuia);
 		}
 
-		public Indicators.RccMicroDouble RccMicroDouble(ISeries<double> input, int lookback, int toleranceTicks)
+		public Indicators.RccMicroDouble RccMicroDouble(ISeries<double> input, int lookback, int toleranceTicks, bool mostrarGuia)
 		{
-			return indicator.RccMicroDouble(input, lookback, toleranceTicks);
+			return indicator.RccMicroDouble(input, lookback, toleranceTicks, mostrarGuia);
 		}
 	}
 }

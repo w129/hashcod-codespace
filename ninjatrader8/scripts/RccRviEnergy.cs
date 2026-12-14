@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.ForestGreen, "RVI");
 				AddPlot(Brushes.Crimson, "Signal");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccRviEnergyGuia", "RCC Relative Vigor Index\nCampos: Periodo RVI=10\nEsperado: Compara el cierre-apertura contra el rango total de la vela para medir vigor real.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 4) return;
 			double num = 0.0, den = 0.0;
 			for (int i = 0; i < Period; i++) { num += (Close[i] - Open[i]); den += Math.Max(TickSize, High[i] - Low[i]); }
@@ -54,6 +57,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo RVI", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -63,18 +69,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccRviEnergy[] cacheRccRviEnergy;
-		public RccRviEnergy RccRviEnergy(int period)
+		public RccRviEnergy RccRviEnergy(int period, bool mostrarGuia)
 		{
-			return RccRviEnergy(Input, period);
+			return RccRviEnergy(Input, period, mostrarGuia);
 		}
 
-		public RccRviEnergy RccRviEnergy(ISeries<double> input, int period)
+		public RccRviEnergy RccRviEnergy(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccRviEnergy != null)
 				for (int idx = 0; idx < cacheRccRviEnergy.Length; idx++)
-					if (cacheRccRviEnergy[idx] != null && cacheRccRviEnergy[idx].Period == period && cacheRccRviEnergy[idx].EqualsInput(input))
+					if (cacheRccRviEnergy[idx] != null && cacheRccRviEnergy[idx].Period == period && cacheRccRviEnergy[idx].MostrarGuia == mostrarGuia && cacheRccRviEnergy[idx].EqualsInput(input))
 						return cacheRccRviEnergy[idx];
-			return CacheIndicator<RccRviEnergy>(new RccRviEnergy() { Period = period }, input, ref cacheRccRviEnergy);
+			return CacheIndicator<RccRviEnergy>(new RccRviEnergy() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccRviEnergy);
 		}
 	}
 }
@@ -83,14 +89,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccRviEnergy RccRviEnergy(int period)
+		public Indicators.RccRviEnergy RccRviEnergy(int period, bool mostrarGuia)
 		{
-			return indicator.RccRviEnergy(Input, period);
+			return indicator.RccRviEnergy(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccRviEnergy RccRviEnergy(ISeries<double> input, int period)
+		public Indicators.RccRviEnergy RccRviEnergy(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccRviEnergy(input, period);
+			return indicator.RccRviEnergy(input, period, mostrarGuia);
 		}
 	}
 }
@@ -99,14 +105,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccRviEnergy RccRviEnergy(int period)
+		public Indicators.RccRviEnergy RccRviEnergy(int period, bool mostrarGuia)
 		{
-			return indicator.RccRviEnergy(Input, period);
+			return indicator.RccRviEnergy(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccRviEnergy RccRviEnergy(ISeries<double> input, int period)
+		public Indicators.RccRviEnergy RccRviEnergy(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccRviEnergy(input, period);
+			return indicator.RccRviEnergy(input, period, mostrarGuia);
 		}
 	}
 }

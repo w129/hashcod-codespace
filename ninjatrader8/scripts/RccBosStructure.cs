@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Strength = 5;
 				AddPlot(Brushes.Crimson, "NivelH");
 				AddPlot(Brushes.ForestGreen, "NivelL");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccBosStructureGuia", "RCC Quiebre Estructura (BOS)\nCampos: Fuerza fractal=5\nEsperado: Señala rupturas alcistas o bajistas por encima/debajo del último swing confirmado.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Strength * 2 + 1) return;
 			bool isH = true, isL = true;
 			double pivotH = High[Strength], pivotL = Low[Strength];
@@ -74,6 +77,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Fuerza fractal", Order = 1, GroupName = "Parametros")]
 		public int Strength { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -83,18 +89,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccBosStructure[] cacheRccBosStructure;
-		public RccBosStructure RccBosStructure(int strength)
+		public RccBosStructure RccBosStructure(int strength, bool mostrarGuia)
 		{
-			return RccBosStructure(Input, strength);
+			return RccBosStructure(Input, strength, mostrarGuia);
 		}
 
-		public RccBosStructure RccBosStructure(ISeries<double> input, int strength)
+		public RccBosStructure RccBosStructure(ISeries<double> input, int strength, bool mostrarGuia)
 		{
 			if (cacheRccBosStructure != null)
 				for (int idx = 0; idx < cacheRccBosStructure.Length; idx++)
-					if (cacheRccBosStructure[idx] != null && cacheRccBosStructure[idx].Strength == strength && cacheRccBosStructure[idx].EqualsInput(input))
+					if (cacheRccBosStructure[idx] != null && cacheRccBosStructure[idx].Strength == strength && cacheRccBosStructure[idx].MostrarGuia == mostrarGuia && cacheRccBosStructure[idx].EqualsInput(input))
 						return cacheRccBosStructure[idx];
-			return CacheIndicator<RccBosStructure>(new RccBosStructure() { Strength = strength }, input, ref cacheRccBosStructure);
+			return CacheIndicator<RccBosStructure>(new RccBosStructure() { Strength = strength, MostrarGuia = mostrarGuia }, input, ref cacheRccBosStructure);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccBosStructure RccBosStructure(int strength)
+		public Indicators.RccBosStructure RccBosStructure(int strength, bool mostrarGuia)
 		{
-			return indicator.RccBosStructure(Input, strength);
+			return indicator.RccBosStructure(Input, strength, mostrarGuia);
 		}
 
-		public Indicators.RccBosStructure RccBosStructure(ISeries<double> input, int strength)
+		public Indicators.RccBosStructure RccBosStructure(ISeries<double> input, int strength, bool mostrarGuia)
 		{
-			return indicator.RccBosStructure(input, strength);
+			return indicator.RccBosStructure(input, strength, mostrarGuia);
 		}
 	}
 }
@@ -119,14 +125,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccBosStructure RccBosStructure(int strength)
+		public Indicators.RccBosStructure RccBosStructure(int strength, bool mostrarGuia)
 		{
-			return indicator.RccBosStructure(Input, strength);
+			return indicator.RccBosStructure(Input, strength, mostrarGuia);
 		}
 
-		public Indicators.RccBosStructure RccBosStructure(ISeries<double> input, int strength)
+		public Indicators.RccBosStructure RccBosStructure(ISeries<double> input, int strength, bool mostrarGuia)
 		{
-			return indicator.RccBosStructure(input, strength);
+			return indicator.RccBosStructure(input, strength, mostrarGuia);
 		}
 	}
 }

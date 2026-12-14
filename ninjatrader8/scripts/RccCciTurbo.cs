@@ -36,15 +36,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 20;
 				Band = 100;
-				AddPlot(new Stroke(Brushes.MidnightBlue, 2), PlotStyle.Line, "CCI");
+				AddPlot(new Stroke(Brushes.DodgerBlue, 2), PlotStyle.Line, "CCI");
 				AddLine(Brushes.Crimson, 100, "+Band");
 				AddLine(Brushes.Gray, 0, "Cero");
 				AddLine(Brushes.ForestGreen, -100, "-Band");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccCciTurboGuia", "RCC CCI ±100/±200\nCampos: Periodo CCI=20 | Nivel banda=100\nEsperado: Commodity Channel Index con bandas estadísticas ±100 y ±200 para rupturas o excesos.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double c = CCI(Period)[0];
 			Values[0][0] = c;
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(10, double.MaxValue)]
 		[Display(Name = "Nivel banda", Order = 2, GroupName = "Parametros")]
 		public double Band { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccCciTurbo[] cacheRccCciTurbo;
-		public RccCciTurbo RccCciTurbo(int period, double band)
+		public RccCciTurbo RccCciTurbo(int period, double band, bool mostrarGuia)
 		{
-			return RccCciTurbo(Input, period, band);
+			return RccCciTurbo(Input, period, band, mostrarGuia);
 		}
 
-		public RccCciTurbo RccCciTurbo(ISeries<double> input, int period, double band)
+		public RccCciTurbo RccCciTurbo(ISeries<double> input, int period, double band, bool mostrarGuia)
 		{
 			if (cacheRccCciTurbo != null)
 				for (int idx = 0; idx < cacheRccCciTurbo.Length; idx++)
-					if (cacheRccCciTurbo[idx] != null && cacheRccCciTurbo[idx].Period == period && Math.Abs(cacheRccCciTurbo[idx].Band - band) < 1e-9 && cacheRccCciTurbo[idx].EqualsInput(input))
+					if (cacheRccCciTurbo[idx] != null && cacheRccCciTurbo[idx].Period == period && Math.Abs(cacheRccCciTurbo[idx].Band - band) < 1e-9 && cacheRccCciTurbo[idx].MostrarGuia == mostrarGuia && cacheRccCciTurbo[idx].EqualsInput(input))
 						return cacheRccCciTurbo[idx];
-			return CacheIndicator<RccCciTurbo>(new RccCciTurbo() { Period = period, Band = band }, input, ref cacheRccCciTurbo);
+			return CacheIndicator<RccCciTurbo>(new RccCciTurbo() { Period = period, Band = band, MostrarGuia = mostrarGuia }, input, ref cacheRccCciTurbo);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccCciTurbo RccCciTurbo(int period, double band)
+		public Indicators.RccCciTurbo RccCciTurbo(int period, double band, bool mostrarGuia)
 		{
-			return indicator.RccCciTurbo(Input, period, band);
+			return indicator.RccCciTurbo(Input, period, band, mostrarGuia);
 		}
 
-		public Indicators.RccCciTurbo RccCciTurbo(ISeries<double> input, int period, double band)
+		public Indicators.RccCciTurbo RccCciTurbo(ISeries<double> input, int period, double band, bool mostrarGuia)
 		{
-			return indicator.RccCciTurbo(input, period, band);
+			return indicator.RccCciTurbo(input, period, band, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccCciTurbo RccCciTurbo(int period, double band)
+		public Indicators.RccCciTurbo RccCciTurbo(int period, double band, bool mostrarGuia)
 		{
-			return indicator.RccCciTurbo(Input, period, band);
+			return indicator.RccCciTurbo(Input, period, band, mostrarGuia);
 		}
 
-		public Indicators.RccCciTurbo RccCciTurbo(ISeries<double> input, int period, double band)
+		public Indicators.RccCciTurbo RccCciTurbo(ISeries<double> input, int period, double band, bool mostrarGuia)
 		{
-			return indicator.RccCciTurbo(input, period, band);
+			return indicator.RccCciTurbo(input, period, band, mostrarGuia);
 		}
 	}
 }

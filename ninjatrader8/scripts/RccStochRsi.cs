@@ -43,6 +43,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.DarkOrange, "StochRSI D");
 				AddLine(Brushes.Crimson, 80, "80");
 				AddLine(Brushes.ForestGreen, 20, "20");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -52,6 +53,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccStochRsiGuia", "RCC Estocástico RSI\nCampos: Periodo RSI=14 | Periodo Estocastico=14 | Suavizado K=3\nEsperado: Aplica fórmula estocástica sobre el RSI para detectar giros tempranos en retrocesos.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < RsiPeriod + StochPeriod) return;
 			var rsi = RSI(RsiPeriod, 1);
 			double hi = MAX(rsi, StochPeriod)[0];
@@ -75,6 +78,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Suavizado K", Order = 3, GroupName = "Parametros")]
 		public int SmoothK { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -84,18 +90,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccStochRsi[] cacheRccStochRsi;
-		public RccStochRsi RccStochRsi(int rsiPeriod, int stochPeriod, int smoothK)
+		public RccStochRsi RccStochRsi(int rsiPeriod, int stochPeriod, int smoothK, bool mostrarGuia)
 		{
-			return RccStochRsi(Input, rsiPeriod, stochPeriod, smoothK);
+			return RccStochRsi(Input, rsiPeriod, stochPeriod, smoothK, mostrarGuia);
 		}
 
-		public RccStochRsi RccStochRsi(ISeries<double> input, int rsiPeriod, int stochPeriod, int smoothK)
+		public RccStochRsi RccStochRsi(ISeries<double> input, int rsiPeriod, int stochPeriod, int smoothK, bool mostrarGuia)
 		{
 			if (cacheRccStochRsi != null)
 				for (int idx = 0; idx < cacheRccStochRsi.Length; idx++)
-					if (cacheRccStochRsi[idx] != null && cacheRccStochRsi[idx].RsiPeriod == rsiPeriod && cacheRccStochRsi[idx].StochPeriod == stochPeriod && cacheRccStochRsi[idx].SmoothK == smoothK && cacheRccStochRsi[idx].EqualsInput(input))
+					if (cacheRccStochRsi[idx] != null && cacheRccStochRsi[idx].RsiPeriod == rsiPeriod && cacheRccStochRsi[idx].StochPeriod == stochPeriod && cacheRccStochRsi[idx].SmoothK == smoothK && cacheRccStochRsi[idx].MostrarGuia == mostrarGuia && cacheRccStochRsi[idx].EqualsInput(input))
 						return cacheRccStochRsi[idx];
-			return CacheIndicator<RccStochRsi>(new RccStochRsi() { RsiPeriod = rsiPeriod, StochPeriod = stochPeriod, SmoothK = smoothK }, input, ref cacheRccStochRsi);
+			return CacheIndicator<RccStochRsi>(new RccStochRsi() { RsiPeriod = rsiPeriod, StochPeriod = stochPeriod, SmoothK = smoothK, MostrarGuia = mostrarGuia }, input, ref cacheRccStochRsi);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccStochRsi RccStochRsi(int rsiPeriod, int stochPeriod, int smoothK)
+		public Indicators.RccStochRsi RccStochRsi(int rsiPeriod, int stochPeriod, int smoothK, bool mostrarGuia)
 		{
-			return indicator.RccStochRsi(Input, rsiPeriod, stochPeriod, smoothK);
+			return indicator.RccStochRsi(Input, rsiPeriod, stochPeriod, smoothK, mostrarGuia);
 		}
 
-		public Indicators.RccStochRsi RccStochRsi(ISeries<double> input, int rsiPeriod, int stochPeriod, int smoothK)
+		public Indicators.RccStochRsi RccStochRsi(ISeries<double> input, int rsiPeriod, int stochPeriod, int smoothK, bool mostrarGuia)
 		{
-			return indicator.RccStochRsi(input, rsiPeriod, stochPeriod, smoothK);
+			return indicator.RccStochRsi(input, rsiPeriod, stochPeriod, smoothK, mostrarGuia);
 		}
 	}
 }
@@ -120,14 +126,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccStochRsi RccStochRsi(int rsiPeriod, int stochPeriod, int smoothK)
+		public Indicators.RccStochRsi RccStochRsi(int rsiPeriod, int stochPeriod, int smoothK, bool mostrarGuia)
 		{
-			return indicator.RccStochRsi(Input, rsiPeriod, stochPeriod, smoothK);
+			return indicator.RccStochRsi(Input, rsiPeriod, stochPeriod, smoothK, mostrarGuia);
 		}
 
-		public Indicators.RccStochRsi RccStochRsi(ISeries<double> input, int rsiPeriod, int stochPeriod, int smoothK)
+		public Indicators.RccStochRsi RccStochRsi(ISeries<double> input, int rsiPeriod, int stochPeriod, int smoothK, bool mostrarGuia)
 		{
-			return indicator.RccStochRsi(input, rsiPeriod, stochPeriod, smoothK);
+			return indicator.RccStochRsi(input, rsiPeriod, stochPeriod, smoothK, mostrarGuia);
 		}
 	}
 }

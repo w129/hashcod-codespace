@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 0;
 				AddPlot(Brushes.RoyalBlue, "Autocorr");
 				AddLine(Brushes.Gray, 0, "0");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccAutocorrLag1Guia", "RCC Autocorrelación Lag-1\nCampos: Periodo=30 | Multiplicador / Umbral=0\nEsperado: Correlación de retornos consecutivos: positiva favorece momentum, negativa reversión.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 2) return;
 			double mean = 0;
 			double[] r = new double[Period + 1];
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccAutocorrLag1[] cacheRccAutocorrLag1;
-		public RccAutocorrLag1 RccAutocorrLag1(int period, double multiplier)
+		public RccAutocorrLag1 RccAutocorrLag1(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccAutocorrLag1(Input, period, multiplier);
+			return RccAutocorrLag1(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccAutocorrLag1 RccAutocorrLag1(ISeries<double> input, int period, double multiplier)
+		public RccAutocorrLag1 RccAutocorrLag1(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccAutocorrLag1 != null)
 				for (int idx = 0; idx < cacheRccAutocorrLag1.Length; idx++)
-					if (cacheRccAutocorrLag1[idx] != null && cacheRccAutocorrLag1[idx].Period == period && Math.Abs(cacheRccAutocorrLag1[idx].Multiplier - multiplier) < 1e-9 && cacheRccAutocorrLag1[idx].EqualsInput(input))
+					if (cacheRccAutocorrLag1[idx] != null && cacheRccAutocorrLag1[idx].Period == period && Math.Abs(cacheRccAutocorrLag1[idx].Multiplier - multiplier) < 1e-9 && cacheRccAutocorrLag1[idx].MostrarGuia == mostrarGuia && cacheRccAutocorrLag1[idx].EqualsInput(input))
 						return cacheRccAutocorrLag1[idx];
-			return CacheIndicator<RccAutocorrLag1>(new RccAutocorrLag1() { Period = period, Multiplier = multiplier }, input, ref cacheRccAutocorrLag1);
+			return CacheIndicator<RccAutocorrLag1>(new RccAutocorrLag1() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccAutocorrLag1);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccAutocorrLag1 RccAutocorrLag1(int period, double multiplier)
+		public Indicators.RccAutocorrLag1 RccAutocorrLag1(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAutocorrLag1(Input, period, multiplier);
+			return indicator.RccAutocorrLag1(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccAutocorrLag1 RccAutocorrLag1(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccAutocorrLag1 RccAutocorrLag1(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAutocorrLag1(input, period, multiplier);
+			return indicator.RccAutocorrLag1(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccAutocorrLag1 RccAutocorrLag1(int period, double multiplier)
+		public Indicators.RccAutocorrLag1 RccAutocorrLag1(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAutocorrLag1(Input, period, multiplier);
+			return indicator.RccAutocorrLag1(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccAutocorrLag1 RccAutocorrLag1(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccAutocorrLag1 RccAutocorrLag1(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAutocorrLag1(input, period, multiplier);
+			return indicator.RccAutocorrLag1(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

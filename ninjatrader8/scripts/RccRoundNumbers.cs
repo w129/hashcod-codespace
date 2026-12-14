@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				StepPoints = 25;
 				AddPlot(Brushes.Gray, "RoundUp");
 				AddPlot(Brushes.Gray, "RoundDown");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccRoundNumbersGuia", "RCC Niveles Psicológicos\nCampos: Paso en puntos=25\nEsperado: Dibuja niveles redondos institucionales (ej. cada 25 o 50 puntos) alrededor del precio.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double step = Math.Max(TickSize, StepPoints);
 			double down = Math.Floor(Close[0] / step) * step;
 			Values[0][0] = down + step;
@@ -52,6 +55,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.01, double.MaxValue)]
 		[Display(Name = "Paso en puntos", Order = 1, GroupName = "Parametros")]
 		public double StepPoints { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -61,18 +67,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccRoundNumbers[] cacheRccRoundNumbers;
-		public RccRoundNumbers RccRoundNumbers(double stepPoints)
+		public RccRoundNumbers RccRoundNumbers(double stepPoints, bool mostrarGuia)
 		{
-			return RccRoundNumbers(Input, stepPoints);
+			return RccRoundNumbers(Input, stepPoints, mostrarGuia);
 		}
 
-		public RccRoundNumbers RccRoundNumbers(ISeries<double> input, double stepPoints)
+		public RccRoundNumbers RccRoundNumbers(ISeries<double> input, double stepPoints, bool mostrarGuia)
 		{
 			if (cacheRccRoundNumbers != null)
 				for (int idx = 0; idx < cacheRccRoundNumbers.Length; idx++)
-					if (cacheRccRoundNumbers[idx] != null && Math.Abs(cacheRccRoundNumbers[idx].StepPoints - stepPoints) < 1e-9 && cacheRccRoundNumbers[idx].EqualsInput(input))
+					if (cacheRccRoundNumbers[idx] != null && Math.Abs(cacheRccRoundNumbers[idx].StepPoints - stepPoints) < 1e-9 && cacheRccRoundNumbers[idx].MostrarGuia == mostrarGuia && cacheRccRoundNumbers[idx].EqualsInput(input))
 						return cacheRccRoundNumbers[idx];
-			return CacheIndicator<RccRoundNumbers>(new RccRoundNumbers() { StepPoints = stepPoints }, input, ref cacheRccRoundNumbers);
+			return CacheIndicator<RccRoundNumbers>(new RccRoundNumbers() { StepPoints = stepPoints, MostrarGuia = mostrarGuia }, input, ref cacheRccRoundNumbers);
 		}
 	}
 }
@@ -81,14 +87,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccRoundNumbers RccRoundNumbers(double stepPoints)
+		public Indicators.RccRoundNumbers RccRoundNumbers(double stepPoints, bool mostrarGuia)
 		{
-			return indicator.RccRoundNumbers(Input, stepPoints);
+			return indicator.RccRoundNumbers(Input, stepPoints, mostrarGuia);
 		}
 
-		public Indicators.RccRoundNumbers RccRoundNumbers(ISeries<double> input, double stepPoints)
+		public Indicators.RccRoundNumbers RccRoundNumbers(ISeries<double> input, double stepPoints, bool mostrarGuia)
 		{
-			return indicator.RccRoundNumbers(input, stepPoints);
+			return indicator.RccRoundNumbers(input, stepPoints, mostrarGuia);
 		}
 	}
 }
@@ -97,14 +103,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccRoundNumbers RccRoundNumbers(double stepPoints)
+		public Indicators.RccRoundNumbers RccRoundNumbers(double stepPoints, bool mostrarGuia)
 		{
-			return indicator.RccRoundNumbers(Input, stepPoints);
+			return indicator.RccRoundNumbers(Input, stepPoints, mostrarGuia);
 		}
 
-		public Indicators.RccRoundNumbers RccRoundNumbers(ISeries<double> input, double stepPoints)
+		public Indicators.RccRoundNumbers RccRoundNumbers(ISeries<double> input, double stepPoints, bool mostrarGuia)
 		{
-			return indicator.RccRoundNumbers(input, stepPoints);
+			return indicator.RccRoundNumbers(input, stepPoints, mostrarGuia);
 		}
 	}
 }

@@ -38,6 +38,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 20;
 				AddPlot(new Stroke(Brushes.DarkCyan, 2), PlotStyle.Line, "ZLEMA");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -47,6 +48,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccZlEmaGuia", "RCC Zero-Lag EMA\nCampos: Periodo ZLEMA=20\nEsperado: Media exponencial con compensación de retardo mediante proyección de momentum.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int lag = Math.Max(1, (Period - 1) / 2);
 			if (CurrentBar < lag) { zlemaSrc[0] = Close[0]; return; }
 			zlemaSrc[0] = Close[0] + (Close[0] - Close[lag]);
@@ -57,6 +60,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(3, int.MaxValue)]
 		[Display(Name = "Periodo ZLEMA", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -66,18 +72,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccZlEma[] cacheRccZlEma;
-		public RccZlEma RccZlEma(int period)
+		public RccZlEma RccZlEma(int period, bool mostrarGuia)
 		{
-			return RccZlEma(Input, period);
+			return RccZlEma(Input, period, mostrarGuia);
 		}
 
-		public RccZlEma RccZlEma(ISeries<double> input, int period)
+		public RccZlEma RccZlEma(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccZlEma != null)
 				for (int idx = 0; idx < cacheRccZlEma.Length; idx++)
-					if (cacheRccZlEma[idx] != null && cacheRccZlEma[idx].Period == period && cacheRccZlEma[idx].EqualsInput(input))
+					if (cacheRccZlEma[idx] != null && cacheRccZlEma[idx].Period == period && cacheRccZlEma[idx].MostrarGuia == mostrarGuia && cacheRccZlEma[idx].EqualsInput(input))
 						return cacheRccZlEma[idx];
-			return CacheIndicator<RccZlEma>(new RccZlEma() { Period = period }, input, ref cacheRccZlEma);
+			return CacheIndicator<RccZlEma>(new RccZlEma() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccZlEma);
 		}
 	}
 }
@@ -86,14 +92,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccZlEma RccZlEma(int period)
+		public Indicators.RccZlEma RccZlEma(int period, bool mostrarGuia)
 		{
-			return indicator.RccZlEma(Input, period);
+			return indicator.RccZlEma(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccZlEma RccZlEma(ISeries<double> input, int period)
+		public Indicators.RccZlEma RccZlEma(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccZlEma(input, period);
+			return indicator.RccZlEma(input, period, mostrarGuia);
 		}
 	}
 }
@@ -102,14 +108,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccZlEma RccZlEma(int period)
+		public Indicators.RccZlEma RccZlEma(int period, bool mostrarGuia)
 		{
-			return indicator.RccZlEma(Input, period);
+			return indicator.RccZlEma(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccZlEma RccZlEma(ISeries<double> input, int period)
+		public Indicators.RccZlEma RccZlEma(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccZlEma(input, period);
+			return indicator.RccZlEma(input, period, mostrarGuia);
 		}
 	}
 }

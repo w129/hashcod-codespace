@@ -36,14 +36,17 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 20;
 				Multiplier = 2;
-				AddPlot(Brushes.Black, "Mean");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "Mean");
 				AddPlot(Brushes.Crimson, "SellZone");
 				AddPlot(Brushes.ForestGreen, "BuyZone");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMeanReversionBandGuia", "RCC Bandas Reversión ±2σ\nCampos: Periodo=20 | Multiplicador / Umbral=2\nEsperado: Canal de media móvil con umbrales exactos de entrada y salida por Z-Score.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double m = SMA(Period)[0];
 			double s = StdDev(Period)[0] * Multiplier;
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMeanReversionBand[] cacheRccMeanReversionBand;
-		public RccMeanReversionBand RccMeanReversionBand(int period, double multiplier)
+		public RccMeanReversionBand RccMeanReversionBand(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccMeanReversionBand(Input, period, multiplier);
+			return RccMeanReversionBand(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccMeanReversionBand RccMeanReversionBand(ISeries<double> input, int period, double multiplier)
+		public RccMeanReversionBand RccMeanReversionBand(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccMeanReversionBand != null)
 				for (int idx = 0; idx < cacheRccMeanReversionBand.Length; idx++)
-					if (cacheRccMeanReversionBand[idx] != null && cacheRccMeanReversionBand[idx].Period == period && Math.Abs(cacheRccMeanReversionBand[idx].Multiplier - multiplier) < 1e-9 && cacheRccMeanReversionBand[idx].EqualsInput(input))
+					if (cacheRccMeanReversionBand[idx] != null && cacheRccMeanReversionBand[idx].Period == period && Math.Abs(cacheRccMeanReversionBand[idx].Multiplier - multiplier) < 1e-9 && cacheRccMeanReversionBand[idx].MostrarGuia == mostrarGuia && cacheRccMeanReversionBand[idx].EqualsInput(input))
 						return cacheRccMeanReversionBand[idx];
-			return CacheIndicator<RccMeanReversionBand>(new RccMeanReversionBand() { Period = period, Multiplier = multiplier }, input, ref cacheRccMeanReversionBand);
+			return CacheIndicator<RccMeanReversionBand>(new RccMeanReversionBand() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccMeanReversionBand);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMeanReversionBand RccMeanReversionBand(int period, double multiplier)
+		public Indicators.RccMeanReversionBand RccMeanReversionBand(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMeanReversionBand(Input, period, multiplier);
+			return indicator.RccMeanReversionBand(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccMeanReversionBand RccMeanReversionBand(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccMeanReversionBand RccMeanReversionBand(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMeanReversionBand(input, period, multiplier);
+			return indicator.RccMeanReversionBand(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMeanReversionBand RccMeanReversionBand(int period, double multiplier)
+		public Indicators.RccMeanReversionBand RccMeanReversionBand(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMeanReversionBand(Input, period, multiplier);
+			return indicator.RccMeanReversionBand(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccMeanReversionBand RccMeanReversionBand(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccMeanReversionBand RccMeanReversionBand(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMeanReversionBand(input, period, multiplier);
+			return indicator.RccMeanReversionBand(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

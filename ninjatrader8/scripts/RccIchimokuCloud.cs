@@ -41,11 +41,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.RoyalBlue, "Kijun");
 				AddPlot(Brushes.ForestGreen, "SpanA");
 				AddPlot(Brushes.DarkOrange, "SpanB");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccIchimokuCloudGuia", "RCC Ichimoku Completo\nCampos: Tenkan=9 | Kijun=26 | Senkou B=52\nEsperado: Tenkan-sen, Kijun-sen, Senkou Span A y B para estructura de tendencia multi-horizonte.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < SenkouBPeriod) return;
 			double t = (MAX(High, TenkanPeriod)[0] + MIN(Low, TenkanPeriod)[0]) * 0.5;
 			double k = (MAX(High, KijunPeriod)[0] + MIN(Low, KijunPeriod)[0]) * 0.5;
@@ -68,6 +71,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(10, int.MaxValue)]
 		[Display(Name = "Senkou B", Order = 3, GroupName = "Parametros")]
 		public int SenkouBPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -77,18 +83,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccIchimokuCloud[] cacheRccIchimokuCloud;
-		public RccIchimokuCloud RccIchimokuCloud(int tenkanPeriod, int kijunPeriod, int senkouBPeriod)
+		public RccIchimokuCloud RccIchimokuCloud(int tenkanPeriod, int kijunPeriod, int senkouBPeriod, bool mostrarGuia)
 		{
-			return RccIchimokuCloud(Input, tenkanPeriod, kijunPeriod, senkouBPeriod);
+			return RccIchimokuCloud(Input, tenkanPeriod, kijunPeriod, senkouBPeriod, mostrarGuia);
 		}
 
-		public RccIchimokuCloud RccIchimokuCloud(ISeries<double> input, int tenkanPeriod, int kijunPeriod, int senkouBPeriod)
+		public RccIchimokuCloud RccIchimokuCloud(ISeries<double> input, int tenkanPeriod, int kijunPeriod, int senkouBPeriod, bool mostrarGuia)
 		{
 			if (cacheRccIchimokuCloud != null)
 				for (int idx = 0; idx < cacheRccIchimokuCloud.Length; idx++)
-					if (cacheRccIchimokuCloud[idx] != null && cacheRccIchimokuCloud[idx].TenkanPeriod == tenkanPeriod && cacheRccIchimokuCloud[idx].KijunPeriod == kijunPeriod && cacheRccIchimokuCloud[idx].SenkouBPeriod == senkouBPeriod && cacheRccIchimokuCloud[idx].EqualsInput(input))
+					if (cacheRccIchimokuCloud[idx] != null && cacheRccIchimokuCloud[idx].TenkanPeriod == tenkanPeriod && cacheRccIchimokuCloud[idx].KijunPeriod == kijunPeriod && cacheRccIchimokuCloud[idx].SenkouBPeriod == senkouBPeriod && cacheRccIchimokuCloud[idx].MostrarGuia == mostrarGuia && cacheRccIchimokuCloud[idx].EqualsInput(input))
 						return cacheRccIchimokuCloud[idx];
-			return CacheIndicator<RccIchimokuCloud>(new RccIchimokuCloud() { TenkanPeriod = tenkanPeriod, KijunPeriod = kijunPeriod, SenkouBPeriod = senkouBPeriod }, input, ref cacheRccIchimokuCloud);
+			return CacheIndicator<RccIchimokuCloud>(new RccIchimokuCloud() { TenkanPeriod = tenkanPeriod, KijunPeriod = kijunPeriod, SenkouBPeriod = senkouBPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccIchimokuCloud);
 		}
 	}
 }
@@ -97,14 +103,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccIchimokuCloud RccIchimokuCloud(int tenkanPeriod, int kijunPeriod, int senkouBPeriod)
+		public Indicators.RccIchimokuCloud RccIchimokuCloud(int tenkanPeriod, int kijunPeriod, int senkouBPeriod, bool mostrarGuia)
 		{
-			return indicator.RccIchimokuCloud(Input, tenkanPeriod, kijunPeriod, senkouBPeriod);
+			return indicator.RccIchimokuCloud(Input, tenkanPeriod, kijunPeriod, senkouBPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccIchimokuCloud RccIchimokuCloud(ISeries<double> input, int tenkanPeriod, int kijunPeriod, int senkouBPeriod)
+		public Indicators.RccIchimokuCloud RccIchimokuCloud(ISeries<double> input, int tenkanPeriod, int kijunPeriod, int senkouBPeriod, bool mostrarGuia)
 		{
-			return indicator.RccIchimokuCloud(input, tenkanPeriod, kijunPeriod, senkouBPeriod);
+			return indicator.RccIchimokuCloud(input, tenkanPeriod, kijunPeriod, senkouBPeriod, mostrarGuia);
 		}
 	}
 }
@@ -113,14 +119,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccIchimokuCloud RccIchimokuCloud(int tenkanPeriod, int kijunPeriod, int senkouBPeriod)
+		public Indicators.RccIchimokuCloud RccIchimokuCloud(int tenkanPeriod, int kijunPeriod, int senkouBPeriod, bool mostrarGuia)
 		{
-			return indicator.RccIchimokuCloud(Input, tenkanPeriod, kijunPeriod, senkouBPeriod);
+			return indicator.RccIchimokuCloud(Input, tenkanPeriod, kijunPeriod, senkouBPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccIchimokuCloud RccIchimokuCloud(ISeries<double> input, int tenkanPeriod, int kijunPeriod, int senkouBPeriod)
+		public Indicators.RccIchimokuCloud RccIchimokuCloud(ISeries<double> input, int tenkanPeriod, int kijunPeriod, int senkouBPeriod, bool mostrarGuia)
 		{
-			return indicator.RccIchimokuCloud(input, tenkanPeriod, kijunPeriod, senkouBPeriod);
+			return indicator.RccIchimokuCloud(input, tenkanPeriod, kijunPeriod, senkouBPeriod, mostrarGuia);
 		}
 	}
 }

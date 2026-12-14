@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Period = 20;
 				LowMult = 0.45;
 				AddPlot(new Stroke(Brushes.SteelBlue, 3), PlotStyle.Dot, "DryUp");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccDryUpVolumeGuia", "RCC Secado de Volumen\nCampos: Periodo=20 | Fraccion maxima=0.45\nEsperado: Identifica retrocesos con volumen inferior al 45% de la media (baja oferta/demanda).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double avgV = Math.Max(1.0, SMA(Volume, Period)[0]);
 			if (Volume[0] <= avgV * LowMult) Values[0][0] = Low[0] - TickSize * 3;
@@ -55,6 +58,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Fraccion maxima", Order = 2, GroupName = "Parametros")]
 		public double LowMult { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -64,18 +70,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccDryUpVolume[] cacheRccDryUpVolume;
-		public RccDryUpVolume RccDryUpVolume(int period, double lowMult)
+		public RccDryUpVolume RccDryUpVolume(int period, double lowMult, bool mostrarGuia)
 		{
-			return RccDryUpVolume(Input, period, lowMult);
+			return RccDryUpVolume(Input, period, lowMult, mostrarGuia);
 		}
 
-		public RccDryUpVolume RccDryUpVolume(ISeries<double> input, int period, double lowMult)
+		public RccDryUpVolume RccDryUpVolume(ISeries<double> input, int period, double lowMult, bool mostrarGuia)
 		{
 			if (cacheRccDryUpVolume != null)
 				for (int idx = 0; idx < cacheRccDryUpVolume.Length; idx++)
-					if (cacheRccDryUpVolume[idx] != null && cacheRccDryUpVolume[idx].Period == period && Math.Abs(cacheRccDryUpVolume[idx].LowMult - lowMult) < 1e-9 && cacheRccDryUpVolume[idx].EqualsInput(input))
+					if (cacheRccDryUpVolume[idx] != null && cacheRccDryUpVolume[idx].Period == period && Math.Abs(cacheRccDryUpVolume[idx].LowMult - lowMult) < 1e-9 && cacheRccDryUpVolume[idx].MostrarGuia == mostrarGuia && cacheRccDryUpVolume[idx].EqualsInput(input))
 						return cacheRccDryUpVolume[idx];
-			return CacheIndicator<RccDryUpVolume>(new RccDryUpVolume() { Period = period, LowMult = lowMult }, input, ref cacheRccDryUpVolume);
+			return CacheIndicator<RccDryUpVolume>(new RccDryUpVolume() { Period = period, LowMult = lowMult, MostrarGuia = mostrarGuia }, input, ref cacheRccDryUpVolume);
 		}
 	}
 }
@@ -84,14 +90,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccDryUpVolume RccDryUpVolume(int period, double lowMult)
+		public Indicators.RccDryUpVolume RccDryUpVolume(int period, double lowMult, bool mostrarGuia)
 		{
-			return indicator.RccDryUpVolume(Input, period, lowMult);
+			return indicator.RccDryUpVolume(Input, period, lowMult, mostrarGuia);
 		}
 
-		public Indicators.RccDryUpVolume RccDryUpVolume(ISeries<double> input, int period, double lowMult)
+		public Indicators.RccDryUpVolume RccDryUpVolume(ISeries<double> input, int period, double lowMult, bool mostrarGuia)
 		{
-			return indicator.RccDryUpVolume(input, period, lowMult);
+			return indicator.RccDryUpVolume(input, period, lowMult, mostrarGuia);
 		}
 	}
 }
@@ -100,14 +106,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccDryUpVolume RccDryUpVolume(int period, double lowMult)
+		public Indicators.RccDryUpVolume RccDryUpVolume(int period, double lowMult, bool mostrarGuia)
 		{
-			return indicator.RccDryUpVolume(Input, period, lowMult);
+			return indicator.RccDryUpVolume(Input, period, lowMult, mostrarGuia);
 		}
 
-		public Indicators.RccDryUpVolume RccDryUpVolume(ISeries<double> input, int period, double lowMult)
+		public Indicators.RccDryUpVolume RccDryUpVolume(ISeries<double> input, int period, double lowMult, bool mostrarGuia)
 		{
-			return indicator.RccDryUpVolume(input, period, lowMult);
+			return indicator.RccDryUpVolume(input, period, lowMult, mostrarGuia);
 		}
 	}
 }

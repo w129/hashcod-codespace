@@ -36,11 +36,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Lookback = 4;
 				AddPlot(new Stroke(Brushes.DarkOrange, 3), PlotStyle.Dot, "NR");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccNr4DetectorGuia", "RCC Detector NR4\nCampos: Ventana NR=4\nEsperado: Marca la barra con el rango más estrecho de las últimas 4 barras para gatillos rápidos.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Lookback) return;
 			double cur = High[0] - Low[0];
 			bool narrowest = true;
@@ -52,6 +55,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Ventana NR", Order = 1, GroupName = "Parametros")]
 		public int Lookback { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -61,18 +67,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccNr4Detector[] cacheRccNr4Detector;
-		public RccNr4Detector RccNr4Detector(int lookback)
+		public RccNr4Detector RccNr4Detector(int lookback, bool mostrarGuia)
 		{
-			return RccNr4Detector(Input, lookback);
+			return RccNr4Detector(Input, lookback, mostrarGuia);
 		}
 
-		public RccNr4Detector RccNr4Detector(ISeries<double> input, int lookback)
+		public RccNr4Detector RccNr4Detector(ISeries<double> input, int lookback, bool mostrarGuia)
 		{
 			if (cacheRccNr4Detector != null)
 				for (int idx = 0; idx < cacheRccNr4Detector.Length; idx++)
-					if (cacheRccNr4Detector[idx] != null && cacheRccNr4Detector[idx].Lookback == lookback && cacheRccNr4Detector[idx].EqualsInput(input))
+					if (cacheRccNr4Detector[idx] != null && cacheRccNr4Detector[idx].Lookback == lookback && cacheRccNr4Detector[idx].MostrarGuia == mostrarGuia && cacheRccNr4Detector[idx].EqualsInput(input))
 						return cacheRccNr4Detector[idx];
-			return CacheIndicator<RccNr4Detector>(new RccNr4Detector() { Lookback = lookback }, input, ref cacheRccNr4Detector);
+			return CacheIndicator<RccNr4Detector>(new RccNr4Detector() { Lookback = lookback, MostrarGuia = mostrarGuia }, input, ref cacheRccNr4Detector);
 		}
 	}
 }
@@ -81,14 +87,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccNr4Detector RccNr4Detector(int lookback)
+		public Indicators.RccNr4Detector RccNr4Detector(int lookback, bool mostrarGuia)
 		{
-			return indicator.RccNr4Detector(Input, lookback);
+			return indicator.RccNr4Detector(Input, lookback, mostrarGuia);
 		}
 
-		public Indicators.RccNr4Detector RccNr4Detector(ISeries<double> input, int lookback)
+		public Indicators.RccNr4Detector RccNr4Detector(ISeries<double> input, int lookback, bool mostrarGuia)
 		{
-			return indicator.RccNr4Detector(input, lookback);
+			return indicator.RccNr4Detector(input, lookback, mostrarGuia);
 		}
 	}
 }
@@ -97,14 +103,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccNr4Detector RccNr4Detector(int lookback)
+		public Indicators.RccNr4Detector RccNr4Detector(int lookback, bool mostrarGuia)
 		{
-			return indicator.RccNr4Detector(Input, lookback);
+			return indicator.RccNr4Detector(Input, lookback, mostrarGuia);
 		}
 
-		public Indicators.RccNr4Detector RccNr4Detector(ISeries<double> input, int lookback)
+		public Indicators.RccNr4Detector RccNr4Detector(ISeries<double> input, int lookback, bool mostrarGuia)
 		{
-			return indicator.RccNr4Detector(input, lookback);
+			return indicator.RccNr4Detector(input, lookback, mostrarGuia);
 		}
 	}
 }

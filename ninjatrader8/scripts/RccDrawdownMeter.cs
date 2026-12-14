@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Lookback = 50;
 				AddPlot(new Stroke(Brushes.Crimson, 2), PlotStyle.Line, "Drawdown%");
 				AddLine(Brushes.Gray, 0, "Maximo");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccDrawdownMeterGuia", "RCC Medidor de Drawdown\nCampos: Ventana pico=50\nEsperado: Calcula en porcentaje la caída desde el máximo móvil de N barras sobre el precio.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Lookback) return;
 			double peak = MAX(High, Lookback)[0];
 			Values[0][0] = peak > 1e-9 ? ((Close[0] - peak) / peak) * 100.0 : 0.0;
@@ -51,6 +54,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(5, int.MaxValue)]
 		[Display(Name = "Ventana pico", Order = 1, GroupName = "Parametros")]
 		public int Lookback { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -60,18 +66,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccDrawdownMeter[] cacheRccDrawdownMeter;
-		public RccDrawdownMeter RccDrawdownMeter(int lookback)
+		public RccDrawdownMeter RccDrawdownMeter(int lookback, bool mostrarGuia)
 		{
-			return RccDrawdownMeter(Input, lookback);
+			return RccDrawdownMeter(Input, lookback, mostrarGuia);
 		}
 
-		public RccDrawdownMeter RccDrawdownMeter(ISeries<double> input, int lookback)
+		public RccDrawdownMeter RccDrawdownMeter(ISeries<double> input, int lookback, bool mostrarGuia)
 		{
 			if (cacheRccDrawdownMeter != null)
 				for (int idx = 0; idx < cacheRccDrawdownMeter.Length; idx++)
-					if (cacheRccDrawdownMeter[idx] != null && cacheRccDrawdownMeter[idx].Lookback == lookback && cacheRccDrawdownMeter[idx].EqualsInput(input))
+					if (cacheRccDrawdownMeter[idx] != null && cacheRccDrawdownMeter[idx].Lookback == lookback && cacheRccDrawdownMeter[idx].MostrarGuia == mostrarGuia && cacheRccDrawdownMeter[idx].EqualsInput(input))
 						return cacheRccDrawdownMeter[idx];
-			return CacheIndicator<RccDrawdownMeter>(new RccDrawdownMeter() { Lookback = lookback }, input, ref cacheRccDrawdownMeter);
+			return CacheIndicator<RccDrawdownMeter>(new RccDrawdownMeter() { Lookback = lookback, MostrarGuia = mostrarGuia }, input, ref cacheRccDrawdownMeter);
 		}
 	}
 }
@@ -80,14 +86,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccDrawdownMeter RccDrawdownMeter(int lookback)
+		public Indicators.RccDrawdownMeter RccDrawdownMeter(int lookback, bool mostrarGuia)
 		{
-			return indicator.RccDrawdownMeter(Input, lookback);
+			return indicator.RccDrawdownMeter(Input, lookback, mostrarGuia);
 		}
 
-		public Indicators.RccDrawdownMeter RccDrawdownMeter(ISeries<double> input, int lookback)
+		public Indicators.RccDrawdownMeter RccDrawdownMeter(ISeries<double> input, int lookback, bool mostrarGuia)
 		{
-			return indicator.RccDrawdownMeter(input, lookback);
+			return indicator.RccDrawdownMeter(input, lookback, mostrarGuia);
 		}
 	}
 }
@@ -96,14 +102,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccDrawdownMeter RccDrawdownMeter(int lookback)
+		public Indicators.RccDrawdownMeter RccDrawdownMeter(int lookback, bool mostrarGuia)
 		{
-			return indicator.RccDrawdownMeter(Input, lookback);
+			return indicator.RccDrawdownMeter(Input, lookback, mostrarGuia);
 		}
 
-		public Indicators.RccDrawdownMeter RccDrawdownMeter(ISeries<double> input, int lookback)
+		public Indicators.RccDrawdownMeter RccDrawdownMeter(ISeries<double> input, int lookback, bool mostrarGuia)
 		{
-			return indicator.RccDrawdownMeter(input, lookback);
+			return indicator.RccDrawdownMeter(input, lookback, mostrarGuia);
 		}
 	}
 }

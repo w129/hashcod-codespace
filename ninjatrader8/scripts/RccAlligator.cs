@@ -44,6 +44,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.RoyalBlue, "Jaw");
 				AddPlot(Brushes.Crimson, "Teeth");
 				AddPlot(Brushes.ForestGreen, "Lips");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -55,6 +56,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccAlligatorGuia", "RCC Alligator Williams\nCampos: Jaw=13 | Teeth=8 | Lips=5\nEsperado: Mandíbula (13), Dientes (8) y Labios (5) suavizados para detectar despertar de tendencia.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double mp = (High[0] + Low[0]) * 0.5;
 			if (CurrentBar == 0) { jawS[0] = mp; teethS[0] = mp; lipsS[0] = mp; }
 			else
@@ -80,6 +83,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Lips", Order = 3, GroupName = "Parametros")]
 		public int LipsPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -89,18 +95,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccAlligator[] cacheRccAlligator;
-		public RccAlligator RccAlligator(int jawPeriod, int teethPeriod, int lipsPeriod)
+		public RccAlligator RccAlligator(int jawPeriod, int teethPeriod, int lipsPeriod, bool mostrarGuia)
 		{
-			return RccAlligator(Input, jawPeriod, teethPeriod, lipsPeriod);
+			return RccAlligator(Input, jawPeriod, teethPeriod, lipsPeriod, mostrarGuia);
 		}
 
-		public RccAlligator RccAlligator(ISeries<double> input, int jawPeriod, int teethPeriod, int lipsPeriod)
+		public RccAlligator RccAlligator(ISeries<double> input, int jawPeriod, int teethPeriod, int lipsPeriod, bool mostrarGuia)
 		{
 			if (cacheRccAlligator != null)
 				for (int idx = 0; idx < cacheRccAlligator.Length; idx++)
-					if (cacheRccAlligator[idx] != null && cacheRccAlligator[idx].JawPeriod == jawPeriod && cacheRccAlligator[idx].TeethPeriod == teethPeriod && cacheRccAlligator[idx].LipsPeriod == lipsPeriod && cacheRccAlligator[idx].EqualsInput(input))
+					if (cacheRccAlligator[idx] != null && cacheRccAlligator[idx].JawPeriod == jawPeriod && cacheRccAlligator[idx].TeethPeriod == teethPeriod && cacheRccAlligator[idx].LipsPeriod == lipsPeriod && cacheRccAlligator[idx].MostrarGuia == mostrarGuia && cacheRccAlligator[idx].EqualsInput(input))
 						return cacheRccAlligator[idx];
-			return CacheIndicator<RccAlligator>(new RccAlligator() { JawPeriod = jawPeriod, TeethPeriod = teethPeriod, LipsPeriod = lipsPeriod }, input, ref cacheRccAlligator);
+			return CacheIndicator<RccAlligator>(new RccAlligator() { JawPeriod = jawPeriod, TeethPeriod = teethPeriod, LipsPeriod = lipsPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccAlligator);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccAlligator RccAlligator(int jawPeriod, int teethPeriod, int lipsPeriod)
+		public Indicators.RccAlligator RccAlligator(int jawPeriod, int teethPeriod, int lipsPeriod, bool mostrarGuia)
 		{
-			return indicator.RccAlligator(Input, jawPeriod, teethPeriod, lipsPeriod);
+			return indicator.RccAlligator(Input, jawPeriod, teethPeriod, lipsPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccAlligator RccAlligator(ISeries<double> input, int jawPeriod, int teethPeriod, int lipsPeriod)
+		public Indicators.RccAlligator RccAlligator(ISeries<double> input, int jawPeriod, int teethPeriod, int lipsPeriod, bool mostrarGuia)
 		{
-			return indicator.RccAlligator(input, jawPeriod, teethPeriod, lipsPeriod);
+			return indicator.RccAlligator(input, jawPeriod, teethPeriod, lipsPeriod, mostrarGuia);
 		}
 	}
 }
@@ -125,14 +131,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccAlligator RccAlligator(int jawPeriod, int teethPeriod, int lipsPeriod)
+		public Indicators.RccAlligator RccAlligator(int jawPeriod, int teethPeriod, int lipsPeriod, bool mostrarGuia)
 		{
-			return indicator.RccAlligator(Input, jawPeriod, teethPeriod, lipsPeriod);
+			return indicator.RccAlligator(Input, jawPeriod, teethPeriod, lipsPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccAlligator RccAlligator(ISeries<double> input, int jawPeriod, int teethPeriod, int lipsPeriod)
+		public Indicators.RccAlligator RccAlligator(ISeries<double> input, int jawPeriod, int teethPeriod, int lipsPeriod, bool mostrarGuia)
 		{
-			return indicator.RccAlligator(input, jawPeriod, teethPeriod, lipsPeriod);
+			return indicator.RccAlligator(input, jawPeriod, teethPeriod, lipsPeriod, mostrarGuia);
 		}
 	}
 }

@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Period = 20;
 				Multiplier = 2.2;
 				AddPlot(new Stroke(Brushes.DarkOrange, 3), PlotStyle.Dot, "VolSpike");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccVolumeSpikeGuia", "RCC Picos de Volumen\nCampos: Media volumen=20 | Multiplicador=2.2\nEsperado: Destaca en el gráfico las barras con volumen superior a 2.2x su promedio reciente.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double avg = Math.Max(1.0, SMA(Volume, Period)[0]);
 			if (Volume[0] >= avg * Multiplier)
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1.2, double.MaxValue)]
 		[Display(Name = "Multiplicador", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccVolumeSpike[] cacheRccVolumeSpike;
-		public RccVolumeSpike RccVolumeSpike(int period, double multiplier)
+		public RccVolumeSpike RccVolumeSpike(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccVolumeSpike(Input, period, multiplier);
+			return RccVolumeSpike(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccVolumeSpike RccVolumeSpike(ISeries<double> input, int period, double multiplier)
+		public RccVolumeSpike RccVolumeSpike(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccVolumeSpike != null)
 				for (int idx = 0; idx < cacheRccVolumeSpike.Length; idx++)
-					if (cacheRccVolumeSpike[idx] != null && cacheRccVolumeSpike[idx].Period == period && Math.Abs(cacheRccVolumeSpike[idx].Multiplier - multiplier) < 1e-9 && cacheRccVolumeSpike[idx].EqualsInput(input))
+					if (cacheRccVolumeSpike[idx] != null && cacheRccVolumeSpike[idx].Period == period && Math.Abs(cacheRccVolumeSpike[idx].Multiplier - multiplier) < 1e-9 && cacheRccVolumeSpike[idx].MostrarGuia == mostrarGuia && cacheRccVolumeSpike[idx].EqualsInput(input))
 						return cacheRccVolumeSpike[idx];
-			return CacheIndicator<RccVolumeSpike>(new RccVolumeSpike() { Period = period, Multiplier = multiplier }, input, ref cacheRccVolumeSpike);
+			return CacheIndicator<RccVolumeSpike>(new RccVolumeSpike() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccVolumeSpike);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccVolumeSpike RccVolumeSpike(int period, double multiplier)
+		public Indicators.RccVolumeSpike RccVolumeSpike(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccVolumeSpike(Input, period, multiplier);
+			return indicator.RccVolumeSpike(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccVolumeSpike RccVolumeSpike(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccVolumeSpike RccVolumeSpike(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccVolumeSpike(input, period, multiplier);
+			return indicator.RccVolumeSpike(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccVolumeSpike RccVolumeSpike(int period, double multiplier)
+		public Indicators.RccVolumeSpike RccVolumeSpike(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccVolumeSpike(Input, period, multiplier);
+			return indicator.RccVolumeSpike(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccVolumeSpike RccVolumeSpike(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccVolumeSpike RccVolumeSpike(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccVolumeSpike(input, period, multiplier);
+			return indicator.RccVolumeSpike(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

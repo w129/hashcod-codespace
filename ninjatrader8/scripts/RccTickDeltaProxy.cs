@@ -39,6 +39,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Smooth = 3;
 				AddPlot(new Stroke(Brushes.ForestGreen, 2), PlotStyle.Bar, "DeltaProxy");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -48,6 +49,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccTickDeltaProxyGuia", "RCC Delta Proxy por Barra\nCampos: Suavizado=3\nEsperado: Estima el delta comprador/vendedor por ubicación del cierre dentro del rango por volumen.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double rng = Math.Max(TickSize, High[0] - Low[0]);
 			double clv = ((Close[0] - Low[0]) - (High[0] - Close[0])) / rng;
 			rawDelta[0] = Volume[0] * clv;
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Suavizado", Order = 1, GroupName = "Parametros")]
 		public int Smooth { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccTickDeltaProxy[] cacheRccTickDeltaProxy;
-		public RccTickDeltaProxy RccTickDeltaProxy(int smooth)
+		public RccTickDeltaProxy RccTickDeltaProxy(int smooth, bool mostrarGuia)
 		{
-			return RccTickDeltaProxy(Input, smooth);
+			return RccTickDeltaProxy(Input, smooth, mostrarGuia);
 		}
 
-		public RccTickDeltaProxy RccTickDeltaProxy(ISeries<double> input, int smooth)
+		public RccTickDeltaProxy RccTickDeltaProxy(ISeries<double> input, int smooth, bool mostrarGuia)
 		{
 			if (cacheRccTickDeltaProxy != null)
 				for (int idx = 0; idx < cacheRccTickDeltaProxy.Length; idx++)
-					if (cacheRccTickDeltaProxy[idx] != null && cacheRccTickDeltaProxy[idx].Smooth == smooth && cacheRccTickDeltaProxy[idx].EqualsInput(input))
+					if (cacheRccTickDeltaProxy[idx] != null && cacheRccTickDeltaProxy[idx].Smooth == smooth && cacheRccTickDeltaProxy[idx].MostrarGuia == mostrarGuia && cacheRccTickDeltaProxy[idx].EqualsInput(input))
 						return cacheRccTickDeltaProxy[idx];
-			return CacheIndicator<RccTickDeltaProxy>(new RccTickDeltaProxy() { Smooth = smooth }, input, ref cacheRccTickDeltaProxy);
+			return CacheIndicator<RccTickDeltaProxy>(new RccTickDeltaProxy() { Smooth = smooth, MostrarGuia = mostrarGuia }, input, ref cacheRccTickDeltaProxy);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(int smooth)
+		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(int smooth, bool mostrarGuia)
 		{
-			return indicator.RccTickDeltaProxy(Input, smooth);
+			return indicator.RccTickDeltaProxy(Input, smooth, mostrarGuia);
 		}
 
-		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(ISeries<double> input, int smooth)
+		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(ISeries<double> input, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccTickDeltaProxy(input, smooth);
+			return indicator.RccTickDeltaProxy(input, smooth, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(int smooth)
+		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(int smooth, bool mostrarGuia)
 		{
-			return indicator.RccTickDeltaProxy(Input, smooth);
+			return indicator.RccTickDeltaProxy(Input, smooth, mostrarGuia);
 		}
 
-		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(ISeries<double> input, int smooth)
+		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(ISeries<double> input, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccTickDeltaProxy(input, smooth);
+			return indicator.RccTickDeltaProxy(input, smooth, mostrarGuia);
 		}
 	}
 }

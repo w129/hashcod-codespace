@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Period = 22;
 				Multiplier = 3;
 				AddPlot(new Stroke(Brushes.ForestGreen, 2), PlotStyle.Line, "ChandelierLong");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccAtrStopLongGuia", "RCC Trailing Stop ATR Largo\nCampos: Periodo=22 | Multiplicador ATR=3\nEsperado: Chandelier Exit alcista (Máximo N - mult*ATR) para proteger posiciones largas.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			Values[0][0] = MAX(High, Period)[0] - ATR(Period)[0] * Multiplier;
 		}
@@ -54,6 +57,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.5, double.MaxValue)]
 		[Display(Name = "Multiplicador ATR", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -63,18 +69,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccAtrStopLong[] cacheRccAtrStopLong;
-		public RccAtrStopLong RccAtrStopLong(int period, double multiplier)
+		public RccAtrStopLong RccAtrStopLong(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccAtrStopLong(Input, period, multiplier);
+			return RccAtrStopLong(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccAtrStopLong RccAtrStopLong(ISeries<double> input, int period, double multiplier)
+		public RccAtrStopLong RccAtrStopLong(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccAtrStopLong != null)
 				for (int idx = 0; idx < cacheRccAtrStopLong.Length; idx++)
-					if (cacheRccAtrStopLong[idx] != null && cacheRccAtrStopLong[idx].Period == period && Math.Abs(cacheRccAtrStopLong[idx].Multiplier - multiplier) < 1e-9 && cacheRccAtrStopLong[idx].EqualsInput(input))
+					if (cacheRccAtrStopLong[idx] != null && cacheRccAtrStopLong[idx].Period == period && Math.Abs(cacheRccAtrStopLong[idx].Multiplier - multiplier) < 1e-9 && cacheRccAtrStopLong[idx].MostrarGuia == mostrarGuia && cacheRccAtrStopLong[idx].EqualsInput(input))
 						return cacheRccAtrStopLong[idx];
-			return CacheIndicator<RccAtrStopLong>(new RccAtrStopLong() { Period = period, Multiplier = multiplier }, input, ref cacheRccAtrStopLong);
+			return CacheIndicator<RccAtrStopLong>(new RccAtrStopLong() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccAtrStopLong);
 		}
 	}
 }
@@ -83,14 +89,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccAtrStopLong RccAtrStopLong(int period, double multiplier)
+		public Indicators.RccAtrStopLong RccAtrStopLong(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAtrStopLong(Input, period, multiplier);
+			return indicator.RccAtrStopLong(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccAtrStopLong RccAtrStopLong(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccAtrStopLong RccAtrStopLong(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAtrStopLong(input, period, multiplier);
+			return indicator.RccAtrStopLong(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -99,14 +105,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccAtrStopLong RccAtrStopLong(int period, double multiplier)
+		public Indicators.RccAtrStopLong RccAtrStopLong(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAtrStopLong(Input, period, multiplier);
+			return indicator.RccAtrStopLong(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccAtrStopLong RccAtrStopLong(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccAtrStopLong RccAtrStopLong(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAtrStopLong(input, period, multiplier);
+			return indicator.RccAtrStopLong(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

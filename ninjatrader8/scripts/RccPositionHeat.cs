@@ -37,16 +37,19 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ParamA = 50000;
 				ParamB = 2;
 				ParamC = 20;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccPositionHeatGuia", "RCC Calor de Posición %\nCampos: Parametro principal=50000 | Parametro secundario=2 | Parametro auxiliar=20\nEsperado: Muestra el porcentaje exacto de cuenta expuesto según saldo, contratos y stop en puntos.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double pv = Instrument.MasterInstrument.PointValue;
 			double risk = Math.Max(1.0, ParamB) * ParamC * pv;
 			double pct = ParamA > 0 ? (risk / ParamA) * 100.0 : 0;
 			string txt = string.Format(CultureInfo.InvariantCulture, "Calor posicion: {0:0.00}% (${1:0.00} sobre ${2:0})", pct, risk, ParamA);
-			Draw.TextFixed(this, "RccPositionHeat", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccPositionHeat", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Parametro auxiliar", Order = 3, GroupName = "Parametros")]
 		public double ParamC { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccPositionHeat[] cacheRccPositionHeat;
-		public RccPositionHeat RccPositionHeat(double paramA, double paramB, double paramC)
+		public RccPositionHeat RccPositionHeat(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return RccPositionHeat(Input, paramA, paramB, paramC);
+			return RccPositionHeat(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public RccPositionHeat RccPositionHeat(ISeries<double> input, double paramA, double paramB, double paramC)
+		public RccPositionHeat RccPositionHeat(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
 			if (cacheRccPositionHeat != null)
 				for (int idx = 0; idx < cacheRccPositionHeat.Length; idx++)
-					if (cacheRccPositionHeat[idx] != null && Math.Abs(cacheRccPositionHeat[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccPositionHeat[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccPositionHeat[idx].ParamC - paramC) < 1e-9 && cacheRccPositionHeat[idx].EqualsInput(input))
+					if (cacheRccPositionHeat[idx] != null && Math.Abs(cacheRccPositionHeat[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccPositionHeat[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccPositionHeat[idx].ParamC - paramC) < 1e-9 && cacheRccPositionHeat[idx].MostrarGuia == mostrarGuia && cacheRccPositionHeat[idx].EqualsInput(input))
 						return cacheRccPositionHeat[idx];
-			return CacheIndicator<RccPositionHeat>(new RccPositionHeat() { ParamA = paramA, ParamB = paramB, ParamC = paramC }, input, ref cacheRccPositionHeat);
+			return CacheIndicator<RccPositionHeat>(new RccPositionHeat() { ParamA = paramA, ParamB = paramB, ParamC = paramC, MostrarGuia = mostrarGuia }, input, ref cacheRccPositionHeat);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccPositionHeat RccPositionHeat(double paramA, double paramB, double paramC)
+		public Indicators.RccPositionHeat RccPositionHeat(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccPositionHeat(Input, paramA, paramB, paramC);
+			return indicator.RccPositionHeat(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccPositionHeat RccPositionHeat(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccPositionHeat RccPositionHeat(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccPositionHeat(input, paramA, paramB, paramC);
+			return indicator.RccPositionHeat(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccPositionHeat RccPositionHeat(double paramA, double paramB, double paramC)
+		public Indicators.RccPositionHeat RccPositionHeat(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccPositionHeat(Input, paramA, paramB, paramC);
+			return indicator.RccPositionHeat(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccPositionHeat RccPositionHeat(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccPositionHeat RccPositionHeat(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccPositionHeat(input, paramA, paramB, paramC);
+			return indicator.RccPositionHeat(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }

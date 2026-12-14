@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Period = 50;
 				Multiplier = 1;
 				AddPlot(Brushes.DarkOrange, "BarsSinceHigh");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccDrawdownDurationGuia", "RCC Duración sin Máximo\nCampos: Periodo=50 | Multiplicador / Umbral=1\nEsperado: Cuenta barras transcurridas desde el último máximo de N barras para medir estancamiento.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			int idx = 0; double best = High[0];
 			for (int i = 1; i < Period; i++) if (High[i] > best) { best = High[i]; idx = i; }
@@ -56,6 +59,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -65,18 +71,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccDrawdownDuration[] cacheRccDrawdownDuration;
-		public RccDrawdownDuration RccDrawdownDuration(int period, double multiplier)
+		public RccDrawdownDuration RccDrawdownDuration(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccDrawdownDuration(Input, period, multiplier);
+			return RccDrawdownDuration(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccDrawdownDuration RccDrawdownDuration(ISeries<double> input, int period, double multiplier)
+		public RccDrawdownDuration RccDrawdownDuration(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccDrawdownDuration != null)
 				for (int idx = 0; idx < cacheRccDrawdownDuration.Length; idx++)
-					if (cacheRccDrawdownDuration[idx] != null && cacheRccDrawdownDuration[idx].Period == period && Math.Abs(cacheRccDrawdownDuration[idx].Multiplier - multiplier) < 1e-9 && cacheRccDrawdownDuration[idx].EqualsInput(input))
+					if (cacheRccDrawdownDuration[idx] != null && cacheRccDrawdownDuration[idx].Period == period && Math.Abs(cacheRccDrawdownDuration[idx].Multiplier - multiplier) < 1e-9 && cacheRccDrawdownDuration[idx].MostrarGuia == mostrarGuia && cacheRccDrawdownDuration[idx].EqualsInput(input))
 						return cacheRccDrawdownDuration[idx];
-			return CacheIndicator<RccDrawdownDuration>(new RccDrawdownDuration() { Period = period, Multiplier = multiplier }, input, ref cacheRccDrawdownDuration);
+			return CacheIndicator<RccDrawdownDuration>(new RccDrawdownDuration() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccDrawdownDuration);
 		}
 	}
 }
@@ -85,14 +91,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccDrawdownDuration RccDrawdownDuration(int period, double multiplier)
+		public Indicators.RccDrawdownDuration RccDrawdownDuration(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccDrawdownDuration(Input, period, multiplier);
+			return indicator.RccDrawdownDuration(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccDrawdownDuration RccDrawdownDuration(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccDrawdownDuration RccDrawdownDuration(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccDrawdownDuration(input, period, multiplier);
+			return indicator.RccDrawdownDuration(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -101,14 +107,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccDrawdownDuration RccDrawdownDuration(int period, double multiplier)
+		public Indicators.RccDrawdownDuration RccDrawdownDuration(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccDrawdownDuration(Input, period, multiplier);
+			return indicator.RccDrawdownDuration(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccDrawdownDuration RccDrawdownDuration(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccDrawdownDuration RccDrawdownDuration(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccDrawdownDuration(input, period, multiplier);
+			return indicator.RccDrawdownDuration(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

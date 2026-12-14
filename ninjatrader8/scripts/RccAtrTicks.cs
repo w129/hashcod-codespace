@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Period = 14;
 				Multiplier = 1;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Line, "ATR Ticks");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccAtrTicksGuia", "RCC ATR en Ticks\nCampos: Periodo=14 | Factor=1\nEsperado: Convierte el ATR(14) directamente a ticks enteros del instrumento para colocar stops.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			Values[0][0] = Math.Round((ATR(Period)[0] / Math.Max(1e-9, TickSize)) * Multiplier);
 		}
@@ -54,6 +57,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -63,18 +69,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccAtrTicks[] cacheRccAtrTicks;
-		public RccAtrTicks RccAtrTicks(int period, double multiplier)
+		public RccAtrTicks RccAtrTicks(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccAtrTicks(Input, period, multiplier);
+			return RccAtrTicks(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccAtrTicks RccAtrTicks(ISeries<double> input, int period, double multiplier)
+		public RccAtrTicks RccAtrTicks(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccAtrTicks != null)
 				for (int idx = 0; idx < cacheRccAtrTicks.Length; idx++)
-					if (cacheRccAtrTicks[idx] != null && cacheRccAtrTicks[idx].Period == period && Math.Abs(cacheRccAtrTicks[idx].Multiplier - multiplier) < 1e-9 && cacheRccAtrTicks[idx].EqualsInput(input))
+					if (cacheRccAtrTicks[idx] != null && cacheRccAtrTicks[idx].Period == period && Math.Abs(cacheRccAtrTicks[idx].Multiplier - multiplier) < 1e-9 && cacheRccAtrTicks[idx].MostrarGuia == mostrarGuia && cacheRccAtrTicks[idx].EqualsInput(input))
 						return cacheRccAtrTicks[idx];
-			return CacheIndicator<RccAtrTicks>(new RccAtrTicks() { Period = period, Multiplier = multiplier }, input, ref cacheRccAtrTicks);
+			return CacheIndicator<RccAtrTicks>(new RccAtrTicks() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccAtrTicks);
 		}
 	}
 }
@@ -83,14 +89,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccAtrTicks RccAtrTicks(int period, double multiplier)
+		public Indicators.RccAtrTicks RccAtrTicks(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAtrTicks(Input, period, multiplier);
+			return indicator.RccAtrTicks(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccAtrTicks RccAtrTicks(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccAtrTicks RccAtrTicks(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAtrTicks(input, period, multiplier);
+			return indicator.RccAtrTicks(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -99,14 +105,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccAtrTicks RccAtrTicks(int period, double multiplier)
+		public Indicators.RccAtrTicks RccAtrTicks(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAtrTicks(Input, period, multiplier);
+			return indicator.RccAtrTicks(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccAtrTicks RccAtrTicks(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccAtrTicks RccAtrTicks(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAtrTicks(input, period, multiplier);
+			return indicator.RccAtrTicks(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

@@ -37,16 +37,19 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ParamA = 4.5;
 				ParamB = 1;
 				ParamC = 0;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccBreakevenLineGuia", "RCC Nivel Break Even + Fee\nCampos: Parametro principal=4.5 | Parametro secundario=1 | Parametro auxiliar=0\nEsperado: Calcula los ticks necesarios para cubrir comisiones ida y vuelta al mover a break even.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double tv = Math.Max(1e-9, TickSize * Instrument.MasterInstrument.PointValue);
 			double totalFee = ParamA * Math.Max(1.0, ParamB);
 			int ticks = (int)Math.Ceiling(totalFee / (tv * Math.Max(1.0, ParamB)));
 			string txt = string.Format(CultureInfo.InvariantCulture, "Comision ${0:0.00} | Break Even: +{1} ticks sobre entrada", totalFee, ticks);
-			Draw.TextFixed(this, "RccBreakevenLine", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccBreakevenLine", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Parametro auxiliar", Order = 3, GroupName = "Parametros")]
 		public double ParamC { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccBreakevenLine[] cacheRccBreakevenLine;
-		public RccBreakevenLine RccBreakevenLine(double paramA, double paramB, double paramC)
+		public RccBreakevenLine RccBreakevenLine(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return RccBreakevenLine(Input, paramA, paramB, paramC);
+			return RccBreakevenLine(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public RccBreakevenLine RccBreakevenLine(ISeries<double> input, double paramA, double paramB, double paramC)
+		public RccBreakevenLine RccBreakevenLine(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
 			if (cacheRccBreakevenLine != null)
 				for (int idx = 0; idx < cacheRccBreakevenLine.Length; idx++)
-					if (cacheRccBreakevenLine[idx] != null && Math.Abs(cacheRccBreakevenLine[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccBreakevenLine[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccBreakevenLine[idx].ParamC - paramC) < 1e-9 && cacheRccBreakevenLine[idx].EqualsInput(input))
+					if (cacheRccBreakevenLine[idx] != null && Math.Abs(cacheRccBreakevenLine[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccBreakevenLine[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccBreakevenLine[idx].ParamC - paramC) < 1e-9 && cacheRccBreakevenLine[idx].MostrarGuia == mostrarGuia && cacheRccBreakevenLine[idx].EqualsInput(input))
 						return cacheRccBreakevenLine[idx];
-			return CacheIndicator<RccBreakevenLine>(new RccBreakevenLine() { ParamA = paramA, ParamB = paramB, ParamC = paramC }, input, ref cacheRccBreakevenLine);
+			return CacheIndicator<RccBreakevenLine>(new RccBreakevenLine() { ParamA = paramA, ParamB = paramB, ParamC = paramC, MostrarGuia = mostrarGuia }, input, ref cacheRccBreakevenLine);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccBreakevenLine RccBreakevenLine(double paramA, double paramB, double paramC)
+		public Indicators.RccBreakevenLine RccBreakevenLine(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccBreakevenLine(Input, paramA, paramB, paramC);
+			return indicator.RccBreakevenLine(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccBreakevenLine RccBreakevenLine(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccBreakevenLine RccBreakevenLine(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccBreakevenLine(input, paramA, paramB, paramC);
+			return indicator.RccBreakevenLine(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccBreakevenLine RccBreakevenLine(double paramA, double paramB, double paramC)
+		public Indicators.RccBreakevenLine RccBreakevenLine(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccBreakevenLine(Input, paramA, paramB, paramC);
+			return indicator.RccBreakevenLine(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccBreakevenLine RccBreakevenLine(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccBreakevenLine RccBreakevenLine(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccBreakevenLine(input, paramA, paramB, paramC);
+			return indicator.RccBreakevenLine(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }

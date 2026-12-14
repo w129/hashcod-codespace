@@ -36,14 +36,17 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 20;
 				Multiplier = 2;
-				AddPlot(Brushes.Black, "Mid");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "Mid");
 				AddPlot(Brushes.SteelBlue, "Upper");
 				AddPlot(Brushes.SteelBlue, "Lower");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccKeltnerChannelsGuia", "RCC Canales de Keltner\nCampos: Periodo EMA/ATR=20 | Multiplicador ATR=2\nEsperado: EMA 20 con canales superior e inferior a ±2 ATR para pullbacks y rupturas.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double mid = EMA(Period)[0];
 			double offset = ATR(Period)[0] * Multiplier;
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.5, double.MaxValue)]
 		[Display(Name = "Multiplicador ATR", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccKeltnerChannels[] cacheRccKeltnerChannels;
-		public RccKeltnerChannels RccKeltnerChannels(int period, double multiplier)
+		public RccKeltnerChannels RccKeltnerChannels(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccKeltnerChannels(Input, period, multiplier);
+			return RccKeltnerChannels(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccKeltnerChannels RccKeltnerChannels(ISeries<double> input, int period, double multiplier)
+		public RccKeltnerChannels RccKeltnerChannels(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccKeltnerChannels != null)
 				for (int idx = 0; idx < cacheRccKeltnerChannels.Length; idx++)
-					if (cacheRccKeltnerChannels[idx] != null && cacheRccKeltnerChannels[idx].Period == period && Math.Abs(cacheRccKeltnerChannels[idx].Multiplier - multiplier) < 1e-9 && cacheRccKeltnerChannels[idx].EqualsInput(input))
+					if (cacheRccKeltnerChannels[idx] != null && cacheRccKeltnerChannels[idx].Period == period && Math.Abs(cacheRccKeltnerChannels[idx].Multiplier - multiplier) < 1e-9 && cacheRccKeltnerChannels[idx].MostrarGuia == mostrarGuia && cacheRccKeltnerChannels[idx].EqualsInput(input))
 						return cacheRccKeltnerChannels[idx];
-			return CacheIndicator<RccKeltnerChannels>(new RccKeltnerChannels() { Period = period, Multiplier = multiplier }, input, ref cacheRccKeltnerChannels);
+			return CacheIndicator<RccKeltnerChannels>(new RccKeltnerChannels() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccKeltnerChannels);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccKeltnerChannels RccKeltnerChannels(int period, double multiplier)
+		public Indicators.RccKeltnerChannels RccKeltnerChannels(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccKeltnerChannels(Input, period, multiplier);
+			return indicator.RccKeltnerChannels(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccKeltnerChannels RccKeltnerChannels(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccKeltnerChannels RccKeltnerChannels(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccKeltnerChannels(input, period, multiplier);
+			return indicator.RccKeltnerChannels(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccKeltnerChannels RccKeltnerChannels(int period, double multiplier)
+		public Indicators.RccKeltnerChannels RccKeltnerChannels(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccKeltnerChannels(Input, period, multiplier);
+			return indicator.RccKeltnerChannels(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccKeltnerChannels RccKeltnerChannels(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccKeltnerChannels RccKeltnerChannels(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccKeltnerChannels(input, period, multiplier);
+			return indicator.RccKeltnerChannels(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

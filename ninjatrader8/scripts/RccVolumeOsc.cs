@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				SlowPeriod = 20;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "VolOsc%");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccVolumeOscGuia", "RCC Oscilador de Volumen\nCampos: Rapida=5 | Lenta=20\nEsperado: Diferencia porcentual entre EMA rápida (5) y lenta (20) del volumen.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < SlowPeriod) return;
 			double s = Math.Max(1.0, EMA(Volume, SlowPeriod)[0]);
 			double v = ((EMA(Volume, FastPeriod)[0] - s) / s) * 100.0;
@@ -58,6 +61,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(5, int.MaxValue)]
 		[Display(Name = "Lenta", Order = 2, GroupName = "Parametros")]
 		public int SlowPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -67,18 +73,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccVolumeOsc[] cacheRccVolumeOsc;
-		public RccVolumeOsc RccVolumeOsc(int fastPeriod, int slowPeriod)
+		public RccVolumeOsc RccVolumeOsc(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return RccVolumeOsc(Input, fastPeriod, slowPeriod);
+			return RccVolumeOsc(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public RccVolumeOsc RccVolumeOsc(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public RccVolumeOsc RccVolumeOsc(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
 			if (cacheRccVolumeOsc != null)
 				for (int idx = 0; idx < cacheRccVolumeOsc.Length; idx++)
-					if (cacheRccVolumeOsc[idx] != null && cacheRccVolumeOsc[idx].FastPeriod == fastPeriod && cacheRccVolumeOsc[idx].SlowPeriod == slowPeriod && cacheRccVolumeOsc[idx].EqualsInput(input))
+					if (cacheRccVolumeOsc[idx] != null && cacheRccVolumeOsc[idx].FastPeriod == fastPeriod && cacheRccVolumeOsc[idx].SlowPeriod == slowPeriod && cacheRccVolumeOsc[idx].MostrarGuia == mostrarGuia && cacheRccVolumeOsc[idx].EqualsInput(input))
 						return cacheRccVolumeOsc[idx];
-			return CacheIndicator<RccVolumeOsc>(new RccVolumeOsc() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod }, input, ref cacheRccVolumeOsc);
+			return CacheIndicator<RccVolumeOsc>(new RccVolumeOsc() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccVolumeOsc);
 		}
 	}
 }
@@ -87,14 +93,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccVolumeOsc RccVolumeOsc(int fastPeriod, int slowPeriod)
+		public Indicators.RccVolumeOsc RccVolumeOsc(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccVolumeOsc(Input, fastPeriod, slowPeriod);
+			return indicator.RccVolumeOsc(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccVolumeOsc RccVolumeOsc(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public Indicators.RccVolumeOsc RccVolumeOsc(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccVolumeOsc(input, fastPeriod, slowPeriod);
+			return indicator.RccVolumeOsc(input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccVolumeOsc RccVolumeOsc(int fastPeriod, int slowPeriod)
+		public Indicators.RccVolumeOsc RccVolumeOsc(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccVolumeOsc(Input, fastPeriod, slowPeriod);
+			return indicator.RccVolumeOsc(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccVolumeOsc RccVolumeOsc(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public Indicators.RccVolumeOsc RccVolumeOsc(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccVolumeOsc(input, fastPeriod, slowPeriod);
+			return indicator.RccVolumeOsc(input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }

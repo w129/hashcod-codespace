@@ -37,7 +37,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
 				Period = 20;
-				AddPlot(Brushes.DarkSlateBlue, "HV%");
+				AddPlot(Brushes.DeepSkyBlue, "HV%");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -47,6 +48,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccHistoricalVolGuia", "RCC Volatilidad Histórica\nCampos: Ventana retornos=20\nEsperado: Desviación estándar anualizada de los retornos logarítmicos en ventana móvil.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar == 0 || Close[1] <= 0 || Close[0] <= 0) { logRet[0] = 0; return; }
 			logRet[0] = Math.Log(Close[0] / Close[1]);
 			if (CurrentBar < Period + 1) return;
@@ -57,6 +60,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(5, int.MaxValue)]
 		[Display(Name = "Ventana retornos", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -66,18 +72,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccHistoricalVol[] cacheRccHistoricalVol;
-		public RccHistoricalVol RccHistoricalVol(int period)
+		public RccHistoricalVol RccHistoricalVol(int period, bool mostrarGuia)
 		{
-			return RccHistoricalVol(Input, period);
+			return RccHistoricalVol(Input, period, mostrarGuia);
 		}
 
-		public RccHistoricalVol RccHistoricalVol(ISeries<double> input, int period)
+		public RccHistoricalVol RccHistoricalVol(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccHistoricalVol != null)
 				for (int idx = 0; idx < cacheRccHistoricalVol.Length; idx++)
-					if (cacheRccHistoricalVol[idx] != null && cacheRccHistoricalVol[idx].Period == period && cacheRccHistoricalVol[idx].EqualsInput(input))
+					if (cacheRccHistoricalVol[idx] != null && cacheRccHistoricalVol[idx].Period == period && cacheRccHistoricalVol[idx].MostrarGuia == mostrarGuia && cacheRccHistoricalVol[idx].EqualsInput(input))
 						return cacheRccHistoricalVol[idx];
-			return CacheIndicator<RccHistoricalVol>(new RccHistoricalVol() { Period = period }, input, ref cacheRccHistoricalVol);
+			return CacheIndicator<RccHistoricalVol>(new RccHistoricalVol() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccHistoricalVol);
 		}
 	}
 }
@@ -86,14 +92,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccHistoricalVol RccHistoricalVol(int period)
+		public Indicators.RccHistoricalVol RccHistoricalVol(int period, bool mostrarGuia)
 		{
-			return indicator.RccHistoricalVol(Input, period);
+			return indicator.RccHistoricalVol(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccHistoricalVol RccHistoricalVol(ISeries<double> input, int period)
+		public Indicators.RccHistoricalVol RccHistoricalVol(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccHistoricalVol(input, period);
+			return indicator.RccHistoricalVol(input, period, mostrarGuia);
 		}
 	}
 }
@@ -102,14 +108,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccHistoricalVol RccHistoricalVol(int period)
+		public Indicators.RccHistoricalVol RccHistoricalVol(int period, bool mostrarGuia)
 		{
-			return indicator.RccHistoricalVol(Input, period);
+			return indicator.RccHistoricalVol(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccHistoricalVol RccHistoricalVol(ISeries<double> input, int period)
+		public Indicators.RccHistoricalVol RccHistoricalVol(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccHistoricalVol(input, period);
+			return indicator.RccHistoricalVol(input, period, mostrarGuia);
 		}
 	}
 }

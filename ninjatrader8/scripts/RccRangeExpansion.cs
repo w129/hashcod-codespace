@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 1.5;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "RangeRatio");
 				AddLine(Brushes.DarkOrange, 1.5, "Expansion");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccRangeExpansionGuia", "RCC Expansión de Rango\nCampos: Media de rango=20 | Multiplicador=1.5\nEsperado: Ratio entre el rango de la barra actual y el rango medio de 20 barras.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double sum = 0.0;
 			for (int i = 1; i <= Period; i++) sum += (High[i] - Low[i]);
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1.0, double.MaxValue)]
 		[Display(Name = "Multiplicador", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccRangeExpansion[] cacheRccRangeExpansion;
-		public RccRangeExpansion RccRangeExpansion(int period, double multiplier)
+		public RccRangeExpansion RccRangeExpansion(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccRangeExpansion(Input, period, multiplier);
+			return RccRangeExpansion(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccRangeExpansion RccRangeExpansion(ISeries<double> input, int period, double multiplier)
+		public RccRangeExpansion RccRangeExpansion(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccRangeExpansion != null)
 				for (int idx = 0; idx < cacheRccRangeExpansion.Length; idx++)
-					if (cacheRccRangeExpansion[idx] != null && cacheRccRangeExpansion[idx].Period == period && Math.Abs(cacheRccRangeExpansion[idx].Multiplier - multiplier) < 1e-9 && cacheRccRangeExpansion[idx].EqualsInput(input))
+					if (cacheRccRangeExpansion[idx] != null && cacheRccRangeExpansion[idx].Period == period && Math.Abs(cacheRccRangeExpansion[idx].Multiplier - multiplier) < 1e-9 && cacheRccRangeExpansion[idx].MostrarGuia == mostrarGuia && cacheRccRangeExpansion[idx].EqualsInput(input))
 						return cacheRccRangeExpansion[idx];
-			return CacheIndicator<RccRangeExpansion>(new RccRangeExpansion() { Period = period, Multiplier = multiplier }, input, ref cacheRccRangeExpansion);
+			return CacheIndicator<RccRangeExpansion>(new RccRangeExpansion() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccRangeExpansion);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccRangeExpansion RccRangeExpansion(int period, double multiplier)
+		public Indicators.RccRangeExpansion RccRangeExpansion(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccRangeExpansion(Input, period, multiplier);
+			return indicator.RccRangeExpansion(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccRangeExpansion RccRangeExpansion(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccRangeExpansion RccRangeExpansion(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccRangeExpansion(input, period, multiplier);
+			return indicator.RccRangeExpansion(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccRangeExpansion RccRangeExpansion(int period, double multiplier)
+		public Indicators.RccRangeExpansion RccRangeExpansion(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccRangeExpansion(Input, period, multiplier);
+			return indicator.RccRangeExpansion(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccRangeExpansion RccRangeExpansion(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccRangeExpansion RccRangeExpansion(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccRangeExpansion(input, period, multiplier);
+			return indicator.RccRangeExpansion(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

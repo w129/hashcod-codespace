@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				VolMult = 2.5;
 				RangeMult = 1.8;
 				AddPlot(new Stroke(Brushes.Crimson, 3), PlotStyle.TriangleDown, "Climax");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccClimaxVolumeGuia", "RCC Volumen de Clímax\nCampos: Periodo=20 | Mult volumen=2.5 | Mult rango ATR=1.8\nEsperado: Marca barras de rango amplio y volumen extremo que suelen señalar agotamiento.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double avgV = Math.Max(1.0, SMA(Volume, Period)[0]);
 			double atr = Math.Max(TickSize, ATR(Period)[0]);
@@ -62,6 +65,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1.0, double.MaxValue)]
 		[Display(Name = "Mult rango ATR", Order = 3, GroupName = "Parametros")]
 		public double RangeMult { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -71,18 +77,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccClimaxVolume[] cacheRccClimaxVolume;
-		public RccClimaxVolume RccClimaxVolume(int period, double volMult, double rangeMult)
+		public RccClimaxVolume RccClimaxVolume(int period, double volMult, double rangeMult, bool mostrarGuia)
 		{
-			return RccClimaxVolume(Input, period, volMult, rangeMult);
+			return RccClimaxVolume(Input, period, volMult, rangeMult, mostrarGuia);
 		}
 
-		public RccClimaxVolume RccClimaxVolume(ISeries<double> input, int period, double volMult, double rangeMult)
+		public RccClimaxVolume RccClimaxVolume(ISeries<double> input, int period, double volMult, double rangeMult, bool mostrarGuia)
 		{
 			if (cacheRccClimaxVolume != null)
 				for (int idx = 0; idx < cacheRccClimaxVolume.Length; idx++)
-					if (cacheRccClimaxVolume[idx] != null && cacheRccClimaxVolume[idx].Period == period && Math.Abs(cacheRccClimaxVolume[idx].VolMult - volMult) < 1e-9 && Math.Abs(cacheRccClimaxVolume[idx].RangeMult - rangeMult) < 1e-9 && cacheRccClimaxVolume[idx].EqualsInput(input))
+					if (cacheRccClimaxVolume[idx] != null && cacheRccClimaxVolume[idx].Period == period && Math.Abs(cacheRccClimaxVolume[idx].VolMult - volMult) < 1e-9 && Math.Abs(cacheRccClimaxVolume[idx].RangeMult - rangeMult) < 1e-9 && cacheRccClimaxVolume[idx].MostrarGuia == mostrarGuia && cacheRccClimaxVolume[idx].EqualsInput(input))
 						return cacheRccClimaxVolume[idx];
-			return CacheIndicator<RccClimaxVolume>(new RccClimaxVolume() { Period = period, VolMult = volMult, RangeMult = rangeMult }, input, ref cacheRccClimaxVolume);
+			return CacheIndicator<RccClimaxVolume>(new RccClimaxVolume() { Period = period, VolMult = volMult, RangeMult = rangeMult, MostrarGuia = mostrarGuia }, input, ref cacheRccClimaxVolume);
 		}
 	}
 }
@@ -91,14 +97,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccClimaxVolume RccClimaxVolume(int period, double volMult, double rangeMult)
+		public Indicators.RccClimaxVolume RccClimaxVolume(int period, double volMult, double rangeMult, bool mostrarGuia)
 		{
-			return indicator.RccClimaxVolume(Input, period, volMult, rangeMult);
+			return indicator.RccClimaxVolume(Input, period, volMult, rangeMult, mostrarGuia);
 		}
 
-		public Indicators.RccClimaxVolume RccClimaxVolume(ISeries<double> input, int period, double volMult, double rangeMult)
+		public Indicators.RccClimaxVolume RccClimaxVolume(ISeries<double> input, int period, double volMult, double rangeMult, bool mostrarGuia)
 		{
-			return indicator.RccClimaxVolume(input, period, volMult, rangeMult);
+			return indicator.RccClimaxVolume(input, period, volMult, rangeMult, mostrarGuia);
 		}
 	}
 }
@@ -107,14 +113,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccClimaxVolume RccClimaxVolume(int period, double volMult, double rangeMult)
+		public Indicators.RccClimaxVolume RccClimaxVolume(int period, double volMult, double rangeMult, bool mostrarGuia)
 		{
-			return indicator.RccClimaxVolume(Input, period, volMult, rangeMult);
+			return indicator.RccClimaxVolume(Input, period, volMult, rangeMult, mostrarGuia);
 		}
 
-		public Indicators.RccClimaxVolume RccClimaxVolume(ISeries<double> input, int period, double volMult, double rangeMult)
+		public Indicators.RccClimaxVolume RccClimaxVolume(ISeries<double> input, int period, double volMult, double rangeMult, bool mostrarGuia)
 		{
-			return indicator.RccClimaxVolume(input, period, volMult, rangeMult);
+			return indicator.RccClimaxVolume(input, period, volMult, rangeMult, mostrarGuia);
 		}
 	}
 }

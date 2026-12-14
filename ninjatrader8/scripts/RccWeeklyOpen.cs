@@ -38,16 +38,22 @@ namespace NinjaTrader.NinjaScript.Indicators
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Line, "WeeklyOpen");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccWeeklyOpenGuia", "RCC Apertura Semanal\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Dibuja una línea horizontal en el precio de apertura del primer día de la semana.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int wk = CultureInfo.InvariantCulture.Calendar.GetWeekOfYear(Time[0], CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
 			if (wk != lastWeek) { lastWeek = wk; weekOpen = Open[0]; }
 			Values[0][0] = weekOpen;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -57,18 +63,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccWeeklyOpen[] cacheRccWeeklyOpen;
-		public RccWeeklyOpen RccWeeklyOpen()
+		public RccWeeklyOpen RccWeeklyOpen(bool mostrarGuia)
 		{
-			return RccWeeklyOpen(Input);
+			return RccWeeklyOpen(Input, mostrarGuia);
 		}
 
-		public RccWeeklyOpen RccWeeklyOpen(ISeries<double> input)
+		public RccWeeklyOpen RccWeeklyOpen(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccWeeklyOpen != null)
 				for (int idx = 0; idx < cacheRccWeeklyOpen.Length; idx++)
-					if (cacheRccWeeklyOpen[idx] != null && cacheRccWeeklyOpen[idx].EqualsInput(input))
+					if (cacheRccWeeklyOpen[idx] != null && cacheRccWeeklyOpen[idx].MostrarGuia == mostrarGuia && cacheRccWeeklyOpen[idx].EqualsInput(input))
 						return cacheRccWeeklyOpen[idx];
-			return CacheIndicator<RccWeeklyOpen>(new RccWeeklyOpen(), input, ref cacheRccWeeklyOpen);
+			return CacheIndicator<RccWeeklyOpen>(new RccWeeklyOpen() { MostrarGuia = mostrarGuia }, input, ref cacheRccWeeklyOpen);
 		}
 	}
 }
@@ -77,14 +83,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccWeeklyOpen RccWeeklyOpen()
+		public Indicators.RccWeeklyOpen RccWeeklyOpen(bool mostrarGuia)
 		{
-			return indicator.RccWeeklyOpen(Input);
+			return indicator.RccWeeklyOpen(Input, mostrarGuia);
 		}
 
-		public Indicators.RccWeeklyOpen RccWeeklyOpen(ISeries<double> input)
+		public Indicators.RccWeeklyOpen RccWeeklyOpen(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccWeeklyOpen(input);
+			return indicator.RccWeeklyOpen(input, mostrarGuia);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccWeeklyOpen RccWeeklyOpen()
+		public Indicators.RccWeeklyOpen RccWeeklyOpen(bool mostrarGuia)
 		{
-			return indicator.RccWeeklyOpen(Input);
+			return indicator.RccWeeklyOpen(Input, mostrarGuia);
 		}
 
-		public Indicators.RccWeeklyOpen RccWeeklyOpen(ISeries<double> input)
+		public Indicators.RccWeeklyOpen RccWeeklyOpen(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccWeeklyOpen(input);
+			return indicator.RccWeeklyOpen(input, mostrarGuia);
 		}
 	}
 }

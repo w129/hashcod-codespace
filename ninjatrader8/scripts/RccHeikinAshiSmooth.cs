@@ -40,6 +40,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Period = 6;
 				AddPlot(Brushes.ForestGreen, "HA Close");
 				AddPlot(Brushes.Crimson, "HA Open");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -50,6 +51,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccHeikinAshiSmoothGuia", "RCC Heikin-Ashi Suavizado\nCampos: Suavizado EMA=6\nEsperado: Cierre y apertura Heikin-Ashi suavizados con EMA para visualizar tendencias sin ruido.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			haClose[0] = (Open[0] + High[0] + Low[0] + Close[0]) * 0.25;
 			haOpen[0] = CurrentBar == 0 ? (Open[0] + Close[0]) * 0.5 : (haOpen[1] + haClose[1]) * 0.5;
 			if (CurrentBar < Period) return;
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Suavizado EMA", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccHeikinAshiSmooth[] cacheRccHeikinAshiSmooth;
-		public RccHeikinAshiSmooth RccHeikinAshiSmooth(int period)
+		public RccHeikinAshiSmooth RccHeikinAshiSmooth(int period, bool mostrarGuia)
 		{
-			return RccHeikinAshiSmooth(Input, period);
+			return RccHeikinAshiSmooth(Input, period, mostrarGuia);
 		}
 
-		public RccHeikinAshiSmooth RccHeikinAshiSmooth(ISeries<double> input, int period)
+		public RccHeikinAshiSmooth RccHeikinAshiSmooth(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccHeikinAshiSmooth != null)
 				for (int idx = 0; idx < cacheRccHeikinAshiSmooth.Length; idx++)
-					if (cacheRccHeikinAshiSmooth[idx] != null && cacheRccHeikinAshiSmooth[idx].Period == period && cacheRccHeikinAshiSmooth[idx].EqualsInput(input))
+					if (cacheRccHeikinAshiSmooth[idx] != null && cacheRccHeikinAshiSmooth[idx].Period == period && cacheRccHeikinAshiSmooth[idx].MostrarGuia == mostrarGuia && cacheRccHeikinAshiSmooth[idx].EqualsInput(input))
 						return cacheRccHeikinAshiSmooth[idx];
-			return CacheIndicator<RccHeikinAshiSmooth>(new RccHeikinAshiSmooth() { Period = period }, input, ref cacheRccHeikinAshiSmooth);
+			return CacheIndicator<RccHeikinAshiSmooth>(new RccHeikinAshiSmooth() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccHeikinAshiSmooth);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccHeikinAshiSmooth RccHeikinAshiSmooth(int period)
+		public Indicators.RccHeikinAshiSmooth RccHeikinAshiSmooth(int period, bool mostrarGuia)
 		{
-			return indicator.RccHeikinAshiSmooth(Input, period);
+			return indicator.RccHeikinAshiSmooth(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccHeikinAshiSmooth RccHeikinAshiSmooth(ISeries<double> input, int period)
+		public Indicators.RccHeikinAshiSmooth RccHeikinAshiSmooth(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccHeikinAshiSmooth(input, period);
+			return indicator.RccHeikinAshiSmooth(input, period, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccHeikinAshiSmooth RccHeikinAshiSmooth(int period)
+		public Indicators.RccHeikinAshiSmooth RccHeikinAshiSmooth(int period, bool mostrarGuia)
 		{
-			return indicator.RccHeikinAshiSmooth(Input, period);
+			return indicator.RccHeikinAshiSmooth(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccHeikinAshiSmooth RccHeikinAshiSmooth(ISeries<double> input, int period)
+		public Indicators.RccHeikinAshiSmooth RccHeikinAshiSmooth(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccHeikinAshiSmooth(input, period);
+			return indicator.RccHeikinAshiSmooth(input, period, mostrarGuia);
 		}
 	}
 }

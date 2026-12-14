@@ -127,68 +127,136 @@ function ninjatrader8HttpGet(string $url): ?string
     return $text !== '' ? $text : null;
 }
 
+function ninjatrader8FormatSize(int $bytes): string
+{
+    if ($bytes >= 1024) {
+        return number_format($bytes / 1024, 1, '.', '') . ' KB';
+    }
+    return $bytes . ' B';
+}
+
+function ninjatrader8ScriptCatalog(): array
+{
+    $entries = array_merge(
+        [[
+            'file' => 'RiskControlCash.cs',
+            'name' => 'Risk Control Cash',
+            'about' => 'Consola de riesgo sobre el gráfico: tamaño por porcentaje o fijo, stop, objetivo OCO, break even, trailing, límite diario, copytrading y diario CSV.',
+            'featured' => true,
+        ]],
+        array_map(static function (array $script): array {
+            $script['featured'] = false;
+            return $script;
+        }, ninjatrader8ExtraScripts())
+    );
+
+    $catalog = [];
+    foreach ($entries as $entry) {
+        $path = __DIR__ . '/ninjatrader8/' . $entry['file'];
+        $raw = is_file($path) ? (string)file_get_contents($path) : '';
+        $lines = $raw === '' ? 0 : (substr_count($raw, "\n") + (str_ends_with($raw, "\n") ? 0 : 1));
+        $bytes = is_file($path) ? (int)filesize($path) : 0;
+        $item = [
+            'file' => $entry['file'],
+            'name' => $entry['name'],
+            'about' => $entry['about'],
+            'featured' => (bool)$entry['featured'],
+            'lines' => $lines,
+            'sizeLabel' => ninjatrader8FormatSize($bytes),
+        ];
+        if (!$entry['featured'] && $raw !== '') {
+            $item['code'] = $raw;
+        }
+        $catalog[] = $item;
+    }
+    return $catalog;
+}
+
 function ninjatrader8PageHtml(): string
 {
     $source = is_file(ninjatrader8SourcePath()) ? (string)file_get_contents(ninjatrader8SourcePath()) : '';
     $bars = ninjatrader8Bars($source);
-    $mark = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="#1c1915" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 12.5l3 3 7-7"/></svg>';
+    $scripts = ninjatrader8ScriptCatalog();
+    $scriptsJson = htmlspecialchars(
+        (string)json_encode($scripts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        ENT_QUOTES,
+        'UTF-8'
+    );
+    $cspNonce = htmlspecialchars(
+        function_exists('securityCspNonce') ? (string)securityCspNonce() : '',
+        ENT_QUOTES,
+        'UTF-8'
+    );
+    $mark = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 12.5l3 3 6.5-6.5"/></svg>';
     $html = '<!doctype html><html lang="es"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        . '<meta name="theme-color" content="#efeae0">'
+        . '<meta name="theme-color" content="#ffffff">'
         . '<meta name="robots" content="noindex, nofollow">'
+        . '<link rel="icon" type="image/svg+xml" href="/favicon-tab.svg">'
         . '<title>Risk Control Cash · NinjaTrader 8</title>'
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=2">'
-        . '</head><body><main class="sheet">';
-    $html .= '<header class="mast"><div class="mark">' . $mark . '</div><div>'
-        . '<p class="kicker">NinjaTrader 8</p><h1>Risk Control Cash</h1>'
-        . '<p class="lead">Entras tú. El indicador calcula los contratos, coloca el stop y el objetivo, y vigila el límite del día. El código de abajo es el archivo que se compila dentro de NinjaTrader.</p>'
-        . '<div class="actions"><button class="primary" type="button" id="copy-file" data-copy-file="/ninjatrader8/RiskControlCash.cs">Copiar para NinjaTrader</button>'
-        . '<a class="button" href="/ninjatrader8/RiskControlCash.cs" download="RiskControlCash.cs">Descargar RiskControlCash.cs</a></div>'
-        . '</div></header>';
-    $html .= '<ol class="steps"><li><span>01</span> Copia el archivo en Documentos\\NinjaTrader 8\\bin\\Custom\\Indicators\\</li>'
-        . '<li><span>02</span> En el NinjaScript Editor pulsa Compile (F5).</li>'
-        . '<li><span>03</span> En el gráfico: Indicators → Risk Control Cash. Empieza en simulación.</li></ol>';
-    $html .= '<section class="calc" aria-label="Proyección"><form id="calc">'
-        . '<div><div class="mode"><button type="button" data-mode="risk" aria-pressed="true">Riesgo por porcentaje</button><button type="button" data-mode="fixed" aria-pressed="false">Cantidad fija</button></div>'
-        . '<div class="fields">'
-        . '<label>Saldo<input name="balance" inputmode="decimal" value="50000"></label>'
-        . '<label>Riesgo %<input name="risk" inputmode="decimal" value="0.50"></label>'
-        . '<label>Cantidad<input name="qty" inputmode="numeric" value="1"></label>'
-        . '<label>Stop (puntos)<input name="stop" inputmode="numeric" value="20"></label>'
-        . '<label>Valor del punto<input name="point" inputmode="decimal" value="2"></label>'
-        . '<label>Objetivo R:R<input name="rr" inputmode="decimal" value="2"></label>'
-        . '<label>Máximo por orden<input name="maxOrder" inputmode="numeric" value="5"></label>'
-        . '<label>Pérdida máxima<input name="maxLoss" inputmode="decimal" value="500"></label>'
-        . '<label>Precio de ejemplo<input name="price" inputmode="decimal" value="21000"></label>'
-        . '<label>Máximo en posición<input name="maxPos" inputmode="numeric" value="10"></label>'
-        . '</div><div class="quote-row"><label>Símbolo<input name="symbol" value="ES=F" autocomplete="off" spellcheck="false"></label>'
-        . '<button type="button" id="quote">Ver precio</button></div><p id="quote-status" aria-live="polite">ES=F usa Yahoo. BTC/USDT usa el ticker público de Binance.</p></div>'
-        . '<div class="result"><p class="figure" id="projection">—</p><p id="notes"></p>'
-        . '<div class="prices" id="prices"><div>Entrada<b data-entry>—</b></div><div>Stop<b data-stop>—</b></div><div>Objetivo<b data-target>—</b></div></div>'
-        . '<p>Ejemplo del manual: saldo $50,000, riesgo 0,50 %, stop de 20 puntos y el punto vale $2. El tope por orden deja la cantidad en 5.</p></div></form></section>';
-    $html .= '<section class="bars" aria-label="Código del indicador">';
+        . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">'
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=4">'
+        . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '"><div class="nt8-shell">';
+    $html .= '<header class="nt8-card nt8-hero"><div class="nt8-hero-top"><div class="nt8-hero-brand"><div class="nt8-mark">' . $mark . '</div><div>'
+        . '<p class="nt8-kicker">NinjaTrader 8 · Risk Management</p><h1 class="nt8-h1">Risk Control Cash</h1></div></div>'
+        . '<div class="nt8-hero-actions"><button class="nt8-btn nt8-btn--primary nt8-btn--md" type="button" id="copy-file" data-copy-file="/ninjatrader8/RiskControlCash.cs">Copiar para NinjaTrader</button>'
+        . '<a class="nt8-btn nt8-btn--outline nt8-btn--md" href="/ninjatrader8/RiskControlCash.cs" download="RiskControlCash.cs">Descargar RiskControlCash.cs</a></div></div>'
+        . '<p class="nt8-lead">Entras tú. El indicador calcula los contratos, coloca el stop y el objetivo, y vigila el límite del día. Cada archivo de abajo está listo para compilar dentro de NinjaTrader 8.</p>'
+        . '<ol class="nt8-steps"><li class="nt8-step"><span class="nt8-step-num">01 · INSTALAR</span><p>Copia el archivo en <code>Documentos\NinjaTrader 8\bin\Custom\Indicators\</code></p></li>'
+        . '<li class="nt8-step"><span class="nt8-step-num">02 · COMPILAR</span><p>En el NinjaScript Editor pulsa <strong>Compile (F5)</strong>.</p></li>'
+        . '<li class="nt8-step"><span class="nt8-step-num">03 · SIMULACIÓN</span><p>En el gráfico: <strong>Indicators → Risk Control Cash</strong>. Empieza en simulación.</p></li></ol></header>';
+    $html .= '<section class="nt8-section" aria-label="Scripts para el gráfico"><div class="nt8-section-head"><div><p class="nt8-eyebrow">Scripts NinjaScript · RepoCard</p><h2 class="nt8-h2">Indicadores listos para el gráfico</h2>'
+        . '<p class="nt8-section-sub">Se guardan en la misma carpeta Indicators y se compilan con el mismo F5. Los indicadores auxiliares solo dibujan y no envían órdenes.</p></div></div><div class="nt8-repo-grid scripts">';
+    foreach ($scripts as $script) {
+        $href = '/ninjatrader8/' . rawurlencode($script['file']);
+        $variant = $script['featured'] ? 'default' : 'outline';
+        $badge = $script['featured'] ? 'Panel principal' : 'Solo gráfico';
+        $badgeClass = $script['featured'] ? 'nt8-repo-badge nt8-repo-badge--solid' : 'nt8-repo-badge';
+        $html .= '<article class="nt8-repo-card nt8-repo-card--' . $variant . '">'
+            . '<div class="nt8-repo-top"><div class="nt8-repo-path"><span class="nt8-repo-owner">ninjatrader8</span><span class="nt8-repo-slash">/</span><span class="nt8-repo-name">'
+            . htmlspecialchars($script['file'], ENT_QUOTES, 'UTF-8') . '</span></div><span class="' . $badgeClass . '">' . $badge . '</span></div>'
+            . '<div class="nt8-repo-body"><h3 class="nt8-repo-title">' . htmlspecialchars($script['name'], ENT_QUOTES, 'UTF-8') . '</h3><p class="nt8-repo-desc">'
+            . htmlspecialchars($script['about'], ENT_QUOTES, 'UTF-8') . '</p></div>'
+            . '<div class="nt8-repo-footer"><div class="nt8-repo-stats"><span class="nt8-repo-stat"><span class="nt8-lang-dot"></span>C#</span><span class="nt8-repo-stat">'
+            . htmlspecialchars((string)$script['lines'] . ' líneas', ENT_QUOTES, 'UTF-8') . '</span><span class="nt8-repo-stat">'
+            . htmlspecialchars($script['sizeLabel'], ENT_QUOTES, 'UTF-8') . '</span></div>'
+            . '<div class="nt8-repo-actions"><button class="nt8-btn nt8-btn--outline nt8-btn--sm" type="button" data-copy-file="'
+            . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">Copiar</button><a class="nt8-btn nt8-btn--outline nt8-btn--sm" href="'
+            . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '" download="' . htmlspecialchars($script['file'], ENT_QUOTES, 'UTF-8')
+            . '">Descargar</a></div></div></article>';
+    }
+    $html .= '</div></section>';
+    $html .= '<section class="nt8-card nt8-calc-section" aria-label="Proyección"><form id="calc" class="nt8-calc-grid">'
+        . '<div class="nt8-calc-inputs"><div class="nt8-mode-bar mode"><button class="nt8-segmented-btn is-active" type="button" data-mode="risk" aria-pressed="true">Riesgo por porcentaje</button><button class="nt8-segmented-btn" type="button" data-mode="fixed" aria-pressed="false">Cantidad fija</button></div>'
+        . '<div class="nt8-fields fields">'
+        . '<label class="nt8-field"><span>Saldo</span><input name="balance" inputmode="decimal" value="50000"></label>'
+        . '<label class="nt8-field"><span>Riesgo %</span><input name="risk" inputmode="decimal" value="0.50"></label>'
+        . '<label class="nt8-field"><span>Cantidad</span><input name="qty" inputmode="numeric" value="1"></label>'
+        . '<label class="nt8-field"><span>Stop (puntos)</span><input name="stop" inputmode="numeric" value="20"></label>'
+        . '<label class="nt8-field"><span>Valor del punto</span><input name="point" inputmode="decimal" value="2"></label>'
+        . '<label class="nt8-field"><span>Objetivo R:R</span><input name="rr" inputmode="decimal" value="2"></label>'
+        . '<label class="nt8-field"><span>Máximo por orden</span><input name="maxOrder" inputmode="numeric" value="5"></label>'
+        . '<label class="nt8-field"><span>Pérdida máxima</span><input name="maxLoss" inputmode="decimal" value="500"></label>'
+        . '<label class="nt8-field"><span>Precio de ejemplo</span><input name="price" inputmode="decimal" value="21000"></label>'
+        . '<label class="nt8-field"><span>Máximo en posición</span><input name="maxPos" inputmode="numeric" value="10"></label>'
+        . '</div><div class="nt8-quote-row quote-row"><label class="nt8-field"><span>Símbolo</span><input name="symbol" value="ES=F" autocomplete="off" spellcheck="false"></label>'
+        . '<button class="nt8-btn nt8-btn--primary nt8-btn--md" type="button" id="quote">Ver precio</button></div><p id="quote-status" aria-live="polite">ES=F usa Yahoo Finance. BTC/USDT usa el ticker público de Binance.</p></div>'
+        . '<div class="nt8-result-panel result"><p class="nt8-figure" id="projection">—</p><p id="notes" class="nt8-notes"></p>'
+        . '<div class="nt8-prices prices" id="prices"><div class="nt8-price-cell"><span>Entrada</span><b data-entry>—</b></div><div class="nt8-price-cell nt8-price-cell--stop"><span>Stop</span><b data-stop>—</b></div><div class="nt8-price-cell nt8-price-cell--target"><span>Objetivo</span><b data-target>—</b></div></div>'
+        . '<p class="nt8-manual-hint">Ejemplo del manual: saldo $50,000, riesgo 0,50 %, stop de 20 puntos y el punto vale $2. El tope por orden deja la cantidad en 5.</p></div></form></section>';
+    $html .= '<section class="nt8-card nt8-bars-section" aria-label="Código del indicador"><div class="nt8-accordion">';
     foreach ($bars as $bar) {
         $html .= '<details class="bar"><summary><span class="index">' . htmlspecialchars($bar['n'], ENT_QUOTES, 'UTF-8') . '</span><span><strong>'
             . htmlspecialchars($bar['title'], ENT_QUOTES, 'UTF-8') . '</strong><span class="about">'
             . htmlspecialchars($bar['about'], ENT_QUOTES, 'UTF-8') . '</span></span></summary><pre>'
             . htmlspecialchars($bar['code'], ENT_QUOTES, 'UTF-8') . '</pre><div class="bar-tools"><button type="button" data-copy-block>Copiar bloque</button></div></details>';
     }
-    $html .= '</section><section class="more" aria-label="Más scripts"><h2>Más scripts para el gráfico</h2>'
-        . '<p>Se guardan en la misma carpeta Indicators y se compilan con el mismo F5. Aparecen en Indicators con el nombre de la tarjeta. No envían órdenes.</p><div class="scripts">';
-    foreach (ninjatrader8ExtraScripts() as $script) {
-        $href = '/ninjatrader8/' . rawurlencode($script['file']);
-        $html .= '<article class="script"><h3>' . htmlspecialchars($script['name'], ENT_QUOTES, 'UTF-8') . '</h3><p>'
-            . htmlspecialchars($script['about'], ENT_QUOTES, 'UTF-8') . '</p><div class="actions"><button type="button" data-copy-file="'
-            . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">Copiar</button><a class="button" href="'
-            . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '" download="' . htmlspecialchars($script['file'], ENT_QUOTES, 'UTF-8')
-            . '">Descargar</a></div></article>';
-    }
-    $html .= '</div></section><section class="notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. Risk Control Cash no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
-    $html .= '</main><footer>Precio: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt">CCXT</a> (MIT), solo lectura de tickers públicos. La interfaz toma el ritmo de las barras y el copiado de Animate UI, y el papel punteado de una libreta.</footer>'
-        . '<script src="/ninjatrader8/size.js"></script><script src="/ninjatrader8/panel.js?v=2"></script></body></html>';
+    $html .= '</div></section>';
+    $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. Risk Control Cash no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
+    $html .= '<footer class="nt8-footer"><p>Precio de referencia: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt">CCXT</a> (MIT), solo lectura de tickers públicos. Componentes interactivos construidos con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
+        . '</div></main><script src="/ninjatrader8/size.js?v=4"></script><script src="/ninjatrader8/panel.bundle.js?v=4"></script></body></html>';
     return $html;
 }
 

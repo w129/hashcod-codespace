@@ -1,0 +1,189 @@
+import React, { useCallback, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import {
+  ArrowDownToLine,
+  BookMarked,
+  Code2,
+  FileCode2,
+  Layers,
+  Loader2,
+  X,
+} from 'lucide-react';
+import { CopyButton } from './AnimateUi.jsx';
+
+const EASE_OUT = [0.23, 1, 0.32, 1];
+
+/**
+ * RepoCard — shadcn-style repository card component adapted for NinjaTrader 8 scripts.
+ * Supports `variant="default"` (elevated flagship card) and `variant="outline"` (crisp bordered card).
+ */
+export function RepoCard({
+  owner = 'ninjatrader8',
+  repo,
+  title,
+  description,
+  href,
+  downloadName,
+  variant = 'outline',
+  badge = 'Solo gráfico',
+  language = 'C#',
+  lines,
+  sizeLabel,
+  metaTag,
+  featured = false,
+  initialCode = '',
+  onJumpToBars,
+}) {
+  const reduced = useReducedMotion();
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewCode, setPreviewCode] = useState(initialCode);
+  const [previewState, setPreviewState] = useState(initialCode ? 'ready' : 'idle');
+
+  const togglePreview = useCallback(async () => {
+    if (featured && typeof onJumpToBars === 'function') {
+      onJumpToBars();
+      return;
+    }
+    if (previewOpen) {
+      setPreviewOpen(false);
+      return;
+    }
+    setPreviewOpen(true);
+    if (previewCode || previewState === 'loading') return;
+    setPreviewState('loading');
+    try {
+      const response = await fetch(href, { headers: { Accept: 'text/plain' } });
+      if (!response.ok) throw new Error('status-' + response.status);
+      const text = await response.text();
+      setPreviewCode(text);
+      setPreviewState('ready');
+    } catch (_) {
+      setPreviewState('error');
+    }
+  }, [featured, href, onJumpToBars, previewCode, previewOpen, previewState]);
+
+  return (
+    <motion.article
+      layout={reduced ? false : 'position'}
+      className={`nt8-repo-card nt8-repo-card--${variant}`}
+      initial={reduced ? false : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_OUT }}
+    >
+      <div className="nt8-repo-top">
+        <div className="nt8-repo-identity">
+          <span className="nt8-repo-icon" aria-hidden="true">
+            {featured ? (
+              <BookMarked size={15} strokeWidth={1.9} />
+            ) : (
+              <FileCode2 size={15} strokeWidth={1.85} />
+            )}
+          </span>
+          <div className="nt8-repo-path" title={`${owner}/${repo}`}>
+            <span className="nt8-repo-owner">{owner}</span>
+            <span className="nt8-repo-slash" aria-hidden="true">/</span>
+            <span className="nt8-repo-name">{repo}</span>
+          </div>
+        </div>
+        <span className={`nt8-repo-badge ${featured ? 'nt8-repo-badge--solid' : ''}`}>
+          {badge}
+        </span>
+      </div>
+
+      <div className="nt8-repo-body">
+        <h3 className="nt8-repo-title">{title}</h3>
+        <p className="nt8-repo-desc">{description}</p>
+      </div>
+
+      <div className="nt8-repo-footer">
+        <div className="nt8-repo-stats">
+          <span className="nt8-repo-stat">
+            <span className="nt8-lang-dot" aria-hidden="true" />
+            {language}
+          </span>
+          {lines ? (
+            <span className="nt8-repo-stat">{lines.toLocaleString('es-ES')} líneas</span>
+          ) : null}
+          {sizeLabel ? <span className="nt8-repo-stat">{sizeLabel}</span> : null}
+          {metaTag ? (
+            <span className="nt8-repo-stat nt8-repo-stat--pill">
+              <Layers size={11} strokeWidth={2} aria-hidden="true" />
+              {metaTag}
+            </span>
+          ) : null}
+        </div>
+
+        <div className="nt8-repo-actions">
+          <CopyButton
+            text={initialCode || undefined}
+            fetchUrl={href}
+            label="Copiar"
+            copiedLabel="Copiado"
+            variant={featured ? 'primary' : 'outline'}
+            size="sm"
+            ariaLabel={`Copiar código de ${title}`}
+          />
+          <motion.a
+            href={href}
+            download={downloadName}
+            whileTap={reduced ? undefined : { scale: 0.97 }}
+            className="nt8-btn nt8-btn--outline nt8-btn--sm"
+            aria-label={`Descargar ${downloadName}`}
+          >
+            <ArrowDownToLine size={14} strokeWidth={1.85} aria-hidden="true" />
+            <span>Descargar</span>
+          </motion.a>
+          <motion.button
+            type="button"
+            onClick={togglePreview}
+            whileTap={reduced ? undefined : { scale: 0.97 }}
+            className={`nt8-btn nt8-btn--ghost nt8-btn--sm ${previewOpen ? 'is-active' : ''}`}
+            aria-expanded={featured ? undefined : previewOpen}
+            aria-label={featured ? 'Ver las 9 barras de código' : `Ver código de ${title}`}
+          >
+            {previewOpen ? (
+              <X size={14} strokeWidth={1.9} aria-hidden="true" />
+            ) : (
+              <Code2 size={14} strokeWidth={1.85} aria-hidden="true" />
+            )}
+            <span>{featured ? '9 barras' : previewOpen ? 'Cerrar' : 'Código'}</span>
+          </motion.button>
+        </div>
+      </div>
+
+      {!featured && (
+        <AnimatePresence initial={false}>
+          {previewOpen && (
+            <motion.div
+              key="preview"
+              className="nt8-repo-preview-wrap"
+              initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0, filter: 'blur(2px)' }}
+              animate={reduced ? { opacity: 1 } : { height: 'auto', opacity: 1, filter: 'blur(0px)' }}
+              exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0, filter: 'blur(2px)' }}
+              transition={reduced ? { duration: 0.12 } : { duration: 0.25, ease: EASE_OUT }}
+            >
+              <div className="nt8-repo-preview">
+                {previewState === 'loading' && (
+                  <p className="nt8-repo-preview-status">
+                    <Loader2 size={14} className="nt8-spin" aria-hidden="true" />
+                    Cargando {repo}…
+                  </p>
+                )}
+                {previewState === 'error' && (
+                  <p className="nt8-repo-preview-status nt8-repo-preview-status--error">
+                    No se pudo cargar la vista previa. Usa Descargar o Copiar.
+                  </p>
+                )}
+                {previewState === 'ready' && (
+                  <pre className="nt8-code-pre nt8-code-pre--compact">
+                    <code>{previewCode}</code>
+                  </pre>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
+    </motion.article>
+  );
+}

@@ -83,4 +83,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccProfitLockZone RccProfitLockZone(double paramA, double paramB, double paramC)
+		{
+			return indicator.RccProfitLockZone(Input, paramA, paramB, paramC);
+		}
+
+		public Indicators.RccProfitLockZone RccProfitLockZone(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			return indicator.RccProfitLockZone(input, paramA, paramB, paramC);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccProfitLockZone RccProfitLockZone(double paramA, double paramB, double paramC)
+		{
+			return indicator.RccProfitLockZone(Input, paramA, paramB, paramC);
+		}
+
+		public Indicators.RccProfitLockZone RccProfitLockZone(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			return indicator.RccProfitLockZone(input, paramA, paramB, paramC);
+		}
+	}
+}
 #endregion

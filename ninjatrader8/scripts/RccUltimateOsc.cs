@@ -85,4 +85,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccUltimateOsc RccUltimateOsc(int fast, int intermediate, int slow)
+		{
+			return indicator.RccUltimateOsc(Input, fast, intermediate, slow);
+		}
+
+		public Indicators.RccUltimateOsc RccUltimateOsc(ISeries<double> input, int fast, int intermediate, int slow)
+		{
+			return indicator.RccUltimateOsc(input, fast, intermediate, slow);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccUltimateOsc RccUltimateOsc(int fast, int intermediate, int slow)
+		{
+			return indicator.RccUltimateOsc(Input, fast, intermediate, slow);
+		}
+
+		public Indicators.RccUltimateOsc RccUltimateOsc(ISeries<double> input, int fast, int intermediate, int slow)
+		{
+			return indicator.RccUltimateOsc(input, fast, intermediate, slow);
+		}
+	}
+}
 #endregion

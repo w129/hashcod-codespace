@@ -84,4 +84,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccMeanReversionBand RccMeanReversionBand(int period, double multiplier)
+		{
+			return indicator.RccMeanReversionBand(Input, period, multiplier);
+		}
+
+		public Indicators.RccMeanReversionBand RccMeanReversionBand(ISeries<double> input, int period, double multiplier)
+		{
+			return indicator.RccMeanReversionBand(input, period, multiplier);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccMeanReversionBand RccMeanReversionBand(int period, double multiplier)
+		{
+			return indicator.RccMeanReversionBand(Input, period, multiplier);
+		}
+
+		public Indicators.RccMeanReversionBand RccMeanReversionBand(ISeries<double> input, int period, double multiplier)
+		{
+			return indicator.RccMeanReversionBand(input, period, multiplier);
+		}
+	}
+}
 #endregion

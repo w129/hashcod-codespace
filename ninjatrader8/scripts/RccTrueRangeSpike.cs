@@ -82,4 +82,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(int period, double multiplier)
+		{
+			return indicator.RccTrueRangeSpike(Input, period, multiplier);
+		}
+
+		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(ISeries<double> input, int period, double multiplier)
+		{
+			return indicator.RccTrueRangeSpike(input, period, multiplier);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(int period, double multiplier)
+		{
+			return indicator.RccTrueRangeSpike(Input, period, multiplier);
+		}
+
+		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(ISeries<double> input, int period, double multiplier)
+		{
+			return indicator.RccTrueRangeSpike(input, period, multiplier);
+		}
+	}
+}
 #endregion

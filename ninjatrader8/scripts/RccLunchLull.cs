@@ -22,6 +22,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 {
 	public class RccLunchLull : Indicator
 	{
+		private SolidColorBrush zoneBrush;
+
 		protected override void OnStateChange()
 		{
 			if (State == State.SetDefaults)
@@ -37,13 +39,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 				StartHHMM = 1200;
 				EndHHMM = 1330;
 			}
+			else if (State == State.DataLoaded)
+			{
+				zoneBrush = new SolidColorBrush(Color.FromArgb(28, 220, 38, 38));
+				zoneBrush.Freeze();
+			}
 		}
 
 		protected override void OnBarUpdate()
 		{
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			if (hhmm >= StartHHMM && hhmm <= EndHHMM)
-				BackBrush = new SolidColorBrush(Color.FromArgb(28, 220, 38, 38));
+				BackBrush = zoneBrush;
 		}
 
 		[NinjaScriptProperty]
@@ -75,6 +82,38 @@ namespace NinjaTrader.NinjaScript.Indicators
 					if (cacheRccLunchLull[idx] != null && cacheRccLunchLull[idx].StartHHMM == startHHMM && cacheRccLunchLull[idx].EndHHMM == endHHMM && cacheRccLunchLull[idx].EqualsInput(input))
 						return cacheRccLunchLull[idx];
 			return CacheIndicator<RccLunchLull>(new RccLunchLull() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccLunchLull);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccLunchLull RccLunchLull(int startHHMM, int endHHMM)
+		{
+			return indicator.RccLunchLull(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccLunchLull RccLunchLull(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccLunchLull(input, startHHMM, endHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccLunchLull RccLunchLull(int startHHMM, int endHHMM)
+		{
+			return indicator.RccLunchLull(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccLunchLull RccLunchLull(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccLunchLull(input, startHHMM, endHHMM);
 		}
 	}
 }

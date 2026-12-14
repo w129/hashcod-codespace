@@ -90,4 +90,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccMadBands RccMadBands(int period, double multiplier)
+		{
+			return indicator.RccMadBands(Input, period, multiplier);
+		}
+
+		public Indicators.RccMadBands RccMadBands(ISeries<double> input, int period, double multiplier)
+		{
+			return indicator.RccMadBands(input, period, multiplier);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccMadBands RccMadBands(int period, double multiplier)
+		{
+			return indicator.RccMadBands(Input, period, multiplier);
+		}
+
+		public Indicators.RccMadBands RccMadBands(ISeries<double> input, int period, double multiplier)
+		{
+			return indicator.RccMadBands(input, period, multiplier);
+		}
+	}
+}
 #endregion

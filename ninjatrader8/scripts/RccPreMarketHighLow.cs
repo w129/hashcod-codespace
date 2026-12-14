@@ -88,4 +88,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(int startHHMM, int endHHMM)
+		{
+			return indicator.RccPreMarketHighLow(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccPreMarketHighLow(input, startHHMM, endHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(int startHHMM, int endHHMM)
+		{
+			return indicator.RccPreMarketHighLow(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccPreMarketHighLow RccPreMarketHighLow(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccPreMarketHighLow(input, startHHMM, endHHMM);
+		}
+	}
+}
 #endregion

@@ -22,6 +22,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 {
 	public class RccKillzones : Indicator
 	{
+		private SolidColorBrush nyBrush;
+		private SolidColorBrush londonBrush;
+
 		protected override void OnStateChange()
 		{
 			if (State == State.SetDefaults)
@@ -37,6 +40,13 @@ namespace NinjaTrader.NinjaScript.Indicators
 				StartHHMM = 800;
 				EndHHMM = 1100;
 			}
+			else if (State == State.DataLoaded)
+			{
+				nyBrush = new SolidColorBrush(Color.FromArgb(24, 22, 163, 74));
+				nyBrush.Freeze();
+				londonBrush = new SolidColorBrush(Color.FromArgb(24, 37, 99, 235));
+				londonBrush.Freeze();
+			}
 		}
 
 		protected override void OnBarUpdate()
@@ -44,8 +54,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			bool london = hhmm >= 200 && hhmm <= 500;
 			bool ny = hhmm >= StartHHMM && hhmm <= EndHHMM;
-			if (ny) BackBrush = new SolidColorBrush(Color.FromArgb(24, 22, 163, 74));
-			else if (london) BackBrush = new SolidColorBrush(Color.FromArgb(24, 37, 99, 235));
+			if (ny) BackBrush = nyBrush;
+			else if (london) BackBrush = londonBrush;
 		}
 
 		[NinjaScriptProperty]
@@ -77,6 +87,38 @@ namespace NinjaTrader.NinjaScript.Indicators
 					if (cacheRccKillzones[idx] != null && cacheRccKillzones[idx].StartHHMM == startHHMM && cacheRccKillzones[idx].EndHHMM == endHHMM && cacheRccKillzones[idx].EqualsInput(input))
 						return cacheRccKillzones[idx];
 			return CacheIndicator<RccKillzones>(new RccKillzones() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccKillzones);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccKillzones RccKillzones(int startHHMM, int endHHMM)
+		{
+			return indicator.RccKillzones(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccKillzones RccKillzones(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccKillzones(input, startHHMM, endHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccKillzones RccKillzones(int startHHMM, int endHHMM)
+		{
+			return indicator.RccKillzones(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccKillzones RccKillzones(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccKillzones(input, startHHMM, endHHMM);
 		}
 	}
 }

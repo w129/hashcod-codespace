@@ -66,9 +66,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (cacheRccOutsideBar != null)
 				for (int idx = 0; idx < cacheRccOutsideBar.Length; idx++)
-					if (cacheRccOutsideBar[idx] != null && true && cacheRccOutsideBar[idx].EqualsInput(input))
+					if (cacheRccOutsideBar[idx] != null && cacheRccOutsideBar[idx].EqualsInput(input))
 						return cacheRccOutsideBar[idx];
-			return CacheIndicator<RccOutsideBar>(new RccOutsideBar() {  }, input, ref cacheRccOutsideBar);
+			return CacheIndicator<RccOutsideBar>(new RccOutsideBar(), input, ref cacheRccOutsideBar);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccOutsideBar RccOutsideBar()
+		{
+			return indicator.RccOutsideBar(Input);
+		}
+
+		public Indicators.RccOutsideBar RccOutsideBar(ISeries<double> input)
+		{
+			return indicator.RccOutsideBar(input);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccOutsideBar RccOutsideBar()
+		{
+			return indicator.RccOutsideBar(Input);
+		}
+
+		public Indicators.RccOutsideBar RccOutsideBar(ISeries<double> input)
+		{
+			return indicator.RccOutsideBar(input);
 		}
 	}
 }

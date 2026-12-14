@@ -92,4 +92,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccAlmaTrend RccAlmaTrend(int period, double offset, double sigma)
+		{
+			return indicator.RccAlmaTrend(Input, period, offset, sigma);
+		}
+
+		public Indicators.RccAlmaTrend RccAlmaTrend(ISeries<double> input, int period, double offset, double sigma)
+		{
+			return indicator.RccAlmaTrend(input, period, offset, sigma);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccAlmaTrend RccAlmaTrend(int period, double offset, double sigma)
+		{
+			return indicator.RccAlmaTrend(Input, period, offset, sigma);
+		}
+
+		public Indicators.RccAlmaTrend RccAlmaTrend(ISeries<double> input, int period, double offset, double sigma)
+		{
+			return indicator.RccAlmaTrend(input, period, offset, sigma);
+		}
+	}
+}
 #endregion

@@ -74,9 +74,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (cacheRccWeeklyLevels != null)
 				for (int idx = 0; idx < cacheRccWeeklyLevels.Length; idx++)
-					if (cacheRccWeeklyLevels[idx] != null && true && cacheRccWeeklyLevels[idx].EqualsInput(input))
+					if (cacheRccWeeklyLevels[idx] != null && cacheRccWeeklyLevels[idx].EqualsInput(input))
 						return cacheRccWeeklyLevels[idx];
-			return CacheIndicator<RccWeeklyLevels>(new RccWeeklyLevels() {  }, input, ref cacheRccWeeklyLevels);
+			return CacheIndicator<RccWeeklyLevels>(new RccWeeklyLevels(), input, ref cacheRccWeeklyLevels);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccWeeklyLevels RccWeeklyLevels()
+		{
+			return indicator.RccWeeklyLevels(Input);
+		}
+
+		public Indicators.RccWeeklyLevels RccWeeklyLevels(ISeries<double> input)
+		{
+			return indicator.RccWeeklyLevels(input);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccWeeklyLevels RccWeeklyLevels()
+		{
+			return indicator.RccWeeklyLevels(Input);
+		}
+
+		public Indicators.RccWeeklyLevels RccWeeklyLevels(ISeries<double> input)
+		{
+			return indicator.RccWeeklyLevels(input);
 		}
 	}
 }

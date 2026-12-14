@@ -77,4 +77,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccRthCloseLine RccRthCloseLine(int anchorHHMM)
+		{
+			return indicator.RccRthCloseLine(Input, anchorHHMM);
+		}
+
+		public Indicators.RccRthCloseLine RccRthCloseLine(ISeries<double> input, int anchorHHMM)
+		{
+			return indicator.RccRthCloseLine(input, anchorHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccRthCloseLine RccRthCloseLine(int anchorHHMM)
+		{
+			return indicator.RccRthCloseLine(Input, anchorHHMM);
+		}
+
+		public Indicators.RccRthCloseLine RccRthCloseLine(ISeries<double> input, int anchorHHMM)
+		{
+			return indicator.RccRthCloseLine(input, anchorHHMM);
+		}
+	}
+}
 #endregion

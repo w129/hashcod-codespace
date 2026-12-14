@@ -92,9 +92,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (cacheRccFibonacciPivots != null)
 				for (int idx = 0; idx < cacheRccFibonacciPivots.Length; idx++)
-					if (cacheRccFibonacciPivots[idx] != null && true && cacheRccFibonacciPivots[idx].EqualsInput(input))
+					if (cacheRccFibonacciPivots[idx] != null && cacheRccFibonacciPivots[idx].EqualsInput(input))
 						return cacheRccFibonacciPivots[idx];
-			return CacheIndicator<RccFibonacciPivots>(new RccFibonacciPivots() {  }, input, ref cacheRccFibonacciPivots);
+			return CacheIndicator<RccFibonacciPivots>(new RccFibonacciPivots(), input, ref cacheRccFibonacciPivots);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccFibonacciPivots RccFibonacciPivots()
+		{
+			return indicator.RccFibonacciPivots(Input);
+		}
+
+		public Indicators.RccFibonacciPivots RccFibonacciPivots(ISeries<double> input)
+		{
+			return indicator.RccFibonacciPivots(input);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccFibonacciPivots RccFibonacciPivots()
+		{
+			return indicator.RccFibonacciPivots(Input);
+		}
+
+		public Indicators.RccFibonacciPivots RccFibonacciPivots(ISeries<double> input)
+		{
+			return indicator.RccFibonacciPivots(input);
 		}
 	}
 }

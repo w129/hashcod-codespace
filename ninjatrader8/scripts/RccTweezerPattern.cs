@@ -76,4 +76,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccTweezerPattern RccTweezerPattern(int toleranceTicks)
+		{
+			return indicator.RccTweezerPattern(Input, toleranceTicks);
+		}
+
+		public Indicators.RccTweezerPattern RccTweezerPattern(ISeries<double> input, int toleranceTicks)
+		{
+			return indicator.RccTweezerPattern(input, toleranceTicks);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccTweezerPattern RccTweezerPattern(int toleranceTicks)
+		{
+			return indicator.RccTweezerPattern(Input, toleranceTicks);
+		}
+
+		public Indicators.RccTweezerPattern RccTweezerPattern(ISeries<double> input, int toleranceTicks)
+		{
+			return indicator.RccTweezerPattern(input, toleranceTicks);
+		}
+	}
+}
 #endregion

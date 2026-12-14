@@ -76,4 +76,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccVolumeRatio RccVolumeRatio(int period)
+		{
+			return indicator.RccVolumeRatio(Input, period);
+		}
+
+		public Indicators.RccVolumeRatio RccVolumeRatio(ISeries<double> input, int period)
+		{
+			return indicator.RccVolumeRatio(input, period);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccVolumeRatio RccVolumeRatio(int period)
+		{
+			return indicator.RccVolumeRatio(Input, period);
+		}
+
+		public Indicators.RccVolumeRatio RccVolumeRatio(ISeries<double> input, int period)
+		{
+			return indicator.RccVolumeRatio(input, period);
+		}
+	}
+}
 #endregion

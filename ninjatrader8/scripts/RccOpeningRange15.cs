@@ -98,4 +98,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccOpeningRange15 RccOpeningRange15(int minutes)
+		{
+			return indicator.RccOpeningRange15(Input, minutes);
+		}
+
+		public Indicators.RccOpeningRange15 RccOpeningRange15(ISeries<double> input, int minutes)
+		{
+			return indicator.RccOpeningRange15(input, minutes);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccOpeningRange15 RccOpeningRange15(int minutes)
+		{
+			return indicator.RccOpeningRange15(Input, minutes);
+		}
+
+		public Indicators.RccOpeningRange15 RccOpeningRange15(ISeries<double> input, int minutes)
+		{
+			return indicator.RccOpeningRange15(input, minutes);
+		}
+	}
+}
 #endregion

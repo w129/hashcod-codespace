@@ -70,9 +70,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (cacheRccGapLevels != null)
 				for (int idx = 0; idx < cacheRccGapLevels.Length; idx++)
-					if (cacheRccGapLevels[idx] != null && true && cacheRccGapLevels[idx].EqualsInput(input))
+					if (cacheRccGapLevels[idx] != null && cacheRccGapLevels[idx].EqualsInput(input))
 						return cacheRccGapLevels[idx];
-			return CacheIndicator<RccGapLevels>(new RccGapLevels() {  }, input, ref cacheRccGapLevels);
+			return CacheIndicator<RccGapLevels>(new RccGapLevels(), input, ref cacheRccGapLevels);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccGapLevels RccGapLevels()
+		{
+			return indicator.RccGapLevels(Input);
+		}
+
+		public Indicators.RccGapLevels RccGapLevels(ISeries<double> input)
+		{
+			return indicator.RccGapLevels(input);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccGapLevels RccGapLevels()
+		{
+			return indicator.RccGapLevels(Input);
+		}
+
+		public Indicators.RccGapLevels RccGapLevels(ISeries<double> input)
+		{
+			return indicator.RccGapLevels(input);
 		}
 	}
 }

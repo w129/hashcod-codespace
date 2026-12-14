@@ -115,10 +115,27 @@ pub fn render_indicator(spec: &IndicatorSpec) -> String {
     } else {
         format!(", {}", parts.param_call)
     };
-    let cache_cond = if parts.param_cache_cmp.is_empty() {
-        "true".to_string()
+    let cache_cond_clause = if parts.param_cache_cmp.is_empty() {
+        String::new()
     } else {
-        parts.param_cache_cmp.clone()
+        format!(
+            " && {}",
+            parts
+                .param_cache_cmp
+                .replace("cache.", &format!("cache{cls}[idx]."))
+        )
+    };
+    let prop_init_raw = parts
+        .param_cache_assign
+        .replace("cache", "")
+        .replace(';', ",")
+        .trim_end_matches(',')
+        .trim()
+        .to_string();
+    let ctor_expr = if prop_init_raw.is_empty() {
+        format!("new {cls}()")
+    } else {
+        format!("new {cls}() {{ {prop_init_raw} }}")
     };
 
     format!(
@@ -183,9 +200,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 \t\t{{
 \t\t\tif (cache{cls} != null)
 \t\t\t\tfor (int idx = 0; idx < cache{cls}.Length; idx++)
-\t\t\t\t\tif (cache{cls}[idx] != null && {cache_cond} && cache{cls}[idx].EqualsInput(input))
+\t\t\t\t\tif (cache{cls}[idx] != null{cache_cond_clause} && cache{cls}[idx].EqualsInput(input))
 \t\t\t\t\t\treturn cache{cls}[idx];
-\t\t\treturn CacheIndicator<{cls}>(new {cls}() {{ {prop_init} }}, input, ref cache{cls});
+\t\t\treturn CacheIndicator<{cls}>({ctor_expr}, input, ref cache{cls});
+\t\t}}
+\t}}
+}}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{{
+\tpublic partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+\t{{
+\t\tpublic Indicators.{cls} {cls}({param_sig})
+\t\t{{
+\t\t\treturn indicator.{cls}(Input{call_with_comma});
+\t\t}}
+
+\t\tpublic Indicators.{cls} {cls}(ISeries<double> input{sig_with_comma})
+\t\t{{
+\t\t\treturn indicator.{cls}(input{call_with_comma});
+\t\t}}
+\t}}
+}}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{{
+\tpublic partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+\t{{
+\t\tpublic Indicators.{cls} {cls}({param_sig})
+\t\t{{
+\t\t\treturn indicator.{cls}(Input{call_with_comma});
+\t\t}}
+
+\t\tpublic Indicators.{cls} {cls}(ISeries<double> input{sig_with_comma})
+\t\t{{
+\t\t\treturn indicator.{cls}(input{call_with_comma});
 \t\t}}
 \t}}
 }}
@@ -197,14 +246,6 @@ namespace NinjaTrader.NinjaScript.Indicators
         on_bar_update = parts.on_bar_update,
         properties = parts.properties,
         param_sig = parts.param_sig,
-        prop_init = parts
-            .param_cache_assign
-            .replace("cache", "")
-            .replace(';', ",")
-            .trim_end_matches(',')
-            .trim()
-            .to_string(),
-        cache_cond = cache_cond.replace("cache.", &format!("cache{cls}[idx].")),
     )
 }
 

@@ -88,4 +88,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccStochSlow RccStochSlow(int periodK, int periodD, int smooth)
+		{
+			return indicator.RccStochSlow(Input, periodK, periodD, smooth);
+		}
+
+		public Indicators.RccStochSlow RccStochSlow(ISeries<double> input, int periodK, int periodD, int smooth)
+		{
+			return indicator.RccStochSlow(input, periodK, periodD, smooth);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccStochSlow RccStochSlow(int periodK, int periodD, int smooth)
+		{
+			return indicator.RccStochSlow(Input, periodK, periodD, smooth);
+		}
+
+		public Indicators.RccStochSlow RccStochSlow(ISeries<double> input, int periodK, int periodD, int smooth)
+		{
+			return indicator.RccStochSlow(input, periodK, periodD, smooth);
+		}
+	}
+}
 #endregion

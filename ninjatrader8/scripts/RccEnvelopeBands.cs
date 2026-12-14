@@ -84,4 +84,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccEnvelopeBands RccEnvelopeBands(int period, double percent)
+		{
+			return indicator.RccEnvelopeBands(Input, period, percent);
+		}
+
+		public Indicators.RccEnvelopeBands RccEnvelopeBands(ISeries<double> input, int period, double percent)
+		{
+			return indicator.RccEnvelopeBands(input, period, percent);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccEnvelopeBands RccEnvelopeBands(int period, double percent)
+		{
+			return indicator.RccEnvelopeBands(Input, period, percent);
+		}
+
+		public Indicators.RccEnvelopeBands RccEnvelopeBands(ISeries<double> input, int period, double percent)
+		{
+			return indicator.RccEnvelopeBands(input, period, percent);
+		}
+	}
+}
 #endregion

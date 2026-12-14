@@ -85,4 +85,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccParabolicSarPro RccParabolicSarPro(double accel, double accelMax, double accelStep)
+		{
+			return indicator.RccParabolicSarPro(Input, accel, accelMax, accelStep);
+		}
+
+		public Indicators.RccParabolicSarPro RccParabolicSarPro(ISeries<double> input, double accel, double accelMax, double accelStep)
+		{
+			return indicator.RccParabolicSarPro(input, accel, accelMax, accelStep);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccParabolicSarPro RccParabolicSarPro(double accel, double accelMax, double accelStep)
+		{
+			return indicator.RccParabolicSarPro(Input, accel, accelMax, accelStep);
+		}
+
+		public Indicators.RccParabolicSarPro RccParabolicSarPro(ISeries<double> input, double accel, double accelMax, double accelStep)
+		{
+			return indicator.RccParabolicSarPro(input, accel, accelMax, accelStep);
+		}
+	}
+}
 #endregion

@@ -92,4 +92,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccIchimokuCloud RccIchimokuCloud(int tenkanPeriod, int kijunPeriod, int senkouBPeriod)
+		{
+			return indicator.RccIchimokuCloud(Input, tenkanPeriod, kijunPeriod, senkouBPeriod);
+		}
+
+		public Indicators.RccIchimokuCloud RccIchimokuCloud(ISeries<double> input, int tenkanPeriod, int kijunPeriod, int senkouBPeriod)
+		{
+			return indicator.RccIchimokuCloud(input, tenkanPeriod, kijunPeriod, senkouBPeriod);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccIchimokuCloud RccIchimokuCloud(int tenkanPeriod, int kijunPeriod, int senkouBPeriod)
+		{
+			return indicator.RccIchimokuCloud(Input, tenkanPeriod, kijunPeriod, senkouBPeriod);
+		}
+
+		public Indicators.RccIchimokuCloud RccIchimokuCloud(ISeries<double> input, int tenkanPeriod, int kijunPeriod, int senkouBPeriod)
+		{
+			return indicator.RccIchimokuCloud(input, tenkanPeriod, kijunPeriod, senkouBPeriod);
+		}
+	}
+}
 #endregion

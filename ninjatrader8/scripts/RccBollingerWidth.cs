@@ -80,4 +80,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccBollingerWidth RccBollingerWidth(int period, double multiplier)
+		{
+			return indicator.RccBollingerWidth(Input, period, multiplier);
+		}
+
+		public Indicators.RccBollingerWidth RccBollingerWidth(ISeries<double> input, int period, double multiplier)
+		{
+			return indicator.RccBollingerWidth(input, period, multiplier);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccBollingerWidth RccBollingerWidth(int period, double multiplier)
+		{
+			return indicator.RccBollingerWidth(Input, period, multiplier);
+		}
+
+		public Indicators.RccBollingerWidth RccBollingerWidth(ISeries<double> input, int period, double multiplier)
+		{
+			return indicator.RccBollingerWidth(input, period, multiplier);
+		}
+	}
+}
 #endregion

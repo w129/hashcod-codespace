@@ -99,4 +99,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccStochRsi RccStochRsi(int rsiPeriod, int stochPeriod, int smoothK)
+		{
+			return indicator.RccStochRsi(Input, rsiPeriod, stochPeriod, smoothK);
+		}
+
+		public Indicators.RccStochRsi RccStochRsi(ISeries<double> input, int rsiPeriod, int stochPeriod, int smoothK)
+		{
+			return indicator.RccStochRsi(input, rsiPeriod, stochPeriod, smoothK);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccStochRsi RccStochRsi(int rsiPeriod, int stochPeriod, int smoothK)
+		{
+			return indicator.RccStochRsi(Input, rsiPeriod, stochPeriod, smoothK);
+		}
+
+		public Indicators.RccStochRsi RccStochRsi(ISeries<double> input, int rsiPeriod, int stochPeriod, int smoothK)
+		{
+			return indicator.RccStochRsi(input, rsiPeriod, stochPeriod, smoothK);
+		}
+	}
+}
 #endregion

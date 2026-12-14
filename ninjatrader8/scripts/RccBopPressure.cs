@@ -76,4 +76,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccBopPressure RccBopPressure(int smooth)
+		{
+			return indicator.RccBopPressure(Input, smooth);
+		}
+
+		public Indicators.RccBopPressure RccBopPressure(ISeries<double> input, int smooth)
+		{
+			return indicator.RccBopPressure(input, smooth);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccBopPressure RccBopPressure(int smooth)
+		{
+			return indicator.RccBopPressure(Input, smooth);
+		}
+
+		public Indicators.RccBopPressure RccBopPressure(ISeries<double> input, int smooth)
+		{
+			return indicator.RccBopPressure(input, smooth);
+		}
+	}
+}
 #endregion

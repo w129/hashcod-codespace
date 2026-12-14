@@ -93,4 +93,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccSmmaRibbon RccSmmaRibbon(int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccSmmaRibbon(Input, fastPeriod, slowPeriod);
+		}
+
+		public Indicators.RccSmmaRibbon RccSmmaRibbon(ISeries<double> input, int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccSmmaRibbon(input, fastPeriod, slowPeriod);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccSmmaRibbon RccSmmaRibbon(int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccSmmaRibbon(Input, fastPeriod, slowPeriod);
+		}
+
+		public Indicators.RccSmmaRibbon RccSmmaRibbon(ISeries<double> input, int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccSmmaRibbon(input, fastPeriod, slowPeriod);
+		}
+	}
+}
 #endregion

@@ -74,4 +74,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccDojiScanner RccDojiScanner(double maxBodyPct)
+		{
+			return indicator.RccDojiScanner(Input, maxBodyPct);
+		}
+
+		public Indicators.RccDojiScanner RccDojiScanner(ISeries<double> input, double maxBodyPct)
+		{
+			return indicator.RccDojiScanner(input, maxBodyPct);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccDojiScanner RccDojiScanner(double maxBodyPct)
+		{
+			return indicator.RccDojiScanner(Input, maxBodyPct);
+		}
+
+		public Indicators.RccDojiScanner RccDojiScanner(ISeries<double> input, double maxBodyPct)
+		{
+			return indicator.RccDojiScanner(input, maxBodyPct);
+		}
+	}
+}
 #endregion

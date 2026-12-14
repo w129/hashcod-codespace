@@ -73,4 +73,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccNatrPercent RccNatrPercent(int period)
+		{
+			return indicator.RccNatrPercent(Input, period);
+		}
+
+		public Indicators.RccNatrPercent RccNatrPercent(ISeries<double> input, int period)
+		{
+			return indicator.RccNatrPercent(input, period);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccNatrPercent RccNatrPercent(int period)
+		{
+			return indicator.RccNatrPercent(Input, period);
+		}
+
+		public Indicators.RccNatrPercent RccNatrPercent(ISeries<double> input, int period)
+		{
+			return indicator.RccNatrPercent(input, period);
+		}
+	}
+}
 #endregion

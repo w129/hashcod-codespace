@@ -22,6 +22,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 {
 	public class RccEndOfDayAlert : Indicator
 	{
+		private SolidColorBrush zoneBrush;
+
 		protected override void OnStateChange()
 		{
 			if (State == State.SetDefaults)
@@ -37,13 +39,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 				StartHHMM = 1545;
 				EndHHMM = 1600;
 			}
+			else if (State == State.DataLoaded)
+			{
+				zoneBrush = new SolidColorBrush(Color.FromArgb(28, 220, 38, 38));
+				zoneBrush.Freeze();
+			}
 		}
 
 		protected override void OnBarUpdate()
 		{
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			if (hhmm >= StartHHMM && hhmm <= EndHHMM)
-				BackBrush = new SolidColorBrush(Color.FromArgb(28, 220, 38, 38));
+				BackBrush = zoneBrush;
 		}
 
 		[NinjaScriptProperty]
@@ -75,6 +82,38 @@ namespace NinjaTrader.NinjaScript.Indicators
 					if (cacheRccEndOfDayAlert[idx] != null && cacheRccEndOfDayAlert[idx].StartHHMM == startHHMM && cacheRccEndOfDayAlert[idx].EndHHMM == endHHMM && cacheRccEndOfDayAlert[idx].EqualsInput(input))
 						return cacheRccEndOfDayAlert[idx];
 			return CacheIndicator<RccEndOfDayAlert>(new RccEndOfDayAlert() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccEndOfDayAlert);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(int startHHMM, int endHHMM)
+		{
+			return indicator.RccEndOfDayAlert(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccEndOfDayAlert(input, startHHMM, endHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(int startHHMM, int endHHMM)
+		{
+			return indicator.RccEndOfDayAlert(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccEndOfDayAlert RccEndOfDayAlert(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccEndOfDayAlert(input, startHHMM, endHHMM);
 		}
 	}
 }

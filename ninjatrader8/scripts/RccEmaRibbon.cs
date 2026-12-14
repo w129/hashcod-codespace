@@ -87,4 +87,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccEmaRibbon RccEmaRibbon(int fastPeriod, int midPeriod, int slowPeriod)
+		{
+			return indicator.RccEmaRibbon(Input, fastPeriod, midPeriod, slowPeriod);
+		}
+
+		public Indicators.RccEmaRibbon RccEmaRibbon(ISeries<double> input, int fastPeriod, int midPeriod, int slowPeriod)
+		{
+			return indicator.RccEmaRibbon(input, fastPeriod, midPeriod, slowPeriod);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccEmaRibbon RccEmaRibbon(int fastPeriod, int midPeriod, int slowPeriod)
+		{
+			return indicator.RccEmaRibbon(Input, fastPeriod, midPeriod, slowPeriod);
+		}
+
+		public Indicators.RccEmaRibbon RccEmaRibbon(ISeries<double> input, int fastPeriod, int midPeriod, int slowPeriod)
+		{
+			return indicator.RccEmaRibbon(input, fastPeriod, midPeriod, slowPeriod);
+		}
+	}
+}
 #endregion

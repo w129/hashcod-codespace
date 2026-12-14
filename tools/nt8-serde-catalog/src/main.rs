@@ -297,6 +297,32 @@ mod tests {
             let code = render_indicator(spec);
             check_cs_braces_and_safety(&spec.class_name, &code)
                 .unwrap_or_else(|e| panic!("Invalid C# for {}: {}", spec.class_name, e));
+            assert!(
+                code.contains("namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns")
+                    && code.contains("namespace NinjaTrader.NinjaScript.Strategies"),
+                "{} must emit canonical MarketAnalyzerColumns and Strategies regions",
+                spec.class_name
+            );
+            assert!(
+                !code.contains("public enum "),
+                "{} must not declare enums inside NinjaTrader.NinjaScript.Indicators",
+                spec.class_name
+            );
+            if let Some(on_bar) = code.split("protected override void OnBarUpdate()").nth(1) {
+                let on_bar_body = on_bar.split("#region NinjaScript generated code").next().unwrap_or(on_bar);
+                assert!(
+                    !on_bar_body.contains("new SolidColorBrush"),
+                    "{} must not allocate unfrozen SolidColorBrush inside OnBarUpdate",
+                    spec.class_name
+                );
+            }
+            if code.contains("new SolidColorBrush") {
+                assert!(
+                    code.contains(".Freeze();"),
+                    "{} must call .Freeze() on SolidColorBrush instances",
+                    spec.class_name
+                );
+            }
         }
     }
 

@@ -79,4 +79,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccInsideBarRange RccInsideBarRange(int minBars)
+		{
+			return indicator.RccInsideBarRange(Input, minBars);
+		}
+
+		public Indicators.RccInsideBarRange RccInsideBarRange(ISeries<double> input, int minBars)
+		{
+			return indicator.RccInsideBarRange(input, minBars);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccInsideBarRange RccInsideBarRange(int minBars)
+		{
+			return indicator.RccInsideBarRange(Input, minBars);
+		}
+
+		public Indicators.RccInsideBarRange RccInsideBarRange(ISeries<double> input, int minBars)
+		{
+			return indicator.RccInsideBarRange(input, minBars);
+		}
+	}
+}
 #endregion

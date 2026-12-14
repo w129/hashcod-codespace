@@ -22,6 +22,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 {
 	public class RccOpenDriveWindow : Indicator
 	{
+		private SolidColorBrush zoneBrush;
+
 		protected override void OnStateChange()
 		{
 			if (State == State.SetDefaults)
@@ -37,13 +39,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 				StartHHMM = 930;
 				EndHHMM = 1000;
 			}
+			else if (State == State.DataLoaded)
+			{
+				zoneBrush = new SolidColorBrush(Color.FromArgb(24, 37, 99, 235));
+				zoneBrush.Freeze();
+			}
 		}
 
 		protected override void OnBarUpdate()
 		{
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			if (hhmm >= StartHHMM && hhmm <= EndHHMM)
-				BackBrush = new SolidColorBrush(Color.FromArgb(24, 37, 99, 235));
+				BackBrush = zoneBrush;
 		}
 
 		[NinjaScriptProperty]
@@ -75,6 +82,38 @@ namespace NinjaTrader.NinjaScript.Indicators
 					if (cacheRccOpenDriveWindow[idx] != null && cacheRccOpenDriveWindow[idx].StartHHMM == startHHMM && cacheRccOpenDriveWindow[idx].EndHHMM == endHHMM && cacheRccOpenDriveWindow[idx].EqualsInput(input))
 						return cacheRccOpenDriveWindow[idx];
 			return CacheIndicator<RccOpenDriveWindow>(new RccOpenDriveWindow() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccOpenDriveWindow);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccOpenDriveWindow RccOpenDriveWindow(int startHHMM, int endHHMM)
+		{
+			return indicator.RccOpenDriveWindow(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccOpenDriveWindow RccOpenDriveWindow(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccOpenDriveWindow(input, startHHMM, endHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccOpenDriveWindow RccOpenDriveWindow(int startHHMM, int endHHMM)
+		{
+			return indicator.RccOpenDriveWindow(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccOpenDriveWindow RccOpenDriveWindow(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccOpenDriveWindow(input, startHHMM, endHHMM);
 		}
 	}
 }

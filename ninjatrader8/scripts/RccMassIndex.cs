@@ -96,4 +96,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccMassIndex RccMassIndex(int emaPeriod, int sumPeriod)
+		{
+			return indicator.RccMassIndex(Input, emaPeriod, sumPeriod);
+		}
+
+		public Indicators.RccMassIndex RccMassIndex(ISeries<double> input, int emaPeriod, int sumPeriod)
+		{
+			return indicator.RccMassIndex(input, emaPeriod, sumPeriod);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccMassIndex RccMassIndex(int emaPeriod, int sumPeriod)
+		{
+			return indicator.RccMassIndex(Input, emaPeriod, sumPeriod);
+		}
+
+		public Indicators.RccMassIndex RccMassIndex(ISeries<double> input, int emaPeriod, int sumPeriod)
+		{
+			return indicator.RccMassIndex(input, emaPeriod, sumPeriod);
+		}
+	}
+}
 #endregion

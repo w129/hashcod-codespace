@@ -82,4 +82,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccVolRegime RccVolRegime(int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccVolRegime(Input, fastPeriod, slowPeriod);
+		}
+
+		public Indicators.RccVolRegime RccVolRegime(ISeries<double> input, int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccVolRegime(input, fastPeriod, slowPeriod);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccVolRegime RccVolRegime(int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccVolRegime(Input, fastPeriod, slowPeriod);
+		}
+
+		public Indicators.RccVolRegime RccVolRegime(ISeries<double> input, int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccVolRegime(input, fastPeriod, slowPeriod);
+		}
+	}
+}
 #endregion

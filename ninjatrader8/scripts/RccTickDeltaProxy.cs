@@ -84,4 +84,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(int smooth)
+		{
+			return indicator.RccTickDeltaProxy(Input, smooth);
+		}
+
+		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(ISeries<double> input, int smooth)
+		{
+			return indicator.RccTickDeltaProxy(input, smooth);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(int smooth)
+		{
+			return indicator.RccTickDeltaProxy(Input, smooth);
+		}
+
+		public Indicators.RccTickDeltaProxy RccTickDeltaProxy(ISeries<double> input, int smooth)
+		{
+			return indicator.RccTickDeltaProxy(input, smooth);
+		}
+	}
+}
 #endregion

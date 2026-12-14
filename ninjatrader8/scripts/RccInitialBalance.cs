@@ -98,4 +98,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccInitialBalance RccInitialBalance(int minutes)
+		{
+			return indicator.RccInitialBalance(Input, minutes);
+		}
+
+		public Indicators.RccInitialBalance RccInitialBalance(ISeries<double> input, int minutes)
+		{
+			return indicator.RccInitialBalance(input, minutes);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccInitialBalance RccInitialBalance(int minutes)
+		{
+			return indicator.RccInitialBalance(Input, minutes);
+		}
+
+		public Indicators.RccInitialBalance RccInitialBalance(ISeries<double> input, int minutes)
+		{
+			return indicator.RccInitialBalance(input, minutes);
+		}
+	}
+}
 #endregion

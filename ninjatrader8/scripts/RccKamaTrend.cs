@@ -98,4 +98,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccKamaTrend RccKamaTrend(int erPeriod, int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccKamaTrend(Input, erPeriod, fastPeriod, slowPeriod);
+		}
+
+		public Indicators.RccKamaTrend RccKamaTrend(ISeries<double> input, int erPeriod, int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccKamaTrend(input, erPeriod, fastPeriod, slowPeriod);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccKamaTrend RccKamaTrend(int erPeriod, int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccKamaTrend(Input, erPeriod, fastPeriod, slowPeriod);
+		}
+
+		public Indicators.RccKamaTrend RccKamaTrend(ISeries<double> input, int erPeriod, int fastPeriod, int slowPeriod)
+		{
+			return indicator.RccKamaTrend(input, erPeriod, fastPeriod, slowPeriod);
+		}
+	}
+}
 #endregion

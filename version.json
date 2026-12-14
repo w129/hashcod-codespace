@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.52.1",
+  "version": "200.53.0",
   "channel": "stable",
-  "publishedAt": "2026-12-13T19:07:08Z",
+  "publishedAt": "2026-12-14T05:42:59Z",
   "history": [
+    {
+      "version": "200.53.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-14T05:42:59Z",
+      "title": "CCS en el admin",
+      "changes": [
+        "La terminal CCS publica cada servidor IPv6 en hashcodcodespace.dev/ipv6",
+        "La página del commit queda en el admin, con el MCSI y OpencriptG debajo"
+      ]
+    },
     {
       "version": "200.52.1",
       "channel": "stable",
@@ -514,15 +524,6 @@
       "title": "Editor de skills en RaaS",
       "changes": [
         "Usar el Editor de skills suma US$1.00 al cobro por uso (RaaS): una vez por pestaña, en el primer cambio real de un archivo, y queda en la bitácora"
-      ]
-    },
-    {
-      "version": "200.21.3",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T19:45:23Z",
-      "title": "Editor de skills",
-      "changes": [
-        "El editor de código de la pantalla principal ahora se llama «Editor de skills»"
       ]
     }
   ]

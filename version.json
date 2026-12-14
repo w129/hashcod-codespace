@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.54.0",
+  "version": "200.55.0",
   "channel": "stable",
-  "publishedAt": "2026-12-14T13:51:58Z",
+  "publishedAt": "2026-12-14T14:22:36Z",
   "history": [
+    {
+      "version": "200.55.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-14T14:22:36Z",
+      "title": "Risk Control Cash en NinjaTrader 8",
+      "changes": [
+        "La ruta /ninjatrader8 muestra el indicador para copiar en NinjaTrader y la proyección del manual."
+      ]
+    },
     {
       "version": "200.54.0",
       "channel": "stable",
@@ -512,17 +521,6 @@
       "title": "Icono original de PdfCraft",
       "changes": [
         "La página 1 del paginador muestra el icono original de PdfCraft (el león grabado sobre rojo) en lugar del dibujo genérico"
-      ]
-    },
-    {
-      "version": "200.24.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T22:08:19Z",
-      "title": "PdfCraft y Hashcod Craft en el paginador",
-      "changes": [
-        "La página 1 del paginador del Toolbook abre PdfCraft (editor de PDF), funcional dentro de la plataforma",
-        "La página 2 abre Hashcod Craft, ahora incluido con Hashcod Pro sin asignación aparte",
-        "Magpie y la Biblioteca Markdown pasan a las páginas 4 y 5"
       ]
     }
   ]

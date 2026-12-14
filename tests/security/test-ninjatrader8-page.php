@@ -1,0 +1,81 @@
+<?php
+// Risk Control Cash page: code bars, sizing example, quote plan, download.
+$root = dirname(__DIR__, 2);
+$n = 0;
+function check($ok, string $name): void
+{
+    global $n;
+    if (!$ok) throw new RuntimeException('FAIL: ' . $name);
+    $n++;
+}
+
+require_once $root . '/ninjatrader8-page.php';
+$source = file_get_contents($root . '/ninjatrader8/RiskControlCash.cs');
+check(str_contains($source, 'class RiskControlCash : Indicator'), 'el archivo es un indicador');
+check(str_contains($source, 'BoxLine("qty"') && str_contains($source, 'pendingByPrice='), 'los números del panel se guardan por instrumento');
+check(substr_count($source, '#region Barra') === 9, 'nueve barras de código');
+$bars = ninjatrader8Bars($source);
+check(count($bars) === 9 && $bars[0]['title'] === 'Licencia', 'las barras se leen del archivo');
+
+$html = ninjatrader8PageHtml();
+check(str_contains($html, 'Risk Control Cash') && str_contains($html, 'radial-gradient') === false, 'el HTML no incrusta el fondo; lo trae la hoja');
+check(str_contains($html, 'id="calc"') && str_contains($html, 'Copiar para NinjaTrader'), 'calculadora y copia');
+check(str_contains($html, 'class="bar"') && str_contains($html, 'Compra stop') === false || str_contains($html, 'Ordenes'), 'hay barras');
+check(substr_count($html, '<details class="bar">') === 9, 'nueve barras visibles');
+check(stripos($html, '<script>') === false, 'sin script en línea');
+
+$btc = ninjatrader8QuotePlan('btc/usdt');
+$es = ninjatrader8QuotePlan('ES=F');
+$bad = ninjatrader8QuotePlan('https://evil.test/x');
+check($btc !== null && $btc['kind'] === 'ccxt' && str_starts_with($btc['url'], 'https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT') && str_starts_with($btc['urls'][1], 'https://api.binance.us/api/v3/ticker/price?symbol=BTCUSDT'), 'BTC/USDT va a Binance y, si esa sede no responde, a Binance.US');
+check($es !== null && $es['kind'] === 'yahoo' && str_contains($es['url'], 'query1.finance.yahoo.com') && str_contains($es['url'], 'ES%3DF'), 'ES=F va al gráfico de Yahoo');
+check($bad === null && ninjatrader8QuotePlan('../etc/passwd') === null, 'un símbolo ajeno no arma URL');
+check(ninjatrader8ReadPrice('ccxt', '{"price":"64210.5"}') === 64210.5, 'lee el precio de Binance');
+check(ninjatrader8ReadPrice('yahoo', '{"chart":{"result":[{"meta":{"regularMarketPrice":5123.25}}]}}') === 5123.25, 'lee el precio de Yahoo');
+
+$router = file_get_contents($root . '/router.php');
+$routeAt = strpos($router, "\$uri === '/ninjatrader8'");
+$shareAt = strpos($router, "preg_match('~^/([a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?)/?\$~'");
+check($routeAt !== false && $shareAt !== false && $routeAt < $shareAt, 'la ruta gana al slug de Hatch');
+
+$port = random_int(20000, 40000);
+$proc = proc_open(['php', '-S', "127.0.0.1:$port", $root . '/router.php'], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes);
+for ($i = 0; $i < 50; $i++) {
+    if (@fsockopen('127.0.0.1', $port)) break;
+    usleep(100000);
+}
+$get = static function (string $path, string $method = 'GET') use ($port): array {
+    $headerFile = tempnam(sys_get_temp_dir(), 'nt8h');
+    $bodyFile = tempnam(sys_get_temp_dir(), 'nt8b');
+    $proc = proc_open(['curl', '-sS', '-D', $headerFile, '-o', $bodyFile, '-X', $method, '--max-time', '15', '-w', '%{http_code}', "http://127.0.0.1:$port$path"], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $statusText = stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    proc_close($proc);
+    $headers = (string)file_get_contents($headerFile);
+    $body = (string)file_get_contents($bodyFile);
+    unlink($headerFile);
+    unlink($bodyFile);
+    return [(int)$statusText, $headers, $body];
+};
+
+[$status, $headers, $body] = $get('/ninjatrader8');
+check($status === 200 && stripos($headers, 'text/html') !== false && str_contains($body, 'id="copy-file"'), 'la página responde');
+check(stripos($headers, 'noindex') !== false, 'no se indexa');
+[$cssStatus, $cssHeaders] = $get('/ninjatrader8/panel.css');
+check($cssStatus === 200 && stripos($cssHeaders, 'text/css') !== false, 'la hoja de la libreta se sirve');
+[$jsStatus] = $get('/ninjatrader8/size.js');
+check($jsStatus === 200, 'el cálculo se sirve');
+[$srcStatus, $srcHeaders, $srcBody] = $get('/ninjatrader8/RiskControlCash.cs');
+check($srcStatus === 200 && str_contains($srcBody, 'class RiskControlCash'), 'el .cs se descarga');
+check(stripos($srcHeaders, 'text/plain') !== false, 'el .cs no es HTML');
+[$badStatus] = $get('/ninjatrader8/quote?symbol=https://evil');
+check($badStatus === 400, 'un símbolo inválido no sale a la red');
+[$postStatus, $postHeaders] = $get('/ninjatrader8', 'POST');
+check($postStatus === 405 && stripos($postHeaders, 'Allow: GET, HEAD') !== false, 'POST no está permitido');
+
+if (is_resource($proc)) {
+    proc_terminate($proc);
+    proc_close($proc);
+}
+echo "OK ninjatrader8: $n checks\n";

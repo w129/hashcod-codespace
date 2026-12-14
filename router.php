@@ -54,6 +54,16 @@ raasDebtRouterGate($bootstrapSyncPath);
 if ($bootstrapSyncPath === '/hfm/preview') { require __DIR__ . '/hfm-qr-page.php'; exit; }
 // MCSI skill-creation en su propia página (Jupyter MFA › Other › «MCSI skill-creation» la abre en una pestaña). skills-editor-page.php
 if ($bootstrapSyncPath === '/skills-editor') { require_once __DIR__ . '/skills-editor-page.php'; skillsEditorPageServe(); }
+// CCS: la terminal del admin publica cada servidor IPv6 como página del dominio (docs/CCS_IPV6_ADMIN.md).
+// La ruta se lee del REQUEST_URI: una dirección IPv6 lleva dos puntos y parse_url puede partirla.
+$ccsQuery = strpos($bootstrapRequestUri, '?');
+$ccsRequestPath = rawurldecode($ccsQuery === false ? $bootstrapRequestUri : substr($bootstrapRequestUri, 0, $ccsQuery));
+$ccsRequestPath = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $ccsRequestPath) ?: '/';
+if ($ccsRequestPath === '/ipv6' || str_starts_with($ccsRequestPath, '/ipv6/')) {
+    require_once __DIR__ . '/ccs-ipv6-lib.php';
+    ccsIpv6Serve($ccsRequestPath);
+    exit;
+}
 if ($bootstrapSyncPath === '/validar') { require_once __DIR__ . '/account-qr-page.php'; accountQrPageServe(); }
 // The platform manual (PDF, public): opened from the «Manual» button and the end of the guided tour.
 if ($bootstrapSyncPath === '/manual.pdf') {
@@ -290,7 +300,7 @@ if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/raas-spend', '/api/admin/raas-payment', '/api/admin/raas-prices', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/rental-codes', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/admin/consigna', '/api/admin/notify', '/api/admin/mrn', '/api/admin/dgii-listado', '/api/admin/minired', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/intake', '/api/admin/intake', '/api/admin/intake/open', '/api/admin/intake/file', '/api/admin/intake/key', '/api/admin/intake/delete', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/raas-spend', '/api/admin/raas-payment', '/api/admin/raas-prices', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/rental-codes', '/api/admin/opencriptg-gate', '/api/admin/ccs', '/api/admin/inbox-send', '/api/admin/consigna', '/api/admin/notify', '/api/admin/mrn', '/api/admin/dgii-listado', '/api/admin/minired', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/intake', '/api/admin/intake', '/api/admin/intake/open', '/api/admin/intake/file', '/api/admin/intake/key', '/api/admin/intake/delete', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -714,6 +724,7 @@ if ($uri === '/api/admin/opencriptg-gate') {
     adminJson(403, ['ok' => false, 'error' => 'Acceso administrativo restringido.']);
 }
 if (adminProtectedPath($uri)) adminRequire();
+if ($uri === '/api/admin/ccs') { require_once __DIR__ . '/ccs-ipv6-lib.php'; ccsAdminApi(); exit; }
 // Entrega firmada: list, verify + decrypt, files and delete. adminRequire() above already demands the admin ticket.
 if (str_starts_with($uri, '/api/admin/intake')) { require_once __DIR__ . '/signed-intake-api.php'; intakeServeAdmin($uri); }
 

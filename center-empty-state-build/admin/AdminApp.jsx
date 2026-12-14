@@ -25,6 +25,7 @@ import SearchView from './SearchView';
 import DokployView from './DokployView';
 import DokployIcon from './DokployIcon';
 import OpencriptgView, { OpencriptgIcon } from './OpencriptgView';
+import CcsView from './CcsView';
 import MarketView from './MarketView';
 import IntakeView from './IntakeView';
 import { AreaSpark, MultiLine } from './charts';
@@ -40,6 +41,8 @@ const ICON = {
   market: 'M7 4v3M7 17v3M17 4v5M17 19v1M5 7h4v10H5zM15 9h4v10h-4z',
   mrn: 'M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18ZM12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18ZM12 5v13',
   up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M19 12l-7 7-7-7', flat: 'M5 12h14', refresh: 'M21 12a9 9 0 11-3-6.7M21 3v6h-6',
+  // Terminal CCS. Keyline: rectángulo horizontal 20×16.
+  ccs: 'M2 4h20v16H2zM2 8h20M6 13h6',
 };
 const GROUP_ICON = { usuarios: ICON.users, negocio: ICON.bag, infraestructura: 'M3.5 4h17v6.5h-17zM3.5 13.5h17V20h-17zM7.5 7.25h.01M7.5 16.75h.01', seguridad: ICON.shield };
 const MENU = [
@@ -52,6 +55,7 @@ const MENU = [
   { id: 'dokploy', label: 'Dokploy', view: 'dokploy', icon: 'dokploy' },
   // OpencriptG: el programa de escritorio en modo web, dentro del panel (OpencriptgView.jsx, docs/OPENCRIPTG_ADMIN.md)
   { id: 'opencriptg', label: 'OpencriptG', view: 'opencriptg', icon: 'opencriptg' },
+  { id: 'ccs', label: 'CCS', view: 'ccs', icon: 'ccs' },
   { id: 'market', label: 'Mercado', view: 'mercado', icon: 'market' },
   { id: 'mrn', label: 'MRN', view: 'mrn', icon: 'mrn' },
 ];
@@ -243,7 +247,7 @@ function Dashboard({ stats }) {
   </div>;
 }
 
-const VIEWS = ['dokploy', 'opencriptg', 'opencriptg-psot', 'mercado', 'mrn', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'codigos-alquiler', 'suscripciones', 'gasto-raas', 'precios-raas', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'listado-dgii', 'entregas-firmadas', 'servidores', 'denuncias', 'fabrica-hin'];
+const VIEWS = ['dokploy', 'opencriptg', 'opencriptg-psot', 'ccs', 'mercado', 'mrn', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'codigos-alquiler', 'suscripciones', 'gasto-raas', 'precios-raas', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'listado-dgii', 'entregas-firmadas', 'servidores', 'denuncias', 'fabrica-hin'];
 const viewFromHash = () => { const v = window.location.hash.slice(1); return VIEWS.includes(v) ? v : 'panel'; };
 
 export default function AdminApp() {
@@ -277,6 +281,7 @@ export default function AdminApp() {
         : view === 'entradas-admin' ? <SecurityView />
         : view === 'dokploy' ? <DokployView />
         : view === 'opencriptg' || view === 'opencriptg-psot' ? <OpencriptgView key={view} tool={view === 'opencriptg-psot' ? 'psot' : ''} />
+        : view === 'ccs' ? <CcsView />
         : view === 'mercado' ? <MarketView />
         : view === 'mrn' ? <MrnView />
         : state.data ? <Dashboard stats={state.data} />

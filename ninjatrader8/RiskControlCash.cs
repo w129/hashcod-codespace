@@ -28,12 +28,12 @@ using NinjaTrader.Data;
 using NinjaTrader.Core;
 #endregion
 
+public enum RccLevelUnit { Puntos, RR }
+public enum RccCopySize { Igual, RiesgoPropio, AsignacionManual }
+public enum RccCopyStop { Local, Replicada }
+
 namespace NinjaTrader.NinjaScript.Indicators
 {
-	public enum RccLevelUnit { Puntos, RR }
-	public enum RccCopySize { Igual, RiesgoPropio, AsignacionManual }
-	public enum RccCopyStop { Local, Replicada }
-
 	public class RiskControlCash : Indicator
 	{
 		private const string OrderPrefix = "RCC";
@@ -102,7 +102,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (State == State.SetDefaults)
 			{
-				Name = "shadowristcontrol";
+				Name = "ShadowRiskControl";
 				Description = "Panel de ejecución y control de riesgo. No genera señales.";
 				Calculate = Calculate.OnEachTick;
 				IsOverlay = true;
@@ -246,7 +246,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Padding = new Thickness(12)
 			};
 			StackPanel stack = new StackPanel();
-			TextBlock title = new TextBlock { Text = "shadowristcontrol  ·  " + Instrument.MasterInstrument.Name, FontWeight = FontWeights.SemiBold, Cursor = Cursors.SizeAll, Margin = new Thickness(0, 0, 0, 8) };
+			TextBlock title = new TextBlock { Text = "ShadowRiskControl  ·  " + Instrument.MasterInstrument.Name, FontWeight = FontWeights.SemiBold, Cursor = Cursors.SizeAll, Margin = new Thickness(0, 0, 0, 8) };
 			title.MouseLeftButtonDown += DragTitle;
 			stack.Children.Add(title);
 			redBar = new TextBlock { Foreground = Brushes.White, Background = new SolidColorBrush(Color.FromRgb(157, 52, 40)), Padding = new Thickness(8, 6, 8, 6), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), Visibility = Visibility.Collapsed };
@@ -1482,7 +1482,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		public List<string> Notes;
 	}
 
-	internal struct RccFill
+	internal class RccFill
 	{
 		public string Time;
 		public string Action;

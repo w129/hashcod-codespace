@@ -163,7 +163,7 @@ fn main() {
             &nt8_dir,
             "RiskControlCash.cs",
             "RiskControlCash",
-            "shadowristcontrol",
+            "ShadowRiskControl",
             "Consola de riesgo sobre el gráfico: tamaño por porcentaje o fijo, stop, objetivo OCO, break even, trailing, límite diario, copytrading y diario CSV.",
             true,
             &["panel", "riesgo", "oco", "diario"],

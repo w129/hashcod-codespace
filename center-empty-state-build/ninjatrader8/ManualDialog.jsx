@@ -117,7 +117,7 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
 
           <div className="nt8-manual-body">
             <p id="nt8-manual-desc" className="nt8-manual-intro">
-              Sigue cualquiera de las dos opciones para instalar <strong>shadowristcontrol</strong>{' '}
+              Sigue cualquiera de las dos opciones para instalar <strong>ShadowRiskControl</strong>{' '}
               (<code>RiskControlCash.cs</code>) o cualquiera de los indicadores <code>Rcc*.cs</code>{' '}
               en tu NinjaTrader 8.
             </p>
@@ -175,7 +175,7 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
                   <div>
                     <strong>Pon el nombre exacto de la clase (sin .cs)</strong>
                     <p>
-                      Para <strong>shadowristcontrol</strong> escribe exactamente{' '}
+                      Para <strong>ShadowRiskControl</strong> escribe exactamente{' '}
                       <code>RiskControlCash</code>. Para cualquier otro indicador escribe el nombre
                       del archivo sin extensión (por ejemplo <code>RccSuperTrend</code> o{' '}
                       <code>RccVwapBands</code>) y pulsa <strong>Generate / Finish</strong>.
@@ -261,7 +261,7 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
                   <code>Ctrl + I</code>).
                 </li>
                 <li>
-                  Busca <strong>shadowristcontrol</strong> (o el indicador <code>RCC...</code> que
+                  Busca <strong>ShadowRiskControl</strong> (o el indicador <code>RCC...</code> que
                   instalaste), pulsa <strong>Add</strong> y luego <strong>OK</strong>.
                 </li>
                 <li>
@@ -286,7 +286,7 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
                 <dt>Error de clase o nombre de archivo</dt>
                 <dd>
                   El nombre del archivo debe coincidir con la clase del código (por ejemplo,{' '}
-                  <strong>shadowristcontrol</strong> usa el archivo <code>RiskControlCash.cs</code>).
+                  <strong>ShadowRiskControl</strong> usa el archivo <code>RiskControlCash.cs</code>).
                 </dd>
                 <dt>Quedó código duplicado o llaves de más</dt>
                 <dd>

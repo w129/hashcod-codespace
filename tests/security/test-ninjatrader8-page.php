@@ -11,14 +11,20 @@ function check($ok, string $name): void
 
 require_once $root . '/ninjatrader8-page.php';
 $source = file_get_contents($root . '/ninjatrader8/RiskControlCash.cs');
-check(str_contains($source, 'class RiskControlCash : Indicator') && str_contains($source, 'Name = "shadowristcontrol";'), 'el archivo es un indicador llamado shadowristcontrol');
+check(str_contains($source, 'class RiskControlCash : Indicator') && str_contains($source, 'Name = "ShadowRiskControl";'), 'el archivo es un indicador llamado ShadowRiskControl');
+$nsPos = strpos($source, 'namespace NinjaTrader.NinjaScript.Indicators');
+$enumUnitPos = strpos($source, 'public enum RccLevelUnit');
+$enumSizePos = strpos($source, 'public enum RccCopySize');
+$enumStopPos = strpos($source, 'public enum RccCopyStop');
+check($nsPos !== false && $enumUnitPos !== false && $enumSizePos !== false && $enumStopPos !== false && $enumUnitPos < $nsPos && $enumSizePos < $nsPos && $enumStopPos < $nsPos, 'enums de NinjaScriptProperty fuera de Indicators para evitar CS0246 al compilar F5');
+check(str_contains($source, 'internal class RccFill') && !str_contains($source, 'internal struct RccFill'), 'RccFill es class y no struct para evitar CS1654 en foreach');
 check(str_contains($source, 'BoxLine("qty"') && str_contains($source, 'pendingByPrice='), 'los números del panel se guardan por instrumento');
 check(substr_count($source, '#region Barra') === 9, 'nueve barras de código');
 $bars = ninjatrader8Bars($source);
 check(count($bars) === 9 && $bars[0]['title'] === 'Licencia', 'las barras se leen del archivo');
 
 $html = ninjatrader8PageHtml();
-check(str_contains($html, '<h3 class="nt8-repo-title">shadowristcontrol</h3>') && str_contains($html, 'radial-gradient') === false, 'el HTML muestra shadowristcontrol y no incrusta el fondo');
+check(str_contains($html, '<h3 class="nt8-repo-title">ShadowRiskControl</h3>') && str_contains($html, 'radial-gradient') === false, 'el HTML muestra ShadowRiskControl y no incrusta el fondo');
 check(str_contains($html, 'id="calc"') && str_contains($html, 'Copiar para NinjaTrader'), 'calculadora y copia');
 check(str_contains($html, 'class="bar"') && str_contains($html, 'Compra stop') === false || str_contains($html, 'Ordenes'), 'hay barras');
 check(substr_count($html, '<details class="bar">') === 9, 'nueve barras visibles');

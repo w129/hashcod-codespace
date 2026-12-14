@@ -1571,11 +1571,10 @@ function l8_serve_static_asset(string $filePath, string $uri): void {
     exit;
 }
 
-// NinjaTrader 8 alignment (docs/NINJATRADER8.md): blank white page until the first feature.
-// Before the Hatch share catch-all, which would otherwise claim this slug.
-if ($uri === '/ninjatrader8' || $uri === '/ninjatrader8/') {
-    require_once __DIR__ . '/ninjatrader8-blank.php';
-    ninjatrader8BlankServe();
+// Risk Control Cash (docs/NINJATRADER8.md). Before the Hatch share catch-all.
+if ($uri === '/ninjatrader8' || $uri === '/ninjatrader8/' || $uri === '/ninjatrader8/quote' || $uri === '/ninjatrader8/RiskControlCash.cs') {
+    require_once __DIR__ . '/ninjatrader8-page.php';
+    ninjatrader8Serve();
     exit;
 }
 

@@ -1,0 +1,1628 @@
+// Risk Control Cash para NinjaTrader 8.
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\RiskControlCash.cs
+// y compila con F5. Prueba primero en simulación.
+// RequireLicense está en false: el panel opera al compilar. La barra de licencia del manual
+// aparece si pones esa propiedad en true.
+#region Using declarations
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
+using System.Xml.Serialization;
+using NinjaTrader.Cbi;
+using NinjaTrader.Gui;
+using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.Data;
+using NinjaTrader.Core;
+#endregion
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public enum RccLevelUnit { Puntos, RR }
+	public enum RccCopySize { Igual, RiesgoPropio, AsignacionManual }
+	public enum RccCopyStop { Local, Replicada }
+
+	public class RiskControlCash : Indicator
+	{
+		private const string OrderPrefix = "RCC";
+		private static readonly object Managers = new object();
+		private static readonly Dictionary<string, RiskControlCash> ManagerByInstrument = new Dictionary<string, RiskControlCash>();
+
+		private bool isManager;
+		private bool subscribed;
+		private bool beDone;
+		private bool targetRejected;
+		private bool closeOnLockUsed;
+		private int masterPeak;
+		private double lastMasterStop;
+		private double lastMasterTarget;
+		private double lastPrice;
+		private double userStopPoints = 40;
+		private double placedStopPoints = 40;
+		private string statusText = "";
+		private DateTime lockUntil = DateTime.MinValue;
+		private DispatcherTimer timer;
+		private Grid panel;
+		private TextBlock redBar;
+		private TextBlock projectionText;
+		private TextBlock positionText;
+		private TextBlock accountText;
+		private TextBlock statusLine;
+		private TextBlock pendingCount;
+		private StackPanel accountList;
+		private TextBox qtyBox;
+		private TextBox riskBox;
+		private TextBox stopBox;
+		private TextBox rrBox;
+		private TextBox distanceBox;
+		private TextBox resetBox;
+		private TextBox lossBox;
+		private TextBox goalBox;
+		private TextBox maxOrderBox;
+		private TextBox maxPosBox;
+		private TextBox beTriggerBox;
+		private TextBox beOffsetBox;
+		private TextBox trailStartBox;
+		private TextBox trailDistBox;
+		private TextBox trailStepBox;
+		private Button buyButton;
+		private Button sellButton;
+		private Button sizeModeButton;
+		private Button targetButton;
+		private Button beButton;
+		private Button trailButton;
+		private Button limitsButton;
+		private Button closeModeButton;
+		private Button pendingModeButton;
+		private bool sizeByRisk;
+		private bool targetOn = true;
+		private bool beOn = true;
+		private bool trailOn = true;
+		private bool limitsOn = true;
+		private bool flattenOnLock;
+		private bool pendingByPrice;
+		private readonly Dictionary<string, string> loadedText = new Dictionary<string, string>();
+		private readonly HashSet<string> levelDone = new HashSet<string>();
+		private readonly HashSet<string> followerDone = new HashSet<string>();
+		private readonly Dictionary<string, int> riskTargets = new Dictionary<string, int>();
+
+		protected override void OnStateChange()
+		{
+			if (State == State.SetDefaults)
+			{
+				Name = "Risk Control Cash";
+				Description = "Panel de ejecución y control de riesgo. No genera señales.";
+				Calculate = Calculate.OnEachTick;
+				IsOverlay = true;
+				DisplayInDataBox = false;
+				IsSuspendedWhileInactive = false;
+				PaintPriceMarkers = false;
+				MostrarPanel = true;
+				EscalonForex = 1000;
+				MargenPorContrato = 0;
+				AtajosTeclado = true;
+				VolverAInicio = false;
+				ContratosSalidaParcial = 0;
+				ActivarNiveles = false;
+				MedirNiveles = RccLevelUnit.RR;
+				DejarUnoCorriendo = true;
+				StopAEntradaTrasNivel1 = true;
+				Nivel1Disparo = 1;
+				Nivel1Contratos = 0;
+				Nivel2Disparo = 2;
+				Nivel2Contratos = 0;
+				Nivel3Disparo = 3;
+				Nivel3Contratos = 0;
+				ActivarCopytrading = false;
+				CuentaMaestra = "";
+				TamanoSeguidoras = RccCopySize.Igual;
+				AsignacionManual = "";
+				StopSeguidoras = RccCopyStop.Local;
+				TopeSeguidora = 0;
+				SeguirReducciones = true;
+				StopLimitadoPorDia = true;
+				StopMinimoAceptable = 0;
+				RequireLicense = false;
+			}
+			else if (State == State.Realtime)
+			{
+				ClaimManager();
+				EnsureFolder();
+				if (VolverAInicio) DeleteSettings();
+				LoadSettings();
+				Subscribe();
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(BuildPanel));
+			}
+			else if (State == State.Terminated)
+			{
+				ReleaseManager();
+				Unsubscribe();
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(DestroyPanel));
+			}
+		}
+
+		protected override void OnBarUpdate()
+		{
+			if (CurrentBar < 0) return;
+			lastPrice = Close[0];
+		}
+
+		#region Barra 1 - Licencia
+		private string HardwareId()
+		{
+			string machine = Environment.MachineName ?? "";
+			string user = Environment.UserName ?? "";
+			string guid = "";
+			try
+			{
+				guid = Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography", "MachineGuid", "") as string ?? "";
+			}
+			catch (Exception)
+			{
+				guid = "";
+			}
+			using (SHA256 sha = SHA256.Create())
+			{
+				byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(machine + "|" + user + "|" + guid));
+				return BitConverter.ToString(hash).Replace("-", "").Substring(0, 16);
+			}
+		}
+
+		private bool LicenseAllowsOrders(out string reason)
+		{
+			reason = "";
+			if (!RequireLicense) return true;
+			string hwid = HardwareId();
+			string path = Path.Combine(DataFolder(), "license.ini");
+			if (!File.Exists(path))
+			{
+				reason = "Sin licencia global. Ingresa clave en RiskControlCash\\license.ini para HWID: " + hwid;
+				return false;
+			}
+			string key = "";
+			foreach (string line in File.ReadAllLines(path))
+			{
+				if (line.StartsWith("LicenseKey=", StringComparison.Ordinal))
+					key = line.Substring("LicenseKey=".Length).Trim();
+			}
+			int dash = key.IndexOf('-');
+			if (dash != 8 || key.Length < 10)
+			{
+				reason = "Formato de licencia incorrecto en license.ini. Tu HWID es: " + hwid;
+				return false;
+			}
+			string datePart = key.Substring(0, 8);
+			DateTime expiry;
+			if (!DateTime.TryParseExact(datePart, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out expiry))
+			{
+				reason = "Error en la lectura de la fecha de licencia.";
+				return false;
+			}
+			string expected;
+			using (SHA256 sha = SHA256.Create())
+			{
+				byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(hwid + "|" + datePart + "|risk-control-cash"));
+				expected = BitConverter.ToString(hash).Replace("-", "");
+			}
+			if (!string.Equals(key.Substring(9), expected, StringComparison.Ordinal))
+			{
+				reason = "Licencia adulterada o para otra máquina. Tu HWID es: " + hwid;
+				return false;
+			}
+			if (DateTime.Now.Date > expiry.Date)
+			{
+				reason = "Licencia expirada el " + expiry.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
+				return false;
+			}
+			return true;
+		}
+		#endregion
+
+		#region Barra 2 - Panel
+		private void BuildPanel()
+		{
+			if (!MostrarPanel || ChartControl == null || panel != null) return;
+			panel = new Grid { Width = 360, Margin = new Thickness(12), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+			Border card = new Border
+			{
+				Background = new SolidColorBrush(Color.FromRgb(247, 244, 236)),
+				BorderBrush = new SolidColorBrush(Color.FromRgb(217, 209, 195)),
+				BorderThickness = new Thickness(1),
+				CornerRadius = new CornerRadius(8),
+				Padding = new Thickness(12)
+			};
+			StackPanel stack = new StackPanel();
+			TextBlock title = new TextBlock { Text = "Risk Control Cash  ·  " + Instrument.MasterInstrument.Name, FontWeight = FontWeights.SemiBold, Cursor = Cursors.SizeAll, Margin = new Thickness(0, 0, 0, 8) };
+			title.MouseLeftButtonDown += DragTitle;
+			stack.Children.Add(title);
+			redBar = new TextBlock { Foreground = Brushes.White, Background = new SolidColorBrush(Color.FromRgb(157, 52, 40)), Padding = new Thickness(8, 6, 8, 6), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), Visibility = Visibility.Collapsed };
+			stack.Children.Add(redBar);
+			accountList = new StackPanel();
+			stack.Children.Add(Section("Cuentas", accountList));
+			RebuildAccounts();
+			buyButton = ActionButton("Comprar", Color.FromRgb(29, 107, 67));
+			sellButton = ActionButton("Vender", Color.FromRgb(157, 52, 40));
+			buyButton.Click += delegate { SubmitEntry(OrderAction.Buy); };
+			sellButton.Click += delegate { SubmitEntry(OrderAction.Sell); };
+			stack.Children.Add(Row(buyButton, sellButton));
+			Button flat = SmallButton("Cerrar todo");
+			Button toEntry = SmallButton("A entrada");
+			Button cancelWait = SmallButton("Anular espera");
+			flat.Click += delegate { FlattenSelected(); };
+			toEntry.Click += delegate { MoveStopsToEntry(); };
+			cancelWait.Click += delegate { CancelPending(); };
+			stack.Children.Add(Row(flat, toEntry, cancelWait));
+			sizeModeButton = SmallButton("Cantidad fija");
+			sizeModeButton.Click += delegate { sizeByRisk = !sizeByRisk; sizeModeButton.Content = sizeByRisk ? "Riesgo por porcentaje" : "Cantidad fija"; SaveSettings(); RefreshProjection(); };
+			stack.Children.Add(sizeModeButton);
+			qtyBox = NumBox("1");
+			riskBox = NumBox("0.50");
+			stopBox = NumBox("40");
+			rrBox = NumBox("2.00");
+			stack.Children.Add(Labeled("Cantidad", qtyBox));
+			stack.Children.Add(Labeled("Riesgo %", riskBox));
+			stack.Children.Add(Labeled("Stop (puntos)", stopBox));
+			stack.Children.Add(Labeled("Objetivo R:R", rrBox));
+			targetButton = SmallButton("Objetivo activo");
+			targetButton.Click += delegate { targetOn = !targetOn; targetButton.Content = targetOn ? "Objetivo activo" : "Sin objetivo"; SaveSettings(); RefreshProjection(); };
+			stack.Children.Add(targetButton);
+			projectionText = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 8) };
+			stack.Children.Add(projectionText);
+			pendingModeButton = SmallButton("Distancia en puntos");
+			pendingModeButton.Click += delegate { pendingByPrice = !pendingByPrice; pendingModeButton.Content = pendingByPrice ? "Precio exacto" : "Distancia en puntos"; SaveSettings(); };
+			distanceBox = NumBox("40");
+			stack.Children.Add(Section("Ordenes en espera", StackOf(pendingModeButton, Labeled("Distancia / Precio", distanceBox))));
+			Button buyStop = SmallButton("Compra stop");
+			Button sellStop = SmallButton("Venta stop");
+			Button buyLimit = SmallButton("Compra limite");
+			Button sellLimit = SmallButton("Venta limite");
+			buyStop.Click += delegate { SubmitPending(OrderAction.Buy, OrderType.StopMarket); };
+			sellStop.Click += delegate { SubmitPending(OrderAction.Sell, OrderType.StopMarket); };
+			buyLimit.Click += delegate { SubmitPending(OrderAction.Buy, OrderType.Limit); };
+			sellLimit.Click += delegate { SubmitPending(OrderAction.Sell, OrderType.Limit); };
+			stack.Children.Add(Row(buyStop, sellStop));
+			stack.Children.Add(Row(buyLimit, sellLimit));
+			pendingCount = new TextBlock { Margin = new Thickness(0, 4, 0, 8), Text = "Sin ordenes en espera" };
+			stack.Children.Add(pendingCount);
+			positionText = new TextBlock { Text = "Sin posicion abierta", Margin = new Thickness(0, 4, 0, 4) };
+			accountText = new TextBlock { Margin = new Thickness(0, 0, 0, 8) };
+			stack.Children.Add(positionText);
+			stack.Children.Add(accountText);
+			beButton = SmallButton("Break even automatico");
+			trailButton = SmallButton("Trailing automatico");
+			beButton.Click += delegate { beOn = !beOn; beButton.Content = beOn ? "Break even automatico" : "Break even apagado"; SaveSettings(); };
+			trailButton.Click += delegate { trailOn = !trailOn; trailButton.Content = trailOn ? "Trailing automatico" : "Trailing apagado"; SaveSettings(); };
+			beTriggerBox = NumBox("20");
+			beOffsetBox = NumBox("2");
+			trailStartBox = NumBox("30");
+			trailDistBox = NumBox("20");
+			trailStepBox = NumBox("2");
+			stack.Children.Add(Section("Gestion automatica del stop", StackOf(beButton, Labeled("Mueve a los", beTriggerBox), Labeled("Deja el stop en", beOffsetBox), trailButton, Labeled("Arranca a los", trailStartBox), Labeled("Distancia", trailDistBox), Labeled("Paso minimo", trailStepBox))));
+			limitsButton = SmallButton("Limites activos");
+			closeModeButton = SmallButton("Solo bloquea");
+			limitsButton.Click += delegate { limitsOn = !limitsOn; limitsButton.Content = limitsOn ? "Limites activos" : "Limites apagados"; SaveSettings(); };
+			closeModeButton.Click += delegate { flattenOnLock = !flattenOnLock; closeModeButton.Content = flattenOnLock ? "Cierra todo al saltar" : "Solo bloquea"; SaveSettings(); };
+			lossBox = NumBox("500");
+			goalBox = NumBox("0");
+			maxOrderBox = NumBox("5");
+			maxPosBox = NumBox("10");
+			resetBox = NumBox("09:30");
+			stack.Children.Add(Section("Limites del dia", StackOf(limitsButton, Labeled("Perdida maxima", lossBox), Labeled("Objetivo del dia", goalBox), Labeled("Maximo por orden", maxOrderBox), Labeled("Maximo en posicion", maxPosBox), closeModeButton, Labeled("Hora de reinicio", resetBox))));
+			Button export = SmallButton("Exportar el diario a CSV");
+			export.Click += delegate { ExportJournal(); };
+			stack.Children.Add(export);
+			statusLine = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0), FontSize = 12 };
+			stack.Children.Add(statusLine);
+			card.Child = new ScrollViewer { Content = stack, MaxHeight = 720, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+			panel.Children.Add(card);
+			UserControlCollection.Add(panel);
+			ChartControl.PreviewKeyDown += OnChartKey;
+			timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+			timer.Tick += delegate { Watch(); };
+			timer.Start();
+			ApplyLoadedBoxes();
+			SetStatus(isManager ? "F9 compra, F10 venta, F11 cierra, F12 lleva a entrada." : "Indicador duplicado: otra instancia gestiona " + Instrument.MasterInstrument.Name + ".");
+			Watch();
+		}
+
+		private void DestroyPanel()
+		{
+			if (timer != null) timer.Stop();
+			if (ChartControl != null) ChartControl.PreviewKeyDown -= OnChartKey;
+			if (panel != null)
+			{
+				UserControlCollection.Remove(panel);
+				panel = null;
+			}
+		}
+
+		private void DragTitle(object sender, MouseButtonEventArgs e)
+		{
+			if (panel == null) return;
+			panel.CaptureMouse();
+			Point start = e.GetPosition(ChartControl);
+			Thickness origin = panel.Margin;
+			MouseEventHandler move = null;
+			MouseButtonEventHandler up = null;
+			move = delegate(object s, MouseEventArgs ev)
+			{
+				Point now = ev.GetPosition(ChartControl);
+				panel.Margin = new Thickness(origin.Left + now.X - start.X, origin.Top + now.Y - start.Y, 0, 0);
+			};
+			up = delegate
+			{
+				panel.ReleaseMouseCapture();
+				ChartControl.MouseMove -= move;
+				ChartControl.MouseLeftButtonUp -= up;
+				SaveSettings();
+			};
+			ChartControl.MouseMove += move;
+			ChartControl.MouseLeftButtonUp += up;
+		}
+
+		private void OnChartKey(object sender, KeyEventArgs e)
+		{
+			if (!AtajosTeclado || e.OriginalSource is TextBox) return;
+			if (e.Key == Key.F9) { SubmitEntry(OrderAction.Buy); e.Handled = true; }
+			else if (e.Key == Key.F10) { SubmitEntry(OrderAction.Sell); e.Handled = true; }
+			else if (e.Key == Key.F11) { FlattenSelected(); e.Handled = true; }
+			else if (e.Key == Key.F12) { MoveStopsToEntry(); e.Handled = true; }
+		}
+		#endregion
+
+		#region Barra 3 - Tamano
+		private RccSizeResult ComputeSize(Account account, int openQty)
+		{
+			ReadBoxes();
+			double point = Instrument.MasterInstrument.PointValue;
+			bool forex = Instrument.MasterInstrument.InstrumentType == InstrumentType.Forex;
+			double buying = 0;
+			try { buying = account.Get(AccountItem.BuyingPower, Currency.UsDollar); } catch (Exception) { buying = 0; }
+			double balance = 0;
+			try { balance = account.Get(AccountItem.CashValue, Currency.UsDollar); } catch (Exception) { balance = 0; }
+			return RccMath.Size(new RccSizeInput
+			{
+				Mode = sizeByRisk ? "risk" : "fixed",
+				Qty = ParseInt(qtyBox, 1),
+				Balance = balance,
+				RiskPct = ParseDouble(riskBox, 0.5),
+				StopPoints = ParseInt(stopBox, 40),
+				PointValue = point,
+				Rr = ParseDouble(rrBox, 2),
+				Target = targetOn,
+				Limits = limitsOn,
+				MaxPerOrder = ParseInt(maxOrderBox, 5),
+				MaxPosition = ParseInt(maxPosBox, 10),
+				OpenQty = openQty,
+				Forex = forex,
+				ForexStep = EscalonForex,
+				MarginPerContract = MargenPorContrato,
+				BuyingPower = buying,
+				CapStop = StopLimitadoPorDia,
+				MaxLoss = ParseDouble(lossBox, 500),
+				MinStop = StopMinimoAceptable,
+				DayPnl = DayPnl(account)
+			});
+		}
+		#endregion
+
+		#region Barra 4 - Ordenes
+		private void SubmitEntry(OrderAction action)
+		{
+			if (!isManager) { SetStatus("Indicador duplicado: otra instancia gestiona " + Instrument.MasterInstrument.Name + "."); return; }
+			string licenseReason;
+			if (!LicenseAllowsOrders(out licenseReason)) { SetStatus(licenseReason); return; }
+			if (IsLocked()) { SetStatus("Operativa bloqueada por el límite del día."); return; }
+			List<Account> accounts = OrderAccounts();
+			if (accounts.Count == 0) { SetStatus(ActivarCopytrading ? "La cuenta maestra no está disponible." : "Marca al menos una cuenta."); return; }
+			foreach (Account account in accounts)
+			{
+				Position position = FindPosition(account);
+				int signed = SignedQty(position);
+				int open = Math.Abs(signed);
+				bool adding = signed == 0 || (signed > 0 && action == OrderAction.Buy) || (signed < 0 && action == OrderAction.Sell);
+				int qty;
+				if (!adding)
+				{
+					qty = ContratosSalidaParcial > 0 ? ContratosSalidaParcial : Math.Max(1, ParseInt(qtyBox, 1));
+					if (qty >= open)
+					{
+						FlattenAccount(account);
+						SetStatus("Cierre total: pediste " + qty + " contrato(s) y quedaban " + open + ".");
+						continue;
+					}
+					SubmitMarket(account, action, qty, "RCC-EXIT");
+					SetStatus("Salida parcial de " + qty + " contratos. Quedan " + (open - qty) + ", stop y objetivo ajustados.");
+					continue;
+				}
+				RccSizeResult size = ComputeSize(account, open);
+				if (size.Blocked || size.Contracts < 1) { SetStatus(size.Reason); continue; }
+				userStopPoints = ParseInt(stopBox, 40);
+				placedStopPoints = size.StopPointsUsed;
+				SubmitMarket(account, action, size.Contracts, "RCC-ENTRY");
+				if (size.Notes.Count > 0) SetStatus(size.Notes[size.Notes.Count - 1]);
+			}
+		}
+
+		private void SubmitPending(OrderAction action, OrderType type)
+		{
+			if (!isManager) return;
+			string licenseReason;
+			if (!LicenseAllowsOrders(out licenseReason)) { SetStatus(licenseReason); return; }
+			if (IsLocked()) { SetStatus("Operativa bloqueada por el límite del día."); return; }
+			if (lastPrice <= 0) { SetStatus("Todavía no hay precio para este instrumento."); return; }
+			ReadBoxes();
+			double distance = ParseDouble(distanceBox, 40);
+			double price = pendingByPrice ? distance : (action == OrderAction.Buy
+				? (type == OrderType.Limit ? lastPrice - distance : lastPrice + distance)
+				: (type == OrderType.Limit ? lastPrice + distance : lastPrice - distance));
+			price = Instrument.MasterInstrument.RoundToTickSize(price);
+			foreach (Account account in OrderAccounts())
+			{
+				RccSizeResult size = ComputeSize(account, Math.Abs(SignedQty(FindPosition(account))));
+				if (size.Blocked || size.Contracts < 1) { SetStatus(size.Reason); continue; }
+				placedStopPoints = size.StopPointsUsed;
+				userStopPoints = ParseInt(stopBox, 40);
+				double limit = type == OrderType.Limit ? price : 0;
+				double stop = type == OrderType.StopMarket ? price : 0;
+				Order order = account.CreateOrder(Instrument, action, type, OrderEntry.Manual, TimeInForce.Day, size.Contracts, limit, stop, "", "RCC-PEND", DateTime.MaxValue, null);
+				account.Submit(new[] { order });
+				Log("Orden colocada en " + price.ToString(CultureInfo.InvariantCulture));
+				SetStatus("Orden colocada en " + price.ToString(CultureInfo.InvariantCulture) + ". Arrástrala en el gráfico para moverla.");
+			}
+		}
+
+		private void SubmitMarket(Account account, OrderAction action, int qty, string name)
+		{
+			if (qty < 1 || State != State.Realtime) return;
+			Order order = account.CreateOrder(Instrument, action, OrderType.Market, OrderEntry.Manual, TimeInForce.Day, qty, 0, 0, "", name, DateTime.MaxValue, null);
+			account.Submit(new[] { order });
+			Log(name + " " + action + " " + qty + " " + account.Name);
+		}
+
+		private void CancelPending()
+		{
+			int count = 0;
+			foreach (Account account in SelectedAccounts())
+				count += CancelNamed(account, "RCC-PEND");
+			SetStatus(count + " orden(es) en espera anuladas.");
+		}
+
+		private void FlattenSelected()
+		{
+			foreach (Account account in SelectedAccounts()) FlattenAccount(account);
+			SetStatus("Posiciones cerradas y órdenes anuladas.");
+		}
+
+		private void FlattenAccount(Account account)
+		{
+			CancelNamed(account, "RCC-STOP");
+			CancelNamed(account, "RCC-TARGET");
+			CancelNamed(account, "RCC-PEND");
+			Position position = FindPosition(account);
+			int signed = SignedQty(position);
+			if (signed > 0) SubmitMarket(account, OrderAction.Sell, signed, "RCC-EXIT");
+			else if (signed < 0) SubmitMarket(account, OrderAction.Buy, Math.Abs(signed), "RCC-EXIT");
+		}
+		#endregion
+
+		#region Barra 5 - Proteccion
+		private void OnExecution(object sender, ExecutionEventArgs e)
+		{
+			if (!isManager || e.Execution == null || e.Execution.Order == null) return;
+			Order order = e.Execution.Order;
+			if (order.Instrument == null || order.Instrument.FullName != Instrument.FullName) return;
+			if (order.Name == null || !order.Name.StartsWith(OrderPrefix, StringComparison.Ordinal)) return;
+			AppendExecution(e.Execution);
+			if (order.OrderState != OrderState.Filled) return;
+			if (order.Name == "RCC-ENTRY" || order.Name == "RCC-PEND" || order.Name == "RCC-COPY")
+				ChartControl.Dispatcher.InvokeAsync(new Action(delegate { Protect(order.Account); }));
+			else if (order.Name == "RCC-STOP")
+				ChartControl.Dispatcher.InvokeAsync(new Action(delegate { FinishTrade(order.Account, "Stop ejecutado. Posición cerrada."); }));
+			else if (order.Name == "RCC-TARGET")
+				ChartControl.Dispatcher.InvokeAsync(new Action(delegate { FinishTrade(order.Account, "Objetivo alcanzado. Posición cerrada."); }));
+			else if (order.Name == "RCC-EXIT")
+				ChartControl.Dispatcher.InvokeAsync(new Action(delegate { Protect(order.Account); }));
+		}
+
+		private void Protect(Account account)
+		{
+			Position position = FindPosition(account);
+			int signed = SignedQty(position);
+			if (signed == 0)
+			{
+				CancelNamed(account, "RCC-STOP");
+				CancelNamed(account, "RCC-TARGET");
+				beDone = false;
+				targetRejected = false;
+				levelDone.Clear();
+				return;
+			}
+			ReadBoxes();
+			double avg = position.AveragePrice;
+			double stopDistance = placedStopPoints > 0 ? placedStopPoints : ParseInt(stopBox, 40);
+			double targetDistance = ParseInt(stopBox, 40) * ParseDouble(rrBox, 2);
+			bool longSide = signed > 0;
+			double stopPrice = Instrument.MasterInstrument.RoundToTickSize(longSide ? avg - stopDistance : avg + stopDistance);
+			double targetPrice = Instrument.MasterInstrument.RoundToTickSize(longSide ? avg + targetDistance : avg - targetDistance);
+			int qty = Math.Abs(signed);
+			OrderAction exit = longSide ? OrderAction.Sell : OrderAction.Buy;
+			if (targetOn && Math.Abs(targetPrice - avg) < Instrument.MasterInstrument.TickSize)
+			{
+				targetOn = false;
+				SetStatus("El objetivo queda demasiado cerca de la entrada. Revisa el RR.");
+			}
+			string oco = "RCC" + DateTime.UtcNow.Ticks.ToString(CultureInfo.InvariantCulture).Substring(8);
+			if (ActivarCopytrading && string.Equals(account.Name, (CuentaMaestra ?? "").Trim(), StringComparison.Ordinal))
+			{
+				lastMasterStop = stopPrice;
+				lastMasterTarget = targetPrice;
+			}
+			else if (StopSeguidoras == RccCopyStop.Replicada && lastMasterStop > 0)
+			{
+				stopPrice = lastMasterStop;
+				targetPrice = lastMasterTarget;
+			}
+			ReplaceProtection(account, exit, qty, stopPrice, targetOn && !targetRejected ? targetPrice : 0, oco);
+			Log("Protección " + account.Name + " stop " + stopPrice.ToString(CultureInfo.InvariantCulture));
+		}
+
+		private void ReplaceProtection(Account account, OrderAction exit, int qty, double stopPrice, double targetPrice, string oco)
+		{
+			CancelNamed(account, "RCC-STOP");
+			CancelNamed(account, "RCC-TARGET");
+			Order stop = account.CreateOrder(Instrument, exit, OrderType.StopMarket, OrderEntry.Manual, TimeInForce.Day, qty, 0, stopPrice, targetPrice > 0 ? oco : "", "RCC-STOP", DateTime.MaxValue, null);
+			account.Submit(new[] { stop });
+			if (targetPrice > 0)
+			{
+				Order target = account.CreateOrder(Instrument, exit, OrderType.Limit, OrderEntry.Manual, TimeInForce.Day, qty, targetPrice, 0, oco, "RCC-TARGET", DateTime.MaxValue, null);
+				account.Submit(new[] { target });
+			}
+		}
+
+		private void MoveStopsToEntry()
+		{
+			int moved = 0;
+			foreach (Account account in SelectedAccounts())
+				if (MoveStopTo(account, FindPosition(account), "entry")) moved++;
+			SetStatus(moved > 0 ? "Stop llevado a entrada en " + moved + " posición(es)." : "No hay stop que mover.");
+		}
+
+		private bool MoveStopTo(Account account, Position position, string mode)
+		{
+			int signed = SignedQty(position);
+			if (signed == 0) return false;
+			Order stop = WorkingOrder(account, "RCC-STOP");
+			if (stop == null || stop.OrderState == OrderState.PartFilled || stop.OrderState == OrderState.CancelPending) return false;
+			ReadBoxes();
+			double avg = position.AveragePrice;
+			double offset = ParseDouble(beOffsetBox, 2);
+			double desired;
+			if (mode == "entry") desired = signed > 0 ? avg + offset : avg - offset;
+			else if (mode == "trail") desired = signed > 0 ? lastPrice - ParseDouble(trailDistBox, 20) : lastPrice + ParseDouble(trailDistBox, 20);
+			else desired = stop.StopPrice;
+			desired = Instrument.MasterInstrument.RoundToTickSize(desired);
+			bool improves = signed > 0 ? desired > stop.StopPrice : desired < stop.StopPrice;
+			if (!improves) return false;
+			if (mode == "trail" && Math.Abs(desired - stop.StopPrice) < ParseDouble(trailStepBox, 2)) return false;
+			stop.StopPrice = desired;
+			try { account.Change(new[] { stop }); }
+			catch (Exception ex) { Log("No se pudo mover el stop: " + ex.Message); return false; }
+			if (mode == "entry") { beDone = true; Log("Stop llevado al precio de entrada."); }
+			return true;
+		}
+
+		private void WatchProtection()
+		{
+			if (!isManager) return;
+			foreach (Account account in SelectedAccounts())
+			{
+				Position position = FindPosition(account);
+				int signed = SignedQty(position);
+				if (signed == 0) continue;
+				double avg = position.AveragePrice;
+				double favorable = signed > 0 ? lastPrice - avg : avg - lastPrice;
+				if (beOn && !beDone && favorable >= ParseDouble(beTriggerBox, 20))
+					MoveStopTo(account, position, "entry");
+				if (trailOn && favorable >= ParseDouble(trailStartBox, 30))
+					MoveStopTo(account, position, "trail");
+				ApplyLevels(account, position, favorable);
+			}
+		}
+		#endregion
+
+		#region Barra 6 - Limites
+		private double DayPnl(Account account)
+		{
+			try
+			{
+				return account.Get(AccountItem.RealizedProfitLoss, Currency.UsDollar) + account.Get(AccountItem.UnrealizedProfitLoss, Currency.UsDollar);
+			}
+			catch (Exception)
+			{
+				return 0;
+			}
+		}
+
+		private bool IsLocked()
+		{
+			return lockUntil > DateTime.Now;
+		}
+
+		private DateTime NextReset(DateTime from)
+		{
+			TimeSpan clock;
+			if (!TimeSpan.TryParseExact(resetBox == null ? "09:30" : resetBox.Text.Trim(), "hh\\:mm", CultureInfo.InvariantCulture, out clock))
+				clock = new TimeSpan(9, 30, 0);
+			DateTime today = from.Date + clock;
+			return from < today ? today : today.AddDays(1);
+		}
+
+		private void WatchLimits()
+		{
+			if (!limitsOn) return;
+			if (IsLocked()) return;
+			double maxLoss = ParseDouble(lossBox, 500);
+			double goal = ParseDouble(goalBox, 0);
+			foreach (Account account in SelectedAccounts())
+			{
+				double day = DayPnl(account);
+				if (maxLoss > 0 && day <= -maxLoss)
+				{
+					lockUntil = NextReset(DateTime.Now);
+					SaveSettings();
+					SetStatus("LIMITE MAXIMO TOCADO ($" + maxLoss.ToString("0.##", CultureInfo.InvariantCulture) + "). Operativa bloqueada. Liberación automática: " + lockUntil.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture));
+					if (flattenOnLock && !closeOnLockUsed)
+					{
+						closeOnLockUsed = true;
+						FlattenAccount(account);
+					}
+					return;
+				}
+				if (goal > 0 && day >= goal)
+				{
+					lockUntil = NextReset(DateTime.Now);
+					SaveSettings();
+					SetStatus("OBJETIVO CONSEGUIDO ($" + goal.ToString("0.##", CultureInfo.InvariantCulture) + "). Operativa bloqueada. Liberación automática: " + lockUntil.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture));
+					return;
+				}
+			}
+		}
+		#endregion
+
+		#region Barra 7 - Niveles
+		private void ApplyLevels(Account account, Position position, double favorable)
+		{
+			if (!ActivarNiveles) return;
+			if (ActivarCopytrading && !string.Equals(account.Name, (CuentaMaestra ?? "").Trim(), StringComparison.Ordinal)) return;
+			double unit = MedirNiveles == RccLevelUnit.RR ? ParseInt(stopBox, 40) : 1;
+			TryLevel(account, position, favorable, 1, Nivel1Disparo * unit, Nivel1Contratos);
+			TryLevel(account, position, favorable, 2, Nivel2Disparo * unit, Nivel2Contratos);
+			TryLevel(account, position, favorable, 3, Nivel3Disparo * unit, Nivel3Contratos);
+		}
+
+		private void TryLevel(Account account, Position position, double favorable, int level, double trigger, int contracts)
+		{
+			if (trigger <= 0 || contracts < 1 || favorable < trigger) return;
+			string key = account.Name + "|" + level;
+			if (levelDone.Contains(key)) return;
+			int open = Math.Abs(SignedQty(position));
+			int qty = contracts;
+			if (DejarUnoCorriendo && open - qty < 1)
+			{
+				levelDone.Add(key);
+				SetStatus("Nivel " + level + ": solo queda 1 contrato, se deja correr.");
+				return;
+			}
+			if (qty >= open) qty = DejarUnoCorriendo ? open - 1 : open;
+			if (qty < 1) return;
+			levelDone.Add(key);
+			OrderAction action = SignedQty(position) > 0 ? OrderAction.Sell : OrderAction.Buy;
+			SubmitMarket(account, action, qty, "RCC-EXIT");
+			if (level == 1 && StopAEntradaTrasNivel1) MoveStopTo(account, position, "entry");
+			SetStatus("Nivel " + level + " alcanzado: cerrados " + qty + " contrato(s), quedan " + (open - qty) + ".");
+		}
+		#endregion
+
+		#region Barra 8 - Copytrading
+		private void CopySync()
+		{
+			if (!ActivarCopytrading) return;
+			Account master = FindAccount((CuentaMaestra ?? "").Trim());
+			if (master == null) return;
+			int masterQty = SignedQty(FindPosition(master));
+			int absMaster = Math.Abs(masterQty);
+			if (absMaster == 0)
+			{
+				masterPeak = 0;
+				riskTargets.Clear();
+				followerDone.Clear();
+			}
+			else if (absMaster > masterPeak) masterPeak = absMaster;
+			foreach (Account follower in SelectedAccounts())
+			{
+				if (string.Equals(follower.Name, master.Name, StringComparison.Ordinal)) continue;
+				int target = FollowerTarget(follower, masterQty);
+				int have = SignedQty(FindPosition(follower));
+				if (absMaster > 0 && have == 0 && followerDone.Contains(follower.Name)) continue;
+				if (absMaster == 0) followerDone.Remove(follower.Name);
+				int haveNow = have + PendingCopy(follower);
+				int diff = target - haveNow;
+				if (diff == 0) continue;
+				if (target == 0 && have != 0) followerDone.Add(follower.Name);
+				SubmitMarket(follower, diff > 0 ? OrderAction.Buy : OrderAction.Sell, Math.Abs(diff), "RCC-COPY");
+			}
+		}
+
+		private int FollowerTarget(Account follower, int masterQty)
+		{
+			if (masterQty == 0 || masterPeak == 0) return 0;
+			int cap = TopeSeguidora > 0 ? TopeSeguidora : int.MaxValue;
+			int sign = masterQty > 0 ? 1 : -1;
+			int raw;
+			if (TamanoSeguidoras == RccCopySize.AsignacionManual)
+			{
+				raw = ManualQty(follower.Name);
+				if (raw < 1) { Log(follower.Name + " no está en la asignación manual."); return 0; }
+			}
+			else if (TamanoSeguidoras == RccCopySize.RiesgoPropio)
+			{
+				if (!riskTargets.ContainsKey(follower.Name))
+				{
+					RccSizeResult size = ComputeSize(follower, 0);
+					riskTargets[follower.Name] = size.Blocked ? 0 : size.Contracts;
+				}
+				raw = riskTargets[follower.Name];
+			}
+			else raw = Math.Abs(masterQty);
+			if (SeguirReducciones && masterPeak > 0)
+				raw = (int)Math.Floor(raw * (Math.Abs(masterQty) / (double)masterPeak));
+			if (raw > cap) raw = cap;
+			return sign * raw;
+		}
+
+		private int ManualQty(string accountName)
+		{
+			string[] parts = (AsignacionManual ?? "").Replace("\r", ",").Replace("\n", ",").Split(',');
+			foreach (string part in parts)
+			{
+				string row = part.Trim();
+				int cut = row.LastIndexOf(':');
+				if (cut < 0) cut = row.LastIndexOf('=');
+				if (cut < 1) continue;
+				string name = row.Substring(0, cut).Trim();
+				int qty;
+				if (string.Equals(name, accountName, StringComparison.OrdinalIgnoreCase) && int.TryParse(row.Substring(cut + 1).Trim(), out qty))
+					return qty;
+			}
+			return 0;
+		}
+		#endregion
+
+		#region Barra 9 - Diario
+		private void AppendExecution(Execution execution)
+		{
+			try
+			{
+				string path = Path.Combine(DataFolder(), "executions_" + DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".csv");
+				bool header = !File.Exists(path);
+				using (StreamWriter writer = new StreamWriter(path, true, Encoding.UTF8))
+				{
+					if (header) writer.WriteLine("hora,cuenta,instrumento,accion,cantidad,precio,comision,etiqueta,orden");
+					Order order = execution.Order;
+					writer.WriteLine(string.Join(",",
+						DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture),
+						Csv(order.Account.Name),
+						Csv(order.Instrument.FullName),
+						order.OrderAction.ToString(),
+						execution.Quantity.ToString(CultureInfo.InvariantCulture),
+						execution.Price.ToString(CultureInfo.InvariantCulture),
+						execution.Commission.ToString(CultureInfo.InvariantCulture),
+						Csv(order.Name),
+						Csv(order.OrderId)));
+				}
+			}
+			catch (Exception ex) { Log("No se pudo escribir la ejecución: " + ex.Message); }
+		}
+
+		private void ExportJournal()
+		{
+			Account account = PrimaryAccount();
+			if (account == null) { SetStatus("Marca al menos una cuenta."); return; }
+			string day = DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+			string source = Path.Combine(DataFolder(), "executions_" + day + ".csv");
+			if (!File.Exists(source)) { SetStatus("Hoy no hay trades cerrados en " + account.Name + "."); return; }
+			List<RccFill> fills = new List<RccFill>();
+			string[] lines = File.ReadAllLines(source);
+			for (int i = 1; i < lines.Length; i++)
+			{
+				string[] cell = lines[i].Split(',');
+				if (cell.Length < 6 || cell[1] != account.Name) continue;
+				fills.Add(new RccFill
+				{
+					Time = cell[0],
+					Action = cell[3],
+					Qty = int.Parse(cell[4], CultureInfo.InvariantCulture),
+					Price = double.Parse(cell[5], CultureInfo.InvariantCulture),
+					Commission = cell.Length > 6 ? double.Parse(cell[6], CultureInfo.InvariantCulture) : 0
+				});
+			}
+			List<string> trades = new List<string>();
+			List<RccFill> open = new List<RccFill>();
+			foreach (RccFill fill in fills)
+			{
+				bool buy = fill.Action.IndexOf("Buy", StringComparison.OrdinalIgnoreCase) >= 0;
+				if (open.Count == 0 || open[0].Buy == buy) { fill.Buy = buy; open.Add(fill); continue; }
+				int left = fill.Qty;
+				while (left > 0 && open.Count > 0)
+				{
+					RccFill entry = open[0];
+					int matched = Math.Min(left, entry.Qty);
+					double points = entry.Buy ? fill.Price - entry.Price : entry.Price - fill.Price;
+					double gross = points * Instrument.MasterInstrument.PointValue * matched;
+					trades.Add(string.Join(",", entry.Time, fill.Time, Csv(Instrument.FullName), entry.Buy ? "Compra" : "Venta", matched.ToString(CultureInfo.InvariantCulture), entry.Price.ToString(CultureInfo.InvariantCulture), fill.Price.ToString(CultureInfo.InvariantCulture), points.ToString(CultureInfo.InvariantCulture), gross.ToString(CultureInfo.InvariantCulture), (entry.Commission + fill.Commission).ToString(CultureInfo.InvariantCulture), (gross - entry.Commission - fill.Commission).ToString(CultureInfo.InvariantCulture)));
+					entry.Qty -= matched;
+					left -= matched;
+					if (entry.Qty == 0) open.RemoveAt(0);
+				}
+			}
+			if (trades.Count == 0) { SetStatus("Hoy no hay trades cerrados en " + account.Name + "."); return; }
+			string path = Path.Combine(DataFolder(), "trades_" + account.Name + "_" + day + ".csv");
+			File.WriteAllLines(path, new[] { "entrada,salida,instrumento,direccion,cantidad,precioEntrada,precioSalida,puntos,plBruto,comision,plNeto" }.Concat(trades).ToArray(), Encoding.UTF8);
+			SetStatus("Diario guardado en " + path);
+		}
+		#endregion
+
+		private void Watch()
+		{
+			try
+			{
+				if (IsLocked() && lockUntil <= DateTime.Now) { lockUntil = DateTime.MinValue; closeOnLockUsed = false; SaveSettings(); }
+				WatchLimits();
+				WatchProtection();
+				CopySync();
+				RefreshProjection();
+				PaintState();
+			}
+			catch (Exception ex) { Log(ex.Message); }
+		}
+
+		private void PaintState()
+		{
+			if (redBar == null) return;
+			string licenseReason;
+			bool licensed = LicenseAllowsOrders(out licenseReason);
+			bool locked = IsLocked();
+			if (!licensed && RequireLicense) { redBar.Text = licenseReason; redBar.Visibility = Visibility.Visible; }
+			else if (locked) { redBar.Text = "CANDADO ACTIVO: Sistema bloqueado hasta " + lockUntil.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture) + "."; redBar.Visibility = Visibility.Visible; }
+			else redBar.Visibility = Visibility.Collapsed;
+			bool canEnter = isManager && licensed && !locked;
+			if (buyButton != null) buyButton.IsEnabled = canEnter;
+			if (sellButton != null) sellButton.IsEnabled = canEnter;
+			if (resetBox != null) resetBox.IsEnabled = !locked;
+			Account primary = PrimaryAccount();
+			Position position = primary == null ? null : FindPosition(primary);
+			int signed = SignedQty(position);
+			if (positionText != null)
+			{
+				if (signed == 0) positionText.Text = "Sin posicion abierta";
+				else
+				{
+					double points = signed > 0 ? lastPrice - position.AveragePrice : position.AveragePrice - lastPrice;
+					positionText.Text = (signed > 0 ? "Comprado " : "Vendido ") + Math.Abs(signed) + " desde " + position.AveragePrice.ToString("0.#####", CultureInfo.InvariantCulture) + "   " + (points >= 0 ? "+" : "−") + Math.Abs(points).ToString("0.##", CultureInfo.InvariantCulture) + " pts";
+				}
+			}
+			if (accountText != null && primary != null)
+				accountText.Text = primary.Name + " · Hoy " + DayPnl(primary).ToString("+0.00;-0.00;0", CultureInfo.InvariantCulture);
+			if (pendingCount != null)
+			{
+				int pending = 0;
+				foreach (Account account in SelectedAccounts()) pending += CountNamed(account, "RCC-PEND");
+				pendingCount.Text = pending == 0 ? "Sin ordenes en espera" : pending + (pending == 1 ? " orden en espera" : " ordenes en espera");
+			}
+			if (statusLine != null) statusLine.Text = statusText;
+		}
+
+		private void RefreshProjection()
+		{
+			if (projectionText == null) return;
+			Account account = PrimaryAccount();
+			if (account == null) { projectionText.Text = "Marca al menos una cuenta."; return; }
+			RccSizeResult size = ComputeSize(account, Math.Abs(SignedQty(FindPosition(account))));
+			if (size.Blocked) { projectionText.Text = "Sin cantidad operable. " + size.Reason; return; }
+			projectionText.Text = size.Contracts + " contratos. Arriesgas $" + size.RiskMoney.ToString("0.##", CultureInfo.InvariantCulture)
+				+ (targetOn ? " · ganas $" + size.RewardMoney.ToString("0.##", CultureInfo.InvariantCulture) + " si llega el objetivo" : " · sin objetivo")
+				+ " · " + size.StopPointsUsed.ToString(CultureInfo.InvariantCulture) + " puntos de stop";
+		}
+
+		private void FinishTrade(Account account, string message)
+		{
+			CancelNamed(account, "RCC-STOP");
+			CancelNamed(account, "RCC-TARGET");
+			CancelNamed(account, "RCC-PEND");
+			beDone = false;
+			levelDone.Clear();
+			SetStatus(message);
+		}
+
+		private List<Account> OrderAccounts()
+		{
+			if (ActivarCopytrading)
+			{
+				Account master = FindAccount((CuentaMaestra ?? "").Trim());
+				List<Account> only = new List<Account>();
+				if (master != null) only.Add(master);
+				return only;
+			}
+			return SelectedAccounts();
+		}
+
+		private List<Account> SelectedAccounts()
+		{
+			List<Account> found = new List<Account>();
+			if (accountList == null) return found;
+			foreach (object child in accountList.Children)
+			{
+				CheckBox box = child as CheckBox;
+				if (box != null && box.IsChecked == true)
+				{
+					Account account = FindAccount(box.Content as string);
+					if (account != null) found.Add(account);
+				}
+			}
+			return found;
+		}
+
+		private Account PrimaryAccount()
+		{
+			List<Account> accounts = SelectedAccounts();
+			return accounts.Count == 0 ? null : accounts[0];
+		}
+
+		private void RebuildAccounts()
+		{
+			accountList.Children.Clear();
+			foreach (Account account in Account.All)
+			{
+				CheckBox box = new CheckBox { Content = account.Name, IsChecked = accountList.Children.Count == 0, Margin = new Thickness(0, 2, 0, 2) };
+				box.Checked += delegate { SaveSettings(); };
+				box.Unchecked += delegate { SaveSettings(); };
+				accountList.Children.Add(box);
+			}
+		}
+
+		private Account FindAccount(string name)
+		{
+			if (string.IsNullOrEmpty(name)) return null;
+			foreach (Account account in Account.All)
+				if (string.Equals(account.Name, name, StringComparison.Ordinal)) return account;
+			return null;
+		}
+
+		private Position FindPosition(Account account)
+		{
+			if (account == null) return null;
+			foreach (Position position in account.Positions)
+				if (position.Instrument != null && position.Instrument.FullName == Instrument.FullName && position.MarketPosition != MarketPosition.Flat)
+					return position;
+			return null;
+		}
+
+		private static int SignedQty(Position position)
+		{
+			if (position == null || position.MarketPosition == MarketPosition.Flat) return 0;
+			return position.MarketPosition == MarketPosition.Long ? position.Quantity : -position.Quantity;
+		}
+
+		private int PendingCopy(Account account)
+		{
+			int qty = 0;
+			foreach (Order order in Snapshot(account))
+			{
+				if (order.Name != "RCC-COPY" || !IsWorking(order)) continue;
+				if (order.OrderAction == OrderAction.Buy) qty += order.Quantity;
+				else qty -= order.Quantity;
+			}
+			return qty;
+		}
+
+		private List<Order> Snapshot(Account account)
+		{
+			List<Order> list = new List<Order>();
+			if (account == null) return list;
+			foreach (Order order in account.Orders) list.Add(order);
+			return list;
+		}
+
+		private Order WorkingOrder(Account account, string name)
+		{
+			foreach (Order order in Snapshot(account))
+				if (order.Instrument != null && order.Instrument.FullName == Instrument.FullName && order.Name == name && IsWorking(order))
+					return order;
+			return null;
+		}
+
+		private int CancelNamed(Account account, string name)
+		{
+			List<Order> batch = new List<Order>();
+			foreach (Order order in Snapshot(account))
+				if (order.Instrument != null && order.Instrument.FullName == Instrument.FullName && order.Name == name && IsWorking(order))
+					batch.Add(order);
+			if (batch.Count > 0) account.Cancel(batch.ToArray());
+			return batch.Count;
+		}
+
+		private int CountNamed(Account account, string name)
+		{
+			int count = 0;
+			foreach (Order order in Snapshot(account))
+				if (order.Instrument != null && order.Instrument.FullName == Instrument.FullName && order.Name == name && IsWorking(order))
+					count++;
+			return count;
+		}
+
+		private static bool IsWorking(Order order)
+		{
+			return order.OrderState == OrderState.Working || order.OrderState == OrderState.Accepted || order.OrderState == OrderState.Submitted || order.OrderState == OrderState.TriggerPending || order.OrderState == OrderState.PartFilled;
+		}
+
+		private void ClaimManager()
+		{
+			lock (Managers)
+			{
+				RiskControlCash current;
+				if (!ManagerByInstrument.TryGetValue(Instrument.FullName, out current) || current == null)
+				{
+					ManagerByInstrument[Instrument.FullName] = this;
+					isManager = true;
+				}
+				else isManager = current == this;
+			}
+		}
+
+		private void ReleaseManager()
+		{
+			lock (Managers)
+			{
+				RiskControlCash current;
+				if (ManagerByInstrument.TryGetValue(Instrument.FullName, out current) && current == this)
+					ManagerByInstrument.Remove(Instrument.FullName);
+			}
+		}
+
+		private void Subscribe()
+		{
+			if (subscribed) return;
+			foreach (Account account in Account.All)
+				account.ExecutionUpdate += OnExecution;
+			subscribed = true;
+		}
+
+		private void Unsubscribe()
+		{
+			if (!subscribed) return;
+			foreach (Account account in Account.All)
+				account.ExecutionUpdate -= OnExecution;
+			subscribed = false;
+		}
+
+		private void SetStatus(string text)
+		{
+			statusText = text ?? "";
+			Log(statusText);
+			if (statusLine != null) statusLine.Text = statusText;
+		}
+
+		private void ReadBoxes()
+		{
+			userStopPoints = ParseInt(stopBox, 40);
+		}
+
+		private void ApplyLoadedBoxes()
+		{
+			ApplyText(qtyBox, "qty");
+			ApplyText(riskBox, "risk");
+			ApplyText(stopBox, "stop");
+			ApplyText(rrBox, "rr");
+			ApplyText(distanceBox, "distance");
+			ApplyText(resetBox, "reset");
+			ApplyText(lossBox, "loss");
+			ApplyText(goalBox, "goal");
+			ApplyText(maxOrderBox, "maxOrder");
+			ApplyText(maxPosBox, "maxPos");
+			ApplyText(beTriggerBox, "beTrigger");
+			ApplyText(beOffsetBox, "beOffset");
+			ApplyText(trailStartBox, "trailStart");
+			ApplyText(trailDistBox, "trailDist");
+			ApplyText(trailStepBox, "trailStep");
+			if (sizeModeButton != null) sizeModeButton.Content = sizeByRisk ? "Riesgo por porcentaje" : "Cantidad fija";
+			if (targetButton != null) targetButton.Content = targetOn ? "Objetivo activo" : "Sin objetivo";
+			if (beButton != null) beButton.Content = beOn ? "Break even automatico" : "Break even apagado";
+			if (trailButton != null) trailButton.Content = trailOn ? "Trailing automatico" : "Trailing apagado";
+			if (limitsButton != null) limitsButton.Content = limitsOn ? "Limites activos" : "Limites apagados";
+			if (closeModeButton != null) closeModeButton.Content = flattenOnLock ? "Cierra todo al saltar" : "Solo bloquea";
+			if (pendingModeButton != null) pendingModeButton.Content = pendingByPrice ? "Precio exacto" : "Distancia en puntos";
+		}
+
+		private void ApplyText(TextBox box, string key)
+		{
+			string value;
+			if (box == null) return;
+			if (loadedText.TryGetValue(key, out value) && value.Length > 0) box.Text = value;
+			box.LostFocus += delegate { SaveSettings(); };
+		}
+
+		private string DataFolder()
+		{
+			string root = Path.Combine(Globals.UserDataDir, "RiskControlCash");
+			Directory.CreateDirectory(root);
+			return root;
+		}
+
+		private void EnsureFolder() { DataFolder(); }
+
+		private string SettingsPath()
+		{
+			string safe = string.Join("_", Instrument.FullName.Split(Path.GetInvalidFileNameChars()));
+			return Path.Combine(DataFolder(), "settings_" + safe + ".ini");
+		}
+
+		private void DeleteSettings()
+		{
+			if (File.Exists(SettingsPath())) File.Delete(SettingsPath());
+		}
+
+		private void LoadSettings()
+		{
+			if (!File.Exists(SettingsPath())) return;
+			foreach (string line in File.ReadAllLines(SettingsPath()))
+			{
+				int cut = line.IndexOf('=');
+				if (cut < 1) continue;
+				string key = line.Substring(0, cut);
+				string value = line.Substring(cut + 1);
+				if (key == "sizeByRisk") sizeByRisk = value == "1";
+				else if (key == "targetOn") targetOn = value == "1";
+				else if (key == "beOn") beOn = value == "1";
+				else if (key == "trailOn") trailOn = value == "1";
+				else if (key == "limitsOn") limitsOn = value == "1";
+				else if (key == "flattenOnLock") flattenOnLock = value == "1";
+				else if (key == "pendingByPrice") pendingByPrice = value == "1";
+				else if (key == "lockUntil") DateTime.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out lockUntil);
+				else if (IsBoxKey(key)) loadedText[key] = value.Length > 32 ? value.Substring(0, 32) : value;
+			}
+		}
+
+		private void SaveSettings()
+		{
+			try
+			{
+				File.WriteAllLines(SettingsPath(), new[]
+				{
+					"sizeByRisk=" + (sizeByRisk ? "1" : "0"),
+					"targetOn=" + (targetOn ? "1" : "0"),
+					"beOn=" + (beOn ? "1" : "0"),
+					"trailOn=" + (trailOn ? "1" : "0"),
+					"limitsOn=" + (limitsOn ? "1" : "0"),
+					"flattenOnLock=" + (flattenOnLock ? "1" : "0"),
+					"pendingByPrice=" + (pendingByPrice ? "1" : "0"),
+					"lockUntil=" + lockUntil.ToString("o", CultureInfo.InvariantCulture),
+					BoxLine("qty", qtyBox),
+					BoxLine("risk", riskBox),
+					BoxLine("stop", stopBox),
+					BoxLine("rr", rrBox),
+					BoxLine("distance", distanceBox),
+					BoxLine("reset", resetBox),
+					BoxLine("loss", lossBox),
+					BoxLine("goal", goalBox),
+					BoxLine("maxOrder", maxOrderBox),
+					BoxLine("maxPos", maxPosBox),
+					BoxLine("beTrigger", beTriggerBox),
+					BoxLine("beOffset", beOffsetBox),
+					BoxLine("trailStart", trailStartBox),
+					BoxLine("trailDist", trailDistBox),
+					BoxLine("trailStep", trailStepBox)
+				});
+			}
+			catch (Exception ex) { Log(ex.Message); }
+		}
+
+		private void Log(string message)
+		{
+			try
+			{
+				string path = Path.Combine(DataFolder(), "eventos_" + DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".log");
+				File.AppendAllText(path, DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + " " + message + Environment.NewLine, Encoding.UTF8);
+			}
+			catch (Exception) { }
+		}
+
+		private static bool IsBoxKey(string key)
+		{
+			return key == "qty" || key == "risk" || key == "stop" || key == "rr" || key == "distance" || key == "reset"
+				|| key == "loss" || key == "goal" || key == "maxOrder" || key == "maxPos"
+				|| key == "beTrigger" || key == "beOffset" || key == "trailStart" || key == "trailDist" || key == "trailStep";
+		}
+
+		private static string BoxLine(string key, TextBox box)
+		{
+			string text = box == null ? "" : (box.Text ?? "");
+			text = text.Replace("\r", "").Replace("\n", "").Trim();
+			if (text.Length > 32) text = text.Substring(0, 32);
+			return key + "=" + text;
+		}
+
+		private static int ParseInt(TextBox box, int fallback)
+		{
+			int value;
+			if (box != null && int.TryParse((box.Text ?? "").Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out value))
+				return value;
+			return fallback;
+		}
+
+		private static double ParseDouble(TextBox box, double fallback)
+		{
+			double value;
+			if (box != null && double.TryParse((box.Text ?? "").Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value))
+				return value;
+			return fallback;
+		}
+
+		private static string Csv(string value)
+		{
+			return (value ?? "").Replace(",", " ");
+		}
+
+		private static Button ActionButton(string text, Color color)
+		{
+			return new Button { Content = text, Height = 44, Margin = new Thickness(0, 0, 6, 6), Background = new SolidColorBrush(color), Foreground = Brushes.White, BorderThickness = new Thickness(0), FontWeight = FontWeights.SemiBold };
+		}
+
+		private static Button SmallButton(string text)
+		{
+			return new Button { Content = text, Height = 36, Margin = new Thickness(0, 0, 6, 6), Padding = new Thickness(8, 0, 8, 0) };
+		}
+
+		private static TextBox NumBox(string value)
+		{
+			return new TextBox { Text = value, Height = 32, Margin = new Thickness(0, 0, 0, 6) };
+		}
+
+		private static UIElement Labeled(string label, TextBox box)
+		{
+			StackPanel row = new StackPanel();
+			row.Children.Add(new TextBlock { Text = label, FontSize = 12 });
+			row.Children.Add(box);
+			return row;
+		}
+
+		private static StackPanel Row(params UIElement[] items)
+		{
+			StackPanel row = new StackPanel { Orientation = Orientation.Horizontal };
+			foreach (UIElement item in items) row.Children.Add(item);
+			return row;
+		}
+
+		private static StackPanel StackOf(params UIElement[] items)
+		{
+			StackPanel stack = new StackPanel();
+			foreach (UIElement item in items) stack.Children.Add(item);
+			return stack;
+		}
+
+		private static Expander Section(string title, UIElement body)
+		{
+			return new Expander { Header = title, IsExpanded = false, Content = body, Margin = new Thickness(0, 0, 0, 6) };
+		}
+
+		#region Properties
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar el panel", GroupName = "General", Order = 1)]
+		public bool MostrarPanel { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(1, int.MaxValue)]
+		[Display(Name = "Escalón de contratos en forex", GroupName = "General", Order = 2)]
+		public int EscalonForex { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(0, double.MaxValue)]
+		[Display(Name = "Margen inicial por contrato", GroupName = "General", Order = 3)]
+		public double MargenPorContrato { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Atajos de teclado", GroupName = "General", Order = 4)]
+		public bool AtajosTeclado { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Volver a la configuracion inicial", GroupName = "General", Order = 5)]
+		public bool VolverAInicio { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(0, int.MaxValue)]
+		[Display(Name = "Contratos por salida parcial", GroupName = "General", Order = 6)]
+		public int ContratosSalidaParcial { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Exigir licencia", GroupName = "General", Order = 7)]
+		public bool RequireLicense { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Activar salidas automaticas", GroupName = "Salidas automaticas", Order = 1)]
+		public bool ActivarNiveles { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Medir los niveles en", GroupName = "Salidas automaticas", Order = 2)]
+		public RccLevelUnit MedirNiveles { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Dejar siempre 1 corriendo", GroupName = "Salidas automaticas", Order = 3)]
+		public bool DejarUnoCorriendo { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Stop a entrada tras el nivel 1", GroupName = "Salidas automaticas", Order = 4)]
+		public bool StopAEntradaTrasNivel1 { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(0, double.MaxValue)]
+		[Display(Name = "Nivel 1 disparo", GroupName = "Salidas automaticas", Order = 5)]
+		public double Nivel1Disparo { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(0, int.MaxValue)]
+		[Display(Name = "Nivel 1 contratos", GroupName = "Salidas automaticas", Order = 6)]
+		public int Nivel1Contratos { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(0, double.MaxValue)]
+		[Display(Name = "Nivel 2 disparo", GroupName = "Salidas automaticas", Order = 7)]
+		public double Nivel2Disparo { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(0, int.MaxValue)]
+		[Display(Name = "Nivel 2 contratos", GroupName = "Salidas automaticas", Order = 8)]
+		public int Nivel2Contratos { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(0, double.MaxValue)]
+		[Display(Name = "Nivel 3 disparo", GroupName = "Salidas automaticas", Order = 9)]
+		public double Nivel3Disparo { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(0, int.MaxValue)]
+		[Display(Name = "Nivel 3 contratos", GroupName = "Salidas automaticas", Order = 10)]
+		public int Nivel3Contratos { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Activar copytrading", GroupName = "Copytrading", Order = 1)]
+		public bool ActivarCopytrading { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Cuenta maestra", GroupName = "Copytrading", Order = 2)]
+		public string CuentaMaestra { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Tamano de las seguidoras", GroupName = "Copytrading", Order = 3)]
+		public RccCopySize TamanoSeguidoras { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Asignacion manual de contratos", GroupName = "Copytrading", Order = 4)]
+		public string AsignacionManual { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Stop y objetivo de las seguidoras", GroupName = "Copytrading", Order = 5)]
+		public RccCopyStop StopSeguidoras { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(0, int.MaxValue)]
+		[Display(Name = "Tope de contratos por seguidora", GroupName = "Copytrading", Order = 6)]
+		public int TopeSeguidora { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Seguir las reducciones de la maestra", GroupName = "Copytrading", Order = 7)]
+		public bool SeguirReducciones { get; set; }
+
+		[NinjaScriptProperty]
+		[Display(Name = "Stop limitado por el limite diario", GroupName = "Limite diario", Order = 1)]
+		public bool StopLimitadoPorDia { get; set; }
+
+		[NinjaScriptProperty]
+		[Range(0, double.MaxValue)]
+		[Display(Name = "Stop minimo aceptable (puntos)", GroupName = "Limite diario", Order = 2)]
+		public double StopMinimoAceptable { get; set; }
+		#endregion
+	}
+
+	internal struct RccSizeInput
+	{
+		public string Mode;
+		public int Qty;
+		public double Balance;
+		public double RiskPct;
+		public int StopPoints;
+		public double PointValue;
+		public double Rr;
+		public bool Target;
+		public bool Limits;
+		public int MaxPerOrder;
+		public int MaxPosition;
+		public int OpenQty;
+		public bool Forex;
+		public int ForexStep;
+		public double MarginPerContract;
+		public double BuyingPower;
+		public bool CapStop;
+		public double MaxLoss;
+		public double MinStop;
+		public double DayPnl;
+	}
+
+	internal struct RccSizeResult
+	{
+		public int Contracts;
+		public double RiskMoney;
+		public double RewardMoney;
+		public int StopPointsUsed;
+		public bool Blocked;
+		public string Reason;
+		public List<string> Notes;
+	}
+
+	internal struct RccFill
+	{
+		public string Time;
+		public string Action;
+		public int Qty;
+		public double Price;
+		public double Commission;
+		public bool Buy;
+	}
+
+	internal static class RccMath
+	{
+		public static RccSizeResult Size(RccSizeInput input)
+		{
+			RccSizeResult result = new RccSizeResult { Notes = new List<string>(), StopPointsUsed = input.StopPoints };
+			if (input.StopPoints < 1) return Block(result, "Define un stop mayor que 0 ticks.");
+			if (!(input.PointValue > 0)) return Block(result, "El instrumento no reporta valor de tick.");
+			int qty;
+			if (input.Mode == "risk")
+			{
+				double money = input.Balance * input.RiskPct / 100.0;
+				if (!(money > 0)) return Block(result, "El riesgo calculado es 0.");
+				double per = input.StopPoints * input.PointValue;
+				qty = (int)Math.Floor(money / per);
+				if (qty < 1) return Block(result, "Ni 1 unidad cabe en el riesgo: $" + per.ToString("0.00", CultureInfo.InvariantCulture) + " por unidad supera el limite.");
+			}
+			else qty = input.Qty < 1 ? 1 : input.Qty;
+			if (input.Forex)
+			{
+				int step = input.ForexStep < 1 ? 1000 : input.ForexStep;
+				qty = qty / step * step;
+				if (qty < 1) return Block(result, "Sin cantidad operable");
+			}
+			if (input.Limits && input.MaxPerOrder > 0 && qty > input.MaxPerOrder)
+			{
+				qty = input.MaxPerOrder;
+				result.Notes.Add("Recortado al tope por orden (" + input.MaxPerOrder + ").");
+			}
+			if (input.Limits && input.MaxPosition > 0)
+			{
+				int room = input.MaxPosition - Math.Max(0, input.OpenQty);
+				if (room < 1) return Block(result, "Ya estas en el tope de posicion (" + input.MaxPosition + ").");
+				if (qty > room)
+				{
+					qty = room;
+					result.Notes.Add("Recortado al tope de posicion (" + input.MaxPosition + ").");
+				}
+			}
+			if (input.MarginPerContract > 0)
+			{
+				int room = (int)Math.Floor(input.BuyingPower / input.MarginPerContract);
+				if (room < 1) return Block(result, "Margen insuficiente.");
+				if (qty > room)
+				{
+					qty = room;
+					result.Notes.Add("Recortado por margen disponible.");
+				}
+			}
+			int stopUsed = input.StopPoints;
+			if (input.Limits && input.CapStop && input.MaxLoss > 0)
+			{
+				double left = input.MaxLoss + Math.Min(input.DayPnl, 0);
+				if (left <= 0) return Block(result, "Sin margen: ya agotaste el límite de pérdida del día.");
+				int affordable = (int)Math.Floor(left / (input.PointValue * qty));
+				double minStop = input.MinStop > 0 ? input.MinStop : input.StopPoints * 0.25;
+				if (affordable < minStop) return Block(result, "Te quedan $" + left.ToString("0.00", CultureInfo.InvariantCulture) + " del límite diario: no dan ni para un stop de " + minStop.ToString(CultureInfo.InvariantCulture) + " puntos.");
+				if (affordable < input.StopPoints)
+				{
+					stopUsed = affordable;
+					result.Notes.Add("Stop ajustado a " + stopUsed + " puntos: te quedan $" + left.ToString("0.00", CultureInfo.InvariantCulture) + " del límite diario.");
+				}
+			}
+			result.Contracts = qty;
+			result.StopPointsUsed = stopUsed;
+			result.RiskMoney = qty * stopUsed * input.PointValue;
+			result.RewardMoney = input.Target ? qty * input.StopPoints * input.PointValue * input.Rr : 0;
+			result.Blocked = false;
+			return result;
+		}
+
+		private static RccSizeResult Block(RccSizeResult result, string reason)
+		{
+			result.Blocked = true;
+			result.Reason = reason;
+			result.Contracts = 0;
+			return result;
+		}
+	}
+}
+
+#region NinjaScript generated code. Neither change nor remove.
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
+	{
+		private RiskControlCash[] cacheRiskControlCash;
+		public RiskControlCash RiskControlCash()
+		{
+			return RiskControlCash(Input);
+		}
+
+		public RiskControlCash RiskControlCash(ISeries<double> input)
+		{
+			if (cacheRiskControlCash != null)
+				for (int idx = 0; idx < cacheRiskControlCash.Length; idx++)
+					if (cacheRiskControlCash[idx] != null && cacheRiskControlCash[idx].EqualsInput(input))
+						return cacheRiskControlCash[idx];
+			return CacheIndicator<RiskControlCash>(new RiskControlCash(), input, ref cacheRiskControlCash);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RiskControlCash RiskControlCash()
+		{
+			return indicator.RiskControlCash(Input);
+		}
+
+		public Indicators.RiskControlCash RiskControlCash(ISeries<double> input)
+		{
+			return indicator.RiskControlCash(input);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RiskControlCash RiskControlCash()
+		{
+			return indicator.RiskControlCash(Input);
+		}
+
+		public Indicators.RiskControlCash RiskControlCash(ISeries<double> input)
+		{
+			return indicator.RiskControlCash(input);
+		}
+	}
+}
+#endregion

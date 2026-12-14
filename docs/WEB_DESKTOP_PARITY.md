@@ -1,8 +1,8 @@
 # Hashcod Codespace — Virtual / Desktop Parity Policy
 
-### Parity note: NinjaTrader 8 alignment
+### Parity note: NinjaTrader 8 / Risk Control Cash
 
-- `/ninjatrader8` is a blank white page until the first feature exists. `router.php` and `ninjatrader8-blank.php` are the canonical source for the hosted site and the local loopback runtime. There is no separate copy under `local-app/desktop`. See `docs/NINJATRADER8.md`.
+- `/ninjatrader8` serves the Risk Control Cash page and `RiskControlCash.cs` from `router.php`, `ninjatrader8-page.php` and `ninjatrader8/`. The hosted site and the local loopback runtime use that same source. There is no copy under `local-app/desktop`. See `docs/NINJATRADER8.md`.
 
 ### Native Markdown editing tools
 

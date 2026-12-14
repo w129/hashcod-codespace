@@ -22,6 +22,7 @@ import {
   AnimatedSegmentedControl,
   AnimatedValue,
 } from './AnimateUi.jsx';
+import { ManualDialog, ManualIcon } from './ManualDialog.jsx';
 import { PlatformLogos } from './PlatformLogos.jsx';
 import { RepoCard } from './RepoCard.jsx';
 
@@ -75,6 +76,7 @@ export function NinjaTraderApp({
   const [quoteTone, setQuoteTone] = useState('muted'); // muted | ok | error
   const [barQuery, setBarQuery] = useState('');
   const [openBars, setOpenBars] = useState([]);
+  const [manualOpen, setManualOpen] = useState(false);
   const barsSectionRef = useRef(null);
   const scriptsSectionRef = useRef(null);
 
@@ -264,10 +266,27 @@ export function NinjaTraderApp({
             <span className="nt8-crumb-sep" aria-hidden="true">/</span>
             <span className="nt8-crumb-route">ninjatrader8</span>
           </div>
-          <span className="nt8-status-pill">
-            <Terminal size={12} strokeWidth={2} aria-hidden="true" />
-            {initialScripts.length} scripts C# · Serde validated
-          </span>
+          <div className="nt8-topbar-actions">
+            <span className="nt8-status-pill">
+              <Terminal size={12} strokeWidth={2} aria-hidden="true" />
+              {initialScripts.length} scripts C# · Serde validated
+            </span>
+            <motion.button
+              id="open-manual"
+              type="button"
+              className="nt8-btn nt8-btn--outline nt8-btn--sm nt8-manual-trigger"
+              aria-haspopup="dialog"
+              aria-expanded={manualOpen}
+              aria-controls="nt8-manual-dialog"
+              aria-label="Abrir manual de instalación en NinjaTrader 8"
+              whileTap={reduced ? undefined : { scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 550, damping: 30 }}
+              onClick={() => setManualOpen(true)}
+            >
+              <ManualIcon size={17} />
+              <span>Manual</span>
+            </motion.button>
+          </div>
         </div>
 
         {/* Hero */}
@@ -850,6 +869,11 @@ export function NinjaTraderApp({
           </p>
         </footer>
       </div>
+      <ManualDialog
+        open={manualOpen}
+        onClose={() => setManualOpen(false)}
+        scriptCount={initialScripts.length}
+      />
     </MotionConfig>
   );
 }

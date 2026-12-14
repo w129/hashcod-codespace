@@ -1,0 +1,87 @@
+// RCC Estimador de Margen para NinjaTrader 8.
+// Categoria: Riesgo | Generado y validado con esquema tipado Serde (serde-rs/serde).
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\ y compila con F5.
+// Solo analisis y dibujo sobre el grafico. No envia ordenes.
+#region Using declarations
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Windows.Media;
+using System.Xml.Serialization;
+using NinjaTrader.Data;
+using NinjaTrader.Gui;
+using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
+#endregion
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public class RccMarginEstimator : Indicator
+	{
+		protected override void OnStateChange()
+		{
+			if (State == State.SetDefaults)
+			{
+				Name = "RCC Estimador de Margen";
+				Description = "Calcula el máximo de contratos permitidos según capital disponible y margen por contrato. No envia ordenes.";
+				Calculate = Calculate.OnBarClose;
+				IsOverlay = true;
+				DisplayInDataBox = true;
+				DrawOnPricePanel = true;
+				PaintPriceMarkers = false;
+				IsSuspendedWhileInactive = true;
+				ParamA = 5000;
+				ParamB = 500;
+				ParamC = 0.8;
+			}
+		}
+
+		protected override void OnBarUpdate()
+		{
+			double usable = ParamA * Math.Min(1.0, Math.Max(0.1, ParamC));
+			int maxC = ParamB > 0 ? (int)Math.Floor(usable / ParamB) : 0;
+			string txt = string.Format(CultureInfo.InvariantCulture, "Margen util ${0:0} | Max seguro: {1} contratos", usable, maxC);
+			Draw.TextFixed(this, "RccMarginEstimator", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+		}
+
+		[NinjaScriptProperty]
+		[Range(0.01, double.MaxValue)]
+		[Display(Name = "Parametro principal", Order = 1, GroupName = "Parametros")]
+		public double ParamA { get; set; }
+		[NinjaScriptProperty]
+		[Range(0, double.MaxValue)]
+		[Display(Name = "Parametro secundario", Order = 2, GroupName = "Parametros")]
+		public double ParamB { get; set; }
+		[NinjaScriptProperty]
+		[Range(0, double.MaxValue)]
+		[Display(Name = "Parametro auxiliar", Order = 3, GroupName = "Parametros")]
+		public double ParamC { get; set; }
+	}
+}
+
+#region NinjaScript generated code. Neither change nor remove.
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
+	{
+		private RccMarginEstimator[] cacheRccMarginEstimator;
+		public RccMarginEstimator RccMarginEstimator(double paramA, double paramB, double paramC)
+		{
+			return RccMarginEstimator(Input, paramA, paramB, paramC);
+		}
+
+		public RccMarginEstimator RccMarginEstimator(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			if (cacheRccMarginEstimator != null)
+				for (int idx = 0; idx < cacheRccMarginEstimator.Length; idx++)
+					if (cacheRccMarginEstimator[idx] != null && Math.Abs(cacheRccMarginEstimator[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccMarginEstimator[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccMarginEstimator[idx].ParamC - paramC) < 1e-9 && cacheRccMarginEstimator[idx].EqualsInput(input))
+						return cacheRccMarginEstimator[idx];
+			return CacheIndicator<RccMarginEstimator>(new RccMarginEstimator() { ParamA = paramA, ParamB = paramB, ParamC = paramC }, input, ref cacheRccMarginEstimator);
+		}
+	}
+}
+#endregion

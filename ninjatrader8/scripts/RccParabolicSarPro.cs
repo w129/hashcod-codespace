@@ -1,0 +1,88 @@
+// RCC Parabolic SAR para NinjaTrader 8.
+// Categoria: Tendencia | Generado y validado con esquema tipado Serde (serde-rs/serde).
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\ y compila con F5.
+// Solo analisis y dibujo sobre el grafico. No envia ordenes.
+#region Using declarations
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Windows.Media;
+using System.Xml.Serialization;
+using NinjaTrader.Data;
+using NinjaTrader.Gui;
+using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
+#endregion
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public class RccParabolicSarPro : Indicator
+	{
+		protected override void OnStateChange()
+		{
+			if (State == State.SetDefaults)
+			{
+				Name = "RCC Parabolic SAR";
+				Description = "Parabolic SAR de seguimiento con puntos sobre o bajo el precio para gestionar trailing. No envia ordenes.";
+				Calculate = Calculate.OnBarClose;
+				IsOverlay = true;
+				DisplayInDataBox = true;
+				DrawOnPricePanel = true;
+				PaintPriceMarkers = false;
+				IsSuspendedWhileInactive = true;
+				Accel = 0.02;
+				AccelMax = 0.2;
+				AccelStep = 0.02;
+				AddPlot(new Stroke(Brushes.DarkOrange, 2), PlotStyle.Dot, "PSAR");
+			}
+		}
+
+		protected override void OnBarUpdate()
+		{
+			if (CurrentBar < 5) return;
+			double psar = ParabolicSAR(Accel, AccelMax, AccelStep)[0];
+			Values[0][0] = psar;
+			PlotBrushes[0][0] = psar < Close[0] ? Brushes.ForestGreen : Brushes.Crimson;
+		}
+
+		[NinjaScriptProperty]
+		[Range(0.005, double.MaxValue)]
+		[Display(Name = "Aceleracion", Order = 1, GroupName = "Parametros")]
+		public double Accel { get; set; }
+		[NinjaScriptProperty]
+		[Range(0.05, double.MaxValue)]
+		[Display(Name = "Aceleracion maxima", Order = 2, GroupName = "Parametros")]
+		public double AccelMax { get; set; }
+		[NinjaScriptProperty]
+		[Range(0.005, double.MaxValue)]
+		[Display(Name = "Paso", Order = 3, GroupName = "Parametros")]
+		public double AccelStep { get; set; }
+	}
+}
+
+#region NinjaScript generated code. Neither change nor remove.
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
+	{
+		private RccParabolicSarPro[] cacheRccParabolicSarPro;
+		public RccParabolicSarPro RccParabolicSarPro(double accel, double accelMax, double accelStep)
+		{
+			return RccParabolicSarPro(Input, accel, accelMax, accelStep);
+		}
+
+		public RccParabolicSarPro RccParabolicSarPro(ISeries<double> input, double accel, double accelMax, double accelStep)
+		{
+			if (cacheRccParabolicSarPro != null)
+				for (int idx = 0; idx < cacheRccParabolicSarPro.Length; idx++)
+					if (cacheRccParabolicSarPro[idx] != null && Math.Abs(cacheRccParabolicSarPro[idx].Accel - accel) < 1e-9 && Math.Abs(cacheRccParabolicSarPro[idx].AccelMax - accelMax) < 1e-9 && Math.Abs(cacheRccParabolicSarPro[idx].AccelStep - accelStep) < 1e-9 && cacheRccParabolicSarPro[idx].EqualsInput(input))
+						return cacheRccParabolicSarPro[idx];
+			return CacheIndicator<RccParabolicSarPro>(new RccParabolicSarPro() { Accel = accel, AccelMax = accelMax, AccelStep = accelStep }, input, ref cacheRccParabolicSarPro);
+		}
+	}
+}
+#endregion

@@ -86,6 +86,32 @@ foreach (ninjatrader8ExtraScripts() as $script) {
 }
 [$missingStatus] = $get('/ninjatrader8/Nope.cs');
 check($missingStatus === 404, 'un .cs ajeno no se sirve');
+[$missingJsonStatus] = $get('/ninjatrader8/script?file=../router.php');
+check($missingJsonStatus === 404, 'traversal en /ninjatrader8/script bloqueado');
+[$catStatus, $catHeaders, $catBody] = $get('/ninjatrader8/scripts-catalog.json');
+check($catStatus === 200 && stripos($catHeaders, 'application/json') !== false, 'scripts-catalog.json se sirve');
+$manifest = json_decode($catBody, true);
+check(is_array($manifest) && (int)($manifest['total_scripts'] ?? 0) === 204 && (int)($manifest['library_scripts'] ?? 0) === 200, 'catálogo Serde reporta 204 totales y 200 nuevos');
+$libCount = 0;
+foreach ($manifest['scripts'] as $entry) {
+    $resolved = ninjatrader8AllowedSource((string)($entry['file'] ?? ''));
+    check($resolved !== null && is_file($resolved), ($entry['file'] ?? '?') . ' existe en allowlist');
+    $raw = (string)file_get_contents($resolved);
+    check(hash('sha256', $raw) === (string)($entry['sha256'] ?? ''), ($entry['file'] ?? '?') . ' coincide con SHA-256 Serde');
+    if (empty($entry['featured'])) {
+        check(str_contains($raw, 'class ' . $entry['class_name'] . ' : Indicator'), $entry['file'] . ' declara Indicator');
+        check(str_contains($raw, 'OnBarUpdate') && str_contains($raw, 'NinjaScript generated code') && !str_contains($raw, 'CreateOrder'), $entry['file'] . ' es seguro y sin CreateOrder');
+        if (!in_array($entry['file'], ['RccPriorDay.cs', 'RccApertura.cs', 'RccContratos.cs'], true)) {
+            $libCount++;
+        }
+    }
+}
+check($libCount === 200, 'exactamente 200 scripts nuevos validados en disco');
+[$sampleStatus, $sampleHeaders, $sampleBody] = $get('/ninjatrader8/RccSuperTrend.cs');
+check($sampleStatus === 200 && stripos($sampleHeaders, 'text/plain') !== false && str_contains($sampleBody, 'class RccSuperTrend : Indicator'), 'RccSuperTrend.cs se descarga vía HTTP');
+[$jsonScriptStatus, $jsonScriptHeaders, $jsonScriptBody] = $get('/ninjatrader8/script?file=RccVwapBands.cs');
+$jsonScript = json_decode($jsonScriptBody, true);
+check($jsonScriptStatus === 200 && stripos($jsonScriptHeaders, 'application/json') !== false && !empty($jsonScript['ok']) && str_contains((string)($jsonScript['code'] ?? ''), 'class RccVwapBands : Indicator'), '/ninjatrader8/script entrega código JSON seguro');
 [$badStatus] = $get('/ninjatrader8/quote?symbol=https://evil');
 check($badStatus === 400, 'un símbolo inválido no sale a la red');
 [$postStatus, $postHeaders] = $get('/ninjatrader8', 'POST');

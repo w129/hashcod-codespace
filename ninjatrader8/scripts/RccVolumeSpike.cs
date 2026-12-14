@@ -1,0 +1,86 @@
+// RCC Picos de Volumen para NinjaTrader 8.
+// Categoria: Volumen | Generado y validado con esquema tipado Serde (serde-rs/serde).
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\ y compila con F5.
+// Solo analisis y dibujo sobre el grafico. No envia ordenes.
+#region Using declarations
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Windows.Media;
+using System.Xml.Serialization;
+using NinjaTrader.Data;
+using NinjaTrader.Gui;
+using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
+#endregion
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public class RccVolumeSpike : Indicator
+	{
+		protected override void OnStateChange()
+		{
+			if (State == State.SetDefaults)
+			{
+				Name = "RCC Picos de Volumen";
+				Description = "Destaca en el gráfico las barras con volumen superior a 2.2x su promedio reciente. No envia ordenes.";
+				Calculate = Calculate.OnBarClose;
+				IsOverlay = true;
+				DisplayInDataBox = true;
+				DrawOnPricePanel = true;
+				PaintPriceMarkers = false;
+				IsSuspendedWhileInactive = true;
+				Period = 20;
+				Multiplier = 2.2;
+				AddPlot(new Stroke(Brushes.DarkOrange, 3), PlotStyle.Dot, "VolSpike");
+			}
+		}
+
+		protected override void OnBarUpdate()
+		{
+			if (CurrentBar < Period) return;
+			double avg = Math.Max(1.0, SMA(Volume, Period)[0]);
+			if (Volume[0] >= avg * Multiplier)
+			{
+				Values[0][0] = Close[0] >= Open[0] ? Low[0] - TickSize * 3 : High[0] + TickSize * 3;
+				PlotBrushes[0][0] = Close[0] >= Open[0] ? Brushes.ForestGreen : Brushes.Crimson;
+			}
+		}
+
+		[NinjaScriptProperty]
+		[Range(3, int.MaxValue)]
+		[Display(Name = "Media volumen", Order = 1, GroupName = "Parametros")]
+		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Range(1.2, double.MaxValue)]
+		[Display(Name = "Multiplicador", Order = 2, GroupName = "Parametros")]
+		public double Multiplier { get; set; }
+	}
+}
+
+#region NinjaScript generated code. Neither change nor remove.
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
+	{
+		private RccVolumeSpike[] cacheRccVolumeSpike;
+		public RccVolumeSpike RccVolumeSpike(int period, double multiplier)
+		{
+			return RccVolumeSpike(Input, period, multiplier);
+		}
+
+		public RccVolumeSpike RccVolumeSpike(ISeries<double> input, int period, double multiplier)
+		{
+			if (cacheRccVolumeSpike != null)
+				for (int idx = 0; idx < cacheRccVolumeSpike.Length; idx++)
+					if (cacheRccVolumeSpike[idx] != null && cacheRccVolumeSpike[idx].Period == period && Math.Abs(cacheRccVolumeSpike[idx].Multiplier - multiplier) < 1e-9 && cacheRccVolumeSpike[idx].EqualsInput(input))
+						return cacheRccVolumeSpike[idx];
+			return CacheIndicator<RccVolumeSpike>(new RccVolumeSpike() { Period = period, Multiplier = multiplier }, input, ref cacheRccVolumeSpike);
+		}
+	}
+}
+#endregion

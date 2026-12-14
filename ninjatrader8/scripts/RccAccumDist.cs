@@ -1,0 +1,78 @@
+// RCC Acumulación/Distribución para NinjaTrader 8.
+// Categoria: Volumen | Generado y validado con esquema tipado Serde (serde-rs/serde).
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\ y compila con F5.
+// Solo analisis y dibujo sobre el grafico. No envia ordenes.
+#region Using declarations
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Windows.Media;
+using System.Xml.Serialization;
+using NinjaTrader.Data;
+using NinjaTrader.Gui;
+using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
+#endregion
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public class RccAccumDist : Indicator
+	{
+		protected override void OnStateChange()
+		{
+			if (State == State.SetDefaults)
+			{
+				Name = "RCC Acumulación/Distribución";
+				Description = "Línea A/D clásica con media móvil de señal para detectar divergencias. No envia ordenes.";
+				Calculate = Calculate.OnBarClose;
+				IsOverlay = false;
+				DisplayInDataBox = true;
+				DrawOnPricePanel = true;
+				PaintPriceMarkers = false;
+				IsSuspendedWhileInactive = true;
+				SignalPeriod = 20;
+				AddPlot(Brushes.RoyalBlue, "ADL");
+				AddPlot(Brushes.DarkOrange, "Signal");
+			}
+		}
+
+		protected override void OnBarUpdate()
+		{
+			if (CurrentBar < SignalPeriod) return;
+			Values[0][0] = ADL()[0];
+			Values[1][0] = EMA(ADL(), SignalPeriod)[0];
+		}
+
+		[NinjaScriptProperty]
+		[Range(2, int.MaxValue)]
+		[Display(Name = "Periodo senal", Order = 1, GroupName = "Parametros")]
+		public int SignalPeriod { get; set; }
+	}
+}
+
+#region NinjaScript generated code. Neither change nor remove.
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
+	{
+		private RccAccumDist[] cacheRccAccumDist;
+		public RccAccumDist RccAccumDist(int signalPeriod)
+		{
+			return RccAccumDist(Input, signalPeriod);
+		}
+
+		public RccAccumDist RccAccumDist(ISeries<double> input, int signalPeriod)
+		{
+			if (cacheRccAccumDist != null)
+				for (int idx = 0; idx < cacheRccAccumDist.Length; idx++)
+					if (cacheRccAccumDist[idx] != null && cacheRccAccumDist[idx].SignalPeriod == signalPeriod && cacheRccAccumDist[idx].EqualsInput(input))
+						return cacheRccAccumDist[idx];
+			return CacheIndicator<RccAccumDist>(new RccAccumDist() { SignalPeriod = signalPeriod }, input, ref cacheRccAccumDist);
+		}
+	}
+}
+#endregion

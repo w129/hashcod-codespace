@@ -4,11 +4,18 @@ import { NinjaTraderApp } from './NinjaTraderApp.jsx';
 
 function readInitialData(root) {
   let scripts = [];
+  let categories = [];
   try {
     const raw = root.getAttribute('data-nt8-scripts');
     if (raw) scripts = JSON.parse(raw);
   } catch (_) {
     scripts = [];
+  }
+  try {
+    const rawCats = root.getAttribute('data-nt8-categories');
+    if (rawCats) categories = JSON.parse(rawCats);
+  } catch (_) {
+    categories = [];
   }
 
   const bars = [];
@@ -21,16 +28,21 @@ function readInitialData(root) {
     bars.push({ n, title, about, code, lineCount });
   });
 
-  return { scripts, bars };
+  return { scripts, categories, bars };
 }
 
 function mount() {
   const root = document.getElementById('nt8-root');
   if (!root) return;
   const cspNonce = root.getAttribute('data-csp-nonce') || '';
-  const { scripts, bars } = readInitialData(root);
+  const { scripts, categories, bars } = readInitialData(root);
   createRoot(root).render(
-    <NinjaTraderApp initialScripts={scripts} initialBars={bars} cspNonce={cspNonce} />
+    <NinjaTraderApp
+      initialScripts={scripts}
+      initialCategories={categories}
+      initialBars={bars}
+      cspNonce={cspNonce}
+    />
   );
 }
 

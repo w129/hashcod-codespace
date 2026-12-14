@@ -12,6 +12,7 @@ import {
 import { CopyButton } from './AnimateUi.jsx';
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
+const codeCache = new Map();
 
 /**
  * RepoCard — shadcn-style repository card component adapted for NinjaTrader 8 scripts.
@@ -35,9 +36,12 @@ export function RepoCard({
   onJumpToBars,
 }) {
   const reduced = useReducedMotion();
+  const cached = initialCode || codeCache.get(repo) || '';
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [previewCode, setPreviewCode] = useState(initialCode);
-  const [previewState, setPreviewState] = useState(initialCode ? 'ready' : 'idle');
+  const [previewCode, setPreviewCode] = useState(cached);
+  const [previewState, setPreviewState] = useState(cached ? 'ready' : 'idle');
+
+  const jsonUrl = `/ninjatrader8/script?file=${encodeURIComponent(repo)}`;
 
   const togglePreview = useCallback(async () => {
     if (featured && typeof onJumpToBars === 'function') {
@@ -52,23 +56,24 @@ export function RepoCard({
     if (previewCode || previewState === 'loading') return;
     setPreviewState('loading');
     try {
-      const response = await fetch(href, { headers: { Accept: 'text/plain' } });
+      const response = await fetch(jsonUrl, { headers: { Accept: 'application/json' } });
       if (!response.ok) throw new Error('status-' + response.status);
-      const text = await response.text();
-      setPreviewCode(text);
+      const data = await response.json();
+      if (!data || !data.ok || typeof data.code !== 'string') throw new Error('bad-payload');
+      codeCache.set(repo, data.code);
+      setPreviewCode(data.code);
       setPreviewState('ready');
     } catch (_) {
       setPreviewState('error');
     }
-  }, [featured, href, onJumpToBars, previewCode, previewOpen, previewState]);
+  }, [featured, jsonUrl, onJumpToBars, previewCode, previewOpen, previewState, repo]);
 
   return (
     <motion.article
-      layout={reduced ? false : 'position'}
       className={`nt8-repo-card nt8-repo-card--${variant}`}
-      initial={reduced ? false : { opacity: 0, y: 10 }}
+      initial={reduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_OUT }}
+      transition={reduced ? { duration: 0 } : { duration: 0.2, ease: EASE_OUT }}
     >
       <div className="nt8-repo-top">
         <div className="nt8-repo-identity">
@@ -116,8 +121,9 @@ export function RepoCard({
         <div className="nt8-repo-actions">
           <CopyButton
             id={featured ? 'copy-file' : undefined}
-            text={initialCode || undefined}
+            text={previewCode || undefined}
             fetchUrl={href}
+            fetchJsonUrl={jsonUrl}
             label="Copiar"
             copiedLabel="Copiado"
             variant={featured ? 'primary' : 'outline'}
@@ -161,7 +167,7 @@ export function RepoCard({
               initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0, filter: 'blur(2px)' }}
               animate={reduced ? { opacity: 1 } : { height: 'auto', opacity: 1, filter: 'blur(0px)' }}
               exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0, filter: 'blur(2px)' }}
-              transition={reduced ? { duration: 0.12 } : { duration: 0.25, ease: EASE_OUT }}
+              transition={reduced ? { duration: 0.12 } : { duration: 0.24, ease: EASE_OUT }}
             >
               <div className="nt8-repo-preview">
                 {previewState === 'loading' && (

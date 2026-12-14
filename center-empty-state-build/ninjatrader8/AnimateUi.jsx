@@ -36,6 +36,7 @@ async function writeClipboard(text) {
 export function CopyButton({
   text,
   fetchUrl,
+  fetchJsonUrl,
   label = 'Copiar',
   copiedLabel = 'Copiado',
   errorLabel = 'Error al copiar',
@@ -68,11 +69,19 @@ export function CopyButton({
     if (status === 'loading') return;
     try {
       let content = text;
-      if (content === undefined && fetchUrl) {
+      if (content === undefined && (fetchJsonUrl || fetchUrl)) {
         setStatus('loading');
-        const res = await fetch(fetchUrl, { headers: { Accept: 'text/plain' } });
-        if (!res.ok) throw new Error('status-' + res.status);
-        content = await res.text();
+        if (fetchJsonUrl) {
+          const res = await fetch(fetchJsonUrl, { headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error('status-' + res.status);
+          const data = await res.json();
+          if (!data || !data.ok || typeof data.code !== 'string') throw new Error('bad-payload');
+          content = data.code;
+        } else {
+          const res = await fetch(fetchUrl, { headers: { Accept: 'text/plain' } });
+          if (!res.ok) throw new Error('status-' + res.status);
+          content = await res.text();
+        }
       }
       await writeClipboard(String(content ?? ''));
       setStatus('copied');
@@ -82,7 +91,7 @@ export function CopyButton({
       setStatus('error');
       scheduleReset();
     }
-  }, [fetchUrl, onCopied, scheduleReset, status, text]);
+  }, [fetchJsonUrl, fetchUrl, onCopied, scheduleReset, status, text]);
 
   const iconMotion = reduced
     ? {

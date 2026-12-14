@@ -1,0 +1,3949 @@
+{
+  "schema_version": 1,
+  "generator": "tools/nt8-serde-catalog (Rust + serde-rs/serde)",
+  "serde_repo": "https://github.com/serde-rs/serde.git",
+  "total_scripts": 204,
+  "library_scripts": 200,
+  "categories": [
+    {
+      "key": "core",
+      "label": "Panel principal",
+      "count": 1
+    },
+    {
+      "key": "base_rcc",
+      "label": "Base RCC",
+      "count": 3
+    },
+    {
+      "key": "trend",
+      "label": "Tendencia",
+      "count": 20
+    },
+    {
+      "key": "momentum",
+      "label": "Momento",
+      "count": 20
+    },
+    {
+      "key": "volatility",
+      "label": "Volatilidad",
+      "count": 20
+    },
+    {
+      "key": "volume",
+      "label": "Volumen",
+      "count": 20
+    },
+    {
+      "key": "structure",
+      "label": "Estructura",
+      "count": 20
+    },
+    {
+      "key": "price_action",
+      "label": "Velas",
+      "count": 20
+    },
+    {
+      "key": "risk",
+      "label": "Riesgo",
+      "count": 20
+    },
+    {
+      "key": "sessions",
+      "label": "Sesiones",
+      "count": 20
+    },
+    {
+      "key": "quant",
+      "label": "Estadística",
+      "count": 20
+    },
+    {
+      "key": "multi_market",
+      "label": "Multi-Mercado",
+      "count": 20
+    }
+  ],
+  "scripts": [
+    {
+      "file": "RiskControlCash.cs",
+      "class_name": "RiskControlCash",
+      "name": "Risk Control Cash",
+      "about": "Consola de riesgo sobre el gráfico: tamaño por porcentaje o fijo, stop, objetivo OCO, break even, trailing, límite diario, copytrading y diario CSV.",
+      "category": "core",
+      "category_label": "Panel principal",
+      "featured": true,
+      "is_overlay": true,
+      "tags": [
+        "panel",
+        "riesgo",
+        "oco",
+        "diario"
+      ],
+      "lines": 1628,
+      "bytes": 62519,
+      "size_label": "61.1 KB",
+      "sha256": "51f5dcb2aff90bb9486c7de8431156c117b6e71a01f94ef8b1c1f6a8572be1e7"
+    },
+    {
+      "file": "RccPriorDay.cs",
+      "class_name": "RccPriorDay",
+      "name": "RCC Día previo",
+      "about": "Dibuja el máximo, el mínimo y el cierre del día anterior.",
+      "category": "base_rcc",
+      "category_label": "Base RCC",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "niveles",
+        "diaprevio",
+        "overlay"
+      ],
+      "lines": 97,
+      "bytes": 2731,
+      "size_label": "2.7 KB",
+      "sha256": "bc66a2c74b65aecaf135143cb96c1bcc2425b130e822c28811e010b4ab2154b6"
+    },
+    {
+      "file": "RccApertura.cs",
+      "class_name": "RccApertura",
+      "name": "RCC Apertura",
+      "about": "Dibuja el precio de apertura de la sesión.",
+      "category": "base_rcc",
+      "category_label": "Base RCC",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "apertura",
+        "sesion",
+        "overlay"
+      ],
+      "lines": 95,
+      "bytes": 2502,
+      "size_label": "2.4 KB",
+      "sha256": "6035d3fd1d9abf061899e28d942433692a50ceaccd3c5ffa85a72bc9e75de19f"
+    },
+    {
+      "file": "RccContratos.cs",
+      "class_name": "RccContratos",
+      "name": "RCC Contratos",
+      "about": "Escribe cuántos contratos caben en el riesgo, con el valor del punto del instrumento.",
+      "category": "base_rcc",
+      "category_label": "Base RCC",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "riesgo",
+        "contratos",
+        "sizing"
+      ],
+      "lines": 134,
+      "bytes": 5003,
+      "size_label": "4.9 KB",
+      "sha256": "60a618bb221c66ab4292d2e7b9b3c41acd9a457f53dbb0849e7b14d131bd87b3"
+    },
+    {
+      "file": "RccEmaRibbon.cs",
+      "class_name": "RccEmaRibbon",
+      "name": "RCC Cinta Triple EMA",
+      "about": "Tres medias exponenciales (8, 21 y 55) para leer alineación de tendencia y retrocesos dinámicos.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "ema",
+        "tendencia",
+        "medias"
+      ],
+      "lines": 90,
+      "bytes": 3197,
+      "size_label": "3.1 KB",
+      "sha256": "59fe350da8bfaef394178522418a94ab95a3f0d81c55d3690b4c0ad2fccfc343"
+    },
+    {
+      "file": "RccVwapBands.cs",
+      "class_name": "RccVwapBands",
+      "name": "RCC VWAP con Bandas σ",
+      "about": "VWAP de sesión calculado sin requerir Order Flow+ con bandas de ±1σ y ±2σ.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "vwap",
+        "bandas",
+        "institucional"
+      ],
+      "lines": 106,
+      "bytes": 3548,
+      "size_label": "3.5 KB",
+      "sha256": "93555948f54bda595ec663d7d7022d8cf13f4bf1183067f7ef7f88cddbf21169"
+    },
+    {
+      "file": "RccSuperTrend.cs",
+      "class_name": "RccSuperTrend",
+      "name": "RCC SuperTrend ATR",
+      "about": "Línea dinámica de tendencia basada en ATR con cambio automático alcista/bajista.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "supertrend",
+        "atr",
+        "stop"
+      ],
+      "lines": 102,
+      "bytes": 3810,
+      "size_label": "3.7 KB",
+      "sha256": "de7669cf4713c283a621a4bb420c8af6df093d0593e537a1d2accce647c923e4"
+    },
+    {
+      "file": "RccHullSlope.cs",
+      "class_name": "RccHullSlope",
+      "name": "RCC Hull MA Pendiente",
+      "about": "Media de Hull (HMA) de bajo retraso con cambio de color según su pendiente barra a barra.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "hma",
+        "pendiente",
+        "tendencia"
+      ],
+      "lines": 79,
+      "bytes": 2556,
+      "size_label": "2.5 KB",
+      "sha256": "9a942e88b1a1d5b1ec0fc7dd032392ca63059c9e9207411bebeeb3e6398d027a"
+    },
+    {
+      "file": "RccKamaTrend.cs",
+      "class_name": "RccKamaTrend",
+      "name": "RCC KAMA Adaptativa",
+      "about": "Media adaptativa de Kaufman que frena en lateral y acelera cuando hay tendencia direccional.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "kama",
+        "adaptativa",
+        "eficiencia"
+      ],
+      "lines": 101,
+      "bytes": 3740,
+      "size_label": "3.7 KB",
+      "sha256": "4d7fd37bbde8abeb065c0e482c3f8f2c0cb1593ea184c4b012086f11f0918133"
+    },
+    {
+      "file": "RccTemaCross.cs",
+      "class_name": "RccTemaCross",
+      "name": "RCC Cruce TEMA",
+      "about": "Cruce de dos Triple EMA (9 y 21) para entradas tempranas con menor retardo.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "tema",
+        "cruce",
+        "rapida"
+      ],
+      "lines": 89,
+      "bytes": 3155,
+      "size_label": "3.1 KB",
+      "sha256": "b9eab8d1b5378f15b68264464bae8ad39782d1c87d76b7e531de69561a5f4446"
+    },
+    {
+      "file": "RccDemaSlope.cs",
+      "class_name": "RccDemaSlope",
+      "name": "RCC DEMA Direccional",
+      "about": "Doble media exponencial (DEMA 20) coloreada en vivo por dirección de la pendiente.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "dema",
+        "pendiente",
+        "tendencia"
+      ],
+      "lines": 79,
+      "bytes": 2544,
+      "size_label": "2.5 KB",
+      "sha256": "33a52c42c52fb93df8ff7d0727cc7deb480eb6138dc4de8c5a72268477f1c997"
+    },
+    {
+      "file": "RccWmaCloud.cs",
+      "class_name": "RccWmaCloud",
+      "name": "RCC Nube WMA",
+      "about": "Par de medias ponderadas (10 y 30) para detectar cambios de sesgo intradía.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "wma",
+        "nube",
+        "sesgo"
+      ],
+      "lines": 83,
+      "bytes": 2776,
+      "size_label": "2.7 KB",
+      "sha256": "870676de698f5d7fe61a95afe1ddb1e11dc7b0c2b7dde27959055f983b5a4f7f"
+    },
+    {
+      "file": "RccLinRegChannel.cs",
+      "class_name": "RccLinRegChannel",
+      "name": "RCC Canal Regresión Lineal",
+      "about": "Línea de regresión lineal con canales superior e inferior a ±2 desviaciones estándar.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "regresion",
+        "canal",
+        "desviacion"
+      ],
+      "lines": 87,
+      "bytes": 3030,
+      "size_label": "3.0 KB",
+      "sha256": "645eb6c8ff0f5f2a5bd1ad2aeb571ae04fdd741a2b4620fdedd4d4f0f6693809"
+    },
+    {
+      "file": "RccIchimokuCloud.cs",
+      "class_name": "RccIchimokuCloud",
+      "name": "RCC Ichimoku Completo",
+      "about": "Tenkan-sen, Kijun-sen, Senkou Span A y B para estructura de tendencia multi-horizonte.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "ichimoku",
+        "kumo",
+        "niveles"
+      ],
+      "lines": 95,
+      "bytes": 3571,
+      "size_label": "3.5 KB",
+      "sha256": "2d4187860c2435e17c03c18f47d1c9b7e64191cb39d76660ed902a69ef473b28"
+    },
+    {
+      "file": "RccAlligator.cs",
+      "class_name": "RccAlligator",
+      "name": "RCC Alligator Williams",
+      "about": "Mandíbula (13), Dientes (8) y Labios (5) suavizados para detectar despertar de tendencia.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "alligator",
+        "williams",
+        "smma"
+      ],
+      "lines": 107,
+      "bytes": 3685,
+      "size_label": "3.6 KB",
+      "sha256": "021010c51882bc59f4d296eb13539b8c75910c41d54cb6eb6ec80b53496a7edb"
+    },
+    {
+      "file": "RccParabolicSarPro.cs",
+      "class_name": "RccParabolicSarPro",
+      "name": "RCC Parabolic SAR",
+      "about": "Parabolic SAR de seguimiento con puntos sobre o bajo el precio para gestionar trailing.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "sar",
+        "trailing",
+        "tendencia"
+      ],
+      "lines": 88,
+      "bytes": 3317,
+      "size_label": "3.2 KB",
+      "sha256": "d1d947cf45e8c0ea90a7b8d0d25aeb2215450ffd2e742bf5a257a6307c5827ad"
+    },
+    {
+      "file": "RccAdxTrend.cs",
+      "class_name": "RccAdxTrend",
+      "name": "RCC ADX y DI+/DI-",
+      "about": "Fuerza direccional ADX con líneas DI+ y DI- y referencia de tendencia fuerte en 25.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "adx",
+        "di",
+        "fuerza"
+      ],
+      "lines": 86,
+      "bytes": 2903,
+      "size_label": "2.8 KB",
+      "sha256": "c62a003b386879378d421a4c383e44a4382cf85d08ce3215783e656a254a4bc2"
+    },
+    {
+      "file": "RccMcGinley.cs",
+      "class_name": "RccMcGinley",
+      "name": "RCC McGinley Dynamic",
+      "about": "Media dinámica de McGinley que ajusta su velocidad automáticamente a la volatilidad del precio.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "mcginley",
+        "dinamica",
+        "suavizada"
+      ],
+      "lines": 86,
+      "bytes": 2764,
+      "size_label": "2.7 KB",
+      "sha256": "b5e94b18108dde013049acf6c6d574309c69d6a2bb6ba65cacdcff89c708251b"
+    },
+    {
+      "file": "RccAlmaTrend.cs",
+      "class_name": "RccAlmaTrend",
+      "name": "RCC ALMA Gaussiana",
+      "about": "Arnaud Legoux Moving Average con ventana gaussiana para máxima suavidad y baja latencia.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "alma",
+        "gaussiana",
+        "filtro"
+      ],
+      "lines": 95,
+      "bytes": 3286,
+      "size_label": "3.2 KB",
+      "sha256": "08ff8ce1c8e0d2b71c28d19781829264cd81ece8e1fa72d4da5e769719acb47d"
+    },
+    {
+      "file": "RccZlEma.cs",
+      "class_name": "RccZlEma",
+      "name": "RCC Zero-Lag EMA",
+      "about": "Media exponencial con compensación de retardo mediante proyección de momentum.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "zlema",
+        "cero-retardo",
+        "rapida"
+      ],
+      "lines": 84,
+      "bytes": 2593,
+      "size_label": "2.5 KB",
+      "sha256": "17e909fd12c8237256d1d5dc4fd528ca18ae3aa16c7d8b6786d919204c572f9f"
+    },
+    {
+      "file": "RccSmmaRibbon.cs",
+      "class_name": "RccSmmaRibbon",
+      "name": "RCC Cinta SMMA",
+      "about": "Dos medias suavizadas de Wilder (14 y 50) para filtrar ruido en marcos intradía.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "smma",
+        "wilder",
+        "filtro"
+      ],
+      "lines": 96,
+      "bytes": 3178,
+      "size_label": "3.1 KB",
+      "sha256": "e14624443db939ecf302644e11d4f479c3f213ec37eb4432885f4f55e0e58bd0"
+    },
+    {
+      "file": "RccGuppyTrend.cs",
+      "class_name": "RccGuppyTrend",
+      "name": "RCC Diferencial Guppy",
+      "about": "Mide la compresión y expansión entre medias rápidas de traders y lentas de inversores.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "guppy",
+        "expansion",
+        "compresion"
+      ],
+      "lines": 86,
+      "bytes": 3128,
+      "size_label": "3.1 KB",
+      "sha256": "587d386d0a2f35bde8523227798b78655dbb1d1fd611f77b36da337e9291346d"
+    },
+    {
+      "file": "RccTrendScore.cs",
+      "class_name": "RccTrendScore",
+      "name": "RCC Puntaje de Tendencia",
+      "about": "Puntuación de -10 a +10 comparando el cierre actual con los últimos 10 cierres históricos.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "score",
+        "tendencia",
+        "oscilador"
+      ],
+      "lines": 80,
+      "bytes": 2673,
+      "size_label": "2.6 KB",
+      "sha256": "fed18828a9438219ec5b28487f3299562f387f9a9a5e19ab86fc5e032b25e802"
+    },
+    {
+      "file": "RccSlopeAngle.cs",
+      "class_name": "RccSlopeAngle",
+      "name": "RCC Pendiente Normalizada",
+      "about": "Mide la velocidad de la EMA normalizada por ATR para distinguir tendencia limpia de rango.",
+      "category": "trend",
+      "category_label": "Tendencia",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "pendiente",
+        "angulo",
+        "atr"
+      ],
+      "lines": 85,
+      "bytes": 2998,
+      "size_label": "2.9 KB",
+      "sha256": "adf8eab70af0e5b5533f72ba4b8f84308f74c0bf7e95e495c98181ce4166adcb"
+    },
+    {
+      "file": "RccRsiZones.cs",
+      "class_name": "RccRsiZones",
+      "name": "RCC RSI Zonas 70/30",
+      "about": "RSI clásico con zonas de sobrecompra (70), sobreventa (30) y línea media de sesgo en 50.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "rsi",
+        "sobrecompra",
+        "momento"
+      ],
+      "lines": 91,
+      "bytes": 3323,
+      "size_label": "3.2 KB",
+      "sha256": "a1a3a8de148bba14d2a9edd4ee1f18cbaad23564a2ac1321daac288d3f08dcc3"
+    },
+    {
+      "file": "RccStochRsi.cs",
+      "class_name": "RccStochRsi",
+      "name": "RCC Estocástico RSI",
+      "about": "Aplica fórmula estocástica sobre el RSI para detectar giros tempranos en retrocesos.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "stochrsi",
+        "giro",
+        "oscilador"
+      ],
+      "lines": 102,
+      "bytes": 3527,
+      "size_label": "3.4 KB",
+      "sha256": "ef5d918630a1373f68829444403c43d5e0dd925d580818a48e8c37fb41201ff8"
+    },
+    {
+      "file": "RccMacdZero.cs",
+      "class_name": "RccMacdZero",
+      "name": "RCC MACD Histograma",
+      "about": "MACD (12, 26, 9) con línea de señal e histograma coloreado por aceleración.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "macd",
+        "histograma",
+        "divergencia"
+      ],
+      "lines": 93,
+      "bytes": 3161,
+      "size_label": "3.1 KB",
+      "sha256": "9dfb4a9c30884096bb05f1feda7e42a6e696f70b688a7cb68e45447ece4283f7"
+    },
+    {
+      "file": "RccCciTurbo.cs",
+      "class_name": "RccCciTurbo",
+      "name": "RCC CCI ±100/±200",
+      "about": "Commodity Channel Index con bandas estadísticas ±100 y ±200 para rupturas o excesos.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "cci",
+        "ruptura",
+        "extremos"
+      ],
+      "lines": 86,
+      "bytes": 2934,
+      "size_label": "2.9 KB",
+      "sha256": "c6f541dd1a399bf2910017cdecf0136d75cde6241c4fa0f839952fa4d057cacc"
+    },
+    {
+      "file": "RccWilliamsR.cs",
+      "class_name": "RccWilliamsR",
+      "name": "RCC Williams %R",
+      "about": "Oscilador rápido de rango (-100 a 0) con zonas clave en -20 y -80.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "williams",
+        "rango",
+        "rapido"
+      ],
+      "lines": 78,
+      "bytes": 2449,
+      "size_label": "2.4 KB",
+      "sha256": "1d835794af3b8a09019274311041229387026972c5d5b9aa8293fb57867fc935"
+    },
+    {
+      "file": "RccMfiFlow.cs",
+      "class_name": "RccMfiFlow",
+      "name": "RCC Money Flow Index",
+      "about": "RSI ponderado por volumen (MFI 14) para validar presión compradora o vendedora.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "mfi",
+        "volumen",
+        "flujo"
+      ],
+      "lines": 78,
+      "bytes": 2456,
+      "size_label": "2.4 KB",
+      "sha256": "b80ad5ad241bfaa5b068b3c0d7cbef06f18833dc66b97c3000ab3f52d675496c"
+    },
+    {
+      "file": "RccRocImpulse.cs",
+      "class_name": "RccRocImpulse",
+      "name": "RCC ROC Impulso %",
+      "about": "Tasa de cambio porcentual (Rate of Change) con línea cero para medir aceleración.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "roc",
+        "impulso",
+        "porcentaje"
+      ],
+      "lines": 79,
+      "bytes": 2547,
+      "size_label": "2.5 KB",
+      "sha256": "ec03b4aafff42b7387345501091cc55b330ef77d8203bc8a56c58e4ecb61318e"
+    },
+    {
+      "file": "RccMomentumShift.cs",
+      "class_name": "RccMomentumShift",
+      "name": "RCC Momentum Cero",
+      "about": "Diferencia neta de precio frente a N barras con suavizado EMA para cruces limpios.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "momentum",
+        "cruce",
+        "aceleracion"
+      ],
+      "lines": 79,
+      "bytes": 2567,
+      "size_label": "2.5 KB",
+      "sha256": "2fbbfa4844da8aadaad92f37579788263a23fbad959598a4cb66d1e433108669"
+    },
+    {
+      "file": "RccTrixSignal.cs",
+      "class_name": "RccTrixSignal",
+      "name": "RCC TRIX Triple Suavizado",
+      "about": "Oscilador de triple media exponencial con línea de señal para eliminar falsos quiebres.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "trix",
+        "suavizado",
+        "filtro"
+      ],
+      "lines": 85,
+      "bytes": 2880,
+      "size_label": "2.8 KB",
+      "sha256": "327efeea189cdd2bdd83694a163657d74567af3abdbdbb70702e7fbb4374f1d8"
+    },
+    {
+      "file": "RccAwesomeOsc.cs",
+      "class_name": "RccAwesomeOsc",
+      "name": "RCC Awesome Oscillator",
+      "about": "Diferencia entre SMA 5 y SMA 34 del precio medio (HL/2) al estilo Bill Williams.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "ao",
+        "williams",
+        "histograma"
+      ],
+      "lines": 91,
+      "bytes": 3119,
+      "size_label": "3.0 KB",
+      "sha256": "f3bd203c43cf8c6714bc135efb52d287bdbce3c12617ade05ca74a74091ce5b5"
+    },
+    {
+      "file": "RccUltimateOsc.cs",
+      "class_name": "RccUltimateOsc",
+      "name": "RCC Ultimate Oscillator",
+      "about": "Combina presión compradora en 3 horizontes (7, 14 y 28) para reducir señales falsas.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "uo",
+        "multi-horizonte",
+        "divergencia"
+      ],
+      "lines": 88,
+      "bytes": 3083,
+      "size_label": "3.0 KB",
+      "sha256": "8c2af87abc31696d01460a7ebda19af87da6c4c6a478c6b2bce71400aabf88b6"
+    },
+    {
+      "file": "RccFisherTransform.cs",
+      "class_name": "RccFisherTransform",
+      "name": "RCC Fisher Transform",
+      "about": "Transformación gaussiana de Ehlers que afila los puntos de giro del precio.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "fisher",
+        "ehlers",
+        "giros"
+      ],
+      "lines": 80,
+      "bytes": 2641,
+      "size_label": "2.6 KB",
+      "sha256": "d2a6d564ba1eae8dc65862f18258f746841a12c5fa6f42630141cc4a2f0d1992"
+    },
+    {
+      "file": "RccStochFast.cs",
+      "class_name": "RccStochFast",
+      "name": "RCC Estocástico Rápido",
+      "about": "Líneas %K y %D rápidas para scalping en retrocesos cortos de tendencia.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "estocastico",
+        "scalping",
+        "rapido"
+      ],
+      "lines": 86,
+      "bytes": 2854,
+      "size_label": "2.8 KB",
+      "sha256": "be2f33d09876e0c15ff733a4b3946c163dc688bdf42f0df65f74d72aee8900d0"
+    },
+    {
+      "file": "RccStochSlow.cs",
+      "class_name": "RccStochSlow",
+      "name": "RCC Estocástico Lento",
+      "about": "Estocástico suavizado (14, 3, 3) con bandas 80/20 para menor ruido intradía.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "estocastico",
+        "suave",
+        "intradia"
+      ],
+      "lines": 91,
+      "bytes": 3131,
+      "size_label": "3.1 KB",
+      "sha256": "37241641582934140c4b478d470965da63f99c8343a7a7cdd0295556ae67e087"
+    },
+    {
+      "file": "RccDpoCycle.cs",
+      "class_name": "RccDpoCycle",
+      "name": "RCC DPO Ciclos",
+      "about": "Detrended Price Oscillator que aísla los ciclos cortos removiendo la tendencia larga.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "dpo",
+        "ciclos",
+        "oscilador"
+      ],
+      "lines": 78,
+      "bytes": 2447,
+      "size_label": "2.4 KB",
+      "sha256": "d22b5adc9c067892615ea48e8db19e9460fca487ead101a2132904bd39cc43be"
+    },
+    {
+      "file": "RccCmoChande.cs",
+      "class_name": "RccCmoChande",
+      "name": "RCC Chande Momentum",
+      "about": "Oscilador CMO de -100 a +100 comparando ganancias y pérdidas puras sin suavizado previo.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "cmo",
+        "chande",
+        "momento"
+      ],
+      "lines": 86,
+      "bytes": 2748,
+      "size_label": "2.7 KB",
+      "sha256": "3759b76ee1757259b1d0896c30d00838d04e675d2f87f8543d5b0a7693e709b1"
+    },
+    {
+      "file": "RccPpoSpread.cs",
+      "class_name": "RccPpoSpread",
+      "name": "RCC PPO Porcentual",
+      "about": "Percentage Price Oscillator comparable entre distintos instrumentos y niveles de precio.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "ppo",
+        "porcentual",
+        "macd"
+      ],
+      "lines": 91,
+      "bytes": 3275,
+      "size_label": "3.2 KB",
+      "sha256": "fd509f35cbf2bf6750bd06ea907041d9993d8f39f70234e812f38e8a64c192bc"
+    },
+    {
+      "file": "RccRviEnergy.cs",
+      "class_name": "RccRviEnergy",
+      "name": "RCC Relative Vigor Index",
+      "about": "Compara el cierre-apertura contra el rango total de la vela para medir vigor real.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "rvi",
+        "vigor",
+        "velas"
+      ],
+      "lines": 81,
+      "bytes": 2670,
+      "size_label": "2.6 KB",
+      "sha256": "818fee7b6874f245f9c854c52c11c9c8d440786bf4d2be09892200a2078f288c"
+    },
+    {
+      "file": "RccElderRay.cs",
+      "class_name": "RccElderRay",
+      "name": "RCC Elder Ray Bull/Bear",
+      "about": "Poder alcista (High - EMA) y bajista (Low - EMA) de Alexander Elder.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "elder",
+        "bull",
+        "bear"
+      ],
+      "lines": 80,
+      "bytes": 2559,
+      "size_label": "2.5 KB",
+      "sha256": "a440437790200f6ed873e914d8d635f356e053ef172f743269bff2f66627cf71"
+    },
+    {
+      "file": "RccBopPressure.cs",
+      "class_name": "RccBopPressure",
+      "name": "RCC Balance of Power",
+      "about": "Mide el dominio comprador/vendedor por vela suavizado con SMA.",
+      "category": "momentum",
+      "category_label": "Momento",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "bop",
+        "presion",
+        "orden"
+      ],
+      "lines": 79,
+      "bytes": 2550,
+      "size_label": "2.5 KB",
+      "sha256": "6f6cab0c6c74da6346529b81be7d19b6cbe304b2eeffaedeb23c9984da35a326"
+    },
+    {
+      "file": "RccAtrDynamic.cs",
+      "class_name": "RccAtrDynamic",
+      "name": "RCC ATR Dinámico",
+      "about": "Compara ATR rápido (7) contra ATR base (21) para identificar expansión de volatilidad.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "atr",
+        "volatilidad",
+        "ratio"
+      ],
+      "lines": 84,
+      "bytes": 2940,
+      "size_label": "2.9 KB",
+      "sha256": "97105d3559f7e183f7704081932d566cc0acdfbc9068bd792ca503a746a63d7d"
+    },
+    {
+      "file": "RccBollingerWidth.cs",
+      "class_name": "RccBollingerWidth",
+      "name": "RCC Ancho de Bollinger",
+      "about": "Mide la compresión porcentual de las Bandas de Bollinger para anticipar explosiones.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "bollinger",
+        "squeeze",
+        "ancho"
+      ],
+      "lines": 83,
+      "bytes": 2970,
+      "size_label": "2.9 KB",
+      "sha256": "e35bb495b912281d8a896390fe9ca6fc084dfd9d63d541b5cdda8ba7920e2acc"
+    },
+    {
+      "file": "RccKeltnerChannels.cs",
+      "class_name": "RccKeltnerChannels",
+      "name": "RCC Canales de Keltner",
+      "about": "EMA 20 con canales superior e inferior a ±2 ATR para pullbacks y rupturas.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "keltner",
+        "canal",
+        "atr"
+      ],
+      "lines": 87,
+      "bytes": 3037,
+      "size_label": "3.0 KB",
+      "sha256": "4df5a3e9cf93b8f27835e37f6b7e9aa34d4b419134362755c1790892a18f1690"
+    },
+    {
+      "file": "RccDonchianBreakout.cs",
+      "class_name": "RccDonchianBreakout",
+      "name": "RCC Canal Donchian 20",
+      "about": "Máximo, mínimo y punto medio de las últimas 20 barras para rupturas clásicas.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "donchian",
+        "ruptura",
+        "canal"
+      ],
+      "lines": 82,
+      "bytes": 2701,
+      "size_label": "2.6 KB",
+      "sha256": "77260363c2e72393d2a70d9f0bdc698175dd780efecb560bd6ae897b1d5fde12"
+    },
+    {
+      "file": "RccTtmSqueeze.cs",
+      "class_name": "RccTtmSqueeze",
+      "name": "RCC Compresión BB/Keltner",
+      "about": "Detecta cuando Bollinger entra dentro de Keltner (squeeze) y grafica el momentum de salida.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "squeeze",
+        "bollinger",
+        "keltner"
+      ],
+      "lines": 96,
+      "bytes": 3555,
+      "size_label": "3.5 KB",
+      "sha256": "cb4e894e32b65bfd43bb4557b1174dfc8326e247d6ea1d922ddf3a6f69809ab6"
+    },
+    {
+      "file": "RccNatrPercent.cs",
+      "class_name": "RccNatrPercent",
+      "name": "RCC NATR Porcentual",
+      "about": "ATR normalizado como porcentaje del precio de cierre para comparar mercados.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "natr",
+        "porcentaje",
+        "volatilidad"
+      ],
+      "lines": 76,
+      "bytes": 2464,
+      "size_label": "2.4 KB",
+      "sha256": "44e2a9668419f042afbb5218035a14e345691914cf872c938b9638bf92c05d2d"
+    },
+    {
+      "file": "RccStdDevChannel.cs",
+      "class_name": "RccStdDevChannel",
+      "name": "RCC Bandas Desviación Std",
+      "about": "SMA 20 con bandas dinámicas de desviación estándar a ±2σ.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "stddev",
+        "bandas",
+        "sigma"
+      ],
+      "lines": 87,
+      "bytes": 2961,
+      "size_label": "2.9 KB",
+      "sha256": "a3d1468c1b446ed83337d85704a5b84b8eca70379c0e4ecc0955701f8cb644e0"
+    },
+    {
+      "file": "RccChaikinVolatility.cs",
+      "class_name": "RccChaikinVolatility",
+      "name": "RCC Volatilidad Chaikin",
+      "about": "Tasa de cambio del rango High-Low suavizado por EMA para detectar techos y suelos.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "chaikin",
+        "rango",
+        "volatilidad"
+      ],
+      "lines": 91,
+      "bytes": 3203,
+      "size_label": "3.1 KB",
+      "sha256": "662c4526a5421b1c6c65e46864569b205a30e28f702b323621d522237367477b"
+    },
+    {
+      "file": "RccTrueRangeSpike.cs",
+      "class_name": "RccTrueRangeSpike",
+      "name": "RCC Picos de True Range",
+      "about": "Señala barras cuyo True Range supera 2 veces el ATR promedio.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "truerange",
+        "pico",
+        "expansion"
+      ],
+      "lines": 85,
+      "bytes": 3107,
+      "size_label": "3.0 KB",
+      "sha256": "3e029464a683f79504921b7c4c8681443bff1b3fe4030bdde55ff1db4a90df3e"
+    },
+    {
+      "file": "RccUlcerIndex.cs",
+      "class_name": "RccUlcerIndex",
+      "name": "RCC Ulcer Index",
+      "about": "Mide la profundidad y duración de retrocesos recientes respecto al máximo de N barras.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "ulcer",
+        "drawdown",
+        "riesgo"
+      ],
+      "lines": 84,
+      "bytes": 2679,
+      "size_label": "2.6 KB",
+      "sha256": "89faaf0da23824e22c9f49c553dd907803ce88b6c637f02dcf6405e7e2760ebb"
+    },
+    {
+      "file": "RccHistoricalVol.cs",
+      "class_name": "RccHistoricalVol",
+      "name": "RCC Volatilidad Histórica",
+      "about": "Desviación estándar anualizada de los retornos logarítmicos en ventana móvil.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "hv",
+        "anualizada",
+        "log"
+      ],
+      "lines": 84,
+      "bytes": 2765,
+      "size_label": "2.7 KB",
+      "sha256": "af055a74f7e6797360d72959e95d27fd565e00921c49743e66fb91d06ce2f9f0"
+    },
+    {
+      "file": "RccMassIndex.cs",
+      "class_name": "RccMassIndex",
+      "name": "RCC Mass Index Reversión",
+      "about": "Suma de razones EMA del rango para detectar abultamientos de reversión sobre 27.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "massindex",
+        "reversion",
+        "rango"
+      ],
+      "lines": 99,
+      "bytes": 3306,
+      "size_label": "3.2 KB",
+      "sha256": "ca98d473e76cbd78e90d0e46f31e6d04de09f75be34dbbeda547e2df57a7740d"
+    },
+    {
+      "file": "RccRangeExpansion.cs",
+      "class_name": "RccRangeExpansion",
+      "name": "RCC Expansión de Rango",
+      "about": "Ratio entre el rango de la barra actual y el rango medio de 20 barras.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "rango",
+        "expansion",
+        "barras"
+      ],
+      "lines": 87,
+      "bytes": 3146,
+      "size_label": "3.1 KB",
+      "sha256": "b103cba1bb33dde39148f904893a3b87151ee64e74cbd6b9a03c104938fed4c8"
+    },
+    {
+      "file": "RccInsideBarRange.cs",
+      "class_name": "RccInsideBarRange",
+      "name": "RCC Compresión Inside Bars",
+      "about": "Cuenta barras internas consecutivas para detectar acumulaciones antes de ruptura.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "insidebar",
+        "compresion",
+        "ruptura"
+      ],
+      "lines": 82,
+      "bytes": 2751,
+      "size_label": "2.7 KB",
+      "sha256": "019591023799110e1dbf8f1cb77b6f82f1b511f6c1aea8c80f1b68ed71aa1d8a"
+    },
+    {
+      "file": "RccNr7Detector.cs",
+      "class_name": "RccNr7Detector",
+      "name": "RCC Detector NR7",
+      "about": "Marca en el gráfico la barra con el rango más estrecho de las últimas 7 sesiones/barras.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "nr7",
+        "estrecho",
+        "breakout"
+      ],
+      "lines": 79,
+      "bytes": 2646,
+      "size_label": "2.6 KB",
+      "sha256": "9bca290c206e25e786d60a85af4ff8f4e1caed86ebae853167adeb61423877f3"
+    },
+    {
+      "file": "RccNr4Detector.cs",
+      "class_name": "RccNr4Detector",
+      "name": "RCC Detector NR4",
+      "about": "Marca la barra con el rango más estrecho de las últimas 4 barras para gatillos rápidos.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "nr4",
+        "compresion",
+        "rapido"
+      ],
+      "lines": 79,
+      "bytes": 2645,
+      "size_label": "2.6 KB",
+      "sha256": "4a8b50eab907e5efcd992d3c7eab24cf3c99d927119ce3c40640a1acf1e1bf0c"
+    },
+    {
+      "file": "RccAtrStopLong.cs",
+      "class_name": "RccAtrStopLong",
+      "name": "RCC Trailing Stop ATR Largo",
+      "about": "Chandelier Exit alcista (Máximo N - mult*ATR) para proteger posiciones largas.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "chandelier",
+        "trailing",
+        "largo"
+      ],
+      "lines": 81,
+      "bytes": 2840,
+      "size_label": "2.8 KB",
+      "sha256": "f8d98daa2a353b6b2cb3beac4ae1fd0374d7f8e2369901e1ea8803aad1f56c95"
+    },
+    {
+      "file": "RccAtrStopShort.cs",
+      "class_name": "RccAtrStopShort",
+      "name": "RCC Trailing Stop ATR Corto",
+      "about": "Chandelier Exit bajista (Mínimo N + mult*ATR) para proteger posiciones cortas.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "chandelier",
+        "trailing",
+        "corto"
+      ],
+      "lines": 81,
+      "bytes": 2854,
+      "size_label": "2.8 KB",
+      "sha256": "bddd84f5732e6af989db8635b1016897d1056e940d0801be8c1d9f6654fc0d8c"
+    },
+    {
+      "file": "RccVolRegime.cs",
+      "class_name": "RccVolRegime",
+      "name": "RCC Régimen de Volatilidad",
+      "about": "Clasifica el mercado en baja (-1), normal (0) o alta volatilidad (+1) según ATR rápido/lento.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "regimen",
+        "filtro",
+        "volatilidad"
+      ],
+      "lines": 85,
+      "bytes": 3044,
+      "size_label": "3.0 KB",
+      "sha256": "5b9f986472e518192f5575e865996122f2183e90bb0763c14e1ad0b8895508e5"
+    },
+    {
+      "file": "RccEnvelopeBands.cs",
+      "class_name": "RccEnvelopeBands",
+      "name": "RCC Bandas Envelope %",
+      "about": "Bandas porcentuales fijas alrededor de la SMA 20 para detectar estiramientos extremos.",
+      "category": "volatility",
+      "category_label": "Volatilidad",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "envelope",
+        "porcentaje",
+        "bandas"
+      ],
+      "lines": 87,
+      "bytes": 2946,
+      "size_label": "2.9 KB",
+      "sha256": "f9a724071dc126b34ad6eec0b4817d6b60cc8289c94daf17215f29eab8f4c50d"
+    },
+    {
+      "file": "RccRelativeVolume.cs",
+      "class_name": "RccRelativeVolume",
+      "name": "RCC Volumen Relativo (RVOL)",
+      "about": "Divide el volumen de la barra actual entre la media de 20 barras con línea de pico en 2.0x.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "rvol",
+        "volumen",
+        "institucional"
+      ],
+      "lines": 86,
+      "bytes": 3143,
+      "size_label": "3.1 KB",
+      "sha256": "7b41c4bfb01fadad332ef624a2e9cda174b0473d0d8a92e7ebd088047be91a21"
+    },
+    {
+      "file": "RccObvTrend.cs",
+      "class_name": "RccObvTrend",
+      "name": "RCC OBV con Señal",
+      "about": "On-Balance Volume acompañado de su EMA de 21 periodos para confirmar tendencia.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "obv",
+        "acumulacion",
+        "tendencia"
+      ],
+      "lines": 78,
+      "bytes": 2501,
+      "size_label": "2.4 KB",
+      "sha256": "740c4f906273e57d132eef4646c931227dcd935df648c1e341d6bfedf3aa2e93"
+    },
+    {
+      "file": "RccVwapDelta.cs",
+      "class_name": "RccVwapDelta",
+      "name": "RCC Distancia al VWAP (ATR)",
+      "about": "Mide cuántas veces el ATR se alejó el precio respecto al VWAP de sesión.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "vwap",
+        "extension",
+        "atr"
+      ],
+      "lines": 89,
+      "bytes": 3001,
+      "size_label": "2.9 KB",
+      "sha256": "cc1c54866f6e80db001d0b4fb7cb55cf099a4d69e038b372454ed0220f50cf6f"
+    },
+    {
+      "file": "RccChaikinMoneyFlow.cs",
+      "class_name": "RccChaikinMoneyFlow",
+      "name": "RCC Chaikin Money Flow",
+      "about": "CMF de 20 periodos para medir flujo neto comprador o vendedor ponderado por cierre.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "cmf",
+        "flujo",
+        "acumulacion"
+      ],
+      "lines": 79,
+      "bytes": 2673,
+      "size_label": "2.6 KB",
+      "sha256": "b189ca077b0e57a42aa9fd9e8dcf53068f10b3de33aef20a7c488c4046c02d06"
+    },
+    {
+      "file": "RccAccumDist.cs",
+      "class_name": "RccAccumDist",
+      "name": "RCC Acumulación/Distribución",
+      "about": "Línea A/D clásica con media móvil de señal para detectar divergencias.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "ad",
+        "acumulacion",
+        "distribucion"
+      ],
+      "lines": 78,
+      "bytes": 2536,
+      "size_label": "2.5 KB",
+      "sha256": "401e14fe7695d9e5edde1d8d88c1265aaba4d9e3b365eaf71416278e9bec5fb6"
+    },
+    {
+      "file": "RccVolumeSpike.cs",
+      "class_name": "RccVolumeSpike",
+      "name": "RCC Picos de Volumen",
+      "about": "Destaca en el gráfico las barras con volumen superior a 2.2x su promedio reciente.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "pico",
+        "volumen",
+        "alerta"
+      ],
+      "lines": 86,
+      "bytes": 3029,
+      "size_label": "3.0 KB",
+      "sha256": "bc9e0dd07619cf3b4352347460643d8147ac3940c76d795e2fb9a7f797d45bd3"
+    },
+    {
+      "file": "RccForceIndex.cs",
+      "class_name": "RccForceIndex",
+      "name": "RCC Elder Force Index",
+      "about": "Combina cambio de precio y volumen suavizados por EMA 13 para confirmar impulsos.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "force",
+        "elder",
+        "volumen"
+      ],
+      "lines": 85,
+      "bytes": 2716,
+      "size_label": "2.7 KB",
+      "sha256": "bf1e8ed6d1fef2dec243884bfe753c3d30767caff13e5088845c451af5e4c3fb"
+    },
+    {
+      "file": "RccEaseOfMovement.cs",
+      "class_name": "RccEaseOfMovement",
+      "name": "RCC Ease of Movement",
+      "about": "Oscilador EMV de Arms que mide cuánta facilidad tiene el precio para moverse por unidad de volumen.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "emv",
+        "eficiencia",
+        "volumen"
+      ],
+      "lines": 88,
+      "bytes": 2945,
+      "size_label": "2.9 KB",
+      "sha256": "173d7e9d7a1e1f9c13c478d6a291ec3d2ed22fb17055ecccefe405037fe8fde1"
+    },
+    {
+      "file": "RccKlingerOsc.cs",
+      "class_name": "RccKlingerOsc",
+      "name": "RCC Oscilador Klinger",
+      "about": "KVO de flujo de volumen de largo vs corto plazo con línea de señal EMA 13.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "klinger",
+        "flujo",
+        "oscilador"
+      ],
+      "lines": 101,
+      "bytes": 3549,
+      "size_label": "3.5 KB",
+      "sha256": "e05e9a59cce79a48025a4e93ac83f0ba89f80345141ffe728645e58c8967eb6f"
+    },
+    {
+      "file": "RccVolumeOsc.cs",
+      "class_name": "RccVolumeOsc",
+      "name": "RCC Oscilador de Volumen",
+      "about": "Diferencia porcentual entre EMA rápida (5) y lenta (20) del volumen.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "volumen",
+        "oscilador",
+        "confirmacion"
+      ],
+      "lines": 85,
+      "bytes": 2951,
+      "size_label": "2.9 KB",
+      "sha256": "583119b485531b57cc361bf104882088c83d073edf545aef4df1bf41c03e2a15"
+    },
+    {
+      "file": "RccVptTrend.cs",
+      "class_name": "RccVptTrend",
+      "name": "RCC Volume Price Trend",
+      "about": "Acumula volumen proporcional al retorno porcentual de cada barra con línea de señal.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "vpt",
+        "tendencia",
+        "volumen"
+      ],
+      "lines": 85,
+      "bytes": 2730,
+      "size_label": "2.7 KB",
+      "sha256": "8504a69a2da169b54221f5d1d525e3d6367e1bcf88b933dad5833b063a206a7a"
+    },
+    {
+      "file": "RccNviIndex.cs",
+      "class_name": "RccNviIndex",
+      "name": "RCC Negative Volume Index",
+      "about": "Rastrea el movimiento en días/barras donde el volumen cae (flujo institucional tranquilo).",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "nvi",
+        "smartmoney",
+        "volumen"
+      ],
+      "lines": 85,
+      "bytes": 2773,
+      "size_label": "2.7 KB",
+      "sha256": "6367b84a651f82bc65d454791f6b313801a981bc6491245a87a014427b0d9f56"
+    },
+    {
+      "file": "RccPviIndex.cs",
+      "class_name": "RccPviIndex",
+      "name": "RCC Positive Volume Index",
+      "about": "Rastrea el movimiento en barras donde el volumen aumenta respecto a la barra previa.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "pvi",
+        "participacion",
+        "volumen"
+      ],
+      "lines": 85,
+      "bytes": 2768,
+      "size_label": "2.7 KB",
+      "sha256": "8717179fe542649b1828ff4c71fade5cf2fe291659cc3b3c0d5468ee82251b61"
+    },
+    {
+      "file": "RccTickDeltaProxy.cs",
+      "class_name": "RccTickDeltaProxy",
+      "name": "RCC Delta Proxy por Barra",
+      "about": "Estima el delta comprador/vendedor por ubicación del cierre dentro del rango por volumen.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "delta",
+        "proxy",
+        "orderflow"
+      ],
+      "lines": 87,
+      "bytes": 2932,
+      "size_label": "2.9 KB",
+      "sha256": "b727dcd667a989a03f0ee8c27ae5c261a0cfad8210762b0884bc4ab7409277fa"
+    },
+    {
+      "file": "RccCumDeltaProxy.cs",
+      "class_name": "RccCumDeltaProxy",
+      "name": "RCC Delta Acumulado Sesión",
+      "about": "Acumula el delta estimado desde el inicio de cada sesión sin requerir feed Level 2.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "cvd",
+        "sesion",
+        "orderflow"
+      ],
+      "lines": 78,
+      "bytes": 2565,
+      "size_label": "2.5 KB",
+      "sha256": "77533f972b17967a5d0bc426f43432f5a4e705ecd963d5f2a5e7e03350c59e6c"
+    },
+    {
+      "file": "RccVwapSlope.cs",
+      "class_name": "RccVwapSlope",
+      "name": "RCC Pendiente del VWAP",
+      "about": "Mide el ritmo de inclinación del VWAP en ticks por barra para validar tendencia.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "vwap",
+        "pendiente",
+        "sesion"
+      ],
+      "lines": 92,
+      "bytes": 3039,
+      "size_label": "3.0 KB",
+      "sha256": "8b3f6635607f2fb377f3657fc8cb3aa9ebe888ce2ba3bad056d120b905ba50b8"
+    },
+    {
+      "file": "RccVolWeightedEma.cs",
+      "class_name": "RccVolWeightedEma",
+      "name": "RCC Media VWMA 20",
+      "about": "Media móvil ponderada por volumen (VWMA) sobre el gráfico para niveles dinámicos.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "vwma",
+        "media",
+        "volumen"
+      ],
+      "lines": 78,
+      "bytes": 2627,
+      "size_label": "2.6 KB",
+      "sha256": "33045f21224a49766897765a857b3aca53700dffad3259b421c035f8373a932f"
+    },
+    {
+      "file": "RccClimaxVolume.cs",
+      "class_name": "RccClimaxVolume",
+      "name": "RCC Volumen de Clímax",
+      "about": "Marca barras de rango amplio y volumen extremo que suelen señalar agotamiento.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "climax",
+        "agotamiento",
+        "volumen"
+      ],
+      "lines": 89,
+      "bytes": 3343,
+      "size_label": "3.3 KB",
+      "sha256": "e0c21dfc2635d2af1a4a48ed65ed19119c9bf061b4423c34826c3674ae664b90"
+    },
+    {
+      "file": "RccDryUpVolume.cs",
+      "class_name": "RccDryUpVolume",
+      "name": "RCC Secado de Volumen",
+      "about": "Identifica retrocesos con volumen inferior al 45% de la media (baja oferta/demanda).",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "dryup",
+        "pullback",
+        "volumen"
+      ],
+      "lines": 82,
+      "bytes": 2851,
+      "size_label": "2.8 KB",
+      "sha256": "4421f189e5630d97faee7120e44fa40e9b7cbc6a8f0f95959237724472dbc638"
+    },
+    {
+      "file": "RccVolumeRatio.cs",
+      "class_name": "RccVolumeRatio",
+      "name": "RCC Ratio Volumen Alcista/Bajista",
+      "about": "Proporción móvil de volumen en velas alcistas frente a velas bajistas.",
+      "category": "volume",
+      "category_label": "Volumen",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "ratio",
+        "presion",
+        "volumen"
+      ],
+      "lines": 79,
+      "bytes": 2657,
+      "size_label": "2.6 KB",
+      "sha256": "85dc9b665b94b47fcade1e527c2d0df6402baaa8b714ee2cd20cc68d31dbb3b7"
+    },
+    {
+      "file": "RccOpeningRange5.cs",
+      "class_name": "RccOpeningRange5",
+      "name": "RCC Rango Apertura 5m",
+      "about": "Dibuja máximo, mínimo y punto medio de los primeros 5 minutos de sesión.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "orb",
+        "5m",
+        "apertura"
+      ],
+      "lines": 96,
+      "bytes": 2988,
+      "size_label": "2.9 KB",
+      "sha256": "e1f8e0ff8ad0ef0d7d0bb95f0562818eb471b5e1b4526e24421afcc2e1f4c8ec"
+    },
+    {
+      "file": "RccOpeningRange15.cs",
+      "class_name": "RccOpeningRange15",
+      "name": "RCC Rango Apertura 15m",
+      "about": "Dibuja el Opening Range de 15 minutos con punto medio de equilibrio.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "orb",
+        "15m",
+        "apertura"
+      ],
+      "lines": 101,
+      "bytes": 3185,
+      "size_label": "3.1 KB",
+      "sha256": "eb1b662450bff57d85c2f79b220abdca7a23cc8d3edf60f9e411f63875e61ca4"
+    },
+    {
+      "file": "RccOpeningRange30.cs",
+      "class_name": "RccOpeningRange30",
+      "name": "RCC Rango Apertura 30m",
+      "about": "Rango de apertura de 30 minutos con extensiones de proyección de 1x.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "orb",
+        "30m",
+        "apertura"
+      ],
+      "lines": 101,
+      "bytes": 3186,
+      "size_label": "3.1 KB",
+      "sha256": "474e47a2dc7034c1f3c7fe4d02dc12914513a4d0b74cb10b879edc5d23462575"
+    },
+    {
+      "file": "RccInitialBalance.cs",
+      "class_name": "RccInitialBalance",
+      "name": "RCC Initial Balance 60m",
+      "about": "Primera hora de sesión (IB High / IB Low) más extensiones de 1.5x y 2.0x.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "ib",
+        "marketprofile",
+        "niveles"
+      ],
+      "lines": 101,
+      "bytes": 3194,
+      "size_label": "3.1 KB",
+      "sha256": "f595f4038dea5398beacd3a36388b8ea603668822b6c6938817c7bb60cb5afbe"
+    },
+    {
+      "file": "RccFloorPivots.cs",
+      "class_name": "RccFloorPivots",
+      "name": "RCC Pivotes Clásicos",
+      "about": "Calcula Punto Pivote, R1, R2, S1 y S2 diarios con el máximo, mínimo y cierre previo.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "pivotes",
+        "soportes",
+        "resistencias"
+      ],
+      "lines": 101,
+      "bytes": 3104,
+      "size_label": "3.0 KB",
+      "sha256": "ddfb7f8bcc3a3f3cd21b34392ee426157a60fe38355bd037ab40464cf8f2fd9f"
+    },
+    {
+      "file": "RccCamarillaPivots.cs",
+      "class_name": "RccCamarillaPivots",
+      "name": "RCC Pivotes Camarilla",
+      "about": "Niveles intradía Camarilla H3, H4, L3 y L4 para reversiones y rupturas de rango.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "camarilla",
+        "pivotes",
+        "intradia"
+      ],
+      "lines": 101,
+      "bytes": 3218,
+      "size_label": "3.1 KB",
+      "sha256": "edf6f57a59d7b386f114fa5ce737bd141c72e22578e36183e8e725f34cec6cc2"
+    },
+    {
+      "file": "RccWoodiePivots.cs",
+      "class_name": "RccWoodiePivots",
+      "name": "RCC Pivotes Woodie",
+      "about": "Pivotes diarios Woodie dando doble peso al precio de cierre de la sesión previa.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "woodie",
+        "pivotes",
+        "diario"
+      ],
+      "lines": 101,
+      "bytes": 3115,
+      "size_label": "3.0 KB",
+      "sha256": "e16361f36898eb6c35be202c3bb64874d63acb56e911e40a7e27192b77a0f365"
+    },
+    {
+      "file": "RccFibonacciPivots.cs",
+      "class_name": "RccFibonacciPivots",
+      "name": "RCC Pivotes Fibonacci",
+      "about": "Soportes y resistencias proyectados con ratios 0.382, 0.618 y 1.000 desde el pivote.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "fibonacci",
+        "pivotes",
+        "niveles"
+      ],
+      "lines": 101,
+      "bytes": 3177,
+      "size_label": "3.1 KB",
+      "sha256": "59422f009527cf92b5dae0f44422a11f6eb21d8afa200791222434fbe07a609e"
+    },
+    {
+      "file": "RccWeeklyLevels.cs",
+      "class_name": "RccWeeklyLevels",
+      "name": "RCC Niveles Semana Previa",
+      "about": "Traza máximo, mínimo y punto medio de la semana anterior como imanes de liquidez.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "semanal",
+        "liquidez",
+        "niveles"
+      ],
+      "lines": 83,
+      "bytes": 2868,
+      "size_label": "2.8 KB",
+      "sha256": "ad837cca65be9a16387462ccd8ffd0e01778cf1ef95817596ef8532a2d928fb2"
+    },
+    {
+      "file": "RccAsianRange.cs",
+      "class_name": "RccAsianRange",
+      "name": "RCC Rango Sesión Asia",
+      "about": "Captura el máximo y mínimo del rango asiático (18:00–02:00) para barridos en Londres/NY.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "asia",
+        "sesion",
+        "rango"
+      ],
+      "lines": 93,
+      "bytes": 3227,
+      "size_label": "3.2 KB",
+      "sha256": "2e524830abb2d711070ff28516081ec064b039bf594367581e02c6af4993a33d"
+    },
+    {
+      "file": "RccLondonRange.cs",
+      "class_name": "RccLondonRange",
+      "name": "RCC Rango Sesión Londres",
+      "about": "Registra el máximo y mínimo de la sesión de Londres (03:00–08:00) sobre el gráfico.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "londres",
+        "sesion",
+        "rango"
+      ],
+      "lines": 93,
+      "bytes": 3252,
+      "size_label": "3.2 KB",
+      "sha256": "684e87d10ca171757dcb6b23d92664b05d7756a492c923c5477bf8d8dcb368a3"
+    },
+    {
+      "file": "RccNyMidpoint.cs",
+      "class_name": "RccNyMidpoint",
+      "name": "RCC Equilibrio 50% Intradía",
+      "about": "Línea dinámica en el 50% exacto entre el máximo y mínimo de la sesión actual.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "equilibrio",
+        "50%",
+        "intradia"
+      ],
+      "lines": 75,
+      "bytes": 2378,
+      "size_label": "2.3 KB",
+      "sha256": "37f79a325375e54983cfc94574a99eea3ec9481bca6feb8e5c6dc669b2ff59ce"
+    },
+    {
+      "file": "RccSwingHighLow.cs",
+      "class_name": "RccSwingHighLow",
+      "name": "RCC Swings Fractales",
+      "about": "Detecta y traza los últimos pivotes estructurales Swing High y Swing Low confirmados.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "swings",
+        "fractales",
+        "estructura"
+      ],
+      "lines": 91,
+      "bytes": 2962,
+      "size_label": "2.9 KB",
+      "sha256": "1c100dce9d2bc8b21beb2b2648c4dfc976a4b00c8df2ac53ad2045259dd6c489"
+    },
+    {
+      "file": "RccBosStructure.cs",
+      "class_name": "RccBosStructure",
+      "name": "RCC Quiebre Estructura (BOS)",
+      "about": "Señala rupturas alcistas o bajistas por encima/debajo del último swing confirmado.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "bos",
+        "estructura",
+        "smc"
+      ],
+      "lines": 101,
+      "bytes": 3312,
+      "size_label": "3.2 KB",
+      "sha256": "e3e6c2d7a48b224899b5289ae7362e44bca44ecf22f68770cf38e325d53c1de1"
+    },
+    {
+      "file": "RccRoundNumbers.cs",
+      "class_name": "RccRoundNumbers",
+      "name": "RCC Niveles Psicológicos",
+      "about": "Dibuja niveles redondos institucionales (ej. cada 25 o 50 puntos) alrededor del precio.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "psicologicos",
+        "redondos",
+        "grilla"
+      ],
+      "lines": 79,
+      "bytes": 2642,
+      "size_label": "2.6 KB",
+      "sha256": "6067a3427c06d3df8a1155e81cd92dad25906ebf44c439c66b13b2be43e8bff9"
+    },
+    {
+      "file": "RccGapLevels.cs",
+      "class_name": "RccGapLevels",
+      "name": "RCC Hueco de Apertura (Gap)",
+      "about": "Marca el cierre previo y la apertura actual resaltando el tamaño del hueco en puntos.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "gap",
+        "apertura",
+        "cierre"
+      ],
+      "lines": 79,
+      "bytes": 2432,
+      "size_label": "2.4 KB",
+      "sha256": "25489503025df05349b15d369d7c54226ef01bb84bbb18359df4fcac61c710a1"
+    },
+    {
+      "file": "RccPriorDayMid.cs",
+      "class_name": "RccPriorDayMid",
+      "name": "RCC Punto Medio Día Previo",
+      "about": "Dibuja el 50% del rango del día anterior junto con su máximo y mínimo.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "diaprevio",
+        "50%",
+        "niveles"
+      ],
+      "lines": 81,
+      "bytes": 2628,
+      "size_label": "2.6 KB",
+      "sha256": "dcef32e1bdbc6e9dd0e1447a15767ef3ccfc7054042bd9a7ec8908e9a3e3fd02"
+    },
+    {
+      "file": "RccDayRangePct.cs",
+      "class_name": "RccDayRangePct",
+      "name": "RCC Uso del Rango Diario %",
+      "about": "Mide qué porcentaje del rango promedio diario (ADR 14) ya consumió la sesión.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "adr",
+        "rango",
+        "agotamiento"
+      ],
+      "lines": 91,
+      "bytes": 3068,
+      "size_label": "3.0 KB",
+      "sha256": "aab4d5f933e3de7c457f61892804036c07f7b8bc648ee020cde642064d7aa183"
+    },
+    {
+      "file": "RccQuarterLevels.cs",
+      "class_name": "RccQuarterLevels",
+      "name": "RCC Cuartos de Rango 25/75",
+      "about": "Divide el rango del día en 25%, 50% y 75% para lectura rápida de zonas operativas.",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "cuartos",
+        "niveles",
+        "intradia"
+      ],
+      "lines": 79,
+      "bytes": 2553,
+      "size_label": "2.5 KB",
+      "sha256": "3c4c7655510bb8097a9a37297dc4a624b69fe58ad7cedcda992bf77dbcb7b84d"
+    },
+    {
+      "file": "RccPremDiscount.cs",
+      "class_name": "RccPremDiscount",
+      "name": "RCC Zona Premium/Discount",
+      "about": "Oscilador de 0 a 100 indicando si el precio cotiza caro (Premium) o barato (Discount).",
+      "category": "structure",
+      "category_label": "Estructura",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "premium",
+        "discount",
+        "smc"
+      ],
+      "lines": 82,
+      "bytes": 2784,
+      "size_label": "2.7 KB",
+      "sha256": "104ff285405d0411549bbc5f530fb78ffe95cc229e020c237a09b7a550fd4fcf"
+    },
+    {
+      "file": "RccPinBar.cs",
+      "class_name": "RccPinBar",
+      "name": "RCC Detector Pin Bar",
+      "about": "Identifica martillos y estrellas fugaces con mecha dominante superior a 2.2x el cuerpo.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "pinbar",
+        "mecha",
+        "reversion"
+      ],
+      "lines": 80,
+      "bytes": 2811,
+      "size_label": "2.7 KB",
+      "sha256": "1798dc8361cce05ee8f0965c2c1a328b97fcad4d220545fc560f53f7666ce18c"
+    },
+    {
+      "file": "RccEngulfing.cs",
+      "class_name": "RccEngulfing",
+      "name": "RCC Velas Envolventes",
+      "about": "Señala patrones Bullish y Bearish Engulfing con cuerpo real significativo.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "engulfing",
+        "envolvente",
+        "velas"
+      ],
+      "lines": 81,
+      "bytes": 2949,
+      "size_label": "2.9 KB",
+      "sha256": "475e9ee2bf393fe336a3cd673ee1a24b6d03973cfc46d9f98520698442e3ef9f"
+    },
+    {
+      "file": "RccInsideBar.cs",
+      "class_name": "RccInsideBar",
+      "name": "RCC Detector Inside Bar",
+      "about": "Marca velas contenidas completamente dentro del rango de la vela anterior.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "insidebar",
+        "pausa",
+        "ruptura"
+      ],
+      "lines": 71,
+      "bytes": 2204,
+      "size_label": "2.2 KB",
+      "sha256": "47d78b512080af49e618808a4e1348529123cc4c34259adba6804d7c1c6908eb"
+    },
+    {
+      "file": "RccOutsideBar.cs",
+      "class_name": "RccOutsideBar",
+      "name": "RCC Detector Outside Bar",
+      "about": "Marca velas envolventes de rango completo (High mayor y Low menor que la previa).",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "outsidebar",
+        "expansion",
+        "reversion"
+      ],
+      "lines": 75,
+      "bytes": 2372,
+      "size_label": "2.3 KB",
+      "sha256": "f6a67ced692f132af728cb25e4c70678ffc04d15c461fc9ec5071f5c440fc006"
+    },
+    {
+      "file": "RccDojiScanner.cs",
+      "class_name": "RccDojiScanner",
+      "name": "RCC Escáner Doji",
+      "about": "Detecta velas de indecisión Doji cuyo cuerpo representa menos del 10% del rango.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "doji",
+        "indecision",
+        "velas"
+      ],
+      "lines": 77,
+      "bytes": 2599,
+      "size_label": "2.5 KB",
+      "sha256": "0ede33c7e564f395ee992c5bb7fdb36c0748b20ae1be7d8f51f4abba458eeaf7"
+    },
+    {
+      "file": "RccThreeBarPlay.cs",
+      "class_name": "RccThreeBarPlay",
+      "name": "RCC Patrón Three-Bar Play",
+      "about": "Detecta vela de ignición, barra de pausa contenida y ruptura de continuación.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "threebar",
+        "continuacion",
+        "setup"
+      ],
+      "lines": 82,
+      "bytes": 2940,
+      "size_label": "2.9 KB",
+      "sha256": "dd280e1372084bceeefa576e5c70db736f7c7a511f2e4a34f31a8362e7d7db13"
+    },
+    {
+      "file": "RccFvgDetector.cs",
+      "class_name": "RccFvgDetector",
+      "name": "RCC Fair Value Gaps (FVG)",
+      "about": "Detecta ineficiencias de 3 velas (gaps alcistas y bajistas) filtradas por ticks mínimos.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "fvg",
+        "imbalance",
+        "smc"
+      ],
+      "lines": 79,
+      "bytes": 2713,
+      "size_label": "2.6 KB",
+      "sha256": "c8d384d4b866b60196e0f6566b327c0d2140c0355207e96ced77b1fb214fffec"
+    },
+    {
+      "file": "RccOrderBlock.cs",
+      "class_name": "RccOrderBlock",
+      "name": "RCC Order Blocks Proxy",
+      "about": "Marca la última vela contraria previa a un desplazamiento impulsivo superior a 1.8 ATR.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "orderblock",
+        "impulso",
+        "smc"
+      ],
+      "lines": 89,
+      "bytes": 3172,
+      "size_label": "3.1 KB",
+      "sha256": "a7b50b60d0ed72c0340d06a9061b0f468d276e23917f071873e92e51ab2a5efb"
+    },
+    {
+      "file": "RccBodyRatio.cs",
+      "class_name": "RccBodyRatio",
+      "name": "RCC Fuerza de Cuerpo %",
+      "about": "Mide el porcentaje de cuerpo real frente al rango total suavizado en 5 barras.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "cuerpo",
+        "fuerza",
+        "velas"
+      ],
+      "lines": 84,
+      "bytes": 2682,
+      "size_label": "2.6 KB",
+      "sha256": "72396d11a2b4cbe734fb573f71beed22a8413918c2183906cab68ef487a1bf40"
+    },
+    {
+      "file": "RccWickRejection.cs",
+      "class_name": "RccWickRejection",
+      "name": "RCC Rechazo de Mechas",
+      "about": "Compara la presión de rechazo en mecha inferior vs superior durante las últimas N velas.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "mechas",
+        "rechazo",
+        "presion"
+      ],
+      "lines": 86,
+      "bytes": 2873,
+      "size_label": "2.8 KB",
+      "sha256": "4ffa720e6b193608e4658be8b936cf03d1c38db4fac44fe904e82e407e8d6392"
+    },
+    {
+      "file": "RccHeikinAshiSmooth.cs",
+      "class_name": "RccHeikinAshiSmooth",
+      "name": "RCC Heikin-Ashi Suavizado",
+      "about": "Cierre y apertura Heikin-Ashi suavizados con EMA para visualizar tendencias sin ruido.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "heikinashi",
+        "suavizado",
+        "tendencia"
+      ],
+      "lines": 88,
+      "bytes": 2962,
+      "size_label": "2.9 KB",
+      "sha256": "e485107a861a8fe96c8b1fdcb8c815711a002ab940797153d1ae836bfb2f68e1"
+    },
+    {
+      "file": "RccMarubozu.cs",
+      "class_name": "RccMarubozu",
+      "name": "RCC Velas Marubozu",
+      "about": "Identifica velas de convicción casi sin mechas (cuerpo > 82% del rango).",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "marubozu",
+        "impulso",
+        "conviccion"
+      ],
+      "lines": 80,
+      "bytes": 2725,
+      "size_label": "2.7 KB",
+      "sha256": "849eb04f7a8ebba79041ae3d5cedd0161649c8e90393f6ca7009673d3dd3ef5a"
+    },
+    {
+      "file": "RccMorningEveningStar.cs",
+      "class_name": "RccMorningEveningStar",
+      "name": "RCC Estrella Mañana/Tarde",
+      "about": "Detecta secuencias de 3 velas de giro clásico en extremos de movimiento.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "estrella",
+        "reversion",
+        "velas"
+      ],
+      "lines": 81,
+      "bytes": 3151,
+      "size_label": "3.1 KB",
+      "sha256": "da449fe71c3ddc6d35799d55713d04bc29dc3be2779b5147885f041ce1dc238a"
+    },
+    {
+      "file": "RccTweezerPattern.cs",
+      "class_name": "RccTweezerPattern",
+      "name": "RCC Patrón Pinzas (Tweezer)",
+      "about": "Señala techos o suelos gemelos con extremos separados por muy pocos ticks.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "tweezer",
+        "doble",
+        "giro"
+      ],
+      "lines": 79,
+      "bytes": 2922,
+      "size_label": "2.9 KB",
+      "sha256": "d5ff3fcd68e13d19cc0ccc3fe1348cbc80642727cf57b822709c23c22387d24a"
+    },
+    {
+      "file": "RccConsecutiveBars.cs",
+      "class_name": "RccConsecutiveBars",
+      "name": "RCC Rachas de Velas",
+      "about": "Cuenta cuántas velas alcistas (+) o bajistas (-) consecutivas acumula el gráfico.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "rachas",
+        "consecutivas",
+        "agotamiento"
+      ],
+      "lines": 77,
+      "bytes": 2502,
+      "size_label": "2.4 KB",
+      "sha256": "787d835404f4a1efd90c2fd175202af64314e44aee28ef79e32ae1828b59d2c5"
+    },
+    {
+      "file": "RccBreakoutBar.cs",
+      "class_name": "RccBreakoutBar",
+      "name": "RCC Barra de Ruptura",
+      "about": "Marca cierres limpios que rompen el máximo o mínimo de las últimas 20 barras.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "ruptura",
+        "breakout",
+        "cierres"
+      ],
+      "lines": 78,
+      "bytes": 2688,
+      "size_label": "2.6 KB",
+      "sha256": "1c8c839f999d76c7c09ac37ceafed3f2bbacf45d61b936d1722b24720f774316"
+    },
+    {
+      "file": "RccPullbackDepth.cs",
+      "class_name": "RccPullbackDepth",
+      "name": "RCC Profundidad Pullback %",
+      "about": "Calcula el retroceso porcentual del precio respecto al rango de las últimas 20 barras.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "pullback",
+        "retroceso",
+        "fibonacci"
+      ],
+      "lines": 81,
+      "bytes": 2717,
+      "size_label": "2.7 KB",
+      "sha256": "8ffcac211c73005066755663eeb02f2603b32a198ba27e3c8799bcae345f0b69"
+    },
+    {
+      "file": "RccImpulseWave.cs",
+      "class_name": "RccImpulseWave",
+      "name": "RCC Velas de Impulso ATR",
+      "about": "Resalta desplazamientos fuertes cuyo cuerpo supera 1.6 veces el ATR.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "impulso",
+        "atr",
+        "desplazamiento"
+      ],
+      "lines": 85,
+      "bytes": 3066,
+      "size_label": "3.0 KB",
+      "sha256": "3a7fc6aed1a8755b51366927dc277465d3cb75748ef07feb54738cccb8f76c5d"
+    },
+    {
+      "file": "RccLiquiditySweep.cs",
+      "class_name": "RccLiquiditySweep",
+      "name": "RCC Barrido de Liquidez",
+      "about": "Detecta velas que barren el máximo/mínimo de 20 barras y cierran de regreso dentro del rango.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "liquidez",
+        "sweep",
+        "trampa"
+      ],
+      "lines": 80,
+      "bytes": 2852,
+      "size_label": "2.8 KB",
+      "sha256": "08c9952f2db0f2652deb59f29314862c05bb53b41a827d2f607cde71dcac4f8b"
+    },
+    {
+      "file": "RccMicroDouble.cs",
+      "class_name": "RccMicroDouble",
+      "name": "RCC Micro Doble Techo/Suelo",
+      "about": "Identifica pruebas repetidas a un mismo nivel extremo dentro de la ventana reciente.",
+      "category": "price_action",
+      "category_label": "Velas",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "dobletecho",
+        "doblesuelo",
+        "soporte"
+      ],
+      "lines": 86,
+      "bytes": 3187,
+      "size_label": "3.1 KB",
+      "sha256": "8134b7df41f5e6508a9eea840030f19e3e28b38c28f6770bfe3a80759fa3036c"
+    },
+    {
+      "file": "RccRiskRewardBox.cs",
+      "class_name": "RccRiskRewardBox",
+      "name": "RCC Panel Ratio R:R",
+      "about": "Muestra en esquina del gráfico el ratio riesgo/beneficio, riesgo en $ y ganancia objetivo.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "rr",
+        "riesgo",
+        "panel"
+      ],
+      "lines": 89,
+      "bytes": 3498,
+      "size_label": "3.4 KB",
+      "sha256": "976e7dc419f7adfe586441f0e6a81efdecc85362765ad89edd53d06d417213dd"
+    },
+    {
+      "file": "RccDailyPnlHud.cs",
+      "class_name": "RccDailyPnlHud",
+      "name": "RCC Monitor Rango & Riesgo",
+      "about": "HUD compacto con riesgo por contrato, stop ATR sugerido y límite diario configurado.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "hud",
+        "limite",
+        "diario"
+      ],
+      "lines": 89,
+      "bytes": 3483,
+      "size_label": "3.4 KB",
+      "sha256": "6676a6ae6d2d0c11e0f1d3ba592c87a9e4dace0188ca661e63bae9b642a58d5e"
+    },
+    {
+      "file": "RccDrawdownMeter.cs",
+      "class_name": "RccDrawdownMeter",
+      "name": "RCC Medidor de Drawdown",
+      "about": "Calcula en porcentaje la caída desde el máximo móvil de N barras sobre el precio.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "drawdown",
+        "caida",
+        "riesgo"
+      ],
+      "lines": 78,
+      "bytes": 2630,
+      "size_label": "2.6 KB",
+      "sha256": "6d242a8e20541274abe3f47bdfba28df22cec129cefe9d3b37c91f67b2718250"
+    },
+    {
+      "file": "RccMaxLossGuard.cs",
+      "class_name": "RccMaxLossGuard",
+      "name": "RCC Alerta Límite Diario",
+      "about": "Calcula cuántos stops completos caben dentro de tu pérdida máxima diaria permitida.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "maxloss",
+        "candado",
+        "riesgo"
+      ],
+      "lines": 88,
+      "bytes": 3475,
+      "size_label": "3.4 KB",
+      "sha256": "2c278ff59b2862e29eb9d82ce8ea20dfd83b8715a43ef7d3a61ceacd16113621"
+    },
+    {
+      "file": "RccAtrStopCalc.cs",
+      "class_name": "RccAtrStopCalc",
+      "name": "RCC Calculadora Stop ATR",
+      "about": "Muestra en vivo el stop en ticks, puntos y dólares equivalente a 1.5x ATR por contrato.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "atr",
+        "stop",
+        "dolares"
+      ],
+      "lines": 90,
+      "bytes": 3588,
+      "size_label": "3.5 KB",
+      "sha256": "d11989927c458edadeaff08a7b699efb0d0ad31c854e7be2541fdde3199926a3"
+    },
+    {
+      "file": "RccTickValueHud.cs",
+      "class_name": "RccTickValueHud",
+      "name": "RCC Ficha del Instrumento",
+      "about": "Muestra TickSize, valor por tick, valor por punto y nombre del instrumento activo.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "tickvalue",
+        "instrumento",
+        "info"
+      ],
+      "lines": 87,
+      "bytes": 3378,
+      "size_label": "3.3 KB",
+      "sha256": "1bdfb15658b3290207021c030855756850e0d5c37bf236a0f5aab6da47637f50"
+    },
+    {
+      "file": "RccBreakevenLine.cs",
+      "class_name": "RccBreakevenLine",
+      "name": "RCC Nivel Break Even + Fee",
+      "about": "Calcula los ticks necesarios para cubrir comisiones ida y vuelta al mover a break even.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "breakeven",
+        "comisiones",
+        "ticks"
+      ],
+      "lines": 88,
+      "bytes": 3510,
+      "size_label": "3.4 KB",
+      "sha256": "5891633ed4f53a8845f91eea9d1f0b0e85570b7936c3023660830045d38aab25"
+    },
+    {
+      "file": "RccPositionHeat.cs",
+      "class_name": "RccPositionHeat",
+      "name": "RCC Calor de Posición %",
+      "about": "Muestra el porcentaje exacto de cuenta expuesto según saldo, contratos y stop en puntos.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "heat",
+        "exposicion",
+        "cuenta"
+      ],
+      "lines": 88,
+      "bytes": 3443,
+      "size_label": "3.4 KB",
+      "sha256": "f6cad8ab82388cbe875075d722c606d364144a82236e67386410b2509a7de599"
+    },
+    {
+      "file": "RccKellySizing.cs",
+      "class_name": "RccKellySizing",
+      "name": "RCC Criterio Kelly Fraccional",
+      "about": "Calcula el porcentaje óptimo de riesgo con Half-Kelly a partir de tu Win Rate y R:R.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "kelly",
+        "sizing",
+        "estadistica"
+      ],
+      "lines": 89,
+      "bytes": 3459,
+      "size_label": "3.4 KB",
+      "sha256": "00ddd4a5e25e06f0b963142dcc41590b8a6adb7e9cbe327f8abe357867672ae3"
+    },
+    {
+      "file": "RccFixedFractional.cs",
+      "class_name": "RccFixedFractional",
+      "name": "RCC Tabla Riesgo Fraccional",
+      "about": "Muestra contratos exactos para 0.25%, 0.50% y 1.00% de riesgo con el stop actual.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "fraccional",
+        "contratos",
+        "tabla"
+      ],
+      "lines": 89,
+      "bytes": 3586,
+      "size_label": "3.5 KB",
+      "sha256": "acd5d759a8f66cbe883d5e60ac96abf3895a8cec4e802eab7fc72915b3140f4f"
+    },
+    {
+      "file": "RccMarginEstimator.cs",
+      "class_name": "RccMarginEstimator",
+      "name": "RCC Estimador de Margen",
+      "about": "Calcula el máximo de contratos permitidos según capital disponible y margen por contrato.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "margen",
+        "capital",
+        "futuros"
+      ],
+      "lines": 87,
+      "bytes": 3460,
+      "size_label": "3.4 KB",
+      "sha256": "2c1a993313c5cfa07ccbeafc43497e3ba2a3aba4a01755aaa826a71feb92e035"
+    },
+    {
+      "file": "RccVolatilityTarget.cs",
+      "class_name": "RccVolatilityTarget",
+      "name": "RCC Sizing por Volatilidad",
+      "about": "Ajusta la cantidad sugerida de contratos para mantener constante el riesgo en dólares con ATR.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "voltarget",
+        "atr",
+        "sizing"
+      ],
+      "lines": 89,
+      "bytes": 3633,
+      "size_label": "3.5 KB",
+      "sha256": "a26b5bcb1479f67aa4a6711393b8da6a80df4610731cac72e030ca7a2506c20d"
+    },
+    {
+      "file": "RccWinRateNeeded.cs",
+      "class_name": "RccWinRateNeeded",
+      "name": "RCC Win Rate Mínimo",
+      "about": "Calcula la tasa de acierto mínima necesaria para ser rentable con tu R:R objetivo.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "winrate",
+        "esperanza",
+        "matematicas"
+      ],
+      "lines": 87,
+      "bytes": 3346,
+      "size_label": "3.3 KB",
+      "sha256": "6ed0772bba16d5f9641aa10d621f3c27b8ff07a489185dbf9ce541263d18b853"
+    },
+    {
+      "file": "RccExpectancyHud.cs",
+      "class_name": "RccExpectancyHud",
+      "name": "RCC Esperanza Matemática",
+      "about": "Muestra la esperanza en R por operación a partir de tu win rate y relación riesgo/beneficio.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "esperanza",
+        "expectancy",
+        "edge"
+      ],
+      "lines": 88,
+      "bytes": 3434,
+      "size_label": "3.4 KB",
+      "sha256": "f02a8de5141707d5383ada34a1de3c9ef35d57a71eacab85e9851bf47eb6a121"
+    },
+    {
+      "file": "RccRMultipleLevels.cs",
+      "class_name": "RccRMultipleLevels",
+      "name": "RCC Proyección 1R / 2R / 3R",
+      "about": "Traza objetivos 1R, 2R y 3R sobre el gráfico a partir de la apertura y un stop en puntos.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "rmultiple",
+        "objetivos",
+        "niveles"
+      ],
+      "lines": 86,
+      "bytes": 2941,
+      "size_label": "2.9 KB",
+      "sha256": "e63ddc7ff9e5bebebd6d3d18110f5851c8889443a22b4d7fd9de14a3d25ab98a"
+    },
+    {
+      "file": "RccTrailingBuffer.cs",
+      "class_name": "RccTrailingBuffer",
+      "name": "RCC Colchón Trailing Dinámico",
+      "about": "Sugiere distancia de trailing stop en puntos y ticks adaptada al ATR de 14 barras.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "trailing",
+        "colchon",
+        "atr"
+      ],
+      "lines": 88,
+      "bytes": 3491,
+      "size_label": "3.4 KB",
+      "sha256": "6ff67508298af434aa937326a734b7b3dc85a205f8fe54be226e21d851739350"
+    },
+    {
+      "file": "RccLossStreakCalc.cs",
+      "class_name": "RccLossStreakCalc",
+      "name": "RCC Impacto Racha Negativa",
+      "about": "Estima la caída acumulada de cuenta ante 3, 5 y 8 pérdidas consecutivas.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "rachas",
+        "drawdown",
+        "proteccion"
+      ],
+      "lines": 89,
+      "bytes": 3535,
+      "size_label": "3.5 KB",
+      "sha256": "3baeb2e82fa46d0f4ce20b732344fa2010012fcf820835bf526550b0ae1b0e79"
+    },
+    {
+      "file": "RccProfitLockZone.cs",
+      "class_name": "RccProfitLockZone",
+      "name": "RCC Zona Bloqueo Beneficio",
+      "about": "Calcula el piso de protección de ganancias diarias para asegurar tu objetivo de sesión.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "profitlock",
+        "objetivo",
+        "sesion"
+      ],
+      "lines": 86,
+      "bytes": 3402,
+      "size_label": "3.3 KB",
+      "sha256": "c5aa71b97b543b46f638f7c1f1554c773483d2404040bfab003f5e3f3eedfeba"
+    },
+    {
+      "file": "RccScaleOutPlan.cs",
+      "class_name": "RccScaleOutPlan",
+      "name": "RCC Plan Salidas Parciales",
+      "about": "Reparte contratos en 3 objetivos parciales (1R, 2R y runner) con ganancia ponderada.",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "scaleout",
+        "parciales",
+        "contratos"
+      ],
+      "lines": 90,
+      "bytes": 3520,
+      "size_label": "3.4 KB",
+      "sha256": "3605e9b6763f60f1275ce520369b65ea2e460fc54b505235858b468195a028ae"
+    },
+    {
+      "file": "RccSessionRiskCap.cs",
+      "class_name": "RccSessionRiskCap",
+      "name": "RCC Presupuesto Riesgo Sesión",
+      "about": "Divide tu límite diario en cupos por operación (ej. 3 balas de riesgo controlado).",
+      "category": "risk",
+      "category_label": "Riesgo",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "cupos",
+        "disciplina",
+        "riesgo"
+      ],
+      "lines": 89,
+      "bytes": 3557,
+      "size_label": "3.5 KB",
+      "sha256": "dfb8b44452b07d0e8711ffc91d4a9dd682eadb3d8eafc974743e44e8f4243ab0"
+    },
+    {
+      "file": "RccBarCountdown.cs",
+      "class_name": "RccBarCountdown",
+      "name": "RCC Reloj de Barra",
+      "about": "Muestra la hora de la barra actual y duración transcurrida en la esquina superior derecha.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "reloj",
+        "barra",
+        "tiempo"
+      ],
+      "lines": 70,
+      "bytes": 2344,
+      "size_label": "2.3 KB",
+      "sha256": "0f18885bf0d371056bc145e4b7d69d37ab462afa66ff94fb89f195a91ede27cb"
+    },
+    {
+      "file": "RccSessionClock.cs",
+      "class_name": "RccSessionClock",
+      "name": "RCC Etiqueta de Sesión",
+      "about": "Identifica en pantalla si la barra actual corresponde a Asia, Londres o Nueva York.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "sesion",
+        "asia",
+        "londres",
+        "ny"
+      ],
+      "lines": 71,
+      "bytes": 2379,
+      "size_label": "2.3 KB",
+      "sha256": "dde7388bc83fa97cb970071abcef013274453393712e0c61ae4c47f5d2a9cbb6"
+    },
+    {
+      "file": "RccKillzones.cs",
+      "class_name": "RccKillzones",
+      "name": "RCC Killzones NY / Londres",
+      "about": "Resalta con fondo sutil las ventanas institucionales de Londres (02–05) y NY (08–11).",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "killzone",
+        "ict",
+        "horarios"
+      ],
+      "lines": 83,
+      "bytes": 2905,
+      "size_label": "2.8 KB",
+      "sha256": "62d2ca6c91722c40664700b51918ef299b8d81f1c0480bcc44f303cff25a7c21"
+    },
+    {
+      "file": "RccPowerHour.cs",
+      "class_name": "RccPowerHour",
+      "name": "RCC Power Hour RTH",
+      "about": "Resalta la última hora de sesión regular americana (15:00–16:00) de alta liquidez.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "powerhour",
+        "cierre",
+        "rth"
+      ],
+      "lines": 81,
+      "bytes": 2737,
+      "size_label": "2.7 KB",
+      "sha256": "e5ed6dc56f3740e5355bc86ed648909f5e9e563f03aa25210738175744609c37"
+    },
+    {
+      "file": "RccOpenDriveWindow.cs",
+      "class_name": "RccOpenDriveWindow",
+      "name": "RCC Ventana Open Drive",
+      "about": "Marca los primeros 30 minutos de apertura regular americana (09:30–10:00).",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "opendrive",
+        "apertura",
+        "ny"
+      ],
+      "lines": 81,
+      "bytes": 2842,
+      "size_label": "2.8 KB",
+      "sha256": "3d7e5bc4e6dce36227e171512cc24e282b844c55603e1bcc3988508c85485197"
+    },
+    {
+      "file": "RccLunchLull.cs",
+      "class_name": "RccLunchLull",
+      "name": "RCC Pausa de Mediodía",
+      "about": "Advierte visualmente la franja de baja liquidez del almuerzo NY (12:00–13:30).",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "mediodia",
+        "filtro",
+        "liquidez"
+      ],
+      "lines": 81,
+      "bytes": 2739,
+      "size_label": "2.7 KB",
+      "sha256": "1f3eacccca3105fb041a63e25930284ba66649a15b169306b24da362e1334248"
+    },
+    {
+      "file": "RccNewsBuffer.cs",
+      "class_name": "RccNewsBuffer",
+      "name": "RCC Ventana Noticias 08:30",
+      "about": "Resalta la franja crítica de publicación de datos macro (08:25–08:40).",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "noticias",
+        "macro",
+        "riesgo"
+      ],
+      "lines": 81,
+      "bytes": 2757,
+      "size_label": "2.7 KB",
+      "sha256": "3487f27d90d9fe560c9b29b57706621c296c283ab89e4197f8e5a248c6e5ee5a"
+    },
+    {
+      "file": "RccDayOfWeekStats.cs",
+      "class_name": "RccDayOfWeekStats",
+      "name": "RCC Rango por Día Semana",
+      "about": "Muestra en pantalla el rango acumulado del día junto al día de la semana activo.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "estadistica",
+        "dia",
+        "rango"
+      ],
+      "lines": 74,
+      "bytes": 2598,
+      "size_label": "2.5 KB",
+      "sha256": "39732ae204ef8c6b1370b0813bfb66219ffb1105be3333d82c5cc9ed7820353e"
+    },
+    {
+      "file": "RccHourlyRange.cs",
+      "class_name": "RccHourlyRange",
+      "name": "RCC Rango Horario",
+      "about": "Mide el rango de la hora actual en puntos comparado con la hora anterior.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "horario",
+        "rango",
+        "volatilidad"
+      ],
+      "lines": 75,
+      "bytes": 2378,
+      "size_label": "2.3 KB",
+      "sha256": "b816f5f50083fad4b536d4c2db82a78d9f95c476ff9ecc9569a9e3bef0ae0c3f"
+    },
+    {
+      "file": "RccPreMarketHighLow.cs",
+      "class_name": "RccPreMarketHighLow",
+      "name": "RCC Máximo/Mínimo Pre-Market",
+      "about": "Traza los extremos construidos antes de las 09:30 como referencias de apertura.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "premarket",
+        "niveles",
+        "apertura"
+      ],
+      "lines": 91,
+      "bytes": 3260,
+      "size_label": "3.2 KB",
+      "sha256": "eeb43bcb9ff4618f01a4c167d23024c119bbf15dcd964c35da68604a6a067900"
+    },
+    {
+      "file": "RccRthCloseLine.cs",
+      "class_name": "RccRthCloseLine",
+      "name": "RCC Cierre Regular 16:00",
+      "about": "Guarda y dibuja horizontalmente el precio exacto de cierre a las 16:00.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "rth",
+        "cierre",
+        "nivel"
+      ],
+      "lines": 80,
+      "bytes": 2653,
+      "size_label": "2.6 KB",
+      "sha256": "c0d2855e565cf4e758554dbe1b58b34c0d2416d121e9d8eee6e6423c8ff37ec9"
+    },
+    {
+      "file": "RccOvernightHighLow.cs",
+      "class_name": "RccOvernightHighLow",
+      "name": "RCC Máximo/Mínimo Globex",
+      "about": "Dibuja el máximo y mínimo de la sesión nocturna Globex (18:00–09:30).",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "globex",
+        "overnight",
+        "niveles"
+      ],
+      "lines": 91,
+      "bytes": 3248,
+      "size_label": "3.2 KB",
+      "sha256": "a72be50cf0d4c36c3c26d7c14655d61350126da754485884c91b94c4f21bfda3"
+    },
+    {
+      "file": "RccSessionBarCount.cs",
+      "class_name": "RccSessionBarCount",
+      "name": "RCC Contador Barras Sesión",
+      "about": "Grafica el número de barra dentro de la sesión actual para sincronizar ciclos.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "contador",
+        "barras",
+        "sesion"
+      ],
+      "lines": 74,
+      "bytes": 2298,
+      "size_label": "2.2 KB",
+      "sha256": "4819f6c0deb60f44afe68eea477deefced6813d75248f42f2cb40c3745dbe342"
+    },
+    {
+      "file": "RccTimeSinceHighLow.cs",
+      "class_name": "RccTimeSinceHighLow",
+      "name": "RCC Barras desde HOD/LOD",
+      "about": "Muestra cuántas barras pasaron desde el máximo y desde el mínimo de la sesión.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "hod",
+        "lod",
+        "tiempo"
+      ],
+      "lines": 81,
+      "bytes": 2648,
+      "size_label": "2.6 KB",
+      "sha256": "ca1bdcc00e573b525ace4488150a8d0ee9c9e0d0b578574aff59b48b4d03d2de"
+    },
+    {
+      "file": "RccEndOfDayAlert.cs",
+      "class_name": "RccEndOfDayAlert",
+      "name": "RCC Aviso Fin de Sesión",
+      "about": "Resalta los últimos 15 minutos antes del cierre (15:45–16:00) para evitar overnight.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "cierre",
+        "alerta",
+        "disciplina"
+      ],
+      "lines": 81,
+      "bytes": 2822,
+      "size_label": "2.8 KB",
+      "sha256": "4866765f57e803033d1e692ac9087edfc72b02a3b05fe41139add35ad80a51c6"
+    },
+    {
+      "file": "RccRolloverWindow.cs",
+      "class_name": "RccRolloverWindow",
+      "name": "RCC Ventana Settlement",
+      "about": "Marca el bloque de liquidación y rollover diario de futuros (16:50–17:05).",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "settlement",
+        "rollover",
+        "futuros"
+      ],
+      "lines": 81,
+      "bytes": 2826,
+      "size_label": "2.8 KB",
+      "sha256": "debc4b1e3ce6a222459143ce6227f11845a42c8d249ea0df986fe2f1de5273c4"
+    },
+    {
+      "file": "RccWeeklyOpen.cs",
+      "class_name": "RccWeeklyOpen",
+      "name": "RCC Apertura Semanal",
+      "about": "Dibuja una línea horizontal en el precio de apertura del primer día de la semana.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "semanal",
+        "apertura",
+        "ancla"
+      ],
+      "lines": 75,
+      "bytes": 2384,
+      "size_label": "2.3 KB",
+      "sha256": "4a028eaa050e6d66498cd6e48bc3fdb6090744941fe8f6319b86542b6851f5e8"
+    },
+    {
+      "file": "RccMonthlyOpen.cs",
+      "class_name": "RccMonthlyOpen",
+      "name": "RCC Apertura Mensual",
+      "about": "Traza la línea de apertura del mes en curso para sesgo macro inmediato.",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "mensual",
+        "apertura",
+        "macro"
+      ],
+      "lines": 74,
+      "bytes": 2287,
+      "size_label": "2.2 KB",
+      "sha256": "40416d33b1b4429fe7482768395a1ded11886430f57b90ef446efbd0d55f069b"
+    },
+    {
+      "file": "RccFirstHourMid.cs",
+      "class_name": "RccFirstHourMid",
+      "name": "RCC Punto Medio 1ª Hora",
+      "about": "Dibuja el equilibrio exacto de la primera hora regular (09:30–10:30).",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "primera-hora",
+        "equilibrio",
+        "ib"
+      ],
+      "lines": 88,
+      "bytes": 3042,
+      "size_label": "3.0 KB",
+      "sha256": "c0baa3ccab29b4ae6ad6d7ca3450462c63d474b2567a040af0ba28f05c8711d0"
+    },
+    {
+      "file": "RccSessionElapsed.cs",
+      "class_name": "RccSessionElapsed",
+      "name": "RCC Progreso Sesión %",
+      "about": "Muestra el avance porcentual de la sesión regular (09:30 a 16:00).",
+      "category": "sessions",
+      "category_label": "Sesiones",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "progreso",
+        "tiempo",
+        "sesion"
+      ],
+      "lines": 86,
+      "bytes": 3063,
+      "size_label": "3.0 KB",
+      "sha256": "f8b92ee02a6a18275878ef0c8b4a42920b593cacbf73edb88b07ae6afa03dcfe"
+    },
+    {
+      "file": "RccZScorePrice.cs",
+      "class_name": "RccZScorePrice",
+      "name": "RCC Z-Score del Precio",
+      "about": "Desviaciones estándar del cierre respecto a su media de 20 barras (±2σ para reversión).",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "zscore",
+        "estadistica",
+        "reversion"
+      ],
+      "lines": 85,
+      "bytes": 2989,
+      "size_label": "2.9 KB",
+      "sha256": "1267cb94b04a549bb6b9417836d5e099c7754621f26f227d27b19df93a72b467"
+    },
+    {
+      "file": "RccZScoreVolume.cs",
+      "class_name": "RccZScoreVolume",
+      "name": "RCC Z-Score del Volumen",
+      "about": "Detecta anomalías estadísticas de volumen por encima de +2σ sobre su media móvil.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "zscore",
+        "volumen",
+        "anomalia"
+      ],
+      "lines": 84,
+      "bytes": 2974,
+      "size_label": "2.9 KB",
+      "sha256": "e80cfb3b4373003c02665faecc1931361ff5075f366115adbc5a0ff8e5dd22ea"
+    },
+    {
+      "file": "RccLinearSlope.cs",
+      "class_name": "RccLinearSlope",
+      "name": "RCC Pendiente OLS",
+      "about": "Pendiente de regresión lineal por mínimos cuadrados en ventana móvil de 20 barras.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "ols",
+        "pendiente",
+        "regresion"
+      ],
+      "lines": 82,
+      "bytes": 2796,
+      "size_label": "2.7 KB",
+      "sha256": "5412b7a071774aecb26b3a932c44caef6193d8c8e9ceaab41af94ca50dd0a3fb"
+    },
+    {
+      "file": "RccRSquaredTrend.cs",
+      "class_name": "RccRSquaredTrend",
+      "name": "RCC R² Calidad Tendencia",
+      "about": "Coeficiente de determinación R² (0 a 1) que mide qué tan lineal y limpia es la tendencia.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "r2",
+        "regresion",
+        "calidad"
+      ],
+      "lines": 91,
+      "bytes": 3240,
+      "size_label": "3.2 KB",
+      "sha256": "30f8a2fb01bb075e9c4206fc2a3197b18a8542b1a725074e1d3cced441d1cced"
+    },
+    {
+      "file": "RccPercentileRank.cs",
+      "class_name": "RccPercentileRank",
+      "name": "RCC Rango Percentil",
+      "about": "Posición porcentual (0–100) del cierre actual dentro de las últimas 50 barras.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "percentil",
+        "rango",
+        "estadistica"
+      ],
+      "lines": 85,
+      "bytes": 3007,
+      "size_label": "2.9 KB",
+      "sha256": "b3be95ff7d376a668493c32e72ab5b382a451dd9a893197bd6592bc81c812760"
+    },
+    {
+      "file": "RccSkewnessRolling.cs",
+      "class_name": "RccSkewnessRolling",
+      "name": "RCC Asimetría (Skewness)",
+      "about": "Mide el sesgo asimétrico de los retornos recientes para detectar colas direccionales.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "skewness",
+        "colas",
+        "retornos"
+      ],
+      "lines": 89,
+      "bytes": 3361,
+      "size_label": "3.3 KB",
+      "sha256": "0435f9532ab21556ec568289b238b712ebca240aa0904f10249ad8ce3e1e0747"
+    },
+    {
+      "file": "RccKurtosisRolling.cs",
+      "class_name": "RccKurtosisRolling",
+      "name": "RCC Curtosis de Retornos",
+      "about": "Mide el exceso de colas pesadas (riesgo de saltos extremos) en ventana móvil.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "curtosis",
+        "colas",
+        "riesgo"
+      ],
+      "lines": 89,
+      "bytes": 3359,
+      "size_label": "3.3 KB",
+      "sha256": "36fefaa128b53f2601654625c680193fb4dc19da4636e468a21c58d821ed308f"
+    },
+    {
+      "file": "RccSharpeRolling.cs",
+      "class_name": "RccSharpeRolling",
+      "name": "RCC Sharpe Móvil",
+      "about": "Relación retorno medio sobre volatilidad de las últimas 30 barras.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "sharpe",
+        "calidad",
+        "cuant"
+      ],
+      "lines": 87,
+      "bytes": 3169,
+      "size_label": "3.1 KB",
+      "sha256": "758f98c9044fc24bd933ae63b340b748063e37d35a1eefdec268bc223360415d"
+    },
+    {
+      "file": "RccSortinoRolling.cs",
+      "class_name": "RccSortinoRolling",
+      "name": "RCC Sortino Móvil",
+      "about": "Relación retorno medio frente a volatilidad bajista únicamente.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "sortino",
+        "riesgo",
+        "cuant"
+      ],
+      "lines": 87,
+      "bytes": 3197,
+      "size_label": "3.1 KB",
+      "sha256": "df2b23342d714cf37b4ca8af8e93ba476f6b6ce305008e8f202f8f050094a61f"
+    },
+    {
+      "file": "RccHurstProxy.cs",
+      "class_name": "RccHurstProxy",
+      "name": "RCC Exponente Hurst Proxy",
+      "about": "Estima persistencia (>0.5 tendencia) vs antipersistencia (<0.5 reversión a la media).",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "hurst",
+        "regimen",
+        "fractal"
+      ],
+      "lines": 90,
+      "bytes": 3315,
+      "size_label": "3.2 KB",
+      "sha256": "1c9b16b85b0153017db0a9b41a5f25c5caf8c9fe500683123690e51045b6ffc4"
+    },
+    {
+      "file": "RccAutocorrLag1.cs",
+      "class_name": "RccAutocorrLag1",
+      "name": "RCC Autocorrelación Lag-1",
+      "about": "Correlación de retornos consecutivos: positiva favorece momentum, negativa reversión.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "autocorrelacion",
+        "retornos",
+        "regimen"
+      ],
+      "lines": 88,
+      "bytes": 3177,
+      "size_label": "3.1 KB",
+      "sha256": "f73de0388ed912faa714e558836ebe7c4f8ad4fe3620017169819f5a38f0aa31"
+    },
+    {
+      "file": "RccEfficiencyRatio.cs",
+      "class_name": "RccEfficiencyRatio",
+      "name": "RCC Efficiency Ratio",
+      "about": "Ratio de eficiencia de Kaufman (0 a 1): desplazamiento neto dividido entre recorrido total.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "eficiencia",
+        "kaufman",
+        "ruido"
+      ],
+      "lines": 85,
+      "bytes": 3053,
+      "size_label": "3.0 KB",
+      "sha256": "22d598c465100b0360db188f8b2236c81f94f2deef63c6c5be9e1c4d8730b844"
+    },
+    {
+      "file": "RccVarianceRatio.cs",
+      "class_name": "RccVarianceRatio",
+      "name": "RCC Ratio de Varianza",
+      "about": "Compara varianza de retornos de 4 barras contra 4× varianza de 1 barra (test random walk).",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "varianza",
+        "randomwalk",
+        "cuant"
+      ],
+      "lines": 85,
+      "bytes": 3080,
+      "size_label": "3.0 KB",
+      "sha256": "3c252500e626f331b76b8c4c3b10f874d7e572e3902feb8d8ac8e1d7ed461c3d"
+    },
+    {
+      "file": "RccMedianFilter.cs",
+      "class_name": "RccMedianFilter",
+      "name": "RCC Filtro de Mediana",
+      "about": "Mediana móvil de 15 barras inmune a mechas atípicas y picos de noticias.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "mediana",
+        "robusto",
+        "filtro"
+      ],
+      "lines": 84,
+      "bytes": 2910,
+      "size_label": "2.8 KB",
+      "sha256": "ce8388b7aa224ef1edf4a6da806d93deb6065652bbf15730c414f002832ab028"
+    },
+    {
+      "file": "RccMadBands.cs",
+      "class_name": "RccMadBands",
+      "name": "RCC Bandas Mediana ± MAD",
+      "about": "Bandas robustas construidas con Mediana ± 2.5× Desviación Absoluta Mediana (MAD).",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "mad",
+        "mediana",
+        "bandas"
+      ],
+      "lines": 93,
+      "bytes": 3182,
+      "size_label": "3.1 KB",
+      "sha256": "c277fbab566fcd4c6210bdbbf015ff2a47627b5d5de0cbdeceb264d55e3def1d"
+    },
+    {
+      "file": "RccLogReturn.cs",
+      "class_name": "RccLogReturn",
+      "name": "RCC Retorno Logarítmico",
+      "about": "Retorno logarítmico barra a barra expresado en puntos porcentuales (×100).",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "logreturn",
+        "retornos",
+        "cuant"
+      ],
+      "lines": 84,
+      "bytes": 2950,
+      "size_label": "2.9 KB",
+      "sha256": "02fc9f49f1fd79deb74ffa56012667b917736bbc2f8cdc2b388a259e4c196156"
+    },
+    {
+      "file": "RccDrawdownDuration.cs",
+      "class_name": "RccDrawdownDuration",
+      "name": "RCC Duración sin Máximo",
+      "about": "Cuenta barras transcurridas desde el último máximo de N barras para medir estancamiento.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "duracion",
+        "drawdown",
+        "barras"
+      ],
+      "lines": 83,
+      "bytes": 2986,
+      "size_label": "2.9 KB",
+      "sha256": "61a3e92dc68e392d480e1076a0a135141e8b4463df9e0a2dd817b1b111d007c2"
+    },
+    {
+      "file": "RccTailRatio.cs",
+      "class_name": "RccTailRatio",
+      "name": "RCC Ratio de Colas",
+      "about": "Compara magnitud de las mayores ganancias frente a las mayores caídas en la ventana.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "colas",
+        "asimetria",
+        "cuant"
+      ],
+      "lines": 87,
+      "bytes": 3029,
+      "size_label": "3.0 KB",
+      "sha256": "8683dc4619b9d560818a9326bc73d08dbbff1b4591bcaecdb4da443607ad8481"
+    },
+    {
+      "file": "RccMeanReversionBand.cs",
+      "class_name": "RccMeanReversionBand",
+      "name": "RCC Bandas Reversión ±2σ",
+      "about": "Canal de media móvil con umbrales exactos de entrada y salida por Z-Score.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "reversion",
+        "bandas",
+        "zscore"
+      ],
+      "lines": 87,
+      "bytes": 3065,
+      "size_label": "3.0 KB",
+      "sha256": "fd3a66e328fc2507d8e56d4ac0ba91ba3e5d003fddcaf2dc9bd8af9bfd16f89f"
+    },
+    {
+      "file": "RccEntropyProxy.cs",
+      "class_name": "RccEntropyProxy",
+      "name": "RCC Entropía Direccional",
+      "about": "Mide el porcentaje de cambios de signo barra a barra para detectar mercados erráticos.",
+      "category": "quant",
+      "category_label": "Estadística",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "entropia",
+        "chop",
+        "ruido"
+      ],
+      "lines": 84,
+      "bytes": 2982,
+      "size_label": "2.9 KB",
+      "sha256": "ce2dee435b2483129be59d434c2ccb17a691327810eb43e1c47d87d8a367cd79"
+    },
+    {
+      "file": "RccSpreadMonitor.cs",
+      "class_name": "RccSpreadMonitor",
+      "name": "RCC Monitor de Spread",
+      "about": "Muestra en vivo el spread Bid-Ask en ticks y en dólares por contrato (ideal Forex/Futuros).",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "spread",
+        "forex",
+        "futuros"
+      ],
+      "lines": 85,
+      "bytes": 3201,
+      "size_label": "3.1 KB",
+      "sha256": "c63f080378a5df1c5249a4d726def50226fcb0dbbab700d3de83f6626d078be6"
+    },
+    {
+      "file": "RccAtrTicks.cs",
+      "class_name": "RccAtrTicks",
+      "name": "RCC ATR en Ticks",
+      "about": "Convierte el ATR(14) directamente a ticks enteros del instrumento para colocar stops.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "atr",
+        "ticks",
+        "stops"
+      ],
+      "lines": 81,
+      "bytes": 2773,
+      "size_label": "2.7 KB",
+      "sha256": "32b3bdb55b20cd32e8dc661131bdecac6b580d56d2ac392da909eb5c4e7ca4c2"
+    },
+    {
+      "file": "RccPipCounter.cs",
+      "class_name": "RccPipCounter",
+      "name": "RCC Contador de Pips",
+      "about": "Muestra el rango actual y promedio en pips/ticks adaptado al tamaño mínimo de precio.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "pips",
+        "forex",
+        "rango"
+      ],
+      "lines": 84,
+      "bytes": 3103,
+      "size_label": "3.0 KB",
+      "sha256": "3c4368da5edd0f0988ed297c20b711104785211832437d65f978f16954166d62"
+    },
+    {
+      "file": "RccAdrExhaustion.cs",
+      "class_name": "RccAdrExhaustion",
+      "name": "RCC Agotamiento ADR",
+      "about": "Proyecta sobre el gráfico los límites diarios de agotamiento basados en ADR 10.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "adr",
+        "limites",
+        "forex"
+      ],
+      "lines": 91,
+      "bytes": 3403,
+      "size_label": "3.3 KB",
+      "sha256": "3828040bcd01eff2631d736afc39ade4212f320976af6d5e60bd745e5e78b6e7"
+    },
+    {
+      "file": "RccPointValueHud.cs",
+      "class_name": "RccPointValueHud",
+      "name": "RCC Ficha Puntos y Ticks",
+      "about": "Muestra valor del punto, ticks por punto y costo por 10 ticks en la esquina del gráfico.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "pointvalue",
+        "futuros",
+        "hud"
+      ],
+      "lines": 83,
+      "bytes": 3133,
+      "size_label": "3.1 KB",
+      "sha256": "202ebf198c4d23b17bb8e2da54f7a9e279a388e2a183d9e8b9ec0b5077aa6576"
+    },
+    {
+      "file": "RccContractCompare.cs",
+      "class_name": "RccContractCompare",
+      "name": "RCC Equivalencia Mini/Micro",
+      "about": "Convierte una posición Mini a su equivalente en Micro contratos (1:10) con riesgo igualado.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "micro",
+        "mini",
+        "futuros"
+      ],
+      "lines": 81,
+      "bytes": 3061,
+      "size_label": "3.0 KB",
+      "sha256": "57b49c287b531956f20e723ac5a7ada1a32fdcb96e2937c159f613027519b3b0"
+    },
+    {
+      "file": "RccSessionIndex.cs",
+      "class_name": "RccSessionIndex",
+      "name": "RCC Índice Base 100 Sesión",
+      "about": "Normaliza el rendimiento desde la apertura de sesión en base 100 para comparar activos.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "indice",
+        "rendimiento",
+        "sesion"
+      ],
+      "lines": 84,
+      "bytes": 2921,
+      "size_label": "2.9 KB",
+      "sha256": "020b9ddc7f9e3d1bea7c5aea0c9816202e9a99f5ddb399306d9aa8c78e0b7ce1"
+    },
+    {
+      "file": "RccOvernightGapPct.cs",
+      "class_name": "RccOvernightGapPct",
+      "name": "RCC Gap en % de ATR",
+      "about": "Expresa el hueco de apertura nocturno como fracción del ATR diario para medir si es cerrable.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "gap",
+        "atr",
+        "futuros"
+      ],
+      "lines": 85,
+      "bytes": 3027,
+      "size_label": "3.0 KB",
+      "sha256": "e71849207dd801d23545c61a87da8287b08d588596a78317b693a1a2c5634d68"
+    },
+    {
+      "file": "RccBreakoutQuality.cs",
+      "class_name": "RccBreakoutQuality",
+      "name": "RCC Calidad de Ruptura",
+      "about": "Combina posición del cierre en la barra (CLV) con volumen relativo para puntuar rupturas.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "ruptura",
+        "calidad",
+        "rvol"
+      ],
+      "lines": 87,
+      "bytes": 3179,
+      "size_label": "3.1 KB",
+      "sha256": "719cefac374fcf0c95b623a25d535030ce85e7ee00f65c9b417f21af5b4f08fa"
+    },
+    {
+      "file": "RccTrendAlignment.cs",
+      "class_name": "RccTrendAlignment",
+      "name": "RCC Alineación 4 EMAs",
+      "about": "Puntúa de -4 a +4 la alineación simultánea de EMA 9, 21, 50 y 200.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "emas",
+        "alineacion",
+        "multitrend"
+      ],
+      "lines": 88,
+      "bytes": 3127,
+      "size_label": "3.1 KB",
+      "sha256": "2c51b46ded09ab49192d63585ac7869a60845bd696dd93ae247d4b5150b8f223"
+    },
+    {
+      "file": "RccPullbackZone.cs",
+      "class_name": "RccPullbackZone",
+      "name": "RCC Zona Pullback EMA 20",
+      "about": "Dibuja la zona institucional EMA 20 ± 0.5 ATR para entradas en retrocesos ordenados.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "pullback",
+        "ema20",
+        "zona"
+      ],
+      "lines": 87,
+      "bytes": 2964,
+      "size_label": "2.9 KB",
+      "sha256": "1025434c9363c61509168e403c05de47b3342408f0fb74962b3a8ba5a37d4dac"
+    },
+    {
+      "file": "RccValueAreaProxy.cs",
+      "class_name": "RccValueAreaProxy",
+      "name": "RCC Área de Valor ±0.68σ",
+      "about": "Aproxima el Value Area intradía alrededor del VWAP con 68% de distribución de sesión.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "valuearea",
+        "vwap",
+        "perfil"
+      ],
+      "lines": 92,
+      "bytes": 3316,
+      "size_label": "3.2 KB",
+      "sha256": "23a96f61db84ec1286091666b59fa0402fee735165fea0c75dfea75b271164af"
+    },
+    {
+      "file": "RccVwapCrossCounter.cs",
+      "class_name": "RccVwapCrossCounter",
+      "name": "RCC Contador Cruces VWAP",
+      "about": "Cuenta cruces del VWAP en la sesión: muchos cruces advierten día lateral (chop).",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "vwap",
+        "chop",
+        "lateral"
+      ],
+      "lines": 91,
+      "bytes": 3322,
+      "size_label": "3.2 KB",
+      "sha256": "4ceba41e4387004467efdc5a72760cfd790404d5d0ba270f91c22432b9cf25b6"
+    },
+    {
+      "file": "RccChopIndex.cs",
+      "class_name": "RccChopIndex",
+      "name": "RCC Choppiness Index",
+      "about": "Índice de 0 a 100: sobre 61.8 marca consolidación lateral, bajo 38.2 marca tendencia fuerte.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "chop",
+        "tendencia",
+        "lateral"
+      ],
+      "lines": 86,
+      "bytes": 3078,
+      "size_label": "3.0 KB",
+      "sha256": "ead9001ebd8372d557e5b7cb2aae8429fdd1d0afcc734f0e5d740042d4f79e42"
+    },
+    {
+      "file": "RccAdxFilter.cs",
+      "class_name": "RccAdxFilter",
+      "name": "RCC Semáforo Tendencia/Rango",
+      "about": "Etiqueta visual limpia en pantalla indicando TENDENCIA o RANGO según ADX y Choppiness.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "semaforo",
+        "adx",
+        "filtro"
+      ],
+      "lines": 83,
+      "bytes": 3045,
+      "size_label": "3.0 KB",
+      "sha256": "ef775be7efe2b3eb53dcd8edc56aa89ab6cea8aeb01c9f85c97a146cfe99721f"
+    },
+    {
+      "file": "RccVolatilityStop.cs",
+      "class_name": "RccVolatilityStop",
+      "name": "RCC Stop Adaptativo Volatilidad",
+      "about": "Línea de parada adaptativa que sigue al precio a distancia de 2.5× ATR sin retroceder.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "volstop",
+        "trailing",
+        "atr"
+      ],
+      "lines": 88,
+      "bytes": 3312,
+      "size_label": "3.2 KB",
+      "sha256": "56d3646bff2df0d6025c6201a6aa4be9bdbfca5645e374fb5dd0efa5436de1c9"
+    },
+    {
+      "file": "RccMomentumRegime.cs",
+      "class_name": "RccMomentumRegime",
+      "name": "RCC Cuadrante Tendencia×Momento",
+      "about": "Clasifica el mercado en 4 estados: Impulso (+2), Pausa (+1), Rebote (-1) o Caída (-2).",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": false,
+      "tags": [
+        "regimen",
+        "cuadrante",
+        "momento"
+      ],
+      "lines": 86,
+      "bytes": 3098,
+      "size_label": "3.0 KB",
+      "sha256": "9d096b3d30cb5103272ead0475e69f4ca22928a5ebdbd1f7a568578b98eaa862"
+    },
+    {
+      "file": "RccSupportResistBands.cs",
+      "class_name": "RccSupportResistBands",
+      "name": "RCC Zonas Dinámicas S/R",
+      "about": "Traza zonas recientes de soporte y resistencia combinando extremos de 20 y 50 barras.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "soporte",
+        "resistencia",
+        "zonas"
+      ],
+      "lines": 84,
+      "bytes": 3094,
+      "size_label": "3.0 KB",
+      "sha256": "1ff5c8232e2f25bf7e175db8dfe83b6e4fecce05baa139dcb141b1ea4f65c7d4"
+    },
+    {
+      "file": "RccTradeReadiness.cs",
+      "class_name": "RccTradeReadiness",
+      "name": "RCC Checklist Pre-Entrada",
+      "about": "Panel compacto que evalúa tendencia, volatilidad activa y alineación EMA antes de entrar.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "checklist",
+        "disciplina",
+        "panel"
+      ],
+      "lines": 84,
+      "bytes": 3229,
+      "size_label": "3.2 KB",
+      "sha256": "97ff6761146b853c418fdfca22dc12ba30d794813a05f6fe1f53c8324a79d009"
+    },
+    {
+      "file": "RccMultiLevelPivot.cs",
+      "class_name": "RccMultiLevelPivot",
+      "name": "RCC Brújula Apertura + VWAP",
+      "about": "Resumen visual en vivo de la posición del precio frente a Apertura, VWAP y EMA 20.",
+      "category": "multi_market",
+      "category_label": "Multi-Mercado",
+      "featured": false,
+      "is_overlay": true,
+      "tags": [
+        "brujula",
+        "vwap",
+        "apertura"
+      ],
+      "lines": 89,
+      "bytes": 3433,
+      "size_label": "3.4 KB",
+      "sha256": "351ff5214dea42e64f1fbfe6ad28383f663f44787bcc68d8c4797b25aad86f10"
+    }
+  ]
+}

@@ -62,10 +62,15 @@ $get = static function (string $path, string $method = 'GET') use ($port): array
 [$status, $headers, $body] = $get('/ninjatrader8');
 check($status === 200 && stripos($headers, 'text/html') !== false && str_contains($body, 'id="copy-file"'), 'la página responde');
 check(stripos($headers, 'noindex') !== false, 'no se indexa');
-[$cssStatus, $cssHeaders] = $get('/ninjatrader8/panel.css');
-check($cssStatus === 200 && stripos($cssHeaders, 'text/css') !== false, 'la hoja de la libreta se sirve');
+check(str_contains($body, 'id="nt8-root"') && str_contains($body, 'nt8-repo-card--default') && str_contains($body, 'nt8-repo-card--outline'), 'cada script se presenta en tarjeta RepoCard');
+check(stripos($body, 'libreta') === false, 'se quitó el texto y diseño de libreta');
+[$cssStatus, $cssHeaders, $cssBody] = $get('/ninjatrader8/panel.css');
+check($cssStatus === 200 && stripos($cssHeaders, 'text/css') !== false, 'la hoja de estilos se sirve');
+check(str_contains($cssBody, '--nt8-bg: #ffffff') && str_contains($cssBody, 'radial-gradient') && !str_contains($cssBody, '#efeae0') && !str_contains($cssBody, '.sheet::before'), 'fondo blanco con puntos negros y sin diseño de libreta');
 [$jsStatus] = $get('/ninjatrader8/size.js');
 check($jsStatus === 200, 'el cálculo se sirve');
+[$bundleStatus, $bundleHeaders] = $get('/ninjatrader8/panel.bundle.js');
+check($bundleStatus === 200 && stripos($bundleHeaders, 'javascript') !== false, 'el bundle React/Animate UI se sirve');
 [$srcStatus, $srcHeaders, $srcBody] = $get('/ninjatrader8/RiskControlCash.cs');
 check($srcStatus === 200 && str_contains($srcBody, 'class RiskControlCash'), 'el .cs se descarga');
 check(stripos($srcHeaders, 'text/plain') !== false, 'el .cs no es HTML');

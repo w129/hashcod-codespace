@@ -2,7 +2,6 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { MotionConfig, motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
-  ArrowDownToLine,
   Calculator,
   ChevronsDownUp,
   ChevronsUpDown,
@@ -18,8 +17,8 @@ import {
   AnimatedCodeAccordion,
   AnimatedSegmentedControl,
   AnimatedValue,
-  CopyButton,
 } from './AnimateUi.jsx';
+import { PlatformLogos } from './PlatformLogos.jsx';
 import { RepoCard } from './RepoCard.jsx';
 
 const DEFAULT_FORM = {
@@ -234,25 +233,7 @@ export function NinjaTraderApp({ initialScripts, initialBars, cspNonce = '' }) {
               </div>
             </div>
 
-            <div className="nt8-hero-actions">
-              <CopyButton
-                id="copy-file"
-                fetchUrl="/ninjatrader8/RiskControlCash.cs"
-                label="Copiar para NinjaTrader"
-                copiedLabel="Copiado al portapapeles"
-                variant="primary"
-                size="md"
-              />
-              <motion.a
-                href="/ninjatrader8/RiskControlCash.cs"
-                download="RiskControlCash.cs"
-                whileTap={reduced ? undefined : { scale: 0.97 }}
-                className="nt8-btn nt8-btn--outline nt8-btn--md"
-              >
-                <ArrowDownToLine size={15} strokeWidth={1.85} aria-hidden="true" />
-                <span>Descargar RiskControlCash.cs</span>
-              </motion.a>
-            </div>
+            <PlatformLogos />
           </div>
 
           <p className="nt8-lead">

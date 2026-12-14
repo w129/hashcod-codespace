@@ -8,6 +8,10 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Xml.Serialization;
 using NinjaTrader.Data;
@@ -25,6 +29,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private double cumPv;
 		private double cumVol;
 		private double cumPv2;
+		private Border guideCard;
 
 		protected override void OnStateChange()
 		{
@@ -41,18 +46,122 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Band1Mult = 1;
 				Band2Mult = 2;
 				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "VWAP");
-				AddPlot(Brushes.SteelBlue, "Upper1");
-				AddPlot(Brushes.SteelBlue, "Lower1");
-				AddPlot(Brushes.LightSlateGray, "Upper2");
-				AddPlot(Brushes.LightSlateGray, "Lower2");
+				AddPlot(new Stroke(Brushes.SteelBlue, 2), PlotStyle.Line, "Upper1");
+				AddPlot(new Stroke(Brushes.SteelBlue, 2), PlotStyle.Line, "Lower1");
+				AddPlot(new Stroke(Brushes.LightSlateGray, 2), PlotStyle.Line, "Upper2");
+				AddPlot(new Stroke(Brushes.LightSlateGray, 2), PlotStyle.Line, "Lower2");
 				MostrarGuia = true;
+			}
+			else if (State == State.Historical)
+			{
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(MountGuideCard));
+			}
+			else if (State == State.Terminated)
+			{
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(UnmountGuideCard));
+			}
+		}
+
+		private static SolidColorBrush FrozenBrush(byte r, byte g, byte b)
+		{
+			SolidColorBrush brush = new SolidColorBrush(Color.FromRgb(r, g, b));
+			brush.Freeze();
+			return brush;
+		}
+
+		private void MountGuideCard()
+		{
+			if (!MostrarGuia || ChartControl == null || guideCard != null) return;
+			FontFamily font = new FontFamily("Segoe UI");
+			Border card = new Border
+			{
+				Background = Brushes.White,
+				BorderBrush = FrozenBrush(212, 212, 216),
+				BorderThickness = new Thickness(1.5),
+				CornerRadius = new CornerRadius(10),
+				Padding = new Thickness(10, 8, 10, 8),
+				Margin = new Thickness(12),
+				MaxWidth = 340,
+				HorizontalAlignment = HorizontalAlignment.Left,
+				VerticalAlignment = VerticalAlignment.Bottom
+			};
+			TextElement.SetForeground(card, Brushes.Black);
+			TextElement.SetFontFamily(card, font);
+			Style textStyle = new Style(typeof(TextBlock));
+			textStyle.Setters.Add(new Setter(TextBlock.ForegroundProperty, Brushes.Black));
+			textStyle.Setters.Add(new Setter(TextBlock.FontFamilyProperty, font));
+			card.Resources[typeof(TextBlock)] = textStyle;
+
+			bool open = true;
+			TextBlock arrow = new TextBlock { Text = "▾", Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.Bold, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+			Border badge = new Border
+			{
+				Background = FrozenBrush(244, 244, 245),
+				BorderBrush = FrozenBrush(212, 212, 216),
+				BorderThickness = new Thickness(1),
+				CornerRadius = new CornerRadius(5),
+				Padding = new Thickness(6, 1, 6, 1),
+				Margin = new Thickness(8, 0, 0, 0),
+				VerticalAlignment = VerticalAlignment.Center,
+				Child = new TextBlock { Text = "Tendencia", Foreground = Brushes.Black, FontSize = 10, FontWeight = FontWeights.SemiBold }
+			};
+			Grid headerGrid = new Grid();
+			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+			TextBlock title = new TextBlock { Text = "RCC VWAP con Bandas σ", Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center };
+			Grid.SetColumn(title, 0);
+			Grid.SetColumn(badge, 1);
+			Grid.SetColumn(arrow, 2);
+			headerGrid.Children.Add(title);
+			headerGrid.Children.Add(badge);
+			headerGrid.Children.Add(arrow);
+
+			Border headerBar = new Border { Background = Brushes.White, Cursor = Cursors.Hand, Child = headerGrid };
+			StackPanel body = new StackPanel();
+			body.Children.Add(new TextBlock { Text = "Que poner en cada campo (Ctrl+I):", Foreground = Brushes.Black, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 2) });
+			body.Children.Add(new TextBlock { Text = "Multiplicador banda 1=1 | Multiplicador banda 2=2", Foreground = Brushes.Black, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 5) });
+			body.Children.Add(new TextBlock { Text = "Que esperar al ejecutar:", Foreground = Brushes.Black, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 2) });
+			body.Children.Add(new TextBlock { Text = "VWAP de sesión calculado sin requerir Order Flow+ con bandas de ±1σ y ±2σ.", Foreground = Brushes.Black, FontSize = 11, TextWrapping = TextWrapping.Wrap });
+
+			Border bodyBox = new Border
+			{
+				BorderBrush = FrozenBrush(228, 228, 231),
+				BorderThickness = new Thickness(0, 1, 0, 0),
+				Margin = new Thickness(0, 6, 0, 0),
+				Padding = new Thickness(0, 6, 0, 0),
+				Visibility = Visibility.Visible,
+				Child = body
+			};
+			headerBar.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
+			{
+				open = !open;
+				arrow.Text = open ? "▾" : "▸";
+				bodyBox.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+				e.Handled = true;
+			};
+
+			StackPanel root = new StackPanel();
+			root.Children.Add(headerBar);
+			root.Children.Add(bodyBox);
+			card.Child = root;
+			guideCard = card;
+			UserControlCollection.Add(guideCard);
+		}
+
+		private void UnmountGuideCard()
+		{
+			if (guideCard != null)
+			{
+				UserControlCollection.Remove(guideCard);
+				guideCard = null;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
-			if (MostrarGuia)
-				Draw.TextFixed(this, "RccVwapBandsGuia", "RCC VWAP con Bandas σ\nCampos: Multiplicador banda 1=1 | Multiplicador banda 2=2\nEsperado: VWAP de sesión calculado sin requerir Order Flow+ con bandas de ±1σ y ±2σ.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0)
 			{
 				cumPv = 0;

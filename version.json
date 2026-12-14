@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.60.0",
+  "version": "200.61.0",
   "channel": "stable",
-  "publishedAt": "2026-12-14T21:52:00Z",
+  "publishedAt": "2026-12-14T22:55:00Z",
   "history": [
+    {
+      "version": "200.61.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-14T22:55:00Z",
+      "title": "Anulación real del tema oscuro WPF de NinjaTrader 8 en los 204 scripts",
+      "changes": [
+        "Añadidos ControlTemplate propios (Button, TextBox con PART_ContentHost blanco y foco negro, CheckBox) y secciones Border colapsables sin Expander en ShadowRiskControl para anular por completo el Dark Skin de NinjaTrader 8.",
+        "Reemplazados todos los cuadros planos Draw.TextFixed en los 203 scripts RCC por tarjetas WPF redondeadas blancas con letra negra pura (colapsables en 1 clic, con lectura en vivo integrada en los 29 HUD) y trazos de 2px."
+      ]
+    },
     {
       "version": "200.60.0",
       "channel": "stable",

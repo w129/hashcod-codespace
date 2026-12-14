@@ -12,6 +12,7 @@ pub struct GeneratedParts {
     pub param_cache_assign: String,
     pub param_cache_cmp: String,
     pub calculate_mode: &'static str,
+    pub has_hud: bool,
 }
 
 impl GeneratedParts {
@@ -27,6 +28,7 @@ impl GeneratedParts {
             param_cache_assign: String::new(),
             param_cache_cmp: String::new(),
             calculate_mode: "Calculate.OnBarClose",
+            has_hud: false,
         }
     }
 }
@@ -69,6 +71,34 @@ pub fn set_params(p: &mut GeneratedParts, params: &[(&str, &str, &str)]) {
     p.param_call = call.join(", ");
     p.param_cache_assign = assign.join(" ");
     p.param_cache_cmp = cmp.join(" && ");
+}
+
+fn upgrade_thin_plots(defaults: &str) -> String {
+    let mut out = defaults
+        .lines()
+        .map(|line| {
+            let trimmed = line.trim();
+            if let Some(inner) = trimmed
+                .strip_prefix("AddPlot(Brushes.")
+                .and_then(|s| s.strip_suffix(");"))
+            {
+                if let Some((brush_name, label)) = inner.split_once(", ") {
+                    if !brush_name.contains('(') && !brush_name.contains(' ') {
+                        let indent = &line[..line.len() - line.trim_start().len()];
+                        return format!(
+                            "{indent}AddPlot(new Stroke(Brushes.{brush_name}, 2), PlotStyle.Line, {label});"
+                        );
+                    }
+                }
+            }
+            line.to_string()
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    if defaults.ends_with('\n') && !out.is_empty() {
+        out.push('\n');
+    }
+    out
 }
 
 fn build_fields_summary(properties: &str, defaults: &str) -> String {
@@ -126,7 +156,7 @@ pub fn render_indicator(spec: &IndicatorSpec) -> String {
         _ => emit_core_formula(spec),
     };
 
-    // High-contrast plot lines visible on both dark and light NinjaTrader 8 charts.
+    // High-contrast 2px plot lines visible on both dark and light NinjaTrader 8 charts.
     parts.defaults = parts
         .defaults
         .replace("AddPlot(Brushes.Black, ", "AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, ")
@@ -134,31 +164,20 @@ pub fn render_indicator(spec: &IndicatorSpec) -> String {
         .replace("Brushes.MidnightBlue", "Brushes.DodgerBlue")
         .replace("Brushes.DarkSlateBlue", "Brushes.DeepSkyBlue")
         .replace("Brushes.DarkSlateGray", "Brushes.LightSlateGray");
-
-    // Crisp pure-black text on high-opacity white HUD cards with black border.
-    parts.on_bar_update = parts
-        .on_bar_update
-        .replace("Brushes.DimGray, Brushes.WhiteSmoke, 90", "Brushes.Black, Brushes.White, 96")
-        .replace(
-            "trend ? Brushes.ForestGreen : Brushes.DarkOrange, new SimpleFont(\"Segoe UI\", 12), Brushes.Black, Brushes.White, 96",
-            "Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.Black, Brushes.White, 96",
-        );
+    parts.defaults = upgrade_thin_plots(&parts.defaults);
 
     let cls = &spec.class_name;
     let disp = escape_cs(&spec.display_name);
+    let cat = escape_cs(spec.category.label_es());
     let about = escape_cs(&spec.about);
     let overlay = if spec.is_overlay { "true" } else { "false" };
     let fields_summary = escape_cs(&build_fields_summary(&parts.properties, &parts.defaults));
 
-    // Add MostrarGuia toggle so every indicator displays its fields & expected chart output in pure black on white.
+    // Add MostrarGuia toggle so every indicator shows its fields & expected chart output in a sleek white/black WPF card.
     parts.defaults.push_str("\t\t\t\tMostrarGuia = true;\n");
     parts.properties.push_str(
         "\t\t[NinjaScriptProperty]\n\t\t[Display(Name = \"Mostrar guia en grafico\", Order = 99, GroupName = \"Visual\")]\n\t\tpublic bool MostrarGuia { get; set; }\n",
     );
-    let guide_stmt = format!(
-        "\t\t\tif (MostrarGuia)\n\t\t\t\tDraw.TextFixed(this, \"{cls}Guia\", \"{disp}\\nCampos: {fields_summary}\\nEsperado: {about}\", TextPosition.BottomLeft, Brushes.Black, new SimpleFont(\"Segoe UI\", 11), Brushes.Black, Brushes.White, 96);\n"
-    );
-    parts.on_bar_update = format!("{guide_stmt}{}", parts.on_bar_update);
 
     if parts.param_sig.is_empty() {
         parts.param_sig = "bool mostrarGuia".to_string();
@@ -178,10 +197,57 @@ pub fn render_indicator(spec: &IndicatorSpec) -> String {
         format!("\t\t\telse if (State == State.DataLoaded)\n\t\t\t{{\n{}\t\t\t}}\n", parts.data_loaded)
     };
 
-    let fields_block = if parts.fields.trim().is_empty() {
-        String::new()
+    let transition_block = if parts.has_hud {
+        "\t\t\telse if (State == State.Transition)\n\t\t\t{\n\t\t\t\tif (ChartControl != null)\n\t\t\t\t\tChartControl.Dispatcher.InvokeAsync(new Action(SyncHudText));\n\t\t\t}\n"
     } else {
-        format!("{}\n", parts.fields)
+        ""
+    };
+
+    let mut ui_fields = String::from("\t\tprivate Border guideCard;\n");
+    if parts.has_hud {
+        ui_fields.push_str("\t\tprivate TextBlock hudValue;\n\t\tprivate string lastHudText = \"\";\n");
+    }
+    let fields_block = if parts.fields.trim().is_empty() {
+        format!("{ui_fields}\n")
+    } else {
+        format!("{}{ui_fields}\n", parts.fields)
+    };
+
+    let hud_helpers = if parts.has_hud {
+        "\t\tprivate void UpdateHud(string text)\n\t\t{\n\t\t\tlastHudText = text ?? \"\";\n\t\t\tif (ChartControl == null) return;\n\t\t\tif (State != State.Realtime && CurrentBar < Count - 2) return;\n\t\t\tChartControl.Dispatcher.InvokeAsync(new Action(SyncHudText));\n\t\t}\n\n\t\tprivate void SyncHudText()\n\t\t{\n\t\t\tif (hudValue != null && !string.IsNullOrEmpty(lastHudText))\n\t\t\t\thudValue.Text = lastHudText;\n\t\t}\n\n"
+    } else {
+        ""
+    };
+
+    let mount_guard = if parts.has_hud {
+        "if (ChartControl == null || guideCard != null) return;"
+    } else {
+        "if (!MostrarGuia || ChartControl == null || guideCard != null) return;"
+    };
+    let card_max_width = if parts.has_hud { "360" } else { "340" };
+    let card_halign = if parts.has_hud { "HorizontalAlignment.Right" } else { "HorizontalAlignment.Left" };
+    let card_valign = if parts.has_hud { "VerticalAlignment.Top" } else { "VerticalAlignment.Bottom" };
+    let open_init = if parts.has_hud { "bool open = MostrarGuia;" } else { "bool open = true;" };
+    let arrow_init = if parts.has_hud { "open ? \"▾\" : \"▸\"" } else { "\"▾\"" };
+    let body_vis_init = if parts.has_hud {
+        "open ? Visibility.Visible : Visibility.Collapsed"
+    } else {
+        "Visibility.Visible"
+    };
+    let hud_box_code = if parts.has_hud {
+        "\t\t\thudValue = new TextBlock\n\t\t\t{\n\t\t\t\tText = string.IsNullOrEmpty(lastHudText) ? \"Calculando...\" : lastHudText,\n\t\t\t\tForeground = Brushes.Black,\n\t\t\t\tFontSize = 12.5,\n\t\t\t\tFontWeight = FontWeights.Bold,\n\t\t\t\tTextWrapping = TextWrapping.Wrap\n\t\t\t};\n\t\t\tBorder hudBox = new Border\n\t\t\t{\n\t\t\t\tBackground = FrozenBrush(244, 244, 245),\n\t\t\t\tBorderBrush = FrozenBrush(212, 212, 216),\n\t\t\t\tBorderThickness = new Thickness(1),\n\t\t\t\tCornerRadius = new CornerRadius(7),\n\t\t\t\tPadding = new Thickness(8, 6, 8, 6),\n\t\t\t\tMargin = new Thickness(0, 6, 0, 0),\n\t\t\t\tChild = hudValue\n\t\t\t};\n"
+    } else {
+        ""
+    };
+    let hud_root_add = if parts.has_hud {
+        "\t\t\troot.Children.Add(hudBox);\n"
+    } else {
+        ""
+    };
+    let unmount_hud = if parts.has_hud {
+        "\t\t\t\thudValue = null;\n"
+    } else {
+        ""
     };
 
     let sig_with_comma = if parts.param_sig.is_empty() {
@@ -228,6 +294,10 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Xml.Serialization;
 using NinjaTrader.Data;
@@ -251,11 +321,117 @@ namespace NinjaTrader.NinjaScript.Indicators
 \t\t\t\tCalculate = {calc_mode};
 \t\t\t\tIsOverlay = {overlay};
 \t\t\t\tDisplayInDataBox = true;
-\t\t\t\tDrawOnPricePanel = true;
+\t\t\t\tDrawOnPricePanel = {overlay};
 \t\t\t\tPaintPriceMarkers = false;
 \t\t\t\tIsSuspendedWhileInactive = true;
 {defaults}\t\t\t}}
-{data_loaded_block}\t\t}}
+{data_loaded_block}\t\t\telse if (State == State.Historical)
+\t\t\t{{
+\t\t\t\tif (ChartControl != null)
+\t\t\t\t\tChartControl.Dispatcher.InvokeAsync(new Action(MountGuideCard));
+\t\t\t}}
+{transition_block}\t\t\telse if (State == State.Terminated)
+\t\t\t{{
+\t\t\t\tif (ChartControl != null)
+\t\t\t\t\tChartControl.Dispatcher.InvokeAsync(new Action(UnmountGuideCard));
+\t\t\t}}
+\t\t}}
+
+\t\tprivate static SolidColorBrush FrozenBrush(byte r, byte g, byte b)
+\t\t{{
+\t\t\tSolidColorBrush brush = new SolidColorBrush(Color.FromRgb(r, g, b));
+\t\t\tbrush.Freeze();
+\t\t\treturn brush;
+\t\t}}
+
+{hud_helpers}\t\tprivate void MountGuideCard()
+\t\t{{
+\t\t\t{mount_guard}
+\t\t\tFontFamily font = new FontFamily(\"Segoe UI\");
+\t\t\tBorder card = new Border
+\t\t\t{{
+\t\t\t\tBackground = Brushes.White,
+\t\t\t\tBorderBrush = FrozenBrush(212, 212, 216),
+\t\t\t\tBorderThickness = new Thickness(1.5),
+\t\t\t\tCornerRadius = new CornerRadius(10),
+\t\t\t\tPadding = new Thickness(10, 8, 10, 8),
+\t\t\t\tMargin = new Thickness(12),
+\t\t\t\tMaxWidth = {card_max_width},
+\t\t\t\tHorizontalAlignment = {card_halign},
+\t\t\t\tVerticalAlignment = {card_valign}
+\t\t\t}};
+\t\t\tTextElement.SetForeground(card, Brushes.Black);
+\t\t\tTextElement.SetFontFamily(card, font);
+\t\t\tStyle textStyle = new Style(typeof(TextBlock));
+\t\t\ttextStyle.Setters.Add(new Setter(TextBlock.ForegroundProperty, Brushes.Black));
+\t\t\ttextStyle.Setters.Add(new Setter(TextBlock.FontFamilyProperty, font));
+\t\t\tcard.Resources[typeof(TextBlock)] = textStyle;
+
+\t\t\t{open_init}
+\t\t\tTextBlock arrow = new TextBlock {{ Text = {arrow_init}, Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.Bold, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center }};
+\t\t\tBorder badge = new Border
+\t\t\t{{
+\t\t\t\tBackground = FrozenBrush(244, 244, 245),
+\t\t\t\tBorderBrush = FrozenBrush(212, 212, 216),
+\t\t\t\tBorderThickness = new Thickness(1),
+\t\t\t\tCornerRadius = new CornerRadius(5),
+\t\t\t\tPadding = new Thickness(6, 1, 6, 1),
+\t\t\t\tMargin = new Thickness(8, 0, 0, 0),
+\t\t\t\tVerticalAlignment = VerticalAlignment.Center,
+\t\t\t\tChild = new TextBlock {{ Text = \"{cat}\", Foreground = Brushes.Black, FontSize = 10, FontWeight = FontWeights.SemiBold }}
+\t\t\t}};
+\t\t\tGrid headerGrid = new Grid();
+\t\t\theaderGrid.ColumnDefinitions.Add(new ColumnDefinition {{ Width = new GridLength(1, GridUnitType.Star) }});
+\t\t\theaderGrid.ColumnDefinitions.Add(new ColumnDefinition {{ Width = GridLength.Auto }});
+\t\t\theaderGrid.ColumnDefinitions.Add(new ColumnDefinition {{ Width = GridLength.Auto }});
+\t\t\tTextBlock title = new TextBlock {{ Text = \"{disp}\", Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center }};
+\t\t\tGrid.SetColumn(title, 0);
+\t\t\tGrid.SetColumn(badge, 1);
+\t\t\tGrid.SetColumn(arrow, 2);
+\t\t\theaderGrid.Children.Add(title);
+\t\t\theaderGrid.Children.Add(badge);
+\t\t\theaderGrid.Children.Add(arrow);
+
+\t\t\tBorder headerBar = new Border {{ Background = Brushes.White, Cursor = Cursors.Hand, Child = headerGrid }};
+{hud_box_code}\t\t\tStackPanel body = new StackPanel();
+\t\t\tbody.Children.Add(new TextBlock {{ Text = \"Que poner en cada campo (Ctrl+I):\", Foreground = Brushes.Black, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 2) }});
+\t\t\tbody.Children.Add(new TextBlock {{ Text = \"{fields_summary}\", Foreground = Brushes.Black, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 5) }});
+\t\t\tbody.Children.Add(new TextBlock {{ Text = \"Que esperar al ejecutar:\", Foreground = Brushes.Black, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 2) }});
+\t\t\tbody.Children.Add(new TextBlock {{ Text = \"{about}\", Foreground = Brushes.Black, FontSize = 11, TextWrapping = TextWrapping.Wrap }});
+
+\t\t\tBorder bodyBox = new Border
+\t\t\t{{
+\t\t\t\tBorderBrush = FrozenBrush(228, 228, 231),
+\t\t\t\tBorderThickness = new Thickness(0, 1, 0, 0),
+\t\t\t\tMargin = new Thickness(0, 6, 0, 0),
+\t\t\t\tPadding = new Thickness(0, 6, 0, 0),
+\t\t\t\tVisibility = {body_vis_init},
+\t\t\t\tChild = body
+\t\t\t}};
+\t\t\theaderBar.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
+\t\t\t{{
+\t\t\t\topen = !open;
+\t\t\t\tarrow.Text = open ? \"▾\" : \"▸\";
+\t\t\t\tbodyBox.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+\t\t\t\te.Handled = true;
+\t\t\t}};
+
+\t\t\tStackPanel root = new StackPanel();
+\t\t\troot.Children.Add(headerBar);
+{hud_root_add}\t\t\troot.Children.Add(bodyBox);
+\t\t\tcard.Child = root;
+\t\t\tguideCard = card;
+\t\t\tUserControlCollection.Add(guideCard);
+\t\t}}
+
+\t\tprivate void UnmountGuideCard()
+\t\t{{
+\t\t\tif (guideCard != null)
+\t\t\t{{
+\t\t\t\tUserControlCollection.Remove(guideCard);
+\t\t\t\tguideCard = null;
+{unmount_hud}\t\t\t}}
+\t\t}}
 
 \t\tprotected override void OnBarUpdate()
 \t\t{{
@@ -319,7 +495,6 @@ namespace NinjaTrader.NinjaScript.Strategies
 }}
 #endregion
 ",
-        cat = spec.category.label_es(),
         calc_mode = parts.calculate_mode,
         defaults = parts.defaults,
         on_bar_update = parts.on_bar_update,

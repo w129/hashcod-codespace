@@ -325,14 +325,18 @@ mod tests {
             }
             assert!(
                 code.contains("public bool MostrarGuia { get; set; }")
-                    && code.contains("TextPosition.BottomLeft, Brushes.Black")
-                    && code.contains("Brushes.Black, Brushes.White, 96"),
-                "{} must render black-text white-card on-chart guide",
+                    && code.contains("card.Resources[typeof(TextBlock)] = textStyle;")
+                    && code.contains("UserControlCollection.Add(guideCard);")
+                    && code.contains("UserControlCollection.Remove(guideCard);")
+                    && code.contains("State == State.Historical")
+                    && code.contains("State == State.Terminated")
+                    && !code.contains("Draw.TextFixed("),
+                "{} must render dark-skin-proof WPF white/black card with clean lifecycle and no legacy Draw.TextFixed",
                 spec.class_name
             );
             assert!(
-                !code.contains("AddPlot(Brushes.Black,") && !code.contains("new Stroke(Brushes.Black,"),
-                "{} must not use invisible black chart plot lines",
+                !code.contains("AddPlot(Brushes.") && !code.contains("new Stroke(Brushes.Black,"),
+                "{} must use crisp 2px+ high-contrast Strokes for all plots",
                 spec.class_name
             );
         }

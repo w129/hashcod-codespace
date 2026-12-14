@@ -1,9 +1,8 @@
-use crate::codegen::{double_prop, escape_cs, int_prop, set_params, GeneratedParts};
+use crate::codegen::{double_prop, int_prop, set_params, GeneratedParts};
 use crate::schema::IndicatorSpec;
 
-pub fn emit_risk_hud(spec: &IndicatorSpec, mode: &str, a: f64, b: f64, c: f64) -> GeneratedParts {
+pub fn emit_risk_hud(_spec: &IndicatorSpec, mode: &str, a: f64, b: f64, c: f64) -> GeneratedParts {
     let mut p = GeneratedParts::empty();
-    let tag = escape_cs(&spec.class_name);
 
     match mode {
         "Drawdown" => {
@@ -29,6 +28,7 @@ pub fn emit_risk_hud(spec: &IndicatorSpec, mode: &str, a: f64, b: f64, c: f64) -
         _ => {}
     }
 
+    p.has_hud = true;
     p.defaults = format!("\t\t\t\tParamA = {a};\n\t\t\t\tParamB = {b};\n\t\t\t\tParamC = {c};\n");
     p.properties = format!(
         "{}{}{}",
@@ -39,80 +39,41 @@ pub fn emit_risk_hud(spec: &IndicatorSpec, mode: &str, a: f64, b: f64, c: f64) -
     set_params(&mut p, &[("double", "ParamA", "paramA"), ("double", "ParamB", "paramB"), ("double", "ParamC", "paramC")]);
 
     let body = match mode {
-        "RiskReward" => format!(
-            "\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble risk = ParamA * pv * Math.Max(1.0, ParamC);\n\t\t\tdouble reward = ParamB * pv * Math.Max(1.0, ParamC);\n\t\t\tdouble rr = risk > 0 ? reward / risk : 0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"R:R 1:{{0:0.00}} | Riesgo ${{1:0.00}} | Objetivo ${{2:0.00}}\", rr, risk, reward);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "DailyGuard" => format!(
-            "\t\t\tif (CurrentBar < (int)Math.Max(2, ParamB)) return;\n\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble stopPts = ATR((int)Math.Max(2, ParamB))[0] * Math.Max(0.25, ParamC);\n\t\t\tdouble risk1 = stopPts * pv;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Limite ${{0:0}} | Stop ATR {{1:0.00}} pts (${{2:0.00}}/ct)\", ParamA, stopPts, risk1);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "MaxLossBudget" => format!(
-            "\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble costPerTrade = Math.Max(1.0, ParamB * pv * Math.Max(1.0, ParamC));\n\t\t\tint trades = (int)Math.Floor(ParamA / costPerTrade);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Limite ${{0:0}} | Riesgo/op ${{1:0.00}} | Cupo: {{2}} stops\", ParamA, costPerTrade, trades);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "AtrStopDollars" => format!(
-            "\t\t\tif (CurrentBar < (int)Math.Max(2, ParamA)) return;\n\t\t\tdouble atr = ATR((int)Math.Max(2, ParamA))[0] * Math.Max(0.25, ParamB);\n\t\t\tdouble ticks = atr / Math.Max(1e-9, TickSize);\n\t\t\tdouble dollars = atr * Instrument.MasterInstrument.PointValue;\n\t\t\tint cts = dollars > 0 ? (int)Math.Floor(ParamC / dollars) : 0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Stop ATR: {{0:0}} ticks (${{1:0.00}}/ct) | Caben {{2}} cts en ${{3:0}}\", ticks, dollars, cts, ParamC);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "InstrumentInfo" => format!(
-            "\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble tv = TickSize * pv;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"{{0}} | Tick {{1}} (${{2:0.00}}) | Punto ${{3:0.00}}\", Instrument.MasterInstrument.Name, TickSize, tv, pv);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "BreakevenFee" => format!(
-            "\t\t\tdouble tv = Math.Max(1e-9, TickSize * Instrument.MasterInstrument.PointValue);\n\t\t\tdouble totalFee = ParamA * Math.Max(1.0, ParamB);\n\t\t\tint ticks = (int)Math.Ceiling(totalFee / (tv * Math.Max(1.0, ParamB)));\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Comision ${{0:0.00}} | Break Even: +{{1}} ticks sobre entrada\", totalFee, ticks);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "PositionHeat" => format!(
-            "\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble risk = Math.Max(1.0, ParamB) * ParamC * pv;\n\t\t\tdouble pct = ParamA > 0 ? (risk / ParamA) * 100.0 : 0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Calor posicion: {{0:0.00}}% (${{1:0.00}} sobre ${{2:0}})\", pct, risk, ParamA);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "Kelly" => format!(
-            "\t\t\tdouble w = Math.Min(0.99, Math.Max(0.01, ParamA / 100.0));\n\t\t\tdouble r = Math.Max(0.1, ParamB);\n\t\t\tdouble kelly = Math.Max(0.0, w - ((1.0 - w) / r)) * 100.0;\n\t\t\tdouble frac = kelly * Math.Max(0.1, ParamC);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Kelly pleno: {{0:0.00}}% | Fraccional: {{1:0.00}}%\", kelly, frac);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "FractionalTable" => format!(
-            "\t\t\tdouble risk1 = Math.Max(1e-6, ParamB * Instrument.MasterInstrument.PointValue);\n\t\t\tint c25 = (int)Math.Floor((ParamA * 0.0025) / risk1);\n\t\t\tint c50 = (int)Math.Floor((ParamA * 0.0050) / risk1);\n\t\t\tint c100 = (int)Math.Floor((ParamA * 0.0100) / risk1);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"0.25%: {{0}} cts | 0.50%: {{1}} cts | 1.00%: {{2}} cts\", c25, c50, c100);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "MarginCap" => format!(
-            "\t\t\tdouble usable = ParamA * Math.Min(1.0, Math.Max(0.1, ParamC));\n\t\t\tint maxC = ParamB > 0 ? (int)Math.Floor(usable / ParamB) : 0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Margen util ${{0:0}} | Max seguro: {{1}} contratos\", usable, maxC);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "VolSizing" => format!(
-            "\t\t\tif (CurrentBar < (int)Math.Max(2, ParamB)) return;\n\t\t\tdouble atrPts = ATR((int)Math.Max(2, ParamB))[0] * Math.Max(0.25, ParamC);\n\t\t\tdouble risk1 = Math.Max(1e-6, atrPts * Instrument.MasterInstrument.PointValue);\n\t\t\tint cts = (int)Math.Floor(ParamA / risk1);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Sizing Vol: {{0}} cts | ATR stop {{1:0.00}} pts (${{2:0.00}})\", cts, atrPts, risk1);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "MinWinRate" => format!(
-            "\t\t\tdouble rr = Math.Max(0.1, ParamA);\n\t\t\tdouble wr = (1.0 / (1.0 + rr)) * 100.0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Para R:R 1:{{0:0.00}} necesitas Win Rate > {{1:0.0}}%\", rr, wr);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "Expectancy" => format!(
-            "\t\t\tdouble w = Math.Min(1.0, Math.Max(0.0, ParamA / 100.0));\n\t\t\tdouble expR = (w * ParamB) - (1.0 - w);\n\t\t\tdouble expUsd = expR * ParamC;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Esperanza: {{0:+0.00;-0.00}}R (${{1:+0.00;-0.00}}/op)\", expR, expUsd);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "TrailingGuide" => format!(
-            "\t\t\tif (CurrentBar < (int)Math.Max(2, ParamA)) return;\n\t\t\tdouble dist = ATR((int)Math.Max(2, ParamA))[0] * Math.Max(0.25, ParamB);\n\t\t\tdouble ticks = dist / Math.Max(1e-9, TickSize);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Trailing sugerido: {{0:0.00}} pts ({{1:0}} ticks)\", dist, ticks);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "LossStreak" => format!(
-            "\t\t\tdouble r = Math.Min(50.0, Math.Max(0.05, ParamB)) / 100.0;\n\t\t\tdouble d3 = (1.0 - Math.Pow(1.0 - r, 3)) * 100.0;\n\t\t\tdouble d5 = (1.0 - Math.Pow(1.0 - r, 5)) * 100.0;\n\t\t\tdouble d8 = (1.0 - Math.Pow(1.0 - r, 8)) * 100.0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Racha negativa | 3L: -{{0:0.00}}% | 5L: -{{1:0.00}}% | 8L: -{{2:0.00}}%\", d3, d5, d8);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "ProfitLock" => format!(
-            "\t\t\tdouble lockUsd = ParamA * (Math.Min(95.0, Math.Max(10.0, ParamB)) / 100.0);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Meta dia ${{0:0}} | Piso protegido ${{1:0}} ({{2:0}}%)\", ParamA, lockUsd, ParamB);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        "ScaleOut" => format!(
-            "\t\t\tint total = Math.Max(1, (int)Math.Round(ParamA));\n\t\t\tint t1 = Math.Max(1, total / 3);\n\t\t\tint t2 = Math.Max(0, (total - t1) / 2);\n\t\t\tint t3 = Math.Max(0, total - t1 - t2);\n\t\t\tdouble rUsd = ParamB * Instrument.MasterInstrument.PointValue;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Salidas {{0}} cts: {{1}}@1R + {{2}}@2R + {{3}}@3R (1R=${{4:0}})\", total, t1, t2, t3, rUsd);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
-        _ => format!(
-            "\t\t\tint bullets = Math.Max(1, (int)Math.Round(ParamB));\n\t\t\tdouble perTrade = ParamA / bullets;\n\t\t\tdouble risk1 = Math.Max(1e-6, ParamC * Instrument.MasterInstrument.PointValue);\n\t\t\tint cts = (int)Math.Floor(perTrade / risk1);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"{{0}} balas de ${{1:0}} | {{2}} cts con stop {{3:0}} pts\", bullets, perTrade, cts, ParamC);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-        ),
+        "RiskReward" => "\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble risk = ParamA * pv * Math.Max(1.0, ParamC);\n\t\t\tdouble reward = ParamB * pv * Math.Max(1.0, ParamC);\n\t\t\tdouble rr = risk > 0 ? reward / risk : 0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"R:R 1:{0:0.00} | Riesgo ${1:0.00} | Objetivo ${2:0.00}\", rr, risk, reward);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "DailyGuard" => "\t\t\tif (CurrentBar < (int)Math.Max(2, ParamB)) return;\n\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble stopPts = ATR((int)Math.Max(2, ParamB))[0] * Math.Max(0.25, ParamC);\n\t\t\tdouble risk1 = stopPts * pv;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Limite ${0:0} | Stop ATR {1:0.00} pts (${2:0.00}/ct)\", ParamA, stopPts, risk1);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "MaxLossBudget" => "\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble costPerTrade = Math.Max(1.0, ParamB * pv * Math.Max(1.0, ParamC));\n\t\t\tint trades = (int)Math.Floor(ParamA / costPerTrade);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Limite ${0:0} | Riesgo/op ${1:0.00} | Cupo: {2} stops\", ParamA, costPerTrade, trades);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "AtrStopDollars" => "\t\t\tif (CurrentBar < (int)Math.Max(2, ParamA)) return;\n\t\t\tdouble atr = ATR((int)Math.Max(2, ParamA))[0] * Math.Max(0.25, ParamB);\n\t\t\tdouble ticks = atr / Math.Max(1e-9, TickSize);\n\t\t\tdouble dollars = atr * Instrument.MasterInstrument.PointValue;\n\t\t\tint cts = dollars > 0 ? (int)Math.Floor(ParamC / dollars) : 0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Stop ATR: {0:0} ticks (${1:0.00}/ct) | Caben {2} cts en ${3:0}\", ticks, dollars, cts, ParamC);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "InstrumentInfo" => "\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble tv = TickSize * pv;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"{0} | Tick {1} (${2:0.00}) | Punto ${3:0.00}\", Instrument.MasterInstrument.Name, TickSize, tv, pv);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "BreakevenFee" => "\t\t\tdouble tv = Math.Max(1e-9, TickSize * Instrument.MasterInstrument.PointValue);\n\t\t\tdouble totalFee = ParamA * Math.Max(1.0, ParamB);\n\t\t\tint ticks = (int)Math.Ceiling(totalFee / (tv * Math.Max(1.0, ParamB)));\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Comision ${0:0.00} | Break Even: +{1} ticks sobre entrada\", totalFee, ticks);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "PositionHeat" => "\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble risk = Math.Max(1.0, ParamB) * ParamC * pv;\n\t\t\tdouble pct = ParamA > 0 ? (risk / ParamA) * 100.0 : 0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Calor posicion: {0:0.00}% (${1:0.00} sobre ${2:0})\", pct, risk, ParamA);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "Kelly" => "\t\t\tdouble w = Math.Min(0.99, Math.Max(0.01, ParamA / 100.0));\n\t\t\tdouble r = Math.Max(0.1, ParamB);\n\t\t\tdouble kelly = Math.Max(0.0, w - ((1.0 - w) / r)) * 100.0;\n\t\t\tdouble frac = kelly * Math.Max(0.1, ParamC);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Kelly pleno: {0:0.00}% | Fraccional: {1:0.00}%\", kelly, frac);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "FractionalTable" => "\t\t\tdouble risk1 = Math.Max(1e-6, ParamB * Instrument.MasterInstrument.PointValue);\n\t\t\tint c25 = (int)Math.Floor((ParamA * 0.0025) / risk1);\n\t\t\tint c50 = (int)Math.Floor((ParamA * 0.0050) / risk1);\n\t\t\tint c100 = (int)Math.Floor((ParamA * 0.0100) / risk1);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"0.25%: {0} cts | 0.50%: {1} cts | 1.00%: {2} cts\", c25, c50, c100);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "MarginCap" => "\t\t\tdouble usable = ParamA * Math.Min(1.0, Math.Max(0.1, ParamC));\n\t\t\tint maxC = ParamB > 0 ? (int)Math.Floor(usable / ParamB) : 0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Margen util ${0:0} | Max seguro: {1} contratos\", usable, maxC);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "VolSizing" => "\t\t\tif (CurrentBar < (int)Math.Max(2, ParamB)) return;\n\t\t\tdouble atrPts = ATR((int)Math.Max(2, ParamB))[0] * Math.Max(0.25, ParamC);\n\t\t\tdouble risk1 = Math.Max(1e-6, atrPts * Instrument.MasterInstrument.PointValue);\n\t\t\tint cts = (int)Math.Floor(ParamA / risk1);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Sizing Vol: {0} cts | ATR stop {1:0.00} pts (${2:0.00})\", cts, atrPts, risk1);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "MinWinRate" => "\t\t\tdouble rr = Math.Max(0.1, ParamA);\n\t\t\tdouble wr = (1.0 / (1.0 + rr)) * 100.0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Para R:R 1:{0:0.00} necesitas Win Rate > {1:0.0}%\", rr, wr);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "Expectancy" => "\t\t\tdouble w = Math.Min(1.0, Math.Max(0.0, ParamA / 100.0));\n\t\t\tdouble expR = (w * ParamB) - (1.0 - w);\n\t\t\tdouble expUsd = expR * ParamC;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Esperanza: {0:+0.00;-0.00}R (${1:+0.00;-0.00}/op)\", expR, expUsd);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "TrailingGuide" => "\t\t\tif (CurrentBar < (int)Math.Max(2, ParamA)) return;\n\t\t\tdouble dist = ATR((int)Math.Max(2, ParamA))[0] * Math.Max(0.25, ParamB);\n\t\t\tdouble ticks = dist / Math.Max(1e-9, TickSize);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Trailing sugerido: {0:0.00} pts ({1:0} ticks)\", dist, ticks);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "LossStreak" => "\t\t\tdouble r = Math.Min(50.0, Math.Max(0.05, ParamB)) / 100.0;\n\t\t\tdouble d3 = (1.0 - Math.Pow(1.0 - r, 3)) * 100.0;\n\t\t\tdouble d5 = (1.0 - Math.Pow(1.0 - r, 5)) * 100.0;\n\t\t\tdouble d8 = (1.0 - Math.Pow(1.0 - r, 8)) * 100.0;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Racha negativa | 3L: -{0:0.00}% | 5L: -{1:0.00}% | 8L: -{2:0.00}%\", d3, d5, d8);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "ProfitLock" => "\t\t\tdouble lockUsd = ParamA * (Math.Min(95.0, Math.Max(10.0, ParamB)) / 100.0);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Meta dia ${0:0} | Piso protegido ${1:0} ({2:0}%)\", ParamA, lockUsd, ParamB);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        "ScaleOut" => "\t\t\tint total = Math.Max(1, (int)Math.Round(ParamA));\n\t\t\tint t1 = Math.Max(1, total / 3);\n\t\t\tint t2 = Math.Max(0, (total - t1) / 2);\n\t\t\tint t3 = Math.Max(0, total - t1 - t2);\n\t\t\tdouble rUsd = ParamB * Instrument.MasterInstrument.PointValue;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Salidas {0} cts: {1}@1R + {2}@2R + {3}@3R (1R=${4:0})\", total, t1, t2, t3, rUsd);\n\t\t\tUpdateHud(txt);\n".to_string(),
+        _ => "\t\t\tint bullets = Math.Max(1, (int)Math.Round(ParamB));\n\t\t\tdouble perTrade = ParamA / bullets;\n\t\t\tdouble risk1 = Math.Max(1e-6, ParamC * Instrument.MasterInstrument.PointValue);\n\t\t\tint cts = (int)Math.Floor(perTrade / risk1);\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"{0} balas de ${1:0} | {2} cts con stop {3:0} pts\", bullets, perTrade, cts, ParamC);\n\t\t\tUpdateHud(txt);\n".to_string(),
     };
     p.on_bar_update = body;
     p
 }
 
-pub fn emit_session_window(spec: &IndicatorSpec, mode: &str, start_hhmm: u32, end_hhmm: u32) -> GeneratedParts {
+pub fn emit_session_window(_spec: &IndicatorSpec, mode: &str, start_hhmm: u32, end_hhmm: u32) -> GeneratedParts {
     let mut p = GeneratedParts::empty();
-    let tag = escape_cs(&spec.class_name);
 
     match mode {
         "BarClock" => {
+            p.has_hud = true;
             p.calculate_mode = "Calculate.OnEachTick";
-            p.on_bar_update = format!(
-                "\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Barra {{0:HH:mm:ss}} | Cierre {{1}}\", Time[0], Close[0]);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-            );
+            p.on_bar_update = "\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Barra {0:HH:mm:ss} | Cierre {1}\", Time[0], Close[0]);\n\t\t\tUpdateHud(txt);\n".into();
         }
         "SessionLabel" => {
-            p.on_bar_update = format!(
-                "\t\t\tint h = Time[0].Hour;\n\t\t\tstring ses = (h >= 8 && h < 16) ? \"NUEVA YORK\" : ((h >= 3 && h < 8) ? \"LONDRES\" : \"ASIA / GLOBEX\");\n\t\t\tDraw.TextFixed(this, \"{tag}\", \"Sesion activa: \" + ses, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-            );
+            p.has_hud = true;
+            p.on_bar_update = "\t\t\tint h = Time[0].Hour;\n\t\t\tstring ses = (h >= 8 && h < 16) ? \"NUEVA YORK\" : ((h >= 3 && h < 8) ? \"LONDRES\" : \"ASIA / GLOBEX\");\n\t\t\tUpdateHud(\"Sesion activa: \" + ses);\n".into();
         }
         "Killzones" => {
             p.fields = "\t\tprivate SolidColorBrush nyBrush;\n\t\tprivate SolidColorBrush londonBrush;\n".into();
@@ -132,10 +93,9 @@ pub fn emit_session_window(spec: &IndicatorSpec, mode: &str, start_hhmm: u32, en
             set_params(&mut p, &[("int", "StartHHMM", "startHHMM"), ("int", "EndHHMM", "endHHMM")]);
         }
         "DayOfWeek" => {
+            p.has_hud = true;
             p.fields = "\t\tprivate double sHigh, sLow;\n".into();
-            p.on_bar_update = format!(
-                "\t\t\tif (Bars.IsFirstBarOfSession || CurrentBar == 0) {{ sHigh = High[0]; sLow = Low[0]; }}\n\t\t\telse {{ if (High[0] > sHigh) sHigh = High[0]; if (Low[0] < sLow) sLow = Low[0]; }}\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"{{0}} | Rango hoy: {{1:0.00}} pts\", Time[0].DayOfWeek, sHigh - sLow);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-            );
+            p.on_bar_update = "\t\t\tif (Bars.IsFirstBarOfSession || CurrentBar == 0) { sHigh = High[0]; sLow = Low[0]; }\n\t\t\telse { if (High[0] > sHigh) sHigh = High[0]; if (Low[0] < sLow) sLow = Low[0]; }\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"{0} | Rango hoy: {1:0.00} pts\", Time[0].DayOfWeek, sHigh - sLow);\n\t\t\tUpdateHud(txt);\n".into();
         }
         "HourlyRange" => {
             p.fields = "\t\tprivate int curHour = -1;\n\t\tprivate double hHigh, hLow;\n".into();
@@ -291,9 +251,8 @@ pub fn emit_quant_stat(_spec: &IndicatorSpec, mode: &str, period: u32, mult: f64
     p
 }
 
-pub fn emit_multi_market(spec: &IndicatorSpec, mode: &str, period: u32, mult: f64) -> GeneratedParts {
+pub fn emit_multi_market(_spec: &IndicatorSpec, mode: &str, period: u32, mult: f64) -> GeneratedParts {
     let mut p = GeneratedParts::empty();
-    let tag = escape_cs(&spec.class_name);
     p.defaults = format!("\t\t\t\tPeriod = {period};\n\t\t\t\tMultiplier = {mult};\n");
     p.properties = format!(
         "{}{}",
@@ -304,19 +263,17 @@ pub fn emit_multi_market(spec: &IndicatorSpec, mode: &str, period: u32, mult: f6
 
     match mode {
         "SpreadHud" => {
+            p.has_hud = true;
             p.calculate_mode = "Calculate.OnEachTick";
-            p.on_bar_update = format!(
-                "\t\t\tdouble ask = GetCurrentAsk();\n\t\t\tdouble bid = GetCurrentBid();\n\t\t\tdouble spr = ask > 0 && bid > 0 ? Math.Max(0.0, ask - bid) : TickSize;\n\t\t\tdouble ticks = spr / Math.Max(1e-9, TickSize);\n\t\t\tdouble usd = spr * Instrument.MasterInstrument.PointValue;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Spread: {{0:0.0}} ticks (${{1:0.00}})\", ticks, usd);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-            );
+            p.on_bar_update = "\t\t\tdouble ask = GetCurrentAsk();\n\t\t\tdouble bid = GetCurrentBid();\n\t\t\tdouble spr = ask > 0 && bid > 0 ? Math.Max(0.0, ask - bid) : TickSize;\n\t\t\tdouble ticks = spr / Math.Max(1e-9, TickSize);\n\t\t\tdouble usd = spr * Instrument.MasterInstrument.PointValue;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Spread: {0:0.0} ticks (${1:0.00})\", ticks, usd);\n\t\t\tUpdateHud(txt);\n".into();
         }
         "AtrTicks" => {
             p.defaults.push_str("\t\t\t\tAddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Line, \"ATR Ticks\");\n");
             p.on_bar_update = "\t\t\tif (CurrentBar < Period) return;\n\t\t\tValues[0][0] = Math.Round((ATR(Period)[0] / Math.Max(1e-9, TickSize)) * Multiplier);\n".into();
         }
         "PipCounter" => {
-            p.on_bar_update = format!(
-                "\t\t\tif (CurrentBar < Period) return;\n\t\t\tdouble pipSize = Math.Max(1e-9, TickSize * Multiplier);\n\t\t\tdouble curPips = (High[0] - Low[0]) / pipSize;\n\t\t\tdouble atrPips = ATR(Period)[0] / pipSize;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Barra: {{0:0.0}} pips | ATR({{1}}): {{2:0.0}} pips\", curPips, Period, atrPips);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-            );
+            p.has_hud = true;
+            p.on_bar_update = "\t\t\tif (CurrentBar < Period) return;\n\t\t\tdouble pipSize = Math.Max(1e-9, TickSize * Multiplier);\n\t\t\tdouble curPips = (High[0] - Low[0]) / pipSize;\n\t\t\tdouble atrPips = ATR(Period)[0] / pipSize;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Barra: {0:0.0} pips | ATR({1}): {2:0.0} pips\", curPips, Period, atrPips);\n\t\t\tUpdateHud(txt);\n".into();
         }
         "AdrBands" => {
             p.fields = "\t\tprivate readonly List<double> dayRanges = new List<double>();\n\t\tprivate double sHigh, sLow, sOpen;\n".into();
@@ -324,14 +281,12 @@ pub fn emit_multi_market(spec: &IndicatorSpec, mode: &str, period: u32, mult: f6
             p.on_bar_update = "\t\t\tif (CurrentBar == 0) { sHigh = High[0]; sLow = Low[0]; sOpen = Open[0]; return; }\n\t\t\tif (Bars.IsFirstBarOfSession) { dayRanges.Add(sHigh - sLow); if (dayRanges.Count > Period) dayRanges.RemoveAt(0); sHigh = High[0]; sLow = Low[0]; sOpen = Open[0]; }\n\t\t\telse { if (High[0] > sHigh) sHigh = High[0]; if (Low[0] < sLow) sLow = Low[0]; }\n\t\t\tif (dayRanges.Count == 0) return;\n\t\t\tdouble sum = 0; foreach (double r in dayRanges) sum += r;\n\t\t\tdouble adr = (sum / dayRanges.Count) * Multiplier;\n\t\t\tValues[0][0] = sLow + adr;\n\t\t\tValues[1][0] = sHigh - adr;\n".into();
         }
         "PointHud" => {
-            p.on_bar_update = format!(
-                "\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble tpp = 1.0 / Math.Max(1e-9, TickSize);\n\t\t\tdouble costN = Period * TickSize * pv;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Punto ${{0:0.00}} | {{1:0}} ticks/pt | {{2}} ticks = ${{3:0.00}}\", pv, tpp, Period, costN);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-            );
+            p.has_hud = true;
+            p.on_bar_update = "\t\t\tdouble pv = Instrument.MasterInstrument.PointValue;\n\t\t\tdouble tpp = 1.0 / Math.Max(1e-9, TickSize);\n\t\t\tdouble costN = Period * TickSize * pv;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Punto ${0:0.00} | {1:0} ticks/pt | {2} ticks = ${3:0.00}\", pv, tpp, Period, costN);\n\t\t\tUpdateHud(txt);\n".into();
         }
         "MiniMicro" => {
-            p.on_bar_update = format!(
-                "\t\t\tdouble micro = Period * Multiplier;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"{{0}} Mini = {{1:0}} Micros (escala 1:{{2:0}})\", Period, micro, Multiplier);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-            );
+            p.has_hud = true;
+            p.on_bar_update = "\t\t\tdouble micro = Period * Multiplier;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"{0} Mini = {1:0} Micros (escala 1:{2:0})\", Period, micro, Multiplier);\n\t\t\tUpdateHud(txt);\n".into();
         }
         "Base100" => {
             p.fields = "\t\tprivate double sOpen;\n".into();
@@ -370,9 +325,8 @@ pub fn emit_multi_market(spec: &IndicatorSpec, mode: &str, period: u32, mult: f6
             p.on_bar_update = "\t\t\tif (CurrentBar < Period + 1) return;\n\t\t\tdouble atrSum = 0;\n\t\t\tfor (int i = 0; i < Period; i++) atrSum += ATR(1)[i];\n\t\t\tdouble hl = Math.Max(TickSize, MAX(High, Period)[0] - MIN(Low, Period)[0]);\n\t\t\tValues[0][0] = 100.0 * Math.Log10(Math.Max(1e-9, atrSum / hl)) / Math.Log10(Math.Max(2, Period));\n".into();
         }
         "RegimeBadge" => {
-            p.on_bar_update = format!(
-                "\t\t\tif (CurrentBar < Period * 2) return;\n\t\t\tdouble adx = ADX(Period)[0];\n\t\t\tbool trend = adx >= Multiplier;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Regimen: {{0}} (ADX {{1:0.0}})\", trend ? \"TENDENCIA\" : \"RANGO\", adx);\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, trend ? Brushes.ForestGreen : Brushes.DarkOrange, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-            );
+            p.has_hud = true;
+            p.on_bar_update = "\t\t\tif (CurrentBar < Period * 2) return;\n\t\t\tdouble adx = ADX(Period)[0];\n\t\t\tbool trend = adx >= Multiplier;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Regimen: {0} (ADX {1:0.0})\", trend ? \"TENDENCIA\" : \"RANGO\", adx);\n\t\t\tUpdateHud(txt);\n".into();
         }
         "VolStop" => {
             p.fields = "\t\tprivate double stopLine;\n\t\tprivate int dir = 1;\n".into();
@@ -388,15 +342,13 @@ pub fn emit_multi_market(spec: &IndicatorSpec, mode: &str, period: u32, mult: f6
             p.on_bar_update = "\t\t\tint slow = Math.Max(Period + 1, (int)Math.Round(Multiplier));\n\t\t\tif (CurrentBar < slow) return;\n\t\t\tValues[0][0] = (MAX(High, Period)[0] + MAX(High, slow)[0]) * 0.5;\n\t\t\tValues[1][0] = (MIN(Low, Period)[0] + MIN(Low, slow)[0]) * 0.5;\n".into();
         }
         "ReadinessHud" => {
-            p.on_bar_update = format!(
-                "\t\t\tif (CurrentBar < Period * 2) return;\n\t\t\tbool trendOk = ADX(14)[0] >= 20;\n\t\t\tbool emaOk = Close[0] > EMA(Period)[0];\n\t\t\tbool volOk = Volume[0] >= SMA(Volume, Period)[0] * 0.8;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Checklist | ADX:{{0}} | Sesgo:{{1}} | Vol:{{2}}\", trendOk ? \"OK\" : \"BAJO\", emaOk ? \"LARGO\" : \"CORTO\", volOk ? \"ACTIVO\" : \"SECO\");\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-            );
+            p.has_hud = true;
+            p.on_bar_update = "\t\t\tif (CurrentBar < Period * 2) return;\n\t\t\tbool trendOk = ADX(14)[0] >= 20;\n\t\t\tbool emaOk = Close[0] > EMA(Period)[0];\n\t\t\tbool volOk = Volume[0] >= SMA(Volume, Period)[0] * 0.8;\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Checklist | ADX:{0} | Sesgo:{1} | Vol:{2}\", trendOk ? \"OK\" : \"BAJO\", emaOk ? \"LARGO\" : \"CORTO\", volOk ? \"ACTIVO\" : \"SECO\");\n\t\t\tUpdateHud(txt);\n".into();
         }
         _ => {
+            p.has_hud = true;
             p.fields = "\t\tprivate double cumPv, cumVol, sOpen;\n".into();
-            p.on_bar_update = format!(
-                "\t\t\tif (Bars.IsFirstBarOfSession || CurrentBar == 0) {{ cumPv = 0; cumVol = 0; sOpen = Open[0]; }}\n\t\t\tdouble tp = (High[0] + Low[0] + Close[0]) / 3.0;\n\t\t\tdouble v = Math.Max(1.0, Volume[0]);\n\t\t\tcumPv += tp * v; cumVol += v;\n\t\t\tif (CurrentBar < Period) return;\n\t\t\tdouble vwap = cumPv / cumVol;\n\t\t\tdouble ema = EMA(Period)[0];\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Apertura:{{0}} | VWAP:{{1}} | EMA:{{2}}\", Close[0] >= sOpen ? \"+\" : \"-\", Close[0] >= vwap ? \"+\" : \"-\", Close[0] >= ema ? \"+\" : \"-\");\n\t\t\tDraw.TextFixed(this, \"{tag}\", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);\n"
-            );
+            p.on_bar_update = "\t\t\tif (Bars.IsFirstBarOfSession || CurrentBar == 0) { cumPv = 0; cumVol = 0; sOpen = Open[0]; }\n\t\t\tdouble tp = (High[0] + Low[0] + Close[0]) / 3.0;\n\t\t\tdouble v = Math.Max(1.0, Volume[0]);\n\t\t\tcumPv += tp * v; cumVol += v;\n\t\t\tif (CurrentBar < Period) return;\n\t\t\tdouble vwap = cumPv / cumVol;\n\t\t\tdouble ema = EMA(Period)[0];\n\t\t\tstring txt = string.Format(CultureInfo.InvariantCulture, \"Apertura:{0} | VWAP:{1} | EMA:{2}\", Close[0] >= sOpen ? \"+\" : \"-\", Close[0] >= vwap ? \"+\" : \"-\", Close[0] >= ema ? \"+\" : \"-\");\n\t\t\tUpdateHud(txt);\n".into();
         }
     }
     p

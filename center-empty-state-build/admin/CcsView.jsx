@@ -8,14 +8,12 @@ export default function CcsView() {
   const [cmd, setCmd] = useState('');
   const [busy, setBusy] = useState(false);
   const [servers, setServers] = useState([]);
-  const [base, setBase] = useState('');
   const [preview, setPreview] = useState('');
   const [error, setError] = useState('');
   const log = useRef(null);
   const input = useRef(null);
 
   const apply = data => {
-    if (typeof data.base === 'string') setBase(data.base);
     if (Array.isArray(data.servers)) {
       setServers(data.servers);
       if (!preview && data.servers[0]?.path) setPreview(data.servers[0].path);
@@ -75,7 +73,13 @@ export default function CcsView() {
 
   return <section className="hadm-ccs" aria-label="CCS">
     <header className="hadm-ccs-bar">
-      <div className="hadm-ccs-title"><strong>CCS</strong><span>Terminal y servidores IPv6{base ? ` · ${base}` : ''}</span></div>
+      <div className="hadm-ccs-title">
+        <span>CCS authorized to issue · created by</span>
+        <svg className="hadm-ccs-mark" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.5 1.75h19c.83 0 1.5.67 1.5 1.5V16c0 .83-.67 1.5-1.5 1.5h-3.15V16h2.65c.28 0 .5-.22.5-.5V3.75c0-.28-.22-.5-.5-.5H3c-.28 0-.5.22-.5.5V15.5c0 .28.22.5.5.5h2.65v1.5H2.5c-.83 0-1.5-.67-1.5-1.5V3.25c0-.83.67-1.5 1.5-1.5Z" fill="currentColor"/>
+          <path d="M11.38 13.38 6.18 20.9c-.38.55.02 1.3.68 1.3h10.28c.66 0 1.06-.75.68-1.3l-5.2-7.52a.75.75 0 0 0-1.24 0Z" fill="currentColor"/>
+        </svg>
+      </div>
       {preview ? <a className="hadm-ccs-btn" href={preview} target="_blank" rel="noopener">Abrir la página</a> : null}
     </header>
     <div className="hadm-ccs-body">

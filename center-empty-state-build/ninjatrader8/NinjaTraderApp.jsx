@@ -214,23 +214,23 @@ export function NinjaTraderApp({ initialScripts, initialBars, cspNonce = '' }) {
           <div className="nt8-hero-top">
             <div className="nt8-hero-brand">
               <div className="nt8-mark" aria-hidden="true">
+                {/* Icon from Material Icon Theme by Material Extensions - https://github.com/material-extensions/vscode-material-icon-theme/blob/main/LICENSE */}
                 <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="38"
+                  height="38"
+                  viewBox="0 0 300 300"
+                  aria-hidden="true"
                 >
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <path d="M7.5 12.5l3 3 6.5-6.5" />
+                  <path
+                    fill="currentColor"
+                    d="m196.19 75.562l-51.846 51.561l30.766 30.766l21.08-21.08l59.252 59.537l30.481-30.766zm-61.246 60.961l-30.481-30.481l-78.053 78.053l-11.964 11.964l30.766 30.766l11.964-12.249l39.596-39.312l7.691-7.691l30.481 30.48l28.772 28.773l30.766-30.766l-28.772-28.772z"
+                  />
                 </svg>
               </div>
               <div>
                 <p className="nt8-kicker">NinjaTrader 8 · Risk Management</p>
-                <h1 className="nt8-h1">Risk Control Cash</h1>
+                <h1 className="nt8-h1">Scriptscode&gt;</h1>
               </div>
             </div>
 

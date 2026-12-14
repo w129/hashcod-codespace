@@ -187,20 +187,20 @@ function ninjatrader8PageHtml(): string
         ENT_QUOTES,
         'UTF-8'
     );
-    $mark = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 12.5l3 3 6.5-6.5"/></svg>';
+    $mark = '<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 300 300" aria-hidden="true"><!-- Icon from Material Icon Theme by Material Extensions - https://github.com/material-extensions/vscode-material-icon-theme/blob/main/LICENSE --><path fill="currentColor" d="m196.19 75.562l-51.846 51.561l30.766 30.766l21.08-21.08l59.252 59.537l30.481-30.766zm-61.246 60.961l-30.481-30.481l-78.053 78.053l-11.964 11.964l30.766 30.766l11.964-12.249l39.596-39.312l7.691-7.691l30.481 30.48l28.772 28.773l30.766-30.766l-28.772-28.772z"/></svg>';
     $html = '<!doctype html><html lang="es"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<meta name="theme-color" content="#ffffff">'
         . '<meta name="robots" content="noindex, nofollow">'
         . '<link rel="icon" type="image/svg+xml" href="/favicon-tab.svg">'
-        . '<title>Risk Control Cash · NinjaTrader 8</title>'
+        . '<title>Scriptscode&gt; · NinjaTrader 8</title>'
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=4">'
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=5">'
         . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '"><div class="nt8-shell">';
     $html .= '<header class="nt8-card nt8-hero"><div class="nt8-hero-top"><div class="nt8-hero-brand"><div class="nt8-mark">' . $mark . '</div><div>'
-        . '<p class="nt8-kicker">NinjaTrader 8 · Risk Management</p><h1 class="nt8-h1">Risk Control Cash</h1></div></div>'
+        . '<p class="nt8-kicker">NinjaTrader 8 · Risk Management</p><h1 class="nt8-h1">Scriptscode&gt;</h1></div></div>'
         . '<div class="nt8-hero-actions"><button class="nt8-btn nt8-btn--primary nt8-btn--md" type="button" id="copy-file" data-copy-file="/ninjatrader8/RiskControlCash.cs">Copiar para NinjaTrader</button>'
         . '<a class="nt8-btn nt8-btn--outline nt8-btn--md" href="/ninjatrader8/RiskControlCash.cs" download="RiskControlCash.cs">Descargar RiskControlCash.cs</a></div></div>'
         . '<p class="nt8-lead">Entras tú. El indicador calcula los contratos, coloca el stop y el objetivo, y vigila el límite del día. Cada archivo de abajo está listo para compilar dentro de NinjaTrader 8.</p>'
@@ -256,7 +256,7 @@ function ninjatrader8PageHtml(): string
     $html .= '</div></section>';
     $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. Risk Control Cash no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
     $html .= '<footer class="nt8-footer"><p>Precio de referencia: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt">CCXT</a> (MIT), solo lectura de tickers públicos. Componentes interactivos construidos con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
-        . '</div></main><script src="/ninjatrader8/size.js?v=4"></script><script src="/ninjatrader8/panel.bundle.js?v=4"></script></body></html>';
+        . '</div></main><script src="/ninjatrader8/size.js?v=5"></script><script src="/ninjatrader8/panel.bundle.js?v=5"></script></body></html>';
     return $html;
 }
 

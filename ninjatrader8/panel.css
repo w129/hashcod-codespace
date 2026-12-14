@@ -155,15 +155,13 @@ body {
 }
 
 .nt8-mark {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  background: var(--nt8-ink);
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  background: transparent;
+  color: #09090b;
 }
 
 .nt8-kicker {

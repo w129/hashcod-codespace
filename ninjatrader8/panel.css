@@ -191,11 +191,52 @@ body {
   line-height: 1.6;
 }
 
-.nt8-hero-actions {
+.nt8-platform-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.nt8-platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--nt8-border);
+  background: #ffffff;
+  box-shadow: var(--nt8-shadow-xs);
+  color: var(--nt8-ink);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nt8-platform-pill:hover {
+  border-color: var(--nt8-ink);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.nt8-plat-svg {
+  flex: none;
+  display: block;
+}
+
+.nt8-platform-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.nt8-platform-plus {
+  font-family: var(--nt8-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nt8-subtle);
+  user-select: none;
 }
 
 /* 3 aligned onboarding steps */

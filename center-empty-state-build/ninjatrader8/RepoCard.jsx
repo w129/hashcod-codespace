@@ -115,13 +115,14 @@ export function RepoCard({
 
         <div className="nt8-repo-actions">
           <CopyButton
+            id={featured ? 'copy-file' : undefined}
             text={initialCode || undefined}
             fetchUrl={href}
             label="Copiar"
             copiedLabel="Copiado"
             variant={featured ? 'primary' : 'outline'}
             size="sm"
-            ariaLabel={`Copiar código de ${title}`}
+            ariaLabel={featured ? 'Copiar para NinjaTrader' : `Copiar código de ${title}`}
           />
           <motion.a
             href={href}

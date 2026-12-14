@@ -64,6 +64,7 @@ check($status === 200 && stripos($headers, 'text/html') !== false && str_contain
 check(stripos($headers, 'noindex') !== false, 'no se indexa');
 check(str_contains($body, 'id="nt8-root"') && str_contains($body, 'nt8-repo-card--default') && str_contains($body, 'nt8-repo-card--outline'), 'cada script se presenta en tarjeta RepoCard');
 check(str_contains($body, '<h1 class="nt8-h1">Scriptscode&gt;</h1>') && str_contains($body, 'm196.19 75.562'), 'cabecera Scriptscode> y nuevo icono SVG');
+check(str_contains($body, 'data-platform="ninjatrader8"') && str_contains($body, 'data-platform="tradingview"') && str_contains($body, 'data-platform="metatrader5"') && str_contains($body, 'data-platform="forex"'), 'logos de NinjaTrader 8 + TradingView + MetaTrader 5 + Forex');
 check(stripos($body, 'libreta') === false, 'se quitó el texto y diseño de libreta');
 [$cssStatus, $cssHeaders, $cssBody] = $get('/ninjatrader8/panel.css');
 check($cssStatus === 200 && stripos($cssHeaders, 'text/css') !== false, 'la hoja de estilos se sirve');

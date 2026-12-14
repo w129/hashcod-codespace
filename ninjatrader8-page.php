@@ -197,12 +197,20 @@ function ninjatrader8PageHtml(): string
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=5">'
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=6">'
         . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '"><div class="nt8-shell">';
+    $platformStrip = '<div class="nt8-platform-strip" role="list" aria-label="Plataformas y mercados compatibles">'
+        . '<span role="listitem" class="nt8-platform-pill" data-platform="ninjatrader8"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="nt8-plat-svg"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#FF5A1F"/><path d="M7 17.2V6.8h2.6l5.2 6.8V6.8H17v10.4h-2.5l-5.2-6.8v6.8H7Z" fill="#FFFFFF"/></svg><span class="nt8-platform-name">NinjaTrader 8</span></span>'
+        . '<span class="nt8-platform-plus" aria-hidden="true">+</span>'
+        . '<span role="listitem" class="nt8-platform-pill" data-platform="tradingview"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="nt8-plat-svg"><path fill="#09090B" d="M15.8654 8.2789c0 1.3541-1.0978 2.4519-2.452 2.4519-1.354 0-2.4519-1.0978-2.4519-2.452 0-1.354 1.0978-2.4518 2.452-2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"/></svg><span class="nt8-platform-name">TradingView</span></span>'
+        . '<span class="nt8-platform-plus" aria-hidden="true">+</span>'
+        . '<span role="listitem" class="nt8-platform-pill" data-platform="metatrader5"><svg viewBox="0 0 48 48" width="21" height="21" fill="none" aria-hidden="true" class="nt8-plat-svg"><circle cx="24" cy="26.158" r="8.28" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9.597" r="4.3" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.658" cy="34.439" r="4.3" stroke="#16A34A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.342" cy="34.439" r="4.3" stroke="#0EA5E9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path stroke="#09090B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M21.244 29.9c.621.52 1.224.758 2.73.758h.26a2.523 2.523 0 0 0 2.522-2.523 2.523 2.523 0 0 0-2.523-2.523h-2.99v-3.954h5.513"/></svg><span class="nt8-platform-name">MetaTrader 5</span></span>'
+        . '<span class="nt8-platform-plus" aria-hidden="true">+</span>'
+        . '<span role="listitem" class="nt8-platform-pill" data-platform="forex"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="nt8-plat-svg"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#059669"/><path d="M6.2 15.8V8.2h5.1v1.7H8.1v1.4h2.7v1.6H8.1v2.9H6.2Zm6.3 0 2.3-3.9-2.2-3.7h2.1l1.2 2.3 1.2-2.3h2.1l-2.2 3.7 2.3 3.9h-2.2l-1.2-2.4-1.3 2.4h-2.1Z" fill="#FFFFFF"/></svg><span class="nt8-platform-name">Forex</span></span>'
+        . '</div>';
     $html .= '<header class="nt8-card nt8-hero"><div class="nt8-hero-top"><div class="nt8-hero-brand"><div class="nt8-mark">' . $mark . '</div><div>'
         . '<p class="nt8-kicker">NinjaTrader 8 · Risk Management</p><h1 class="nt8-h1">Scriptscode&gt;</h1></div></div>'
-        . '<div class="nt8-hero-actions"><button class="nt8-btn nt8-btn--primary nt8-btn--md" type="button" id="copy-file" data-copy-file="/ninjatrader8/RiskControlCash.cs">Copiar para NinjaTrader</button>'
-        . '<a class="nt8-btn nt8-btn--outline nt8-btn--md" href="/ninjatrader8/RiskControlCash.cs" download="RiskControlCash.cs">Descargar RiskControlCash.cs</a></div></div>'
+        . $platformStrip . '</div>'
         . '<p class="nt8-lead">Entras tú. El indicador calcula los contratos, coloca el stop y el objetivo, y vigila el límite del día. Cada archivo de abajo está listo para compilar dentro de NinjaTrader 8.</p>'
         . '<ol class="nt8-steps"><li class="nt8-step"><span class="nt8-step-num">01 · INSTALAR</span><p>Copia el archivo en <code>Documentos\NinjaTrader 8\bin\Custom\Indicators\</code></p></li>'
         . '<li class="nt8-step"><span class="nt8-step-num">02 · COMPILAR</span><p>En el NinjaScript Editor pulsa <strong>Compile (F5)</strong>.</p></li>'
@@ -214,6 +222,9 @@ function ninjatrader8PageHtml(): string
         $variant = $script['featured'] ? 'default' : 'outline';
         $badge = $script['featured'] ? 'Panel principal' : 'Solo gráfico';
         $badgeClass = $script['featured'] ? 'nt8-repo-badge nt8-repo-badge--solid' : 'nt8-repo-badge';
+        $copyAttrs = $script['featured']
+            ? ' id="copy-file" aria-label="Copiar para NinjaTrader" class="nt8-btn nt8-btn--primary nt8-btn--sm"'
+            : ' class="nt8-btn nt8-btn--outline nt8-btn--sm"';
         $html .= '<article class="nt8-repo-card nt8-repo-card--' . $variant . '">'
             . '<div class="nt8-repo-top"><div class="nt8-repo-path"><span class="nt8-repo-owner">ninjatrader8</span><span class="nt8-repo-slash">/</span><span class="nt8-repo-name">'
             . htmlspecialchars($script['file'], ENT_QUOTES, 'UTF-8') . '</span></div><span class="' . $badgeClass . '">' . $badge . '</span></div>'
@@ -222,7 +233,7 @@ function ninjatrader8PageHtml(): string
             . '<div class="nt8-repo-footer"><div class="nt8-repo-stats"><span class="nt8-repo-stat"><span class="nt8-lang-dot"></span>C#</span><span class="nt8-repo-stat">'
             . htmlspecialchars((string)$script['lines'] . ' líneas', ENT_QUOTES, 'UTF-8') . '</span><span class="nt8-repo-stat">'
             . htmlspecialchars($script['sizeLabel'], ENT_QUOTES, 'UTF-8') . '</span></div>'
-            . '<div class="nt8-repo-actions"><button class="nt8-btn nt8-btn--outline nt8-btn--sm" type="button" data-copy-file="'
+            . '<div class="nt8-repo-actions"><button' . $copyAttrs . ' type="button" data-copy-file="'
             . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">Copiar</button><a class="nt8-btn nt8-btn--outline nt8-btn--sm" href="'
             . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '" download="' . htmlspecialchars($script['file'], ENT_QUOTES, 'UTF-8')
             . '">Descargar</a></div></div></article>';
@@ -256,7 +267,7 @@ function ninjatrader8PageHtml(): string
     $html .= '</div></section>';
     $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. Risk Control Cash no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
     $html .= '<footer class="nt8-footer"><p>Precio de referencia: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt">CCXT</a> (MIT), solo lectura de tickers públicos. Componentes interactivos construidos con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
-        . '</div></main><script src="/ninjatrader8/size.js?v=5"></script><script src="/ninjatrader8/panel.bundle.js?v=5"></script></body></html>';
+        . '</div></main><script src="/ninjatrader8/size.js?v=6"></script><script src="/ninjatrader8/panel.bundle.js?v=6"></script></body></html>';
     return $html;
 }
 

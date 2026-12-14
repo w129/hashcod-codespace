@@ -88,4 +88,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccChaikinVolatility RccChaikinVolatility(int emaPeriod, int rocPeriod)
+		{
+			return indicator.RccChaikinVolatility(Input, emaPeriod, rocPeriod);
+		}
+
+		public Indicators.RccChaikinVolatility RccChaikinVolatility(ISeries<double> input, int emaPeriod, int rocPeriod)
+		{
+			return indicator.RccChaikinVolatility(input, emaPeriod, rocPeriod);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccChaikinVolatility RccChaikinVolatility(int emaPeriod, int rocPeriod)
+		{
+			return indicator.RccChaikinVolatility(Input, emaPeriod, rocPeriod);
+		}
+
+		public Indicators.RccChaikinVolatility RccChaikinVolatility(ISeries<double> input, int emaPeriod, int rocPeriod)
+		{
+			return indicator.RccChaikinVolatility(input, emaPeriod, rocPeriod);
+		}
+	}
+}
 #endregion

@@ -83,4 +83,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccMicroDouble RccMicroDouble(int lookback, int toleranceTicks)
+		{
+			return indicator.RccMicroDouble(Input, lookback, toleranceTicks);
+		}
+
+		public Indicators.RccMicroDouble RccMicroDouble(ISeries<double> input, int lookback, int toleranceTicks)
+		{
+			return indicator.RccMicroDouble(input, lookback, toleranceTicks);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccMicroDouble RccMicroDouble(int lookback, int toleranceTicks)
+		{
+			return indicator.RccMicroDouble(Input, lookback, toleranceTicks);
+		}
+
+		public Indicators.RccMicroDouble RccMicroDouble(ISeries<double> input, int lookback, int toleranceTicks)
+		{
+			return indicator.RccMicroDouble(input, lookback, toleranceTicks);
+		}
+	}
+}
 #endregion

@@ -77,4 +77,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccPinBar RccPinBar(double wickRatio)
+		{
+			return indicator.RccPinBar(Input, wickRatio);
+		}
+
+		public Indicators.RccPinBar RccPinBar(ISeries<double> input, double wickRatio)
+		{
+			return indicator.RccPinBar(input, wickRatio);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccPinBar RccPinBar(double wickRatio)
+		{
+			return indicator.RccPinBar(Input, wickRatio);
+		}
+
+		public Indicators.RccPinBar RccPinBar(ISeries<double> input, double wickRatio)
+		{
+			return indicator.RccPinBar(input, wickRatio);
+		}
+	}
+}
 #endregion

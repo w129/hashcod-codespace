@@ -86,4 +86,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccSessionRiskCap RccSessionRiskCap(double paramA, double paramB, double paramC)
+		{
+			return indicator.RccSessionRiskCap(Input, paramA, paramB, paramC);
+		}
+
+		public Indicators.RccSessionRiskCap RccSessionRiskCap(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			return indicator.RccSessionRiskCap(input, paramA, paramB, paramC);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccSessionRiskCap RccSessionRiskCap(double paramA, double paramB, double paramC)
+		{
+			return indicator.RccSessionRiskCap(Input, paramA, paramB, paramC);
+		}
+
+		public Indicators.RccSessionRiskCap RccSessionRiskCap(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			return indicator.RccSessionRiskCap(input, paramA, paramB, paramC);
+		}
+	}
+}
 #endregion

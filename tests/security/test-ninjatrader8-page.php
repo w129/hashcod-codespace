@@ -108,7 +108,11 @@ foreach ($manifest['scripts'] as $entry) {
     check(hash('sha256', $raw) === (string)($entry['sha256'] ?? ''), ($entry['file'] ?? '?') . ' coincide con SHA-256 Serde');
     if (empty($entry['featured'])) {
         check(str_contains($raw, 'class ' . $entry['class_name'] . ' : Indicator'), $entry['file'] . ' declara Indicator');
-        check(str_contains($raw, 'OnBarUpdate') && str_contains($raw, 'NinjaScript generated code') && !str_contains($raw, 'CreateOrder'), $entry['file'] . ' es seguro y sin CreateOrder');
+        check(str_contains($raw, 'OnBarUpdate') && str_contains($raw, 'NinjaScript generated code') && str_contains($raw, 'namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns') && str_contains($raw, 'namespace NinjaTrader.NinjaScript.Strategies') && !str_contains($raw, 'CreateOrder'), $entry['file'] . ' es seguro, tiene regiones NT8 completas y sin CreateOrder');
+        $onBarPos = strpos($raw, 'OnBarUpdate()');
+        $genPos = strpos($raw, '#region NinjaScript generated code');
+        $onBarSlice = ($onBarPos !== false && $genPos !== false && $genPos > $onBarPos) ? substr($raw, $onBarPos, $genPos - $onBarPos) : '';
+        check(!str_contains($onBarSlice, 'new SolidColorBrush') && !str_contains($raw, 'public enum '), $entry['file'] . ' sin SolidColorBrush sin congelar en OnBarUpdate ni enum en Indicators');
         if (!in_array($entry['file'], ['RccPriorDay.cs', 'RccApertura.cs', 'RccContratos.cs'], true)) {
             $libCount++;
         }

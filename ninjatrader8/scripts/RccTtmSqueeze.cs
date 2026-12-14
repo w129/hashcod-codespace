@@ -93,4 +93,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccTtmSqueeze RccTtmSqueeze(int period, double bbMult, double kcMult)
+		{
+			return indicator.RccTtmSqueeze(Input, period, bbMult, kcMult);
+		}
+
+		public Indicators.RccTtmSqueeze RccTtmSqueeze(ISeries<double> input, int period, double bbMult, double kcMult)
+		{
+			return indicator.RccTtmSqueeze(input, period, bbMult, kcMult);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccTtmSqueeze RccTtmSqueeze(int period, double bbMult, double kcMult)
+		{
+			return indicator.RccTtmSqueeze(Input, period, bbMult, kcMult);
+		}
+
+		public Indicators.RccTtmSqueeze RccTtmSqueeze(ISeries<double> input, int period, double bbMult, double kcMult)
+		{
+			return indicator.RccTtmSqueeze(input, period, bbMult, kcMult);
+		}
+	}
+}
 #endregion

@@ -86,4 +86,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccRiskRewardBox RccRiskRewardBox(double paramA, double paramB, double paramC)
+		{
+			return indicator.RccRiskRewardBox(Input, paramA, paramB, paramC);
+		}
+
+		public Indicators.RccRiskRewardBox RccRiskRewardBox(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			return indicator.RccRiskRewardBox(input, paramA, paramB, paramC);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccRiskRewardBox RccRiskRewardBox(double paramA, double paramB, double paramC)
+		{
+			return indicator.RccRiskRewardBox(Input, paramA, paramB, paramC);
+		}
+
+		public Indicators.RccRiskRewardBox RccRiskRewardBox(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			return indicator.RccRiskRewardBox(input, paramA, paramB, paramC);
+		}
+	}
+}
 #endregion

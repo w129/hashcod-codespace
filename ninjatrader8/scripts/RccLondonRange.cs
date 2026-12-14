@@ -90,4 +90,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccLondonRange RccLondonRange(int startHHMM, int endHHMM)
+		{
+			return indicator.RccLondonRange(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccLondonRange RccLondonRange(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccLondonRange(input, startHHMM, endHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccLondonRange RccLondonRange(int startHHMM, int endHHMM)
+		{
+			return indicator.RccLondonRange(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccLondonRange RccLondonRange(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccLondonRange(input, startHHMM, endHHMM);
+		}
+	}
+}
 #endregion

@@ -104,4 +104,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccAlligator RccAlligator(int jawPeriod, int teethPeriod, int lipsPeriod)
+		{
+			return indicator.RccAlligator(Input, jawPeriod, teethPeriod, lipsPeriod);
+		}
+
+		public Indicators.RccAlligator RccAlligator(ISeries<double> input, int jawPeriod, int teethPeriod, int lipsPeriod)
+		{
+			return indicator.RccAlligator(input, jawPeriod, teethPeriod, lipsPeriod);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccAlligator RccAlligator(int jawPeriod, int teethPeriod, int lipsPeriod)
+		{
+			return indicator.RccAlligator(Input, jawPeriod, teethPeriod, lipsPeriod);
+		}
+
+		public Indicators.RccAlligator RccAlligator(ISeries<double> input, int jawPeriod, int teethPeriod, int lipsPeriod)
+		{
+			return indicator.RccAlligator(input, jawPeriod, teethPeriod, lipsPeriod);
+		}
+	}
+}
 #endregion

@@ -72,9 +72,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (cacheRccPriorDayMid != null)
 				for (int idx = 0; idx < cacheRccPriorDayMid.Length; idx++)
-					if (cacheRccPriorDayMid[idx] != null && true && cacheRccPriorDayMid[idx].EqualsInput(input))
+					if (cacheRccPriorDayMid[idx] != null && cacheRccPriorDayMid[idx].EqualsInput(input))
 						return cacheRccPriorDayMid[idx];
-			return CacheIndicator<RccPriorDayMid>(new RccPriorDayMid() {  }, input, ref cacheRccPriorDayMid);
+			return CacheIndicator<RccPriorDayMid>(new RccPriorDayMid(), input, ref cacheRccPriorDayMid);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccPriorDayMid RccPriorDayMid()
+		{
+			return indicator.RccPriorDayMid(Input);
+		}
+
+		public Indicators.RccPriorDayMid RccPriorDayMid(ISeries<double> input)
+		{
+			return indicator.RccPriorDayMid(input);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccPriorDayMid RccPriorDayMid()
+		{
+			return indicator.RccPriorDayMid(Input);
+		}
+
+		public Indicators.RccPriorDayMid RccPriorDayMid(ISeries<double> input)
+		{
+			return indicator.RccPriorDayMid(input);
 		}
 	}
 }

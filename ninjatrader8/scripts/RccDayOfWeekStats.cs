@@ -65,9 +65,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (cacheRccDayOfWeekStats != null)
 				for (int idx = 0; idx < cacheRccDayOfWeekStats.Length; idx++)
-					if (cacheRccDayOfWeekStats[idx] != null && true && cacheRccDayOfWeekStats[idx].EqualsInput(input))
+					if (cacheRccDayOfWeekStats[idx] != null && cacheRccDayOfWeekStats[idx].EqualsInput(input))
 						return cacheRccDayOfWeekStats[idx];
-			return CacheIndicator<RccDayOfWeekStats>(new RccDayOfWeekStats() {  }, input, ref cacheRccDayOfWeekStats);
+			return CacheIndicator<RccDayOfWeekStats>(new RccDayOfWeekStats(), input, ref cacheRccDayOfWeekStats);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccDayOfWeekStats RccDayOfWeekStats()
+		{
+			return indicator.RccDayOfWeekStats(Input);
+		}
+
+		public Indicators.RccDayOfWeekStats RccDayOfWeekStats(ISeries<double> input)
+		{
+			return indicator.RccDayOfWeekStats(input);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccDayOfWeekStats RccDayOfWeekStats()
+		{
+			return indicator.RccDayOfWeekStats(Input);
+		}
+
+		public Indicators.RccDayOfWeekStats RccDayOfWeekStats(ISeries<double> input)
+		{
+			return indicator.RccDayOfWeekStats(input);
 		}
 	}
 }

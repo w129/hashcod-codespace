@@ -86,4 +86,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccKellySizing RccKellySizing(double paramA, double paramB, double paramC)
+		{
+			return indicator.RccKellySizing(Input, paramA, paramB, paramC);
+		}
+
+		public Indicators.RccKellySizing RccKellySizing(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			return indicator.RccKellySizing(input, paramA, paramB, paramC);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccKellySizing RccKellySizing(double paramA, double paramB, double paramC)
+		{
+			return indicator.RccKellySizing(Input, paramA, paramB, paramC);
+		}
+
+		public Indicators.RccKellySizing RccKellySizing(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			return indicator.RccKellySizing(input, paramA, paramB, paramC);
+		}
+	}
+}
 #endregion

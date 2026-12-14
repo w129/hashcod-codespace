@@ -69,9 +69,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (cacheRccCumDeltaProxy != null)
 				for (int idx = 0; idx < cacheRccCumDeltaProxy.Length; idx++)
-					if (cacheRccCumDeltaProxy[idx] != null && true && cacheRccCumDeltaProxy[idx].EqualsInput(input))
+					if (cacheRccCumDeltaProxy[idx] != null && cacheRccCumDeltaProxy[idx].EqualsInput(input))
 						return cacheRccCumDeltaProxy[idx];
-			return CacheIndicator<RccCumDeltaProxy>(new RccCumDeltaProxy() {  }, input, ref cacheRccCumDeltaProxy);
+			return CacheIndicator<RccCumDeltaProxy>(new RccCumDeltaProxy(), input, ref cacheRccCumDeltaProxy);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccCumDeltaProxy RccCumDeltaProxy()
+		{
+			return indicator.RccCumDeltaProxy(Input);
+		}
+
+		public Indicators.RccCumDeltaProxy RccCumDeltaProxy(ISeries<double> input)
+		{
+			return indicator.RccCumDeltaProxy(input);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccCumDeltaProxy RccCumDeltaProxy()
+		{
+			return indicator.RccCumDeltaProxy(Input);
+		}
+
+		public Indicators.RccCumDeltaProxy RccCumDeltaProxy(ISeries<double> input)
+		{
+			return indicator.RccCumDeltaProxy(input);
 		}
 	}
 }

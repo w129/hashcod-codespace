@@ -22,6 +22,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 {
 	public class RccPowerHour : Indicator
 	{
+		private SolidColorBrush zoneBrush;
+
 		protected override void OnStateChange()
 		{
 			if (State == State.SetDefaults)
@@ -37,13 +39,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 				StartHHMM = 1500;
 				EndHHMM = 1600;
 			}
+			else if (State == State.DataLoaded)
+			{
+				zoneBrush = new SolidColorBrush(Color.FromArgb(24, 37, 99, 235));
+				zoneBrush.Freeze();
+			}
 		}
 
 		protected override void OnBarUpdate()
 		{
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			if (hhmm >= StartHHMM && hhmm <= EndHHMM)
-				BackBrush = new SolidColorBrush(Color.FromArgb(24, 37, 99, 235));
+				BackBrush = zoneBrush;
 		}
 
 		[NinjaScriptProperty]
@@ -75,6 +82,38 @@ namespace NinjaTrader.NinjaScript.Indicators
 					if (cacheRccPowerHour[idx] != null && cacheRccPowerHour[idx].StartHHMM == startHHMM && cacheRccPowerHour[idx].EndHHMM == endHHMM && cacheRccPowerHour[idx].EqualsInput(input))
 						return cacheRccPowerHour[idx];
 			return CacheIndicator<RccPowerHour>(new RccPowerHour() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccPowerHour);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccPowerHour RccPowerHour(int startHHMM, int endHHMM)
+		{
+			return indicator.RccPowerHour(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccPowerHour RccPowerHour(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccPowerHour(input, startHHMM, endHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccPowerHour RccPowerHour(int startHHMM, int endHHMM)
+		{
+			return indicator.RccPowerHour(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccPowerHour RccPowerHour(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccPowerHour(input, startHHMM, endHHMM);
 		}
 	}
 }

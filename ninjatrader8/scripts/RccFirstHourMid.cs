@@ -85,4 +85,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccFirstHourMid RccFirstHourMid(int startHHMM, int endHHMM)
+		{
+			return indicator.RccFirstHourMid(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccFirstHourMid RccFirstHourMid(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccFirstHourMid(input, startHHMM, endHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccFirstHourMid RccFirstHourMid(int startHHMM, int endHHMM)
+		{
+			return indicator.RccFirstHourMid(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccFirstHourMid RccFirstHourMid(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccFirstHourMid(input, startHHMM, endHHMM);
+		}
+	}
+}
 #endregion

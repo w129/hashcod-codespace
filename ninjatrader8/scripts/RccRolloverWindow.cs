@@ -22,6 +22,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 {
 	public class RccRolloverWindow : Indicator
 	{
+		private SolidColorBrush zoneBrush;
+
 		protected override void OnStateChange()
 		{
 			if (State == State.SetDefaults)
@@ -37,13 +39,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 				StartHHMM = 1650;
 				EndHHMM = 1705;
 			}
+			else if (State == State.DataLoaded)
+			{
+				zoneBrush = new SolidColorBrush(Color.FromArgb(28, 220, 38, 38));
+				zoneBrush.Freeze();
+			}
 		}
 
 		protected override void OnBarUpdate()
 		{
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			if (hhmm >= StartHHMM && hhmm <= EndHHMM)
-				BackBrush = new SolidColorBrush(Color.FromArgb(28, 220, 38, 38));
+				BackBrush = zoneBrush;
 		}
 
 		[NinjaScriptProperty]
@@ -75,6 +82,38 @@ namespace NinjaTrader.NinjaScript.Indicators
 					if (cacheRccRolloverWindow[idx] != null && cacheRccRolloverWindow[idx].StartHHMM == startHHMM && cacheRccRolloverWindow[idx].EndHHMM == endHHMM && cacheRccRolloverWindow[idx].EqualsInput(input))
 						return cacheRccRolloverWindow[idx];
 			return CacheIndicator<RccRolloverWindow>(new RccRolloverWindow() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccRolloverWindow);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccRolloverWindow RccRolloverWindow(int startHHMM, int endHHMM)
+		{
+			return indicator.RccRolloverWindow(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccRolloverWindow RccRolloverWindow(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccRolloverWindow(input, startHHMM, endHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccRolloverWindow RccRolloverWindow(int startHHMM, int endHHMM)
+		{
+			return indicator.RccRolloverWindow(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccRolloverWindow RccRolloverWindow(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccRolloverWindow(input, startHHMM, endHHMM);
 		}
 	}
 }

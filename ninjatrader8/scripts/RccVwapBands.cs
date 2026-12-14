@@ -103,4 +103,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccVwapBands RccVwapBands(double band1Mult, double band2Mult)
+		{
+			return indicator.RccVwapBands(Input, band1Mult, band2Mult);
+		}
+
+		public Indicators.RccVwapBands RccVwapBands(ISeries<double> input, double band1Mult, double band2Mult)
+		{
+			return indicator.RccVwapBands(input, band1Mult, band2Mult);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccVwapBands RccVwapBands(double band1Mult, double band2Mult)
+		{
+			return indicator.RccVwapBands(Input, band1Mult, band2Mult);
+		}
+
+		public Indicators.RccVwapBands RccVwapBands(ISeries<double> input, double band1Mult, double band2Mult)
+		{
+			return indicator.RccVwapBands(input, band1Mult, band2Mult);
+		}
+	}
+}
 #endregion

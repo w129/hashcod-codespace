@@ -76,4 +76,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccFvgDetector RccFvgDetector(int minTicks)
+		{
+			return indicator.RccFvgDetector(Input, minTicks);
+		}
+
+		public Indicators.RccFvgDetector RccFvgDetector(ISeries<double> input, int minTicks)
+		{
+			return indicator.RccFvgDetector(input, minTicks);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccFvgDetector RccFvgDetector(int minTicks)
+		{
+			return indicator.RccFvgDetector(Input, minTicks);
+		}
+
+		public Indicators.RccFvgDetector RccFvgDetector(ISeries<double> input, int minTicks)
+		{
+			return indicator.RccFvgDetector(input, minTicks);
+		}
+	}
+}
 #endregion

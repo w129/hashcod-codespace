@@ -115,15 +115,19 @@ pub fn emit_session_window(spec: &IndicatorSpec, mode: &str, start_hhmm: u32, en
             );
         }
         "Killzones" => {
+            p.fields = "\t\tprivate SolidColorBrush nyBrush;\n\t\tprivate SolidColorBrush londonBrush;\n".into();
             p.defaults = format!("\t\t\t\tStartHHMM = {start_hhmm};\n\t\t\t\tEndHHMM = {end_hhmm};\n");
-            p.on_bar_update = "\t\t\tint hhmm = Time[0].Hour * 100 + Time[0].Minute;\n\t\t\tbool london = hhmm >= 200 && hhmm <= 500;\n\t\t\tbool ny = hhmm >= StartHHMM && hhmm <= EndHHMM;\n\t\t\tif (ny) BackBrush = new SolidColorBrush(Color.FromArgb(24, 22, 163, 74));\n\t\t\telse if (london) BackBrush = new SolidColorBrush(Color.FromArgb(24, 37, 99, 235));\n".into();
+            p.data_loaded = "\t\t\t\tnyBrush = new SolidColorBrush(Color.FromArgb(24, 22, 163, 74));\n\t\t\t\tnyBrush.Freeze();\n\t\t\t\tlondonBrush = new SolidColorBrush(Color.FromArgb(24, 37, 99, 235));\n\t\t\t\tlondonBrush.Freeze();\n".into();
+            p.on_bar_update = "\t\t\tint hhmm = Time[0].Hour * 100 + Time[0].Minute;\n\t\t\tbool london = hhmm >= 200 && hhmm <= 500;\n\t\t\tbool ny = hhmm >= StartHHMM && hhmm <= EndHHMM;\n\t\t\tif (ny) BackBrush = nyBrush;\n\t\t\telse if (london) BackBrush = londonBrush;\n".into();
             p.properties = format!("{}{}", int_prop("StartHHMM", "Inicio NY HHMM", 0, 1), int_prop("EndHHMM", "Fin NY HHMM", 0, 2));
             set_params(&mut p, &[("int", "StartHHMM", "startHHMM"), ("int", "EndHHMM", "endHHMM")]);
         }
         "Highlight" | "Caution" => {
             let rgba = if mode == "Caution" { "28, 220, 38, 38" } else { "24, 37, 99, 235" };
+            p.fields = "\t\tprivate SolidColorBrush zoneBrush;\n".into();
             p.defaults = format!("\t\t\t\tStartHHMM = {start_hhmm};\n\t\t\t\tEndHHMM = {end_hhmm};\n");
-            p.on_bar_update = format!("\t\t\tint hhmm = Time[0].Hour * 100 + Time[0].Minute;\n\t\t\tif (hhmm >= StartHHMM && hhmm <= EndHHMM)\n\t\t\t\tBackBrush = new SolidColorBrush(Color.FromArgb({rgba}));\n");
+            p.data_loaded = format!("\t\t\t\tzoneBrush = new SolidColorBrush(Color.FromArgb({rgba}));\n\t\t\t\tzoneBrush.Freeze();\n");
+            p.on_bar_update = "\t\t\tint hhmm = Time[0].Hour * 100 + Time[0].Minute;\n\t\t\tif (hhmm >= StartHHMM && hhmm <= EndHHMM)\n\t\t\t\tBackBrush = zoneBrush;\n".into();
             p.properties = format!("{}{}", int_prop("StartHHMM", "Inicio HHMM", 0, 1), int_prop("EndHHMM", "Fin HHMM", 0, 2));
             set_params(&mut p, &[("int", "StartHHMM", "startHHMM"), ("int", "EndHHMM", "endHHMM")]);
         }

@@ -90,4 +90,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccMacdZero RccMacdZero(int fast, int slow, int smooth)
+		{
+			return indicator.RccMacdZero(Input, fast, slow, smooth);
+		}
+
+		public Indicators.RccMacdZero RccMacdZero(ISeries<double> input, int fast, int slow, int smooth)
+		{
+			return indicator.RccMacdZero(input, fast, slow, smooth);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccMacdZero RccMacdZero(int fast, int slow, int smooth)
+		{
+			return indicator.RccMacdZero(Input, fast, slow, smooth);
+		}
+
+		public Indicators.RccMacdZero RccMacdZero(ISeries<double> input, int fast, int slow, int smooth)
+		{
+			return indicator.RccMacdZero(input, fast, slow, smooth);
+		}
+	}
+}
 #endregion

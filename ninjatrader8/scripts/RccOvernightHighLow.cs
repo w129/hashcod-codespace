@@ -88,4 +88,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccOvernightHighLow RccOvernightHighLow(int startHHMM, int endHHMM)
+		{
+			return indicator.RccOvernightHighLow(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccOvernightHighLow RccOvernightHighLow(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccOvernightHighLow(input, startHHMM, endHHMM);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccOvernightHighLow RccOvernightHighLow(int startHHMM, int endHHMM)
+		{
+			return indicator.RccOvernightHighLow(Input, startHHMM, endHHMM);
+		}
+
+		public Indicators.RccOvernightHighLow RccOvernightHighLow(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			return indicator.RccOvernightHighLow(input, startHHMM, endHHMM);
+		}
+	}
+}
 #endregion

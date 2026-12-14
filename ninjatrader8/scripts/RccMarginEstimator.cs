@@ -84,4 +84,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccMarginEstimator RccMarginEstimator(double paramA, double paramB, double paramC)
+		{
+			return indicator.RccMarginEstimator(Input, paramA, paramB, paramC);
+		}
+
+		public Indicators.RccMarginEstimator RccMarginEstimator(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			return indicator.RccMarginEstimator(input, paramA, paramB, paramC);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccMarginEstimator RccMarginEstimator(double paramA, double paramB, double paramC)
+		{
+			return indicator.RccMarginEstimator(Input, paramA, paramB, paramC);
+		}
+
+		public Indicators.RccMarginEstimator RccMarginEstimator(ISeries<double> input, double paramA, double paramB, double paramC)
+		{
+			return indicator.RccMarginEstimator(input, paramA, paramB, paramC);
+		}
+	}
+}
 #endregion

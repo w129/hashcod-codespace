@@ -65,9 +65,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (cacheRccMonthlyOpen != null)
 				for (int idx = 0; idx < cacheRccMonthlyOpen.Length; idx++)
-					if (cacheRccMonthlyOpen[idx] != null && true && cacheRccMonthlyOpen[idx].EqualsInput(input))
+					if (cacheRccMonthlyOpen[idx] != null && cacheRccMonthlyOpen[idx].EqualsInput(input))
 						return cacheRccMonthlyOpen[idx];
-			return CacheIndicator<RccMonthlyOpen>(new RccMonthlyOpen() {  }, input, ref cacheRccMonthlyOpen);
+			return CacheIndicator<RccMonthlyOpen>(new RccMonthlyOpen(), input, ref cacheRccMonthlyOpen);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccMonthlyOpen RccMonthlyOpen()
+		{
+			return indicator.RccMonthlyOpen(Input);
+		}
+
+		public Indicators.RccMonthlyOpen RccMonthlyOpen(ISeries<double> input)
+		{
+			return indicator.RccMonthlyOpen(input);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccMonthlyOpen RccMonthlyOpen()
+		{
+			return indicator.RccMonthlyOpen(Input);
+		}
+
+		public Indicators.RccMonthlyOpen RccMonthlyOpen(ISeries<double> input)
+		{
+			return indicator.RccMonthlyOpen(input);
 		}
 	}
 }

@@ -83,4 +83,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccMomentumRegime RccMomentumRegime(int period, double multiplier)
+		{
+			return indicator.RccMomentumRegime(Input, period, multiplier);
+		}
+
+		public Indicators.RccMomentumRegime RccMomentumRegime(ISeries<double> input, int period, double multiplier)
+		{
+			return indicator.RccMomentumRegime(input, period, multiplier);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccMomentumRegime RccMomentumRegime(int period, double multiplier)
+		{
+			return indicator.RccMomentumRegime(Input, period, multiplier);
+		}
+
+		public Indicators.RccMomentumRegime RccMomentumRegime(ISeries<double> input, int period, double multiplier)
+		{
+			return indicator.RccMomentumRegime(input, period, multiplier);
+		}
+	}
+}
 #endregion

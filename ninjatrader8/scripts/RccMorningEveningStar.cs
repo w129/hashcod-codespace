@@ -78,4 +78,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccMorningEveningStar RccMorningEveningStar(double maxMidBodyPct)
+		{
+			return indicator.RccMorningEveningStar(Input, maxMidBodyPct);
+		}
+
+		public Indicators.RccMorningEveningStar RccMorningEveningStar(ISeries<double> input, double maxMidBodyPct)
+		{
+			return indicator.RccMorningEveningStar(input, maxMidBodyPct);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccMorningEveningStar RccMorningEveningStar(double maxMidBodyPct)
+		{
+			return indicator.RccMorningEveningStar(Input, maxMidBodyPct);
+		}
+
+		public Indicators.RccMorningEveningStar RccMorningEveningStar(ISeries<double> input, double maxMidBodyPct)
+		{
+			return indicator.RccMorningEveningStar(input, maxMidBodyPct);
+		}
+	}
+}
 #endregion

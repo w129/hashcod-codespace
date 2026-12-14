@@ -81,4 +81,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccBodyRatio RccBodyRatio(int smooth)
+		{
+			return indicator.RccBodyRatio(Input, smooth);
+		}
+
+		public Indicators.RccBodyRatio RccBodyRatio(ISeries<double> input, int smooth)
+		{
+			return indicator.RccBodyRatio(input, smooth);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccBodyRatio RccBodyRatio(int smooth)
+		{
+			return indicator.RccBodyRatio(Input, smooth);
+		}
+
+		public Indicators.RccBodyRatio RccBodyRatio(ISeries<double> input, int smooth)
+		{
+			return indicator.RccBodyRatio(input, smooth);
+		}
+	}
+}
 #endregion

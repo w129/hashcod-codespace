@@ -77,4 +77,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccMarubozu RccMarubozu(double minBodyPct)
+		{
+			return indicator.RccMarubozu(Input, minBodyPct);
+		}
+
+		public Indicators.RccMarubozu RccMarubozu(ISeries<double> input, double minBodyPct)
+		{
+			return indicator.RccMarubozu(input, minBodyPct);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccMarubozu RccMarubozu(double minBodyPct)
+		{
+			return indicator.RccMarubozu(Input, minBodyPct);
+		}
+
+		public Indicators.RccMarubozu RccMarubozu(ISeries<double> input, double minBodyPct)
+		{
+			return indicator.RccMarubozu(input, minBodyPct);
+		}
+	}
+}
 #endregion

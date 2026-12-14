@@ -82,4 +82,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccSlopeAngle RccSlopeAngle(int period, int lookback)
+		{
+			return indicator.RccSlopeAngle(Input, period, lookback);
+		}
+
+		public Indicators.RccSlopeAngle RccSlopeAngle(ISeries<double> input, int period, int lookback)
+		{
+			return indicator.RccSlopeAngle(input, period, lookback);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccSlopeAngle RccSlopeAngle(int period, int lookback)
+		{
+			return indicator.RccSlopeAngle(Input, period, lookback);
+		}
+
+		public Indicators.RccSlopeAngle RccSlopeAngle(ISeries<double> input, int period, int lookback)
+		{
+			return indicator.RccSlopeAngle(input, period, lookback);
+		}
+	}
+}
 #endregion

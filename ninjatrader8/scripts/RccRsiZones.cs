@@ -88,4 +88,36 @@ namespace NinjaTrader.NinjaScript.Indicators
 		}
 	}
 }
+
+namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
+{
+	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
+	{
+		public Indicators.RccRsiZones RccRsiZones(int period, double overbought, double oversold)
+		{
+			return indicator.RccRsiZones(Input, period, overbought, oversold);
+		}
+
+		public Indicators.RccRsiZones RccRsiZones(ISeries<double> input, int period, double overbought, double oversold)
+		{
+			return indicator.RccRsiZones(input, period, overbought, oversold);
+		}
+	}
+}
+
+namespace NinjaTrader.NinjaScript.Strategies
+{
+	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
+	{
+		public Indicators.RccRsiZones RccRsiZones(int period, double overbought, double oversold)
+		{
+			return indicator.RccRsiZones(Input, period, overbought, oversold);
+		}
+
+		public Indicators.RccRsiZones RccRsiZones(ISeries<double> input, int period, double overbought, double oversold)
+		{
+			return indicator.RccRsiZones(input, period, overbought, oversold);
+		}
+	}
+}
 #endregion

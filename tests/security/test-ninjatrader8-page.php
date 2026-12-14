@@ -63,10 +63,12 @@ $get = static function (string $path, string $method = 'GET') use ($port): array
 check($status === 200 && stripos($headers, 'text/html') !== false && str_contains($body, 'id="copy-file"'), 'la página responde');
 check(stripos($headers, 'noindex') !== false, 'no se indexa');
 check(str_contains($body, 'id="nt8-root"') && str_contains($body, 'nt8-repo-card--default') && str_contains($body, 'nt8-repo-card--outline'), 'cada script se presenta en tarjeta RepoCard');
+check(str_contains($body, '<h1 class="nt8-h1">Scriptscode&gt;</h1>') && str_contains($body, 'm196.19 75.562'), 'cabecera Scriptscode> y nuevo icono SVG');
 check(stripos($body, 'libreta') === false, 'se quitó el texto y diseño de libreta');
 [$cssStatus, $cssHeaders, $cssBody] = $get('/ninjatrader8/panel.css');
 check($cssStatus === 200 && stripos($cssHeaders, 'text/css') !== false, 'la hoja de estilos se sirve');
 check(str_contains($cssBody, '--nt8-bg: #ffffff') && str_contains($cssBody, 'radial-gradient') && !str_contains($cssBody, '#efeae0') && !str_contains($cssBody, '.sheet::before'), 'fondo blanco con puntos negros y sin diseño de libreta');
+check(str_contains($cssBody, "background: transparent;\n  color: #09090b;"), 'icono principal en negro sin fondo negro');
 [$jsStatus] = $get('/ninjatrader8/size.js');
 check($jsStatus === 200, 'el cálculo se sirve');
 [$bundleStatus, $bundleHeaders] = $get('/ninjatrader8/panel.bundle.js');

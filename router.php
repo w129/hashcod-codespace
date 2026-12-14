@@ -1571,6 +1571,14 @@ function l8_serve_static_asset(string $filePath, string $uri): void {
     exit;
 }
 
+// NinjaTrader 8 alignment (docs/NINJATRADER8.md): blank white page until the first feature.
+// Before the Hatch share catch-all, which would otherwise claim this slug.
+if ($uri === '/ninjatrader8' || $uri === '/ninjatrader8/') {
+    require_once __DIR__ . '/ninjatrader8-blank.php';
+    ninjatrader8BlankServe();
+    exit;
+}
+
 // Hatch Command shared tablets: a public, read-only page at /<slug>, no account needed. Checked last
 // so it never shadows any real route, API, or static asset above — only reached once nothing else matched.
 if (preg_match('~^/([a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?)/?$~', $uri, $shareMatch) === 1) {

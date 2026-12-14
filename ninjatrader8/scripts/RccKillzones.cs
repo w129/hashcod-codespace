@@ -1,0 +1,83 @@
+// RCC Killzones NY / Londres para NinjaTrader 8.
+// Categoria: Sesiones | Generado y validado con esquema tipado Serde (serde-rs/serde).
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\ y compila con F5.
+// Solo analisis y dibujo sobre el grafico. No envia ordenes.
+#region Using declarations
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Windows.Media;
+using System.Xml.Serialization;
+using NinjaTrader.Data;
+using NinjaTrader.Gui;
+using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
+#endregion
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public class RccKillzones : Indicator
+	{
+		protected override void OnStateChange()
+		{
+			if (State == State.SetDefaults)
+			{
+				Name = "RCC Killzones NY / Londres";
+				Description = "Resalta con fondo sutil las ventanas institucionales de Londres (02–05) y NY (08–11). No envia ordenes.";
+				Calculate = Calculate.OnBarClose;
+				IsOverlay = true;
+				DisplayInDataBox = true;
+				DrawOnPricePanel = true;
+				PaintPriceMarkers = false;
+				IsSuspendedWhileInactive = true;
+				StartHHMM = 800;
+				EndHHMM = 1100;
+			}
+		}
+
+		protected override void OnBarUpdate()
+		{
+			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
+			bool london = hhmm >= 200 && hhmm <= 500;
+			bool ny = hhmm >= StartHHMM && hhmm <= EndHHMM;
+			if (ny) BackBrush = new SolidColorBrush(Color.FromArgb(24, 22, 163, 74));
+			else if (london) BackBrush = new SolidColorBrush(Color.FromArgb(24, 37, 99, 235));
+		}
+
+		[NinjaScriptProperty]
+		[Range(0, int.MaxValue)]
+		[Display(Name = "Inicio NY HHMM", Order = 1, GroupName = "Parametros")]
+		public int StartHHMM { get; set; }
+		[NinjaScriptProperty]
+		[Range(0, int.MaxValue)]
+		[Display(Name = "Fin NY HHMM", Order = 2, GroupName = "Parametros")]
+		public int EndHHMM { get; set; }
+	}
+}
+
+#region NinjaScript generated code. Neither change nor remove.
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
+	{
+		private RccKillzones[] cacheRccKillzones;
+		public RccKillzones RccKillzones(int startHHMM, int endHHMM)
+		{
+			return RccKillzones(Input, startHHMM, endHHMM);
+		}
+
+		public RccKillzones RccKillzones(ISeries<double> input, int startHHMM, int endHHMM)
+		{
+			if (cacheRccKillzones != null)
+				for (int idx = 0; idx < cacheRccKillzones.Length; idx++)
+					if (cacheRccKillzones[idx] != null && cacheRccKillzones[idx].StartHHMM == startHHMM && cacheRccKillzones[idx].EndHHMM == endHHMM && cacheRccKillzones[idx].EqualsInput(input))
+						return cacheRccKillzones[idx];
+			return CacheIndicator<RccKillzones>(new RccKillzones() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccKillzones);
+		}
+	}
+}
+#endregion

@@ -1,0 +1,78 @@
+// RCC DPO Ciclos para NinjaTrader 8.
+// Categoria: Momento | Generado y validado con esquema tipado Serde (serde-rs/serde).
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\ y compila con F5.
+// Solo analisis y dibujo sobre el grafico. No envia ordenes.
+#region Using declarations
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Windows.Media;
+using System.Xml.Serialization;
+using NinjaTrader.Data;
+using NinjaTrader.Gui;
+using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
+#endregion
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public class RccDpoCycle : Indicator
+	{
+		protected override void OnStateChange()
+		{
+			if (State == State.SetDefaults)
+			{
+				Name = "RCC DPO Ciclos";
+				Description = "Detrended Price Oscillator que aísla los ciclos cortos removiendo la tendencia larga. No envia ordenes.";
+				Calculate = Calculate.OnBarClose;
+				IsOverlay = false;
+				DisplayInDataBox = true;
+				DrawOnPricePanel = true;
+				PaintPriceMarkers = false;
+				IsSuspendedWhileInactive = true;
+				Period = 20;
+				AddPlot(Brushes.RoyalBlue, "DPO");
+				AddLine(Brushes.Gray, 0, "Cero");
+			}
+		}
+
+		protected override void OnBarUpdate()
+		{
+			int shift = (Period / 2) + 1;
+			if (CurrentBar < Period + shift) return;
+			Values[0][0] = Close[0] - SMA(Period)[shift];
+		}
+
+		[NinjaScriptProperty]
+		[Range(4, int.MaxValue)]
+		[Display(Name = "Periodo DPO", Order = 1, GroupName = "Parametros")]
+		public int Period { get; set; }
+	}
+}
+
+#region NinjaScript generated code. Neither change nor remove.
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
+	{
+		private RccDpoCycle[] cacheRccDpoCycle;
+		public RccDpoCycle RccDpoCycle(int period)
+		{
+			return RccDpoCycle(Input, period);
+		}
+
+		public RccDpoCycle RccDpoCycle(ISeries<double> input, int period)
+		{
+			if (cacheRccDpoCycle != null)
+				for (int idx = 0; idx < cacheRccDpoCycle.Length; idx++)
+					if (cacheRccDpoCycle[idx] != null && cacheRccDpoCycle[idx].Period == period && cacheRccDpoCycle[idx].EqualsInput(input))
+						return cacheRccDpoCycle[idx];
+			return CacheIndicator<RccDpoCycle>(new RccDpoCycle() { Period = period }, input, ref cacheRccDpoCycle);
+		}
+	}
+}
+#endregion

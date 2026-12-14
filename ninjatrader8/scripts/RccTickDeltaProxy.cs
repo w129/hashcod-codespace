@@ -1,0 +1,87 @@
+// RCC Delta Proxy por Barra para NinjaTrader 8.
+// Categoria: Volumen | Generado y validado con esquema tipado Serde (serde-rs/serde).
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\ y compila con F5.
+// Solo analisis y dibujo sobre el grafico. No envia ordenes.
+#region Using declarations
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Windows.Media;
+using System.Xml.Serialization;
+using NinjaTrader.Data;
+using NinjaTrader.Gui;
+using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
+#endregion
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public class RccTickDeltaProxy : Indicator
+	{
+		private Series<double> rawDelta;
+
+		protected override void OnStateChange()
+		{
+			if (State == State.SetDefaults)
+			{
+				Name = "RCC Delta Proxy por Barra";
+				Description = "Estima el delta comprador/vendedor por ubicación del cierre dentro del rango por volumen. No envia ordenes.";
+				Calculate = Calculate.OnBarClose;
+				IsOverlay = false;
+				DisplayInDataBox = true;
+				DrawOnPricePanel = true;
+				PaintPriceMarkers = false;
+				IsSuspendedWhileInactive = true;
+				Smooth = 3;
+				AddPlot(new Stroke(Brushes.ForestGreen, 2), PlotStyle.Bar, "DeltaProxy");
+				AddLine(Brushes.Gray, 0, "Cero");
+			}
+			else if (State == State.DataLoaded)
+			{
+				rawDelta = new Series<double>(this);
+			}
+		}
+
+		protected override void OnBarUpdate()
+		{
+			double rng = Math.Max(TickSize, High[0] - Low[0]);
+			double clv = ((Close[0] - Low[0]) - (High[0] - Close[0])) / rng;
+			rawDelta[0] = Volume[0] * clv;
+			double val = Smooth > 1 ? EMA(rawDelta, Smooth)[0] : rawDelta[0];
+			Values[0][0] = val;
+			PlotBrushes[0][0] = val >= 0 ? Brushes.ForestGreen : Brushes.Crimson;
+		}
+
+		[NinjaScriptProperty]
+		[Range(1, int.MaxValue)]
+		[Display(Name = "Suavizado", Order = 1, GroupName = "Parametros")]
+		public int Smooth { get; set; }
+	}
+}
+
+#region NinjaScript generated code. Neither change nor remove.
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
+	{
+		private RccTickDeltaProxy[] cacheRccTickDeltaProxy;
+		public RccTickDeltaProxy RccTickDeltaProxy(int smooth)
+		{
+			return RccTickDeltaProxy(Input, smooth);
+		}
+
+		public RccTickDeltaProxy RccTickDeltaProxy(ISeries<double> input, int smooth)
+		{
+			if (cacheRccTickDeltaProxy != null)
+				for (int idx = 0; idx < cacheRccTickDeltaProxy.Length; idx++)
+					if (cacheRccTickDeltaProxy[idx] != null && cacheRccTickDeltaProxy[idx].Smooth == smooth && cacheRccTickDeltaProxy[idx].EqualsInput(input))
+						return cacheRccTickDeltaProxy[idx];
+			return CacheIndicator<RccTickDeltaProxy>(new RccTickDeltaProxy() { Smooth = smooth }, input, ref cacheRccTickDeltaProxy);
+		}
+	}
+}
+#endregion

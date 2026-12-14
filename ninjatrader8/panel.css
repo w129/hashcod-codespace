@@ -516,6 +516,129 @@ summary:focus-visible {
   opacity: 0.72;
 }
 
+/* 204-script Catalog Controls, Category Strip & Pagination */
+.nt8-catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.nt8-catalog-search {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.nt8-catalog-search input {
+  width: 220px;
+  min-width: 0;
+}
+
+.nt8-search-clear {
+  border: 0;
+  background: transparent;
+  color: var(--nt8-subtle);
+  padding: 2px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.nt8-search-clear:hover {
+  color: var(--nt8-ink);
+  background: var(--nt8-surface-muted);
+}
+
+.nt8-category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.nt8-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--nt8-border-strong);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--nt8-muted);
+  font-family: var(--nt8-font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nt8-cat-pill:hover {
+  border-color: var(--nt8-ink);
+  color: var(--nt8-ink);
+}
+
+.nt8-cat-pill.is-active {
+  background: var(--nt8-ink);
+  border-color: var(--nt8-ink);
+  color: #ffffff;
+}
+
+.nt8-cat-pill:focus-visible {
+  outline: 2px solid var(--nt8-ring);
+  outline-offset: 2px;
+}
+
+.nt8-cat-count {
+  font-family: var(--nt8-font-mono);
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.nt8-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--nt8-radius-lg);
+  border: 1px solid var(--nt8-border);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--nt8-shadow-xs);
+}
+
+.nt8-page-info {
+  margin: 0;
+  font-size: 13px;
+  color: var(--nt8-muted);
+}
+
+.nt8-page-info strong {
+  color: var(--nt8-ink);
+  font-family: var(--nt8-font-mono);
+}
+
+.nt8-page-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nt8-page-num {
+  min-width: 62px;
+  text-align: center;
+  font-family: var(--nt8-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nt8-ink);
+}
+
 /* RepoCard Grid & Card Component */
 .nt8-repo-grid {
   display: grid;

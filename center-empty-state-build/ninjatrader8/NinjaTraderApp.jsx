@@ -2,7 +2,10 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { MotionConfig, motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
+  ArrowDownToLine,
   Calculator,
+  ChevronLeft,
+  ChevronRight,
   ChevronsDownUp,
   ChevronsUpDown,
   Code2,
@@ -12,6 +15,7 @@ import {
   ShieldAlert,
   Sparkles,
   Terminal,
+  X,
 } from 'lucide-react';
 import {
   AnimatedCodeAccordion,
@@ -20,6 +24,8 @@ import {
 } from './AnimateUi.jsx';
 import { PlatformLogos } from './PlatformLogos.jsx';
 import { RepoCard } from './RepoCard.jsx';
+
+const PAGE_SIZE = 12;
 
 const DEFAULT_FORM = {
   mode: 'risk',
@@ -51,10 +57,17 @@ function formatNumber(value) {
   return Number(value).toLocaleString('en-US', { maximumFractionDigits: 4 });
 }
 
-export function NinjaTraderApp({ initialScripts, initialBars, cspNonce = '' }) {
+export function NinjaTraderApp({
+  initialScripts,
+  initialCategories = [],
+  initialBars,
+  cspNonce = '',
+}) {
   const reduced = useReducedMotion();
   const [form, setForm] = useState(DEFAULT_FORM);
-  const [scriptFilter, setScriptFilter] = useState('all');
+  const [scriptCategory, setScriptCategory] = useState('all');
+  const [scriptQuery, setScriptQuery] = useState('');
+  const [scriptPage, setScriptPage] = useState(1);
   const [quoteLoading, setQuoteLoading] = useState(false);
   const [quoteStatus, setQuoteStatus] = useState(
     'ES=F usa Yahoo Finance. BTC/USDT usa el ticker público de Binance.'
@@ -63,6 +76,7 @@ export function NinjaTraderApp({ initialScripts, initialBars, cspNonce = '' }) {
   const [barQuery, setBarQuery] = useState('');
   const [openBars, setOpenBars] = useState([]);
   const barsSectionRef = useRef(null);
+  const scriptsSectionRef = useRef(null);
 
   const updateField = useCallback((name, value) => {
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -138,11 +152,57 @@ export function NinjaTraderApp({ initialScripts, initialBars, cspNonce = '' }) {
     [form.symbol, quoteLoading]
   );
 
+  const categoryList = useMemo(() => {
+    const base = [{ key: 'all', label: 'Todos', count: initialScripts.length }];
+    if (initialCategories.length > 0) {
+      return [...base, ...initialCategories];
+    }
+    return [
+      ...base,
+      { key: 'core', label: 'Panel principal', count: initialScripts.filter((s) => s.featured).length },
+      { key: 'base_rcc', label: 'Base RCC', count: initialScripts.filter((s) => !s.featured).length },
+    ];
+  }, [initialCategories, initialScripts]);
+
   const filteredScripts = useMemo(() => {
-    if (scriptFilter === 'main') return initialScripts.filter((s) => s.featured);
-    if (scriptFilter === 'chart') return initialScripts.filter((s) => !s.featured);
-    return initialScripts;
-  }, [initialScripts, scriptFilter]);
+    const q = scriptQuery.trim().toLowerCase();
+    return initialScripts.filter((s) => {
+      if (scriptCategory !== 'all' && s.category !== scriptCategory) return false;
+      if (!q) return true;
+      const haystack = `${s.name} ${s.file} ${s.about} ${s.categoryLabel || ''} ${(s.tags || []).join(' ')}`.toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [initialScripts, scriptCategory, scriptQuery]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredScripts.length / PAGE_SIZE));
+  const safePage = Math.min(scriptPage, totalPages);
+  const pageStart = (safePage - 1) * PAGE_SIZE;
+  const pagedScripts = useMemo(
+    () => filteredScripts.slice(pageStart, pageStart + PAGE_SIZE),
+    [filteredScripts, pageStart]
+  );
+
+  const selectCategory = useCallback((key) => {
+    setScriptCategory(key);
+    setScriptPage(1);
+  }, []);
+
+  const changeQuery = useCallback((value) => {
+    setScriptQuery(value);
+    setScriptPage(1);
+  }, []);
+
+  const goToPage = useCallback(
+    (next) => {
+      const target = Math.max(1, Math.min(totalPages, next));
+      setScriptPage(target);
+      scriptsSectionRef.current?.scrollIntoView({
+        behavior: reduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    },
+    [reduced, totalPages]
+  );
 
   const filteredBars = useMemo(() => {
     const q = barQuery.trim().toLowerCase();
@@ -191,6 +251,8 @@ export function NinjaTraderApp({ initialScripts, initialBars, cspNonce = '' }) {
         projection.notes.length ? '. ' + projection.notes.join(' ') : ''
       }`;
 
+  const extraCount = Math.max(0, initialScripts.length - 4);
+
   return (
     <MotionConfig reducedMotion="user" nonce={cspNonce || undefined}>
       <div className="nt8-shell">
@@ -204,7 +266,7 @@ export function NinjaTraderApp({ initialScripts, initialBars, cspNonce = '' }) {
           </div>
           <span className="nt8-status-pill">
             <Terminal size={12} strokeWidth={2} aria-hidden="true" />
-            NinjaScript C# · Solo lectura web
+            {initialScripts.length} scripts C# · Serde validated
           </span>
         </div>
 
@@ -228,7 +290,7 @@ export function NinjaTraderApp({ initialScripts, initialBars, cspNonce = '' }) {
                 </svg>
               </div>
               <div>
-                <p className="nt8-kicker">NinjaTrader 8 · Risk Management</p>
+                <p className="nt8-kicker">NinjaTrader 8 · {initialScripts.length} Scripts C#</p>
                 <h1 className="nt8-h1">Scriptscode&gt;</h1>
               </div>
             </div>
@@ -237,94 +299,200 @@ export function NinjaTraderApp({ initialScripts, initialBars, cspNonce = '' }) {
           </div>
 
           <p className="nt8-lead">
-            Entras tú. El indicador calcula los contratos, coloca el stop y el objetivo, y vigila el
-            límite del día. Cada archivo de abajo está listo para compilar dentro de NinjaTrader 8.
+            Entras tú. El panel principal calcula los contratos, coloca el stop y el objetivo, y
+            vigila el límite del día; además dispones de{' '}
+            <strong>{extraCount} indicadores profesionales</strong> adicionales organizados en 10
+            categorías de trading y validados con Serde.
           </p>
 
           <ol className="nt8-steps">
             <li className="nt8-step">
               <span className="nt8-step-num">01 · INSTALAR</span>
               <p>
-                Copia el archivo en{' '}
+                Copia cualquier archivo <code>.cs</code> en{' '}
                 <code>Documentos\NinjaTrader 8\bin\Custom\Indicators\</code>
               </p>
             </li>
             <li className="nt8-step">
               <span className="nt8-step-num">02 · COMPILAR</span>
               <p>
-                En el NinjaScript Editor pulsa <strong>Compile (F5)</strong> para generar el
-                indicador.
+                En el NinjaScript Editor pulsa <strong>Compile (F5)</strong> para compilar todos los
+                indicadores juntos.
               </p>
             </li>
             <li className="nt8-step">
               <span className="nt8-step-num">03 · SIMULACIÓN</span>
               <p>
-                En el gráfico abre <strong>Indicators → Risk Control Cash</strong> y valida primero
-                en cuenta simulada.
+                En el gráfico abre <strong>Indicators → Risk Control Cash</strong> o cualquier
+                indicador <strong>RCC</strong> en cuenta simulada.
               </p>
             </li>
           </ol>
         </header>
 
         {/* Scripts RepoCard Grid */}
-        <section className="nt8-section" aria-labelledby="nt8-scripts-heading">
+        <section
+          ref={scriptsSectionRef}
+          className="nt8-section"
+          aria-labelledby="nt8-scripts-heading"
+        >
           <div className="nt8-section-head">
             <div>
               <p className="nt8-eyebrow">
                 <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
-                Scripts NinjaScript · RepoCard
+                Catálogo NinjaScript · RepoCard · Serde
               </p>
               <h2 id="nt8-scripts-heading" className="nt8-h2">
-                Indicadores listos para el gráfico
+                Indicadores listos para el gráfico ({initialScripts.length})
               </h2>
               <p className="nt8-section-sub">
                 Se guardan en la misma carpeta <code>Indicators</code> y se compilan con el mismo
-                F5. Los indicadores auxiliares solo dibujan y no envían órdenes.
+                F5. Los indicadores auxiliares solo dibujan y analizan; no envían órdenes.
               </p>
             </div>
 
-            <AnimatedSegmentedControl
-              layoutId="nt8-script-filter"
-              ariaLabel="Filtrar scripts por tipo"
-              value={scriptFilter}
-              onChange={setScriptFilter}
-              options={[
-                { value: 'all', label: 'Todos', count: initialScripts.length },
-                {
-                  value: 'main',
-                  label: 'Principal',
-                  count: initialScripts.filter((s) => s.featured).length,
-                },
-                {
-                  value: 'chart',
-                  label: 'Gráfico',
-                  count: initialScripts.filter((s) => !s.featured).length,
-                },
-              ]}
-            />
+            <div className="nt8-catalog-actions">
+              <label className="nt8-search-box nt8-catalog-search">
+                <Search size={14} strokeWidth={1.9} aria-hidden="true" />
+                <input
+                  type="search"
+                  id="script-search"
+                  placeholder={`Buscar en ${initialScripts.length} scripts…`}
+                  aria-label="Buscar scripts de NinjaTrader 8"
+                  value={scriptQuery}
+                  onChange={(e) => changeQuery(e.target.value)}
+                />
+                {scriptQuery && (
+                  <button
+                    type="button"
+                    className="nt8-search-clear"
+                    onClick={() => changeQuery('')}
+                    aria-label="Limpiar búsqueda"
+                  >
+                    <X size={13} strokeWidth={2} />
+                  </button>
+                )}
+              </label>
+
+              <a
+                href="/ninjatrader8/scripts-catalog.json?download=1"
+                download="ninjatrader8-scripts-catalog.json"
+                className="nt8-btn nt8-btn--outline nt8-btn--sm"
+              >
+                <ArrowDownToLine size={14} strokeWidth={1.85} aria-hidden="true" />
+                <span>JSON (Serde)</span>
+              </a>
+            </div>
           </div>
 
-          <div className="nt8-repo-grid scripts">
-            {filteredScripts.map((script) => (
-              <RepoCard
-                key={script.file}
-                owner="ninjatrader8"
-                repo={script.file}
-                title={script.name}
-                description={script.about}
-                href={`/ninjatrader8/${encodeURIComponent(script.file)}`}
-                downloadName={script.file}
-                variant={script.featured ? 'default' : 'outline'}
-                badge={script.featured ? 'Panel principal' : 'Solo gráfico'}
-                lines={script.lines}
-                sizeLabel={script.sizeLabel}
-                metaTag={script.featured ? `${initialBars.length} barras` : 'Sin órdenes'}
-                featured={script.featured}
-                initialCode={script.code || ''}
-                onJumpToBars={script.featured ? jumpToBars : undefined}
-              />
-            ))}
+          <div
+            className="nt8-category-bar"
+            role="tablist"
+            aria-label="Categorías de scripts NinjaTrader 8"
+          >
+            {categoryList.map((cat) => {
+              const active = scriptCategory === cat.key;
+              return (
+                <button
+                  key={cat.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  data-category={cat.key}
+                  className={`nt8-cat-pill ${active ? 'is-active' : ''}`}
+                  onClick={() => selectCategory(cat.key)}
+                >
+                  <span>{cat.label}</span>
+                  <span className="nt8-cat-count">{cat.count}</span>
+                </button>
+              );
+            })}
           </div>
+
+          {pagedScripts.length === 0 ? (
+            <div className="nt8-empty nt8-card">
+              <p>No se encontraron scripts para “{scriptQuery}”.</p>
+              <button
+                type="button"
+                className="nt8-btn nt8-btn--outline nt8-btn--sm"
+                onClick={() => {
+                  setScriptCategory('all');
+                  setScriptQuery('');
+                  setScriptPage(1);
+                }}
+              >
+                Ver los {initialScripts.length} scripts
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="nt8-repo-grid scripts">
+                {pagedScripts.map((script) => (
+                  <RepoCard
+                    key={script.file}
+                    owner="ninjatrader8"
+                    repo={script.file}
+                    title={script.name}
+                    description={script.about}
+                    href={`/ninjatrader8/${encodeURIComponent(script.file)}`}
+                    downloadName={script.file}
+                    variant={script.featured ? 'default' : 'outline'}
+                    badge={
+                      script.featured
+                        ? 'Panel principal'
+                        : script.categoryLabel || 'Solo gráfico'
+                    }
+                    lines={script.lines}
+                    sizeLabel={script.sizeLabel}
+                    metaTag={
+                      script.featured
+                        ? `${initialBars.length} barras`
+                        : script.isOverlay === false
+                          ? 'Subpanel'
+                          : 'Overlay'
+                    }
+                    featured={script.featured}
+                    onJumpToBars={script.featured ? jumpToBars : undefined}
+                  />
+                ))}
+              </div>
+
+              {totalPages > 1 && (
+                <nav className="nt8-pagination" aria-label="Paginación del catálogo">
+                  <p className="nt8-page-info">
+                    Mostrando{' '}
+                    <strong>
+                      {pageStart + 1}–{Math.min(pageStart + PAGE_SIZE, filteredScripts.length)}
+                    </strong>{' '}
+                    de <strong>{filteredScripts.length}</strong> scripts
+                  </p>
+                  <div className="nt8-page-controls">
+                    <button
+                      type="button"
+                      className="nt8-btn nt8-btn--outline nt8-btn--sm"
+                      disabled={safePage <= 1}
+                      onClick={() => goToPage(safePage - 1)}
+                    >
+                      <ChevronLeft size={14} strokeWidth={2} aria-hidden="true" />
+                      <span>Anterior</span>
+                    </button>
+                    <span className="nt8-page-num" aria-live="polite">
+                      {safePage} / {totalPages}
+                    </span>
+                    <button
+                      type="button"
+                      className="nt8-btn nt8-btn--outline nt8-btn--sm"
+                      disabled={safePage >= totalPages}
+                      onClick={() => goToPage(safePage + 1)}
+                    >
+                      <span>Siguiente</span>
+                      <ChevronRight size={14} strokeWidth={2} aria-hidden="true" />
+                    </button>
+                  </div>
+                </nav>
+              )}
+            </>
+          )}
         </section>
 
         {/* Risk Calculator */}
@@ -673,8 +841,12 @@ export function NinjaTraderApp({ initialScripts, initialBars, cspNonce = '' }) {
             <a href="https://github.com/ccxt/ccxt" target="_blank" rel="noopener noreferrer">
               CCXT
             </a>{' '}
-            (MIT), solo lectura de tickers públicos. Componentes interactivos construidos con Radix
-            UI, Motion (Animate UI) y tarjetas estilo RepoCard.
+            (MIT), solo lectura de tickers públicos. Catálogo tipado con{' '}
+            <a href="https://github.com/serde-rs/serde" target="_blank" rel="noopener noreferrer">
+              Serde
+            </a>{' '}
+            (MIT/Apache-2.0) e interfaz construida con Radix UI, Motion (Animate UI) y tarjetas
+            estilo RepoCard.
           </p>
         </footer>
       </div>

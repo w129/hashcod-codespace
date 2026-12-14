@@ -1,0 +1,15 @@
+[package]
+name = "nt8-serde-catalog"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Typed Serde schema validator and NinjaTrader 8 C# indicator catalog generator for /ninjatrader8"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[patch.crates-io]
+serde = { git = "https://github.com/serde-rs/serde.git", rev = "0233d417233589e5429d6235cacdb93d738d543a" }
+serde_core = { git = "https://github.com/serde-rs/serde.git", rev = "0233d417233589e5429d6235cacdb93d738d543a" }
+serde_derive = { git = "https://github.com/serde-rs/serde.git", rev = "0233d417233589e5429d6235cacdb93d738d543a" }

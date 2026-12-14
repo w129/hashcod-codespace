@@ -1,0 +1,87 @@
+// RCC Expansión de Rango para NinjaTrader 8.
+// Categoria: Volatilidad | Generado y validado con esquema tipado Serde (serde-rs/serde).
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\ y compila con F5.
+// Solo analisis y dibujo sobre el grafico. No envia ordenes.
+#region Using declarations
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Windows.Media;
+using System.Xml.Serialization;
+using NinjaTrader.Data;
+using NinjaTrader.Gui;
+using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
+#endregion
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public class RccRangeExpansion : Indicator
+	{
+		protected override void OnStateChange()
+		{
+			if (State == State.SetDefaults)
+			{
+				Name = "RCC Expansión de Rango";
+				Description = "Ratio entre el rango de la barra actual y el rango medio de 20 barras. No envia ordenes.";
+				Calculate = Calculate.OnBarClose;
+				IsOverlay = false;
+				DisplayInDataBox = true;
+				DrawOnPricePanel = true;
+				PaintPriceMarkers = false;
+				IsSuspendedWhileInactive = true;
+				Period = 20;
+				Multiplier = 1.5;
+				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "RangeRatio");
+				AddLine(Brushes.DarkOrange, 1.5, "Expansion");
+			}
+		}
+
+		protected override void OnBarUpdate()
+		{
+			if (CurrentBar < Period) return;
+			double sum = 0.0;
+			for (int i = 1; i <= Period; i++) sum += (High[i] - Low[i]);
+			double avg = Math.Max(TickSize, sum / Period);
+			double ratio = (High[0] - Low[0]) / avg;
+			Values[0][0] = ratio;
+			PlotBrushes[0][0] = ratio >= Multiplier ? Brushes.DarkOrange : Brushes.SteelBlue;
+		}
+
+		[NinjaScriptProperty]
+		[Range(3, int.MaxValue)]
+		[Display(Name = "Media de rango", Order = 1, GroupName = "Parametros")]
+		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Range(1.0, double.MaxValue)]
+		[Display(Name = "Multiplicador", Order = 2, GroupName = "Parametros")]
+		public double Multiplier { get; set; }
+	}
+}
+
+#region NinjaScript generated code. Neither change nor remove.
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
+	{
+		private RccRangeExpansion[] cacheRccRangeExpansion;
+		public RccRangeExpansion RccRangeExpansion(int period, double multiplier)
+		{
+			return RccRangeExpansion(Input, period, multiplier);
+		}
+
+		public RccRangeExpansion RccRangeExpansion(ISeries<double> input, int period, double multiplier)
+		{
+			if (cacheRccRangeExpansion != null)
+				for (int idx = 0; idx < cacheRccRangeExpansion.Length; idx++)
+					if (cacheRccRangeExpansion[idx] != null && cacheRccRangeExpansion[idx].Period == period && Math.Abs(cacheRccRangeExpansion[idx].Multiplier - multiplier) < 1e-9 && cacheRccRangeExpansion[idx].EqualsInput(input))
+						return cacheRccRangeExpansion[idx];
+			return CacheIndicator<RccRangeExpansion>(new RccRangeExpansion() { Period = period, Multiplier = multiplier }, input, ref cacheRccRangeExpansion);
+		}
+	}
+}
+#endregion

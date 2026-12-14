@@ -20,14 +20,41 @@ function ninjatrader8ExtraScripts(): array
     ];
 }
 
+function ninjatrader8CatalogPath(): string
+{
+    return __DIR__ . '/ninjatrader8/scripts-catalog.json';
+}
+
+function ninjatrader8Manifest(): ?array
+{
+    static $cached = null;
+    if ($cached !== null) return $cached;
+    $path = ninjatrader8CatalogPath();
+    if (!is_file($path)) return null;
+    $decoded = json_decode((string)file_get_contents($path), true);
+    if (!is_array($decoded) || !isset($decoded['scripts']) || !is_array($decoded['scripts'])) return null;
+    $cached = $decoded;
+    return $cached;
+}
+
 function ninjatrader8AllowedSource(string $file): ?string
 {
     if (!preg_match('/^[A-Za-z0-9]+\.cs$/', $file)) return null;
     $allowed = ['RiskControlCash.cs' => true];
     foreach (ninjatrader8ExtraScripts() as $script) $allowed[$script['file']] = true;
+    $manifest = ninjatrader8Manifest();
+    if ($manifest !== null) {
+        foreach ($manifest['scripts'] as $entry) {
+            if (is_array($entry) && is_string($entry['file'] ?? null)) {
+                $allowed[$entry['file']] = true;
+            }
+        }
+    }
     if (!isset($allowed[$file])) return null;
-    $path = __DIR__ . '/ninjatrader8/' . $file;
-    return is_file($path) ? $path : null;
+    $rootPath = __DIR__ . '/ninjatrader8/' . $file;
+    if (is_file($rootPath)) return $rootPath;
+    $libPath = __DIR__ . '/ninjatrader8/scripts/' . $file;
+    return is_file($libPath) ? $libPath : null;
 }
 
 function ninjatrader8Bars(string $source): array
@@ -137,6 +164,27 @@ function ninjatrader8FormatSize(int $bytes): string
 
 function ninjatrader8ScriptCatalog(): array
 {
+    $manifest = ninjatrader8Manifest();
+    if ($manifest !== null && !empty($manifest['scripts'])) {
+        $items = [];
+        foreach ($manifest['scripts'] as $entry) {
+            if (!is_array($entry) || !is_string($entry['file'] ?? null)) continue;
+            $items[] = [
+                'file' => $entry['file'],
+                'name' => (string)($entry['name'] ?? $entry['file']),
+                'about' => (string)($entry['about'] ?? ''),
+                'category' => (string)($entry['category'] ?? 'base_rcc'),
+                'categoryLabel' => (string)($entry['category_label'] ?? 'Solo gráfico'),
+                'featured' => !empty($entry['featured']),
+                'isOverlay' => isset($entry['is_overlay']) ? (bool)$entry['is_overlay'] : true,
+                'tags' => is_array($entry['tags'] ?? null) ? array_values($entry['tags']) : [],
+                'lines' => (int)($entry['lines'] ?? 0),
+                'sizeLabel' => (string)($entry['size_label'] ?? ''),
+            ];
+        }
+        return $items;
+    }
+
     $entries = array_merge(
         [[
             'file' => 'RiskControlCash.cs',
@@ -156,20 +204,32 @@ function ninjatrader8ScriptCatalog(): array
         $raw = is_file($path) ? (string)file_get_contents($path) : '';
         $lines = $raw === '' ? 0 : (substr_count($raw, "\n") + (str_ends_with($raw, "\n") ? 0 : 1));
         $bytes = is_file($path) ? (int)filesize($path) : 0;
-        $item = [
+        $catalog[] = [
             'file' => $entry['file'],
             'name' => $entry['name'],
             'about' => $entry['about'],
+            'category' => $entry['featured'] ? 'core' : 'base_rcc',
+            'categoryLabel' => $entry['featured'] ? 'Panel principal' : 'Base RCC',
             'featured' => (bool)$entry['featured'],
+            'isOverlay' => true,
+            'tags' => [],
             'lines' => $lines,
             'sizeLabel' => ninjatrader8FormatSize($bytes),
         ];
-        if (!$entry['featured'] && $raw !== '') {
-            $item['code'] = $raw;
-        }
-        $catalog[] = $item;
     }
     return $catalog;
+}
+
+function ninjatrader8Categories(): array
+{
+    $manifest = ninjatrader8Manifest();
+    if ($manifest !== null && isset($manifest['categories']) && is_array($manifest['categories'])) {
+        return $manifest['categories'];
+    }
+    return [
+        ['key' => 'core', 'label' => 'Panel principal', 'count' => 1],
+        ['key' => 'base_rcc', 'label' => 'Base RCC', 'count' => 3],
+    ];
 }
 
 function ninjatrader8PageHtml(): string
@@ -177,8 +237,14 @@ function ninjatrader8PageHtml(): string
     $source = is_file(ninjatrader8SourcePath()) ? (string)file_get_contents(ninjatrader8SourcePath()) : '';
     $bars = ninjatrader8Bars($source);
     $scripts = ninjatrader8ScriptCatalog();
+    $categories = ninjatrader8Categories();
     $scriptsJson = htmlspecialchars(
         (string)json_encode($scripts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        ENT_QUOTES,
+        'UTF-8'
+    );
+    $categoriesJson = htmlspecialchars(
+        (string)json_encode($categories, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
         ENT_QUOTES,
         'UTF-8'
     );
@@ -197,8 +263,8 @@ function ninjatrader8PageHtml(): string
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=6">'
-        . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '"><div class="nt8-shell">';
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=7">'
+        . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '" data-nt8-categories="' . $categoriesJson . '"><div class="nt8-shell">';
     $platformStrip = '<div class="nt8-platform-strip" role="list" aria-label="Plataformas y mercados compatibles">'
         . '<span role="listitem" class="nt8-platform-pill" data-platform="ninjatrader8"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="nt8-plat-svg"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#FF5A1F"/><path d="M7 17.2V6.8h2.6l5.2 6.8V6.8H17v10.4h-2.5l-5.2-6.8v6.8H7Z" fill="#FFFFFF"/></svg><span class="nt8-platform-name">NinjaTrader 8</span></span>'
         . '<span class="nt8-platform-plus" aria-hidden="true">+</span>'
@@ -209,25 +275,25 @@ function ninjatrader8PageHtml(): string
         . '<span role="listitem" class="nt8-platform-pill" data-platform="forex"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="nt8-plat-svg"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#059669"/><path d="M6.2 15.8V8.2h5.1v1.7H8.1v1.4h2.7v1.6H8.1v2.9H6.2Zm6.3 0 2.3-3.9-2.2-3.7h2.1l1.2 2.3 1.2-2.3h2.1l-2.2 3.7 2.3 3.9h-2.2l-1.2-2.4-1.3 2.4h-2.1Z" fill="#FFFFFF"/></svg><span class="nt8-platform-name">Forex</span></span>'
         . '</div>';
     $html .= '<header class="nt8-card nt8-hero"><div class="nt8-hero-top"><div class="nt8-hero-brand"><div class="nt8-mark">' . $mark . '</div><div>'
-        . '<p class="nt8-kicker">NinjaTrader 8 · Risk Management</p><h1 class="nt8-h1">Scriptscode&gt;</h1></div></div>'
+        . '<p class="nt8-kicker">NinjaTrader 8 · ' . count($scripts) . ' Scripts C#</p><h1 class="nt8-h1">Scriptscode&gt;</h1></div></div>'
         . $platformStrip . '</div>'
-        . '<p class="nt8-lead">Entras tú. El indicador calcula los contratos, coloca el stop y el objetivo, y vigila el límite del día. Cada archivo de abajo está listo para compilar dentro de NinjaTrader 8.</p>'
+        . '<p class="nt8-lead">Entras tú. El panel principal calcula los contratos, coloca el stop y el objetivo, y vigila el límite del día; además dispones de ' . max(0, count($scripts) - 4) . ' indicadores profesionales adicionales organizados en 10 categorías y validados con Serde.</p>'
         . '<ol class="nt8-steps"><li class="nt8-step"><span class="nt8-step-num">01 · INSTALAR</span><p>Copia el archivo en <code>Documentos\NinjaTrader 8\bin\Custom\Indicators\</code></p></li>'
         . '<li class="nt8-step"><span class="nt8-step-num">02 · COMPILAR</span><p>En el NinjaScript Editor pulsa <strong>Compile (F5)</strong>.</p></li>'
-        . '<li class="nt8-step"><span class="nt8-step-num">03 · SIMULACIÓN</span><p>En el gráfico: <strong>Indicators → Risk Control Cash</strong>. Empieza en simulación.</p></li></ol></header>';
-    $html .= '<section class="nt8-section" aria-label="Scripts para el gráfico"><div class="nt8-section-head"><div><p class="nt8-eyebrow">Scripts NinjaScript · RepoCard</p><h2 class="nt8-h2">Indicadores listos para el gráfico</h2>'
+        . '<li class="nt8-step"><span class="nt8-step-num">03 · SIMULACIÓN</span><p>En el gráfico: <strong>Indicators → Risk Control Cash</strong> o cualquiera de los indicadores RCC. Empieza en simulación.</p></li></ol></header>';
+    $html .= '<section class="nt8-section" aria-label="Scripts para el gráfico"><div class="nt8-section-head"><div><p class="nt8-eyebrow">Scripts NinjaScript · RepoCard</p><h2 class="nt8-h2">Indicadores listos para el gráfico (' . count($scripts) . ')</h2>'
         . '<p class="nt8-section-sub">Se guardan en la misma carpeta Indicators y se compilan con el mismo F5. Los indicadores auxiliares solo dibujan y no envían órdenes.</p></div></div><div class="nt8-repo-grid scripts">';
-    foreach ($scripts as $script) {
+    foreach (array_slice($scripts, 0, 12) as $script) {
         $href = '/ninjatrader8/' . rawurlencode($script['file']);
         $variant = $script['featured'] ? 'default' : 'outline';
-        $badge = $script['featured'] ? 'Panel principal' : 'Solo gráfico';
+        $badge = $script['featured'] ? 'Panel principal' : ($script['categoryLabel'] ?? 'Solo gráfico');
         $badgeClass = $script['featured'] ? 'nt8-repo-badge nt8-repo-badge--solid' : 'nt8-repo-badge';
         $copyAttrs = $script['featured']
             ? ' id="copy-file" aria-label="Copiar para NinjaTrader" class="nt8-btn nt8-btn--primary nt8-btn--sm"'
             : ' class="nt8-btn nt8-btn--outline nt8-btn--sm"';
         $html .= '<article class="nt8-repo-card nt8-repo-card--' . $variant . '">'
             . '<div class="nt8-repo-top"><div class="nt8-repo-path"><span class="nt8-repo-owner">ninjatrader8</span><span class="nt8-repo-slash">/</span><span class="nt8-repo-name">'
-            . htmlspecialchars($script['file'], ENT_QUOTES, 'UTF-8') . '</span></div><span class="' . $badgeClass . '">' . $badge . '</span></div>'
+            . htmlspecialchars($script['file'], ENT_QUOTES, 'UTF-8') . '</span></div><span class="' . $badgeClass . '">' . htmlspecialchars($badge, ENT_QUOTES, 'UTF-8') . '</span></div>'
             . '<div class="nt8-repo-body"><h3 class="nt8-repo-title">' . htmlspecialchars($script['name'], ENT_QUOTES, 'UTF-8') . '</h3><p class="nt8-repo-desc">'
             . htmlspecialchars($script['about'], ENT_QUOTES, 'UTF-8') . '</p></div>'
             . '<div class="nt8-repo-footer"><div class="nt8-repo-stats"><span class="nt8-repo-stat"><span class="nt8-lang-dot"></span>C#</span><span class="nt8-repo-stat">'
@@ -266,8 +332,8 @@ function ninjatrader8PageHtml(): string
     }
     $html .= '</div></section>';
     $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. Risk Control Cash no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
-    $html .= '<footer class="nt8-footer"><p>Precio de referencia: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt">CCXT</a> (MIT), solo lectura de tickers públicos. Componentes interactivos construidos con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
-        . '</div></main><script src="/ninjatrader8/size.js?v=6"></script><script src="/ninjatrader8/panel.bundle.js?v=6"></script></body></html>';
+    $html .= '<footer class="nt8-footer"><p>Precio de referencia: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt">CCXT</a> (MIT), solo lectura de tickers públicos. Catálogo tipado con <a href="https://github.com/serde-rs/serde">Serde</a> (MIT/Apache-2.0) e interfaz construida con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
+        . '</div></main><script src="/ninjatrader8/size.js?v=7"></script><script src="/ninjatrader8/panel.bundle.js?v=7"></script></body></html>';
     return $html;
 }
 
@@ -314,6 +380,45 @@ function ninjatrader8ServeQuote(): void
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }
 
+function ninjatrader8ServeScriptJson(string $method): void
+{
+    header('Content-Type: application/json; charset=utf-8');
+    $file = (string)($_GET['file'] ?? '');
+    $path = ninjatrader8AllowedSource($file);
+    if ($path === null) {
+        http_response_code(404);
+        if ($method !== 'HEAD') {
+            echo json_encode(['ok' => false, 'error' => 'Script no encontrado.'], JSON_UNESCAPED_UNICODE);
+        }
+        return;
+    }
+    http_response_code(200);
+    if ($method !== 'HEAD') {
+        echo json_encode([
+            'ok' => true,
+            'file' => $file,
+            'code' => (string)file_get_contents($path),
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+}
+
+function ninjatrader8ServeCatalogJson(string $method): void
+{
+    $path = ninjatrader8CatalogPath();
+    if (!is_file($path)) {
+        http_response_code(404);
+        header('Content-Type: application/json; charset=utf-8');
+        if ($method !== 'HEAD') echo '{"ok":false,"error":"Catálogo no disponible."}';
+        return;
+    }
+    http_response_code(200);
+    header('Content-Type: application/json; charset=utf-8');
+    if (($_GET['download'] ?? '') === '1') {
+        header('Content-Disposition: attachment; filename="ninjatrader8-scripts-catalog.json"');
+    }
+    if ($method !== 'HEAD') readfile($path);
+}
+
 function ninjatrader8ServeSource(string $method, string $path, string $file): void
 {
     header('Content-Type: text/plain; charset=utf-8');
@@ -338,6 +443,14 @@ function ninjatrader8Serve(): void
     }
     if ($path === '/ninjatrader8/quote') {
         ninjatrader8ServeQuote();
+        return;
+    }
+    if ($path === '/ninjatrader8/script') {
+        ninjatrader8ServeScriptJson($method);
+        return;
+    }
+    if ($path === '/ninjatrader8/scripts-catalog.json') {
+        ninjatrader8ServeCatalogJson($method);
         return;
     }
     if (preg_match('#^/ninjatrader8/([A-Za-z0-9]+\.cs)$#', $path, $match) === 1) {

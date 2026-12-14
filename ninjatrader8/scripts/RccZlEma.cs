@@ -1,0 +1,84 @@
+// RCC Zero-Lag EMA para NinjaTrader 8.
+// Categoria: Tendencia | Generado y validado con esquema tipado Serde (serde-rs/serde).
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\ y compila con F5.
+// Solo analisis y dibujo sobre el grafico. No envia ordenes.
+#region Using declarations
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Windows.Media;
+using System.Xml.Serialization;
+using NinjaTrader.Data;
+using NinjaTrader.Gui;
+using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
+#endregion
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public class RccZlEma : Indicator
+	{
+		private Series<double> zlemaSrc;
+
+		protected override void OnStateChange()
+		{
+			if (State == State.SetDefaults)
+			{
+				Name = "RCC Zero-Lag EMA";
+				Description = "Media exponencial con compensación de retardo mediante proyección de momentum. No envia ordenes.";
+				Calculate = Calculate.OnBarClose;
+				IsOverlay = true;
+				DisplayInDataBox = true;
+				DrawOnPricePanel = true;
+				PaintPriceMarkers = false;
+				IsSuspendedWhileInactive = true;
+				Period = 20;
+				AddPlot(new Stroke(Brushes.DarkCyan, 2), PlotStyle.Line, "ZLEMA");
+			}
+			else if (State == State.DataLoaded)
+			{
+				zlemaSrc = new Series<double>(this);
+			}
+		}
+
+		protected override void OnBarUpdate()
+		{
+			int lag = Math.Max(1, (Period - 1) / 2);
+			if (CurrentBar < lag) { zlemaSrc[0] = Close[0]; return; }
+			zlemaSrc[0] = Close[0] + (Close[0] - Close[lag]);
+			Values[0][0] = EMA(zlemaSrc, Period)[0];
+		}
+
+		[NinjaScriptProperty]
+		[Range(3, int.MaxValue)]
+		[Display(Name = "Periodo ZLEMA", Order = 1, GroupName = "Parametros")]
+		public int Period { get; set; }
+	}
+}
+
+#region NinjaScript generated code. Neither change nor remove.
+namespace NinjaTrader.NinjaScript.Indicators
+{
+	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
+	{
+		private RccZlEma[] cacheRccZlEma;
+		public RccZlEma RccZlEma(int period)
+		{
+			return RccZlEma(Input, period);
+		}
+
+		public RccZlEma RccZlEma(ISeries<double> input, int period)
+		{
+			if (cacheRccZlEma != null)
+				for (int idx = 0; idx < cacheRccZlEma.Length; idx++)
+					if (cacheRccZlEma[idx] != null && cacheRccZlEma[idx].Period == period && cacheRccZlEma[idx].EqualsInput(input))
+						return cacheRccZlEma[idx];
+			return CacheIndicator<RccZlEma>(new RccZlEma() { Period = period }, input, ref cacheRccZlEma);
+		}
+	}
+}
+#endregion

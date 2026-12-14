@@ -69,6 +69,15 @@ check($jsStatus === 200, 'el cálculo se sirve');
 [$srcStatus, $srcHeaders, $srcBody] = $get('/ninjatrader8/RiskControlCash.cs');
 check($srcStatus === 200 && str_contains($srcBody, 'class RiskControlCash'), 'el .cs se descarga');
 check(stripos($srcHeaders, 'text/plain') !== false, 'el .cs no es HTML');
+foreach (ninjatrader8ExtraScripts() as $script) {
+    [$extraStatus, $extraHeaders, $extraBody] = $get('/ninjatrader8/' . $script['file']);
+    check($extraStatus === 200 && stripos($extraHeaders, 'text/plain') !== false, $script['file'] . ' se descarga');
+    check(str_contains($extraBody, 'class ' . pathinfo($script['file'], PATHINFO_FILENAME) . ' : Indicator'), $script['file'] . ' es un indicador');
+    check(str_contains($extraBody, 'OnBarUpdate') && str_contains($extraBody, 'NinjaScript generated code') && !str_contains($extraBody, 'CreateOrder'), $script['file'] . ' dibuja y no envía órdenes');
+    check(str_contains($html, $script['name']) && str_contains($html, 'data-copy-file="/ninjatrader8/' . $script['file'] . '"'), $script['name'] . ' se puede copiar');
+}
+[$missingStatus] = $get('/ninjatrader8/Nope.cs');
+check($missingStatus === 404, 'un .cs ajeno no se sirve');
 [$badStatus] = $get('/ninjatrader8/quote?symbol=https://evil');
 check($badStatus === 400, 'un símbolo inválido no sale a la red');
 [$postStatus, $postHeaders] = $get('/ninjatrader8', 'POST');

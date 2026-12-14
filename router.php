@@ -1572,7 +1572,7 @@ function l8_serve_static_asset(string $filePath, string $uri): void {
 }
 
 // Risk Control Cash (docs/NINJATRADER8.md). Before the Hatch share catch-all.
-if ($uri === '/ninjatrader8' || $uri === '/ninjatrader8/' || $uri === '/ninjatrader8/quote' || $uri === '/ninjatrader8/RiskControlCash.cs') {
+if ($uri === '/ninjatrader8' || $uri === '/ninjatrader8/' || $uri === '/ninjatrader8/quote' || preg_match('#^/ninjatrader8/[A-Za-z0-9]+\.cs$#', $uri) === 1) {
     require_once __DIR__ . '/ninjatrader8-page.php';
     ninjatrader8Serve();
     exit;

@@ -93,18 +93,19 @@
     window.setTimeout(() => { button.textContent = previous; }, 1400);
   }
 
-  document.querySelector('#copy-file').addEventListener('click', async (event) => {
-    const button = event.currentTarget;
-    button.disabled = true;
-    try {
-      const response = await fetch('/ninjatrader8/RiskControlCash.cs');
-      if (!response.ok) throw new Error('status');
-      await copyText(await response.text(), button);
-    } catch (error) {
-      button.textContent = 'No se pudo copiar';
-    } finally {
-      button.disabled = false;
-    }
+  document.querySelectorAll('[data-copy-file]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        const response = await fetch(button.getAttribute('data-copy-file'));
+        if (!response.ok) throw new Error('status');
+        await copyText(await response.text(), button);
+      } catch (error) {
+        button.textContent = 'No se pudo copiar';
+      } finally {
+        button.disabled = false;
+      }
+    });
   });
 
   document.querySelectorAll('[data-copy-block]').forEach((button) => {

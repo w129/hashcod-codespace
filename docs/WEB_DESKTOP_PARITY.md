@@ -2,7 +2,7 @@
 
 ### Parity note: NinjaTrader 8 / Risk Control Cash
 
-- `/ninjatrader8` serves the Risk Control Cash page and `RiskControlCash.cs` from `router.php`, `ninjatrader8-page.php` and `ninjatrader8/`. The hosted site and the local loopback runtime use that same source. There is no copy under `local-app/desktop`. See `docs/NINJATRADER8.md`.
+- `/ninjatrader8` serves the Risk Control Cash page, `RiskControlCash.cs` and the chart indicators `RccPriorDay.cs`, `RccApertura.cs` and `RccContratos.cs` from `router.php`, `ninjatrader8-page.php` and `ninjatrader8/`. The hosted site and the local loopback runtime use that same source. There is no copy under `local-app/desktop`. See `docs/NINJATRADER8.md`.
 
 ### Native Markdown editing tools
 

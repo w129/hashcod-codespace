@@ -8,6 +8,10 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Xml.Serialization;
 using NinjaTrader.Data;
@@ -22,6 +26,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 {
 	public class RccBreakevenLine : Indicator
 	{
+		private Border guideCard;
+		private TextBlock hudValue;
+		private string lastHudText = "";
+
 		protected override void OnStateChange()
 		{
 			if (State == State.SetDefaults)
@@ -39,17 +47,160 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ParamC = 0;
 				MostrarGuia = true;
 			}
+			else if (State == State.Historical)
+			{
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(MountGuideCard));
+			}
+			else if (State == State.Transition)
+			{
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(SyncHudText));
+			}
+			else if (State == State.Terminated)
+			{
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(UnmountGuideCard));
+			}
+		}
+
+		private static SolidColorBrush FrozenBrush(byte r, byte g, byte b)
+		{
+			SolidColorBrush brush = new SolidColorBrush(Color.FromRgb(r, g, b));
+			brush.Freeze();
+			return brush;
+		}
+
+		private void UpdateHud(string text)
+		{
+			lastHudText = text ?? "";
+			if (ChartControl == null) return;
+			if (State != State.Realtime && CurrentBar < Count - 2) return;
+			ChartControl.Dispatcher.InvokeAsync(new Action(SyncHudText));
+		}
+
+		private void SyncHudText()
+		{
+			if (hudValue != null && !string.IsNullOrEmpty(lastHudText))
+				hudValue.Text = lastHudText;
+		}
+
+		private void MountGuideCard()
+		{
+			if (ChartControl == null || guideCard != null) return;
+			FontFamily font = new FontFamily("Segoe UI");
+			Border card = new Border
+			{
+				Background = Brushes.White,
+				BorderBrush = FrozenBrush(212, 212, 216),
+				BorderThickness = new Thickness(1.5),
+				CornerRadius = new CornerRadius(10),
+				Padding = new Thickness(10, 8, 10, 8),
+				Margin = new Thickness(12),
+				MaxWidth = 360,
+				HorizontalAlignment = HorizontalAlignment.Right,
+				VerticalAlignment = VerticalAlignment.Top
+			};
+			TextElement.SetForeground(card, Brushes.Black);
+			TextElement.SetFontFamily(card, font);
+			Style textStyle = new Style(typeof(TextBlock));
+			textStyle.Setters.Add(new Setter(TextBlock.ForegroundProperty, Brushes.Black));
+			textStyle.Setters.Add(new Setter(TextBlock.FontFamilyProperty, font));
+			card.Resources[typeof(TextBlock)] = textStyle;
+
+			bool open = MostrarGuia;
+			TextBlock arrow = new TextBlock { Text = open ? "▾" : "▸", Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.Bold, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+			Border badge = new Border
+			{
+				Background = FrozenBrush(244, 244, 245),
+				BorderBrush = FrozenBrush(212, 212, 216),
+				BorderThickness = new Thickness(1),
+				CornerRadius = new CornerRadius(5),
+				Padding = new Thickness(6, 1, 6, 1),
+				Margin = new Thickness(8, 0, 0, 0),
+				VerticalAlignment = VerticalAlignment.Center,
+				Child = new TextBlock { Text = "Riesgo", Foreground = Brushes.Black, FontSize = 10, FontWeight = FontWeights.SemiBold }
+			};
+			Grid headerGrid = new Grid();
+			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+			TextBlock title = new TextBlock { Text = "RCC Nivel Break Even + Fee", Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center };
+			Grid.SetColumn(title, 0);
+			Grid.SetColumn(badge, 1);
+			Grid.SetColumn(arrow, 2);
+			headerGrid.Children.Add(title);
+			headerGrid.Children.Add(badge);
+			headerGrid.Children.Add(arrow);
+
+			Border headerBar = new Border { Background = Brushes.White, Cursor = Cursors.Hand, Child = headerGrid };
+			hudValue = new TextBlock
+			{
+				Text = string.IsNullOrEmpty(lastHudText) ? "Calculando..." : lastHudText,
+				Foreground = Brushes.Black,
+				FontSize = 12.5,
+				FontWeight = FontWeights.Bold,
+				TextWrapping = TextWrapping.Wrap
+			};
+			Border hudBox = new Border
+			{
+				Background = FrozenBrush(244, 244, 245),
+				BorderBrush = FrozenBrush(212, 212, 216),
+				BorderThickness = new Thickness(1),
+				CornerRadius = new CornerRadius(7),
+				Padding = new Thickness(8, 6, 8, 6),
+				Margin = new Thickness(0, 6, 0, 0),
+				Child = hudValue
+			};
+			StackPanel body = new StackPanel();
+			body.Children.Add(new TextBlock { Text = "Que poner en cada campo (Ctrl+I):", Foreground = Brushes.Black, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 2) });
+			body.Children.Add(new TextBlock { Text = "Parametro principal=4.5 | Parametro secundario=1 | Parametro auxiliar=0", Foreground = Brushes.Black, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 5) });
+			body.Children.Add(new TextBlock { Text = "Que esperar al ejecutar:", Foreground = Brushes.Black, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 2) });
+			body.Children.Add(new TextBlock { Text = "Calcula los ticks necesarios para cubrir comisiones ida y vuelta al mover a break even.", Foreground = Brushes.Black, FontSize = 11, TextWrapping = TextWrapping.Wrap });
+
+			Border bodyBox = new Border
+			{
+				BorderBrush = FrozenBrush(228, 228, 231),
+				BorderThickness = new Thickness(0, 1, 0, 0),
+				Margin = new Thickness(0, 6, 0, 0),
+				Padding = new Thickness(0, 6, 0, 0),
+				Visibility = open ? Visibility.Visible : Visibility.Collapsed,
+				Child = body
+			};
+			headerBar.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
+			{
+				open = !open;
+				arrow.Text = open ? "▾" : "▸";
+				bodyBox.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+				e.Handled = true;
+			};
+
+			StackPanel root = new StackPanel();
+			root.Children.Add(headerBar);
+			root.Children.Add(hudBox);
+			root.Children.Add(bodyBox);
+			card.Child = root;
+			guideCard = card;
+			UserControlCollection.Add(guideCard);
+		}
+
+		private void UnmountGuideCard()
+		{
+			if (guideCard != null)
+			{
+				UserControlCollection.Remove(guideCard);
+				guideCard = null;
+				hudValue = null;
+			}
 		}
 
 		protected override void OnBarUpdate()
 		{
-			if (MostrarGuia)
-				Draw.TextFixed(this, "RccBreakevenLineGuia", "RCC Nivel Break Even + Fee\nCampos: Parametro principal=4.5 | Parametro secundario=1 | Parametro auxiliar=0\nEsperado: Calcula los ticks necesarios para cubrir comisiones ida y vuelta al mover a break even.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double tv = Math.Max(1e-9, TickSize * Instrument.MasterInstrument.PointValue);
 			double totalFee = ParamA * Math.Max(1.0, ParamB);
 			int ticks = (int)Math.Ceiling(totalFee / (tv * Math.Max(1.0, ParamB)));
 			string txt = string.Format(CultureInfo.InvariantCulture, "Comision ${0:0.00} | Break Even: +{1} ticks sobre entrada", totalFee, ticks);
-			Draw.TextFixed(this, "RccBreakevenLine", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
+			UpdateHud(txt);
 		}
 
 		[NinjaScriptProperty]

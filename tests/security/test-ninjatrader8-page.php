@@ -18,7 +18,7 @@ $enumSizePos = strpos($source, 'public enum RccCopySize');
 $enumStopPos = strpos($source, 'public enum RccCopyStop');
 check($nsPos !== false && $enumUnitPos !== false && $enumSizePos !== false && $enumStopPos !== false && $enumUnitPos < $nsPos && $enumSizePos < $nsPos && $enumStopPos < $nsPos, 'enums de NinjaScriptProperty fuera de Indicators para evitar CS0246 al compilar F5');
 check(str_contains($source, 'internal class RccFill') && !str_contains($source, 'internal struct RccFill'), 'RccFill es class y no struct para evitar CS1654 en foreach');
-check(str_contains($source, 'TextElement.SetForeground(card, Brushes.Black)') && str_contains($source, 'Foreground = Brushes.Black') && str_contains($source, 'BuildFieldGuide()') && str_contains($source, 'Guia: que poner y que esperar') && str_contains($source, 'box.TextInput +=') && str_contains($source, 'Keyboard.Focus(tb)'), 'panel ShadowRiskControl usa texto negro puro, guia integrada y bloquea rebote de teclas');
+check(str_contains($source, 'ApplyLightTheme(card)') && str_contains($source, 'BuildButtonTemplate()') && str_contains($source, 'BuildTextBoxTemplate()') && str_contains($source, 'PART_ContentHost') && str_contains($source, 'BuildCheckBoxTemplate()') && !str_contains($source, 'new Expander') && str_contains($source, 'Foreground = Brushes.Black') && str_contains($source, 'BuildFieldGuide()') && str_contains($source, 'Guia: que poner y que esperar') && str_contains($source, 'box.TextInput +=') && str_contains($source, 'Keyboard.Focus(tb)'), 'panel ShadowRiskControl anula el skin oscuro con ControlTemplates propios, sin Expander, texto negro puro y guia integrada');
 check(str_contains($source, 'BoxLine("qty"') && str_contains($source, 'pendingByPrice='), 'los números del panel se guardan por instrumento');
 check(substr_count($source, '#region Barra') === 9, 'nueve barras de código');
 $bars = ninjatrader8Bars($source);
@@ -110,6 +110,7 @@ foreach ($manifest['scripts'] as $entry) {
     if (empty($entry['featured'])) {
         check(str_contains($raw, 'class ' . $entry['class_name'] . ' : Indicator'), $entry['file'] . ' declara Indicator');
         check(str_contains($raw, 'OnBarUpdate') && str_contains($raw, 'NinjaScript generated code') && str_contains($raw, 'namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns') && str_contains($raw, 'namespace NinjaTrader.NinjaScript.Strategies') && !str_contains($raw, 'CreateOrder'), $entry['file'] . ' es seguro, tiene regiones NT8 completas y sin CreateOrder');
+        check(str_contains($raw, 'card.Resources[typeof(TextBlock)] = textStyle;') && str_contains($raw, 'UserControlCollection.Add(guideCard);') && str_contains($raw, 'UserControlCollection.Remove(guideCard);') && !str_contains($raw, 'Draw.TextFixed('), $entry['file'] . ' usa tarjeta WPF redondeada blanca/negra inmune al skin oscuro');
         $onBarPos = strpos($raw, 'OnBarUpdate()');
         $genPos = strpos($raw, '#region NinjaScript generated code');
         $onBarSlice = ($onBarPos !== false && $genPos !== false && $genPos > $onBarPos) ? substr($raw, $onBarPos, $genPos - $onBarPos) : '';

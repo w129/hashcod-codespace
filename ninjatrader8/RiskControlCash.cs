@@ -246,10 +246,11 @@ namespace NinjaTrader.NinjaScript.Indicators
 				CornerRadius = new CornerRadius(12),
 				Padding = new Thickness(14)
 			};
-			TextElement.SetForeground(card, Brushes.Black);
-			StackPanel stack = new StackPanel();
+			ApplyLightTheme(card);
+			StackPanel stack = new StackPanel { Background = Brushes.White };
 			Border header = new Border
 			{
+				Background = Brushes.White,
 				BorderBrush = new SolidColorBrush(Color.FromRgb(228, 228, 231)),
 				BorderThickness = new Thickness(0, 0, 0, 1),
 				Padding = new Thickness(0, 0, 0, 8),
@@ -281,7 +282,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			toEntry.Click += delegate { MoveStopsToEntry(); };
 			cancelWait.Click += delegate { CancelPending(); };
 			stack.Children.Add(Row(flat, toEntry, cancelWait));
-			sizeModeButton = ToggleButton("Cantidad fija");
+			sizeModeButton = ToggleButton("Modo: Cantidad fija");
 			sizeModeButton.Click += delegate { sizeByRisk = !sizeByRisk; sizeModeButton.Content = sizeByRisk ? "Modo: Riesgo por porcentaje" : "Modo: Cantidad fija"; SaveSettings(); RefreshProjection(); };
 			stack.Children.Add(sizeModeButton);
 			qtyBox = NumBox("1");
@@ -339,7 +340,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			statusLine = new TextBlock { Foreground = Brushes.Black, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 8), FontSize = 11.5 };
 			stack.Children.Add(statusLine);
 			stack.Children.Add(Section("Guia: que poner y que esperar", BuildFieldGuide(), true));
-			card.Child = new ScrollViewer { Content = stack, MaxHeight = 740, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+			card.Child = new ScrollViewer { Content = stack, Background = Brushes.White, BorderThickness = new Thickness(0), MaxHeight = 740, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
 			panel.Children.Add(card);
 			UserControlCollection.Add(panel);
 			ChartControl.PreviewKeyDown += OnChartKey;
@@ -1010,7 +1011,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 			accountList.Children.Clear();
 			foreach (Account account in Account.All)
 			{
-				CheckBox box = new CheckBox { Content = account.Name, Foreground = Brushes.Black, FontWeight = FontWeights.SemiBold, FontSize = 12, IsChecked = accountList.Children.Count == 0, Margin = new Thickness(0, 3, 0, 3) };
+				CheckBox box = new CheckBox
+				{
+					Content = account.Name,
+					Foreground = Brushes.Black,
+					Background = Brushes.White,
+					FontWeight = FontWeights.SemiBold,
+					FontSize = 12,
+					Cursor = Cursors.Hand,
+					Template = BuildCheckBoxTemplate(),
+					IsChecked = accountList.Children.Count == 0,
+					Margin = new Thickness(0, 4, 0, 4)
+				};
 				box.Checked += delegate { SaveSettings(); };
 				box.Unchecked += delegate { SaveSettings(); };
 				accountList.Children.Add(box);
@@ -1161,7 +1173,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			ApplyText(trailStartBox, "trailStart");
 			ApplyText(trailDistBox, "trailDist");
 			ApplyText(trailStepBox, "trailStep");
-			if (sizeModeButton != null) sizeModeButton.Content = sizeByRisk ? "Riesgo por porcentaje" : "Cantidad fija";
+			if (sizeModeButton != null) sizeModeButton.Content = sizeByRisk ? "Modo: Riesgo por porcentaje" : "Modo: Cantidad fija";
 			if (targetButton != null) targetButton.Content = targetOn ? "Objetivo activo" : "Sin objetivo";
 			if (beButton != null) beButton.Content = beOn ? "Break even automatico" : "Break even apagado";
 			if (trailButton != null) trailButton.Content = trailOn ? "Trailing automatico" : "Trailing apagado";
@@ -1299,6 +1311,149 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return (value ?? "").Replace(",", " ");
 		}
 
+		private static void ApplyLightTheme(FrameworkElement root)
+		{
+			FontFamily font = new FontFamily("Segoe UI");
+			TextElement.SetForeground(root, Brushes.Black);
+			TextElement.SetFontFamily(root, font);
+
+			Style textStyle = new Style(typeof(TextBlock));
+			textStyle.Setters.Add(new Setter(TextBlock.ForegroundProperty, Brushes.Black));
+			textStyle.Setters.Add(new Setter(TextBlock.FontFamilyProperty, font));
+			root.Resources[typeof(TextBlock)] = textStyle;
+
+			Style buttonStyle = new Style(typeof(Button));
+			buttonStyle.Setters.Add(new Setter(Control.FontFamilyProperty, font));
+			buttonStyle.Setters.Add(new Setter(Control.TemplateProperty, BuildButtonTemplate()));
+			root.Resources[typeof(Button)] = buttonStyle;
+
+			Style textBoxStyle = new Style(typeof(TextBox));
+			textBoxStyle.Setters.Add(new Setter(Control.BackgroundProperty, Brushes.White));
+			textBoxStyle.Setters.Add(new Setter(Control.ForegroundProperty, Brushes.Black));
+			textBoxStyle.Setters.Add(new Setter(Control.FontFamilyProperty, font));
+			textBoxStyle.Setters.Add(new Setter(Control.TemplateProperty, BuildTextBoxTemplate()));
+			root.Resources[typeof(TextBox)] = textBoxStyle;
+
+			Style checkStyle = new Style(typeof(CheckBox));
+			checkStyle.Setters.Add(new Setter(Control.ForegroundProperty, Brushes.Black));
+			checkStyle.Setters.Add(new Setter(Control.FontFamilyProperty, font));
+			checkStyle.Setters.Add(new Setter(Control.TemplateProperty, BuildCheckBoxTemplate()));
+			root.Resources[typeof(CheckBox)] = checkStyle;
+		}
+
+		private static ControlTemplate BuildButtonTemplate()
+		{
+			ControlTemplate tpl = new ControlTemplate(typeof(Button));
+			FrameworkElementFactory border = new FrameworkElementFactory(typeof(Border));
+			border.Name = "BtnBorder";
+			border.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
+			border.SetValue(Border.BorderBrushProperty, new TemplateBindingExtension(Control.BorderBrushProperty));
+			border.SetValue(Border.BorderThicknessProperty, new TemplateBindingExtension(Control.BorderThicknessProperty));
+			border.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
+			border.SetValue(Border.PaddingProperty, new TemplateBindingExtension(Control.PaddingProperty));
+			border.SetValue(UIElement.SnapsToDevicePixelsProperty, true);
+
+			FrameworkElementFactory cp = new FrameworkElementFactory(typeof(ContentPresenter));
+			cp.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
+			cp.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+			cp.SetValue(TextElement.ForegroundProperty, new TemplateBindingExtension(Control.ForegroundProperty));
+			border.AppendChild(cp);
+			tpl.VisualTree = border;
+
+			Trigger hover = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
+			hover.Setters.Add(new Setter(UIElement.OpacityProperty, 0.88, "BtnBorder"));
+			tpl.Triggers.Add(hover);
+
+			Trigger pressed = new Trigger { Property = Button.IsPressedProperty, Value = true };
+			pressed.Setters.Add(new Setter(UIElement.OpacityProperty, 0.76, "BtnBorder"));
+			tpl.Triggers.Add(pressed);
+
+			Trigger disabled = new Trigger { Property = UIElement.IsEnabledProperty, Value = false };
+			disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.45, "BtnBorder"));
+			tpl.Triggers.Add(disabled);
+
+			return tpl;
+		}
+
+		private static ControlTemplate BuildTextBoxTemplate()
+		{
+			ControlTemplate tpl = new ControlTemplate(typeof(TextBox));
+			FrameworkElementFactory border = new FrameworkElementFactory(typeof(Border));
+			border.Name = "BoxBorder";
+			border.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
+			border.SetValue(Border.BorderBrushProperty, new TemplateBindingExtension(Control.BorderBrushProperty));
+			border.SetValue(Border.BorderThicknessProperty, new TemplateBindingExtension(Control.BorderThicknessProperty));
+			border.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
+			border.SetValue(Border.PaddingProperty, new TemplateBindingExtension(Control.PaddingProperty));
+			border.SetValue(UIElement.SnapsToDevicePixelsProperty, true);
+
+			FrameworkElementFactory host = new FrameworkElementFactory(typeof(ScrollViewer));
+			host.Name = "PART_ContentHost";
+			host.SetValue(Control.BackgroundProperty, Brushes.White);
+			host.SetValue(Control.ForegroundProperty, Brushes.Black);
+			host.SetValue(UIElement.FocusableProperty, false);
+			host.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+			host.SetValue(FrameworkElement.MarginProperty, new Thickness(0));
+			border.AppendChild(host);
+			tpl.VisualTree = border;
+
+			Trigger focused = new Trigger { Property = UIElement.IsKeyboardFocusedProperty, Value = true };
+			focused.Setters.Add(new Setter(Border.BorderBrushProperty, Brushes.Black, "BoxBorder"));
+			focused.Setters.Add(new Setter(Border.BorderThicknessProperty, new Thickness(1.5), "BoxBorder"));
+			tpl.Triggers.Add(focused);
+
+			Trigger disabled = new Trigger { Property = UIElement.IsEnabledProperty, Value = false };
+			disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.55, "BoxBorder"));
+			tpl.Triggers.Add(disabled);
+
+			return tpl;
+		}
+
+		private static ControlTemplate BuildCheckBoxTemplate()
+		{
+			ControlTemplate tpl = new ControlTemplate(typeof(CheckBox));
+			FrameworkElementFactory row = new FrameworkElementFactory(typeof(StackPanel));
+			row.SetValue(StackPanel.OrientationProperty, Orientation.Horizontal);
+			row.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+
+			FrameworkElementFactory square = new FrameworkElementFactory(typeof(Border));
+			square.Name = "CheckSquare";
+			square.SetValue(FrameworkElement.WidthProperty, 16.0);
+			square.SetValue(FrameworkElement.HeightProperty, 16.0);
+			square.SetValue(Border.BackgroundProperty, Brushes.White);
+			square.SetValue(Border.BorderBrushProperty, Brushes.Black);
+			square.SetValue(Border.BorderThicknessProperty, new Thickness(1.5));
+			square.SetValue(Border.CornerRadiusProperty, new CornerRadius(4));
+			square.SetValue(FrameworkElement.MarginProperty, new Thickness(0, 0, 8, 0));
+			square.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+
+			FrameworkElementFactory mark = new FrameworkElementFactory(typeof(TextBlock));
+			mark.Name = "CheckMark";
+			mark.SetValue(TextBlock.TextProperty, "✓");
+			mark.SetValue(TextBlock.ForegroundProperty, Brushes.White);
+			mark.SetValue(TextBlock.FontWeightProperty, FontWeights.Bold);
+			mark.SetValue(TextBlock.FontSizeProperty, 11.0);
+			mark.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
+			mark.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+			mark.SetValue(UIElement.VisibilityProperty, Visibility.Collapsed);
+			square.AppendChild(mark);
+
+			FrameworkElementFactory cp = new FrameworkElementFactory(typeof(ContentPresenter));
+			cp.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+			cp.SetValue(TextElement.ForegroundProperty, Brushes.Black);
+
+			row.AppendChild(square);
+			row.AppendChild(cp);
+			tpl.VisualTree = row;
+
+			Trigger isChecked = new Trigger { Property = CheckBox.IsCheckedProperty, Value = true };
+			isChecked.Setters.Add(new Setter(Border.BackgroundProperty, Brushes.Black, "CheckSquare"));
+			isChecked.Setters.Add(new Setter(UIElement.VisibilityProperty, Visibility.Visible, "CheckMark"));
+			tpl.Triggers.Add(isChecked);
+
+			return tpl;
+		}
+
 		private static Button ActionButton(string text, Color color)
 		{
 			return new Button
@@ -1306,12 +1461,15 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Content = text,
 				Height = 42,
 				Margin = new Thickness(0, 0, 0, 6),
+				Padding = new Thickness(10, 0, 10, 0),
 				Background = new SolidColorBrush(color),
 				Foreground = Brushes.White,
 				BorderBrush = new SolidColorBrush(color),
 				BorderThickness = new Thickness(1),
 				FontSize = 13.5,
 				FontWeight = FontWeights.Bold,
+				Cursor = Cursors.Hand,
+				Template = BuildButtonTemplate(),
 				HorizontalAlignment = HorizontalAlignment.Stretch
 			};
 		}
@@ -1330,6 +1488,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 				BorderThickness = new Thickness(1),
 				FontSize = 12,
 				FontWeight = FontWeights.SemiBold,
+				Cursor = Cursors.Hand,
+				Template = BuildButtonTemplate(),
 				HorizontalAlignment = HorizontalAlignment.Stretch
 			};
 		}
@@ -1348,6 +1508,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 				BorderThickness = new Thickness(1),
 				FontSize = 12,
 				FontWeight = FontWeights.Bold,
+				Cursor = Cursors.Hand,
+				Template = BuildButtonTemplate(),
 				HorizontalAlignment = HorizontalAlignment.Stretch
 			};
 		}
@@ -1367,6 +1529,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				BorderThickness = new Thickness(1),
 				FontSize = 13,
 				FontWeight = FontWeights.SemiBold,
+				Template = BuildTextBoxTemplate(),
 				VerticalContentAlignment = VerticalAlignment.Center
 			};
 			// Evita que NinjaTrader 8 capture los digitos y abra el buscador de instrumentos ("Press esc to cancel").
@@ -1441,23 +1604,69 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private static Border Section(string title, UIElement body, bool expanded)
 		{
-			Expander exp = new Expander
+			bool open = expanded;
+			TextBlock arrow = new TextBlock
 			{
-				Header = new TextBlock { Text = title, Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.Bold },
+				Text = open ? "▾" : "▸",
 				Foreground = Brushes.Black,
-				Background = Brushes.Transparent,
-				IsExpanded = expanded,
-				Content = new Border { Padding = new Thickness(0, 6, 0, 0), Child = body }
+				FontSize = 12,
+				FontWeight = FontWeights.Bold,
+				Margin = new Thickness(0, 0, 7, 0),
+				VerticalAlignment = VerticalAlignment.Center
 			};
+			TextBlock label = new TextBlock
+			{
+				Text = title,
+				Foreground = Brushes.Black,
+				FontSize = 12.5,
+				FontWeight = FontWeights.Bold,
+				VerticalAlignment = VerticalAlignment.Center
+			};
+			Grid headerGrid = new Grid();
+			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+			Grid.SetColumn(arrow, 0);
+			Grid.SetColumn(label, 1);
+			headerGrid.Children.Add(arrow);
+			headerGrid.Children.Add(label);
+
+			Border headerBar = new Border
+			{
+				Background = new SolidColorBrush(Color.FromRgb(250, 250, 250)),
+				CornerRadius = new CornerRadius(7),
+				Padding = new Thickness(10, 7, 10, 7),
+				Cursor = Cursors.Hand,
+				Child = headerGrid
+			};
+			Border bodyBox = new Border
+			{
+				Background = Brushes.White,
+				BorderBrush = new SolidColorBrush(Color.FromRgb(228, 228, 231)),
+				BorderThickness = new Thickness(0, 1, 0, 0),
+				CornerRadius = new CornerRadius(0, 0, 7, 7),
+				Padding = new Thickness(10, 8, 10, 8),
+				Visibility = open ? Visibility.Visible : Visibility.Collapsed,
+				Child = body
+			};
+			headerBar.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
+			{
+				open = !open;
+				arrow.Text = open ? "▾" : "▸";
+				bodyBox.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+				e.Handled = true;
+			};
+
+			StackPanel container = new StackPanel();
+			container.Children.Add(headerBar);
+			container.Children.Add(bodyBox);
 			return new Border
 			{
 				Background = new SolidColorBrush(Color.FromRgb(250, 250, 250)),
 				BorderBrush = new SolidColorBrush(Color.FromRgb(228, 228, 231)),
 				BorderThickness = new Thickness(1),
 				CornerRadius = new CornerRadius(8),
-				Padding = new Thickness(8, 6, 8, 6),
 				Margin = new Thickness(0, 0, 0, 8),
-				Child = exp
+				Child = container
 			};
 		}
 

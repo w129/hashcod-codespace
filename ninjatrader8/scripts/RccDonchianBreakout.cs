@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.ForestGreen, "Upper");
 				AddPlot(Brushes.Gray, "Mid");
 				AddPlot(Brushes.Crimson, "Lower");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccDonchianBreakoutGuia", "RCC Canal Donchian 20\nCampos: Periodo Donchian=20\nEsperado: Máximo, mínimo y punto medio de las últimas 20 barras para rupturas clásicas.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double hi = MAX(High, Period)[0];
 			double lo = MIN(Low, Period)[0];
@@ -55,6 +58,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo Donchian", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -64,18 +70,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccDonchianBreakout[] cacheRccDonchianBreakout;
-		public RccDonchianBreakout RccDonchianBreakout(int period)
+		public RccDonchianBreakout RccDonchianBreakout(int period, bool mostrarGuia)
 		{
-			return RccDonchianBreakout(Input, period);
+			return RccDonchianBreakout(Input, period, mostrarGuia);
 		}
 
-		public RccDonchianBreakout RccDonchianBreakout(ISeries<double> input, int period)
+		public RccDonchianBreakout RccDonchianBreakout(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccDonchianBreakout != null)
 				for (int idx = 0; idx < cacheRccDonchianBreakout.Length; idx++)
-					if (cacheRccDonchianBreakout[idx] != null && cacheRccDonchianBreakout[idx].Period == period && cacheRccDonchianBreakout[idx].EqualsInput(input))
+					if (cacheRccDonchianBreakout[idx] != null && cacheRccDonchianBreakout[idx].Period == period && cacheRccDonchianBreakout[idx].MostrarGuia == mostrarGuia && cacheRccDonchianBreakout[idx].EqualsInput(input))
 						return cacheRccDonchianBreakout[idx];
-			return CacheIndicator<RccDonchianBreakout>(new RccDonchianBreakout() { Period = period }, input, ref cacheRccDonchianBreakout);
+			return CacheIndicator<RccDonchianBreakout>(new RccDonchianBreakout() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccDonchianBreakout);
 		}
 	}
 }
@@ -84,14 +90,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccDonchianBreakout RccDonchianBreakout(int period)
+		public Indicators.RccDonchianBreakout RccDonchianBreakout(int period, bool mostrarGuia)
 		{
-			return indicator.RccDonchianBreakout(Input, period);
+			return indicator.RccDonchianBreakout(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccDonchianBreakout RccDonchianBreakout(ISeries<double> input, int period)
+		public Indicators.RccDonchianBreakout RccDonchianBreakout(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccDonchianBreakout(input, period);
+			return indicator.RccDonchianBreakout(input, period, mostrarGuia);
 		}
 	}
 }
@@ -100,14 +106,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccDonchianBreakout RccDonchianBreakout(int period)
+		public Indicators.RccDonchianBreakout RccDonchianBreakout(int period, bool mostrarGuia)
 		{
-			return indicator.RccDonchianBreakout(Input, period);
+			return indicator.RccDonchianBreakout(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccDonchianBreakout RccDonchianBreakout(ISeries<double> input, int period)
+		public Indicators.RccDonchianBreakout RccDonchianBreakout(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccDonchianBreakout(input, period);
+			return indicator.RccDonchianBreakout(input, period, mostrarGuia);
 		}
 	}
 }

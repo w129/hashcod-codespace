@@ -36,16 +36,19 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 14;
 				Multiplier = 25;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccAdxFilterGuia", "RCC Semáforo Tendencia/Rango\nCampos: Periodo=14 | Factor=25\nEsperado: Etiqueta visual limpia en pantalla indicando TENDENCIA o RANGO según ADX y Choppiness.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period * 2) return;
 			double adx = ADX(Period)[0];
 			bool trend = adx >= Multiplier;
 			string txt = string.Format(CultureInfo.InvariantCulture, "Regimen: {0} (ADX {1:0.0})", trend ? "TENDENCIA" : "RANGO", adx);
-			Draw.TextFixed(this, "RccAdxFilter", txt, TextPosition.TopRight, trend ? Brushes.ForestGreen : Brushes.DarkOrange, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccAdxFilter", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -56,6 +59,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -65,18 +71,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccAdxFilter[] cacheRccAdxFilter;
-		public RccAdxFilter RccAdxFilter(int period, double multiplier)
+		public RccAdxFilter RccAdxFilter(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccAdxFilter(Input, period, multiplier);
+			return RccAdxFilter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccAdxFilter RccAdxFilter(ISeries<double> input, int period, double multiplier)
+		public RccAdxFilter RccAdxFilter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccAdxFilter != null)
 				for (int idx = 0; idx < cacheRccAdxFilter.Length; idx++)
-					if (cacheRccAdxFilter[idx] != null && cacheRccAdxFilter[idx].Period == period && Math.Abs(cacheRccAdxFilter[idx].Multiplier - multiplier) < 1e-9 && cacheRccAdxFilter[idx].EqualsInput(input))
+					if (cacheRccAdxFilter[idx] != null && cacheRccAdxFilter[idx].Period == period && Math.Abs(cacheRccAdxFilter[idx].Multiplier - multiplier) < 1e-9 && cacheRccAdxFilter[idx].MostrarGuia == mostrarGuia && cacheRccAdxFilter[idx].EqualsInput(input))
 						return cacheRccAdxFilter[idx];
-			return CacheIndicator<RccAdxFilter>(new RccAdxFilter() { Period = period, Multiplier = multiplier }, input, ref cacheRccAdxFilter);
+			return CacheIndicator<RccAdxFilter>(new RccAdxFilter() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccAdxFilter);
 		}
 	}
 }
@@ -85,14 +91,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccAdxFilter RccAdxFilter(int period, double multiplier)
+		public Indicators.RccAdxFilter RccAdxFilter(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAdxFilter(Input, period, multiplier);
+			return indicator.RccAdxFilter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccAdxFilter RccAdxFilter(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccAdxFilter RccAdxFilter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAdxFilter(input, period, multiplier);
+			return indicator.RccAdxFilter(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -101,14 +107,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccAdxFilter RccAdxFilter(int period, double multiplier)
+		public Indicators.RccAdxFilter RccAdxFilter(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAdxFilter(Input, period, multiplier);
+			return indicator.RccAdxFilter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccAdxFilter RccAdxFilter(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccAdxFilter RccAdxFilter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccAdxFilter(input, period, multiplier);
+			return indicator.RccAdxFilter(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

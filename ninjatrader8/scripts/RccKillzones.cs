@@ -39,6 +39,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				StartHHMM = 800;
 				EndHHMM = 1100;
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -51,6 +52,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccKillzonesGuia", "RCC Killzones NY / Londres\nCampos: Inicio NY HHMM=800 | Fin NY HHMM=1100\nEsperado: Resalta con fondo sutil las ventanas institucionales de Londres (02–05) y NY (08–11).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			bool london = hhmm >= 200 && hhmm <= 500;
 			bool ny = hhmm >= StartHHMM && hhmm <= EndHHMM;
@@ -66,6 +69,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, int.MaxValue)]
 		[Display(Name = "Fin NY HHMM", Order = 2, GroupName = "Parametros")]
 		public int EndHHMM { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -75,18 +81,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccKillzones[] cacheRccKillzones;
-		public RccKillzones RccKillzones(int startHHMM, int endHHMM)
+		public RccKillzones RccKillzones(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return RccKillzones(Input, startHHMM, endHHMM);
+			return RccKillzones(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public RccKillzones RccKillzones(ISeries<double> input, int startHHMM, int endHHMM)
+		public RccKillzones RccKillzones(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
 			if (cacheRccKillzones != null)
 				for (int idx = 0; idx < cacheRccKillzones.Length; idx++)
-					if (cacheRccKillzones[idx] != null && cacheRccKillzones[idx].StartHHMM == startHHMM && cacheRccKillzones[idx].EndHHMM == endHHMM && cacheRccKillzones[idx].EqualsInput(input))
+					if (cacheRccKillzones[idx] != null && cacheRccKillzones[idx].StartHHMM == startHHMM && cacheRccKillzones[idx].EndHHMM == endHHMM && cacheRccKillzones[idx].MostrarGuia == mostrarGuia && cacheRccKillzones[idx].EqualsInput(input))
 						return cacheRccKillzones[idx];
-			return CacheIndicator<RccKillzones>(new RccKillzones() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccKillzones);
+			return CacheIndicator<RccKillzones>(new RccKillzones() { StartHHMM = startHHMM, EndHHMM = endHHMM, MostrarGuia = mostrarGuia }, input, ref cacheRccKillzones);
 		}
 	}
 }
@@ -95,14 +101,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccKillzones RccKillzones(int startHHMM, int endHHMM)
+		public Indicators.RccKillzones RccKillzones(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccKillzones(Input, startHHMM, endHHMM);
+			return indicator.RccKillzones(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccKillzones RccKillzones(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccKillzones RccKillzones(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccKillzones(input, startHHMM, endHHMM);
+			return indicator.RccKillzones(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }
@@ -111,14 +117,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccKillzones RccKillzones(int startHHMM, int endHHMM)
+		public Indicators.RccKillzones RccKillzones(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccKillzones(Input, startHHMM, endHHMM);
+			return indicator.RccKillzones(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccKillzones RccKillzones(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccKillzones RccKillzones(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccKillzones(input, startHHMM, endHHMM);
+			return indicator.RccKillzones(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }

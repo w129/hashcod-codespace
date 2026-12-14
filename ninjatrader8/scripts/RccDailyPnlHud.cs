@@ -37,17 +37,20 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ParamA = 500;
 				ParamB = 14;
 				ParamC = 1.5;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccDailyPnlHudGuia", "RCC Monitor Rango & Riesgo\nCampos: Parametro principal=500 | Parametro secundario=14 | Parametro auxiliar=1.5\nEsperado: HUD compacto con riesgo por contrato, stop ATR sugerido y límite diario configurado.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < (int)Math.Max(2, ParamB)) return;
 			double pv = Instrument.MasterInstrument.PointValue;
 			double stopPts = ATR((int)Math.Max(2, ParamB))[0] * Math.Max(0.25, ParamC);
 			double risk1 = stopPts * pv;
 			string txt = string.Format(CultureInfo.InvariantCulture, "Limite ${0:0} | Stop ATR {1:0.00} pts (${2:0.00}/ct)", ParamA, stopPts, risk1);
-			Draw.TextFixed(this, "RccDailyPnlHud", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccDailyPnlHud", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -62,6 +65,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Parametro auxiliar", Order = 3, GroupName = "Parametros")]
 		public double ParamC { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -71,18 +77,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccDailyPnlHud[] cacheRccDailyPnlHud;
-		public RccDailyPnlHud RccDailyPnlHud(double paramA, double paramB, double paramC)
+		public RccDailyPnlHud RccDailyPnlHud(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return RccDailyPnlHud(Input, paramA, paramB, paramC);
+			return RccDailyPnlHud(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public RccDailyPnlHud RccDailyPnlHud(ISeries<double> input, double paramA, double paramB, double paramC)
+		public RccDailyPnlHud RccDailyPnlHud(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
 			if (cacheRccDailyPnlHud != null)
 				for (int idx = 0; idx < cacheRccDailyPnlHud.Length; idx++)
-					if (cacheRccDailyPnlHud[idx] != null && Math.Abs(cacheRccDailyPnlHud[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccDailyPnlHud[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccDailyPnlHud[idx].ParamC - paramC) < 1e-9 && cacheRccDailyPnlHud[idx].EqualsInput(input))
+					if (cacheRccDailyPnlHud[idx] != null && Math.Abs(cacheRccDailyPnlHud[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccDailyPnlHud[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccDailyPnlHud[idx].ParamC - paramC) < 1e-9 && cacheRccDailyPnlHud[idx].MostrarGuia == mostrarGuia && cacheRccDailyPnlHud[idx].EqualsInput(input))
 						return cacheRccDailyPnlHud[idx];
-			return CacheIndicator<RccDailyPnlHud>(new RccDailyPnlHud() { ParamA = paramA, ParamB = paramB, ParamC = paramC }, input, ref cacheRccDailyPnlHud);
+			return CacheIndicator<RccDailyPnlHud>(new RccDailyPnlHud() { ParamA = paramA, ParamB = paramB, ParamC = paramC, MostrarGuia = mostrarGuia }, input, ref cacheRccDailyPnlHud);
 		}
 	}
 }
@@ -91,14 +97,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccDailyPnlHud RccDailyPnlHud(double paramA, double paramB, double paramC)
+		public Indicators.RccDailyPnlHud RccDailyPnlHud(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccDailyPnlHud(Input, paramA, paramB, paramC);
+			return indicator.RccDailyPnlHud(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccDailyPnlHud RccDailyPnlHud(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccDailyPnlHud RccDailyPnlHud(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccDailyPnlHud(input, paramA, paramB, paramC);
+			return indicator.RccDailyPnlHud(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }
@@ -107,14 +113,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccDailyPnlHud RccDailyPnlHud(double paramA, double paramB, double paramC)
+		public Indicators.RccDailyPnlHud RccDailyPnlHud(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccDailyPnlHud(Input, paramA, paramB, paramC);
+			return indicator.RccDailyPnlHud(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccDailyPnlHud RccDailyPnlHud(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccDailyPnlHud RccDailyPnlHud(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccDailyPnlHud(input, paramA, paramB, paramC);
+			return indicator.RccDailyPnlHud(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }

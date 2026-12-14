@@ -34,15 +34,21 @@ namespace NinjaTrader.NinjaScript.Indicators
 				DrawOnPricePanel = true;
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccBarCountdownGuia", "RCC Reloj de Barra\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Muestra la hora de la barra actual y duración transcurrida en la esquina superior derecha.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			string txt = string.Format(CultureInfo.InvariantCulture, "Barra {0:HH:mm:ss} | Cierre {1}", Time[0], Close[0]);
-			Draw.TextFixed(this, "RccBarCountdown", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccBarCountdown", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -52,18 +58,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccBarCountdown[] cacheRccBarCountdown;
-		public RccBarCountdown RccBarCountdown()
+		public RccBarCountdown RccBarCountdown(bool mostrarGuia)
 		{
-			return RccBarCountdown(Input);
+			return RccBarCountdown(Input, mostrarGuia);
 		}
 
-		public RccBarCountdown RccBarCountdown(ISeries<double> input)
+		public RccBarCountdown RccBarCountdown(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccBarCountdown != null)
 				for (int idx = 0; idx < cacheRccBarCountdown.Length; idx++)
-					if (cacheRccBarCountdown[idx] != null && cacheRccBarCountdown[idx].EqualsInput(input))
+					if (cacheRccBarCountdown[idx] != null && cacheRccBarCountdown[idx].MostrarGuia == mostrarGuia && cacheRccBarCountdown[idx].EqualsInput(input))
 						return cacheRccBarCountdown[idx];
-			return CacheIndicator<RccBarCountdown>(new RccBarCountdown(), input, ref cacheRccBarCountdown);
+			return CacheIndicator<RccBarCountdown>(new RccBarCountdown() { MostrarGuia = mostrarGuia }, input, ref cacheRccBarCountdown);
 		}
 	}
 }
@@ -72,14 +78,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccBarCountdown RccBarCountdown()
+		public Indicators.RccBarCountdown RccBarCountdown(bool mostrarGuia)
 		{
-			return indicator.RccBarCountdown(Input);
+			return indicator.RccBarCountdown(Input, mostrarGuia);
 		}
 
-		public Indicators.RccBarCountdown RccBarCountdown(ISeries<double> input)
+		public Indicators.RccBarCountdown RccBarCountdown(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccBarCountdown(input);
+			return indicator.RccBarCountdown(input, mostrarGuia);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccBarCountdown RccBarCountdown()
+		public Indicators.RccBarCountdown RccBarCountdown(bool mostrarGuia)
 		{
-			return indicator.RccBarCountdown(Input);
+			return indicator.RccBarCountdown(Input, mostrarGuia);
 		}
 
-		public Indicators.RccBarCountdown RccBarCountdown(ISeries<double> input)
+		public Indicators.RccBarCountdown RccBarCountdown(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccBarCountdown(input);
+			return indicator.RccBarCountdown(input, mostrarGuia);
 		}
 	}
 }

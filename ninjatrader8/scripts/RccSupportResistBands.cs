@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 50;
 				AddPlot(Brushes.Crimson, "Resistencia");
 				AddPlot(Brushes.ForestGreen, "Soporte");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccSupportResistBandsGuia", "RCC Zonas Dinámicas S/R\nCampos: Periodo=20 | Factor=50\nEsperado: Traza zonas recientes de soporte y resistencia combinando extremos de 20 y 50 barras.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int slow = Math.Max(Period + 1, (int)Math.Round(Multiplier));
 			if (CurrentBar < slow) return;
 			Values[0][0] = (MAX(High, Period)[0] + MAX(High, slow)[0]) * 0.5;
@@ -57,6 +60,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -66,18 +72,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccSupportResistBands[] cacheRccSupportResistBands;
-		public RccSupportResistBands RccSupportResistBands(int period, double multiplier)
+		public RccSupportResistBands RccSupportResistBands(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccSupportResistBands(Input, period, multiplier);
+			return RccSupportResistBands(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccSupportResistBands RccSupportResistBands(ISeries<double> input, int period, double multiplier)
+		public RccSupportResistBands RccSupportResistBands(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccSupportResistBands != null)
 				for (int idx = 0; idx < cacheRccSupportResistBands.Length; idx++)
-					if (cacheRccSupportResistBands[idx] != null && cacheRccSupportResistBands[idx].Period == period && Math.Abs(cacheRccSupportResistBands[idx].Multiplier - multiplier) < 1e-9 && cacheRccSupportResistBands[idx].EqualsInput(input))
+					if (cacheRccSupportResistBands[idx] != null && cacheRccSupportResistBands[idx].Period == period && Math.Abs(cacheRccSupportResistBands[idx].Multiplier - multiplier) < 1e-9 && cacheRccSupportResistBands[idx].MostrarGuia == mostrarGuia && cacheRccSupportResistBands[idx].EqualsInput(input))
 						return cacheRccSupportResistBands[idx];
-			return CacheIndicator<RccSupportResistBands>(new RccSupportResistBands() { Period = period, Multiplier = multiplier }, input, ref cacheRccSupportResistBands);
+			return CacheIndicator<RccSupportResistBands>(new RccSupportResistBands() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccSupportResistBands);
 		}
 	}
 }
@@ -86,14 +92,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccSupportResistBands RccSupportResistBands(int period, double multiplier)
+		public Indicators.RccSupportResistBands RccSupportResistBands(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSupportResistBands(Input, period, multiplier);
+			return indicator.RccSupportResistBands(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccSupportResistBands RccSupportResistBands(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccSupportResistBands RccSupportResistBands(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSupportResistBands(input, period, multiplier);
+			return indicator.RccSupportResistBands(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -102,14 +108,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccSupportResistBands RccSupportResistBands(int period, double multiplier)
+		public Indicators.RccSupportResistBands RccSupportResistBands(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSupportResistBands(Input, period, multiplier);
+			return indicator.RccSupportResistBands(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccSupportResistBands RccSupportResistBands(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccSupportResistBands RccSupportResistBands(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSupportResistBands(input, period, multiplier);
+			return indicator.RccSupportResistBands(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

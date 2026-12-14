@@ -36,12 +36,15 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 15;
 				Multiplier = 1;
-				AddPlot(new Stroke(Brushes.Black, 2), PlotStyle.Line, "Mediana");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "Mediana");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMedianFilterGuia", "RCC Filtro de Mediana\nCampos: Periodo=15 | Multiplicador / Umbral=1\nEsperado: Mediana móvil de 15 barras inmune a mechas atípicas y picos de noticias.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double[] arr = new double[Period];
 			for (int i = 0; i < Period; i++) arr[i] = Close[i];
@@ -57,6 +60,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -66,18 +72,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMedianFilter[] cacheRccMedianFilter;
-		public RccMedianFilter RccMedianFilter(int period, double multiplier)
+		public RccMedianFilter RccMedianFilter(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccMedianFilter(Input, period, multiplier);
+			return RccMedianFilter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccMedianFilter RccMedianFilter(ISeries<double> input, int period, double multiplier)
+		public RccMedianFilter RccMedianFilter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccMedianFilter != null)
 				for (int idx = 0; idx < cacheRccMedianFilter.Length; idx++)
-					if (cacheRccMedianFilter[idx] != null && cacheRccMedianFilter[idx].Period == period && Math.Abs(cacheRccMedianFilter[idx].Multiplier - multiplier) < 1e-9 && cacheRccMedianFilter[idx].EqualsInput(input))
+					if (cacheRccMedianFilter[idx] != null && cacheRccMedianFilter[idx].Period == period && Math.Abs(cacheRccMedianFilter[idx].Multiplier - multiplier) < 1e-9 && cacheRccMedianFilter[idx].MostrarGuia == mostrarGuia && cacheRccMedianFilter[idx].EqualsInput(input))
 						return cacheRccMedianFilter[idx];
-			return CacheIndicator<RccMedianFilter>(new RccMedianFilter() { Period = period, Multiplier = multiplier }, input, ref cacheRccMedianFilter);
+			return CacheIndicator<RccMedianFilter>(new RccMedianFilter() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccMedianFilter);
 		}
 	}
 }
@@ -86,14 +92,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMedianFilter RccMedianFilter(int period, double multiplier)
+		public Indicators.RccMedianFilter RccMedianFilter(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMedianFilter(Input, period, multiplier);
+			return indicator.RccMedianFilter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccMedianFilter RccMedianFilter(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccMedianFilter RccMedianFilter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMedianFilter(input, period, multiplier);
+			return indicator.RccMedianFilter(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -102,14 +108,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMedianFilter RccMedianFilter(int period, double multiplier)
+		public Indicators.RccMedianFilter RccMedianFilter(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMedianFilter(Input, period, multiplier);
+			return indicator.RccMedianFilter(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccMedianFilter RccMedianFilter(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccMedianFilter RccMedianFilter(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccMedianFilter(input, period, multiplier);
+			return indicator.RccMedianFilter(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

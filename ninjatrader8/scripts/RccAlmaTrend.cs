@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Offset = 0.85;
 				Sigma = 6;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Line, "ALMA");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccAlmaTrendGuia", "RCC ALMA Gaussiana\nCampos: Periodo ALMA=20 | Offset=0.85 | Sigma=6\nEsperado: Arnaud Legoux Moving Average con ventana gaussiana para máxima suavidad y baja latencia.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double m = Offset * (Period - 1);
 			double s = Period / Math.Max(0.1, Sigma);
@@ -68,6 +71,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.5, double.MaxValue)]
 		[Display(Name = "Sigma", Order = 3, GroupName = "Parametros")]
 		public double Sigma { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -77,18 +83,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccAlmaTrend[] cacheRccAlmaTrend;
-		public RccAlmaTrend RccAlmaTrend(int period, double offset, double sigma)
+		public RccAlmaTrend RccAlmaTrend(int period, double offset, double sigma, bool mostrarGuia)
 		{
-			return RccAlmaTrend(Input, period, offset, sigma);
+			return RccAlmaTrend(Input, period, offset, sigma, mostrarGuia);
 		}
 
-		public RccAlmaTrend RccAlmaTrend(ISeries<double> input, int period, double offset, double sigma)
+		public RccAlmaTrend RccAlmaTrend(ISeries<double> input, int period, double offset, double sigma, bool mostrarGuia)
 		{
 			if (cacheRccAlmaTrend != null)
 				for (int idx = 0; idx < cacheRccAlmaTrend.Length; idx++)
-					if (cacheRccAlmaTrend[idx] != null && cacheRccAlmaTrend[idx].Period == period && Math.Abs(cacheRccAlmaTrend[idx].Offset - offset) < 1e-9 && Math.Abs(cacheRccAlmaTrend[idx].Sigma - sigma) < 1e-9 && cacheRccAlmaTrend[idx].EqualsInput(input))
+					if (cacheRccAlmaTrend[idx] != null && cacheRccAlmaTrend[idx].Period == period && Math.Abs(cacheRccAlmaTrend[idx].Offset - offset) < 1e-9 && Math.Abs(cacheRccAlmaTrend[idx].Sigma - sigma) < 1e-9 && cacheRccAlmaTrend[idx].MostrarGuia == mostrarGuia && cacheRccAlmaTrend[idx].EqualsInput(input))
 						return cacheRccAlmaTrend[idx];
-			return CacheIndicator<RccAlmaTrend>(new RccAlmaTrend() { Period = period, Offset = offset, Sigma = sigma }, input, ref cacheRccAlmaTrend);
+			return CacheIndicator<RccAlmaTrend>(new RccAlmaTrend() { Period = period, Offset = offset, Sigma = sigma, MostrarGuia = mostrarGuia }, input, ref cacheRccAlmaTrend);
 		}
 	}
 }
@@ -97,14 +103,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccAlmaTrend RccAlmaTrend(int period, double offset, double sigma)
+		public Indicators.RccAlmaTrend RccAlmaTrend(int period, double offset, double sigma, bool mostrarGuia)
 		{
-			return indicator.RccAlmaTrend(Input, period, offset, sigma);
+			return indicator.RccAlmaTrend(Input, period, offset, sigma, mostrarGuia);
 		}
 
-		public Indicators.RccAlmaTrend RccAlmaTrend(ISeries<double> input, int period, double offset, double sigma)
+		public Indicators.RccAlmaTrend RccAlmaTrend(ISeries<double> input, int period, double offset, double sigma, bool mostrarGuia)
 		{
-			return indicator.RccAlmaTrend(input, period, offset, sigma);
+			return indicator.RccAlmaTrend(input, period, offset, sigma, mostrarGuia);
 		}
 	}
 }
@@ -113,14 +119,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccAlmaTrend RccAlmaTrend(int period, double offset, double sigma)
+		public Indicators.RccAlmaTrend RccAlmaTrend(int period, double offset, double sigma, bool mostrarGuia)
 		{
-			return indicator.RccAlmaTrend(Input, period, offset, sigma);
+			return indicator.RccAlmaTrend(Input, period, offset, sigma, mostrarGuia);
 		}
 
-		public Indicators.RccAlmaTrend RccAlmaTrend(ISeries<double> input, int period, double offset, double sigma)
+		public Indicators.RccAlmaTrend RccAlmaTrend(ISeries<double> input, int period, double offset, double sigma, bool mostrarGuia)
 		{
-			return indicator.RccAlmaTrend(input, period, offset, sigma);
+			return indicator.RccAlmaTrend(input, period, offset, sigma, mostrarGuia);
 		}
 	}
 }

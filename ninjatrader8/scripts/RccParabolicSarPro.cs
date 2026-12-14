@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AccelMax = 0.2;
 				AccelStep = 0.02;
 				AddPlot(new Stroke(Brushes.DarkOrange, 2), PlotStyle.Dot, "PSAR");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccParabolicSarProGuia", "RCC Parabolic SAR\nCampos: Aceleracion=0.02 | Aceleracion maxima=0.2 | Paso=0.02\nEsperado: Parabolic SAR de seguimiento con puntos sobre o bajo el precio para gestionar trailing.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < 5) return;
 			double psar = ParabolicSAR(Accel, AccelMax, AccelStep)[0];
 			Values[0][0] = psar;
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.005, double.MaxValue)]
 		[Display(Name = "Paso", Order = 3, GroupName = "Parametros")]
 		public double AccelStep { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccParabolicSarPro[] cacheRccParabolicSarPro;
-		public RccParabolicSarPro RccParabolicSarPro(double accel, double accelMax, double accelStep)
+		public RccParabolicSarPro RccParabolicSarPro(double accel, double accelMax, double accelStep, bool mostrarGuia)
 		{
-			return RccParabolicSarPro(Input, accel, accelMax, accelStep);
+			return RccParabolicSarPro(Input, accel, accelMax, accelStep, mostrarGuia);
 		}
 
-		public RccParabolicSarPro RccParabolicSarPro(ISeries<double> input, double accel, double accelMax, double accelStep)
+		public RccParabolicSarPro RccParabolicSarPro(ISeries<double> input, double accel, double accelMax, double accelStep, bool mostrarGuia)
 		{
 			if (cacheRccParabolicSarPro != null)
 				for (int idx = 0; idx < cacheRccParabolicSarPro.Length; idx++)
-					if (cacheRccParabolicSarPro[idx] != null && Math.Abs(cacheRccParabolicSarPro[idx].Accel - accel) < 1e-9 && Math.Abs(cacheRccParabolicSarPro[idx].AccelMax - accelMax) < 1e-9 && Math.Abs(cacheRccParabolicSarPro[idx].AccelStep - accelStep) < 1e-9 && cacheRccParabolicSarPro[idx].EqualsInput(input))
+					if (cacheRccParabolicSarPro[idx] != null && Math.Abs(cacheRccParabolicSarPro[idx].Accel - accel) < 1e-9 && Math.Abs(cacheRccParabolicSarPro[idx].AccelMax - accelMax) < 1e-9 && Math.Abs(cacheRccParabolicSarPro[idx].AccelStep - accelStep) < 1e-9 && cacheRccParabolicSarPro[idx].MostrarGuia == mostrarGuia && cacheRccParabolicSarPro[idx].EqualsInput(input))
 						return cacheRccParabolicSarPro[idx];
-			return CacheIndicator<RccParabolicSarPro>(new RccParabolicSarPro() { Accel = accel, AccelMax = accelMax, AccelStep = accelStep }, input, ref cacheRccParabolicSarPro);
+			return CacheIndicator<RccParabolicSarPro>(new RccParabolicSarPro() { Accel = accel, AccelMax = accelMax, AccelStep = accelStep, MostrarGuia = mostrarGuia }, input, ref cacheRccParabolicSarPro);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccParabolicSarPro RccParabolicSarPro(double accel, double accelMax, double accelStep)
+		public Indicators.RccParabolicSarPro RccParabolicSarPro(double accel, double accelMax, double accelStep, bool mostrarGuia)
 		{
-			return indicator.RccParabolicSarPro(Input, accel, accelMax, accelStep);
+			return indicator.RccParabolicSarPro(Input, accel, accelMax, accelStep, mostrarGuia);
 		}
 
-		public Indicators.RccParabolicSarPro RccParabolicSarPro(ISeries<double> input, double accel, double accelMax, double accelStep)
+		public Indicators.RccParabolicSarPro RccParabolicSarPro(ISeries<double> input, double accel, double accelMax, double accelStep, bool mostrarGuia)
 		{
-			return indicator.RccParabolicSarPro(input, accel, accelMax, accelStep);
+			return indicator.RccParabolicSarPro(input, accel, accelMax, accelStep, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccParabolicSarPro RccParabolicSarPro(double accel, double accelMax, double accelStep)
+		public Indicators.RccParabolicSarPro RccParabolicSarPro(double accel, double accelMax, double accelStep, bool mostrarGuia)
 		{
-			return indicator.RccParabolicSarPro(Input, accel, accelMax, accelStep);
+			return indicator.RccParabolicSarPro(Input, accel, accelMax, accelStep, mostrarGuia);
 		}
 
-		public Indicators.RccParabolicSarPro RccParabolicSarPro(ISeries<double> input, double accel, double accelMax, double accelStep)
+		public Indicators.RccParabolicSarPro RccParabolicSarPro(ISeries<double> input, double accel, double accelMax, double accelStep, bool mostrarGuia)
 		{
-			return indicator.RccParabolicSarPro(input, accel, accelMax, accelStep);
+			return indicator.RccParabolicSarPro(input, accel, accelMax, accelStep, mostrarGuia);
 		}
 	}
 }

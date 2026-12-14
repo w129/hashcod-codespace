@@ -55,7 +55,12 @@ namespace NinjaTrader.NinjaScript.Indicators
 					text = qty + " contratos · riesgo $" + (qty * per).ToString("0.00", CultureInfo.InvariantCulture);
 				}
 			}
-			Draw.TextFixed(this, "RccQty", text, TextPosition.TopRight, Brushes.Black, new SimpleFont("Arial", 14), Brushes.Transparent, Brushes.White, 80);
+			string card = "RCC Contratos  |  " + text
+				+ "\nCampos: Saldo=" + Saldo.ToString("0", CultureInfo.InvariantCulture)
+				+ " | Riesgo%=" + RiesgoPorcentaje.ToString("0.##", CultureInfo.InvariantCulture)
+				+ " | Stop=" + StopPuntos.ToString(CultureInfo.InvariantCulture) + " pts | Max=" + MaximoPorOrden.ToString(CultureInfo.InvariantCulture)
+				+ "\nEsperado: cantidad maxima de contratos y riesgo real en USD segun el valor del punto";
+			Draw.TextFixed(this, "RccQty", card, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]

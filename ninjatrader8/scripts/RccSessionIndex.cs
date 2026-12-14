@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 100;
 				AddPlot(Brushes.RoyalBlue, "Base100");
 				AddLine(Brushes.Gray, 100, "Apertura");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccSessionIndexGuia", "RCC Índice Base 100 Sesión\nCampos: Periodo=1 | Factor=100\nEsperado: Normaliza el rendimiento desde la apertura de sesión en base 100 para comparar activos.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0) sOpen = Math.Max(1e-9, Open[0]);
 			Values[0][0] = (Close[0] / sOpen) * Multiplier;
 		}
@@ -57,6 +60,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -66,18 +72,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccSessionIndex[] cacheRccSessionIndex;
-		public RccSessionIndex RccSessionIndex(int period, double multiplier)
+		public RccSessionIndex RccSessionIndex(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccSessionIndex(Input, period, multiplier);
+			return RccSessionIndex(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccSessionIndex RccSessionIndex(ISeries<double> input, int period, double multiplier)
+		public RccSessionIndex RccSessionIndex(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccSessionIndex != null)
 				for (int idx = 0; idx < cacheRccSessionIndex.Length; idx++)
-					if (cacheRccSessionIndex[idx] != null && cacheRccSessionIndex[idx].Period == period && Math.Abs(cacheRccSessionIndex[idx].Multiplier - multiplier) < 1e-9 && cacheRccSessionIndex[idx].EqualsInput(input))
+					if (cacheRccSessionIndex[idx] != null && cacheRccSessionIndex[idx].Period == period && Math.Abs(cacheRccSessionIndex[idx].Multiplier - multiplier) < 1e-9 && cacheRccSessionIndex[idx].MostrarGuia == mostrarGuia && cacheRccSessionIndex[idx].EqualsInput(input))
 						return cacheRccSessionIndex[idx];
-			return CacheIndicator<RccSessionIndex>(new RccSessionIndex() { Period = period, Multiplier = multiplier }, input, ref cacheRccSessionIndex);
+			return CacheIndicator<RccSessionIndex>(new RccSessionIndex() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccSessionIndex);
 		}
 	}
 }
@@ -86,14 +92,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccSessionIndex RccSessionIndex(int period, double multiplier)
+		public Indicators.RccSessionIndex RccSessionIndex(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSessionIndex(Input, period, multiplier);
+			return indicator.RccSessionIndex(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccSessionIndex RccSessionIndex(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccSessionIndex RccSessionIndex(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSessionIndex(input, period, multiplier);
+			return indicator.RccSessionIndex(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -102,14 +108,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccSessionIndex RccSessionIndex(int period, double multiplier)
+		public Indicators.RccSessionIndex RccSessionIndex(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSessionIndex(Input, period, multiplier);
+			return indicator.RccSessionIndex(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccSessionIndex RccSessionIndex(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccSessionIndex RccSessionIndex(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSessionIndex(input, period, multiplier);
+			return indicator.RccSessionIndex(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

@@ -36,11 +36,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 14;
 				AddPlot(Brushes.Crimson, "UlcerIndex");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccUlcerIndexGuia", "RCC Ulcer Index\nCampos: Periodo Ulcer=14\nEsperado: Mide la profundidad y duración de retrocesos recientes respecto al máximo de N barras.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double sumSq = 0.0;
 			for (int i = 0; i < Period; i++)
@@ -57,6 +60,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(3, int.MaxValue)]
 		[Display(Name = "Periodo Ulcer", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -66,18 +72,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccUlcerIndex[] cacheRccUlcerIndex;
-		public RccUlcerIndex RccUlcerIndex(int period)
+		public RccUlcerIndex RccUlcerIndex(int period, bool mostrarGuia)
 		{
-			return RccUlcerIndex(Input, period);
+			return RccUlcerIndex(Input, period, mostrarGuia);
 		}
 
-		public RccUlcerIndex RccUlcerIndex(ISeries<double> input, int period)
+		public RccUlcerIndex RccUlcerIndex(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccUlcerIndex != null)
 				for (int idx = 0; idx < cacheRccUlcerIndex.Length; idx++)
-					if (cacheRccUlcerIndex[idx] != null && cacheRccUlcerIndex[idx].Period == period && cacheRccUlcerIndex[idx].EqualsInput(input))
+					if (cacheRccUlcerIndex[idx] != null && cacheRccUlcerIndex[idx].Period == period && cacheRccUlcerIndex[idx].MostrarGuia == mostrarGuia && cacheRccUlcerIndex[idx].EqualsInput(input))
 						return cacheRccUlcerIndex[idx];
-			return CacheIndicator<RccUlcerIndex>(new RccUlcerIndex() { Period = period }, input, ref cacheRccUlcerIndex);
+			return CacheIndicator<RccUlcerIndex>(new RccUlcerIndex() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccUlcerIndex);
 		}
 	}
 }
@@ -86,14 +92,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccUlcerIndex RccUlcerIndex(int period)
+		public Indicators.RccUlcerIndex RccUlcerIndex(int period, bool mostrarGuia)
 		{
-			return indicator.RccUlcerIndex(Input, period);
+			return indicator.RccUlcerIndex(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccUlcerIndex RccUlcerIndex(ISeries<double> input, int period)
+		public Indicators.RccUlcerIndex RccUlcerIndex(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccUlcerIndex(input, period);
+			return indicator.RccUlcerIndex(input, period, mostrarGuia);
 		}
 	}
 }
@@ -102,14 +108,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccUlcerIndex RccUlcerIndex(int period)
+		public Indicators.RccUlcerIndex RccUlcerIndex(int period, bool mostrarGuia)
 		{
-			return indicator.RccUlcerIndex(Input, period);
+			return indicator.RccUlcerIndex(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccUlcerIndex RccUlcerIndex(ISeries<double> input, int period)
+		public Indicators.RccUlcerIndex RccUlcerIndex(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccUlcerIndex(input, period);
+			return indicator.RccUlcerIndex(input, period, mostrarGuia);
 		}
 	}
 }

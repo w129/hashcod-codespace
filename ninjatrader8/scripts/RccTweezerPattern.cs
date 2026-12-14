@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ToleranceTicks = 2;
 				AddPlot(new Stroke(Brushes.ForestGreen, 3), PlotStyle.Dot, "TweezerBottom");
 				AddPlot(new Stroke(Brushes.Crimson, 3), PlotStyle.Dot, "TweezerTop");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccTweezerPatternGuia", "RCC Patrón Pinzas (Tweezer)\nCampos: Tolerancia en ticks=2\nEsperado: Señala techos o suelos gemelos con extremos separados por muy pocos ticks.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < 1) return;
 			double tol = ToleranceTicks * TickSize;
 			if (Close[1] < Open[1] && Close[0] > Open[0] && Math.Abs(Low[0] - Low[1]) <= tol) Values[0][0] = Low[0] - TickSize * 3;
@@ -52,6 +55,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, int.MaxValue)]
 		[Display(Name = "Tolerancia en ticks", Order = 1, GroupName = "Parametros")]
 		public int ToleranceTicks { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -61,18 +67,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccTweezerPattern[] cacheRccTweezerPattern;
-		public RccTweezerPattern RccTweezerPattern(int toleranceTicks)
+		public RccTweezerPattern RccTweezerPattern(int toleranceTicks, bool mostrarGuia)
 		{
-			return RccTweezerPattern(Input, toleranceTicks);
+			return RccTweezerPattern(Input, toleranceTicks, mostrarGuia);
 		}
 
-		public RccTweezerPattern RccTweezerPattern(ISeries<double> input, int toleranceTicks)
+		public RccTweezerPattern RccTweezerPattern(ISeries<double> input, int toleranceTicks, bool mostrarGuia)
 		{
 			if (cacheRccTweezerPattern != null)
 				for (int idx = 0; idx < cacheRccTweezerPattern.Length; idx++)
-					if (cacheRccTweezerPattern[idx] != null && cacheRccTweezerPattern[idx].ToleranceTicks == toleranceTicks && cacheRccTweezerPattern[idx].EqualsInput(input))
+					if (cacheRccTweezerPattern[idx] != null && cacheRccTweezerPattern[idx].ToleranceTicks == toleranceTicks && cacheRccTweezerPattern[idx].MostrarGuia == mostrarGuia && cacheRccTweezerPattern[idx].EqualsInput(input))
 						return cacheRccTweezerPattern[idx];
-			return CacheIndicator<RccTweezerPattern>(new RccTweezerPattern() { ToleranceTicks = toleranceTicks }, input, ref cacheRccTweezerPattern);
+			return CacheIndicator<RccTweezerPattern>(new RccTweezerPattern() { ToleranceTicks = toleranceTicks, MostrarGuia = mostrarGuia }, input, ref cacheRccTweezerPattern);
 		}
 	}
 }
@@ -81,14 +87,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccTweezerPattern RccTweezerPattern(int toleranceTicks)
+		public Indicators.RccTweezerPattern RccTweezerPattern(int toleranceTicks, bool mostrarGuia)
 		{
-			return indicator.RccTweezerPattern(Input, toleranceTicks);
+			return indicator.RccTweezerPattern(Input, toleranceTicks, mostrarGuia);
 		}
 
-		public Indicators.RccTweezerPattern RccTweezerPattern(ISeries<double> input, int toleranceTicks)
+		public Indicators.RccTweezerPattern RccTweezerPattern(ISeries<double> input, int toleranceTicks, bool mostrarGuia)
 		{
-			return indicator.RccTweezerPattern(input, toleranceTicks);
+			return indicator.RccTweezerPattern(input, toleranceTicks, mostrarGuia);
 		}
 	}
 }
@@ -97,14 +103,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccTweezerPattern RccTweezerPattern(int toleranceTicks)
+		public Indicators.RccTweezerPattern RccTweezerPattern(int toleranceTicks, bool mostrarGuia)
 		{
-			return indicator.RccTweezerPattern(Input, toleranceTicks);
+			return indicator.RccTweezerPattern(Input, toleranceTicks, mostrarGuia);
 		}
 
-		public Indicators.RccTweezerPattern RccTweezerPattern(ISeries<double> input, int toleranceTicks)
+		public Indicators.RccTweezerPattern RccTweezerPattern(ISeries<double> input, int toleranceTicks, bool mostrarGuia)
 		{
-			return indicator.RccTweezerPattern(input, toleranceTicks);
+			return indicator.RccTweezerPattern(input, toleranceTicks, mostrarGuia);
 		}
 	}
 }

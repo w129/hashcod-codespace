@@ -35,11 +35,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 3), PlotStyle.Dot, "OutsideBar");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccOutsideBarGuia", "RCC Detector Outside Bar\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Marca velas envolventes de rango completo (High mayor y Low menor que la previa).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < 1) return;
 			if (High[0] > High[1] && Low[0] < Low[1])
 			{
@@ -48,6 +51,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			}
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -57,18 +63,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccOutsideBar[] cacheRccOutsideBar;
-		public RccOutsideBar RccOutsideBar()
+		public RccOutsideBar RccOutsideBar(bool mostrarGuia)
 		{
-			return RccOutsideBar(Input);
+			return RccOutsideBar(Input, mostrarGuia);
 		}
 
-		public RccOutsideBar RccOutsideBar(ISeries<double> input)
+		public RccOutsideBar RccOutsideBar(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccOutsideBar != null)
 				for (int idx = 0; idx < cacheRccOutsideBar.Length; idx++)
-					if (cacheRccOutsideBar[idx] != null && cacheRccOutsideBar[idx].EqualsInput(input))
+					if (cacheRccOutsideBar[idx] != null && cacheRccOutsideBar[idx].MostrarGuia == mostrarGuia && cacheRccOutsideBar[idx].EqualsInput(input))
 						return cacheRccOutsideBar[idx];
-			return CacheIndicator<RccOutsideBar>(new RccOutsideBar(), input, ref cacheRccOutsideBar);
+			return CacheIndicator<RccOutsideBar>(new RccOutsideBar() { MostrarGuia = mostrarGuia }, input, ref cacheRccOutsideBar);
 		}
 	}
 }
@@ -77,14 +83,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccOutsideBar RccOutsideBar()
+		public Indicators.RccOutsideBar RccOutsideBar(bool mostrarGuia)
 		{
-			return indicator.RccOutsideBar(Input);
+			return indicator.RccOutsideBar(Input, mostrarGuia);
 		}
 
-		public Indicators.RccOutsideBar RccOutsideBar(ISeries<double> input)
+		public Indicators.RccOutsideBar RccOutsideBar(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccOutsideBar(input);
+			return indicator.RccOutsideBar(input, mostrarGuia);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccOutsideBar RccOutsideBar()
+		public Indicators.RccOutsideBar RccOutsideBar(bool mostrarGuia)
 		{
-			return indicator.RccOutsideBar(Input);
+			return indicator.RccOutsideBar(Input, mostrarGuia);
 		}
 
-		public Indicators.RccOutsideBar RccOutsideBar(ISeries<double> input)
+		public Indicators.RccOutsideBar RccOutsideBar(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccOutsideBar(input);
+			return indicator.RccOutsideBar(input, mostrarGuia);
 		}
 	}
 }

@@ -36,11 +36,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				MaxBodyPct = 0.1;
 				AddPlot(new Stroke(Brushes.DimGray, 3), PlotStyle.Dot, "Doji");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccDojiScannerGuia", "RCC Escáner Doji\nCampos: Cuerpo maximo (0-1)=0.1\nEsperado: Detecta velas de indecisión Doji cuyo cuerpo representa menos del 10% del rango.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double rng = High[0] - Low[0];
 			if (rng <= TickSize) return;
 			if (Math.Abs(Close[0] - Open[0]) / rng <= MaxBodyPct) Values[0][0] = High[0] + TickSize * 3;
@@ -50,6 +53,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.01, double.MaxValue)]
 		[Display(Name = "Cuerpo maximo (0-1)", Order = 1, GroupName = "Parametros")]
 		public double MaxBodyPct { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -59,18 +65,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccDojiScanner[] cacheRccDojiScanner;
-		public RccDojiScanner RccDojiScanner(double maxBodyPct)
+		public RccDojiScanner RccDojiScanner(double maxBodyPct, bool mostrarGuia)
 		{
-			return RccDojiScanner(Input, maxBodyPct);
+			return RccDojiScanner(Input, maxBodyPct, mostrarGuia);
 		}
 
-		public RccDojiScanner RccDojiScanner(ISeries<double> input, double maxBodyPct)
+		public RccDojiScanner RccDojiScanner(ISeries<double> input, double maxBodyPct, bool mostrarGuia)
 		{
 			if (cacheRccDojiScanner != null)
 				for (int idx = 0; idx < cacheRccDojiScanner.Length; idx++)
-					if (cacheRccDojiScanner[idx] != null && Math.Abs(cacheRccDojiScanner[idx].MaxBodyPct - maxBodyPct) < 1e-9 && cacheRccDojiScanner[idx].EqualsInput(input))
+					if (cacheRccDojiScanner[idx] != null && Math.Abs(cacheRccDojiScanner[idx].MaxBodyPct - maxBodyPct) < 1e-9 && cacheRccDojiScanner[idx].MostrarGuia == mostrarGuia && cacheRccDojiScanner[idx].EqualsInput(input))
 						return cacheRccDojiScanner[idx];
-			return CacheIndicator<RccDojiScanner>(new RccDojiScanner() { MaxBodyPct = maxBodyPct }, input, ref cacheRccDojiScanner);
+			return CacheIndicator<RccDojiScanner>(new RccDojiScanner() { MaxBodyPct = maxBodyPct, MostrarGuia = mostrarGuia }, input, ref cacheRccDojiScanner);
 		}
 	}
 }
@@ -79,14 +85,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccDojiScanner RccDojiScanner(double maxBodyPct)
+		public Indicators.RccDojiScanner RccDojiScanner(double maxBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccDojiScanner(Input, maxBodyPct);
+			return indicator.RccDojiScanner(Input, maxBodyPct, mostrarGuia);
 		}
 
-		public Indicators.RccDojiScanner RccDojiScanner(ISeries<double> input, double maxBodyPct)
+		public Indicators.RccDojiScanner RccDojiScanner(ISeries<double> input, double maxBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccDojiScanner(input, maxBodyPct);
+			return indicator.RccDojiScanner(input, maxBodyPct, mostrarGuia);
 		}
 	}
 }
@@ -95,14 +101,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccDojiScanner RccDojiScanner(double maxBodyPct)
+		public Indicators.RccDojiScanner RccDojiScanner(double maxBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccDojiScanner(Input, maxBodyPct);
+			return indicator.RccDojiScanner(Input, maxBodyPct, mostrarGuia);
 		}
 
-		public Indicators.RccDojiScanner RccDojiScanner(ISeries<double> input, double maxBodyPct)
+		public Indicators.RccDojiScanner RccDojiScanner(ISeries<double> input, double maxBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccDojiScanner(input, maxBodyPct);
+			return indicator.RccDojiScanner(input, maxBodyPct, mostrarGuia);
 		}
 	}
 }

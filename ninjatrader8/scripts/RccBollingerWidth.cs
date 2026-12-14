@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Period = 20;
 				Multiplier = 2;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Line, "BBWidth%");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccBollingerWidthGuia", "RCC Ancho de Bollinger\nCampos: Periodo=20 | Desviaciones=2\nEsperado: Mide la compresión porcentual de las Bandas de Bollinger para anticipar explosiones.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			var bb = Bollinger(Multiplier, Period);
 			double mid = Math.Max(1e-9, Math.Abs(bb.Middle[0]));
@@ -56,6 +59,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.5, double.MaxValue)]
 		[Display(Name = "Desviaciones", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -65,18 +71,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccBollingerWidth[] cacheRccBollingerWidth;
-		public RccBollingerWidth RccBollingerWidth(int period, double multiplier)
+		public RccBollingerWidth RccBollingerWidth(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccBollingerWidth(Input, period, multiplier);
+			return RccBollingerWidth(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccBollingerWidth RccBollingerWidth(ISeries<double> input, int period, double multiplier)
+		public RccBollingerWidth RccBollingerWidth(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccBollingerWidth != null)
 				for (int idx = 0; idx < cacheRccBollingerWidth.Length; idx++)
-					if (cacheRccBollingerWidth[idx] != null && cacheRccBollingerWidth[idx].Period == period && Math.Abs(cacheRccBollingerWidth[idx].Multiplier - multiplier) < 1e-9 && cacheRccBollingerWidth[idx].EqualsInput(input))
+					if (cacheRccBollingerWidth[idx] != null && cacheRccBollingerWidth[idx].Period == period && Math.Abs(cacheRccBollingerWidth[idx].Multiplier - multiplier) < 1e-9 && cacheRccBollingerWidth[idx].MostrarGuia == mostrarGuia && cacheRccBollingerWidth[idx].EqualsInput(input))
 						return cacheRccBollingerWidth[idx];
-			return CacheIndicator<RccBollingerWidth>(new RccBollingerWidth() { Period = period, Multiplier = multiplier }, input, ref cacheRccBollingerWidth);
+			return CacheIndicator<RccBollingerWidth>(new RccBollingerWidth() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccBollingerWidth);
 		}
 	}
 }
@@ -85,14 +91,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccBollingerWidth RccBollingerWidth(int period, double multiplier)
+		public Indicators.RccBollingerWidth RccBollingerWidth(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccBollingerWidth(Input, period, multiplier);
+			return indicator.RccBollingerWidth(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccBollingerWidth RccBollingerWidth(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccBollingerWidth RccBollingerWidth(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccBollingerWidth(input, period, multiplier);
+			return indicator.RccBollingerWidth(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -101,14 +107,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccBollingerWidth RccBollingerWidth(int period, double multiplier)
+		public Indicators.RccBollingerWidth RccBollingerWidth(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccBollingerWidth(Input, period, multiplier);
+			return indicator.RccBollingerWidth(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccBollingerWidth RccBollingerWidth(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccBollingerWidth RccBollingerWidth(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccBollingerWidth(input, period, multiplier);
+			return indicator.RccBollingerWidth(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

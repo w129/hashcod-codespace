@@ -36,17 +36,23 @@ namespace NinjaTrader.NinjaScript.Indicators
 				DrawOnPricePanel = true;
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccDayOfWeekStatsGuia", "RCC Rango por Día Semana\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Muestra en pantalla el rango acumulado del día junto al día de la semana activo.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0) { sHigh = High[0]; sLow = Low[0]; }
 			else { if (High[0] > sHigh) sHigh = High[0]; if (Low[0] < sLow) sLow = Low[0]; }
 			string txt = string.Format(CultureInfo.InvariantCulture, "{0} | Rango hoy: {1:0.00} pts", Time[0].DayOfWeek, sHigh - sLow);
-			Draw.TextFixed(this, "RccDayOfWeekStats", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccDayOfWeekStats", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -56,18 +62,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccDayOfWeekStats[] cacheRccDayOfWeekStats;
-		public RccDayOfWeekStats RccDayOfWeekStats()
+		public RccDayOfWeekStats RccDayOfWeekStats(bool mostrarGuia)
 		{
-			return RccDayOfWeekStats(Input);
+			return RccDayOfWeekStats(Input, mostrarGuia);
 		}
 
-		public RccDayOfWeekStats RccDayOfWeekStats(ISeries<double> input)
+		public RccDayOfWeekStats RccDayOfWeekStats(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccDayOfWeekStats != null)
 				for (int idx = 0; idx < cacheRccDayOfWeekStats.Length; idx++)
-					if (cacheRccDayOfWeekStats[idx] != null && cacheRccDayOfWeekStats[idx].EqualsInput(input))
+					if (cacheRccDayOfWeekStats[idx] != null && cacheRccDayOfWeekStats[idx].MostrarGuia == mostrarGuia && cacheRccDayOfWeekStats[idx].EqualsInput(input))
 						return cacheRccDayOfWeekStats[idx];
-			return CacheIndicator<RccDayOfWeekStats>(new RccDayOfWeekStats(), input, ref cacheRccDayOfWeekStats);
+			return CacheIndicator<RccDayOfWeekStats>(new RccDayOfWeekStats() { MostrarGuia = mostrarGuia }, input, ref cacheRccDayOfWeekStats);
 		}
 	}
 }
@@ -76,14 +82,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccDayOfWeekStats RccDayOfWeekStats()
+		public Indicators.RccDayOfWeekStats RccDayOfWeekStats(bool mostrarGuia)
 		{
-			return indicator.RccDayOfWeekStats(Input);
+			return indicator.RccDayOfWeekStats(Input, mostrarGuia);
 		}
 
-		public Indicators.RccDayOfWeekStats RccDayOfWeekStats(ISeries<double> input)
+		public Indicators.RccDayOfWeekStats RccDayOfWeekStats(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccDayOfWeekStats(input);
+			return indicator.RccDayOfWeekStats(input, mostrarGuia);
 		}
 	}
 }
@@ -92,14 +98,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccDayOfWeekStats RccDayOfWeekStats()
+		public Indicators.RccDayOfWeekStats RccDayOfWeekStats(bool mostrarGuia)
 		{
-			return indicator.RccDayOfWeekStats(Input);
+			return indicator.RccDayOfWeekStats(Input, mostrarGuia);
 		}
 
-		public Indicators.RccDayOfWeekStats RccDayOfWeekStats(ISeries<double> input)
+		public Indicators.RccDayOfWeekStats RccDayOfWeekStats(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccDayOfWeekStats(input);
+			return indicator.RccDayOfWeekStats(input, mostrarGuia);
 		}
 	}
 }

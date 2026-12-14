@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Smooth = 14;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "BOP");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccBopPressureGuia", "RCC Balance of Power\nCampos: Suavizado BOP=14\nEsperado: Mide el dominio comprador/vendedor por vela suavizado con SMA.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Smooth) return;
 			double v = BOP(Smooth)[0];
 			Values[0][0] = v;
@@ -52,6 +55,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Suavizado BOP", Order = 1, GroupName = "Parametros")]
 		public int Smooth { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -61,18 +67,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccBopPressure[] cacheRccBopPressure;
-		public RccBopPressure RccBopPressure(int smooth)
+		public RccBopPressure RccBopPressure(int smooth, bool mostrarGuia)
 		{
-			return RccBopPressure(Input, smooth);
+			return RccBopPressure(Input, smooth, mostrarGuia);
 		}
 
-		public RccBopPressure RccBopPressure(ISeries<double> input, int smooth)
+		public RccBopPressure RccBopPressure(ISeries<double> input, int smooth, bool mostrarGuia)
 		{
 			if (cacheRccBopPressure != null)
 				for (int idx = 0; idx < cacheRccBopPressure.Length; idx++)
-					if (cacheRccBopPressure[idx] != null && cacheRccBopPressure[idx].Smooth == smooth && cacheRccBopPressure[idx].EqualsInput(input))
+					if (cacheRccBopPressure[idx] != null && cacheRccBopPressure[idx].Smooth == smooth && cacheRccBopPressure[idx].MostrarGuia == mostrarGuia && cacheRccBopPressure[idx].EqualsInput(input))
 						return cacheRccBopPressure[idx];
-			return CacheIndicator<RccBopPressure>(new RccBopPressure() { Smooth = smooth }, input, ref cacheRccBopPressure);
+			return CacheIndicator<RccBopPressure>(new RccBopPressure() { Smooth = smooth, MostrarGuia = mostrarGuia }, input, ref cacheRccBopPressure);
 		}
 	}
 }
@@ -81,14 +87,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccBopPressure RccBopPressure(int smooth)
+		public Indicators.RccBopPressure RccBopPressure(int smooth, bool mostrarGuia)
 		{
-			return indicator.RccBopPressure(Input, smooth);
+			return indicator.RccBopPressure(Input, smooth, mostrarGuia);
 		}
 
-		public Indicators.RccBopPressure RccBopPressure(ISeries<double> input, int smooth)
+		public Indicators.RccBopPressure RccBopPressure(ISeries<double> input, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccBopPressure(input, smooth);
+			return indicator.RccBopPressure(input, smooth, mostrarGuia);
 		}
 	}
 }
@@ -97,14 +103,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccBopPressure RccBopPressure(int smooth)
+		public Indicators.RccBopPressure RccBopPressure(int smooth, bool mostrarGuia)
 		{
-			return indicator.RccBopPressure(Input, smooth);
+			return indicator.RccBopPressure(Input, smooth, mostrarGuia);
 		}
 
-		public Indicators.RccBopPressure RccBopPressure(ISeries<double> input, int smooth)
+		public Indicators.RccBopPressure RccBopPressure(ISeries<double> input, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccBopPressure(input, smooth);
+			return indicator.RccBopPressure(input, smooth, mostrarGuia);
 		}
 	}
 }

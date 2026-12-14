@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				SlowPeriod = 21;
 				AddPlot(Brushes.ForestGreen, "TEMA Rapida");
 				AddPlot(Brushes.Crimson, "TEMA Lenta");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccTemaCrossGuia", "RCC Cruce TEMA\nCampos: Periodo rapido=9 | Periodo lento=21\nEsperado: Cruce de dos Triple EMA (9 y 21) para entradas tempranas con menor retardo.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < SlowPeriod + 2) return;
 			double f = TEMA(FastPeriod)[0];
 			double s = TEMA(SlowPeriod)[0];
@@ -62,6 +65,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(3, int.MaxValue)]
 		[Display(Name = "Periodo lento", Order = 2, GroupName = "Parametros")]
 		public int SlowPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -71,18 +77,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccTemaCross[] cacheRccTemaCross;
-		public RccTemaCross RccTemaCross(int fastPeriod, int slowPeriod)
+		public RccTemaCross RccTemaCross(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return RccTemaCross(Input, fastPeriod, slowPeriod);
+			return RccTemaCross(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public RccTemaCross RccTemaCross(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public RccTemaCross RccTemaCross(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
 			if (cacheRccTemaCross != null)
 				for (int idx = 0; idx < cacheRccTemaCross.Length; idx++)
-					if (cacheRccTemaCross[idx] != null && cacheRccTemaCross[idx].FastPeriod == fastPeriod && cacheRccTemaCross[idx].SlowPeriod == slowPeriod && cacheRccTemaCross[idx].EqualsInput(input))
+					if (cacheRccTemaCross[idx] != null && cacheRccTemaCross[idx].FastPeriod == fastPeriod && cacheRccTemaCross[idx].SlowPeriod == slowPeriod && cacheRccTemaCross[idx].MostrarGuia == mostrarGuia && cacheRccTemaCross[idx].EqualsInput(input))
 						return cacheRccTemaCross[idx];
-			return CacheIndicator<RccTemaCross>(new RccTemaCross() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod }, input, ref cacheRccTemaCross);
+			return CacheIndicator<RccTemaCross>(new RccTemaCross() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccTemaCross);
 		}
 	}
 }
@@ -91,14 +97,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccTemaCross RccTemaCross(int fastPeriod, int slowPeriod)
+		public Indicators.RccTemaCross RccTemaCross(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccTemaCross(Input, fastPeriod, slowPeriod);
+			return indicator.RccTemaCross(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccTemaCross RccTemaCross(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public Indicators.RccTemaCross RccTemaCross(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccTemaCross(input, fastPeriod, slowPeriod);
+			return indicator.RccTemaCross(input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }
@@ -107,14 +113,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccTemaCross RccTemaCross(int fastPeriod, int slowPeriod)
+		public Indicators.RccTemaCross RccTemaCross(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccTemaCross(Input, fastPeriod, slowPeriod);
+			return indicator.RccTemaCross(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccTemaCross RccTemaCross(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public Indicators.RccTemaCross RccTemaCross(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccTemaCross(input, fastPeriod, slowPeriod);
+			return indicator.RccTemaCross(input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }

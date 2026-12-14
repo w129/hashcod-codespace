@@ -36,13 +36,16 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 30;
 				Multiplier = 1;
-				AddPlot(Brushes.DarkSlateBlue, "Kurtosis");
+				AddPlot(Brushes.DeepSkyBlue, "Kurtosis");
 				AddLine(Brushes.Gray, 0, "0");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccKurtosisRollingGuia", "RCC Curtosis de Retornos\nCampos: Periodo=30 | Multiplicador / Umbral=1\nEsperado: Mide el exceso de colas pesadas (riesgo de saltos extremos) en ventana móvil.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 1) return;
 			double[] rets = new double[Period];
 			double mean = 0;
@@ -62,6 +65,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -71,18 +77,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccKurtosisRolling[] cacheRccKurtosisRolling;
-		public RccKurtosisRolling RccKurtosisRolling(int period, double multiplier)
+		public RccKurtosisRolling RccKurtosisRolling(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccKurtosisRolling(Input, period, multiplier);
+			return RccKurtosisRolling(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccKurtosisRolling RccKurtosisRolling(ISeries<double> input, int period, double multiplier)
+		public RccKurtosisRolling RccKurtosisRolling(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccKurtosisRolling != null)
 				for (int idx = 0; idx < cacheRccKurtosisRolling.Length; idx++)
-					if (cacheRccKurtosisRolling[idx] != null && cacheRccKurtosisRolling[idx].Period == period && Math.Abs(cacheRccKurtosisRolling[idx].Multiplier - multiplier) < 1e-9 && cacheRccKurtosisRolling[idx].EqualsInput(input))
+					if (cacheRccKurtosisRolling[idx] != null && cacheRccKurtosisRolling[idx].Period == period && Math.Abs(cacheRccKurtosisRolling[idx].Multiplier - multiplier) < 1e-9 && cacheRccKurtosisRolling[idx].MostrarGuia == mostrarGuia && cacheRccKurtosisRolling[idx].EqualsInput(input))
 						return cacheRccKurtosisRolling[idx];
-			return CacheIndicator<RccKurtosisRolling>(new RccKurtosisRolling() { Period = period, Multiplier = multiplier }, input, ref cacheRccKurtosisRolling);
+			return CacheIndicator<RccKurtosisRolling>(new RccKurtosisRolling() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccKurtosisRolling);
 		}
 	}
 }
@@ -91,14 +97,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccKurtosisRolling RccKurtosisRolling(int period, double multiplier)
+		public Indicators.RccKurtosisRolling RccKurtosisRolling(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccKurtosisRolling(Input, period, multiplier);
+			return indicator.RccKurtosisRolling(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccKurtosisRolling RccKurtosisRolling(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccKurtosisRolling RccKurtosisRolling(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccKurtosisRolling(input, period, multiplier);
+			return indicator.RccKurtosisRolling(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -107,14 +113,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccKurtosisRolling RccKurtosisRolling(int period, double multiplier)
+		public Indicators.RccKurtosisRolling RccKurtosisRolling(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccKurtosisRolling(Input, period, multiplier);
+			return indicator.RccKurtosisRolling(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccKurtosisRolling RccKurtosisRolling(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccKurtosisRolling RccKurtosisRolling(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccKurtosisRolling(input, period, multiplier);
+			return indicator.RccKurtosisRolling(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

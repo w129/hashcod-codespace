@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				AddPlot(new Stroke(Brushes.ForestGreen, 2), PlotStyle.Bar, "Streak");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccConsecutiveBarsGuia", "RCC Rachas de Velas\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Cuenta cuántas velas alcistas (+) o bajistas (-) consecutivas acumula el gráfico.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Close[0] > Open[0]) streak = streak > 0 ? streak + 1 : 1;
 			else if (Close[0] < Open[0]) streak = streak < 0 ? streak - 1 : -1;
 			else streak = 0;
@@ -50,6 +53,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			PlotBrushes[0][0] = streak >= 0 ? Brushes.ForestGreen : Brushes.Crimson;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -59,18 +65,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccConsecutiveBars[] cacheRccConsecutiveBars;
-		public RccConsecutiveBars RccConsecutiveBars()
+		public RccConsecutiveBars RccConsecutiveBars(bool mostrarGuia)
 		{
-			return RccConsecutiveBars(Input);
+			return RccConsecutiveBars(Input, mostrarGuia);
 		}
 
-		public RccConsecutiveBars RccConsecutiveBars(ISeries<double> input)
+		public RccConsecutiveBars RccConsecutiveBars(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccConsecutiveBars != null)
 				for (int idx = 0; idx < cacheRccConsecutiveBars.Length; idx++)
-					if (cacheRccConsecutiveBars[idx] != null && cacheRccConsecutiveBars[idx].EqualsInput(input))
+					if (cacheRccConsecutiveBars[idx] != null && cacheRccConsecutiveBars[idx].MostrarGuia == mostrarGuia && cacheRccConsecutiveBars[idx].EqualsInput(input))
 						return cacheRccConsecutiveBars[idx];
-			return CacheIndicator<RccConsecutiveBars>(new RccConsecutiveBars(), input, ref cacheRccConsecutiveBars);
+			return CacheIndicator<RccConsecutiveBars>(new RccConsecutiveBars() { MostrarGuia = mostrarGuia }, input, ref cacheRccConsecutiveBars);
 		}
 	}
 }
@@ -79,14 +85,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccConsecutiveBars RccConsecutiveBars()
+		public Indicators.RccConsecutiveBars RccConsecutiveBars(bool mostrarGuia)
 		{
-			return indicator.RccConsecutiveBars(Input);
+			return indicator.RccConsecutiveBars(Input, mostrarGuia);
 		}
 
-		public Indicators.RccConsecutiveBars RccConsecutiveBars(ISeries<double> input)
+		public Indicators.RccConsecutiveBars RccConsecutiveBars(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccConsecutiveBars(input);
+			return indicator.RccConsecutiveBars(input, mostrarGuia);
 		}
 	}
 }
@@ -95,14 +101,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccConsecutiveBars RccConsecutiveBars()
+		public Indicators.RccConsecutiveBars RccConsecutiveBars(bool mostrarGuia)
 		{
-			return indicator.RccConsecutiveBars(Input);
+			return indicator.RccConsecutiveBars(Input, mostrarGuia);
 		}
 
-		public Indicators.RccConsecutiveBars RccConsecutiveBars(ISeries<double> input)
+		public Indicators.RccConsecutiveBars RccConsecutiveBars(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccConsecutiveBars(input);
+			return indicator.RccConsecutiveBars(input, mostrarGuia);
 		}
 	}
 }

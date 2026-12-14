@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Line, "CumDelta");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccCumDeltaProxyGuia", "RCC Delta Acumulado Sesión\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Acumula el delta estimado desde el inicio de cada sesión sin requerir feed Level 2.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0) cumDelta = 0.0;
 			double rng = Math.Max(TickSize, High[0] - Low[0]);
 			double clv = ((Close[0] - Low[0]) - (High[0] - Close[0])) / rng;
@@ -51,6 +54,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			PlotBrushes[0][0] = cumDelta >= 0 ? Brushes.ForestGreen : Brushes.Crimson;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -60,18 +66,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccCumDeltaProxy[] cacheRccCumDeltaProxy;
-		public RccCumDeltaProxy RccCumDeltaProxy()
+		public RccCumDeltaProxy RccCumDeltaProxy(bool mostrarGuia)
 		{
-			return RccCumDeltaProxy(Input);
+			return RccCumDeltaProxy(Input, mostrarGuia);
 		}
 
-		public RccCumDeltaProxy RccCumDeltaProxy(ISeries<double> input)
+		public RccCumDeltaProxy RccCumDeltaProxy(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccCumDeltaProxy != null)
 				for (int idx = 0; idx < cacheRccCumDeltaProxy.Length; idx++)
-					if (cacheRccCumDeltaProxy[idx] != null && cacheRccCumDeltaProxy[idx].EqualsInput(input))
+					if (cacheRccCumDeltaProxy[idx] != null && cacheRccCumDeltaProxy[idx].MostrarGuia == mostrarGuia && cacheRccCumDeltaProxy[idx].EqualsInput(input))
 						return cacheRccCumDeltaProxy[idx];
-			return CacheIndicator<RccCumDeltaProxy>(new RccCumDeltaProxy(), input, ref cacheRccCumDeltaProxy);
+			return CacheIndicator<RccCumDeltaProxy>(new RccCumDeltaProxy() { MostrarGuia = mostrarGuia }, input, ref cacheRccCumDeltaProxy);
 		}
 	}
 }
@@ -80,14 +86,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccCumDeltaProxy RccCumDeltaProxy()
+		public Indicators.RccCumDeltaProxy RccCumDeltaProxy(bool mostrarGuia)
 		{
-			return indicator.RccCumDeltaProxy(Input);
+			return indicator.RccCumDeltaProxy(Input, mostrarGuia);
 		}
 
-		public Indicators.RccCumDeltaProxy RccCumDeltaProxy(ISeries<double> input)
+		public Indicators.RccCumDeltaProxy RccCumDeltaProxy(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccCumDeltaProxy(input);
+			return indicator.RccCumDeltaProxy(input, mostrarGuia);
 		}
 	}
 }
@@ -96,14 +102,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccCumDeltaProxy RccCumDeltaProxy()
+		public Indicators.RccCumDeltaProxy RccCumDeltaProxy(bool mostrarGuia)
 		{
-			return indicator.RccCumDeltaProxy(Input);
+			return indicator.RccCumDeltaProxy(Input, mostrarGuia);
 		}
 
-		public Indicators.RccCumDeltaProxy RccCumDeltaProxy(ISeries<double> input)
+		public Indicators.RccCumDeltaProxy RccCumDeltaProxy(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccCumDeltaProxy(input);
+			return indicator.RccCumDeltaProxy(input, mostrarGuia);
 		}
 	}
 }

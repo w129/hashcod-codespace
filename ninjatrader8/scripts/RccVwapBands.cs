@@ -40,16 +40,19 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Band1Mult = 1;
 				Band2Mult = 2;
-				AddPlot(Brushes.Black, "VWAP");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "VWAP");
 				AddPlot(Brushes.SteelBlue, "Upper1");
 				AddPlot(Brushes.SteelBlue, "Lower1");
 				AddPlot(Brushes.LightSlateGray, "Upper2");
 				AddPlot(Brushes.LightSlateGray, "Lower2");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccVwapBandsGuia", "RCC VWAP con Bandas σ\nCampos: Multiplicador banda 1=1 | Multiplicador banda 2=2\nEsperado: VWAP de sesión calculado sin requerir Order Flow+ con bandas de ±1σ y ±2σ.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0)
 			{
 				cumPv = 0;
@@ -79,6 +82,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.2, double.MaxValue)]
 		[Display(Name = "Multiplicador banda 2", Order = 2, GroupName = "Parametros")]
 		public double Band2Mult { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -88,18 +94,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccVwapBands[] cacheRccVwapBands;
-		public RccVwapBands RccVwapBands(double band1Mult, double band2Mult)
+		public RccVwapBands RccVwapBands(double band1Mult, double band2Mult, bool mostrarGuia)
 		{
-			return RccVwapBands(Input, band1Mult, band2Mult);
+			return RccVwapBands(Input, band1Mult, band2Mult, mostrarGuia);
 		}
 
-		public RccVwapBands RccVwapBands(ISeries<double> input, double band1Mult, double band2Mult)
+		public RccVwapBands RccVwapBands(ISeries<double> input, double band1Mult, double band2Mult, bool mostrarGuia)
 		{
 			if (cacheRccVwapBands != null)
 				for (int idx = 0; idx < cacheRccVwapBands.Length; idx++)
-					if (cacheRccVwapBands[idx] != null && Math.Abs(cacheRccVwapBands[idx].Band1Mult - band1Mult) < 1e-9 && Math.Abs(cacheRccVwapBands[idx].Band2Mult - band2Mult) < 1e-9 && cacheRccVwapBands[idx].EqualsInput(input))
+					if (cacheRccVwapBands[idx] != null && Math.Abs(cacheRccVwapBands[idx].Band1Mult - band1Mult) < 1e-9 && Math.Abs(cacheRccVwapBands[idx].Band2Mult - band2Mult) < 1e-9 && cacheRccVwapBands[idx].MostrarGuia == mostrarGuia && cacheRccVwapBands[idx].EqualsInput(input))
 						return cacheRccVwapBands[idx];
-			return CacheIndicator<RccVwapBands>(new RccVwapBands() { Band1Mult = band1Mult, Band2Mult = band2Mult }, input, ref cacheRccVwapBands);
+			return CacheIndicator<RccVwapBands>(new RccVwapBands() { Band1Mult = band1Mult, Band2Mult = band2Mult, MostrarGuia = mostrarGuia }, input, ref cacheRccVwapBands);
 		}
 	}
 }
@@ -108,14 +114,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccVwapBands RccVwapBands(double band1Mult, double band2Mult)
+		public Indicators.RccVwapBands RccVwapBands(double band1Mult, double band2Mult, bool mostrarGuia)
 		{
-			return indicator.RccVwapBands(Input, band1Mult, band2Mult);
+			return indicator.RccVwapBands(Input, band1Mult, band2Mult, mostrarGuia);
 		}
 
-		public Indicators.RccVwapBands RccVwapBands(ISeries<double> input, double band1Mult, double band2Mult)
+		public Indicators.RccVwapBands RccVwapBands(ISeries<double> input, double band1Mult, double band2Mult, bool mostrarGuia)
 		{
-			return indicator.RccVwapBands(input, band1Mult, band2Mult);
+			return indicator.RccVwapBands(input, band1Mult, band2Mult, mostrarGuia);
 		}
 	}
 }
@@ -124,14 +130,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccVwapBands RccVwapBands(double band1Mult, double band2Mult)
+		public Indicators.RccVwapBands RccVwapBands(double band1Mult, double band2Mult, bool mostrarGuia)
 		{
-			return indicator.RccVwapBands(Input, band1Mult, band2Mult);
+			return indicator.RccVwapBands(Input, band1Mult, band2Mult, mostrarGuia);
 		}
 
-		public Indicators.RccVwapBands RccVwapBands(ISeries<double> input, double band1Mult, double band2Mult)
+		public Indicators.RccVwapBands RccVwapBands(ISeries<double> input, double band1Mult, double band2Mult, bool mostrarGuia)
 		{
-			return indicator.RccVwapBands(input, band1Mult, band2Mult);
+			return indicator.RccVwapBands(input, band1Mult, band2Mult, mostrarGuia);
 		}
 	}
 }

@@ -40,6 +40,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				FastPeriod = 2;
 				SlowPeriod = 30;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Line, "KAMA");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -49,6 +50,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccKamaTrendGuia", "RCC KAMA Adaptativa\nCampos: Periodo eficiencia=10 | Constante rapida=2 | Constante lenta=30\nEsperado: Media adaptativa de Kaufman que frena en lateral y acelera cuando hay tendencia direccional.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < ErPeriod + 1) { kama[0] = Close[0]; Values[0][0] = Close[0]; return; }
 			double change = Math.Abs(Close[0] - Close[ErPeriod]);
 			double volatility = 0.0;
@@ -74,6 +77,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(5, int.MaxValue)]
 		[Display(Name = "Constante lenta", Order = 3, GroupName = "Parametros")]
 		public int SlowPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -83,18 +89,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccKamaTrend[] cacheRccKamaTrend;
-		public RccKamaTrend RccKamaTrend(int erPeriod, int fastPeriod, int slowPeriod)
+		public RccKamaTrend RccKamaTrend(int erPeriod, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return RccKamaTrend(Input, erPeriod, fastPeriod, slowPeriod);
+			return RccKamaTrend(Input, erPeriod, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public RccKamaTrend RccKamaTrend(ISeries<double> input, int erPeriod, int fastPeriod, int slowPeriod)
+		public RccKamaTrend RccKamaTrend(ISeries<double> input, int erPeriod, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
 			if (cacheRccKamaTrend != null)
 				for (int idx = 0; idx < cacheRccKamaTrend.Length; idx++)
-					if (cacheRccKamaTrend[idx] != null && cacheRccKamaTrend[idx].ErPeriod == erPeriod && cacheRccKamaTrend[idx].FastPeriod == fastPeriod && cacheRccKamaTrend[idx].SlowPeriod == slowPeriod && cacheRccKamaTrend[idx].EqualsInput(input))
+					if (cacheRccKamaTrend[idx] != null && cacheRccKamaTrend[idx].ErPeriod == erPeriod && cacheRccKamaTrend[idx].FastPeriod == fastPeriod && cacheRccKamaTrend[idx].SlowPeriod == slowPeriod && cacheRccKamaTrend[idx].MostrarGuia == mostrarGuia && cacheRccKamaTrend[idx].EqualsInput(input))
 						return cacheRccKamaTrend[idx];
-			return CacheIndicator<RccKamaTrend>(new RccKamaTrend() { ErPeriod = erPeriod, FastPeriod = fastPeriod, SlowPeriod = slowPeriod }, input, ref cacheRccKamaTrend);
+			return CacheIndicator<RccKamaTrend>(new RccKamaTrend() { ErPeriod = erPeriod, FastPeriod = fastPeriod, SlowPeriod = slowPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccKamaTrend);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccKamaTrend RccKamaTrend(int erPeriod, int fastPeriod, int slowPeriod)
+		public Indicators.RccKamaTrend RccKamaTrend(int erPeriod, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccKamaTrend(Input, erPeriod, fastPeriod, slowPeriod);
+			return indicator.RccKamaTrend(Input, erPeriod, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccKamaTrend RccKamaTrend(ISeries<double> input, int erPeriod, int fastPeriod, int slowPeriod)
+		public Indicators.RccKamaTrend RccKamaTrend(ISeries<double> input, int erPeriod, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccKamaTrend(input, erPeriod, fastPeriod, slowPeriod);
+			return indicator.RccKamaTrend(input, erPeriod, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }
@@ -119,14 +125,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccKamaTrend RccKamaTrend(int erPeriod, int fastPeriod, int slowPeriod)
+		public Indicators.RccKamaTrend RccKamaTrend(int erPeriod, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccKamaTrend(Input, erPeriod, fastPeriod, slowPeriod);
+			return indicator.RccKamaTrend(Input, erPeriod, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccKamaTrend RccKamaTrend(ISeries<double> input, int erPeriod, int fastPeriod, int slowPeriod)
+		public Indicators.RccKamaTrend RccKamaTrend(ISeries<double> input, int erPeriod, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccKamaTrend(input, erPeriod, fastPeriod, slowPeriod);
+			return indicator.RccKamaTrend(input, erPeriod, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }

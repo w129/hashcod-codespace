@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 1;
 				AddPlot(Brushes.RoyalBlue, "Slope");
 				AddLine(Brushes.Gray, 0, "0");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccLinearSlopeGuia", "RCC Pendiente OLS\nCampos: Periodo=20 | Multiplicador / Umbral=1\nEsperado: Pendiente de regresión lineal por mínimos cuadrados en ventana móvil de 20 barras.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			Values[0][0] = LinRegSlope(Period)[0];
 		}
@@ -55,6 +58,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -64,18 +70,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccLinearSlope[] cacheRccLinearSlope;
-		public RccLinearSlope RccLinearSlope(int period, double multiplier)
+		public RccLinearSlope RccLinearSlope(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccLinearSlope(Input, period, multiplier);
+			return RccLinearSlope(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccLinearSlope RccLinearSlope(ISeries<double> input, int period, double multiplier)
+		public RccLinearSlope RccLinearSlope(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccLinearSlope != null)
 				for (int idx = 0; idx < cacheRccLinearSlope.Length; idx++)
-					if (cacheRccLinearSlope[idx] != null && cacheRccLinearSlope[idx].Period == period && Math.Abs(cacheRccLinearSlope[idx].Multiplier - multiplier) < 1e-9 && cacheRccLinearSlope[idx].EqualsInput(input))
+					if (cacheRccLinearSlope[idx] != null && cacheRccLinearSlope[idx].Period == period && Math.Abs(cacheRccLinearSlope[idx].Multiplier - multiplier) < 1e-9 && cacheRccLinearSlope[idx].MostrarGuia == mostrarGuia && cacheRccLinearSlope[idx].EqualsInput(input))
 						return cacheRccLinearSlope[idx];
-			return CacheIndicator<RccLinearSlope>(new RccLinearSlope() { Period = period, Multiplier = multiplier }, input, ref cacheRccLinearSlope);
+			return CacheIndicator<RccLinearSlope>(new RccLinearSlope() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccLinearSlope);
 		}
 	}
 }
@@ -84,14 +90,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccLinearSlope RccLinearSlope(int period, double multiplier)
+		public Indicators.RccLinearSlope RccLinearSlope(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccLinearSlope(Input, period, multiplier);
+			return indicator.RccLinearSlope(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccLinearSlope RccLinearSlope(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccLinearSlope RccLinearSlope(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccLinearSlope(input, period, multiplier);
+			return indicator.RccLinearSlope(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -100,14 +106,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccLinearSlope RccLinearSlope(int period, double multiplier)
+		public Indicators.RccLinearSlope RccLinearSlope(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccLinearSlope(Input, period, multiplier);
+			return indicator.RccLinearSlope(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccLinearSlope RccLinearSlope(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccLinearSlope RccLinearSlope(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccLinearSlope(input, period, multiplier);
+			return indicator.RccLinearSlope(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

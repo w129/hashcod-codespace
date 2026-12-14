@@ -38,13 +38,16 @@ namespace NinjaTrader.NinjaScript.Indicators
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
 				AddPlot(Brushes.ForestGreen, "PrevHigh");
-				AddPlot(Brushes.Black, "PrevMid50");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "PrevMid50");
 				AddPlot(Brushes.Crimson, "PrevLow");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccPriorDayMidGuia", "RCC Punto Medio Día Previo\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Dibuja el 50% del rango del día anterior junto con su máximo y mínimo.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar == 0) { curH = High[0]; curL = Low[0]; return; }
 			if (Bars.IsFirstBarOfSession) { prevH = curH; prevL = curL; hasPrev = true; curH = High[0]; curL = Low[0]; }
 			else { if (High[0] > curH) curH = High[0]; if (Low[0] < curL) curL = Low[0]; }
@@ -54,6 +57,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			Values[2][0] = prevL;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -63,18 +69,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccPriorDayMid[] cacheRccPriorDayMid;
-		public RccPriorDayMid RccPriorDayMid()
+		public RccPriorDayMid RccPriorDayMid(bool mostrarGuia)
 		{
-			return RccPriorDayMid(Input);
+			return RccPriorDayMid(Input, mostrarGuia);
 		}
 
-		public RccPriorDayMid RccPriorDayMid(ISeries<double> input)
+		public RccPriorDayMid RccPriorDayMid(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccPriorDayMid != null)
 				for (int idx = 0; idx < cacheRccPriorDayMid.Length; idx++)
-					if (cacheRccPriorDayMid[idx] != null && cacheRccPriorDayMid[idx].EqualsInput(input))
+					if (cacheRccPriorDayMid[idx] != null && cacheRccPriorDayMid[idx].MostrarGuia == mostrarGuia && cacheRccPriorDayMid[idx].EqualsInput(input))
 						return cacheRccPriorDayMid[idx];
-			return CacheIndicator<RccPriorDayMid>(new RccPriorDayMid(), input, ref cacheRccPriorDayMid);
+			return CacheIndicator<RccPriorDayMid>(new RccPriorDayMid() { MostrarGuia = mostrarGuia }, input, ref cacheRccPriorDayMid);
 		}
 	}
 }
@@ -83,14 +89,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccPriorDayMid RccPriorDayMid()
+		public Indicators.RccPriorDayMid RccPriorDayMid(bool mostrarGuia)
 		{
-			return indicator.RccPriorDayMid(Input);
+			return indicator.RccPriorDayMid(Input, mostrarGuia);
 		}
 
-		public Indicators.RccPriorDayMid RccPriorDayMid(ISeries<double> input)
+		public Indicators.RccPriorDayMid RccPriorDayMid(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccPriorDayMid(input);
+			return indicator.RccPriorDayMid(input, mostrarGuia);
 		}
 	}
 }
@@ -99,14 +105,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccPriorDayMid RccPriorDayMid()
+		public Indicators.RccPriorDayMid RccPriorDayMid(bool mostrarGuia)
 		{
-			return indicator.RccPriorDayMid(Input);
+			return indicator.RccPriorDayMid(Input, mostrarGuia);
 		}
 
-		public Indicators.RccPriorDayMid RccPriorDayMid(ISeries<double> input)
+		public Indicators.RccPriorDayMid RccPriorDayMid(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccPriorDayMid(input);
+			return indicator.RccPriorDayMid(input, mostrarGuia);
 		}
 	}
 }

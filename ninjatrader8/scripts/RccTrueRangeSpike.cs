@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 2;
 				AddPlot(new Stroke(Brushes.SteelBlue, 2), PlotStyle.Bar, "TR/ATR");
 				AddLine(Brushes.Crimson, 2, "Umbral");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccTrueRangeSpikeGuia", "RCC Picos de True Range\nCampos: Periodo ATR=14 | Umbral=2\nEsperado: Señala barras cuyo True Range supera 2 veces el ATR promedio.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 1) return;
 			double tr = Math.Max(High[0] - Low[0], Math.Max(Math.Abs(High[0] - Close[1]), Math.Abs(Low[0] - Close[1])));
 			double ratio = tr / Math.Max(TickSize, ATR(Period)[0]);
@@ -58,6 +61,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1.0, double.MaxValue)]
 		[Display(Name = "Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -67,18 +73,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccTrueRangeSpike[] cacheRccTrueRangeSpike;
-		public RccTrueRangeSpike RccTrueRangeSpike(int period, double multiplier)
+		public RccTrueRangeSpike RccTrueRangeSpike(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccTrueRangeSpike(Input, period, multiplier);
+			return RccTrueRangeSpike(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccTrueRangeSpike RccTrueRangeSpike(ISeries<double> input, int period, double multiplier)
+		public RccTrueRangeSpike RccTrueRangeSpike(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccTrueRangeSpike != null)
 				for (int idx = 0; idx < cacheRccTrueRangeSpike.Length; idx++)
-					if (cacheRccTrueRangeSpike[idx] != null && cacheRccTrueRangeSpike[idx].Period == period && Math.Abs(cacheRccTrueRangeSpike[idx].Multiplier - multiplier) < 1e-9 && cacheRccTrueRangeSpike[idx].EqualsInput(input))
+					if (cacheRccTrueRangeSpike[idx] != null && cacheRccTrueRangeSpike[idx].Period == period && Math.Abs(cacheRccTrueRangeSpike[idx].Multiplier - multiplier) < 1e-9 && cacheRccTrueRangeSpike[idx].MostrarGuia == mostrarGuia && cacheRccTrueRangeSpike[idx].EqualsInput(input))
 						return cacheRccTrueRangeSpike[idx];
-			return CacheIndicator<RccTrueRangeSpike>(new RccTrueRangeSpike() { Period = period, Multiplier = multiplier }, input, ref cacheRccTrueRangeSpike);
+			return CacheIndicator<RccTrueRangeSpike>(new RccTrueRangeSpike() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccTrueRangeSpike);
 		}
 	}
 }
@@ -87,14 +93,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(int period, double multiplier)
+		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTrueRangeSpike(Input, period, multiplier);
+			return indicator.RccTrueRangeSpike(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTrueRangeSpike(input, period, multiplier);
+			return indicator.RccTrueRangeSpike(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(int period, double multiplier)
+		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTrueRangeSpike(Input, period, multiplier);
+			return indicator.RccTrueRangeSpike(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccTrueRangeSpike RccTrueRangeSpike(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccTrueRangeSpike(input, period, multiplier);
+			return indicator.RccTrueRangeSpike(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

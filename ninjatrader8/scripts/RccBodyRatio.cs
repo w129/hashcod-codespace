@@ -39,6 +39,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Smooth = 5;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "Body%");
 				AddLine(Brushes.Gray, 50, "50%");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -48,6 +49,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccBodyRatioGuia", "RCC Fuerza de Cuerpo %\nCampos: Suavizado=5\nEsperado: Mide el porcentaje de cuerpo real frente al rango total suavizado en 5 barras.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double rng = Math.Max(TickSize, High[0] - Low[0]);
 			rawBody[0] = (Math.Abs(Close[0] - Open[0]) / rng) * 100.0;
 			Values[0][0] = Smooth > 1 ? SMA(rawBody, Smooth)[0] : rawBody[0];
@@ -57,6 +60,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Suavizado", Order = 1, GroupName = "Parametros")]
 		public int Smooth { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -66,18 +72,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccBodyRatio[] cacheRccBodyRatio;
-		public RccBodyRatio RccBodyRatio(int smooth)
+		public RccBodyRatio RccBodyRatio(int smooth, bool mostrarGuia)
 		{
-			return RccBodyRatio(Input, smooth);
+			return RccBodyRatio(Input, smooth, mostrarGuia);
 		}
 
-		public RccBodyRatio RccBodyRatio(ISeries<double> input, int smooth)
+		public RccBodyRatio RccBodyRatio(ISeries<double> input, int smooth, bool mostrarGuia)
 		{
 			if (cacheRccBodyRatio != null)
 				for (int idx = 0; idx < cacheRccBodyRatio.Length; idx++)
-					if (cacheRccBodyRatio[idx] != null && cacheRccBodyRatio[idx].Smooth == smooth && cacheRccBodyRatio[idx].EqualsInput(input))
+					if (cacheRccBodyRatio[idx] != null && cacheRccBodyRatio[idx].Smooth == smooth && cacheRccBodyRatio[idx].MostrarGuia == mostrarGuia && cacheRccBodyRatio[idx].EqualsInput(input))
 						return cacheRccBodyRatio[idx];
-			return CacheIndicator<RccBodyRatio>(new RccBodyRatio() { Smooth = smooth }, input, ref cacheRccBodyRatio);
+			return CacheIndicator<RccBodyRatio>(new RccBodyRatio() { Smooth = smooth, MostrarGuia = mostrarGuia }, input, ref cacheRccBodyRatio);
 		}
 	}
 }
@@ -86,14 +92,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccBodyRatio RccBodyRatio(int smooth)
+		public Indicators.RccBodyRatio RccBodyRatio(int smooth, bool mostrarGuia)
 		{
-			return indicator.RccBodyRatio(Input, smooth);
+			return indicator.RccBodyRatio(Input, smooth, mostrarGuia);
 		}
 
-		public Indicators.RccBodyRatio RccBodyRatio(ISeries<double> input, int smooth)
+		public Indicators.RccBodyRatio RccBodyRatio(ISeries<double> input, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccBodyRatio(input, smooth);
+			return indicator.RccBodyRatio(input, smooth, mostrarGuia);
 		}
 	}
 }
@@ -102,14 +108,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccBodyRatio RccBodyRatio(int smooth)
+		public Indicators.RccBodyRatio RccBodyRatio(int smooth, bool mostrarGuia)
 		{
-			return indicator.RccBodyRatio(Input, smooth);
+			return indicator.RccBodyRatio(Input, smooth, mostrarGuia);
 		}
 
-		public Indicators.RccBodyRatio RccBodyRatio(ISeries<double> input, int smooth)
+		public Indicators.RccBodyRatio RccBodyRatio(ISeries<double> input, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccBodyRatio(input, smooth);
+			return indicator.RccBodyRatio(input, smooth, mostrarGuia);
 		}
 	}
 }

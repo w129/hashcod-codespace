@@ -39,11 +39,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				AddPlot(Brushes.ForestGreen, "DesdeHOD");
 				AddPlot(Brushes.Crimson, "DesdeLOD");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccTimeSinceHighLowGuia", "RCC Barras desde HOD/LOD\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Muestra cuántas barras pasaron desde el máximo y desde el mínimo de la sesión.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0) { sHigh = High[0]; sLow = Low[0]; barHigh = CurrentBar; barLow = CurrentBar; }
 			else
 			{
@@ -54,6 +57,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			Values[1][0] = CurrentBar - barLow;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -63,18 +69,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccTimeSinceHighLow[] cacheRccTimeSinceHighLow;
-		public RccTimeSinceHighLow RccTimeSinceHighLow()
+		public RccTimeSinceHighLow RccTimeSinceHighLow(bool mostrarGuia)
 		{
-			return RccTimeSinceHighLow(Input);
+			return RccTimeSinceHighLow(Input, mostrarGuia);
 		}
 
-		public RccTimeSinceHighLow RccTimeSinceHighLow(ISeries<double> input)
+		public RccTimeSinceHighLow RccTimeSinceHighLow(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccTimeSinceHighLow != null)
 				for (int idx = 0; idx < cacheRccTimeSinceHighLow.Length; idx++)
-					if (cacheRccTimeSinceHighLow[idx] != null && cacheRccTimeSinceHighLow[idx].EqualsInput(input))
+					if (cacheRccTimeSinceHighLow[idx] != null && cacheRccTimeSinceHighLow[idx].MostrarGuia == mostrarGuia && cacheRccTimeSinceHighLow[idx].EqualsInput(input))
 						return cacheRccTimeSinceHighLow[idx];
-			return CacheIndicator<RccTimeSinceHighLow>(new RccTimeSinceHighLow(), input, ref cacheRccTimeSinceHighLow);
+			return CacheIndicator<RccTimeSinceHighLow>(new RccTimeSinceHighLow() { MostrarGuia = mostrarGuia }, input, ref cacheRccTimeSinceHighLow);
 		}
 	}
 }
@@ -83,14 +89,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccTimeSinceHighLow RccTimeSinceHighLow()
+		public Indicators.RccTimeSinceHighLow RccTimeSinceHighLow(bool mostrarGuia)
 		{
-			return indicator.RccTimeSinceHighLow(Input);
+			return indicator.RccTimeSinceHighLow(Input, mostrarGuia);
 		}
 
-		public Indicators.RccTimeSinceHighLow RccTimeSinceHighLow(ISeries<double> input)
+		public Indicators.RccTimeSinceHighLow RccTimeSinceHighLow(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccTimeSinceHighLow(input);
+			return indicator.RccTimeSinceHighLow(input, mostrarGuia);
 		}
 	}
 }
@@ -99,14 +105,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccTimeSinceHighLow RccTimeSinceHighLow()
+		public Indicators.RccTimeSinceHighLow RccTimeSinceHighLow(bool mostrarGuia)
 		{
-			return indicator.RccTimeSinceHighLow(Input);
+			return indicator.RccTimeSinceHighLow(Input, mostrarGuia);
 		}
 
-		public Indicators.RccTimeSinceHighLow RccTimeSinceHighLow(ISeries<double> input)
+		public Indicators.RccTimeSinceHighLow RccTimeSinceHighLow(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccTimeSinceHighLow(input);
+			return indicator.RccTimeSinceHighLow(input, mostrarGuia);
 		}
 	}
 }

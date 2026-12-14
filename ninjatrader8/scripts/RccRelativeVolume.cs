@@ -39,11 +39,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(new Stroke(Brushes.SteelBlue, 2), PlotStyle.Bar, "RVOL");
 				AddLine(Brushes.Gray, 1.0, "Promedio");
 				AddLine(Brushes.DarkOrange, 2, "Pico");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccRelativeVolumeGuia", "RCC Volumen Relativo (RVOL)\nCampos: Periodo volumen=20 | Multiplicador pico=2\nEsperado: Divide el volumen de la barra actual entre la media de 20 barras con línea de pico en 2.0x.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double avg = Math.Max(1.0, SMA(Volume, Period)[0]);
 			double rv = Volume[0] / avg;
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1.1, double.MaxValue)]
 		[Display(Name = "Multiplicador pico", Order = 2, GroupName = "Parametros")]
 		public double SpikeMult { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccRelativeVolume[] cacheRccRelativeVolume;
-		public RccRelativeVolume RccRelativeVolume(int period, double spikeMult)
+		public RccRelativeVolume RccRelativeVolume(int period, double spikeMult, bool mostrarGuia)
 		{
-			return RccRelativeVolume(Input, period, spikeMult);
+			return RccRelativeVolume(Input, period, spikeMult, mostrarGuia);
 		}
 
-		public RccRelativeVolume RccRelativeVolume(ISeries<double> input, int period, double spikeMult)
+		public RccRelativeVolume RccRelativeVolume(ISeries<double> input, int period, double spikeMult, bool mostrarGuia)
 		{
 			if (cacheRccRelativeVolume != null)
 				for (int idx = 0; idx < cacheRccRelativeVolume.Length; idx++)
-					if (cacheRccRelativeVolume[idx] != null && cacheRccRelativeVolume[idx].Period == period && Math.Abs(cacheRccRelativeVolume[idx].SpikeMult - spikeMult) < 1e-9 && cacheRccRelativeVolume[idx].EqualsInput(input))
+					if (cacheRccRelativeVolume[idx] != null && cacheRccRelativeVolume[idx].Period == period && Math.Abs(cacheRccRelativeVolume[idx].SpikeMult - spikeMult) < 1e-9 && cacheRccRelativeVolume[idx].MostrarGuia == mostrarGuia && cacheRccRelativeVolume[idx].EqualsInput(input))
 						return cacheRccRelativeVolume[idx];
-			return CacheIndicator<RccRelativeVolume>(new RccRelativeVolume() { Period = period, SpikeMult = spikeMult }, input, ref cacheRccRelativeVolume);
+			return CacheIndicator<RccRelativeVolume>(new RccRelativeVolume() { Period = period, SpikeMult = spikeMult, MostrarGuia = mostrarGuia }, input, ref cacheRccRelativeVolume);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccRelativeVolume RccRelativeVolume(int period, double spikeMult)
+		public Indicators.RccRelativeVolume RccRelativeVolume(int period, double spikeMult, bool mostrarGuia)
 		{
-			return indicator.RccRelativeVolume(Input, period, spikeMult);
+			return indicator.RccRelativeVolume(Input, period, spikeMult, mostrarGuia);
 		}
 
-		public Indicators.RccRelativeVolume RccRelativeVolume(ISeries<double> input, int period, double spikeMult)
+		public Indicators.RccRelativeVolume RccRelativeVolume(ISeries<double> input, int period, double spikeMult, bool mostrarGuia)
 		{
-			return indicator.RccRelativeVolume(input, period, spikeMult);
+			return indicator.RccRelativeVolume(input, period, spikeMult, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccRelativeVolume RccRelativeVolume(int period, double spikeMult)
+		public Indicators.RccRelativeVolume RccRelativeVolume(int period, double spikeMult, bool mostrarGuia)
 		{
-			return indicator.RccRelativeVolume(Input, period, spikeMult);
+			return indicator.RccRelativeVolume(Input, period, spikeMult, mostrarGuia);
 		}
 
-		public Indicators.RccRelativeVolume RccRelativeVolume(ISeries<double> input, int period, double spikeMult)
+		public Indicators.RccRelativeVolume RccRelativeVolume(ISeries<double> input, int period, double spikeMult, bool mostrarGuia)
 		{
-			return indicator.RccRelativeVolume(input, period, spikeMult);
+			return indicator.RccRelativeVolume(input, period, spikeMult, mostrarGuia);
 		}
 	}
 }

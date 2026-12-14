@@ -263,7 +263,7 @@ function ninjatrader8PageHtml(): string
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=10">'
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=11">'
         . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '" data-nt8-categories="' . $categoriesJson . '"><div class="nt8-shell">';
     $manualIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><!-- Icon from Vadivam by Praveen Juge - https://github.com/praveenjuge/vadivam/blob/main/LICENSE --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 18c0 2.4.352 4-1.598 4H5.75c-.413 0-.75-.373-.75-.833V5.556C5 3 5.7 2 8.2 2h9.2c1.236 0 1.6.486 1.6 1.778V16.3c0 1.106-.282 1.584-1 1.7H7.25C5.925 18 5 19.25 5 20.5"/></svg>';
     $html .= '<div class="nt8-topbar"><div class="nt8-crumb"><span class="nt8-crumb-dot" aria-hidden="true"></span><span class="nt8-crumb-host">hashcodcodespace.dev</span><span class="nt8-crumb-sep" aria-hidden="true">/</span><span class="nt8-crumb-route">ninjatrader8</span></div>'
@@ -343,7 +343,7 @@ function ninjatrader8PageHtml(): string
     $html .= '</div></section>';
     $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. ShadowRiskControl no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
     $html .= '<footer class="nt8-footer"><p>Precio de referencia: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt">CCXT</a> (MIT), solo lectura de tickers públicos. Catálogo tipado con <a href="https://github.com/serde-rs/serde">Serde</a> (MIT/Apache-2.0) e interfaz construida con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
-        . '</div></main><script src="/ninjatrader8/size.js?v=10"></script><script src="/ninjatrader8/panel.bundle.js?v=10"></script></body></html>';
+        . '</div></main><script src="/ninjatrader8/size.js?v=11"></script><script src="/ninjatrader8/panel.bundle.js?v=11"></script></body></html>';
     return $html;
 }
 

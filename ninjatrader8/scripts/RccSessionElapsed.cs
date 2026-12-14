@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				EndHHMM = 1600;
 				AddPlot(Brushes.RoyalBlue, "Progreso%");
 				AddLine(Brushes.Gray, 50, "50%");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccSessionElapsedGuia", "RCC Progreso Sesión %\nCampos: Inicio HHMM=930 | Fin HHMM=1600\nEsperado: Muestra el avance porcentual de la sesión regular (09:30 a 16:00).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int curMin = Time[0].Hour * 60 + Time[0].Minute;
 			int startMin = (StartHHMM / 100) * 60 + (StartHHMM % 100);
 			int endMin = (EndHHMM / 100) * 60 + (EndHHMM % 100);
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, int.MaxValue)]
 		[Display(Name = "Fin HHMM", Order = 2, GroupName = "Parametros")]
 		public int EndHHMM { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccSessionElapsed[] cacheRccSessionElapsed;
-		public RccSessionElapsed RccSessionElapsed(int startHHMM, int endHHMM)
+		public RccSessionElapsed RccSessionElapsed(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return RccSessionElapsed(Input, startHHMM, endHHMM);
+			return RccSessionElapsed(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public RccSessionElapsed RccSessionElapsed(ISeries<double> input, int startHHMM, int endHHMM)
+		public RccSessionElapsed RccSessionElapsed(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
 			if (cacheRccSessionElapsed != null)
 				for (int idx = 0; idx < cacheRccSessionElapsed.Length; idx++)
-					if (cacheRccSessionElapsed[idx] != null && cacheRccSessionElapsed[idx].StartHHMM == startHHMM && cacheRccSessionElapsed[idx].EndHHMM == endHHMM && cacheRccSessionElapsed[idx].EqualsInput(input))
+					if (cacheRccSessionElapsed[idx] != null && cacheRccSessionElapsed[idx].StartHHMM == startHHMM && cacheRccSessionElapsed[idx].EndHHMM == endHHMM && cacheRccSessionElapsed[idx].MostrarGuia == mostrarGuia && cacheRccSessionElapsed[idx].EqualsInput(input))
 						return cacheRccSessionElapsed[idx];
-			return CacheIndicator<RccSessionElapsed>(new RccSessionElapsed() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccSessionElapsed);
+			return CacheIndicator<RccSessionElapsed>(new RccSessionElapsed() { StartHHMM = startHHMM, EndHHMM = endHHMM, MostrarGuia = mostrarGuia }, input, ref cacheRccSessionElapsed);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccSessionElapsed RccSessionElapsed(int startHHMM, int endHHMM)
+		public Indicators.RccSessionElapsed RccSessionElapsed(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccSessionElapsed(Input, startHHMM, endHHMM);
+			return indicator.RccSessionElapsed(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccSessionElapsed RccSessionElapsed(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccSessionElapsed RccSessionElapsed(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccSessionElapsed(input, startHHMM, endHHMM);
+			return indicator.RccSessionElapsed(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccSessionElapsed RccSessionElapsed(int startHHMM, int endHHMM)
+		public Indicators.RccSessionElapsed RccSessionElapsed(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccSessionElapsed(Input, startHHMM, endHHMM);
+			return indicator.RccSessionElapsed(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccSessionElapsed RccSessionElapsed(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccSessionElapsed RccSessionElapsed(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccSessionElapsed(input, startHHMM, endHHMM);
+			return indicator.RccSessionElapsed(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }

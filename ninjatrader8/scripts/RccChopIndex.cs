@@ -39,11 +39,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Line, "CHOP");
 				AddLine(Brushes.Crimson, 61.8, "Lateral");
 				AddLine(Brushes.ForestGreen, 38.2, "Tendencia");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccChopIndexGuia", "RCC Choppiness Index\nCampos: Periodo=14 | Factor=1\nEsperado: Índice de 0 a 100: sobre 61.8 marca consolidación lateral, bajo 38.2 marca tendencia fuerte.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 1) return;
 			double atrSum = 0;
 			for (int i = 0; i < Period; i++) atrSum += ATR(1)[i];
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Factor", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccChopIndex[] cacheRccChopIndex;
-		public RccChopIndex RccChopIndex(int period, double multiplier)
+		public RccChopIndex RccChopIndex(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccChopIndex(Input, period, multiplier);
+			return RccChopIndex(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccChopIndex RccChopIndex(ISeries<double> input, int period, double multiplier)
+		public RccChopIndex RccChopIndex(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccChopIndex != null)
 				for (int idx = 0; idx < cacheRccChopIndex.Length; idx++)
-					if (cacheRccChopIndex[idx] != null && cacheRccChopIndex[idx].Period == period && Math.Abs(cacheRccChopIndex[idx].Multiplier - multiplier) < 1e-9 && cacheRccChopIndex[idx].EqualsInput(input))
+					if (cacheRccChopIndex[idx] != null && cacheRccChopIndex[idx].Period == period && Math.Abs(cacheRccChopIndex[idx].Multiplier - multiplier) < 1e-9 && cacheRccChopIndex[idx].MostrarGuia == mostrarGuia && cacheRccChopIndex[idx].EqualsInput(input))
 						return cacheRccChopIndex[idx];
-			return CacheIndicator<RccChopIndex>(new RccChopIndex() { Period = period, Multiplier = multiplier }, input, ref cacheRccChopIndex);
+			return CacheIndicator<RccChopIndex>(new RccChopIndex() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccChopIndex);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccChopIndex RccChopIndex(int period, double multiplier)
+		public Indicators.RccChopIndex RccChopIndex(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccChopIndex(Input, period, multiplier);
+			return indicator.RccChopIndex(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccChopIndex RccChopIndex(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccChopIndex RccChopIndex(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccChopIndex(input, period, multiplier);
+			return indicator.RccChopIndex(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccChopIndex RccChopIndex(int period, double multiplier)
+		public Indicators.RccChopIndex RccChopIndex(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccChopIndex(Input, period, multiplier);
+			return indicator.RccChopIndex(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccChopIndex RccChopIndex(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccChopIndex RccChopIndex(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccChopIndex(input, period, multiplier);
+			return indicator.RccChopIndex(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

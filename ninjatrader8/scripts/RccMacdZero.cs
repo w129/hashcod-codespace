@@ -41,11 +41,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.DarkOrange, "Signal");
 				AddPlot(new Stroke(Brushes.ForestGreen, 2), PlotStyle.Bar, "Hist");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMacdZeroGuia", "RCC MACD Histograma\nCampos: Rapida=12 | Lenta=26 | Senal=9\nEsperado: MACD (12, 26, 9) con línea de señal e histograma coloreado por aceleración.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Slow + Smooth) return;
 			var m = MACD(Fast, Slow, Smooth);
 			Values[0][0] = m.Default[0];
@@ -66,6 +69,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Senal", Order = 3, GroupName = "Parametros")]
 		public int Smooth { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -75,18 +81,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMacdZero[] cacheRccMacdZero;
-		public RccMacdZero RccMacdZero(int fast, int slow, int smooth)
+		public RccMacdZero RccMacdZero(int fast, int slow, int smooth, bool mostrarGuia)
 		{
-			return RccMacdZero(Input, fast, slow, smooth);
+			return RccMacdZero(Input, fast, slow, smooth, mostrarGuia);
 		}
 
-		public RccMacdZero RccMacdZero(ISeries<double> input, int fast, int slow, int smooth)
+		public RccMacdZero RccMacdZero(ISeries<double> input, int fast, int slow, int smooth, bool mostrarGuia)
 		{
 			if (cacheRccMacdZero != null)
 				for (int idx = 0; idx < cacheRccMacdZero.Length; idx++)
-					if (cacheRccMacdZero[idx] != null && cacheRccMacdZero[idx].Fast == fast && cacheRccMacdZero[idx].Slow == slow && cacheRccMacdZero[idx].Smooth == smooth && cacheRccMacdZero[idx].EqualsInput(input))
+					if (cacheRccMacdZero[idx] != null && cacheRccMacdZero[idx].Fast == fast && cacheRccMacdZero[idx].Slow == slow && cacheRccMacdZero[idx].Smooth == smooth && cacheRccMacdZero[idx].MostrarGuia == mostrarGuia && cacheRccMacdZero[idx].EqualsInput(input))
 						return cacheRccMacdZero[idx];
-			return CacheIndicator<RccMacdZero>(new RccMacdZero() { Fast = fast, Slow = slow, Smooth = smooth }, input, ref cacheRccMacdZero);
+			return CacheIndicator<RccMacdZero>(new RccMacdZero() { Fast = fast, Slow = slow, Smooth = smooth, MostrarGuia = mostrarGuia }, input, ref cacheRccMacdZero);
 		}
 	}
 }
@@ -95,14 +101,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMacdZero RccMacdZero(int fast, int slow, int smooth)
+		public Indicators.RccMacdZero RccMacdZero(int fast, int slow, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccMacdZero(Input, fast, slow, smooth);
+			return indicator.RccMacdZero(Input, fast, slow, smooth, mostrarGuia);
 		}
 
-		public Indicators.RccMacdZero RccMacdZero(ISeries<double> input, int fast, int slow, int smooth)
+		public Indicators.RccMacdZero RccMacdZero(ISeries<double> input, int fast, int slow, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccMacdZero(input, fast, slow, smooth);
+			return indicator.RccMacdZero(input, fast, slow, smooth, mostrarGuia);
 		}
 	}
 }
@@ -111,14 +117,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMacdZero RccMacdZero(int fast, int slow, int smooth)
+		public Indicators.RccMacdZero RccMacdZero(int fast, int slow, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccMacdZero(Input, fast, slow, smooth);
+			return indicator.RccMacdZero(Input, fast, slow, smooth, mostrarGuia);
 		}
 
-		public Indicators.RccMacdZero RccMacdZero(ISeries<double> input, int fast, int slow, int smooth)
+		public Indicators.RccMacdZero RccMacdZero(ISeries<double> input, int fast, int slow, int smooth, bool mostrarGuia)
 		{
-			return indicator.RccMacdZero(input, fast, slow, smooth);
+			return indicator.RccMacdZero(input, fast, slow, smooth, mostrarGuia);
 		}
 	}
 }

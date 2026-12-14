@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 0.35;
 				AddPlot(Brushes.ForestGreen, "ER");
 				AddLine(Brushes.Gray, 0.35, "Umbral");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccEfficiencyRatioGuia", "RCC Efficiency Ratio\nCampos: Periodo=14 | Multiplicador / Umbral=0.35\nEsperado: Ratio de eficiencia de Kaufman (0 a 1): desplazamiento neto dividido entre recorrido total.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 1) return;
 			double net = Math.Abs(Close[0] - Close[Period]);
 			double path = 0;
@@ -58,6 +61,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -67,18 +73,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccEfficiencyRatio[] cacheRccEfficiencyRatio;
-		public RccEfficiencyRatio RccEfficiencyRatio(int period, double multiplier)
+		public RccEfficiencyRatio RccEfficiencyRatio(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccEfficiencyRatio(Input, period, multiplier);
+			return RccEfficiencyRatio(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccEfficiencyRatio RccEfficiencyRatio(ISeries<double> input, int period, double multiplier)
+		public RccEfficiencyRatio RccEfficiencyRatio(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccEfficiencyRatio != null)
 				for (int idx = 0; idx < cacheRccEfficiencyRatio.Length; idx++)
-					if (cacheRccEfficiencyRatio[idx] != null && cacheRccEfficiencyRatio[idx].Period == period && Math.Abs(cacheRccEfficiencyRatio[idx].Multiplier - multiplier) < 1e-9 && cacheRccEfficiencyRatio[idx].EqualsInput(input))
+					if (cacheRccEfficiencyRatio[idx] != null && cacheRccEfficiencyRatio[idx].Period == period && Math.Abs(cacheRccEfficiencyRatio[idx].Multiplier - multiplier) < 1e-9 && cacheRccEfficiencyRatio[idx].MostrarGuia == mostrarGuia && cacheRccEfficiencyRatio[idx].EqualsInput(input))
 						return cacheRccEfficiencyRatio[idx];
-			return CacheIndicator<RccEfficiencyRatio>(new RccEfficiencyRatio() { Period = period, Multiplier = multiplier }, input, ref cacheRccEfficiencyRatio);
+			return CacheIndicator<RccEfficiencyRatio>(new RccEfficiencyRatio() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccEfficiencyRatio);
 		}
 	}
 }
@@ -87,14 +93,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccEfficiencyRatio RccEfficiencyRatio(int period, double multiplier)
+		public Indicators.RccEfficiencyRatio RccEfficiencyRatio(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccEfficiencyRatio(Input, period, multiplier);
+			return indicator.RccEfficiencyRatio(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccEfficiencyRatio RccEfficiencyRatio(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccEfficiencyRatio RccEfficiencyRatio(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccEfficiencyRatio(input, period, multiplier);
+			return indicator.RccEfficiencyRatio(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccEfficiencyRatio RccEfficiencyRatio(int period, double multiplier)
+		public Indicators.RccEfficiencyRatio RccEfficiencyRatio(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccEfficiencyRatio(Input, period, multiplier);
+			return indicator.RccEfficiencyRatio(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccEfficiencyRatio RccEfficiencyRatio(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccEfficiencyRatio RccEfficiencyRatio(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccEfficiencyRatio(input, period, multiplier);
+			return indicator.RccEfficiencyRatio(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

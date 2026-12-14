@@ -39,6 +39,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Period = 14;
 				AddPlot(Brushes.DarkCyan, "EMV");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -48,6 +49,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccEaseOfMovementGuia", "RCC Ease of Movement\nCampos: Periodo SMA=14\nEsperado: Oscilador EMV de Arms que mide cuánta facilidad tiene el precio para moverse por unidad de volumen.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < 1) { rawEmv[0] = 0; return; }
 			double dm = ((High[0] + Low[0]) * 0.5) - ((High[1] + Low[1]) * 0.5);
 			double hl = Math.Max(TickSize, High[0] - Low[0]);
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo SMA", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccEaseOfMovement[] cacheRccEaseOfMovement;
-		public RccEaseOfMovement RccEaseOfMovement(int period)
+		public RccEaseOfMovement RccEaseOfMovement(int period, bool mostrarGuia)
 		{
-			return RccEaseOfMovement(Input, period);
+			return RccEaseOfMovement(Input, period, mostrarGuia);
 		}
 
-		public RccEaseOfMovement RccEaseOfMovement(ISeries<double> input, int period)
+		public RccEaseOfMovement RccEaseOfMovement(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccEaseOfMovement != null)
 				for (int idx = 0; idx < cacheRccEaseOfMovement.Length; idx++)
-					if (cacheRccEaseOfMovement[idx] != null && cacheRccEaseOfMovement[idx].Period == period && cacheRccEaseOfMovement[idx].EqualsInput(input))
+					if (cacheRccEaseOfMovement[idx] != null && cacheRccEaseOfMovement[idx].Period == period && cacheRccEaseOfMovement[idx].MostrarGuia == mostrarGuia && cacheRccEaseOfMovement[idx].EqualsInput(input))
 						return cacheRccEaseOfMovement[idx];
-			return CacheIndicator<RccEaseOfMovement>(new RccEaseOfMovement() { Period = period }, input, ref cacheRccEaseOfMovement);
+			return CacheIndicator<RccEaseOfMovement>(new RccEaseOfMovement() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccEaseOfMovement);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccEaseOfMovement RccEaseOfMovement(int period)
+		public Indicators.RccEaseOfMovement RccEaseOfMovement(int period, bool mostrarGuia)
 		{
-			return indicator.RccEaseOfMovement(Input, period);
+			return indicator.RccEaseOfMovement(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccEaseOfMovement RccEaseOfMovement(ISeries<double> input, int period)
+		public Indicators.RccEaseOfMovement RccEaseOfMovement(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccEaseOfMovement(input, period);
+			return indicator.RccEaseOfMovement(input, period, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccEaseOfMovement RccEaseOfMovement(int period)
+		public Indicators.RccEaseOfMovement RccEaseOfMovement(int period, bool mostrarGuia)
 		{
-			return indicator.RccEaseOfMovement(Input, period);
+			return indicator.RccEaseOfMovement(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccEaseOfMovement RccEaseOfMovement(ISeries<double> input, int period)
+		public Indicators.RccEaseOfMovement RccEaseOfMovement(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccEaseOfMovement(input, period);
+			return indicator.RccEaseOfMovement(input, period, mostrarGuia);
 		}
 	}
 }

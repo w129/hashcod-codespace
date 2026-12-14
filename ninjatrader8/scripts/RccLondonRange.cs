@@ -43,11 +43,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				EndHHMM = 800;
 				AddPlot(Brushes.RoyalBlue, "Londres High");
 				AddPlot(Brushes.DarkOrange, "Londres Low");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccLondonRangeGuia", "RCC Rango Sesión Londres\nCampos: Inicio HHMM=300 | Fin HHMM=800\nEsperado: Registra el máximo y mínimo de la sesión de Londres (03:00–08:00) sobre el gráfico.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			bool inside = StartHHMM < EndHHMM ? (hhmm >= StartHHMM && hhmm < EndHHMM) : (hhmm >= StartHHMM || hhmm < EndHHMM);
 			if (inside && !inWin) { rHigh = High[0]; rLow = Low[0]; hasRange = true; }
@@ -66,6 +69,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, int.MaxValue)]
 		[Display(Name = "Fin HHMM", Order = 2, GroupName = "Parametros")]
 		public int EndHHMM { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -75,18 +81,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccLondonRange[] cacheRccLondonRange;
-		public RccLondonRange RccLondonRange(int startHHMM, int endHHMM)
+		public RccLondonRange RccLondonRange(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return RccLondonRange(Input, startHHMM, endHHMM);
+			return RccLondonRange(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public RccLondonRange RccLondonRange(ISeries<double> input, int startHHMM, int endHHMM)
+		public RccLondonRange RccLondonRange(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
 			if (cacheRccLondonRange != null)
 				for (int idx = 0; idx < cacheRccLondonRange.Length; idx++)
-					if (cacheRccLondonRange[idx] != null && cacheRccLondonRange[idx].StartHHMM == startHHMM && cacheRccLondonRange[idx].EndHHMM == endHHMM && cacheRccLondonRange[idx].EqualsInput(input))
+					if (cacheRccLondonRange[idx] != null && cacheRccLondonRange[idx].StartHHMM == startHHMM && cacheRccLondonRange[idx].EndHHMM == endHHMM && cacheRccLondonRange[idx].MostrarGuia == mostrarGuia && cacheRccLondonRange[idx].EqualsInput(input))
 						return cacheRccLondonRange[idx];
-			return CacheIndicator<RccLondonRange>(new RccLondonRange() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccLondonRange);
+			return CacheIndicator<RccLondonRange>(new RccLondonRange() { StartHHMM = startHHMM, EndHHMM = endHHMM, MostrarGuia = mostrarGuia }, input, ref cacheRccLondonRange);
 		}
 	}
 }
@@ -95,14 +101,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccLondonRange RccLondonRange(int startHHMM, int endHHMM)
+		public Indicators.RccLondonRange RccLondonRange(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccLondonRange(Input, startHHMM, endHHMM);
+			return indicator.RccLondonRange(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccLondonRange RccLondonRange(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccLondonRange RccLondonRange(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccLondonRange(input, startHHMM, endHHMM);
+			return indicator.RccLondonRange(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }
@@ -111,14 +117,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccLondonRange RccLondonRange(int startHHMM, int endHHMM)
+		public Indicators.RccLondonRange RccLondonRange(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccLondonRange(Input, startHHMM, endHHMM);
+			return indicator.RccLondonRange(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccLondonRange RccLondonRange(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccLondonRange RccLondonRange(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccLondonRange(input, startHHMM, endHHMM);
+			return indicator.RccLondonRange(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }

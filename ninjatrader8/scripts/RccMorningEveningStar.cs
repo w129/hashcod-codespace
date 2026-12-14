@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				MaxMidBodyPct = 0.25;
 				AddPlot(new Stroke(Brushes.ForestGreen, 3), PlotStyle.TriangleUp, "MorningStar");
 				AddPlot(new Stroke(Brushes.Crimson, 3), PlotStyle.TriangleDown, "EveningStar");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMorningEveningStarGuia", "RCC Estrella Mañana/Tarde\nCampos: Cuerpo vela central max=0.25\nEsperado: Detecta secuencias de 3 velas de giro clásico en extremos de movimiento.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < 2) return;
 			double midRng = Math.Max(TickSize, High[1] - Low[1]);
 			bool smallMid = Math.Abs(Close[1] - Open[1]) / midRng <= MaxMidBodyPct;
@@ -54,6 +57,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.05, double.MaxValue)]
 		[Display(Name = "Cuerpo vela central max", Order = 1, GroupName = "Parametros")]
 		public double MaxMidBodyPct { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -63,18 +69,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMorningEveningStar[] cacheRccMorningEveningStar;
-		public RccMorningEveningStar RccMorningEveningStar(double maxMidBodyPct)
+		public RccMorningEveningStar RccMorningEveningStar(double maxMidBodyPct, bool mostrarGuia)
 		{
-			return RccMorningEveningStar(Input, maxMidBodyPct);
+			return RccMorningEveningStar(Input, maxMidBodyPct, mostrarGuia);
 		}
 
-		public RccMorningEveningStar RccMorningEveningStar(ISeries<double> input, double maxMidBodyPct)
+		public RccMorningEveningStar RccMorningEveningStar(ISeries<double> input, double maxMidBodyPct, bool mostrarGuia)
 		{
 			if (cacheRccMorningEveningStar != null)
 				for (int idx = 0; idx < cacheRccMorningEveningStar.Length; idx++)
-					if (cacheRccMorningEveningStar[idx] != null && Math.Abs(cacheRccMorningEveningStar[idx].MaxMidBodyPct - maxMidBodyPct) < 1e-9 && cacheRccMorningEveningStar[idx].EqualsInput(input))
+					if (cacheRccMorningEveningStar[idx] != null && Math.Abs(cacheRccMorningEveningStar[idx].MaxMidBodyPct - maxMidBodyPct) < 1e-9 && cacheRccMorningEveningStar[idx].MostrarGuia == mostrarGuia && cacheRccMorningEveningStar[idx].EqualsInput(input))
 						return cacheRccMorningEveningStar[idx];
-			return CacheIndicator<RccMorningEveningStar>(new RccMorningEveningStar() { MaxMidBodyPct = maxMidBodyPct }, input, ref cacheRccMorningEveningStar);
+			return CacheIndicator<RccMorningEveningStar>(new RccMorningEveningStar() { MaxMidBodyPct = maxMidBodyPct, MostrarGuia = mostrarGuia }, input, ref cacheRccMorningEveningStar);
 		}
 	}
 }
@@ -83,14 +89,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMorningEveningStar RccMorningEveningStar(double maxMidBodyPct)
+		public Indicators.RccMorningEveningStar RccMorningEveningStar(double maxMidBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccMorningEveningStar(Input, maxMidBodyPct);
+			return indicator.RccMorningEveningStar(Input, maxMidBodyPct, mostrarGuia);
 		}
 
-		public Indicators.RccMorningEveningStar RccMorningEveningStar(ISeries<double> input, double maxMidBodyPct)
+		public Indicators.RccMorningEveningStar RccMorningEveningStar(ISeries<double> input, double maxMidBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccMorningEveningStar(input, maxMidBodyPct);
+			return indicator.RccMorningEveningStar(input, maxMidBodyPct, mostrarGuia);
 		}
 	}
 }
@@ -99,14 +105,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMorningEveningStar RccMorningEveningStar(double maxMidBodyPct)
+		public Indicators.RccMorningEveningStar RccMorningEveningStar(double maxMidBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccMorningEveningStar(Input, maxMidBodyPct);
+			return indicator.RccMorningEveningStar(Input, maxMidBodyPct, mostrarGuia);
 		}
 
-		public Indicators.RccMorningEveningStar RccMorningEveningStar(ISeries<double> input, double maxMidBodyPct)
+		public Indicators.RccMorningEveningStar RccMorningEveningStar(ISeries<double> input, double maxMidBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccMorningEveningStar(input, maxMidBodyPct);
+			return indicator.RccMorningEveningStar(input, maxMidBodyPct, mostrarGuia);
 		}
 	}
 }

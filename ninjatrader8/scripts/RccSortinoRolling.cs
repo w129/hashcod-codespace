@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Multiplier = 1;
 				AddPlot(Brushes.RoyalBlue, "Sortino");
 				AddLine(Brushes.Gray, 0, "0");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccSortinoRollingGuia", "RCC Sortino Móvil\nCampos: Periodo=30 | Multiplicador / Umbral=1\nEsperado: Relación retorno medio frente a volatilidad bajista únicamente.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 1) return;
 			double[] rets = new double[Period];
 			double mean = 0;
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccSortinoRolling[] cacheRccSortinoRolling;
-		public RccSortinoRolling RccSortinoRolling(int period, double multiplier)
+		public RccSortinoRolling RccSortinoRolling(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccSortinoRolling(Input, period, multiplier);
+			return RccSortinoRolling(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccSortinoRolling RccSortinoRolling(ISeries<double> input, int period, double multiplier)
+		public RccSortinoRolling RccSortinoRolling(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccSortinoRolling != null)
 				for (int idx = 0; idx < cacheRccSortinoRolling.Length; idx++)
-					if (cacheRccSortinoRolling[idx] != null && cacheRccSortinoRolling[idx].Period == period && Math.Abs(cacheRccSortinoRolling[idx].Multiplier - multiplier) < 1e-9 && cacheRccSortinoRolling[idx].EqualsInput(input))
+					if (cacheRccSortinoRolling[idx] != null && cacheRccSortinoRolling[idx].Period == period && Math.Abs(cacheRccSortinoRolling[idx].Multiplier - multiplier) < 1e-9 && cacheRccSortinoRolling[idx].MostrarGuia == mostrarGuia && cacheRccSortinoRolling[idx].EqualsInput(input))
 						return cacheRccSortinoRolling[idx];
-			return CacheIndicator<RccSortinoRolling>(new RccSortinoRolling() { Period = period, Multiplier = multiplier }, input, ref cacheRccSortinoRolling);
+			return CacheIndicator<RccSortinoRolling>(new RccSortinoRolling() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccSortinoRolling);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccSortinoRolling RccSortinoRolling(int period, double multiplier)
+		public Indicators.RccSortinoRolling RccSortinoRolling(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSortinoRolling(Input, period, multiplier);
+			return indicator.RccSortinoRolling(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccSortinoRolling RccSortinoRolling(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccSortinoRolling RccSortinoRolling(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSortinoRolling(input, period, multiplier);
+			return indicator.RccSortinoRolling(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccSortinoRolling RccSortinoRolling(int period, double multiplier)
+		public Indicators.RccSortinoRolling RccSortinoRolling(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSortinoRolling(Input, period, multiplier);
+			return indicator.RccSortinoRolling(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccSortinoRolling RccSortinoRolling(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccSortinoRolling RccSortinoRolling(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccSortinoRolling(input, period, multiplier);
+			return indicator.RccSortinoRolling(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

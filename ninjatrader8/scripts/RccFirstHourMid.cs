@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				StartHHMM = 930;
 				EndHHMM = 1030;
 				AddPlot(Brushes.DarkOrange, "FirstHourMid");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccFirstHourMidGuia", "RCC Punto Medio 1ª Hora\nCampos: Inicio HHMM=930 | Fin HHMM=1030\nEsperado: Dibuja el equilibrio exacto de la primera hora regular (09:30–10:30).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			bool inside = hhmm >= StartHHMM && hhmm < EndHHMM;
 			if (inside && !inW) { wH = High[0]; wL = Low[0]; hasW = true; }
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, int.MaxValue)]
 		[Display(Name = "Fin HHMM", Order = 2, GroupName = "Parametros")]
 		public int EndHHMM { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccFirstHourMid[] cacheRccFirstHourMid;
-		public RccFirstHourMid RccFirstHourMid(int startHHMM, int endHHMM)
+		public RccFirstHourMid RccFirstHourMid(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return RccFirstHourMid(Input, startHHMM, endHHMM);
+			return RccFirstHourMid(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public RccFirstHourMid RccFirstHourMid(ISeries<double> input, int startHHMM, int endHHMM)
+		public RccFirstHourMid RccFirstHourMid(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
 			if (cacheRccFirstHourMid != null)
 				for (int idx = 0; idx < cacheRccFirstHourMid.Length; idx++)
-					if (cacheRccFirstHourMid[idx] != null && cacheRccFirstHourMid[idx].StartHHMM == startHHMM && cacheRccFirstHourMid[idx].EndHHMM == endHHMM && cacheRccFirstHourMid[idx].EqualsInput(input))
+					if (cacheRccFirstHourMid[idx] != null && cacheRccFirstHourMid[idx].StartHHMM == startHHMM && cacheRccFirstHourMid[idx].EndHHMM == endHHMM && cacheRccFirstHourMid[idx].MostrarGuia == mostrarGuia && cacheRccFirstHourMid[idx].EqualsInput(input))
 						return cacheRccFirstHourMid[idx];
-			return CacheIndicator<RccFirstHourMid>(new RccFirstHourMid() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccFirstHourMid);
+			return CacheIndicator<RccFirstHourMid>(new RccFirstHourMid() { StartHHMM = startHHMM, EndHHMM = endHHMM, MostrarGuia = mostrarGuia }, input, ref cacheRccFirstHourMid);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccFirstHourMid RccFirstHourMid(int startHHMM, int endHHMM)
+		public Indicators.RccFirstHourMid RccFirstHourMid(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccFirstHourMid(Input, startHHMM, endHHMM);
+			return indicator.RccFirstHourMid(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccFirstHourMid RccFirstHourMid(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccFirstHourMid RccFirstHourMid(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccFirstHourMid(input, startHHMM, endHHMM);
+			return indicator.RccFirstHourMid(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccFirstHourMid RccFirstHourMid(int startHHMM, int endHHMM)
+		public Indicators.RccFirstHourMid RccFirstHourMid(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccFirstHourMid(Input, startHHMM, endHHMM);
+			return indicator.RccFirstHourMid(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccFirstHourMid RccFirstHourMid(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccFirstHourMid RccFirstHourMid(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccFirstHourMid(input, startHHMM, endHHMM);
+			return indicator.RccFirstHourMid(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }

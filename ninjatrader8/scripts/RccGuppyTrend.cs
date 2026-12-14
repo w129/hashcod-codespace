@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				SlowPeriod = 45;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "GuppySpread");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccGuppyTrendGuia", "RCC Diferencial Guppy\nCampos: Base rapida=10 | Base lenta=45\nEsperado: Mide la compresión y expansión entre medias rápidas de traders y lentas de inversores.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < SlowPeriod + 15) return;
 			double shortAvg = (EMA(FastPeriod)[0] + EMA(FastPeriod + 3)[0] + EMA(FastPeriod + 6)[0]) / 3.0;
 			double longAvg = (EMA(SlowPeriod)[0] + EMA(SlowPeriod + 5)[0] + EMA(SlowPeriod + 10)[0]) / 3.0;
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(15, int.MaxValue)]
 		[Display(Name = "Base lenta", Order = 2, GroupName = "Parametros")]
 		public int SlowPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccGuppyTrend[] cacheRccGuppyTrend;
-		public RccGuppyTrend RccGuppyTrend(int fastPeriod, int slowPeriod)
+		public RccGuppyTrend RccGuppyTrend(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return RccGuppyTrend(Input, fastPeriod, slowPeriod);
+			return RccGuppyTrend(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public RccGuppyTrend RccGuppyTrend(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public RccGuppyTrend RccGuppyTrend(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
 			if (cacheRccGuppyTrend != null)
 				for (int idx = 0; idx < cacheRccGuppyTrend.Length; idx++)
-					if (cacheRccGuppyTrend[idx] != null && cacheRccGuppyTrend[idx].FastPeriod == fastPeriod && cacheRccGuppyTrend[idx].SlowPeriod == slowPeriod && cacheRccGuppyTrend[idx].EqualsInput(input))
+					if (cacheRccGuppyTrend[idx] != null && cacheRccGuppyTrend[idx].FastPeriod == fastPeriod && cacheRccGuppyTrend[idx].SlowPeriod == slowPeriod && cacheRccGuppyTrend[idx].MostrarGuia == mostrarGuia && cacheRccGuppyTrend[idx].EqualsInput(input))
 						return cacheRccGuppyTrend[idx];
-			return CacheIndicator<RccGuppyTrend>(new RccGuppyTrend() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod }, input, ref cacheRccGuppyTrend);
+			return CacheIndicator<RccGuppyTrend>(new RccGuppyTrend() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccGuppyTrend);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccGuppyTrend RccGuppyTrend(int fastPeriod, int slowPeriod)
+		public Indicators.RccGuppyTrend RccGuppyTrend(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccGuppyTrend(Input, fastPeriod, slowPeriod);
+			return indicator.RccGuppyTrend(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccGuppyTrend RccGuppyTrend(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public Indicators.RccGuppyTrend RccGuppyTrend(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccGuppyTrend(input, fastPeriod, slowPeriod);
+			return indicator.RccGuppyTrend(input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccGuppyTrend RccGuppyTrend(int fastPeriod, int slowPeriod)
+		public Indicators.RccGuppyTrend RccGuppyTrend(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccGuppyTrend(Input, fastPeriod, slowPeriod);
+			return indicator.RccGuppyTrend(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccGuppyTrend RccGuppyTrend(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public Indicators.RccGuppyTrend RccGuppyTrend(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccGuppyTrend(input, fastPeriod, slowPeriod);
+			return indicator.RccGuppyTrend(input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }

@@ -37,15 +37,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ParamA = 2;
 				ParamB = 0;
 				ParamC = 0;
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccWinRateNeededGuia", "RCC Win Rate Mínimo\nCampos: Parametro principal=2 | Parametro secundario=0 | Parametro auxiliar=0\nEsperado: Calcula la tasa de acierto mínima necesaria para ser rentable con tu R:R objetivo.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double rr = Math.Max(0.1, ParamA);
 			double wr = (1.0 / (1.0 + rr)) * 100.0;
 			string txt = string.Format(CultureInfo.InvariantCulture, "Para R:R 1:{0:0.00} necesitas Win Rate > {1:0.0}%", rr, wr);
-			Draw.TextFixed(this, "RccWinRateNeeded", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.DimGray, Brushes.WhiteSmoke, 90);
+			Draw.TextFixed(this, "RccWinRateNeeded", txt, TextPosition.TopRight, Brushes.Black, new SimpleFont("Segoe UI", 12), Brushes.Black, Brushes.White, 96);
 		}
 
 		[NinjaScriptProperty]
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Parametro auxiliar", Order = 3, GroupName = "Parametros")]
 		public double ParamC { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccWinRateNeeded[] cacheRccWinRateNeeded;
-		public RccWinRateNeeded RccWinRateNeeded(double paramA, double paramB, double paramC)
+		public RccWinRateNeeded RccWinRateNeeded(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return RccWinRateNeeded(Input, paramA, paramB, paramC);
+			return RccWinRateNeeded(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public RccWinRateNeeded RccWinRateNeeded(ISeries<double> input, double paramA, double paramB, double paramC)
+		public RccWinRateNeeded RccWinRateNeeded(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
 			if (cacheRccWinRateNeeded != null)
 				for (int idx = 0; idx < cacheRccWinRateNeeded.Length; idx++)
-					if (cacheRccWinRateNeeded[idx] != null && Math.Abs(cacheRccWinRateNeeded[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccWinRateNeeded[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccWinRateNeeded[idx].ParamC - paramC) < 1e-9 && cacheRccWinRateNeeded[idx].EqualsInput(input))
+					if (cacheRccWinRateNeeded[idx] != null && Math.Abs(cacheRccWinRateNeeded[idx].ParamA - paramA) < 1e-9 && Math.Abs(cacheRccWinRateNeeded[idx].ParamB - paramB) < 1e-9 && Math.Abs(cacheRccWinRateNeeded[idx].ParamC - paramC) < 1e-9 && cacheRccWinRateNeeded[idx].MostrarGuia == mostrarGuia && cacheRccWinRateNeeded[idx].EqualsInput(input))
 						return cacheRccWinRateNeeded[idx];
-			return CacheIndicator<RccWinRateNeeded>(new RccWinRateNeeded() { ParamA = paramA, ParamB = paramB, ParamC = paramC }, input, ref cacheRccWinRateNeeded);
+			return CacheIndicator<RccWinRateNeeded>(new RccWinRateNeeded() { ParamA = paramA, ParamB = paramB, ParamC = paramC, MostrarGuia = mostrarGuia }, input, ref cacheRccWinRateNeeded);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccWinRateNeeded RccWinRateNeeded(double paramA, double paramB, double paramC)
+		public Indicators.RccWinRateNeeded RccWinRateNeeded(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccWinRateNeeded(Input, paramA, paramB, paramC);
+			return indicator.RccWinRateNeeded(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccWinRateNeeded RccWinRateNeeded(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccWinRateNeeded RccWinRateNeeded(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccWinRateNeeded(input, paramA, paramB, paramC);
+			return indicator.RccWinRateNeeded(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccWinRateNeeded RccWinRateNeeded(double paramA, double paramB, double paramC)
+		public Indicators.RccWinRateNeeded RccWinRateNeeded(double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccWinRateNeeded(Input, paramA, paramB, paramC);
+			return indicator.RccWinRateNeeded(Input, paramA, paramB, paramC, mostrarGuia);
 		}
 
-		public Indicators.RccWinRateNeeded RccWinRateNeeded(ISeries<double> input, double paramA, double paramB, double paramC)
+		public Indicators.RccWinRateNeeded RccWinRateNeeded(ISeries<double> input, double paramA, double paramB, double paramC, bool mostrarGuia)
 		{
-			return indicator.RccWinRateNeeded(input, paramA, paramB, paramC);
+			return indicator.RccWinRateNeeded(input, paramA, paramB, paramC, mostrarGuia);
 		}
 	}
 }

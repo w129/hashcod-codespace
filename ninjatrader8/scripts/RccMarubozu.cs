@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				MinBodyPct = 0.82;
 				AddPlot(new Stroke(Brushes.ForestGreen, 3), PlotStyle.TriangleUp, "MaruBull");
 				AddPlot(new Stroke(Brushes.Crimson, 3), PlotStyle.TriangleDown, "MaruBear");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccMarubozuGuia", "RCC Velas Marubozu\nCampos: Cuerpo minimo=0.82\nEsperado: Identifica velas de convicción casi sin mechas (cuerpo > 82% del rango).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			double rng = Math.Max(TickSize, High[0] - Low[0]);
 			double ratio = Math.Abs(Close[0] - Open[0]) / rng;
 			if (ratio < MinBodyPct) return;
@@ -53,6 +56,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.5, double.MaxValue)]
 		[Display(Name = "Cuerpo minimo", Order = 1, GroupName = "Parametros")]
 		public double MinBodyPct { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -62,18 +68,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccMarubozu[] cacheRccMarubozu;
-		public RccMarubozu RccMarubozu(double minBodyPct)
+		public RccMarubozu RccMarubozu(double minBodyPct, bool mostrarGuia)
 		{
-			return RccMarubozu(Input, minBodyPct);
+			return RccMarubozu(Input, minBodyPct, mostrarGuia);
 		}
 
-		public RccMarubozu RccMarubozu(ISeries<double> input, double minBodyPct)
+		public RccMarubozu RccMarubozu(ISeries<double> input, double minBodyPct, bool mostrarGuia)
 		{
 			if (cacheRccMarubozu != null)
 				for (int idx = 0; idx < cacheRccMarubozu.Length; idx++)
-					if (cacheRccMarubozu[idx] != null && Math.Abs(cacheRccMarubozu[idx].MinBodyPct - minBodyPct) < 1e-9 && cacheRccMarubozu[idx].EqualsInput(input))
+					if (cacheRccMarubozu[idx] != null && Math.Abs(cacheRccMarubozu[idx].MinBodyPct - minBodyPct) < 1e-9 && cacheRccMarubozu[idx].MostrarGuia == mostrarGuia && cacheRccMarubozu[idx].EqualsInput(input))
 						return cacheRccMarubozu[idx];
-			return CacheIndicator<RccMarubozu>(new RccMarubozu() { MinBodyPct = minBodyPct }, input, ref cacheRccMarubozu);
+			return CacheIndicator<RccMarubozu>(new RccMarubozu() { MinBodyPct = minBodyPct, MostrarGuia = mostrarGuia }, input, ref cacheRccMarubozu);
 		}
 	}
 }
@@ -82,14 +88,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccMarubozu RccMarubozu(double minBodyPct)
+		public Indicators.RccMarubozu RccMarubozu(double minBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccMarubozu(Input, minBodyPct);
+			return indicator.RccMarubozu(Input, minBodyPct, mostrarGuia);
 		}
 
-		public Indicators.RccMarubozu RccMarubozu(ISeries<double> input, double minBodyPct)
+		public Indicators.RccMarubozu RccMarubozu(ISeries<double> input, double minBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccMarubozu(input, minBodyPct);
+			return indicator.RccMarubozu(input, minBodyPct, mostrarGuia);
 		}
 	}
 }
@@ -98,14 +104,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccMarubozu RccMarubozu(double minBodyPct)
+		public Indicators.RccMarubozu RccMarubozu(double minBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccMarubozu(Input, minBodyPct);
+			return indicator.RccMarubozu(Input, minBodyPct, mostrarGuia);
 		}
 
-		public Indicators.RccMarubozu RccMarubozu(ISeries<double> input, double minBodyPct)
+		public Indicators.RccMarubozu RccMarubozu(ISeries<double> input, double minBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccMarubozu(input, minBodyPct);
+			return indicator.RccMarubozu(input, minBodyPct, mostrarGuia);
 		}
 	}
 }

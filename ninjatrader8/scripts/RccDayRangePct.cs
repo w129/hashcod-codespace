@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AdrDays = 14;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "ADR%");
 				AddLine(Brushes.Crimson, 100, "100% ADR");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccDayRangePctGuia", "RCC Uso del Rango Diario %\nCampos: Dias ADR=14\nEsperado: Mide qué porcentaje del rango promedio diario (ADR 14) ya consumió la sesión.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar == 0) { sHigh = High[0]; sLow = Low[0]; return; }
 			if (Bars.IsFirstBarOfSession)
 			{
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Dias ADR", Order = 1, GroupName = "Parametros")]
 		public int AdrDays { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccDayRangePct[] cacheRccDayRangePct;
-		public RccDayRangePct RccDayRangePct(int adrDays)
+		public RccDayRangePct RccDayRangePct(int adrDays, bool mostrarGuia)
 		{
-			return RccDayRangePct(Input, adrDays);
+			return RccDayRangePct(Input, adrDays, mostrarGuia);
 		}
 
-		public RccDayRangePct RccDayRangePct(ISeries<double> input, int adrDays)
+		public RccDayRangePct RccDayRangePct(ISeries<double> input, int adrDays, bool mostrarGuia)
 		{
 			if (cacheRccDayRangePct != null)
 				for (int idx = 0; idx < cacheRccDayRangePct.Length; idx++)
-					if (cacheRccDayRangePct[idx] != null && cacheRccDayRangePct[idx].AdrDays == adrDays && cacheRccDayRangePct[idx].EqualsInput(input))
+					if (cacheRccDayRangePct[idx] != null && cacheRccDayRangePct[idx].AdrDays == adrDays && cacheRccDayRangePct[idx].MostrarGuia == mostrarGuia && cacheRccDayRangePct[idx].EqualsInput(input))
 						return cacheRccDayRangePct[idx];
-			return CacheIndicator<RccDayRangePct>(new RccDayRangePct() { AdrDays = adrDays }, input, ref cacheRccDayRangePct);
+			return CacheIndicator<RccDayRangePct>(new RccDayRangePct() { AdrDays = adrDays, MostrarGuia = mostrarGuia }, input, ref cacheRccDayRangePct);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccDayRangePct RccDayRangePct(int adrDays)
+		public Indicators.RccDayRangePct RccDayRangePct(int adrDays, bool mostrarGuia)
 		{
-			return indicator.RccDayRangePct(Input, adrDays);
+			return indicator.RccDayRangePct(Input, adrDays, mostrarGuia);
 		}
 
-		public Indicators.RccDayRangePct RccDayRangePct(ISeries<double> input, int adrDays)
+		public Indicators.RccDayRangePct RccDayRangePct(ISeries<double> input, int adrDays, bool mostrarGuia)
 		{
-			return indicator.RccDayRangePct(input, adrDays);
+			return indicator.RccDayRangePct(input, adrDays, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccDayRangePct RccDayRangePct(int adrDays)
+		public Indicators.RccDayRangePct RccDayRangePct(int adrDays, bool mostrarGuia)
 		{
-			return indicator.RccDayRangePct(Input, adrDays);
+			return indicator.RccDayRangePct(Input, adrDays, mostrarGuia);
 		}
 
-		public Indicators.RccDayRangePct RccDayRangePct(ISeries<double> input, int adrDays)
+		public Indicators.RccDayRangePct RccDayRangePct(ISeries<double> input, int adrDays, bool mostrarGuia)
 		{
-			return indicator.RccDayRangePct(input, adrDays);
+			return indicator.RccDayRangePct(input, adrDays, mostrarGuia);
 		}
 	}
 }

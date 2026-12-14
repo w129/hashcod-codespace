@@ -40,6 +40,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				RocPeriod = 10;
 				AddPlot(Brushes.RoyalBlue, "ChaikinVol");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -49,6 +50,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccChaikinVolatilityGuia", "RCC Volatilidad Chaikin\nCampos: EMA rango=10 | Ventana ROC=10\nEsperado: Tasa de cambio del rango High-Low suavizado por EMA para detectar techos y suelos.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			hlRange[0] = High[0] - Low[0];
 			if (CurrentBar < EmaPeriod + RocPeriod + 1) return;
 			double now = EMA(hlRange, EmaPeriod)[0];
@@ -64,6 +67,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Ventana ROC", Order = 2, GroupName = "Parametros")]
 		public int RocPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -73,18 +79,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccChaikinVolatility[] cacheRccChaikinVolatility;
-		public RccChaikinVolatility RccChaikinVolatility(int emaPeriod, int rocPeriod)
+		public RccChaikinVolatility RccChaikinVolatility(int emaPeriod, int rocPeriod, bool mostrarGuia)
 		{
-			return RccChaikinVolatility(Input, emaPeriod, rocPeriod);
+			return RccChaikinVolatility(Input, emaPeriod, rocPeriod, mostrarGuia);
 		}
 
-		public RccChaikinVolatility RccChaikinVolatility(ISeries<double> input, int emaPeriod, int rocPeriod)
+		public RccChaikinVolatility RccChaikinVolatility(ISeries<double> input, int emaPeriod, int rocPeriod, bool mostrarGuia)
 		{
 			if (cacheRccChaikinVolatility != null)
 				for (int idx = 0; idx < cacheRccChaikinVolatility.Length; idx++)
-					if (cacheRccChaikinVolatility[idx] != null && cacheRccChaikinVolatility[idx].EmaPeriod == emaPeriod && cacheRccChaikinVolatility[idx].RocPeriod == rocPeriod && cacheRccChaikinVolatility[idx].EqualsInput(input))
+					if (cacheRccChaikinVolatility[idx] != null && cacheRccChaikinVolatility[idx].EmaPeriod == emaPeriod && cacheRccChaikinVolatility[idx].RocPeriod == rocPeriod && cacheRccChaikinVolatility[idx].MostrarGuia == mostrarGuia && cacheRccChaikinVolatility[idx].EqualsInput(input))
 						return cacheRccChaikinVolatility[idx];
-			return CacheIndicator<RccChaikinVolatility>(new RccChaikinVolatility() { EmaPeriod = emaPeriod, RocPeriod = rocPeriod }, input, ref cacheRccChaikinVolatility);
+			return CacheIndicator<RccChaikinVolatility>(new RccChaikinVolatility() { EmaPeriod = emaPeriod, RocPeriod = rocPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccChaikinVolatility);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccChaikinVolatility RccChaikinVolatility(int emaPeriod, int rocPeriod)
+		public Indicators.RccChaikinVolatility RccChaikinVolatility(int emaPeriod, int rocPeriod, bool mostrarGuia)
 		{
-			return indicator.RccChaikinVolatility(Input, emaPeriod, rocPeriod);
+			return indicator.RccChaikinVolatility(Input, emaPeriod, rocPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccChaikinVolatility RccChaikinVolatility(ISeries<double> input, int emaPeriod, int rocPeriod)
+		public Indicators.RccChaikinVolatility RccChaikinVolatility(ISeries<double> input, int emaPeriod, int rocPeriod, bool mostrarGuia)
 		{
-			return indicator.RccChaikinVolatility(input, emaPeriod, rocPeriod);
+			return indicator.RccChaikinVolatility(input, emaPeriod, rocPeriod, mostrarGuia);
 		}
 	}
 }
@@ -109,14 +115,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccChaikinVolatility RccChaikinVolatility(int emaPeriod, int rocPeriod)
+		public Indicators.RccChaikinVolatility RccChaikinVolatility(int emaPeriod, int rocPeriod, bool mostrarGuia)
 		{
-			return indicator.RccChaikinVolatility(Input, emaPeriod, rocPeriod);
+			return indicator.RccChaikinVolatility(Input, emaPeriod, rocPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccChaikinVolatility RccChaikinVolatility(ISeries<double> input, int emaPeriod, int rocPeriod)
+		public Indicators.RccChaikinVolatility RccChaikinVolatility(ISeries<double> input, int emaPeriod, int rocPeriod, bool mostrarGuia)
 		{
-			return indicator.RccChaikinVolatility(input, emaPeriod, rocPeriod);
+			return indicator.RccChaikinVolatility(input, emaPeriod, rocPeriod, mostrarGuia);
 		}
 	}
 }

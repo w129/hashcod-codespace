@@ -37,17 +37,23 @@ namespace NinjaTrader.NinjaScript.Indicators
 				DrawOnPricePanel = true;
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
-				AddPlot(new Stroke(Brushes.Black, 2), PlotStyle.Line, "Mid50");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "Mid50");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccNyMidpointGuia", "RCC Equilibrio 50% Intradía\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Línea dinámica en el 50% exacto entre el máximo y mínimo de la sesión actual.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Bars.IsFirstBarOfSession || CurrentBar == 0) { sHigh = High[0]; sLow = Low[0]; }
 			else { if (High[0] > sHigh) sHigh = High[0]; if (Low[0] < sLow) sLow = Low[0]; }
 			Values[0][0] = (sHigh + sLow) * 0.5;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -57,18 +63,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccNyMidpoint[] cacheRccNyMidpoint;
-		public RccNyMidpoint RccNyMidpoint()
+		public RccNyMidpoint RccNyMidpoint(bool mostrarGuia)
 		{
-			return RccNyMidpoint(Input);
+			return RccNyMidpoint(Input, mostrarGuia);
 		}
 
-		public RccNyMidpoint RccNyMidpoint(ISeries<double> input)
+		public RccNyMidpoint RccNyMidpoint(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccNyMidpoint != null)
 				for (int idx = 0; idx < cacheRccNyMidpoint.Length; idx++)
-					if (cacheRccNyMidpoint[idx] != null && cacheRccNyMidpoint[idx].EqualsInput(input))
+					if (cacheRccNyMidpoint[idx] != null && cacheRccNyMidpoint[idx].MostrarGuia == mostrarGuia && cacheRccNyMidpoint[idx].EqualsInput(input))
 						return cacheRccNyMidpoint[idx];
-			return CacheIndicator<RccNyMidpoint>(new RccNyMidpoint(), input, ref cacheRccNyMidpoint);
+			return CacheIndicator<RccNyMidpoint>(new RccNyMidpoint() { MostrarGuia = mostrarGuia }, input, ref cacheRccNyMidpoint);
 		}
 	}
 }
@@ -77,14 +83,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccNyMidpoint RccNyMidpoint()
+		public Indicators.RccNyMidpoint RccNyMidpoint(bool mostrarGuia)
 		{
-			return indicator.RccNyMidpoint(Input);
+			return indicator.RccNyMidpoint(Input, mostrarGuia);
 		}
 
-		public Indicators.RccNyMidpoint RccNyMidpoint(ISeries<double> input)
+		public Indicators.RccNyMidpoint RccNyMidpoint(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccNyMidpoint(input);
+			return indicator.RccNyMidpoint(input, mostrarGuia);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccNyMidpoint RccNyMidpoint()
+		public Indicators.RccNyMidpoint RccNyMidpoint(bool mostrarGuia)
 		{
-			return indicator.RccNyMidpoint(Input);
+			return indicator.RccNyMidpoint(Input, mostrarGuia);
 		}
 
-		public Indicators.RccNyMidpoint RccNyMidpoint(ISeries<double> input)
+		public Indicators.RccNyMidpoint RccNyMidpoint(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccNyMidpoint(input);
+			return indicator.RccNyMidpoint(input, mostrarGuia);
 		}
 	}
 }

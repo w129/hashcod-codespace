@@ -39,6 +39,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				SignalPeriod = 20;
 				AddPlot(Brushes.RoyalBlue, "VPT");
 				AddPlot(Brushes.DarkOrange, "Signal");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -48,6 +49,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccVptTrendGuia", "RCC Volume Price Trend\nCampos: Periodo senal=20\nEsperado: Acumula volumen proporcional al retorno porcentual de cada barra con línea de señal.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < 1 || Math.Abs(Close[1]) < 1e-9) { vpt[0] = 0; return; }
 			vpt[0] = vpt[1] + Volume[0] * ((Close[0] - Close[1]) / Close[1]);
 			Values[0][0] = vpt[0];
@@ -58,6 +61,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo senal", Order = 1, GroupName = "Parametros")]
 		public int SignalPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -67,18 +73,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccVptTrend[] cacheRccVptTrend;
-		public RccVptTrend RccVptTrend(int signalPeriod)
+		public RccVptTrend RccVptTrend(int signalPeriod, bool mostrarGuia)
 		{
-			return RccVptTrend(Input, signalPeriod);
+			return RccVptTrend(Input, signalPeriod, mostrarGuia);
 		}
 
-		public RccVptTrend RccVptTrend(ISeries<double> input, int signalPeriod)
+		public RccVptTrend RccVptTrend(ISeries<double> input, int signalPeriod, bool mostrarGuia)
 		{
 			if (cacheRccVptTrend != null)
 				for (int idx = 0; idx < cacheRccVptTrend.Length; idx++)
-					if (cacheRccVptTrend[idx] != null && cacheRccVptTrend[idx].SignalPeriod == signalPeriod && cacheRccVptTrend[idx].EqualsInput(input))
+					if (cacheRccVptTrend[idx] != null && cacheRccVptTrend[idx].SignalPeriod == signalPeriod && cacheRccVptTrend[idx].MostrarGuia == mostrarGuia && cacheRccVptTrend[idx].EqualsInput(input))
 						return cacheRccVptTrend[idx];
-			return CacheIndicator<RccVptTrend>(new RccVptTrend() { SignalPeriod = signalPeriod }, input, ref cacheRccVptTrend);
+			return CacheIndicator<RccVptTrend>(new RccVptTrend() { SignalPeriod = signalPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccVptTrend);
 		}
 	}
 }
@@ -87,14 +93,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccVptTrend RccVptTrend(int signalPeriod)
+		public Indicators.RccVptTrend RccVptTrend(int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccVptTrend(Input, signalPeriod);
+			return indicator.RccVptTrend(Input, signalPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccVptTrend RccVptTrend(ISeries<double> input, int signalPeriod)
+		public Indicators.RccVptTrend RccVptTrend(ISeries<double> input, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccVptTrend(input, signalPeriod);
+			return indicator.RccVptTrend(input, signalPeriod, mostrarGuia);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccVptTrend RccVptTrend(int signalPeriod)
+		public Indicators.RccVptTrend RccVptTrend(int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccVptTrend(Input, signalPeriod);
+			return indicator.RccVptTrend(Input, signalPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccVptTrend RccVptTrend(ISeries<double> input, int signalPeriod)
+		public Indicators.RccVptTrend RccVptTrend(ISeries<double> input, int signalPeriod, bool mostrarGuia)
 		{
-			return indicator.RccVptTrend(input, signalPeriod);
+			return indicator.RccVptTrend(input, signalPeriod, mostrarGuia);
 		}
 	}
 }

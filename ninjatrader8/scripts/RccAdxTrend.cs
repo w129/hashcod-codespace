@@ -36,15 +36,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 14;
 				TrendLevel = 25;
-				AddPlot(new Stroke(Brushes.Black, 2), PlotStyle.Line, "ADX");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "ADX");
 				AddPlot(Brushes.ForestGreen, "DI+");
 				AddPlot(Brushes.Crimson, "DI-");
 				AddLine(Brushes.Gray, 25, "Nivel Tendencia");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccAdxTrendGuia", "RCC ADX y DI+/DI-\nCampos: Periodo ADX=14 | Nivel tendencia=25\nEsperado: Fuerza direccional ADX con líneas DI+ y DI- y referencia de tendencia fuerte en 25.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period * 2) return;
 			Values[0][0] = ADX(Period)[0];
 			Values[1][0] = DM(Period).DiPlus[0];
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(5, int.MaxValue)]
 		[Display(Name = "Nivel tendencia", Order = 2, GroupName = "Parametros")]
 		public int TrendLevel { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccAdxTrend[] cacheRccAdxTrend;
-		public RccAdxTrend RccAdxTrend(int period, int trendLevel)
+		public RccAdxTrend RccAdxTrend(int period, int trendLevel, bool mostrarGuia)
 		{
-			return RccAdxTrend(Input, period, trendLevel);
+			return RccAdxTrend(Input, period, trendLevel, mostrarGuia);
 		}
 
-		public RccAdxTrend RccAdxTrend(ISeries<double> input, int period, int trendLevel)
+		public RccAdxTrend RccAdxTrend(ISeries<double> input, int period, int trendLevel, bool mostrarGuia)
 		{
 			if (cacheRccAdxTrend != null)
 				for (int idx = 0; idx < cacheRccAdxTrend.Length; idx++)
-					if (cacheRccAdxTrend[idx] != null && cacheRccAdxTrend[idx].Period == period && cacheRccAdxTrend[idx].TrendLevel == trendLevel && cacheRccAdxTrend[idx].EqualsInput(input))
+					if (cacheRccAdxTrend[idx] != null && cacheRccAdxTrend[idx].Period == period && cacheRccAdxTrend[idx].TrendLevel == trendLevel && cacheRccAdxTrend[idx].MostrarGuia == mostrarGuia && cacheRccAdxTrend[idx].EqualsInput(input))
 						return cacheRccAdxTrend[idx];
-			return CacheIndicator<RccAdxTrend>(new RccAdxTrend() { Period = period, TrendLevel = trendLevel }, input, ref cacheRccAdxTrend);
+			return CacheIndicator<RccAdxTrend>(new RccAdxTrend() { Period = period, TrendLevel = trendLevel, MostrarGuia = mostrarGuia }, input, ref cacheRccAdxTrend);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccAdxTrend RccAdxTrend(int period, int trendLevel)
+		public Indicators.RccAdxTrend RccAdxTrend(int period, int trendLevel, bool mostrarGuia)
 		{
-			return indicator.RccAdxTrend(Input, period, trendLevel);
+			return indicator.RccAdxTrend(Input, period, trendLevel, mostrarGuia);
 		}
 
-		public Indicators.RccAdxTrend RccAdxTrend(ISeries<double> input, int period, int trendLevel)
+		public Indicators.RccAdxTrend RccAdxTrend(ISeries<double> input, int period, int trendLevel, bool mostrarGuia)
 		{
-			return indicator.RccAdxTrend(input, period, trendLevel);
+			return indicator.RccAdxTrend(input, period, trendLevel, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccAdxTrend RccAdxTrend(int period, int trendLevel)
+		public Indicators.RccAdxTrend RccAdxTrend(int period, int trendLevel, bool mostrarGuia)
 		{
-			return indicator.RccAdxTrend(Input, period, trendLevel);
+			return indicator.RccAdxTrend(Input, period, trendLevel, mostrarGuia);
 		}
 
-		public Indicators.RccAdxTrend RccAdxTrend(ISeries<double> input, int period, int trendLevel)
+		public Indicators.RccAdxTrend RccAdxTrend(ISeries<double> input, int period, int trendLevel, bool mostrarGuia)
 		{
-			return indicator.RccAdxTrend(input, period, trendLevel);
+			return indicator.RccAdxTrend(input, period, trendLevel, mostrarGuia);
 		}
 	}
 }

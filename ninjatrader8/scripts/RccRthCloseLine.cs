@@ -38,12 +38,15 @@ namespace NinjaTrader.NinjaScript.Indicators
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
 				AnchorHHMM = 1600;
-				AddPlot(Brushes.Black, "Nivel1600");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "Nivel1600");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccRthCloseLineGuia", "RCC Cierre Regular 16:00\nCampos: Hora ancla HHMM=1600\nEsperado: Guarda y dibuja horizontalmente el precio exacto de cierre a las 16:00.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			if (hhmm >= AnchorHHMM && hhmm <= AnchorHHMM + 5) { anchorPrice = Close[0]; hasAnchor = true; }
 			if (hasAnchor) Values[0][0] = anchorPrice;
@@ -53,6 +56,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, int.MaxValue)]
 		[Display(Name = "Hora ancla HHMM", Order = 1, GroupName = "Parametros")]
 		public int AnchorHHMM { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -62,18 +68,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccRthCloseLine[] cacheRccRthCloseLine;
-		public RccRthCloseLine RccRthCloseLine(int anchorHHMM)
+		public RccRthCloseLine RccRthCloseLine(int anchorHHMM, bool mostrarGuia)
 		{
-			return RccRthCloseLine(Input, anchorHHMM);
+			return RccRthCloseLine(Input, anchorHHMM, mostrarGuia);
 		}
 
-		public RccRthCloseLine RccRthCloseLine(ISeries<double> input, int anchorHHMM)
+		public RccRthCloseLine RccRthCloseLine(ISeries<double> input, int anchorHHMM, bool mostrarGuia)
 		{
 			if (cacheRccRthCloseLine != null)
 				for (int idx = 0; idx < cacheRccRthCloseLine.Length; idx++)
-					if (cacheRccRthCloseLine[idx] != null && cacheRccRthCloseLine[idx].AnchorHHMM == anchorHHMM && cacheRccRthCloseLine[idx].EqualsInput(input))
+					if (cacheRccRthCloseLine[idx] != null && cacheRccRthCloseLine[idx].AnchorHHMM == anchorHHMM && cacheRccRthCloseLine[idx].MostrarGuia == mostrarGuia && cacheRccRthCloseLine[idx].EqualsInput(input))
 						return cacheRccRthCloseLine[idx];
-			return CacheIndicator<RccRthCloseLine>(new RccRthCloseLine() { AnchorHHMM = anchorHHMM }, input, ref cacheRccRthCloseLine);
+			return CacheIndicator<RccRthCloseLine>(new RccRthCloseLine() { AnchorHHMM = anchorHHMM, MostrarGuia = mostrarGuia }, input, ref cacheRccRthCloseLine);
 		}
 	}
 }
@@ -82,14 +88,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccRthCloseLine RccRthCloseLine(int anchorHHMM)
+		public Indicators.RccRthCloseLine RccRthCloseLine(int anchorHHMM, bool mostrarGuia)
 		{
-			return indicator.RccRthCloseLine(Input, anchorHHMM);
+			return indicator.RccRthCloseLine(Input, anchorHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccRthCloseLine RccRthCloseLine(ISeries<double> input, int anchorHHMM)
+		public Indicators.RccRthCloseLine RccRthCloseLine(ISeries<double> input, int anchorHHMM, bool mostrarGuia)
 		{
-			return indicator.RccRthCloseLine(input, anchorHHMM);
+			return indicator.RccRthCloseLine(input, anchorHHMM, mostrarGuia);
 		}
 	}
 }
@@ -98,14 +104,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccRthCloseLine RccRthCloseLine(int anchorHHMM)
+		public Indicators.RccRthCloseLine RccRthCloseLine(int anchorHHMM, bool mostrarGuia)
 		{
-			return indicator.RccRthCloseLine(Input, anchorHHMM);
+			return indicator.RccRthCloseLine(Input, anchorHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccRthCloseLine RccRthCloseLine(ISeries<double> input, int anchorHHMM)
+		public Indicators.RccRthCloseLine RccRthCloseLine(ISeries<double> input, int anchorHHMM, bool mostrarGuia)
 		{
-			return indicator.RccRthCloseLine(input, anchorHHMM);
+			return indicator.RccRthCloseLine(input, anchorHHMM, mostrarGuia);
 		}
 	}
 }

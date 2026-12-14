@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddLine(Brushes.Crimson, 2, "+Z");
 				AddLine(Brushes.Gray, 0, "0");
 				AddLine(Brushes.ForestGreen, -2, "-Z");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccZScorePriceGuia", "RCC Z-Score del Precio\nCampos: Periodo=20 | Multiplicador / Umbral=2\nEsperado: Desviaciones estándar del cierre respecto a su media de 20 barras (±2σ para reversión).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double sd = StdDev(Period)[0];
 			Values[0][0] = sd > 1e-9 ? (Close[0] - SMA(Period)[0]) / sd : 0.0;
@@ -58,6 +61,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, double.MaxValue)]
 		[Display(Name = "Multiplicador / Umbral", Order = 2, GroupName = "Parametros")]
 		public double Multiplier { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -67,18 +73,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccZScorePrice[] cacheRccZScorePrice;
-		public RccZScorePrice RccZScorePrice(int period, double multiplier)
+		public RccZScorePrice RccZScorePrice(int period, double multiplier, bool mostrarGuia)
 		{
-			return RccZScorePrice(Input, period, multiplier);
+			return RccZScorePrice(Input, period, multiplier, mostrarGuia);
 		}
 
-		public RccZScorePrice RccZScorePrice(ISeries<double> input, int period, double multiplier)
+		public RccZScorePrice RccZScorePrice(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
 			if (cacheRccZScorePrice != null)
 				for (int idx = 0; idx < cacheRccZScorePrice.Length; idx++)
-					if (cacheRccZScorePrice[idx] != null && cacheRccZScorePrice[idx].Period == period && Math.Abs(cacheRccZScorePrice[idx].Multiplier - multiplier) < 1e-9 && cacheRccZScorePrice[idx].EqualsInput(input))
+					if (cacheRccZScorePrice[idx] != null && cacheRccZScorePrice[idx].Period == period && Math.Abs(cacheRccZScorePrice[idx].Multiplier - multiplier) < 1e-9 && cacheRccZScorePrice[idx].MostrarGuia == mostrarGuia && cacheRccZScorePrice[idx].EqualsInput(input))
 						return cacheRccZScorePrice[idx];
-			return CacheIndicator<RccZScorePrice>(new RccZScorePrice() { Period = period, Multiplier = multiplier }, input, ref cacheRccZScorePrice);
+			return CacheIndicator<RccZScorePrice>(new RccZScorePrice() { Period = period, Multiplier = multiplier, MostrarGuia = mostrarGuia }, input, ref cacheRccZScorePrice);
 		}
 	}
 }
@@ -87,14 +93,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccZScorePrice RccZScorePrice(int period, double multiplier)
+		public Indicators.RccZScorePrice RccZScorePrice(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccZScorePrice(Input, period, multiplier);
+			return indicator.RccZScorePrice(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccZScorePrice RccZScorePrice(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccZScorePrice RccZScorePrice(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccZScorePrice(input, period, multiplier);
+			return indicator.RccZScorePrice(input, period, multiplier, mostrarGuia);
 		}
 	}
 }
@@ -103,14 +109,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccZScorePrice RccZScorePrice(int period, double multiplier)
+		public Indicators.RccZScorePrice RccZScorePrice(int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccZScorePrice(Input, period, multiplier);
+			return indicator.RccZScorePrice(Input, period, multiplier, mostrarGuia);
 		}
 
-		public Indicators.RccZScorePrice RccZScorePrice(ISeries<double> input, int period, double multiplier)
+		public Indicators.RccZScorePrice RccZScorePrice(ISeries<double> input, int period, double multiplier, bool mostrarGuia)
 		{
-			return indicator.RccZScorePrice(input, period, multiplier);
+			return indicator.RccZScorePrice(input, period, multiplier, mostrarGuia);
 		}
 	}
 }

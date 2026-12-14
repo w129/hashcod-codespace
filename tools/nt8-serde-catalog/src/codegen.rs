@@ -71,8 +71,46 @@ pub fn set_params(p: &mut GeneratedParts, params: &[(&str, &str, &str)]) {
     p.param_cache_cmp = cmp.join(" && ");
 }
 
+fn build_fields_summary(properties: &str, defaults: &str) -> String {
+    let mut pairs: Vec<String> = Vec::new();
+    let lines: Vec<&str> = properties.lines().collect();
+    let mut i = 0;
+    while i < lines.len() {
+        let line = lines[i].trim();
+        if let Some(after_name) = line.strip_prefix("[Display(Name = \"") {
+            let label = after_name.split('"').next().unwrap_or("").trim();
+            if i + 1 < lines.len() {
+                let prop_line = lines[i + 1].trim();
+                // e.g. "public int Period { get; set; }"
+                let tokens: Vec<&str> = prop_line.split_whitespace().collect();
+                if tokens.len() >= 3 {
+                    let prop_name = tokens[2];
+                    let needle = format!("{prop_name} = ");
+                    let def_val = defaults
+                        .lines()
+                        .find_map(|dl| {
+                            let t = dl.trim();
+                            t.strip_prefix(&needle)
+                                .map(|rest| rest.trim_end_matches(';').trim().to_string())
+                        })
+                        .unwrap_or_else(|| "auto".to_string());
+                    if !label.is_empty() {
+                        pairs.push(format!("{label}={def_val}"));
+                    }
+                }
+            }
+        }
+        i += 1;
+    }
+    if pairs.is_empty() {
+        "Sin parametros obligatorios (MostrarGuia=true)".to_string()
+    } else {
+        pairs.join(" | ")
+    }
+}
+
 pub fn render_indicator(spec: &IndicatorSpec) -> String {
-    let parts = match &spec.formula {
+    let mut parts = match &spec.formula {
         Formula::RiskHud { hud_mode, param_a, param_b, param_c } => {
             emit_risk_hud(spec, hud_mode, *param_a, *param_b, *param_c)
         }
@@ -88,10 +126,51 @@ pub fn render_indicator(spec: &IndicatorSpec) -> String {
         _ => emit_core_formula(spec),
     };
 
+    // High-contrast plot lines visible on both dark and light NinjaTrader 8 charts.
+    parts.defaults = parts
+        .defaults
+        .replace("AddPlot(Brushes.Black, ", "AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, ")
+        .replace("new Stroke(Brushes.Black, ", "new Stroke(Brushes.Gold, ")
+        .replace("Brushes.MidnightBlue", "Brushes.DodgerBlue")
+        .replace("Brushes.DarkSlateBlue", "Brushes.DeepSkyBlue")
+        .replace("Brushes.DarkSlateGray", "Brushes.LightSlateGray");
+
+    // Crisp pure-black text on high-opacity white HUD cards with black border.
+    parts.on_bar_update = parts
+        .on_bar_update
+        .replace("Brushes.DimGray, Brushes.WhiteSmoke, 90", "Brushes.Black, Brushes.White, 96")
+        .replace(
+            "trend ? Brushes.ForestGreen : Brushes.DarkOrange, new SimpleFont(\"Segoe UI\", 12), Brushes.Black, Brushes.White, 96",
+            "Brushes.Black, new SimpleFont(\"Segoe UI\", 12), Brushes.Black, Brushes.White, 96",
+        );
+
     let cls = &spec.class_name;
     let disp = escape_cs(&spec.display_name);
     let about = escape_cs(&spec.about);
     let overlay = if spec.is_overlay { "true" } else { "false" };
+    let fields_summary = escape_cs(&build_fields_summary(&parts.properties, &parts.defaults));
+
+    // Add MostrarGuia toggle so every indicator displays its fields & expected chart output in pure black on white.
+    parts.defaults.push_str("\t\t\t\tMostrarGuia = true;\n");
+    parts.properties.push_str(
+        "\t\t[NinjaScriptProperty]\n\t\t[Display(Name = \"Mostrar guia en grafico\", Order = 99, GroupName = \"Visual\")]\n\t\tpublic bool MostrarGuia { get; set; }\n",
+    );
+    let guide_stmt = format!(
+        "\t\t\tif (MostrarGuia)\n\t\t\t\tDraw.TextFixed(this, \"{cls}Guia\", \"{disp}\\nCampos: {fields_summary}\\nEsperado: {about}\", TextPosition.BottomLeft, Brushes.Black, new SimpleFont(\"Segoe UI\", 11), Brushes.Black, Brushes.White, 96);\n"
+    );
+    parts.on_bar_update = format!("{guide_stmt}{}", parts.on_bar_update);
+
+    if parts.param_sig.is_empty() {
+        parts.param_sig = "bool mostrarGuia".to_string();
+        parts.param_call = "mostrarGuia".to_string();
+        parts.param_cache_assign = "cacheMostrarGuia = mostrarGuia;".to_string();
+        parts.param_cache_cmp = "cache.MostrarGuia == mostrarGuia".to_string();
+    } else {
+        parts.param_sig.push_str(", bool mostrarGuia");
+        parts.param_call.push_str(", mostrarGuia");
+        parts.param_cache_assign.push_str(" cacheMostrarGuia = mostrarGuia;");
+        parts.param_cache_cmp.push_str(" && cache.MostrarGuia == mostrarGuia");
+    }
 
     let data_loaded_block = if parts.data_loaded.trim().is_empty() {
         String::new()

@@ -38,16 +38,22 @@ namespace NinjaTrader.NinjaScript.Indicators
 				PaintPriceMarkers = false;
 				IsSuspendedWhileInactive = true;
 				AddPlot(new Stroke(Brushes.RoyalBlue, 2), PlotStyle.Bar, "HourlyRange");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccHourlyRangeGuia", "RCC Rango Horario\nCampos: Sin parametros obligatorios (MostrarGuia=true)\nEsperado: Mide el rango de la hora actual en puntos comparado con la hora anterior.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (Time[0].Hour != curHour) { curHour = Time[0].Hour; hHigh = High[0]; hLow = Low[0]; }
 			else { if (High[0] > hHigh) hHigh = High[0]; if (Low[0] < hLow) hLow = Low[0]; }
 			Values[0][0] = hHigh - hLow;
 		}
 
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -57,18 +63,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccHourlyRange[] cacheRccHourlyRange;
-		public RccHourlyRange RccHourlyRange()
+		public RccHourlyRange RccHourlyRange(bool mostrarGuia)
 		{
-			return RccHourlyRange(Input);
+			return RccHourlyRange(Input, mostrarGuia);
 		}
 
-		public RccHourlyRange RccHourlyRange(ISeries<double> input)
+		public RccHourlyRange RccHourlyRange(ISeries<double> input, bool mostrarGuia)
 		{
 			if (cacheRccHourlyRange != null)
 				for (int idx = 0; idx < cacheRccHourlyRange.Length; idx++)
-					if (cacheRccHourlyRange[idx] != null && cacheRccHourlyRange[idx].EqualsInput(input))
+					if (cacheRccHourlyRange[idx] != null && cacheRccHourlyRange[idx].MostrarGuia == mostrarGuia && cacheRccHourlyRange[idx].EqualsInput(input))
 						return cacheRccHourlyRange[idx];
-			return CacheIndicator<RccHourlyRange>(new RccHourlyRange(), input, ref cacheRccHourlyRange);
+			return CacheIndicator<RccHourlyRange>(new RccHourlyRange() { MostrarGuia = mostrarGuia }, input, ref cacheRccHourlyRange);
 		}
 	}
 }
@@ -77,14 +83,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccHourlyRange RccHourlyRange()
+		public Indicators.RccHourlyRange RccHourlyRange(bool mostrarGuia)
 		{
-			return indicator.RccHourlyRange(Input);
+			return indicator.RccHourlyRange(Input, mostrarGuia);
 		}
 
-		public Indicators.RccHourlyRange RccHourlyRange(ISeries<double> input)
+		public Indicators.RccHourlyRange RccHourlyRange(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccHourlyRange(input);
+			return indicator.RccHourlyRange(input, mostrarGuia);
 		}
 	}
 }
@@ -93,14 +99,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccHourlyRange RccHourlyRange()
+		public Indicators.RccHourlyRange RccHourlyRange(bool mostrarGuia)
 		{
-			return indicator.RccHourlyRange(Input);
+			return indicator.RccHourlyRange(Input, mostrarGuia);
 		}
 
-		public Indicators.RccHourlyRange RccHourlyRange(ISeries<double> input)
+		public Indicators.RccHourlyRange RccHourlyRange(ISeries<double> input, bool mostrarGuia)
 		{
-			return indicator.RccHourlyRange(input);
+			return indicator.RccHourlyRange(input, mostrarGuia);
 		}
 	}
 }

@@ -37,11 +37,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				MinBodyPct = 0.55;
 				AddPlot(new Stroke(Brushes.ForestGreen, 3), PlotStyle.TriangleUp, "BullEngulf");
 				AddPlot(new Stroke(Brushes.Crimson, 3), PlotStyle.TriangleDown, "BearEngulf");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccEngulfingGuia", "RCC Velas Envolventes\nCampos: Cuerpo minimo (0-1)=0.55\nEsperado: Señala patrones Bullish y Bearish Engulfing con cuerpo real significativo.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < 1) return;
 			double rng = Math.Max(TickSize, High[0] - Low[0]);
 			double body = Math.Abs(Close[0] - Open[0]);
@@ -54,6 +57,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.1, double.MaxValue)]
 		[Display(Name = "Cuerpo minimo (0-1)", Order = 1, GroupName = "Parametros")]
 		public double MinBodyPct { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -63,18 +69,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccEngulfing[] cacheRccEngulfing;
-		public RccEngulfing RccEngulfing(double minBodyPct)
+		public RccEngulfing RccEngulfing(double minBodyPct, bool mostrarGuia)
 		{
-			return RccEngulfing(Input, minBodyPct);
+			return RccEngulfing(Input, minBodyPct, mostrarGuia);
 		}
 
-		public RccEngulfing RccEngulfing(ISeries<double> input, double minBodyPct)
+		public RccEngulfing RccEngulfing(ISeries<double> input, double minBodyPct, bool mostrarGuia)
 		{
 			if (cacheRccEngulfing != null)
 				for (int idx = 0; idx < cacheRccEngulfing.Length; idx++)
-					if (cacheRccEngulfing[idx] != null && Math.Abs(cacheRccEngulfing[idx].MinBodyPct - minBodyPct) < 1e-9 && cacheRccEngulfing[idx].EqualsInput(input))
+					if (cacheRccEngulfing[idx] != null && Math.Abs(cacheRccEngulfing[idx].MinBodyPct - minBodyPct) < 1e-9 && cacheRccEngulfing[idx].MostrarGuia == mostrarGuia && cacheRccEngulfing[idx].EqualsInput(input))
 						return cacheRccEngulfing[idx];
-			return CacheIndicator<RccEngulfing>(new RccEngulfing() { MinBodyPct = minBodyPct }, input, ref cacheRccEngulfing);
+			return CacheIndicator<RccEngulfing>(new RccEngulfing() { MinBodyPct = minBodyPct, MostrarGuia = mostrarGuia }, input, ref cacheRccEngulfing);
 		}
 	}
 }
@@ -83,14 +89,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccEngulfing RccEngulfing(double minBodyPct)
+		public Indicators.RccEngulfing RccEngulfing(double minBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccEngulfing(Input, minBodyPct);
+			return indicator.RccEngulfing(Input, minBodyPct, mostrarGuia);
 		}
 
-		public Indicators.RccEngulfing RccEngulfing(ISeries<double> input, double minBodyPct)
+		public Indicators.RccEngulfing RccEngulfing(ISeries<double> input, double minBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccEngulfing(input, minBodyPct);
+			return indicator.RccEngulfing(input, minBodyPct, mostrarGuia);
 		}
 	}
 }
@@ -99,14 +105,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccEngulfing RccEngulfing(double minBodyPct)
+		public Indicators.RccEngulfing RccEngulfing(double minBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccEngulfing(Input, minBodyPct);
+			return indicator.RccEngulfing(Input, minBodyPct, mostrarGuia);
 		}
 
-		public Indicators.RccEngulfing RccEngulfing(ISeries<double> input, double minBodyPct)
+		public Indicators.RccEngulfing RccEngulfing(ISeries<double> input, double minBodyPct, bool mostrarGuia)
 		{
-			return indicator.RccEngulfing(input, minBodyPct);
+			return indicator.RccEngulfing(input, minBodyPct, mostrarGuia);
 		}
 	}
 }

@@ -36,14 +36,17 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				Period = 20;
 				Percent = 1;
-				AddPlot(Brushes.Black, "SMA");
+				AddPlot(new Stroke(Brushes.Gold, 2), PlotStyle.Line, "SMA");
 				AddPlot(Brushes.SteelBlue, "Upper");
 				AddPlot(Brushes.SteelBlue, "Lower");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccEnvelopeBandsGuia", "RCC Bandas Envelope %\nCampos: Periodo SMA=20 | Porcentaje %=1\nEsperado: Bandas porcentuales fijas alrededor de la SMA 20 para detectar estiramientos extremos.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period) return;
 			double m = SMA(Period)[0];
 			double d = m * (Percent / 100.0);
@@ -60,6 +63,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0.05, double.MaxValue)]
 		[Display(Name = "Porcentaje %", Order = 2, GroupName = "Parametros")]
 		public double Percent { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -69,18 +75,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccEnvelopeBands[] cacheRccEnvelopeBands;
-		public RccEnvelopeBands RccEnvelopeBands(int period, double percent)
+		public RccEnvelopeBands RccEnvelopeBands(int period, double percent, bool mostrarGuia)
 		{
-			return RccEnvelopeBands(Input, period, percent);
+			return RccEnvelopeBands(Input, period, percent, mostrarGuia);
 		}
 
-		public RccEnvelopeBands RccEnvelopeBands(ISeries<double> input, int period, double percent)
+		public RccEnvelopeBands RccEnvelopeBands(ISeries<double> input, int period, double percent, bool mostrarGuia)
 		{
 			if (cacheRccEnvelopeBands != null)
 				for (int idx = 0; idx < cacheRccEnvelopeBands.Length; idx++)
-					if (cacheRccEnvelopeBands[idx] != null && cacheRccEnvelopeBands[idx].Period == period && Math.Abs(cacheRccEnvelopeBands[idx].Percent - percent) < 1e-9 && cacheRccEnvelopeBands[idx].EqualsInput(input))
+					if (cacheRccEnvelopeBands[idx] != null && cacheRccEnvelopeBands[idx].Period == period && Math.Abs(cacheRccEnvelopeBands[idx].Percent - percent) < 1e-9 && cacheRccEnvelopeBands[idx].MostrarGuia == mostrarGuia && cacheRccEnvelopeBands[idx].EqualsInput(input))
 						return cacheRccEnvelopeBands[idx];
-			return CacheIndicator<RccEnvelopeBands>(new RccEnvelopeBands() { Period = period, Percent = percent }, input, ref cacheRccEnvelopeBands);
+			return CacheIndicator<RccEnvelopeBands>(new RccEnvelopeBands() { Period = period, Percent = percent, MostrarGuia = mostrarGuia }, input, ref cacheRccEnvelopeBands);
 		}
 	}
 }
@@ -89,14 +95,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccEnvelopeBands RccEnvelopeBands(int period, double percent)
+		public Indicators.RccEnvelopeBands RccEnvelopeBands(int period, double percent, bool mostrarGuia)
 		{
-			return indicator.RccEnvelopeBands(Input, period, percent);
+			return indicator.RccEnvelopeBands(Input, period, percent, mostrarGuia);
 		}
 
-		public Indicators.RccEnvelopeBands RccEnvelopeBands(ISeries<double> input, int period, double percent)
+		public Indicators.RccEnvelopeBands RccEnvelopeBands(ISeries<double> input, int period, double percent, bool mostrarGuia)
 		{
-			return indicator.RccEnvelopeBands(input, period, percent);
+			return indicator.RccEnvelopeBands(input, period, percent, mostrarGuia);
 		}
 	}
 }
@@ -105,14 +111,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccEnvelopeBands RccEnvelopeBands(int period, double percent)
+		public Indicators.RccEnvelopeBands RccEnvelopeBands(int period, double percent, bool mostrarGuia)
 		{
-			return indicator.RccEnvelopeBands(Input, period, percent);
+			return indicator.RccEnvelopeBands(Input, period, percent, mostrarGuia);
 		}
 
-		public Indicators.RccEnvelopeBands RccEnvelopeBands(ISeries<double> input, int period, double percent)
+		public Indicators.RccEnvelopeBands RccEnvelopeBands(ISeries<double> input, int period, double percent, bool mostrarGuia)
 		{
-			return indicator.RccEnvelopeBands(input, period, percent);
+			return indicator.RccEnvelopeBands(input, period, percent, mostrarGuia);
 		}
 	}
 }

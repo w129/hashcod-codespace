@@ -38,6 +38,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				IsSuspendedWhileInactive = true;
 				StartHHMM = 825;
 				EndHHMM = 840;
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -48,6 +49,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccNewsBufferGuia", "RCC Ventana Noticias 08:30\nCampos: Inicio HHMM=825 | Fin HHMM=840\nEsperado: Resalta la franja crítica de publicación de datos macro (08:25–08:40).", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			int hhmm = Time[0].Hour * 100 + Time[0].Minute;
 			if (hhmm >= StartHHMM && hhmm <= EndHHMM)
 				BackBrush = zoneBrush;
@@ -61,6 +64,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(0, int.MaxValue)]
 		[Display(Name = "Fin HHMM", Order = 2, GroupName = "Parametros")]
 		public int EndHHMM { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -70,18 +76,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccNewsBuffer[] cacheRccNewsBuffer;
-		public RccNewsBuffer RccNewsBuffer(int startHHMM, int endHHMM)
+		public RccNewsBuffer RccNewsBuffer(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return RccNewsBuffer(Input, startHHMM, endHHMM);
+			return RccNewsBuffer(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public RccNewsBuffer RccNewsBuffer(ISeries<double> input, int startHHMM, int endHHMM)
+		public RccNewsBuffer RccNewsBuffer(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
 			if (cacheRccNewsBuffer != null)
 				for (int idx = 0; idx < cacheRccNewsBuffer.Length; idx++)
-					if (cacheRccNewsBuffer[idx] != null && cacheRccNewsBuffer[idx].StartHHMM == startHHMM && cacheRccNewsBuffer[idx].EndHHMM == endHHMM && cacheRccNewsBuffer[idx].EqualsInput(input))
+					if (cacheRccNewsBuffer[idx] != null && cacheRccNewsBuffer[idx].StartHHMM == startHHMM && cacheRccNewsBuffer[idx].EndHHMM == endHHMM && cacheRccNewsBuffer[idx].MostrarGuia == mostrarGuia && cacheRccNewsBuffer[idx].EqualsInput(input))
 						return cacheRccNewsBuffer[idx];
-			return CacheIndicator<RccNewsBuffer>(new RccNewsBuffer() { StartHHMM = startHHMM, EndHHMM = endHHMM }, input, ref cacheRccNewsBuffer);
+			return CacheIndicator<RccNewsBuffer>(new RccNewsBuffer() { StartHHMM = startHHMM, EndHHMM = endHHMM, MostrarGuia = mostrarGuia }, input, ref cacheRccNewsBuffer);
 		}
 	}
 }
@@ -90,14 +96,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccNewsBuffer RccNewsBuffer(int startHHMM, int endHHMM)
+		public Indicators.RccNewsBuffer RccNewsBuffer(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccNewsBuffer(Input, startHHMM, endHHMM);
+			return indicator.RccNewsBuffer(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccNewsBuffer RccNewsBuffer(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccNewsBuffer RccNewsBuffer(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccNewsBuffer(input, startHHMM, endHHMM);
+			return indicator.RccNewsBuffer(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }
@@ -106,14 +112,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccNewsBuffer RccNewsBuffer(int startHHMM, int endHHMM)
+		public Indicators.RccNewsBuffer RccNewsBuffer(int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccNewsBuffer(Input, startHHMM, endHHMM);
+			return indicator.RccNewsBuffer(Input, startHHMM, endHHMM, mostrarGuia);
 		}
 
-		public Indicators.RccNewsBuffer RccNewsBuffer(ISeries<double> input, int startHHMM, int endHHMM)
+		public Indicators.RccNewsBuffer RccNewsBuffer(ISeries<double> input, int startHHMM, int endHHMM, bool mostrarGuia)
 		{
-			return indicator.RccNewsBuffer(input, startHHMM, endHHMM);
+			return indicator.RccNewsBuffer(input, startHHMM, endHHMM, mostrarGuia);
 		}
 	}
 }

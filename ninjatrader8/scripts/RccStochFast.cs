@@ -40,11 +40,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.DarkOrange, "%D");
 				AddLine(Brushes.Crimson, 80, "80");
 				AddLine(Brushes.ForestGreen, 20, "20");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccStochFastGuia", "RCC Estocástico Rápido\nCampos: Periodo K=9 | Periodo D=3\nEsperado: Líneas %K y %D rápidas para scalping en retrocesos cortos de tendencia.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < PeriodK + PeriodD) return;
 			var st = StochasticsFast(PeriodD, PeriodK);
 			Values[0][0] = st.K[0];
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(1, int.MaxValue)]
 		[Display(Name = "Periodo D", Order = 2, GroupName = "Parametros")]
 		public int PeriodD { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccStochFast[] cacheRccStochFast;
-		public RccStochFast RccStochFast(int periodK, int periodD)
+		public RccStochFast RccStochFast(int periodK, int periodD, bool mostrarGuia)
 		{
-			return RccStochFast(Input, periodK, periodD);
+			return RccStochFast(Input, periodK, periodD, mostrarGuia);
 		}
 
-		public RccStochFast RccStochFast(ISeries<double> input, int periodK, int periodD)
+		public RccStochFast RccStochFast(ISeries<double> input, int periodK, int periodD, bool mostrarGuia)
 		{
 			if (cacheRccStochFast != null)
 				for (int idx = 0; idx < cacheRccStochFast.Length; idx++)
-					if (cacheRccStochFast[idx] != null && cacheRccStochFast[idx].PeriodK == periodK && cacheRccStochFast[idx].PeriodD == periodD && cacheRccStochFast[idx].EqualsInput(input))
+					if (cacheRccStochFast[idx] != null && cacheRccStochFast[idx].PeriodK == periodK && cacheRccStochFast[idx].PeriodD == periodD && cacheRccStochFast[idx].MostrarGuia == mostrarGuia && cacheRccStochFast[idx].EqualsInput(input))
 						return cacheRccStochFast[idx];
-			return CacheIndicator<RccStochFast>(new RccStochFast() { PeriodK = periodK, PeriodD = periodD }, input, ref cacheRccStochFast);
+			return CacheIndicator<RccStochFast>(new RccStochFast() { PeriodK = periodK, PeriodD = periodD, MostrarGuia = mostrarGuia }, input, ref cacheRccStochFast);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccStochFast RccStochFast(int periodK, int periodD)
+		public Indicators.RccStochFast RccStochFast(int periodK, int periodD, bool mostrarGuia)
 		{
-			return indicator.RccStochFast(Input, periodK, periodD);
+			return indicator.RccStochFast(Input, periodK, periodD, mostrarGuia);
 		}
 
-		public Indicators.RccStochFast RccStochFast(ISeries<double> input, int periodK, int periodD)
+		public Indicators.RccStochFast RccStochFast(ISeries<double> input, int periodK, int periodD, bool mostrarGuia)
 		{
-			return indicator.RccStochFast(input, periodK, periodD);
+			return indicator.RccStochFast(input, periodK, periodD, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccStochFast RccStochFast(int periodK, int periodD)
+		public Indicators.RccStochFast RccStochFast(int periodK, int periodD, bool mostrarGuia)
 		{
-			return indicator.RccStochFast(Input, periodK, periodD);
+			return indicator.RccStochFast(Input, periodK, periodD, mostrarGuia);
 		}
 
-		public Indicators.RccStochFast RccStochFast(ISeries<double> input, int periodK, int periodD)
+		public Indicators.RccStochFast RccStochFast(ISeries<double> input, int periodK, int periodD, bool mostrarGuia)
 		{
-			return indicator.RccStochFast(input, periodK, periodD);
+			return indicator.RccStochFast(input, periodK, periodD, mostrarGuia);
 		}
 	}
 }

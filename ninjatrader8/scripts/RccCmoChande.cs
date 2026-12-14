@@ -39,11 +39,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddLine(Brushes.Crimson, 50, "+50");
 				AddLine(Brushes.Gray, 0, "0");
 				AddLine(Brushes.ForestGreen, -50, "-50");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccCmoChandeGuia", "RCC Chande Momentum\nCampos: Periodo CMO=14\nEsperado: Oscilador CMO de -100 a +100 comparando ganancias y pérdidas puras sin suavizado previo.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 1) return;
 			double up = 0.0, dn = 0.0;
 			for (int i = 0; i < Period; i++)
@@ -59,6 +62,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo CMO", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -68,18 +74,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccCmoChande[] cacheRccCmoChande;
-		public RccCmoChande RccCmoChande(int period)
+		public RccCmoChande RccCmoChande(int period, bool mostrarGuia)
 		{
-			return RccCmoChande(Input, period);
+			return RccCmoChande(Input, period, mostrarGuia);
 		}
 
-		public RccCmoChande RccCmoChande(ISeries<double> input, int period)
+		public RccCmoChande RccCmoChande(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccCmoChande != null)
 				for (int idx = 0; idx < cacheRccCmoChande.Length; idx++)
-					if (cacheRccCmoChande[idx] != null && cacheRccCmoChande[idx].Period == period && cacheRccCmoChande[idx].EqualsInput(input))
+					if (cacheRccCmoChande[idx] != null && cacheRccCmoChande[idx].Period == period && cacheRccCmoChande[idx].MostrarGuia == mostrarGuia && cacheRccCmoChande[idx].EqualsInput(input))
 						return cacheRccCmoChande[idx];
-			return CacheIndicator<RccCmoChande>(new RccCmoChande() { Period = period }, input, ref cacheRccCmoChande);
+			return CacheIndicator<RccCmoChande>(new RccCmoChande() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccCmoChande);
 		}
 	}
 }
@@ -88,14 +94,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccCmoChande RccCmoChande(int period)
+		public Indicators.RccCmoChande RccCmoChande(int period, bool mostrarGuia)
 		{
-			return indicator.RccCmoChande(Input, period);
+			return indicator.RccCmoChande(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccCmoChande RccCmoChande(ISeries<double> input, int period)
+		public Indicators.RccCmoChande RccCmoChande(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccCmoChande(input, period);
+			return indicator.RccCmoChande(input, period, mostrarGuia);
 		}
 	}
 }
@@ -104,14 +110,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccCmoChande RccCmoChande(int period)
+		public Indicators.RccCmoChande RccCmoChande(int period, bool mostrarGuia)
 		{
-			return indicator.RccCmoChande(Input, period);
+			return indicator.RccCmoChande(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccCmoChande RccCmoChande(ISeries<double> input, int period)
+		public Indicators.RccCmoChande RccCmoChande(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccCmoChande(input, period);
+			return indicator.RccCmoChande(input, period, mostrarGuia);
 		}
 	}
 }

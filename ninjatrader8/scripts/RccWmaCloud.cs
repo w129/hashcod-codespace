@@ -37,12 +37,15 @@ namespace NinjaTrader.NinjaScript.Indicators
 				FastPeriod = 10;
 				SlowPeriod = 30;
 				AddPlot(Brushes.DodgerBlue, "WMA Rapida");
-				AddPlot(Brushes.DarkSlateGray, "WMA Lenta");
+				AddPlot(Brushes.LightSlateGray, "WMA Lenta");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccWmaCloudGuia", "RCC Nube WMA\nCampos: WMA rapida=10 | WMA lenta=30\nEsperado: Par de medias ponderadas (10 y 30) para detectar cambios de sesgo intradía.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < SlowPeriod) return;
 			Values[0][0] = WMA(FastPeriod)[0];
 			Values[1][0] = WMA(SlowPeriod)[0];
@@ -56,6 +59,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(3, int.MaxValue)]
 		[Display(Name = "WMA lenta", Order = 2, GroupName = "Parametros")]
 		public int SlowPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -65,18 +71,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccWmaCloud[] cacheRccWmaCloud;
-		public RccWmaCloud RccWmaCloud(int fastPeriod, int slowPeriod)
+		public RccWmaCloud RccWmaCloud(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return RccWmaCloud(Input, fastPeriod, slowPeriod);
+			return RccWmaCloud(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public RccWmaCloud RccWmaCloud(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public RccWmaCloud RccWmaCloud(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
 			if (cacheRccWmaCloud != null)
 				for (int idx = 0; idx < cacheRccWmaCloud.Length; idx++)
-					if (cacheRccWmaCloud[idx] != null && cacheRccWmaCloud[idx].FastPeriod == fastPeriod && cacheRccWmaCloud[idx].SlowPeriod == slowPeriod && cacheRccWmaCloud[idx].EqualsInput(input))
+					if (cacheRccWmaCloud[idx] != null && cacheRccWmaCloud[idx].FastPeriod == fastPeriod && cacheRccWmaCloud[idx].SlowPeriod == slowPeriod && cacheRccWmaCloud[idx].MostrarGuia == mostrarGuia && cacheRccWmaCloud[idx].EqualsInput(input))
 						return cacheRccWmaCloud[idx];
-			return CacheIndicator<RccWmaCloud>(new RccWmaCloud() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod }, input, ref cacheRccWmaCloud);
+			return CacheIndicator<RccWmaCloud>(new RccWmaCloud() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccWmaCloud);
 		}
 	}
 }
@@ -85,14 +91,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccWmaCloud RccWmaCloud(int fastPeriod, int slowPeriod)
+		public Indicators.RccWmaCloud RccWmaCloud(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccWmaCloud(Input, fastPeriod, slowPeriod);
+			return indicator.RccWmaCloud(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccWmaCloud RccWmaCloud(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public Indicators.RccWmaCloud RccWmaCloud(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccWmaCloud(input, fastPeriod, slowPeriod);
+			return indicator.RccWmaCloud(input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }
@@ -101,14 +107,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccWmaCloud RccWmaCloud(int fastPeriod, int slowPeriod)
+		public Indicators.RccWmaCloud RccWmaCloud(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccWmaCloud(Input, fastPeriod, slowPeriod);
+			return indicator.RccWmaCloud(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccWmaCloud RccWmaCloud(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public Indicators.RccWmaCloud RccWmaCloud(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccWmaCloud(input, fastPeriod, slowPeriod);
+			return indicator.RccWmaCloud(input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }

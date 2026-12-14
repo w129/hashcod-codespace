@@ -38,11 +38,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				AddPlot(Brushes.RoyalBlue, "Fisher");
 				AddPlot(Brushes.DarkOrange, "Trigger");
 				AddLine(Brushes.Gray, 0, "Cero");
+				MostrarGuia = true;
 			}
 		}
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccFisherTransformGuia", "RCC Fisher Transform\nCampos: Periodo Fisher=10\nEsperado: Transformación gaussiana de Ehlers que afila los puntos de giro del precio.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar < Period + 2) return;
 			double f = FisherTransform(Period)[0];
 			Values[0][0] = f;
@@ -53,6 +56,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(2, int.MaxValue)]
 		[Display(Name = "Periodo Fisher", Order = 1, GroupName = "Parametros")]
 		public int Period { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -62,18 +68,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccFisherTransform[] cacheRccFisherTransform;
-		public RccFisherTransform RccFisherTransform(int period)
+		public RccFisherTransform RccFisherTransform(int period, bool mostrarGuia)
 		{
-			return RccFisherTransform(Input, period);
+			return RccFisherTransform(Input, period, mostrarGuia);
 		}
 
-		public RccFisherTransform RccFisherTransform(ISeries<double> input, int period)
+		public RccFisherTransform RccFisherTransform(ISeries<double> input, int period, bool mostrarGuia)
 		{
 			if (cacheRccFisherTransform != null)
 				for (int idx = 0; idx < cacheRccFisherTransform.Length; idx++)
-					if (cacheRccFisherTransform[idx] != null && cacheRccFisherTransform[idx].Period == period && cacheRccFisherTransform[idx].EqualsInput(input))
+					if (cacheRccFisherTransform[idx] != null && cacheRccFisherTransform[idx].Period == period && cacheRccFisherTransform[idx].MostrarGuia == mostrarGuia && cacheRccFisherTransform[idx].EqualsInput(input))
 						return cacheRccFisherTransform[idx];
-			return CacheIndicator<RccFisherTransform>(new RccFisherTransform() { Period = period }, input, ref cacheRccFisherTransform);
+			return CacheIndicator<RccFisherTransform>(new RccFisherTransform() { Period = period, MostrarGuia = mostrarGuia }, input, ref cacheRccFisherTransform);
 		}
 	}
 }
@@ -82,14 +88,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccFisherTransform RccFisherTransform(int period)
+		public Indicators.RccFisherTransform RccFisherTransform(int period, bool mostrarGuia)
 		{
-			return indicator.RccFisherTransform(Input, period);
+			return indicator.RccFisherTransform(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccFisherTransform RccFisherTransform(ISeries<double> input, int period)
+		public Indicators.RccFisherTransform RccFisherTransform(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccFisherTransform(input, period);
+			return indicator.RccFisherTransform(input, period, mostrarGuia);
 		}
 	}
 }
@@ -98,14 +104,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccFisherTransform RccFisherTransform(int period)
+		public Indicators.RccFisherTransform RccFisherTransform(int period, bool mostrarGuia)
 		{
-			return indicator.RccFisherTransform(Input, period);
+			return indicator.RccFisherTransform(Input, period, mostrarGuia);
 		}
 
-		public Indicators.RccFisherTransform RccFisherTransform(ISeries<double> input, int period)
+		public Indicators.RccFisherTransform RccFisherTransform(ISeries<double> input, int period, bool mostrarGuia)
 		{
-			return indicator.RccFisherTransform(input, period);
+			return indicator.RccFisherTransform(input, period, mostrarGuia);
 		}
 	}
 }

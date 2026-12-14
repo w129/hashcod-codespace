@@ -41,6 +41,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				SlowPeriod = 50;
 				AddPlot(Brushes.ForestGreen, "SMMA Rapida");
 				AddPlot(Brushes.Crimson, "SMMA Lenta");
+				MostrarGuia = true;
 			}
 			else if (State == State.DataLoaded)
 			{
@@ -51,6 +52,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		protected override void OnBarUpdate()
 		{
+			if (MostrarGuia)
+				Draw.TextFixed(this, "RccSmmaRibbonGuia", "RCC Cinta SMMA\nCampos: SMMA rapida=14 | SMMA lenta=50\nEsperado: Dos medias suavizadas de Wilder (14 y 50) para filtrar ruido en marcos intradía.", TextPosition.BottomLeft, Brushes.Black, new SimpleFont("Segoe UI", 11), Brushes.Black, Brushes.White, 96);
 			if (CurrentBar == 0) { fastS[0] = Close[0]; slowS[0] = Close[0]; }
 			else
 			{
@@ -69,6 +72,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Range(5, int.MaxValue)]
 		[Display(Name = "SMMA lenta", Order = 2, GroupName = "Parametros")]
 		public int SlowPeriod { get; set; }
+		[NinjaScriptProperty]
+		[Display(Name = "Mostrar guia en grafico", Order = 99, GroupName = "Visual")]
+		public bool MostrarGuia { get; set; }
 	}
 }
 
@@ -78,18 +84,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
 		private RccSmmaRibbon[] cacheRccSmmaRibbon;
-		public RccSmmaRibbon RccSmmaRibbon(int fastPeriod, int slowPeriod)
+		public RccSmmaRibbon RccSmmaRibbon(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return RccSmmaRibbon(Input, fastPeriod, slowPeriod);
+			return RccSmmaRibbon(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public RccSmmaRibbon RccSmmaRibbon(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public RccSmmaRibbon RccSmmaRibbon(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
 			if (cacheRccSmmaRibbon != null)
 				for (int idx = 0; idx < cacheRccSmmaRibbon.Length; idx++)
-					if (cacheRccSmmaRibbon[idx] != null && cacheRccSmmaRibbon[idx].FastPeriod == fastPeriod && cacheRccSmmaRibbon[idx].SlowPeriod == slowPeriod && cacheRccSmmaRibbon[idx].EqualsInput(input))
+					if (cacheRccSmmaRibbon[idx] != null && cacheRccSmmaRibbon[idx].FastPeriod == fastPeriod && cacheRccSmmaRibbon[idx].SlowPeriod == slowPeriod && cacheRccSmmaRibbon[idx].MostrarGuia == mostrarGuia && cacheRccSmmaRibbon[idx].EqualsInput(input))
 						return cacheRccSmmaRibbon[idx];
-			return CacheIndicator<RccSmmaRibbon>(new RccSmmaRibbon() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod }, input, ref cacheRccSmmaRibbon);
+			return CacheIndicator<RccSmmaRibbon>(new RccSmmaRibbon() { FastPeriod = fastPeriod, SlowPeriod = slowPeriod, MostrarGuia = mostrarGuia }, input, ref cacheRccSmmaRibbon);
 		}
 	}
 }
@@ -98,14 +104,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RccSmmaRibbon RccSmmaRibbon(int fastPeriod, int slowPeriod)
+		public Indicators.RccSmmaRibbon RccSmmaRibbon(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccSmmaRibbon(Input, fastPeriod, slowPeriod);
+			return indicator.RccSmmaRibbon(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccSmmaRibbon RccSmmaRibbon(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public Indicators.RccSmmaRibbon RccSmmaRibbon(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccSmmaRibbon(input, fastPeriod, slowPeriod);
+			return indicator.RccSmmaRibbon(input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }
@@ -114,14 +120,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RccSmmaRibbon RccSmmaRibbon(int fastPeriod, int slowPeriod)
+		public Indicators.RccSmmaRibbon RccSmmaRibbon(int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccSmmaRibbon(Input, fastPeriod, slowPeriod);
+			return indicator.RccSmmaRibbon(Input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 
-		public Indicators.RccSmmaRibbon RccSmmaRibbon(ISeries<double> input, int fastPeriod, int slowPeriod)
+		public Indicators.RccSmmaRibbon RccSmmaRibbon(ISeries<double> input, int fastPeriod, int slowPeriod, bool mostrarGuia)
 		{
-			return indicator.RccSmmaRibbon(input, fastPeriod, slowPeriod);
+			return indicator.RccSmmaRibbon(input, fastPeriod, slowPeriod, mostrarGuia);
 		}
 	}
 }

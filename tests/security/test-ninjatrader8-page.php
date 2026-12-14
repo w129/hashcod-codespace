@@ -11,14 +11,14 @@ function check($ok, string $name): void
 
 require_once $root . '/ninjatrader8-page.php';
 $source = file_get_contents($root . '/ninjatrader8/RiskControlCash.cs');
-check(str_contains($source, 'class RiskControlCash : Indicator'), 'el archivo es un indicador');
+check(str_contains($source, 'class RiskControlCash : Indicator') && str_contains($source, 'Name = "shadowristcontrol";'), 'el archivo es un indicador llamado shadowristcontrol');
 check(str_contains($source, 'BoxLine("qty"') && str_contains($source, 'pendingByPrice='), 'los números del panel se guardan por instrumento');
 check(substr_count($source, '#region Barra') === 9, 'nueve barras de código');
 $bars = ninjatrader8Bars($source);
 check(count($bars) === 9 && $bars[0]['title'] === 'Licencia', 'las barras se leen del archivo');
 
 $html = ninjatrader8PageHtml();
-check(str_contains($html, 'Risk Control Cash') && str_contains($html, 'radial-gradient') === false, 'el HTML no incrusta el fondo; lo trae la hoja');
+check(str_contains($html, '<h3 class="nt8-repo-title">shadowristcontrol</h3>') && str_contains($html, 'radial-gradient') === false, 'el HTML muestra shadowristcontrol y no incrusta el fondo');
 check(str_contains($html, 'id="calc"') && str_contains($html, 'Copiar para NinjaTrader'), 'calculadora y copia');
 check(str_contains($html, 'class="bar"') && str_contains($html, 'Compra stop') === false || str_contains($html, 'Ordenes'), 'hay barras');
 check(substr_count($html, '<details class="bar">') === 9, 'nueve barras visibles');

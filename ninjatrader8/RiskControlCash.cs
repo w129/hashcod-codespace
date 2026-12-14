@@ -102,7 +102,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (State == State.SetDefaults)
 			{
-				Name = "Risk Control Cash";
+				Name = "shadowristcontrol";
 				Description = "Panel de ejecución y control de riesgo. No genera señales.";
 				Calculate = Calculate.OnEachTick;
 				IsOverlay = true;
@@ -246,7 +246,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Padding = new Thickness(12)
 			};
 			StackPanel stack = new StackPanel();
-			TextBlock title = new TextBlock { Text = "Risk Control Cash  ·  " + Instrument.MasterInstrument.Name, FontWeight = FontWeights.SemiBold, Cursor = Cursors.SizeAll, Margin = new Thickness(0, 0, 0, 8) };
+			TextBlock title = new TextBlock { Text = "shadowristcontrol  ·  " + Instrument.MasterInstrument.Name, FontWeight = FontWeights.SemiBold, Cursor = Cursors.SizeAll, Margin = new Thickness(0, 0, 0, 8) };
 			title.MouseLeftButtonDown += DragTitle;
 			stack.Children.Add(title);
 			redBar = new TextBlock { Foreground = Brushes.White, Background = new SolidColorBrush(Color.FromRgb(157, 52, 40)), Padding = new Thickness(8, 6, 8, 6), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), Visibility = Visibility.Collapsed };

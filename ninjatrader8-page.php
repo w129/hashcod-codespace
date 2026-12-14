@@ -188,7 +188,7 @@ function ninjatrader8ScriptCatalog(): array
     $entries = array_merge(
         [[
             'file' => 'RiskControlCash.cs',
-            'name' => 'Risk Control Cash',
+            'name' => 'shadowristcontrol',
             'about' => 'Consola de riesgo sobre el gráfico: tamaño por porcentaje o fijo, stop, objetivo OCO, break even, trailing, límite diario, copytrading y diario CSV.',
             'featured' => true,
         ]],
@@ -263,7 +263,7 @@ function ninjatrader8PageHtml(): string
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=7">'
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=8">'
         . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '" data-nt8-categories="' . $categoriesJson . '"><div class="nt8-shell">';
     $platformStrip = '<div class="nt8-platform-strip" role="list" aria-label="Plataformas y mercados compatibles">'
         . '<span role="listitem" class="nt8-platform-pill" data-platform="ninjatrader8"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="nt8-plat-svg"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#FF5A1F"/><path d="M7 17.2V6.8h2.6l5.2 6.8V6.8H17v10.4h-2.5l-5.2-6.8v6.8H7Z" fill="#FFFFFF"/></svg><span class="nt8-platform-name">NinjaTrader 8</span></span>'
@@ -280,7 +280,7 @@ function ninjatrader8PageHtml(): string
         . '<p class="nt8-lead">Entras tú. El panel principal calcula los contratos, coloca el stop y el objetivo, y vigila el límite del día; además dispones de ' . max(0, count($scripts) - 4) . ' indicadores profesionales adicionales organizados en 10 categorías y validados con Serde.</p>'
         . '<ol class="nt8-steps"><li class="nt8-step"><span class="nt8-step-num">01 · INSTALAR</span><p>Copia el archivo en <code>Documentos\NinjaTrader 8\bin\Custom\Indicators\</code></p></li>'
         . '<li class="nt8-step"><span class="nt8-step-num">02 · COMPILAR</span><p>En el NinjaScript Editor pulsa <strong>Compile (F5)</strong>.</p></li>'
-        . '<li class="nt8-step"><span class="nt8-step-num">03 · SIMULACIÓN</span><p>En el gráfico: <strong>Indicators → Risk Control Cash</strong> o cualquiera de los indicadores RCC. Empieza en simulación.</p></li></ol></header>';
+        . '<li class="nt8-step"><span class="nt8-step-num">03 · SIMULACIÓN</span><p>En el gráfico: <strong>Indicators → shadowristcontrol</strong> o cualquiera de los indicadores RCC. Empieza en simulación.</p></li></ol></header>';
     $html .= '<section class="nt8-section" aria-label="Scripts para el gráfico"><div class="nt8-section-head"><div><p class="nt8-eyebrow">Scripts NinjaScript · RepoCard</p><h2 class="nt8-h2">Indicadores listos para el gráfico (' . count($scripts) . ')</h2>'
         . '<p class="nt8-section-sub">Se guardan en la misma carpeta Indicators y se compilan con el mismo F5. Los indicadores auxiliares solo dibujan y no envían órdenes.</p></div></div><div class="nt8-repo-grid scripts">';
     foreach (array_slice($scripts, 0, 12) as $script) {
@@ -331,9 +331,9 @@ function ninjatrader8PageHtml(): string
             . htmlspecialchars($bar['code'], ENT_QUOTES, 'UTF-8') . '</pre><div class="bar-tools"><button type="button" data-copy-block>Copiar bloque</button></div></details>';
     }
     $html .= '</div></section>';
-    $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. Risk Control Cash no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
+    $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. shadowristcontrol no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
     $html .= '<footer class="nt8-footer"><p>Precio de referencia: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt">CCXT</a> (MIT), solo lectura de tickers públicos. Catálogo tipado con <a href="https://github.com/serde-rs/serde">Serde</a> (MIT/Apache-2.0) e interfaz construida con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
-        . '</div></main><script src="/ninjatrader8/size.js?v=7"></script><script src="/ninjatrader8/panel.bundle.js?v=7"></script></body></html>';
+        . '</div></main><script src="/ninjatrader8/size.js?v=8"></script><script src="/ninjatrader8/panel.bundle.js?v=8"></script></body></html>';
     return $html;
 }
 

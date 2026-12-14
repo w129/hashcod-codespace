@@ -323,7 +323,7 @@ export function NinjaTraderApp({
             <li className="nt8-step">
               <span className="nt8-step-num">03 · SIMULACIÓN</span>
               <p>
-                En el gráfico abre <strong>Indicators → Risk Control Cash</strong> o cualquier
+                En el gráfico abre <strong>Indicators → shadowristcontrol</strong> o cualquier
                 indicador <strong>RCC</strong> en cuenta simulada.
               </p>
             </li>
@@ -823,7 +823,7 @@ export function NinjaTraderApp({
         <section className="nt8-notice" aria-label="Aviso de riesgo">
           <ShieldAlert size={18} strokeWidth={1.85} className="nt8-notice-icon" aria-hidden="true" />
           <p>
-            Operar futuros, forex o cripto puede hacerte perder más que el margen. Risk Control Cash
+            Operar futuros, forex o cripto puede hacerte perder más que el margen. shadowristcontrol
             no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede
             saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader,
             no desde esta página.

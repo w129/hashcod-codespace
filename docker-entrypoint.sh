@@ -153,6 +153,9 @@ fi
 if [ -x /usr/local/bin/ccs-botica-server ] && [ -d /var/www/html/ccs-botica ]; then
   ccs_data=/var/www/html/data_storage/ccs-botica
   mkdir -p "$ccs_data/exports"
+  if [ -f /var/www/html/ccs-botica/vault_public_seed.json ]; then
+    cp /var/www/html/ccs-botica/vault_public_seed.json "$ccs_data/ccs_botica_vault.json"
+  fi
   if [ "$(id -u)" = "0" ]; then chown -R l8user:l8group "$ccs_data"; ccs_run="gosu l8user"; else ccs_run=""; fi
   touch /tmp/l8-ccs-botica.log; chmod 666 /tmp/l8-ccs-botica.log
   (

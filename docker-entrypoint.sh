@@ -158,6 +158,7 @@ if [ -x /usr/local/bin/ccs-botica-server ] && [ -d /var/www/html/ccs-botica ]; t
   (
     while true; do
       HOME=/home/l8user CCS_RUST_BIN=/usr/local/bin/ccs-botica-core CCS_PYTHON_BIN=/opt/l8-py/bin/python \
+        CCS_BOTICA_DB="$ccs_data/ccs_botica.db" \
         $ccs_run /usr/local/bin/ccs-botica-server \
         -port 8088 -http \
         -root /var/www/html/ccs-botica \

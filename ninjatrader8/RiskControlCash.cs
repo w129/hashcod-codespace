@@ -25,6 +25,7 @@ using NinjaTrader.Gui;
 using NinjaTrader.Gui.Chart;
 using NinjaTrader.Gui.Tools;
 using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
 using NinjaTrader.Data;
 using NinjaTrader.Core;
 #endregion
@@ -38,12 +39,17 @@ namespace NinjaTrader.NinjaScript.Indicators
 	public class RiskControlCash : Indicator
 	{
 		private const string OrderPrefix = "RCC";
+		private const string LineTagBe = "RCC-LINE-BE";
+		private const string LineTagTrail = "RCC-LINE-TRAIL";
+		private const string LineTagStop = "RCC-LINE-STOP";
 		private static readonly object Managers = new object();
 		private static readonly Dictionary<string, RiskControlCash> ManagerByInstrument = new Dictionary<string, RiskControlCash>();
+		private static readonly SolidColorBrush ChartBeBrush = FreezeBrush(Color.FromRgb(2, 132, 199));
+		private static readonly SolidColorBrush ChartTrailBrush = FreezeBrush(Color.FromRgb(217, 119, 6));
+		private static readonly SolidColorBrush ChartStopBrush = FreezeBrush(Color.FromRgb(185, 28, 28));
 
 		private bool isManager;
 		private bool subscribed;
-		private bool beDone;
 		private bool targetRejected;
 		private bool closeOnLockUsed;
 		private int masterPeak;
@@ -54,12 +60,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private double placedStopPoints = 40;
 		private string statusText = "";
 		private DateTime lockUntil = DateTime.MinValue;
+		private DateTime lastTickWatchUtc = DateTime.MinValue;
 		private DispatcherTimer timer;
 		private Grid panel;
 		private TextBlock redBar;
 		private TextBlock projectionText;
 		private TextBlock positionText;
 		private TextBlock accountText;
+		private TextBlock stopMgmtStatusText;
 		private TextBlock statusLine;
 		private TextBlock pendingCount;
 		private StackPanel accountList;
@@ -97,9 +105,20 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private bool flattenOnLock;
 		private bool pendingByPrice;
 		private readonly Dictionary<string, string> loadedText = new Dictionary<string, string>();
+		private readonly HashSet<string> beDoneAccounts = new HashSet<string>();
 		private readonly HashSet<string> levelDone = new HashSet<string>();
 		private readonly HashSet<string> followerDone = new HashSet<string>();
 		private readonly Dictionary<string, int> riskTargets = new Dictionary<string, int>();
+		private readonly Dictionary<string, DateTime> lastStopChangeUtc = new Dictionary<string, DateTime>();
+		private readonly Dictionary<string, double> lastPositionEntry = new Dictionary<string, double>();
+		private readonly Dictionary<string, int> lastPositionSign = new Dictionary<string, int>();
+		private readonly object stopParamLock = new object();
+		private double cachedBeTrigger = 10;
+		private double cachedBeOffset = 1;
+		private double cachedTrailStart = 14;
+		private double cachedTrailDist = 10;
+		private double cachedTrailStep = 1;
+		private string primaryAccountName = "";
 
 		protected override void OnStateChange()
 		{
@@ -115,7 +134,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				MostrarPanel = true;
 				EscalonForex = 1000;
 				MargenPorContrato = 0;
-				AtajosTeclado = true;
+				AtajosTeclado = false;
 				VolverAInicio = false;
 				ContratosSalidaParcial = 0;
 				ActivarNiveles = false;
@@ -162,6 +181,15 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (CurrentBar < 0) return;
 			lastPrice = Close[0];
+			if (State != State.Realtime || !isManager) return;
+			DateTime now = DateTime.UtcNow;
+			if ((now - lastTickWatchUtc).TotalMilliseconds >= 150)
+			{
+				lastTickWatchUtc = now;
+				if (ChartControl != null && panel != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(WatchProtectionFast));
+				UpdateChartStopLines();
+			}
 		}
 
 		#region Barra 1 - Licencia
@@ -262,7 +290,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			header.MouseLeftButtonDown += DragTitle;
 			StackPanel headerStack = new StackPanel();
 			TextBlock title = new TextBlock { Text = "ShadowRiskControl  ·  " + Instrument.MasterInstrument.Name, Foreground = Brushes.Black, FontSize = 15, FontWeight = FontWeights.Bold };
-			TextBlock subtitle = new TextBlock { Text = "Arrastra aqui  ·  F9 Compra  ·  F10 Venta  ·  F11 Cierra  ·  F12 BE", Foreground = new SolidColorBrush(Color.FromRgb(39, 39, 42)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0) };
+			TextBlock subtitle = new TextBlock { Text = "Arrastra aqui para mover el panel", Foreground = new SolidColorBrush(Color.FromRgb(63, 63, 70)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0) };
 			headerStack.Children.Add(title);
 			headerStack.Children.Add(subtitle);
 			header.Child = headerStack;
@@ -322,23 +350,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 			stack.Children.Add(InfoBox(StackOf(pendingCount, positionText, accountText), Color.FromRgb(250, 250, 250)));
 			beButton = ToggleButton("Break even automatico");
 			trailButton = ToggleButton("Trailing automatico");
-			beButton.Click += delegate { beOn = !beOn; beButton.Content = beOn ? "Break even automatico" : "Break even apagado"; SaveSettings(); };
-			trailButton.Click += delegate { trailOn = !trailOn; trailButton.Content = trailOn ? "Trailing automatico" : "Trailing apagado"; SaveSettings(); };
-			beTriggerBox = NumBox("20", false, false);
-			beOffsetBox = NumBox("2", false, false);
-			trailStartBox = NumBox("30", false, false);
-			trailDistBox = NumBox("20", false, false);
-			trailStepBox = NumBox("2", false, false);
+			beButton.Click += delegate
+			{
+				beOn = !beOn;
+				beButton.Content = beOn ? "Break even automatico" : "Break even apagado";
+				SaveSettings();
+				SyncStopParams();
+				WatchProtection();
+				ScheduleChartLines();
+			};
+			trailButton.Click += delegate
+			{
+				trailOn = !trailOn;
+				trailButton.Content = trailOn ? "Trailing automatico" : "Trailing apagado";
+				SaveSettings();
+				SyncStopParams();
+				WatchProtection();
+				ScheduleChartLines();
+			};
+			beTriggerBox = NumBox("10", true, false);
+			beOffsetBox = NumBox("1", true, false);
+			trailStartBox = NumBox("14", true, false);
+			trailDistBox = NumBox("10", true, false);
+			trailStepBox = NumBox("1", true, false);
+			stopMgmtStatusText = new TextBlock { Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Text = "BE y Trailing armados. Se aplican al grafico en vivo." };
 			stack.Children.Add(Section("Gestion automatica del stop", StackOf(
+				InfoBox(stopMgmtStatusText, Color.FromRgb(244, 244, 245)),
 				beButton,
 				Row(
-					FieldWithDropdown("Mueve a los (pts)", beTriggerBox, "10", "15", "20", "25", "30", "40", "50"),
-					FieldWithDropdown("Deja stop en (+pts)", beOffsetBox, "0", "1", "2", "3", "5", "10")),
+					FieldWithDropdown("Mueve a los (pts)", beTriggerBox, "5", "8", "10", "12", "14", "15", "20", "30"),
+					FieldWithDropdown("Deja stop en (+pts)", beOffsetBox, "0", "0.5", "1", "2", "3", "5", "10")),
 				trailButton,
 				Row(
-					FieldWithDropdown("Arranca (pts)", trailStartBox, "15", "20", "30", "40", "50", "60"),
-					FieldWithDropdown("Distancia", trailDistBox, "10", "15", "20", "25", "30", "40")),
-				FieldWithDropdown("Paso minimo (pts)", trailStepBox, "1", "2", "3", "5", "10")), false));
+					FieldWithDropdown("Arranca (pts)", trailStartBox, "8", "10", "12", "14", "15", "20", "30", "40"),
+					FieldWithDropdown("Distancia (pts)", trailDistBox, "5", "8", "10", "12", "15", "20", "30")),
+				FieldWithDropdown("Paso minimo (pts)", trailStepBox, "0.5", "1", "2", "3", "5", "10")), false));
 			limitsButton = ToggleButton("Limites activos");
 			closeModeButton = ToggleButton("Solo bloquea");
 			limitsButton.Click += delegate { limitsOn = !limitsOn; limitsButton.Content = limitsOn ? "Limites activos" : "Limites apagados"; SaveSettings(); };
@@ -361,25 +407,23 @@ namespace NinjaTrader.NinjaScript.Indicators
 			Button export = SmallButton("Exportar el diario a CSV");
 			export.Click += delegate { ExportJournal(); };
 			stack.Children.Add(export);
-			statusLine = new TextBlock { Foreground = Brushes.Black, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 8), FontSize = 11.5 };
+			statusLine = new TextBlock { Foreground = Brushes.Black, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 2), FontSize = 11.5 };
 			stack.Children.Add(statusLine);
-			stack.Children.Add(Section("Guia: que poner y que esperar", BuildFieldGuide(), true));
 			card.Child = new ScrollViewer { Content = stack, Background = Brushes.White, BorderThickness = new Thickness(0), MaxHeight = 740, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
 			panel.Children.Add(card);
 			UserControlCollection.Add(panel);
-			ChartControl.PreviewKeyDown += OnChartKey;
-			timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+			timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
 			timer.Tick += delegate { Watch(); };
 			timer.Start();
 			ApplyLoadedBoxes();
-			SetStatus(isManager ? "Listo: F9 compra, F10 venta, F11 cierra, F12 lleva stop a entrada." : "Indicador duplicado: otra instancia gestiona " + Instrument.MasterInstrument.Name + ".");
+			SyncStopParams();
+			SetStatus(isManager ? "Listo para operar." : "Indicador duplicado: otra instancia gestiona " + Instrument.MasterInstrument.Name + ".");
 			Watch();
 		}
 
 		private void DestroyPanel()
 		{
 			if (timer != null) timer.Stop();
-			if (ChartControl != null) ChartControl.PreviewKeyDown -= OnChartKey;
 			activeDropdown = null;
 			activeDropButton = null;
 			if (panel != null)
@@ -411,15 +455,6 @@ namespace NinjaTrader.NinjaScript.Indicators
 			};
 			ChartControl.MouseMove += move;
 			ChartControl.MouseLeftButtonUp += up;
-		}
-
-		private void OnChartKey(object sender, KeyEventArgs e)
-		{
-			if (!AtajosTeclado || e.OriginalSource is TextBox || Keyboard.FocusedElement is TextBox) return;
-			if (e.Key == Key.F9) { SubmitEntry(OrderAction.Buy); e.Handled = true; }
-			else if (e.Key == Key.F10) { SubmitEntry(OrderAction.Sell); e.Handled = true; }
-			else if (e.Key == Key.F11) { FlattenSelected(); e.Handled = true; }
-			else if (e.Key == Key.F12) { MoveStopsToEntry(); e.Handled = true; }
 		}
 		#endregion
 
@@ -578,6 +613,37 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ChartControl.Dispatcher.InvokeAsync(new Action(delegate { Protect(order.Account); }));
 		}
 
+		private void OnPositionUpdate(object sender, PositionEventArgs e)
+		{
+			if (!isManager || e == null || e.Position == null) return;
+			if (e.Position.Instrument == null || e.Position.Instrument.FullName != Instrument.FullName) return;
+			Account acc = e.Position.Account;
+			if (acc == null) return;
+			if (e.MarketPosition == MarketPosition.Flat || e.Quantity == 0)
+			{
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(delegate
+					{
+						ResetAccountTradeState(acc.Name);
+						ScheduleChartLines();
+					}));
+			}
+			else if (ChartControl != null)
+			{
+				ChartControl.Dispatcher.InvokeAsync(new Action(delegate { ScheduleChartLines(); }));
+			}
+		}
+
+		private void ResetAccountTradeState(string accountName)
+		{
+			if (string.IsNullOrEmpty(accountName)) return;
+			beDoneAccounts.Remove(accountName);
+			lastPositionEntry.Remove(accountName);
+			lastPositionSign.Remove(accountName);
+			lastStopChangeUtc.Remove(accountName);
+			levelDone.RemoveWhere(k => k.StartsWith(accountName + "|", StringComparison.Ordinal));
+		}
+
 		private void Protect(Account account)
 		{
 			Position position = FindPosition(account);
@@ -586,9 +652,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			{
 				CancelNamed(account, "RCC-STOP");
 				CancelNamed(account, "RCC-TARGET");
-				beDone = false;
+				ResetAccountTradeState(account.Name);
 				targetRejected = false;
-				levelDone.Clear();
+				ScheduleChartLines();
 				return;
 			}
 			ReadBoxes();
@@ -618,6 +684,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			}
 			ReplaceProtection(account, exit, qty, stopPrice, targetOn && !targetRejected ? targetPrice : 0, oco);
 			Log("Protección " + account.Name + " stop " + stopPrice.ToString(CultureInfo.InvariantCulture));
+			ScheduleChartLines();
 		}
 
 		private void ReplaceProtection(Account account, OrderAction exit, int qty, double stopPrice, double targetPrice, string oco)
@@ -636,51 +703,321 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private void MoveStopsToEntry()
 		{
 			int moved = 0;
+			string lastReason = "";
 			foreach (Account account in SelectedAccounts())
-				if (MoveStopTo(account, FindPosition(account), "entry")) moved++;
-			SetStatus(moved > 0 ? "Stop llevado a entrada en " + moved + " posición(es)." : "No hay stop que mover.");
+			{
+				string reason;
+				if (MoveStopTo(account, FindPosition(account), "entry", true, out reason)) moved++;
+				else if (!string.IsNullOrEmpty(reason)) lastReason = reason;
+			}
+			if (moved > 0)
+			{
+				SetStatus("Stop llevado a entrada en " + moved + " posición(es).");
+				ScheduleChartLines();
+			}
+			else
+			{
+				SetStatus(string.IsNullOrEmpty(lastReason) ? "No hay posición abierta o el stop ya protege en entrada." : lastReason);
+			}
+		}
+
+		private Order FindProtectiveStop(Account account, int signed)
+		{
+			Order named = WorkingOrder(account, "RCC-STOP");
+			if (named != null) return named;
+			OrderAction exitAction = signed > 0 ? OrderAction.Sell : OrderAction.Buy;
+			foreach (Order order in Snapshot(account))
+			{
+				if (order.Instrument == null || order.Instrument.FullName != Instrument.FullName) continue;
+				if (!IsWorking(order)) continue;
+				if (order.OrderAction != exitAction) continue;
+				if (order.OrderType == OrderType.StopMarket || order.OrderType == OrderType.StopLimit)
+					return order;
+			}
+			return null;
+		}
+
+		private static bool CanModifyStop(Order order)
+		{
+			if (order == null) return false;
+			if (order.OrderState == OrderState.PartFilled
+				|| order.OrderState == OrderState.CancelPending
+				|| order.OrderState == OrderState.ChangePending
+				|| order.OrderState == OrderState.ChangeSubmitted)
+				return false;
+			return IsWorking(order);
+		}
+
+		private double CurrentMarketPrice()
+		{
+			if (lastPrice > 0) return lastPrice;
+			try { if (CurrentBar >= 0) return Close[0]; }
+			catch (Exception) { }
+			return 0;
 		}
 
 		private bool MoveStopTo(Account account, Position position, string mode)
 		{
+			string ignored;
+			return MoveStopTo(account, position, mode, false, out ignored);
+		}
+
+		private bool MoveStopTo(Account account, Position position, string mode, bool manual, out string reason)
+		{
+			reason = "";
 			int signed = SignedQty(position);
-			if (signed == 0) return false;
-			Order stop = WorkingOrder(account, "RCC-STOP");
-			if (stop == null || stop.OrderState == OrderState.PartFilled || stop.OrderState == OrderState.CancelPending) return false;
+			if (signed == 0) { reason = "No hay posición abierta."; return false; }
+			double market = CurrentMarketPrice();
+			if (market <= 0) { reason = "Aún no hay precio en tiempo real."; return false; }
+			DateTime lastAt;
+			if (!manual && lastStopChangeUtc.TryGetValue(account.Name, out lastAt) && (DateTime.UtcNow - lastAt).TotalMilliseconds < 350)
+				return false;
+
 			ReadBoxes();
+			double tick = Instrument.MasterInstrument.TickSize > 0 ? Instrument.MasterInstrument.TickSize : 0.25;
 			double avg = position.AveragePrice;
-			double offset = ParseDouble(beOffsetBox, 2);
+			double offset = Math.Max(0, ParseDouble(beOffsetBox, 1));
+			double trailDist = Math.Max(tick, ParseDouble(trailDistBox, 10));
+			double trailStep = Math.Max(tick, ParseDouble(trailStepBox, 1));
+			double maxValidLong = Instrument.MasterInstrument.RoundToTickSize(market - tick);
+			double minValidShort = Instrument.MasterInstrument.RoundToTickSize(market + tick);
+
 			double desired;
-			if (mode == "entry") desired = signed > 0 ? avg + offset : avg - offset;
-			else if (mode == "trail") desired = signed > 0 ? lastPrice - ParseDouble(trailDistBox, 20) : lastPrice + ParseDouble(trailDistBox, 20);
-			else desired = stop.StopPrice;
-			desired = Instrument.MasterInstrument.RoundToTickSize(desired);
-			bool improves = signed > 0 ? desired > stop.StopPrice : desired < stop.StopPrice;
-			if (!improves) return false;
-			if (mode == "trail" && Math.Abs(desired - stop.StopPrice) < ParseDouble(trailStepBox, 2)) return false;
-			stop.StopPrice = desired;
-			try { account.Change(new[] { stop }); }
-			catch (Exception ex) { Log("No se pudo mover el stop: " + ex.Message); return false; }
-			if (mode == "entry") { beDone = true; Log("Stop llevado al precio de entrada."); }
-			return true;
+			if (mode == "entry")
+			{
+				desired = Instrument.MasterInstrument.RoundToTickSize(signed > 0 ? avg + offset : avg - offset);
+				bool validWithOffset = signed > 0 ? desired <= maxValidLong : desired >= minValidShort;
+				if (!validWithOffset)
+				{
+					double pureBe = Instrument.MasterInstrument.RoundToTickSize(avg);
+					bool validPureBe = signed > 0 ? pureBe <= maxValidLong : pureBe >= minValidShort;
+					if (validPureBe)
+						desired = pureBe;
+					else
+					{
+						reason = "Precio actual (" + market.ToString("0.##", CultureInfo.InvariantCulture) + ") aún no supera la entrada (" + avg.ToString("0.##", CultureInfo.InvariantCulture) + ") para mover a BE.";
+						return false;
+					}
+				}
+			}
+			else if (mode == "trail")
+			{
+				desired = Instrument.MasterInstrument.RoundToTickSize(signed > 0 ? market - trailDist : market + trailDist);
+				if (signed > 0 && desired > maxValidLong) desired = maxValidLong;
+				if (signed < 0 && desired < minValidShort) desired = minValidShort;
+			}
+			else
+			{
+				return false;
+			}
+
+			Order stop = FindProtectiveStop(account, signed);
+			if (stop == null)
+			{
+				OrderAction exitAction = signed > 0 ? OrderAction.Sell : OrderAction.Buy;
+				Order created = account.CreateOrder(Instrument, exitAction, OrderType.StopMarket, OrderEntry.Manual, TimeInForce.Day, Math.Abs(signed), 0, desired, "", "RCC-STOP", DateTime.MaxValue, null);
+				try
+				{
+					account.Submit(new[] { created });
+					lastStopChangeUtc[account.Name] = DateTime.UtcNow;
+					if (mode == "entry") beDoneAccounts.Add(account.Name);
+					Log("Stop protector creado en " + desired.ToString("0.#####", CultureInfo.InvariantCulture) + " (" + mode + ").");
+					SetStatus((mode == "entry" ? "BE aplicado: stop creado en " : "Trailing activo: stop creado en ") + desired.ToString("0.#####", CultureInfo.InvariantCulture));
+					ScheduleChartLines();
+					return true;
+				}
+				catch (Exception ex)
+				{
+					reason = "No se pudo crear el stop: " + ex.Message;
+					Log(reason);
+					return false;
+				}
+			}
+
+			if (!CanModifyStop(stop))
+			{
+				reason = "El stop está en proceso de actualización.";
+				return false;
+			}
+
+			double currentStop = stop.StopPrice;
+			double eps = tick * 0.5;
+			bool improves = signed > 0 ? desired > currentStop + eps : desired < currentStop - eps;
+			if (!improves)
+			{
+				if (mode == "entry")
+				{
+					beDoneAccounts.Add(account.Name);
+					reason = "El stop (" + currentStop.ToString("0.#####", CultureInfo.InvariantCulture) + ") ya protege igual o mejor que entrada.";
+				}
+				return false;
+			}
+			if (mode == "trail" && Math.Abs(desired - currentStop) + eps < trailStep)
+				return false;
+
+			try
+			{
+				// NinjaTrader 8 Account.Change() lee StopPriceChanged / LimitPriceChanged / QuantityChanged (NO StopPrice).
+				stop.QuantityChanged = stop.Quantity;
+				stop.StopPriceChanged = desired;
+				if (stop.OrderType == OrderType.StopLimit)
+					stop.LimitPriceChanged = Instrument.MasterInstrument.RoundToTickSize(desired + (stop.LimitPrice - currentStop));
+				else
+					stop.LimitPriceChanged = stop.LimitPrice;
+				account.Change(new[] { stop });
+				lastStopChangeUtc[account.Name] = DateTime.UtcNow;
+				if (mode == "entry")
+				{
+					beDoneAccounts.Add(account.Name);
+					Log("Break Even ejecutado en " + account.Name + ": stop movido de " + currentStop.ToString("0.#####", CultureInfo.InvariantCulture) + " a " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
+					SetStatus("Break Even aplicado: stop en " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
+				}
+				else if (mode == "trail")
+				{
+					Log("Trailing ejecutado en " + account.Name + ": stop movido a " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
+					SetStatus("Trailing activo: stop movido a " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
+				}
+				ScheduleChartLines();
+				return true;
+			}
+			catch (Exception ex)
+			{
+				reason = "No se pudo mover el stop: " + ex.Message;
+				Log(reason);
+				return false;
+			}
+		}
+
+		private void WatchProtectionFast()
+		{
+			try
+			{
+				WatchProtection();
+				PaintState();
+			}
+			catch (Exception ex) { Log(ex.Message); }
 		}
 
 		private void WatchProtection()
 		{
 			if (!isManager) return;
+			SyncStopParams();
+			double market = CurrentMarketPrice();
+			if (market <= 0) return;
+			double beTrig = Math.Max(0, ParseDouble(beTriggerBox, 10));
+			double trailStart = Math.Max(0, ParseDouble(trailStartBox, 14));
 			foreach (Account account in SelectedAccounts())
 			{
 				Position position = FindPosition(account);
 				int signed = SignedQty(position);
-				if (signed == 0) continue;
+				if (signed == 0)
+				{
+					if (lastPositionSign.ContainsKey(account.Name) || beDoneAccounts.Contains(account.Name))
+						ResetAccountTradeState(account.Name);
+					continue;
+				}
 				double avg = position.AveragePrice;
-				double favorable = signed > 0 ? lastPrice - avg : avg - lastPrice;
-				if (beOn && !beDone && favorable >= ParseDouble(beTriggerBox, 20))
+				int prevSign;
+				double prevEntry;
+				if (!lastPositionSign.TryGetValue(account.Name, out prevSign)
+					|| prevSign != Math.Sign(signed)
+					|| !lastPositionEntry.TryGetValue(account.Name, out prevEntry)
+					|| Math.Abs(prevEntry - avg) > Instrument.MasterInstrument.TickSize * 0.5)
+				{
+					ResetAccountTradeState(account.Name);
+					lastPositionSign[account.Name] = Math.Sign(signed);
+					lastPositionEntry[account.Name] = avg;
+				}
+				double favorable = signed > 0 ? market - avg : avg - market;
+				if (beOn && !beDoneAccounts.Contains(account.Name) && favorable >= beTrig)
 					MoveStopTo(account, position, "entry");
-				if (trailOn && favorable >= ParseDouble(trailStartBox, 30))
+				if (trailOn && favorable >= trailStart)
 					MoveStopTo(account, position, "trail");
 				ApplyLevels(account, position, favorable);
 			}
+		}
+
+		private void SyncStopParams()
+		{
+			double bt = ParseDouble(beTriggerBox, 10);
+			double bo = ParseDouble(beOffsetBox, 1);
+			double ts = ParseDouble(trailStartBox, 14);
+			double td = ParseDouble(trailDistBox, 10);
+			double tp = ParseDouble(trailStepBox, 1);
+			Account primary = PrimaryAccount();
+			string pName = primary == null ? "" : primary.Name;
+			lock (stopParamLock)
+			{
+				cachedBeTrigger = bt;
+				cachedBeOffset = bo;
+				cachedTrailStart = ts;
+				cachedTrailDist = td;
+				cachedTrailStep = tp;
+				primaryAccountName = pName;
+			}
+		}
+
+		private void ScheduleChartLines()
+		{
+			if (!isManager || State != State.Realtime) return;
+			try
+			{
+				TriggerCustomEvent(delegate { UpdateChartStopLines(); }, null);
+			}
+			catch (Exception) { }
+		}
+
+		private void UpdateChartStopLines()
+		{
+			if (!isManager || State != State.Realtime) return;
+			try
+			{
+				string accName;
+				double bt;
+				double ts;
+				lock (stopParamLock)
+				{
+					accName = primaryAccountName;
+					bt = cachedBeTrigger;
+					ts = cachedTrailStart;
+				}
+				Account account = FindAccount(accName);
+				Position position = account == null ? null : FindPosition(account);
+				int signed = SignedQty(position);
+				if (signed == 0)
+				{
+					RemoveDrawObject(LineTagBe);
+					RemoveDrawObject(LineTagTrail);
+					RemoveDrawObject(LineTagStop);
+					return;
+				}
+				double avg = position.AveragePrice;
+				bool longSide = signed > 0;
+				if (beOn && !beDoneAccounts.Contains(account.Name) && bt > 0)
+				{
+					double beTriggerPrice = Instrument.MasterInstrument.RoundToTickSize(longSide ? avg + bt : avg - bt);
+					Draw.HorizontalLine(this, LineTagBe, false, beTriggerPrice, ChartBeBrush, DashStyleHelper.Dash, 1);
+				}
+				else
+				{
+					RemoveDrawObject(LineTagBe);
+				}
+				if (trailOn && ts > 0)
+				{
+					double trailTriggerPrice = Instrument.MasterInstrument.RoundToTickSize(longSide ? avg + ts : avg - ts);
+					Draw.HorizontalLine(this, LineTagTrail, false, trailTriggerPrice, ChartTrailBrush, DashStyleHelper.Dot, 1);
+				}
+				else
+				{
+					RemoveDrawObject(LineTagTrail);
+				}
+				Order activeStop = FindProtectiveStop(account, signed);
+				if (activeStop != null && activeStop.StopPrice > 0)
+					Draw.HorizontalLine(this, LineTagStop, false, activeStop.StopPrice, ChartStopBrush, DashStyleHelper.Solid, 1);
+				else
+					RemoveDrawObject(LineTagStop);
+			}
+			catch (Exception) { }
 		}
 		#endregion
 
@@ -967,6 +1304,25 @@ namespace NinjaTrader.NinjaScript.Indicators
 			}
 			if (accountText != null && primary != null)
 				accountText.Text = primary.Name + " · Hoy " + DayPnl(primary).ToString("+0.00;-0.00;0", CultureInfo.InvariantCulture);
+			if (stopMgmtStatusText != null)
+			{
+				if (signed == 0 || primary == null)
+				{
+					stopMgmtStatusText.Text = (beOn ? "BE armado (" + ParseDouble(beTriggerBox, 10).ToString("0.##", CultureInfo.InvariantCulture) + " pts)" : "BE apagado")
+						+ " · "
+						+ (trailOn ? "Trailing (" + ParseDouble(trailStartBox, 14).ToString("0.##", CultureInfo.InvariantCulture) + " / dist " + ParseDouble(trailDistBox, 10).ToString("0.##", CultureInfo.InvariantCulture) + " pts)" : "Trailing apagado");
+				}
+				else
+				{
+					double market = CurrentMarketPrice();
+					double fav = signed > 0 ? market - position.AveragePrice : position.AveragePrice - market;
+					Order activeStop = FindProtectiveStop(primary, signed);
+					string stopLabel = activeStop != null ? activeStop.StopPrice.ToString("0.#####", CultureInfo.InvariantCulture) : "sin stop";
+					string beState = !beOn ? "BE off" : (beDoneAccounts.Contains(primary.Name) ? "BE activo" : "BE " + fav.ToString("+0.##;-0.##;0", CultureInfo.InvariantCulture) + "/" + ParseDouble(beTriggerBox, 10).ToString("0.##", CultureInfo.InvariantCulture) + " pts");
+					string trState = !trailOn ? "Trail off" : (fav >= ParseDouble(trailStartBox, 14) ? "Trail siguiendo" : "Trail en " + ParseDouble(trailStartBox, 14).ToString("0.##", CultureInfo.InvariantCulture) + " pts");
+					stopMgmtStatusText.Text = beState + " · " + trState + " · Stop: " + stopLabel;
+				}
+			}
 			if (pendingCount != null)
 			{
 				int pending = 0;
@@ -993,8 +1349,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 			CancelNamed(account, "RCC-STOP");
 			CancelNamed(account, "RCC-TARGET");
 			CancelNamed(account, "RCC-PEND");
-			beDone = false;
-			levelDone.Clear();
+			ResetAccountTradeState(account.Name);
+			ScheduleChartLines();
 			SetStatus(message);
 		}
 
@@ -1049,8 +1405,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 					IsChecked = accountList.Children.Count == 0,
 					Margin = new Thickness(0, 4, 0, 4)
 				};
-				box.Checked += delegate { SaveSettings(); };
-				box.Unchecked += delegate { SaveSettings(); };
+				box.Checked += delegate { SaveSettings(); SyncStopParams(); ScheduleChartLines(); };
+				box.Unchecked += delegate { SaveSettings(); SyncStopParams(); ScheduleChartLines(); };
 				accountList.Children.Add(box);
 			}
 		}
@@ -1158,7 +1514,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (subscribed) return;
 			foreach (Account account in Account.All)
+			{
 				account.ExecutionUpdate += OnExecution;
+				account.PositionUpdate += OnPositionUpdate;
+			}
 			subscribed = true;
 		}
 
@@ -1166,7 +1525,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (!subscribed) return;
 			foreach (Account account in Account.All)
+			{
 				account.ExecutionUpdate -= OnExecution;
+				account.PositionUpdate -= OnPositionUpdate;
+			}
 			subscribed = false;
 		}
 
@@ -1213,8 +1575,20 @@ namespace NinjaTrader.NinjaScript.Indicators
 			string value;
 			if (box == null) return;
 			if (loadedText.TryGetValue(key, out value) && value.Length > 0) box.Text = value;
-			box.TextChanged += delegate { RefreshProjection(); };
-			box.LostFocus += delegate { SaveSettings(); RefreshProjection(); };
+			box.TextChanged += delegate
+			{
+				SyncStopParams();
+				RefreshProjection();
+				ScheduleChartLines();
+			};
+			box.LostFocus += delegate
+			{
+				SaveSettings();
+				SyncStopParams();
+				RefreshProjection();
+				WatchProtection();
+				ScheduleChartLines();
+			};
 		}
 
 		private string DataFolder()
@@ -1770,7 +2144,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 					dropBtn.Content = "▾";
 					if (activeDropdown == dropdownBox) { activeDropdown = null; activeDropButton = null; }
 					SaveSettings();
+					SyncStopParams();
 					RefreshProjection();
+					WatchProtection();
+					ScheduleChartLines();
 				};
 				optionsPanel.Children.Add(opt);
 			}
@@ -1791,6 +2168,13 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 			wrapper.Children.Add(dropdownBox);
 			return wrapper;
+		}
+
+		private static SolidColorBrush FreezeBrush(Color color)
+		{
+			SolidColorBrush brush = new SolidColorBrush(color);
+			brush.Freeze();
+			return brush;
 		}
 
 		private static Border InfoBox(UIElement content, Color bg)
@@ -1897,40 +2281,6 @@ namespace NinjaTrader.NinjaScript.Indicators
 			};
 		}
 
-		private static UIElement BuildFieldGuide()
-		{
-			StackPanel guide = new StackPanel();
-			guide.Children.Add(GuideHeading("Que abre cada componente y por que:"));
-			guide.Children.Add(GuideLine("• Cuentas: despliega tus cuentas (ej. Sim101) para marcar en cual operar."));
-			guide.Children.Add(GuideLine("• Comprar (F9) / Vender (F10): abre entrada a mercado + Stop + Objetivo OCO."));
-			guide.Children.Add(GuideLine("• Cerrar todo (F11) / A entrada (F12) / Anular espera: cierran, protegen en BE o borran pendientes."));
-			guide.Children.Add(GuideLine("• Modo Cantidad fija / Riesgo %: alterna entre contratos fijos o calculo automatico por % de saldo."));
-			guide.Children.Add(GuideLine("• Boton ▾ en cada campo numerico: abre una lista desplegable con valores rapidos o puedes escribir directo con el teclado."));
-			guide.Children.Add(GuideLine("• Ordenes en espera: despliega distancia o precio para Compra/Venta Stop y Limite."));
-			guide.Children.Add(GuideLine("• Gestion automatica del stop: despliega reglas de Break Even y Trailing automatico."));
-			guide.Children.Add(GuideLine("• Limites del dia: despliega perdida maxima, meta diaria, topes y reinicio."));
-			guide.Children.Add(GuideLine("• Exportar diario CSV: guarda tus operaciones cerradas en Documentos\\NinjaTrader 8\\RiskControlCash\\."));
-			guide.Children.Add(GuideHeading("Que poner en cada campo:"));
-			guide.Children.Add(GuideLine("• Cantidad: contratos fijos (ej. 1). Riesgo %: ej. 0.50 (= 0.5% por trade)."));
-			guide.Children.Add(GuideLine("• Stop (puntos): ej. 40 en MNQ/NQ o 10 en ES. Objetivo R:R: ej. 2.00 (= 2x el stop)."));
-			guide.Children.Add(GuideLine("• Limites: perdida maxima en $ (ej. 500), max por orden (5), max en posicion (10)."));
-			guide.Children.Add(GuideHeading("Que esperar al ejecutar:"));
-			guide.Children.Add(GuideLine("• Proyeccion: se actualiza al instante al escribir o elegir de la lista ▾ (contratos, $ riesgo y $ objetivo)."));
-			guide.Children.Add(GuideLine("• Estado en vivo: posicion abierta, puntos (+/-) y PnL de hoy. Si tocas el limite sale barra roja."));
-			guide.Children.Add(GuideLine("• Escritura directa: haz clic en cualquier caja blanca y escribe numeros (fila superior o NumPad) sin que salte el buscador de simbolos."));
-			return guide;
-		}
-
-		private static TextBlock GuideHeading(string text)
-		{
-			return new TextBlock { Text = text, Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 4, 0, 3) };
-		}
-
-		private static TextBlock GuideLine(string text)
-		{
-			return new TextBlock { Text = text, Foreground = Brushes.Black, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 2) };
-		}
-
 		#region Properties
 		[NinjaScriptProperty]
 		[Display(Name = "Mostrar el panel", GroupName = "General", Order = 1)]
@@ -1946,8 +2296,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 		[Display(Name = "Margen inicial por contrato", GroupName = "General", Order = 3)]
 		public double MargenPorContrato { get; set; }
 
-		[NinjaScriptProperty]
-		[Display(Name = "Atajos de teclado", GroupName = "General", Order = 4)]
+		[Browsable(false)]
+		[XmlIgnore]
 		public bool AtajosTeclado { get; set; }
 
 		[NinjaScriptProperty]

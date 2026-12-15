@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.61.0",
+  "version": "200.62.0",
   "channel": "stable",
-  "publishedAt": "2026-12-14T22:55:00Z",
+  "publishedAt": "2026-12-14T23:50:00Z",
   "history": [
+    {
+      "version": "200.62.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-14T23:50:00Z",
+      "title": "Edición directa de números y listas desplegables en ShadowRiskControl (NT8)",
+      "changes": [
+        "Corregida la escritura directa de números dentro del panel WPF en NinjaTrader 8 manejando dígitos (fila superior y NumPad), decimales, ':' en hora de reinicio, borrado y cursor en PreviewKeyDown con recálculo inmediato en TextChanged, sin disparar el buscador de instrumentos ('Press esc to cancel').",
+        "Añadidas listas desplegables (▾) con valores rápidos clicables inmunes al tema oscuro junto a los 15 campos numéricos de ShadowRiskControl."
+      ]
+    },
     {
       "version": "200.61.0",
       "channel": "stable",

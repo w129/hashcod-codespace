@@ -82,10 +82,10 @@
         "oco",
         "diario"
       ],
-      "lines": 2002,
-      "bytes": 79370,
-      "size_label": "77.5 KB",
-      "sha256": "58abec97fd22eaec21040a841b67fef28d23d5a40e89be3c07c7b0fc517960c5"
+      "lines": 2230,
+      "bytes": 87397,
+      "size_label": "85.3 KB",
+      "sha256": "2bea87b551409a23daa9d01b7a9a2b3659ce1d527717503010d0cdd3745fc1ff"
     },
     {
       "file": "RccPriorDay.cs",

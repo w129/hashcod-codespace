@@ -2,13 +2,13 @@
   "schema_version": 1,
   "generator": "tools/nt8-serde-catalog (Rust + serde-rs/serde)",
   "serde_repo": "https://github.com/serde-rs/serde.git",
-  "total_scripts": 204,
+  "total_scripts": 205,
   "library_scripts": 200,
   "categories": [
     {
       "key": "core",
       "label": "Panel principal",
-      "count": 1
+      "count": 2
     },
     {
       "key": "base_rcc",
@@ -86,6 +86,28 @@
       "bytes": 87397,
       "size_label": "85.3 KB",
       "sha256": "2bea87b551409a23daa9d01b7a9a2b3659ce1d527717503010d0cdd3745fc1ff"
+    },
+    {
+      "file": "PropGuardShield.cs",
+      "class_name": "PropGuardShield",
+      "name": "PropGuardShield",
+      "about": "Escudo de Trailing Drawdown dinámico (HWM), psicología operativa anti-overtrading/anti-revenge con Cooldown, regla de consistencia, horario, filtro de noticias (CPI/FOMC/NFP) y auditoría CSV.",
+      "category": "core",
+      "category_label": "Panel principal",
+      "featured": true,
+      "is_overlay": true,
+      "tags": [
+        "panel",
+        "propfirm",
+        "drawdown",
+        "psicologia",
+        "consistencia",
+        "noticias"
+      ],
+      "lines": 2121,
+      "bytes": 84771,
+      "size_label": "82.8 KB",
+      "sha256": "505542606d5ec0ace761b5ef6d274e05c718c4a354dfef60e5eeee0099c3bc64"
     },
     {
       "file": "RccPriorDay.cs",

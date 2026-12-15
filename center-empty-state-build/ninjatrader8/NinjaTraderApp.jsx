@@ -28,6 +28,7 @@ import { PullCord } from './PullCord.jsx';
 import { RepoCard } from './RepoCard.jsx';
 import {
   PadlockIcon,
+  PROPGUARD_WHATSAPP_URL,
   SHADOW_WHATSAPP_URL,
   UnlockDialog,
   WhatsAppIcon,
@@ -69,14 +70,18 @@ export function NinjaTraderApp({
   initialScripts,
   initialCategories = [],
   initialBars,
+  initialPropGuardBars = [],
   initialShadowUnlocked = false,
   initialBarsCount = 9,
+  initialPropGuardBarsCount = 9,
   initialTheme = 'light',
   whatsappUrl = '',
+  propGuardWhatsappUrl = '',
   cspNonce = '',
 }) {
   const reduced = useReducedMotion();
   const resolvedWhatsappUrl = whatsappUrl || SHADOW_WHATSAPP_URL;
+  const resolvedPropGuardWhatsappUrl = propGuardWhatsappUrl || PROPGUARD_WHATSAPP_URL;
   const [theme, setTheme] = useState(initialTheme === 'dark' ? 'dark' : 'light');
   const [cordLength, setCordLength] = useState(() =>
     typeof window !== 'undefined' && window.innerWidth <= 640 ? 74 : 136
@@ -95,12 +100,21 @@ export function NinjaTraderApp({
   const [manualOpen, setManualOpen] = useState(false);
   const [shadowUnlocked, setShadowUnlocked] = useState(Boolean(initialShadowUnlocked));
   const [bars, setBars] = useState(Array.isArray(initialBars) ? initialBars : []);
+  const [propGuardBars, setPropGuardBars] = useState(
+    Array.isArray(initialPropGuardBars) ? initialPropGuardBars : []
+  );
+  const [activeBarsScript, setActiveBarsScript] = useState('RiskControlCash.cs');
   const [unlockOpen, setUnlockOpen] = useState(false);
+  const [unlockTargetRepo, setUnlockTargetRepo] = useState('RiskControlCash.cs');
   const [pendingAction, setPendingAction] = useState(null);
   const [lockBusy, setLockBusy] = useState(false);
   const barsSectionRef = useRef(null);
   const scriptsSectionRef = useRef(null);
   const barsCount = bars.length || initialBarsCount || 9;
+  const propGuardBarsCount = propGuardBars.length || initialPropGuardBarsCount || 9;
+  const activeBars = activeBarsScript === 'PropGuardShield.cs' ? propGuardBars : bars;
+  const activeBarsCount =
+    activeBarsScript === 'PropGuardShield.cs' ? propGuardBarsCount : barsCount;
 
   useEffect(() => {
     const next = theme === 'dark' ? 'dark' : 'light';
@@ -257,14 +271,14 @@ export function NinjaTraderApp({
 
   const filteredBars = useMemo(() => {
     const q = barQuery.trim().toLowerCase();
-    if (!q) return bars;
-    return bars.filter(
+    if (!q) return activeBars;
+    return activeBars.filter(
       (bar) =>
         bar.title.toLowerCase().includes(q) ||
         bar.about.toLowerCase().includes(q) ||
         String(bar.n) === q
     );
-  }, [barQuery, bars]);
+  }, [activeBars, barQuery]);
 
   const allBarsOpen =
     filteredBars.length > 0 &&
@@ -278,24 +292,59 @@ export function NinjaTraderApp({
     }
   }, [allBarsOpen, filteredBars]);
 
-  const jumpToBars = useCallback(() => {
-    setOpenBars((prev) => (prev.length > 0 ? prev : ['bar-1']));
-    barsSectionRef.current?.scrollIntoView({
-      behavior: reduced ? 'auto' : 'smooth',
-      block: 'start',
-    });
-  }, [reduced]);
-
-  const requestUnlock = useCallback((action = 'lock') => {
-    setPendingAction(action);
-    setUnlockOpen(true);
+  const switchBarsScript = useCallback((scriptFile) => {
+    setActiveBarsScript(scriptFile === 'PropGuardShield.cs' ? 'PropGuardShield.cs' : 'RiskControlCash.cs');
+    setOpenBars([]);
+    setBarQuery('');
   }, []);
 
+  const jumpToBars = useCallback(
+    (repo) => {
+      if (repo === 'PropGuardShield.cs' || repo === 'RiskControlCash.cs') {
+        setActiveBarsScript(repo);
+        setBarQuery('');
+      }
+      setOpenBars(['bar-1']);
+      barsSectionRef.current?.scrollIntoView({
+        behavior: reduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    },
+    [reduced]
+  );
+
+  const requestUnlock = useCallback(
+    (action = 'lock', repo = '') => {
+      const target =
+        repo === 'PropGuardShield.cs' || repo === 'RiskControlCash.cs' ? repo : activeBarsScript;
+      setUnlockTargetRepo(target);
+      setPendingAction(action);
+      setUnlockOpen(true);
+    },
+    [activeBarsScript]
+  );
+
   const handleUnlocked = useCallback(
-    (unlockedBars) => {
+    (payload) => {
       setShadowUnlocked(true);
-      if (Array.isArray(unlockedBars) && unlockedBars.length > 0) {
-        setBars(unlockedBars);
+      const nextBars = Array.isArray(payload)
+        ? payload
+        : Array.isArray(payload?.bars)
+          ? payload.bars
+          : [];
+      const nextPropGuardBars = Array.isArray(payload?.propGuardBars)
+        ? payload.propGuardBars
+        : [];
+      if (nextBars.length > 0) {
+        setBars(nextBars);
+      }
+      if (nextPropGuardBars.length > 0) {
+        setPropGuardBars(nextPropGuardBars);
+      }
+      if (unlockTargetRepo === 'PropGuardShield.cs') {
+        setActiveBarsScript('PropGuardShield.cs');
+      } else if (unlockTargetRepo === 'RiskControlCash.cs') {
+        setActiveBarsScript('RiskControlCash.cs');
       }
       setUnlockOpen(false);
       const nextAction = pendingAction;
@@ -310,7 +359,7 @@ export function NinjaTraderApp({
         }, 60);
       }
     },
-    [pendingAction, reduced]
+    [pendingAction, reduced, unlockTargetRepo]
   );
 
   const handleRelock = useCallback(async () => {
@@ -327,6 +376,7 @@ export function NinjaTraderApp({
     } finally {
       setShadowUnlocked(false);
       setBars([]);
+      setPropGuardBars([]);
       setOpenBars([]);
       setBarQuery('');
       setLockBusy(false);
@@ -349,7 +399,7 @@ export function NinjaTraderApp({
         projection.notes.length ? '. ' + projection.notes.join(' ') : ''
       }`;
 
-  const extraCount = Math.max(0, initialScripts.length - 4);
+  const extraCount = Math.max(0, initialScripts.length - 5);
 
   return (
     <MotionConfig reducedMotion="user" nonce={cspNonce || undefined}>
@@ -425,8 +475,9 @@ export function NinjaTraderApp({
           </div>
 
           <p className="nt8-lead">
-            Entras tú. El panel principal calcula los contratos, coloca el stop y el objetivo, y
-            vigila el límite del día; además dispones de{' '}
+            Entras tú. <strong>ShadowRiskControl</strong> calcula los contratos, stop, OCO y límite
+            diario, mientras <strong>PropGuardShield</strong> blinda tu Trailing Drawdown,
+            psicología (Cooldown anti-revenge), consistencia y noticias; además dispones de{' '}
             <strong>{extraCount} indicadores profesionales</strong> adicionales organizados en 10
             categorías de trading y validados con Serde.
           </p>
@@ -449,8 +500,9 @@ export function NinjaTraderApp({
             <li className="nt8-step">
               <span className="nt8-step-num">03 · SIMULACIÓN</span>
               <p>
-                En el gráfico abre <strong>Indicators → ShadowRiskControl</strong> o cualquier
-                indicador <strong>RCC</strong> en cuenta simulada.
+                En el gráfico abre <strong>Indicators → ShadowRiskControl</strong>,{' '}
+                <strong>PropGuardShield</strong> o cualquier indicador <strong>RCC</strong> en
+                cuenta simulada.
               </p>
             </li>
           </ol>
@@ -553,38 +605,65 @@ export function NinjaTraderApp({
           ) : (
             <>
               <div className="nt8-repo-grid scripts">
-                {pagedScripts.map((script) => (
-                  <RepoCard
-                    key={script.file}
-                    owner="ninjatrader8"
-                    repo={script.file}
-                    title={script.name}
-                    description={script.about}
-                    href={`/ninjatrader8/${encodeURIComponent(script.file)}`}
-                    downloadName={script.file}
-                    variant={script.featured ? 'default' : 'outline'}
-                    badge={
-                      script.featured
-                        ? 'Panel principal'
-                        : script.categoryLabel || 'Solo gráfico'
-                    }
-                    lines={script.lines}
-                    sizeLabel={script.sizeLabel}
-                    metaTag={
-                      script.featured
-                        ? `${barsCount} barras`
-                        : script.isOverlay === false
-                          ? 'Subpanel'
-                          : 'Overlay'
-                    }
-                    featured={script.featured}
-                    locked={script.featured ? !shadowUnlocked : false}
-                    whatsappUrl={resolvedWhatsappUrl}
-                    onRequestUnlock={script.featured ? requestUnlock : undefined}
-                    onToggleLock={script.featured ? handleRelock : undefined}
-                    onJumpToBars={script.featured ? jumpToBars : undefined}
-                  />
-                ))}
+                {pagedScripts.map((script) => {
+                  const isPropGuard = script.file === 'PropGuardShield.cs';
+                  const cardBarsCount = isPropGuard ? propGuardBarsCount : barsCount;
+                  return (
+                    <RepoCard
+                      key={script.file}
+                      owner="ninjatrader8"
+                      repo={script.file}
+                      title={script.name}
+                      description={script.about}
+                      href={`/ninjatrader8/${encodeURIComponent(script.file)}`}
+                      downloadName={script.file}
+                      variant={script.featured ? 'default' : 'outline'}
+                      badge={
+                        script.featured
+                          ? 'Panel principal'
+                          : script.categoryLabel || 'Solo gráfico'
+                      }
+                      lines={script.lines}
+                      sizeLabel={script.sizeLabel}
+                      metaTag={
+                        script.featured
+                          ? `${cardBarsCount} barras`
+                          : script.isOverlay === false
+                            ? 'Subpanel'
+                            : 'Overlay'
+                      }
+                      featured={script.featured}
+                      locked={script.featured ? !shadowUnlocked : false}
+                      copyBtnId={
+                        script.featured
+                          ? isPropGuard
+                            ? 'copy-propguard'
+                            : 'copy-file'
+                          : undefined
+                      }
+                      whatsappBtnId={
+                        script.featured
+                          ? isPropGuard
+                            ? 'propguard-whatsapp-btn'
+                            : 'shadow-whatsapp-btn'
+                          : undefined
+                      }
+                      lockBtnId={
+                        script.featured
+                          ? isPropGuard
+                            ? 'propguard-lock-btn'
+                            : 'shadow-lock-btn'
+                          : undefined
+                      }
+                      whatsappUrl={
+                        isPropGuard ? resolvedPropGuardWhatsappUrl : resolvedWhatsappUrl
+                      }
+                      onRequestUnlock={script.featured ? requestUnlock : undefined}
+                      onToggleLock={script.featured ? handleRelock : undefined}
+                      onJumpToBars={script.featured ? jumpToBars : undefined}
+                    />
+                  );
+                })}
               </div>
 
               {totalPages > 1 && (
@@ -896,10 +975,10 @@ export function NinjaTraderApp({
             <div>
               <p className="nt8-eyebrow">
                 <Code2 size={12} strokeWidth={2} aria-hidden="true" />
-                Animate UI Accordion · RiskControlCash.cs
+                Animate UI Accordion · {activeBarsScript}
               </p>
               <h2 id="nt8-bars-heading" className="nt8-h2">
-                Estructura del indicador ({barsCount} barras)
+                Estructura del indicador ({activeBarsCount} barras)
               </h2>
             </div>
 
@@ -933,22 +1012,39 @@ export function NinjaTraderApp({
             )}
           </div>
 
+          {shadowUnlocked ? (
+            <div className="nt8-bars-switcher">
+              <AnimatedSegmentedControl
+                layoutId="nt8-bars-script"
+                ariaLabel="Seleccionar panel principal para ver sus 9 barras"
+                value={activeBarsScript}
+                onChange={switchBarsScript}
+                buttonDataAttr="data-bars-script"
+                options={[
+                  { value: 'RiskControlCash.cs', label: 'ShadowRiskControl (9 barras)' },
+                  { value: 'PropGuardShield.cs', label: 'PropGuardShield (9 barras)' },
+                ]}
+              />
+            </div>
+          ) : null}
+
           {!shadowUnlocked ? (
             <div className="nt8-bars-locked" id="nt8-bars-locked">
               <span className="nt8-bars-locked-icon" aria-hidden="true">
                 <PadlockIcon size={20} />
               </span>
-              <h3>Código de ShadowRiskControl bloqueado</h3>
+              <h3>Código de ShadowRiskControl y PropGuardShield bloqueado</h3>
               <p>
                 Ingresa el código de 6 dígitos para desbloquear la copia, descarga y la estructura
-                completa de las {barsCount} barras de <code>RiskControlCash.cs</code>.
+                completa de las {activeBarsCount} barras de <code>RiskControlCash.cs</code> y{' '}
+                <code>PropGuardShield.cs</code>.
               </p>
               <div className="nt8-bars-locked-actions">
                 <button
                   type="button"
                   id="nt8-bars-unlock-btn"
                   className="nt8-btn nt8-btn--primary nt8-btn--sm"
-                  onClick={() => requestUnlock('bars')}
+                  onClick={() => requestUnlock('bars', activeBarsScript)}
                 >
                   <PadlockIcon size={14} />
                   <span>Desbloquear con código</span>
@@ -989,9 +1085,9 @@ export function NinjaTraderApp({
           <ShieldAlert size={18} strokeWidth={1.85} className="nt8-notice-icon" aria-hidden="true" />
           <p>
             Operar futuros, forex o cripto puede hacerte perder más que el margen. ShadowRiskControl
-            no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede
-            saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader,
-            no desde esta página.
+            y PropGuardShield no dicen cuándo entrar y no garantizan una pérdida máxima: un hueco de
+            precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu
+            NinjaTrader, no desde esta página.
           </p>
         </section>
 
@@ -1082,7 +1178,17 @@ export function NinjaTraderApp({
           setPendingAction(null);
         }}
         onUnlocked={handleUnlocked}
-        whatsappUrl={resolvedWhatsappUrl}
+        targetName={
+          unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield' : 'ShadowRiskControl'
+        }
+        targetFile={
+          unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield.cs' : 'RiskControlCash.cs'
+        }
+        whatsappUrl={
+          unlockTargetRepo === 'PropGuardShield.cs'
+            ? resolvedPropGuardWhatsappUrl
+            : resolvedWhatsappUrl
+        }
       />
     </MotionConfig>
   );

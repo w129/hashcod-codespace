@@ -18,21 +18,41 @@ function readInitialData(root) {
     categories = [];
   }
 
-  const bars = [];
-  root.querySelectorAll('details.bar').forEach((details) => {
-    const n = details.querySelector('.index')?.textContent?.trim() || String(bars.length + 1);
-    const title = details.querySelector('summary strong')?.textContent?.trim() || '';
-    const about = details.querySelector('summary .about')?.textContent?.trim() || '';
-    const code = details.querySelector('pre')?.textContent || '';
-    const lineCount = code ? code.split(/\r?\n/).length : 0;
-    bars.push({ n, title, about, code, lineCount });
-  });
+  const parseBars = (selector) => {
+    const out = [];
+    root.querySelectorAll(selector).forEach((details) => {
+      const n = details.querySelector('.index')?.textContent?.trim() || String(out.length + 1);
+      const title = details.querySelector('summary strong')?.textContent?.trim() || '';
+      const about = details.querySelector('summary .about')?.textContent?.trim() || '';
+      const code = details.querySelector('pre')?.textContent || '';
+      const lineCount = code ? code.split(/\r?\n/).length : 0;
+      out.push({ n, title, about, code, lineCount });
+    });
+    return out;
+  };
+
+  const bars = parseBars('details.bar');
+  const propGuardBars = parseBars('details.bar-pg');
 
   const shadowUnlocked = root.getAttribute('data-nt8-shadow-unlocked') === '1';
   const barsCount = Number(root.getAttribute('data-nt8-bars-count') || bars.length || 9);
+  const propGuardBarsCount = Number(
+    root.getAttribute('data-nt8-propguard-bars-count') || propGuardBars.length || 9
+  );
   const whatsappUrl = root.getAttribute('data-nt8-whatsapp-url') || '';
+  const propGuardWhatsappUrl = root.getAttribute('data-nt8-propguard-whatsapp-url') || '';
 
-  return { scripts, categories, bars, shadowUnlocked, barsCount, whatsappUrl };
+  return {
+    scripts,
+    categories,
+    bars,
+    propGuardBars,
+    shadowUnlocked,
+    barsCount,
+    propGuardBarsCount,
+    whatsappUrl,
+    propGuardWhatsappUrl,
+  };
 }
 
 function readInitialTheme() {
@@ -60,17 +80,29 @@ function mount() {
   const initialTheme = readInitialTheme();
   applyDocumentTheme(initialTheme);
   const cspNonce = root.getAttribute('data-csp-nonce') || '';
-  const { scripts, categories, bars, shadowUnlocked, barsCount, whatsappUrl } =
-    readInitialData(root);
+  const {
+    scripts,
+    categories,
+    bars,
+    propGuardBars,
+    shadowUnlocked,
+    barsCount,
+    propGuardBarsCount,
+    whatsappUrl,
+    propGuardWhatsappUrl,
+  } = readInitialData(root);
   createRoot(root).render(
     <NinjaTraderApp
       initialScripts={scripts}
       initialCategories={categories}
       initialBars={bars}
+      initialPropGuardBars={propGuardBars}
       initialShadowUnlocked={shadowUnlocked}
       initialBarsCount={barsCount}
+      initialPropGuardBarsCount={propGuardBarsCount}
       initialTheme={initialTheme}
       whatsappUrl={whatsappUrl}
+      propGuardWhatsappUrl={propGuardWhatsappUrl}
       cspNonce={cspNonce}
     />
   );

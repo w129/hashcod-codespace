@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.65.0",
+  "version": "200.66.0",
   "channel": "stable",
-  "publishedAt": "2026-12-15T02:24:00Z",
+  "publishedAt": "2026-12-15T14:05:00Z",
   "history": [
+    {
+      "version": "200.66.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T14:05:00Z",
+      "title": "PropGuardShield (4 escudos Prop Firm) con bloqueo TOTP y WhatsApp en /ninjatrader8",
+      "changes": [
+        "Creado el indicador completo PropGuardShield.cs para NinjaTrader 8 (compilado C# 7.3 con 0 errores) en 9 barras: licencia HWID + HMAC-SHA256, panel WPF flotante inmune al tema oscuro con edición directa en PreviewKeyDown, botones -/+ y desplegables ▾, Trailing Drawdown Live/EOD, límite diario y racha anti-revenge con Cooldown, regla de consistencia Prop Firm, ventana horaria + filtro de noticias económicas CSV, auto-cancel/auto-flatten, persistencia INI por instrumento y exportación de auditoría CSV.",
+        "Integrado PropGuardShield en el catálogo Serde (205 scripts) con el mismo bloqueo en servidor (candado Charm Icons + WhatsApp oficial 18294721257 + cookie firmada HttpOnly) y selector de 9 barras entre ShadowRiskControl y PropGuardShield en modo claro y oscuro."
+      ]
+    },
     {
       "version": "200.65.0",
       "channel": "stable",

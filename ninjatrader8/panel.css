@@ -1208,6 +1208,10 @@ summary:focus-visible {
 }
 
 /* Bars / Animate UI Accordion */
+.nt8-bars-switcher {
+  margin-bottom: 14px;
+}
+
 .nt8-bars-controls {
   display: flex;
   flex-wrap: wrap;

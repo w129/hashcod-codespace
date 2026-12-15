@@ -11,15 +11,40 @@ function ninjatrader8SourcePath(): string
     return __DIR__ . '/ninjatrader8/RiskControlCash.cs';
 }
 
+function ninjatrader8PropGuardPath(): string
+{
+    return __DIR__ . '/ninjatrader8/PropGuardShield.cs';
+}
+
 function ninjatrader8ShadowFile(): string
 {
     return 'RiskControlCash.cs';
 }
 
+function ninjatrader8LockedFiles(): array
+{
+    return ['RiskControlCash.cs', 'PropGuardShield.cs'];
+}
+
+function ninjatrader8IsLockedFile(string $file): bool
+{
+    return in_array($file, ninjatrader8LockedFiles(), true);
+}
+
+function ninjatrader8WhatsappUrlFor(string $productName = 'ShadowRiskControl'): string
+{
+    $msg = 'Hola DIKTATCART. Quiero solicitar el código de desbloqueo para ' . $productName . ' (NinjaTrader 8) en Hashcod Codespace.';
+    return 'https://wa.me/18294721257?text=' . rawurlencode($msg);
+}
+
 function ninjatrader8ShadowWhatsappUrl(): string
 {
-    $msg = 'Hola DIKTATCART. Quiero solicitar el código de desbloqueo para ShadowRiskControl (NinjaTrader 8) en Hashcod Codespace.';
-    return 'https://wa.me/18294721257?text=' . rawurlencode($msg);
+    return ninjatrader8WhatsappUrlFor('ShadowRiskControl');
+}
+
+function ninjatrader8PropGuardWhatsappUrl(): string
+{
+    return ninjatrader8WhatsappUrlFor('PropGuardShield');
 }
 
 function ninjatrader8ShadowLockHash(): string
@@ -189,7 +214,7 @@ function ninjatrader8Manifest(): ?array
 function ninjatrader8AllowedSource(string $file): ?string
 {
     if (!preg_match('/^[A-Za-z0-9]+\.cs$/', $file)) return null;
-    $allowed = ['RiskControlCash.cs' => true];
+    $allowed = ['RiskControlCash.cs' => true, 'PropGuardShield.cs' => true];
     foreach (ninjatrader8ExtraScripts() as $script) $allowed[$script['file']] = true;
     $manifest = ninjatrader8Manifest();
     if ($manifest !== null) {
@@ -206,10 +231,10 @@ function ninjatrader8AllowedSource(string $file): ?string
     return is_file($libPath) ? $libPath : null;
 }
 
-function ninjatrader8Bars(string $source): array
+function ninjatrader8Bars(string $source, ?array $aboutOverride = null): array
 {
     preg_match_all('/#region Barra (\d+) - ([^\r\n]+)\R(.*?)#endregion/s', $source, $matches, PREG_SET_ORDER);
-    $about = [
+    $about = $aboutOverride ?? [
         '1' => 'Identifica el equipo y lee license.ini.',
         '2' => 'La consola que se arrastra sobre el gráfico.',
         '3' => 'Cantidad fija o riesgo en porcentaje del saldo.',
@@ -230,6 +255,21 @@ function ninjatrader8Bars(string $source): array
         ];
     }
     return $bars;
+}
+
+function ninjatrader8PropGuardAboutMap(): array
+{
+    return [
+        '1' => 'HWID por equipo y firma criptográfica HMAC-SHA256 en PropGuardShield\\license.ini.',
+        '2' => 'Panel WPF flotante blanco/negro inmune al Dark Skin, barra roja, botones -/+ y desplegables ▾.',
+        '3' => 'Trailing Drawdown dinámico en vivo o EOD con High-Water Mark y colchón restante.',
+        '4' => 'Psicología operativa anti-overtrading y anti-revenge con temporizador Cooldown.',
+        '5' => 'Regla de consistencia para cuentas de fondeo sobre la ganancia del ciclo.',
+        '6' => 'Ventana horaria de sesión y filtro de noticias de alto impacto (CPI, FOMC, NFP).',
+        '7' => 'Vigilancia continua de órdenes/posiciones y candado automático en cuenta.',
+        '8' => 'Persistencia de HWM y candado en settings_INSTRUMENTO.ini, logs y auditoría CSV.',
+        '9' => 'Propiedades NinjaScript, edición directa en PreviewKeyDown y guía integrada.',
+    ];
 }
 
 function ninjatrader8QuotePlan(string $raw): ?array
@@ -381,10 +421,8 @@ function ninjatrader8Categories(): array
     ];
 }
 
-function ninjatrader8BarsPayload(): array
+function ninjatrader8FormatBarsPayload(array $bars): array
 {
-    $source = is_file(ninjatrader8SourcePath()) ? (string)file_get_contents(ninjatrader8SourcePath()) : '';
-    $bars = ninjatrader8Bars($source);
     return array_map(static function (array $bar): array {
         $code = (string)($bar['code'] ?? '');
         $lineCount = $code === '' ? 0 : count(preg_split('/\r?\n/', $code) ?: []);
@@ -398,15 +436,33 @@ function ninjatrader8BarsPayload(): array
     }, $bars);
 }
 
+function ninjatrader8BarsPayload(): array
+{
+    $source = is_file(ninjatrader8SourcePath()) ? (string)file_get_contents(ninjatrader8SourcePath()) : '';
+    return ninjatrader8FormatBarsPayload(ninjatrader8Bars($source));
+}
+
+function ninjatrader8PropGuardBarsPayload(): array
+{
+    $source = is_file(ninjatrader8PropGuardPath()) ? (string)file_get_contents(ninjatrader8PropGuardPath()) : '';
+    return ninjatrader8FormatBarsPayload(ninjatrader8Bars($source, ninjatrader8PropGuardAboutMap()));
+}
+
 function ninjatrader8PageHtml(): string
 {
     $source = is_file(ninjatrader8SourcePath()) ? (string)file_get_contents(ninjatrader8SourcePath()) : '';
     $bars = ninjatrader8Bars($source);
     $barsCount = count($bars);
+    $pgSource = is_file(ninjatrader8PropGuardPath()) ? (string)file_get_contents(ninjatrader8PropGuardPath()) : '';
+    $pgBars = ninjatrader8Bars($pgSource, ninjatrader8PropGuardAboutMap());
+    $pgBarsCount = count($pgBars);
     $shadowUnlocked = ninjatrader8IsShadowUnlocked();
     $whatsappUrl = ninjatrader8ShadowWhatsappUrl();
+    $pgWhatsappUrl = ninjatrader8PropGuardWhatsappUrl();
     $scripts = ninjatrader8ScriptCatalog();
     $categories = ninjatrader8Categories();
+    $manifest = ninjatrader8Manifest();
+    $libraryCount = (int)($manifest['library_scripts'] ?? max(0, count($scripts) - 5));
     $scriptsJson = htmlspecialchars(
         (string)json_encode($scripts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
         ENT_QUOTES,
@@ -423,6 +479,7 @@ function ninjatrader8PageHtml(): string
         'UTF-8'
     );
     $whatsappEsc = htmlspecialchars($whatsappUrl, ENT_QUOTES, 'UTF-8');
+    $pgWhatsappEsc = htmlspecialchars($pgWhatsappUrl, ENT_QUOTES, 'UTF-8');
     $mark = '<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 300 300" aria-hidden="true"><!-- Icon from Material Icon Theme by Material Extensions - https://github.com/material-extensions/vscode-material-icon-theme/blob/main/LICENSE --><path fill="currentColor" d="m196.19 75.562l-51.846 51.561l30.766 30.766l21.08-21.08l59.252 59.537l30.481-30.766zm-61.246 60.961l-30.481-30.481l-78.053 78.053l-11.964 11.964l30.766 30.766l11.964-12.249l39.596-39.312l7.691-7.691l30.481 30.48l28.772 28.773l30.766-30.766l-28.772-28.772z"/></svg>';
     $padlockIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><!-- Icon from Charm Icons by Jay Newey - https://github.com/jaynewey/charm-icons/blob/main/LICENSE --><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect width="10.5" height="7.5" x="2.75" y="6.75"/><path d="m4.75 6.25s-1-4.5 3.25-4.5 3.25 4.5 3.25 4.5"/></g></svg>';
     $whatsappIcon = '<svg class="nt8-whatsapp-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#eceff1" d="m20.52 3.449c-2.28-2.204-5.28-3.449-8.475-3.449-9.17 0-14.928 9.935-10.349 17.838l-1.696 6.162 6.335-1.652c2.76 1.491 5.021 1.359 5.716 1.447 10.633 0 15.926-12.864 8.454-20.307z"/><path fill="#4caf50" d="m12.067 21.751-.006-.001h-.016c-3.182 0-5.215-1.507-5.415-1.594l-3.75.975 1.005-3.645-.239-.375c-.99-1.576-1.516-3.391-1.516-5.26 0-8.793 10.745-13.19 16.963-6.975 6.203 6.15 1.848 16.875-7.026 16.875z"/><path fill="#fafafa" d="m17.507 14.307-.009.075c-.301-.15-1.767-.867-2.04-.966-.613-.227-.44-.036-1.617 1.312-.175.195-.349.21-.646.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.293-.506.32-.578.878-1.634.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.576-.05-.997-.042-1.368.344-1.614 1.774-1.207 3.604.174 5.55 2.714 3.552 4.16 4.206 6.804 5.114.714.227 1.365.195 1.88.121.574-.091 1.767-.721 2.016-1.426.255-.705.255-1.29.18-1.425-.074-.135-.27-.21-.57-.345z"/></svg>';
@@ -435,8 +492,8 @@ function ninjatrader8PageHtml(): string
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=15">'
-        . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '" data-nt8-categories="' . $categoriesJson . '" data-nt8-shadow-unlocked="' . ($shadowUnlocked ? '1' : '0') . '" data-nt8-bars-count="' . $barsCount . '" data-nt8-whatsapp-url="' . $whatsappEsc . '"><div class="nt8-shell">';
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=16">'
+        . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '" data-nt8-categories="' . $categoriesJson . '" data-nt8-shadow-unlocked="' . ($shadowUnlocked ? '1' : '0') . '" data-nt8-bars-count="' . $barsCount . '" data-nt8-propguard-bars-count="' . $pgBarsCount . '" data-nt8-whatsapp-url="' . $whatsappEsc . '" data-nt8-propguard-whatsapp-url="' . $pgWhatsappEsc . '"><div class="nt8-shell">';
     $manualIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><!-- Icon from Vadivam by Praveen Juge - https://github.com/praveenjuge/vadivam/blob/main/LICENSE --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 18c0 2.4.352 4-1.598 4H5.75c-.413 0-.75-.373-.75-.833V5.556C5 3 5.7 2 8.2 2h9.2c1.236 0 1.6.486 1.6 1.778V16.3c0 1.106-.282 1.584-1 1.7H7.25C5.925 18 5 19.25 5 20.5"/></svg>';
     $html .= '<div class="nt8-topbar"><div class="nt8-crumb"><span class="nt8-crumb-dot" aria-hidden="true"></span><span class="nt8-crumb-host">hashcodcodespace.dev</span><span class="nt8-crumb-sep" aria-hidden="true">/</span><span class="nt8-crumb-route">ninjatrader8</span></div>'
         . '<div class="nt8-topbar-actions"><span class="nt8-status-pill">' . count($scripts) . ' scripts C# · Serde validated</span>'
@@ -453,35 +510,45 @@ function ninjatrader8PageHtml(): string
     $html .= '<header class="nt8-card nt8-hero"><div class="nt8-hero-top"><div class="nt8-hero-brand"><div class="nt8-mark">' . $mark . '</div><div>'
         . '<p class="nt8-kicker">NinjaTrader 8 · ' . count($scripts) . ' Scripts C#</p><h1 class="nt8-h1">Scriptscode&gt;</h1></div></div>'
         . $platformStrip . '</div>'
-        . '<p class="nt8-lead">Entras tú. El panel principal calcula los contratos, coloca el stop y el objetivo, y vigila el límite del día; además dispones de ' . max(0, count($scripts) - 4) . ' indicadores profesionales adicionales organizados en 10 categorías y validados con Serde.</p>'
+        . '<p class="nt8-lead">Entras tú. ShadowRiskControl calcula los contratos, stop, OCO y límite diario, mientras PropGuardShield blinda tu Trailing Drawdown, psicología (Cooldown anti-revenge), consistencia y noticias; además dispones de ' . $libraryCount . ' indicadores profesionales adicionales organizados en 10 categorías y validados con Serde.</p>'
         . '<ol class="nt8-steps"><li class="nt8-step"><span class="nt8-step-num">01 · INSTALAR</span><p>Copia el archivo en <code>Documentos\NinjaTrader 8\bin\Custom\Indicators\</code></p></li>'
         . '<li class="nt8-step"><span class="nt8-step-num">02 · COMPILAR</span><p>En el NinjaScript Editor pulsa <strong>Compile (F5)</strong>.</p></li>'
-        . '<li class="nt8-step"><span class="nt8-step-num">03 · SIMULACIÓN</span><p>En el gráfico: <strong>Indicators → ShadowRiskControl</strong> o cualquiera de los indicadores RCC. Empieza en simulación.</p></li></ol></header>';
+        . '<li class="nt8-step"><span class="nt8-step-num">03 · SIMULACIÓN</span><p>En el gráfico: <strong>Indicators → ShadowRiskControl</strong>, <strong>PropGuardShield</strong> o cualquiera de los indicadores RCC. Empieza en simulación.</p></li></ol></header>';
     $html .= '<details id="nt8-manual" class="nt8-card nt8-manual-fallback"><summary><strong>Manual: cómo pegar los scripts en NinjaTrader 8</strong></summary>'
         . '<p>Todos los scripts se pegan en <strong>Indicators (Indicadores)</strong>, nunca en <strong>Strategies (Estrategias)</strong>.</p>'
         . '<ol><li>Abre <strong>Control Center → New → NinjaScript Editor</strong>.</li>'
-        . '<li>Haz clic derecho en <strong>Indicators</strong> → <strong>New Indicator...</strong> y pon el nombre exacto de la clase (por ejemplo <code>RiskControlCash</code> o <code>RccSuperTrend</code>).</li>'
+        . '<li>Haz clic derecho en <strong>Indicators</strong> → <strong>New Indicator...</strong> y pon el nombre exacto de la clase (por ejemplo <code>RiskControlCash</code>, <code>PropGuardShield</code> o <code>RccSuperTrend</code>).</li>'
         . '<li>Pulsa <code>Ctrl + A</code>, borra la plantilla, pega el código y pulsa <strong>F5</strong> (Compile). También puedes guardar el <code>.cs</code> en <code>Documentos\NinjaTrader 8\bin\Custom\Indicators\</code> y pulsar <strong>F5</strong>.</li>'
-        . '<li>En el gráfico: clic derecho → <strong>Indicators...</strong> (<code>Ctrl + I</code>) → selecciona <strong>ShadowRiskControl</strong> → <strong>Add → OK</strong> (prueba en <strong>Sim101</strong>).</li></ol></details>';
+        . '<li>En el gráfico: clic derecho → <strong>Indicators...</strong> (<code>Ctrl + I</code>) → selecciona <strong>ShadowRiskControl</strong> o <strong>PropGuardShield</strong> → <strong>Add → OK</strong> (prueba en <strong>Sim101</strong>).</li></ol></details>';
     $html .= '<section class="nt8-section" aria-label="Scripts para el gráfico"><div class="nt8-section-head"><div><p class="nt8-eyebrow">Scripts NinjaScript · RepoCard</p><h2 class="nt8-h2">Indicadores listos para el gráfico (' . count($scripts) . ')</h2>'
         . '<p class="nt8-section-sub">Se guardan en la misma carpeta Indicators y se compilan con el mismo F5. Los indicadores auxiliares solo dibujan y no envían órdenes.</p></div></div><div class="nt8-repo-grid scripts">';
     foreach (array_slice($scripts, 0, 12) as $script) {
         $isFeatured = !empty($script['featured']);
-        $isLockedCard = $isFeatured && !$shadowUnlocked;
+        $isPropGuard = ($script['file'] ?? '') === 'PropGuardShield.cs';
+        $isLockedCard = ninjatrader8IsLockedFile((string)($script['file'] ?? '')) && !$shadowUnlocked;
         $href = '/ninjatrader8/' . rawurlencode($script['file']);
         $variant = $isFeatured ? 'default' : 'outline';
         $badge = $isFeatured ? 'Panel principal' : ($script['categoryLabel'] ?? 'Solo gráfico');
         $badgeClass = $isFeatured ? 'nt8-repo-badge nt8-repo-badge--solid' : 'nt8-repo-badge';
+        $copyId = ($script['file'] ?? '') === 'RiskControlCash.cs'
+            ? ' id="copy-file"'
+            : ($isPropGuard ? ' id="copy-propguard"' : '');
+        $copyAria = ($script['file'] ?? '') === 'RiskControlCash.cs'
+            ? ' aria-label="Copiar para NinjaTrader"'
+            : ' aria-label="Copiar ' . htmlspecialchars($script['name'], ENT_QUOTES, 'UTF-8') . '"';
         $copyAttrs = $isFeatured
-            ? ' id="copy-file" aria-label="Copiar para NinjaTrader" class="nt8-btn nt8-btn--primary nt8-btn--sm"' . ($isLockedCard ? ' data-locked="1"' : '')
+            ? $copyId . $copyAria . ' class="nt8-btn nt8-btn--primary nt8-btn--sm"' . ($isLockedCard ? ' data-locked="1"' : '')
             : ' class="nt8-btn nt8-btn--outline nt8-btn--sm"';
         $downloadTag = $isLockedCard
             ? '<button type="button" class="nt8-btn nt8-btn--outline nt8-btn--sm" data-locked="1" aria-label="Desbloquear para descargar ' . htmlspecialchars($script['file'], ENT_QUOTES, 'UTF-8') . '">Descargar</button>'
             : '<a class="nt8-btn nt8-btn--outline nt8-btn--sm" href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '" download="' . htmlspecialchars($script['file'], ENT_QUOTES, 'UTF-8') . '">Descargar</a>';
+        $cardWaUrl = $isPropGuard ? $pgWhatsappEsc : $whatsappEsc;
+        $waId = $isPropGuard ? 'propguard-whatsapp-btn' : 'shadow-whatsapp-btn';
+        $lockId = $isPropGuard ? 'propguard-lock-btn' : 'shadow-lock-btn';
         $endControls = $isFeatured
             ? '<div class="nt8-repo-actions-end">'
-                . '<a id="shadow-whatsapp-btn" class="nt8-icon-btn nt8-whatsapp-btn" href="' . $whatsappEsc . '" target="_blank" rel="noopener noreferrer" aria-label="Solicitar código por WhatsApp" title="Solicitar código por WhatsApp">' . $whatsappIcon . '</a>'
-                . '<button id="shadow-lock-btn" type="button" class="nt8-icon-btn nt8-lock-btn ' . ($shadowUnlocked ? 'is-unlocked' : 'is-locked') . '" aria-label="' . ($shadowUnlocked ? 'Bloquear ShadowRiskControl' : 'Desbloquear ShadowRiskControl con código') . '" title="' . ($shadowUnlocked ? 'Desbloqueado · clic para bloquear' : 'Bloqueado · clic para ingresar código') . '">' . $padlockIcon . '</button>'
+                . '<a id="' . $waId . '" class="nt8-icon-btn nt8-whatsapp-btn" href="' . $cardWaUrl . '" target="_blank" rel="noopener noreferrer" aria-label="Solicitar código de ' . htmlspecialchars($script['name'], ENT_QUOTES, 'UTF-8') . ' por WhatsApp" title="Solicitar código por WhatsApp">' . $whatsappIcon . '</a>'
+                . '<button id="' . $lockId . '" type="button" class="nt8-icon-btn nt8-lock-btn ' . ($shadowUnlocked ? 'is-unlocked' : 'is-locked') . '" aria-label="' . ($shadowUnlocked ? 'Bloquear ' . htmlspecialchars($script['name'], ENT_QUOTES, 'UTF-8') : 'Desbloquear ' . htmlspecialchars($script['name'], ENT_QUOTES, 'UTF-8') . ' con código') . '" title="' . ($shadowUnlocked ? 'Desbloqueado · clic para bloquear' : 'Bloqueado · clic para ingresar código') . '">' . $padlockIcon . '</button>'
                 . '</div>'
             : '';
         $html .= '<article class="nt8-repo-card nt8-repo-card--' . $variant . '">'
@@ -492,7 +559,7 @@ function ninjatrader8PageHtml(): string
             . '<div class="nt8-repo-footer"><div class="nt8-repo-stats"><span class="nt8-repo-stat"><span class="nt8-lang-dot"></span>C#</span><span class="nt8-repo-stat">'
             . htmlspecialchars((string)$script['lines'] . ' líneas', ENT_QUOTES, 'UTF-8') . '</span><span class="nt8-repo-stat">'
             . htmlspecialchars($script['sizeLabel'], ENT_QUOTES, 'UTF-8') . '</span></div>'
-            . '<div class="nt8-repo-actions"><button' . $copyAttrs . ' type="button" data-copy-file="'
+            . '<div class="nt8-repo-actions' . ($isFeatured ? ' nt8-repo-actions--featured' : '') . '"><button' . $copyAttrs . ' type="button" data-copy-file="'
             . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">Copiar</button>' . $downloadTag . $endControls . '</div></div></article>';
     }
     $html .= '</div></section>';
@@ -516,19 +583,26 @@ function ninjatrader8PageHtml(): string
         . '<p class="nt8-manual-hint">Ejemplo del manual: saldo $50,000, riesgo 0,50 %, stop de 20 puntos y el punto vale $2. El tope por orden deja la cantidad en 5.</p></div></form></section>';
     $html .= '<section class="nt8-card nt8-bars-section" aria-label="Código del indicador">';
     if ($shadowUnlocked) {
-        $html .= '<div class="nt8-accordion">';
+        $html .= '<div class="nt8-accordion" data-bars-script="RiskControlCash.cs">';
         foreach ($bars as $bar) {
-            $html .= '<details class="bar"><summary><span class="index">' . htmlspecialchars($bar['n'], ENT_QUOTES, 'UTF-8') . '</span><span><strong>'
+            $html .= '<details class="bar" data-script="RiskControlCash.cs"><summary><span class="index">' . htmlspecialchars($bar['n'], ENT_QUOTES, 'UTF-8') . '</span><span><strong>'
+                . htmlspecialchars($bar['title'], ENT_QUOTES, 'UTF-8') . '</strong><span class="about">'
+                . htmlspecialchars($bar['about'], ENT_QUOTES, 'UTF-8') . '</span></span></summary><pre>'
+                . htmlspecialchars($bar['code'], ENT_QUOTES, 'UTF-8') . '</pre><div class="bar-tools"><button type="button" data-copy-block>Copiar bloque</button></div></details>';
+        }
+        $html .= '</div><div class="nt8-accordion" data-bars-script="PropGuardShield.cs" hidden>';
+        foreach ($pgBars as $bar) {
+            $html .= '<details class="bar-pg" data-script="PropGuardShield.cs"><summary><span class="index">' . htmlspecialchars($bar['n'], ENT_QUOTES, 'UTF-8') . '</span><span><strong>'
                 . htmlspecialchars($bar['title'], ENT_QUOTES, 'UTF-8') . '</strong><span class="about">'
                 . htmlspecialchars($bar['about'], ENT_QUOTES, 'UTF-8') . '</span></span></summary><pre>'
                 . htmlspecialchars($bar['code'], ENT_QUOTES, 'UTF-8') . '</pre><div class="bar-tools"><button type="button" data-copy-block>Copiar bloque</button></div></details>';
         }
         $html .= '</div>';
     } else {
-        $html .= '<div class="nt8-bars-locked" id="nt8-bars-locked"><p><strong>ShadowRiskControl (' . $barsCount . ' barras) está bloqueado.</strong> Ingresa el código de acceso con el candado o solicítalo por <a href="' . $whatsappEsc . '" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p></div>';
+        $html .= '<div class="nt8-bars-locked" id="nt8-bars-locked"><p><strong>ShadowRiskControl y PropGuardShield (' . $barsCount . ' barras) están bloqueados.</strong> Ingresa el código de acceso con el candado o solicítalo por <a href="' . $whatsappEsc . '" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p></div>';
     }
     $html .= '</section>';
-    $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. ShadowRiskControl no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
+    $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. ShadowRiskControl y PropGuardShield no dicen cuándo entrar y no garantizan una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
     $html .= '<footer class="nt8-footer" aria-label="Información legal y referencias">'
         . '<div class="nt8-legal-card" id="nt8-legal-info">'
         . '<div class="nt8-legal-head"><div><p class="nt8-eyebrow">Información legal</p>'
@@ -545,7 +619,7 @@ function ninjatrader8PageHtml(): string
         . '<p class="nt8-legal-holder">Titular: Emil Enmanuel Pieter Mora · <a href="/legal/onapi.pdf" target="_blank" rel="noopener noreferrer">Certificado de Marca ONAPI (PDF)</a></p>'
         . '</div>'
         . '<p class="nt8-footer-credits">Precio de referencia: <a href="https://github.com/ranaroussi/yfinance" target="_blank" rel="noopener noreferrer">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt" target="_blank" rel="noopener noreferrer">CCXT</a> (MIT), solo lectura de tickers públicos. Catálogo tipado con <a href="https://github.com/serde-rs/serde" target="_blank" rel="noopener noreferrer">Serde</a> (MIT/Apache-2.0) e interfaz construida con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
-        . '</div></main><script src="/ninjatrader8/size.js?v=15"></script><script src="/ninjatrader8/panel.bundle.js?v=15"></script></body></html>';
+        . '</div></main><script src="/ninjatrader8/size.js?v=16"></script><script src="/ninjatrader8/panel.bundle.js?v=16"></script></body></html>';
     return $html;
 }
 
@@ -631,6 +705,7 @@ function ninjatrader8ServeUnlock(): void
         'ok' => true,
         'unlocked' => true,
         'bars' => ninjatrader8BarsPayload(),
+        'propGuardBars' => ninjatrader8PropGuardBarsPayload(),
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }
 
@@ -659,13 +734,14 @@ function ninjatrader8ServeScriptJson(string $method): void
         }
         return;
     }
-    if ($file === ninjatrader8ShadowFile() && !ninjatrader8IsShadowUnlocked()) {
+    if (ninjatrader8IsLockedFile($file) && !ninjatrader8IsShadowUnlocked()) {
         http_response_code(403);
         if ($method !== 'HEAD') {
+            $label = $file === 'PropGuardShield.cs' ? 'PropGuardShield' : 'ShadowRiskControl';
             echo json_encode([
                 'ok' => false,
                 'locked' => true,
-                'error' => 'ShadowRiskControl está bloqueado. Ingresa el código para desbloquearlo.',
+                'error' => $label . ' está bloqueado. Ingresa el código para desbloquearlo.',
             ], JSON_UNESCAPED_UNICODE);
         }
         return;
@@ -754,10 +830,10 @@ function ninjatrader8Serve(): void
             if ($method !== 'HEAD') echo "Not Found\n";
             return;
         }
-        if ($match[1] === ninjatrader8ShadowFile() && !ninjatrader8IsShadowUnlocked()) {
+        if (ninjatrader8IsLockedFile($match[1]) && !ninjatrader8IsShadowUnlocked()) {
             http_response_code(403);
             header('Content-Type: text/plain; charset=utf-8');
-            if ($method !== 'HEAD') echo "Locked: unlock ShadowRiskControl with the access code.\n";
+            if ($method !== 'HEAD') echo "Locked: unlock " . $match[1] . " with the access code.\n";
             return;
         }
         ninjatrader8ServeSource($method, $file, $match[1]);

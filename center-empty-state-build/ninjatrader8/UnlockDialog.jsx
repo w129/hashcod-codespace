@@ -8,6 +8,12 @@ export const SHADOW_WHATSAPP_URL =
     'Hola DIKTATCART. Quiero solicitar el código de desbloqueo para ShadowRiskControl (NinjaTrader 8) en Hashcod Codespace.'
   );
 
+export const PROPGUARD_WHATSAPP_URL =
+  'https://wa.me/18294721257?text=' +
+  encodeURIComponent(
+    'Hola DIKTATCART. Quiero solicitar el código de desbloqueo para PropGuardShield (NinjaTrader 8) en Hashcod Codespace.'
+  );
+
 /**
  * Icon from Charm Icons by Jay Newey
  * https://github.com/jaynewey/charm-icons/blob/main/LICENSE
@@ -67,13 +73,15 @@ export function WhatsAppIcon({ size = 18, className = 'nt8-whatsapp-icon' }) {
 }
 
 /**
- * Native <dialog> modal to unlock ShadowRiskControl (RiskControlCash.cs + 9 bars)
+ * Native <dialog> modal to unlock ShadowRiskControl & PropGuardShield (9 bars each)
  * via server-side POST /ninjatrader8/unlock.
  */
 export function UnlockDialog({
   open,
   onClose,
   onUnlocked,
+  targetName = 'ShadowRiskControl',
+  targetFile = 'RiskControlCash.cs',
   whatsappUrl = SHADOW_WHATSAPP_URL,
 }) {
   const reduced = useReducedMotion();
@@ -148,7 +156,10 @@ export function UnlockDialog({
         }, 20);
         return;
       }
-      onUnlocked?.(Array.isArray(data.bars) ? data.bars : []);
+      onUnlocked?.({
+        bars: Array.isArray(data.bars) ? data.bars : [],
+        propGuardBars: Array.isArray(data.propGuardBars) ? data.propGuardBars : [],
+      });
     } catch {
       setError('No se pudo verificar el código. Intenta nuevamente.');
     } finally {
@@ -184,7 +195,7 @@ export function UnlockDialog({
               <div>
                 <p className="nt8-manual-eyebrow">Acceso protegido · TOTP</p>
                 <h2 id="nt8-unlock-title" className="nt8-manual-h2">
-                  Desbloquear ShadowRiskControl
+                  Desbloquear {targetName}
                 </h2>
               </div>
             </div>
@@ -202,7 +213,7 @@ export function UnlockDialog({
             <p id="nt8-unlock-desc" className="nt8-manual-intro">
               Ingresa el código de 6 dígitos para desbloquear <strong>Copiar</strong>,{' '}
               <strong>Descargar</strong> y la estructura completa de las <strong>9 barras</strong>{' '}
-              de <code>RiskControlCash.cs</code>.
+              de <code>{targetFile}</code> (también habilita el otro panel principal).
             </p>
 
             <label className="nt8-unlock-field" htmlFor="nt8-unlock-code">

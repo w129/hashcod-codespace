@@ -150,14 +150,26 @@ if [ -x /usr/local/bin/opencriptg-server ]; then
 fi
 
 # Botica de Cápsulas de Commit (/CCS): servidor Go + núcleo Rust Dilithium-5 en 127.0.0.1:8088.
+# Sus datos viven en data_storage/ccs-botica. Sin Railway Volume, scripts/ccs-botica-backup.php los restaura al arrancar desde
+# el almacén PostgreSQL compartido (o Supabase Storage), cifrados con AES-256-GCM, y sincroniza cada 15s si hubo cambios.
 if [ -x /usr/local/bin/ccs-botica-server ] && [ -d /var/www/html/ccs-botica ]; then
   ccs_data=/var/www/html/data_storage/ccs-botica
   mkdir -p "$ccs_data/exports"
+  if [ "$(id -u)" = "0" ]; then chown -R l8user:l8group "$ccs_data"; ccs_run="gosu l8user"; else ccs_run=""; fi
+  touch /tmp/l8-ccs-botica.log /tmp/l8-ccs-botica-backup.log
+  chmod 666 /tmp/l8-ccs-botica.log /tmp/l8-ccs-botica-backup.log
+  ccs_backup="php /var/www/html/scripts/ccs-botica-backup.php"
+  timeout 120 $ccs_run $ccs_backup pull "$ccs_data" >>/tmp/l8-ccs-botica-backup.log 2>&1 || echo "[l8] ccs-botica: restore skipped (see /tmp/l8-ccs-botica-backup.log)"
   if [ -f /var/www/html/ccs-botica/vault_public_seed.json ]; then
     cp /var/www/html/ccs-botica/vault_public_seed.json "$ccs_data/ccs_botica_vault.json"
+    if [ "$(id -u)" = "0" ]; then chown l8user:l8group "$ccs_data/ccs_botica_vault.json"; fi
   fi
-  if [ "$(id -u)" = "0" ]; then chown -R l8user:l8group "$ccs_data"; ccs_run="gosu l8user"; else ccs_run=""; fi
-  touch /tmp/l8-ccs-botica.log; chmod 666 /tmp/l8-ccs-botica.log
+  (
+    while true; do
+      sleep "${CCS_BOTICA_BACKUP_INTERVAL:-15}"
+      timeout 300 $ccs_run $ccs_backup push "$ccs_data"
+    done
+  ) >>/tmp/l8-ccs-botica-backup.log 2>&1 &
   (
     while true; do
       HOME=/home/l8user CCS_RUST_BIN=/usr/local/bin/ccs-botica-core CCS_PYTHON_BIN=/opt/l8-py/bin/python \

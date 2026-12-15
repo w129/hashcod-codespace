@@ -87,6 +87,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private Button limitsButton;
 		private Button closeModeButton;
 		private Button pendingModeButton;
+		private Border activeDropdown;
+		private Button activeDropButton;
 		private bool sizeByRisk;
 		private bool targetOn = true;
 		private bool beOn = true;
@@ -285,12 +287,16 @@ namespace NinjaTrader.NinjaScript.Indicators
 			sizeModeButton = ToggleButton("Modo: Cantidad fija");
 			sizeModeButton.Click += delegate { sizeByRisk = !sizeByRisk; sizeModeButton.Content = sizeByRisk ? "Modo: Riesgo por porcentaje" : "Modo: Cantidad fija"; SaveSettings(); RefreshProjection(); };
 			stack.Children.Add(sizeModeButton);
-			qtyBox = NumBox("1");
-			riskBox = NumBox("0.50");
-			stopBox = NumBox("40");
-			rrBox = NumBox("2.00");
-			stack.Children.Add(Row(Labeled("Cantidad", qtyBox), Labeled("Riesgo %", riskBox)));
-			stack.Children.Add(Row(Labeled("Stop (puntos)", stopBox), Labeled("Objetivo R:R", rrBox)));
+			qtyBox = NumBox("1", false, false);
+			riskBox = NumBox("0.50", true, false);
+			stopBox = NumBox("40", false, false);
+			rrBox = NumBox("2.00", true, false);
+			stack.Children.Add(Row(
+				FieldWithDropdown("Cantidad", qtyBox, "1", "2", "3", "4", "5", "10", "15", "20"),
+				FieldWithDropdown("Riesgo %", riskBox, "0.25", "0.50", "0.75", "1.00", "1.50", "2.00", "3.00")));
+			stack.Children.Add(Row(
+				FieldWithDropdown("Stop (puntos)", stopBox, "5", "10", "15", "20", "30", "40", "50", "60", "80", "100"),
+				FieldWithDropdown("Objetivo R:R", rrBox, "1.00", "1.50", "2.00", "2.50", "3.00", "4.00", "5.00")));
 			targetButton = ToggleButton("Objetivo activo");
 			targetButton.Click += delegate { targetOn = !targetOn; targetButton.Content = targetOn ? "Objetivo activo" : "Sin objetivo"; SaveSettings(); RefreshProjection(); };
 			stack.Children.Add(targetButton);
@@ -298,8 +304,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 			stack.Children.Add(InfoBox(projectionText, Color.FromRgb(244, 244, 245)));
 			pendingModeButton = ToggleButton("Distancia en puntos");
 			pendingModeButton.Click += delegate { pendingByPrice = !pendingByPrice; pendingModeButton.Content = pendingByPrice ? "Precio exacto" : "Distancia en puntos"; SaveSettings(); };
-			distanceBox = NumBox("40");
-			stack.Children.Add(Section("Ordenes en espera", StackOf(pendingModeButton, Labeled("Distancia / Precio", distanceBox)), false));
+			distanceBox = NumBox("40", true, false);
+			stack.Children.Add(Section("Ordenes en espera", StackOf(pendingModeButton, FieldWithDropdown("Distancia / Precio", distanceBox, "10", "20", "30", "40", "50", "75", "100")), false));
 			Button buyStop = SmallButton("Compra stop");
 			Button sellStop = SmallButton("Venta stop");
 			Button buyLimit = SmallButton("Compra limite");
@@ -318,22 +324,40 @@ namespace NinjaTrader.NinjaScript.Indicators
 			trailButton = ToggleButton("Trailing automatico");
 			beButton.Click += delegate { beOn = !beOn; beButton.Content = beOn ? "Break even automatico" : "Break even apagado"; SaveSettings(); };
 			trailButton.Click += delegate { trailOn = !trailOn; trailButton.Content = trailOn ? "Trailing automatico" : "Trailing apagado"; SaveSettings(); };
-			beTriggerBox = NumBox("20");
-			beOffsetBox = NumBox("2");
-			trailStartBox = NumBox("30");
-			trailDistBox = NumBox("20");
-			trailStepBox = NumBox("2");
-			stack.Children.Add(Section("Gestion automatica del stop", StackOf(beButton, Row(Labeled("Mueve a los (pts)", beTriggerBox), Labeled("Deja stop en (+pts)", beOffsetBox)), trailButton, Row(Labeled("Arranca (pts)", trailStartBox), Labeled("Distancia", trailDistBox)), Labeled("Paso minimo (pts)", trailStepBox)), false));
+			beTriggerBox = NumBox("20", false, false);
+			beOffsetBox = NumBox("2", false, false);
+			trailStartBox = NumBox("30", false, false);
+			trailDistBox = NumBox("20", false, false);
+			trailStepBox = NumBox("2", false, false);
+			stack.Children.Add(Section("Gestion automatica del stop", StackOf(
+				beButton,
+				Row(
+					FieldWithDropdown("Mueve a los (pts)", beTriggerBox, "10", "15", "20", "25", "30", "40", "50"),
+					FieldWithDropdown("Deja stop en (+pts)", beOffsetBox, "0", "1", "2", "3", "5", "10")),
+				trailButton,
+				Row(
+					FieldWithDropdown("Arranca (pts)", trailStartBox, "15", "20", "30", "40", "50", "60"),
+					FieldWithDropdown("Distancia", trailDistBox, "10", "15", "20", "25", "30", "40")),
+				FieldWithDropdown("Paso minimo (pts)", trailStepBox, "1", "2", "3", "5", "10")), false));
 			limitsButton = ToggleButton("Limites activos");
 			closeModeButton = ToggleButton("Solo bloquea");
 			limitsButton.Click += delegate { limitsOn = !limitsOn; limitsButton.Content = limitsOn ? "Limites activos" : "Limites apagados"; SaveSettings(); };
 			closeModeButton.Click += delegate { flattenOnLock = !flattenOnLock; closeModeButton.Content = flattenOnLock ? "Cierra todo al saltar" : "Solo bloquea"; SaveSettings(); };
-			lossBox = NumBox("500");
-			goalBox = NumBox("0");
-			maxOrderBox = NumBox("5");
-			maxPosBox = NumBox("10");
-			resetBox = NumBox("09:30");
-			stack.Children.Add(Section("Limites del dia", StackOf(limitsButton, Row(Labeled("Perdida max ($)", lossBox), Labeled("Objetivo dia ($)", goalBox)), Row(Labeled("Max por orden", maxOrderBox), Labeled("Max en posicion", maxPosBox)), closeModeButton, Labeled("Hora reinicio (HH:mm)", resetBox)), false));
+			lossBox = NumBox("500", true, false);
+			goalBox = NumBox("0", true, false);
+			maxOrderBox = NumBox("5", false, false);
+			maxPosBox = NumBox("10", false, false);
+			resetBox = NumBox("09:30", false, true);
+			stack.Children.Add(Section("Limites del dia", StackOf(
+				limitsButton,
+				Row(
+					FieldWithDropdown("Perdida max ($)", lossBox, "100", "200", "300", "500", "750", "1000", "1500", "2000"),
+					FieldWithDropdown("Objetivo dia ($)", goalBox, "0", "250", "500", "750", "1000", "1500", "2000")),
+				Row(
+					FieldWithDropdown("Max por orden", maxOrderBox, "1", "2", "3", "5", "10", "15", "20"),
+					FieldWithDropdown("Max en posicion", maxPosBox, "1", "2", "5", "10", "15", "20", "30")),
+				closeModeButton,
+				FieldWithDropdown("Hora reinicio (HH:mm)", resetBox, "08:30", "09:30", "10:00", "16:00", "17:00", "18:00")), false));
 			Button export = SmallButton("Exportar el diario a CSV");
 			export.Click += delegate { ExportJournal(); };
 			stack.Children.Add(export);
@@ -356,6 +380,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (timer != null) timer.Stop();
 			if (ChartControl != null) ChartControl.PreviewKeyDown -= OnChartKey;
+			activeDropdown = null;
+			activeDropButton = null;
 			if (panel != null)
 			{
 				UserControlCollection.Remove(panel);
@@ -389,7 +415,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private void OnChartKey(object sender, KeyEventArgs e)
 		{
-			if (!AtajosTeclado || e.OriginalSource is TextBox) return;
+			if (!AtajosTeclado || e.OriginalSource is TextBox || Keyboard.FocusedElement is TextBox) return;
 			if (e.Key == Key.F9) { SubmitEntry(OrderAction.Buy); e.Handled = true; }
 			else if (e.Key == Key.F10) { SubmitEntry(OrderAction.Sell); e.Handled = true; }
 			else if (e.Key == Key.F11) { FlattenSelected(); e.Handled = true; }
@@ -1187,7 +1213,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 			string value;
 			if (box == null) return;
 			if (loadedText.TryGetValue(key, out value) && value.Length > 0) box.Text = value;
-			box.LostFocus += delegate { SaveSettings(); };
+			box.TextChanged += delegate { RefreshProjection(); };
+			box.LostFocus += delegate { SaveSettings(); RefreshProjection(); };
 		}
 
 		private string DataFolder()
@@ -1392,6 +1419,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 			host.SetValue(Control.BackgroundProperty, Brushes.White);
 			host.SetValue(Control.ForegroundProperty, Brushes.Black);
 			host.SetValue(UIElement.FocusableProperty, false);
+			host.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Hidden);
+			host.SetValue(ScrollViewer.VerticalScrollBarVisibilityProperty, ScrollBarVisibility.Hidden);
 			host.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
 			host.SetValue(FrameworkElement.MarginProperty, new Thickness(0));
 			border.AppendChild(host);
@@ -1514,13 +1543,13 @@ namespace NinjaTrader.NinjaScript.Indicators
 			};
 		}
 
-		private static TextBox NumBox(string value)
+		private TextBox NumBox(string value, bool allowDecimal, bool allowColon)
 		{
 			TextBox box = new TextBox
 			{
 				Text = value,
 				Height = 32,
-				Margin = new Thickness(0, 2, 0, 8),
+				Margin = new Thickness(0),
 				Padding = new Thickness(8, 4, 8, 4),
 				Background = Brushes.White,
 				Foreground = Brushes.Black,
@@ -1532,7 +1561,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Template = BuildTextBoxTemplate(),
 				VerticalContentAlignment = VerticalAlignment.Center
 			};
-			// Evita que NinjaTrader 8 capture los digitos y abra el buscador de instrumentos ("Press esc to cancel").
+			// Inserta digitos en PreviewKeyDown para que NinjaTrader 8 permita escribir en el panel sin abrir "Press esc to cancel".
 			box.PreviewMouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
 			{
 				TextBox tb = s as TextBox;
@@ -1546,24 +1575,222 @@ namespace NinjaTrader.NinjaScript.Indicators
 			};
 			box.PreviewKeyDown += delegate(object s, KeyEventArgs e)
 			{
-				if (e.Key == Key.Escape)
-				{
-					Keyboard.ClearFocus();
-					e.Handled = true;
-				}
+				TextBox tb = s as TextBox;
+				if (tb != null) HandleNumKey(tb, e, allowDecimal, allowColon);
 			};
-			box.KeyDown += delegate(object s, KeyEventArgs e) { e.Handled = true; };
-			box.KeyUp += delegate(object s, KeyEventArgs e) { e.Handled = true; };
+			box.PreviewTextInput += delegate(object s, TextCompositionEventArgs e) { e.Handled = true; };
+			box.KeyDown += delegate(object s, KeyEventArgs e)
+			{
+				if ((Keyboard.Modifiers & ModifierKeys.Control) == 0) e.Handled = true;
+			};
+			box.KeyUp += delegate(object s, KeyEventArgs e)
+			{
+				if ((Keyboard.Modifiers & ModifierKeys.Control) == 0) e.Handled = true;
+			};
 			box.TextInput += delegate(object s, TextCompositionEventArgs e) { e.Handled = true; };
 			return box;
 		}
 
-		private static UIElement Labeled(string label, TextBox box)
+		private void HandleNumKey(TextBox tb, KeyEventArgs e, bool allowDecimal, bool allowColon)
 		{
-			StackPanel row = new StackPanel();
-			row.Children.Add(new TextBlock { Text = label, Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.SemiBold });
-			row.Children.Add(box);
-			return row;
+			ModifierKeys mods = Keyboard.Modifiers;
+			bool ctrl = (mods & ModifierKeys.Control) != 0;
+			bool shift = (mods & ModifierKeys.Shift) != 0;
+			Key key = e.Key;
+
+			if (key == Key.LeftShift || key == Key.RightShift || key == Key.LeftCtrl || key == Key.RightCtrl || key == Key.LeftAlt || key == Key.RightAlt || key == Key.Tab)
+				return;
+
+			if (ctrl)
+			{
+				if (key == Key.A) { tb.SelectAll(); e.Handled = true; return; }
+				if (key == Key.C || key == Key.V || key == Key.X) return;
+			}
+
+			if (key == Key.Escape)
+			{
+				Keyboard.ClearFocus();
+				e.Handled = true;
+				return;
+			}
+			if (key == Key.Enter || key == Key.Return)
+			{
+				SaveSettings();
+				RefreshProjection();
+				Keyboard.ClearFocus();
+				e.Handled = true;
+				return;
+			}
+
+			string text = tb.Text ?? "";
+			int start = Math.Max(0, Math.Min(tb.SelectionStart, text.Length));
+			int len = Math.Max(0, Math.Min(tb.SelectionLength, text.Length - start));
+
+			if (key == Key.Left)
+			{
+				int pos = len > 0 ? start : Math.Max(0, start - 1);
+				tb.Select(pos, 0);
+				e.Handled = true;
+				return;
+			}
+			if (key == Key.Right)
+			{
+				int pos = len > 0 ? start + len : Math.Min(text.Length, start + 1);
+				tb.Select(pos, 0);
+				e.Handled = true;
+				return;
+			}
+			if (key == Key.Home) { tb.Select(0, 0); e.Handled = true; return; }
+			if (key == Key.End) { tb.Select(text.Length, 0); e.Handled = true; return; }
+
+			if (key == Key.Back)
+			{
+				if (len > 0) { tb.Text = text.Remove(start, len); tb.Select(start, 0); }
+				else if (start > 0) { tb.Text = text.Remove(start - 1, 1); tb.Select(start - 1, 0); }
+				e.Handled = true;
+				return;
+			}
+			if (key == Key.Delete)
+			{
+				if (len > 0) { tb.Text = text.Remove(start, len); tb.Select(start, 0); }
+				else if (start < text.Length) { tb.Text = text.Remove(start, 1); tb.Select(start, 0); }
+				e.Handled = true;
+				return;
+			}
+
+			if (!shift && key >= Key.D0 && key <= Key.D9)
+			{
+				InsertChar(tb, (char)('0' + (key - Key.D0)));
+				e.Handled = true;
+				return;
+			}
+			if (key >= Key.NumPad0 && key <= Key.NumPad9)
+			{
+				InsertChar(tb, (char)('0' + (key - Key.NumPad0)));
+				e.Handled = true;
+				return;
+			}
+			if (allowDecimal && (key == Key.Decimal || (!shift && (key == Key.OemPeriod || key == Key.OemComma))))
+			{
+				string remaining = text.Remove(start, len);
+				if (remaining.IndexOf('.') < 0) InsertChar(tb, '.');
+				e.Handled = true;
+				return;
+			}
+			if (allowColon && (key == Key.Oem1 || (shift && key == Key.OemPeriod)))
+			{
+				string remaining = text.Remove(start, len);
+				if (remaining.IndexOf(':') < 0) InsertChar(tb, ':');
+				e.Handled = true;
+				return;
+			}
+
+			e.Handled = true;
+		}
+
+		private static void InsertChar(TextBox tb, char ch)
+		{
+			string text = tb.Text ?? "";
+			int start = Math.Max(0, Math.Min(tb.SelectionStart, text.Length));
+			int len = Math.Max(0, Math.Min(tb.SelectionLength, text.Length - start));
+			string next = text.Remove(start, len).Insert(start, ch.ToString());
+			if (next.Length > 16) return;
+			tb.Text = next;
+			tb.Select(start + 1, 0);
+		}
+
+		private UIElement FieldWithDropdown(string label, TextBox box, params string[] presets)
+		{
+			StackPanel wrapper = new StackPanel { Margin = new Thickness(0, 0, 0, 8) };
+			wrapper.Children.Add(new TextBlock { Text = label, Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 2) });
+
+			Grid inputRow = new Grid();
+			inputRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+			inputRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+			Button dropBtn = new Button
+			{
+				Content = "▾",
+				Width = 28,
+				Height = 32,
+				Margin = new Thickness(4, 0, 0, 0),
+				Padding = new Thickness(0),
+				Background = new SolidColorBrush(Color.FromRgb(244, 244, 245)),
+				Foreground = Brushes.Black,
+				BorderBrush = new SolidColorBrush(Color.FromRgb(161, 161, 170)),
+				BorderThickness = new Thickness(1),
+				FontSize = 12,
+				FontWeight = FontWeights.Bold,
+				Cursor = Cursors.Hand,
+				Template = BuildButtonTemplate()
+			};
+			Grid.SetColumn(box, 0);
+			Grid.SetColumn(dropBtn, 1);
+			inputRow.Children.Add(box);
+			inputRow.Children.Add(dropBtn);
+			wrapper.Children.Add(inputRow);
+
+			WrapPanel optionsPanel = new WrapPanel();
+			Border dropdownBox = new Border
+			{
+				Background = Brushes.White,
+				BorderBrush = Brushes.Black,
+				BorderThickness = new Thickness(1),
+				CornerRadius = new CornerRadius(6),
+				Padding = new Thickness(4),
+				Margin = new Thickness(0, 3, 0, 0),
+				Visibility = Visibility.Collapsed,
+				Child = optionsPanel
+			};
+
+			foreach (string preset in presets)
+			{
+				string choice = preset;
+				Button opt = new Button
+				{
+					Content = choice,
+					MinWidth = 40,
+					Height = 26,
+					Margin = new Thickness(2),
+					Padding = new Thickness(6, 0, 6, 0),
+					Background = new SolidColorBrush(Color.FromRgb(244, 244, 245)),
+					Foreground = Brushes.Black,
+					BorderBrush = new SolidColorBrush(Color.FromRgb(212, 212, 216)),
+					BorderThickness = new Thickness(1),
+					FontSize = 11.5,
+					FontWeight = FontWeights.SemiBold,
+					Cursor = Cursors.Hand,
+					Template = BuildButtonTemplate()
+				};
+				opt.Click += delegate
+				{
+					box.Text = choice;
+					box.Select(choice.Length, 0);
+					dropdownBox.Visibility = Visibility.Collapsed;
+					dropBtn.Content = "▾";
+					if (activeDropdown == dropdownBox) { activeDropdown = null; activeDropButton = null; }
+					SaveSettings();
+					RefreshProjection();
+				};
+				optionsPanel.Children.Add(opt);
+			}
+
+			dropBtn.Click += delegate
+			{
+				bool willOpen = dropdownBox.Visibility != Visibility.Visible;
+				if (activeDropdown != null && activeDropdown != dropdownBox)
+				{
+					activeDropdown.Visibility = Visibility.Collapsed;
+					if (activeDropButton != null) activeDropButton.Content = "▾";
+				}
+				dropdownBox.Visibility = willOpen ? Visibility.Visible : Visibility.Collapsed;
+				dropBtn.Content = willOpen ? "▴" : "▾";
+				activeDropdown = willOpen ? dropdownBox : null;
+				activeDropButton = willOpen ? dropBtn : null;
+			};
+
+			wrapper.Children.Add(dropdownBox);
+			return wrapper;
 		}
 
 		private static Border InfoBox(UIElement content, Color bg)
@@ -1678,6 +1905,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			guide.Children.Add(GuideLine("• Comprar (F9) / Vender (F10): abre entrada a mercado + Stop + Objetivo OCO."));
 			guide.Children.Add(GuideLine("• Cerrar todo (F11) / A entrada (F12) / Anular espera: cierran, protegen en BE o borran pendientes."));
 			guide.Children.Add(GuideLine("• Modo Cantidad fija / Riesgo %: alterna entre contratos fijos o calculo automatico por % de saldo."));
+			guide.Children.Add(GuideLine("• Boton ▾ en cada campo numerico: abre una lista desplegable con valores rapidos o puedes escribir directo con el teclado."));
 			guide.Children.Add(GuideLine("• Ordenes en espera: despliega distancia o precio para Compra/Venta Stop y Limite."));
 			guide.Children.Add(GuideLine("• Gestion automatica del stop: despliega reglas de Break Even y Trailing automatico."));
 			guide.Children.Add(GuideLine("• Limites del dia: despliega perdida maxima, meta diaria, topes y reinicio."));
@@ -1687,9 +1915,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			guide.Children.Add(GuideLine("• Stop (puntos): ej. 40 en MNQ/NQ o 10 en ES. Objetivo R:R: ej. 2.00 (= 2x el stop)."));
 			guide.Children.Add(GuideLine("• Limites: perdida maxima en $ (ej. 500), max por orden (5), max en posicion (10)."));
 			guide.Children.Add(GuideHeading("Que esperar al ejecutar:"));
-			guide.Children.Add(GuideLine("• Proyeccion: muestra contratos, $ en riesgo y $ objetivo antes de entrar."));
+			guide.Children.Add(GuideLine("• Proyeccion: se actualiza al instante al escribir o elegir de la lista ▾ (contratos, $ riesgo y $ objetivo)."));
 			guide.Children.Add(GuideLine("• Estado en vivo: posicion abierta, puntos (+/-) y PnL de hoy. Si tocas el limite sale barra roja."));
-			guide.Children.Add(GuideLine("• Cuadro 'Press esc to cancel': es el buscador de simbolos de NinjaTrader si escribes fuera de un campo; haz clic dentro de la caja blanca y pulsa Esc si aparece."));
+			guide.Children.Add(GuideLine("• Escritura directa: haz clic en cualquier caja blanca y escribe numeros (fila superior o NumPad) sin que salte el buscador de simbolos."));
 			return guide;
 		}
 

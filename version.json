@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.62.0",
+  "version": "200.63.0",
   "channel": "stable",
-  "publishedAt": "2026-12-14T23:50:00Z",
+  "publishedAt": "2026-12-15T01:10:00Z",
   "history": [
+    {
+      "version": "200.63.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T01:10:00Z",
+      "title": "Bloqueo con candado TOTP y acceso por WhatsApp en ShadowRiskControl (/ninjatrader8)",
+      "changes": [
+        "Añadido botón de candado (Charm Icons) en la esquina derecha de la fila de 9 barras de ShadowRiskControl con icono oficial de WhatsApp a su izquierda enlazado al número de la plataforma (18294721257).",
+        "Protegida en servidor la descarga (.cs), copia (/ninjatrader8/script) y vista de las 9 barras de RiskControlCash.cs mediante verificación con hash SHA-256 salado, rate-limit, validación same-origin y cookie firmada HttpOnly (POST /ninjatrader8/unlock y /ninjatrader8/lock)."
+      ]
+    },
     {
       "version": "200.62.0",
       "channel": "stable",

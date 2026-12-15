@@ -1577,6 +1577,8 @@ if (
     || $uri === '/ninjatrader8/'
     || $uri === '/ninjatrader8/quote'
     || $uri === '/ninjatrader8/script'
+    || $uri === '/ninjatrader8/unlock'
+    || $uri === '/ninjatrader8/lock'
     || $uri === '/ninjatrader8/scripts-catalog.json'
     || preg_match('#^/ninjatrader8/[A-Za-z0-9]+\.cs$#', $uri) === 1
 ) {

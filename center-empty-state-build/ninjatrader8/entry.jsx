@@ -28,19 +28,27 @@ function readInitialData(root) {
     bars.push({ n, title, about, code, lineCount });
   });
 
-  return { scripts, categories, bars };
+  const shadowUnlocked = root.getAttribute('data-nt8-shadow-unlocked') === '1';
+  const barsCount = Number(root.getAttribute('data-nt8-bars-count') || bars.length || 9);
+  const whatsappUrl = root.getAttribute('data-nt8-whatsapp-url') || '';
+
+  return { scripts, categories, bars, shadowUnlocked, barsCount, whatsappUrl };
 }
 
 function mount() {
   const root = document.getElementById('nt8-root');
   if (!root) return;
   const cspNonce = root.getAttribute('data-csp-nonce') || '';
-  const { scripts, categories, bars } = readInitialData(root);
+  const { scripts, categories, bars, shadowUnlocked, barsCount, whatsappUrl } =
+    readInitialData(root);
   createRoot(root).render(
     <NinjaTraderApp
       initialScripts={scripts}
       initialCategories={categories}
       initialBars={bars}
+      initialShadowUnlocked={shadowUnlocked}
+      initialBarsCount={barsCount}
+      whatsappUrl={whatsappUrl}
       cspNonce={cspNonce}
     />
   );

@@ -44,6 +44,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private const string LineTagStop = "RCC-LINE-STOP";
 		private static readonly object Managers = new object();
 		private static readonly Dictionary<string, RiskControlCash> ManagerByInstrument = new Dictionary<string, RiskControlCash>();
+		private static readonly Dictionary<string, HashSet<string>> SavedAccountsByInstrument = new Dictionary<string, HashSet<string>>();
 		private static readonly SolidColorBrush ChartBeBrush = FreezeBrush(Color.FromRgb(2, 132, 199));
 		private static readonly SolidColorBrush ChartTrailBrush = FreezeBrush(Color.FromRgb(217, 119, 6));
 		private static readonly SolidColorBrush ChartStopBrush = FreezeBrush(Color.FromRgb(185, 28, 28));
@@ -52,6 +53,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private bool subscribed;
 		private bool targetRejected;
 		private bool closeOnLockUsed;
+		private bool isBuildingPanel;
+		private bool hasSavedAccounts;
+		private double savedPanelLeft = 12;
+		private double savedPanelTop = 12;
 		private int masterPeak;
 		private double lastMasterStop;
 		private double lastMasterTarget;
@@ -105,6 +110,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private bool flattenOnLock;
 		private bool pendingByPrice;
 		private readonly Dictionary<string, string> loadedText = new Dictionary<string, string>();
+		private readonly HashSet<string> savedAccountNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 		private readonly HashSet<string> beDoneAccounts = new HashSet<string>();
 		private readonly HashSet<string> levelDone = new HashSet<string>();
 		private readonly HashSet<string> followerDone = new HashSet<string>();
@@ -267,163 +273,178 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private void BuildPanel()
 		{
 			if (!MostrarPanel || ChartControl == null || panel != null) return;
-			panel = new Grid { Width = 376, Margin = new Thickness(12), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
-			Border card = new Border
+			isBuildingPanel = true;
+			try
 			{
-				Background = Brushes.White,
-				BorderBrush = new SolidColorBrush(Color.FromRgb(212, 212, 216)),
-				BorderThickness = new Thickness(1.5),
-				CornerRadius = new CornerRadius(12),
-				Padding = new Thickness(14)
-			};
-			ApplyLightTheme(card);
-			StackPanel stack = new StackPanel { Background = Brushes.White };
-			Border header = new Border
-			{
-				Background = Brushes.White,
-				BorderBrush = new SolidColorBrush(Color.FromRgb(228, 228, 231)),
-				BorderThickness = new Thickness(0, 0, 0, 1),
-				Padding = new Thickness(0, 0, 0, 8),
-				Margin = new Thickness(0, 0, 0, 10),
-				Cursor = Cursors.SizeAll
-			};
-			header.MouseLeftButtonDown += DragTitle;
-			StackPanel headerStack = new StackPanel();
-			TextBlock title = new TextBlock { Text = "ShadowRiskControl  ·  " + Instrument.MasterInstrument.Name, Foreground = Brushes.Black, FontSize = 15, FontWeight = FontWeights.Bold };
-			TextBlock subtitle = new TextBlock { Text = "Arrastra aqui para mover el panel", Foreground = new SolidColorBrush(Color.FromRgb(63, 63, 70)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0) };
-			headerStack.Children.Add(title);
-			headerStack.Children.Add(subtitle);
-			header.Child = headerStack;
-			stack.Children.Add(header);
-			redBar = new TextBlock { Foreground = Brushes.White, Background = new SolidColorBrush(Color.FromRgb(185, 28, 28)), Padding = new Thickness(10, 7, 10, 7), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), Visibility = Visibility.Collapsed };
-			stack.Children.Add(redBar);
-			accountList = new StackPanel { Margin = new Thickness(2, 4, 2, 4) };
-			stack.Children.Add(Section("Cuentas", accountList, false));
-			RebuildAccounts();
-			buyButton = ActionButton("Comprar", Color.FromRgb(21, 128, 61));
-			sellButton = ActionButton("Vender", Color.FromRgb(185, 28, 28));
-			buyButton.Click += delegate { SubmitEntry(OrderAction.Buy); };
-			sellButton.Click += delegate { SubmitEntry(OrderAction.Sell); };
-			stack.Children.Add(Row(buyButton, sellButton));
-			Button flat = SmallButton("Cerrar todo");
-			Button toEntry = SmallButton("A entrada");
-			Button cancelWait = SmallButton("Anular espera");
-			flat.Click += delegate { FlattenSelected(); };
-			toEntry.Click += delegate { MoveStopsToEntry(); };
-			cancelWait.Click += delegate { CancelPending(); };
-			stack.Children.Add(Row(flat, toEntry, cancelWait));
-			sizeModeButton = ToggleButton("Modo: Cantidad fija");
-			sizeModeButton.Click += delegate { sizeByRisk = !sizeByRisk; sizeModeButton.Content = sizeByRisk ? "Modo: Riesgo por porcentaje" : "Modo: Cantidad fija"; SaveSettings(); RefreshProjection(); };
-			stack.Children.Add(sizeModeButton);
-			qtyBox = NumBox("1", false, false);
-			riskBox = NumBox("0.50", true, false);
-			stopBox = NumBox("40", false, false);
-			rrBox = NumBox("2.00", true, false);
-			stack.Children.Add(Row(
-				FieldWithDropdown("Cantidad", qtyBox, "1", "2", "3", "4", "5", "10", "15", "20"),
-				FieldWithDropdown("Riesgo %", riskBox, "0.25", "0.50", "0.75", "1.00", "1.50", "2.00", "3.00")));
-			stack.Children.Add(Row(
-				FieldWithDropdown("Stop (puntos)", stopBox, "5", "10", "15", "20", "30", "40", "50", "60", "80", "100"),
-				FieldWithDropdown("Objetivo R:R", rrBox, "1.00", "1.50", "2.00", "2.50", "3.00", "4.00", "5.00")));
-			targetButton = ToggleButton("Objetivo activo");
-			targetButton.Click += delegate { targetOn = !targetOn; targetButton.Content = targetOn ? "Objetivo activo" : "Sin objetivo"; SaveSettings(); RefreshProjection(); };
-			stack.Children.Add(targetButton);
-			projectionText = new TextBlock { Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
-			stack.Children.Add(InfoBox(projectionText, Color.FromRgb(244, 244, 245)));
-			pendingModeButton = ToggleButton("Distancia en puntos");
-			pendingModeButton.Click += delegate { pendingByPrice = !pendingByPrice; pendingModeButton.Content = pendingByPrice ? "Precio exacto" : "Distancia en puntos"; SaveSettings(); };
-			distanceBox = NumBox("40", true, false);
-			stack.Children.Add(Section("Ordenes en espera", StackOf(pendingModeButton, FieldWithDropdown("Distancia / Precio", distanceBox, "10", "20", "30", "40", "50", "75", "100")), false));
-			Button buyStop = SmallButton("Compra stop");
-			Button sellStop = SmallButton("Venta stop");
-			Button buyLimit = SmallButton("Compra limite");
-			Button sellLimit = SmallButton("Venta limite");
-			buyStop.Click += delegate { SubmitPending(OrderAction.Buy, OrderType.StopMarket); };
-			sellStop.Click += delegate { SubmitPending(OrderAction.Sell, OrderType.StopMarket); };
-			buyLimit.Click += delegate { SubmitPending(OrderAction.Buy, OrderType.Limit); };
-			sellLimit.Click += delegate { SubmitPending(OrderAction.Sell, OrderType.Limit); };
-			stack.Children.Add(Row(buyStop, sellStop));
-			stack.Children.Add(Row(buyLimit, sellLimit));
-			pendingCount = new TextBlock { Foreground = Brushes.Black, FontSize = 12, Margin = new Thickness(0, 0, 0, 3), Text = "Sin ordenes en espera" };
-			positionText = new TextBlock { Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 3), Text = "Sin posicion abierta" };
-			accountText = new TextBlock { Foreground = Brushes.Black, FontSize = 12, FontWeight = FontWeights.SemiBold };
-			stack.Children.Add(InfoBox(StackOf(pendingCount, positionText, accountText), Color.FromRgb(250, 250, 250)));
-			beButton = ToggleButton("Break even automatico");
-			trailButton = ToggleButton("Trailing automatico");
-			beButton.Click += delegate
-			{
-				beOn = !beOn;
-				beButton.Content = beOn ? "Break even automatico" : "Break even apagado";
-				SaveSettings();
+				double left = savedPanelLeft >= 0 ? savedPanelLeft : 12;
+				double top = savedPanelTop >= 0 ? savedPanelTop : 12;
+				panel = new Grid { Width = 376, Margin = new Thickness(left, top, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+				Border card = new Border
+				{
+					Background = Brushes.White,
+					BorderBrush = new SolidColorBrush(Color.FromRgb(212, 212, 216)),
+					BorderThickness = new Thickness(1.5),
+					CornerRadius = new CornerRadius(12),
+					Padding = new Thickness(14)
+				};
+				ApplyLightTheme(card);
+				StackPanel stack = new StackPanel { Background = Brushes.White };
+				Border header = new Border
+				{
+					Background = Brushes.White,
+					BorderBrush = new SolidColorBrush(Color.FromRgb(228, 228, 231)),
+					BorderThickness = new Thickness(0, 0, 0, 1),
+					Padding = new Thickness(0, 0, 0, 8),
+					Margin = new Thickness(0, 0, 0, 10),
+					Cursor = Cursors.SizeAll
+				};
+				header.MouseLeftButtonDown += DragTitle;
+				StackPanel headerStack = new StackPanel();
+				TextBlock title = new TextBlock { Text = "ShadowRiskControl  ·  " + Instrument.MasterInstrument.Name, Foreground = Brushes.Black, FontSize = 15, FontWeight = FontWeights.Bold };
+				TextBlock subtitle = new TextBlock { Text = "Arrastra aqui para mover el panel", Foreground = new SolidColorBrush(Color.FromRgb(63, 63, 70)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0) };
+				headerStack.Children.Add(title);
+				headerStack.Children.Add(subtitle);
+				header.Child = headerStack;
+				stack.Children.Add(header);
+				redBar = new TextBlock { Foreground = Brushes.White, Background = new SolidColorBrush(Color.FromRgb(185, 28, 28)), Padding = new Thickness(10, 7, 10, 7), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), Visibility = Visibility.Collapsed };
+				stack.Children.Add(redBar);
+				accountList = new StackPanel { Margin = new Thickness(2, 4, 2, 4) };
+				stack.Children.Add(Section("Cuentas", accountList, false));
+				RebuildAccounts();
+				buyButton = ActionButton("Comprar", Color.FromRgb(21, 128, 61));
+				sellButton = ActionButton("Vender", Color.FromRgb(185, 28, 28));
+				buyButton.Click += delegate { SubmitEntry(OrderAction.Buy); };
+				sellButton.Click += delegate { SubmitEntry(OrderAction.Sell); };
+				stack.Children.Add(Row(buyButton, sellButton));
+				Button flat = SmallButton("Cerrar todo");
+				Button toEntry = SmallButton("A entrada");
+				Button cancelWait = SmallButton("Anular espera");
+				flat.Click += delegate { FlattenSelected(); };
+				toEntry.Click += delegate { MoveStopsToEntry(); };
+				cancelWait.Click += delegate { CancelPending(); };
+				stack.Children.Add(Row(flat, toEntry, cancelWait));
+				sizeModeButton = ToggleButton("Modo: Cantidad fija");
+				sizeModeButton.Click += delegate { sizeByRisk = !sizeByRisk; sizeModeButton.Content = sizeByRisk ? "Modo: Riesgo por porcentaje" : "Modo: Cantidad fija"; SaveSettings(); RefreshProjection(); };
+				stack.Children.Add(sizeModeButton);
+				qtyBox = NumBox("1", false, false);
+				riskBox = NumBox("0.50", true, false);
+				stopBox = NumBox("40", false, false);
+				rrBox = NumBox("2.00", true, false);
+				stack.Children.Add(Row(
+					FieldWithDropdown("Cantidad", qtyBox, "1", "2", "3", "4", "5", "10", "15", "20"),
+					FieldWithDropdown("Riesgo %", riskBox, "0.25", "0.50", "0.75", "1.00", "1.50", "2.00", "3.00")));
+				stack.Children.Add(Row(
+					FieldWithDropdown("Stop (puntos)", stopBox, "5", "10", "15", "20", "30", "40", "50", "60", "80", "100"),
+					FieldWithDropdown("Objetivo R:R", rrBox, "1.00", "1.50", "2.00", "2.50", "3.00", "4.00", "5.00")));
+				targetButton = ToggleButton("Objetivo activo");
+				targetButton.Click += delegate { targetOn = !targetOn; targetButton.Content = targetOn ? "Objetivo activo" : "Sin objetivo"; SaveSettings(); RefreshProjection(); };
+				stack.Children.Add(targetButton);
+				projectionText = new TextBlock { Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+				stack.Children.Add(InfoBox(projectionText, Color.FromRgb(244, 244, 245)));
+				pendingModeButton = ToggleButton("Distancia en puntos");
+				pendingModeButton.Click += delegate { pendingByPrice = !pendingByPrice; pendingModeButton.Content = pendingByPrice ? "Precio exacto" : "Distancia en puntos"; SaveSettings(); };
+				distanceBox = NumBox("40", true, false);
+				stack.Children.Add(Section("Ordenes en espera", StackOf(pendingModeButton, FieldWithDropdown("Distancia / Precio", distanceBox, "10", "20", "30", "40", "50", "75", "100")), false));
+				Button buyStop = SmallButton("Compra stop");
+				Button sellStop = SmallButton("Venta stop");
+				Button buyLimit = SmallButton("Compra limite");
+				Button sellLimit = SmallButton("Venta limite");
+				buyStop.Click += delegate { SubmitPending(OrderAction.Buy, OrderType.StopMarket); };
+				sellStop.Click += delegate { SubmitPending(OrderAction.Sell, OrderType.StopMarket); };
+				buyLimit.Click += delegate { SubmitPending(OrderAction.Buy, OrderType.Limit); };
+				sellLimit.Click += delegate { SubmitPending(OrderAction.Sell, OrderType.Limit); };
+				stack.Children.Add(Row(buyStop, sellStop));
+				stack.Children.Add(Row(buyLimit, sellLimit));
+				pendingCount = new TextBlock { Foreground = Brushes.Black, FontSize = 12, Margin = new Thickness(0, 0, 0, 3), Text = "Sin ordenes en espera" };
+				positionText = new TextBlock { Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 3), Text = "Sin posicion abierta" };
+				accountText = new TextBlock { Foreground = Brushes.Black, FontSize = 12, FontWeight = FontWeights.SemiBold };
+				stack.Children.Add(InfoBox(StackOf(pendingCount, positionText, accountText), Color.FromRgb(250, 250, 250)));
+				beButton = ToggleButton("Break even automatico");
+				trailButton = ToggleButton("Trailing automatico");
+				beButton.Click += delegate
+				{
+					beOn = !beOn;
+					beButton.Content = beOn ? "Break even automatico" : "Break even apagado";
+					SaveSettings();
+					SyncStopParams();
+					WatchProtection();
+					ScheduleChartLines();
+				};
+				trailButton.Click += delegate
+				{
+					trailOn = !trailOn;
+					trailButton.Content = trailOn ? "Trailing automatico" : "Trailing apagado";
+					SaveSettings();
+					SyncStopParams();
+					WatchProtection();
+					ScheduleChartLines();
+				};
+				beTriggerBox = NumBox("10", true, false);
+				beOffsetBox = NumBox("1", true, false);
+				trailStartBox = NumBox("14", true, false);
+				trailDistBox = NumBox("10", true, false);
+				trailStepBox = NumBox("1", true, false);
+				stopMgmtStatusText = new TextBlock { Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Text = "BE y Trailing armados. Se aplican al grafico en vivo." };
+				stack.Children.Add(Section("Gestion automatica del stop", StackOf(
+					InfoBox(stopMgmtStatusText, Color.FromRgb(244, 244, 245)),
+					beButton,
+					Row(
+						FieldWithDropdown("Mueve a los (pts)", beTriggerBox, "5", "8", "10", "12", "14", "15", "20", "30"),
+						FieldWithDropdown("Deja stop en (+pts)", beOffsetBox, "0", "0.5", "1", "2", "3", "5", "10")),
+					trailButton,
+					Row(
+						FieldWithDropdown("Arranca (pts)", trailStartBox, "8", "10", "12", "14", "15", "20", "30", "40"),
+						FieldWithDropdown("Distancia (pts)", trailDistBox, "5", "8", "10", "12", "15", "20", "30")),
+					FieldWithDropdown("Paso minimo (pts)", trailStepBox, "0.5", "1", "2", "3", "5", "10")), false));
+				limitsButton = ToggleButton("Limites activos");
+				closeModeButton = ToggleButton("Solo bloquea");
+				limitsButton.Click += delegate { limitsOn = !limitsOn; limitsButton.Content = limitsOn ? "Limites activos" : "Limites apagados"; SaveSettings(); };
+				closeModeButton.Click += delegate { flattenOnLock = !flattenOnLock; closeModeButton.Content = flattenOnLock ? "Cierra todo al saltar" : "Solo bloquea"; SaveSettings(); };
+				lossBox = NumBox("500", true, false);
+				goalBox = NumBox("0", true, false);
+				maxOrderBox = NumBox("5", false, false);
+				maxPosBox = NumBox("10", false, false);
+				resetBox = NumBox("09:30", false, true);
+				stack.Children.Add(Section("Limites del dia", StackOf(
+					limitsButton,
+					Row(
+						FieldWithDropdown("Perdida max ($)", lossBox, "100", "200", "300", "500", "750", "1000", "1500", "2000"),
+						FieldWithDropdown("Objetivo dia ($)", goalBox, "0", "250", "500", "750", "1000", "1500", "2000")),
+					Row(
+						FieldWithDropdown("Max por orden", maxOrderBox, "1", "2", "3", "5", "10", "15", "20"),
+						FieldWithDropdown("Max en posicion", maxPosBox, "1", "2", "5", "10", "15", "20", "30")),
+					closeModeButton,
+					FieldWithDropdown("Hora reinicio (HH:mm)", resetBox, "08:30", "09:30", "10:00", "16:00", "17:00", "18:00")), false));
+				Button export = SmallButton("Exportar el diario a CSV");
+				export.Click += delegate { ExportJournal(); };
+				stack.Children.Add(export);
+				statusLine = new TextBlock { Foreground = Brushes.Black, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 2), FontSize = 11.5 };
+				stack.Children.Add(statusLine);
+				card.Child = new ScrollViewer { Content = stack, Background = Brushes.White, BorderThickness = new Thickness(0), MaxHeight = 740, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+				panel.Children.Add(card);
+				UserControlCollection.Add(panel);
+				timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+				timer.Tick += delegate { Watch(); };
+				timer.Start();
+				ApplyLoadedBoxes();
 				SyncStopParams();
-				WatchProtection();
-				ScheduleChartLines();
-			};
-			trailButton.Click += delegate
+				SetStatus(isManager ? "Listo para operar." : "Indicador duplicado: otra instancia gestiona " + Instrument.MasterInstrument.Name + ".");
+			}
+			finally
 			{
-				trailOn = !trailOn;
-				trailButton.Content = trailOn ? "Trailing automatico" : "Trailing apagado";
-				SaveSettings();
-				SyncStopParams();
-				WatchProtection();
-				ScheduleChartLines();
-			};
-			beTriggerBox = NumBox("10", true, false);
-			beOffsetBox = NumBox("1", true, false);
-			trailStartBox = NumBox("14", true, false);
-			trailDistBox = NumBox("10", true, false);
-			trailStepBox = NumBox("1", true, false);
-			stopMgmtStatusText = new TextBlock { Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Text = "BE y Trailing armados. Se aplican al grafico en vivo." };
-			stack.Children.Add(Section("Gestion automatica del stop", StackOf(
-				InfoBox(stopMgmtStatusText, Color.FromRgb(244, 244, 245)),
-				beButton,
-				Row(
-					FieldWithDropdown("Mueve a los (pts)", beTriggerBox, "5", "8", "10", "12", "14", "15", "20", "30"),
-					FieldWithDropdown("Deja stop en (+pts)", beOffsetBox, "0", "0.5", "1", "2", "3", "5", "10")),
-				trailButton,
-				Row(
-					FieldWithDropdown("Arranca (pts)", trailStartBox, "8", "10", "12", "14", "15", "20", "30", "40"),
-					FieldWithDropdown("Distancia (pts)", trailDistBox, "5", "8", "10", "12", "15", "20", "30")),
-				FieldWithDropdown("Paso minimo (pts)", trailStepBox, "0.5", "1", "2", "3", "5", "10")), false));
-			limitsButton = ToggleButton("Limites activos");
-			closeModeButton = ToggleButton("Solo bloquea");
-			limitsButton.Click += delegate { limitsOn = !limitsOn; limitsButton.Content = limitsOn ? "Limites activos" : "Limites apagados"; SaveSettings(); };
-			closeModeButton.Click += delegate { flattenOnLock = !flattenOnLock; closeModeButton.Content = flattenOnLock ? "Cierra todo al saltar" : "Solo bloquea"; SaveSettings(); };
-			lossBox = NumBox("500", true, false);
-			goalBox = NumBox("0", true, false);
-			maxOrderBox = NumBox("5", false, false);
-			maxPosBox = NumBox("10", false, false);
-			resetBox = NumBox("09:30", false, true);
-			stack.Children.Add(Section("Limites del dia", StackOf(
-				limitsButton,
-				Row(
-					FieldWithDropdown("Perdida max ($)", lossBox, "100", "200", "300", "500", "750", "1000", "1500", "2000"),
-					FieldWithDropdown("Objetivo dia ($)", goalBox, "0", "250", "500", "750", "1000", "1500", "2000")),
-				Row(
-					FieldWithDropdown("Max por orden", maxOrderBox, "1", "2", "3", "5", "10", "15", "20"),
-					FieldWithDropdown("Max en posicion", maxPosBox, "1", "2", "5", "10", "15", "20", "30")),
-				closeModeButton,
-				FieldWithDropdown("Hora reinicio (HH:mm)", resetBox, "08:30", "09:30", "10:00", "16:00", "17:00", "18:00")), false));
-			Button export = SmallButton("Exportar el diario a CSV");
-			export.Click += delegate { ExportJournal(); };
-			stack.Children.Add(export);
-			statusLine = new TextBlock { Foreground = Brushes.Black, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 2), FontSize = 11.5 };
-			stack.Children.Add(statusLine);
-			card.Child = new ScrollViewer { Content = stack, Background = Brushes.White, BorderThickness = new Thickness(0), MaxHeight = 740, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-			panel.Children.Add(card);
-			UserControlCollection.Add(panel);
-			timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
-			timer.Tick += delegate { Watch(); };
-			timer.Start();
-			ApplyLoadedBoxes();
-			SyncStopParams();
-			SetStatus(isManager ? "Listo para operar." : "Indicador duplicado: otra instancia gestiona " + Instrument.MasterInstrument.Name + ".");
+				isBuildingPanel = false;
+			}
 			Watch();
 		}
 
 		private void DestroyPanel()
 		{
 			if (timer != null) timer.Stop();
+			if (panel != null && accountList != null && accountList.Children.Count > 0)
+			{
+				CaptureSelectedAccounts();
+				SaveSettings();
+			}
 			activeDropdown = null;
 			activeDropButton = null;
 			if (panel != null)
@@ -1388,11 +1409,42 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return accounts.Count == 0 ? null : accounts[0];
 		}
 
+		private void CaptureSelectedAccounts()
+		{
+			if (accountList == null || accountList.Children.Count == 0) return;
+			savedAccountNames.Clear();
+			foreach (object child in accountList.Children)
+			{
+				CheckBox box = child as CheckBox;
+				string name = box == null ? null : box.Content as string;
+				if (box != null && box.IsChecked == true && !string.IsNullOrEmpty(name))
+					savedAccountNames.Add(name);
+			}
+			hasSavedAccounts = true;
+			if (Instrument != null)
+			{
+				lock (Managers)
+				{
+					SavedAccountsByInstrument[Instrument.FullName] = new HashSet<string>(savedAccountNames, StringComparer.OrdinalIgnoreCase);
+				}
+			}
+		}
+
 		private void RebuildAccounts()
 		{
 			accountList.Children.Clear();
+			bool useSaved = hasSavedAccounts;
+			int matchedSaved = 0;
+			if (useSaved && savedAccountNames.Count > 0)
+			{
+				foreach (Account account in Account.All)
+					if (savedAccountNames.Contains(account.Name)) matchedSaved++;
+			}
+			bool fallbackToFirst = !useSaved || (savedAccountNames.Count > 0 && matchedSaved == 0);
+			int index = 0;
 			foreach (Account account in Account.All)
 			{
+				bool check = fallbackToFirst ? (index == 0) : savedAccountNames.Contains(account.Name);
 				CheckBox box = new CheckBox
 				{
 					Content = account.Name,
@@ -1402,12 +1454,29 @@ namespace NinjaTrader.NinjaScript.Indicators
 					FontSize = 12,
 					Cursor = Cursors.Hand,
 					Template = BuildCheckBoxTemplate(),
-					IsChecked = accountList.Children.Count == 0,
+					IsChecked = check,
 					Margin = new Thickness(0, 4, 0, 4)
 				};
-				box.Checked += delegate { SaveSettings(); SyncStopParams(); ScheduleChartLines(); };
-				box.Unchecked += delegate { SaveSettings(); SyncStopParams(); ScheduleChartLines(); };
+				box.Checked += delegate
+				{
+					if (isBuildingPanel) return;
+					CaptureSelectedAccounts();
+					SaveSettings();
+					SyncStopParams();
+					RefreshProjection();
+					ScheduleChartLines();
+				};
+				box.Unchecked += delegate
+				{
+					if (isBuildingPanel) return;
+					CaptureSelectedAccounts();
+					SaveSettings();
+					SyncStopParams();
+					RefreshProjection();
+					ScheduleChartLines();
+				};
 				accountList.Children.Add(box);
+				index++;
 			}
 		}
 
@@ -1609,33 +1678,91 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private void DeleteSettings()
 		{
 			if (File.Exists(SettingsPath())) File.Delete(SettingsPath());
+			savedAccountNames.Clear();
+			hasSavedAccounts = false;
+			if (Instrument != null)
+			{
+				lock (Managers)
+				{
+					SavedAccountsByInstrument.Remove(Instrument.FullName);
+				}
+			}
 		}
 
 		private void LoadSettings()
 		{
-			if (!File.Exists(SettingsPath())) return;
-			foreach (string line in File.ReadAllLines(SettingsPath()))
+			savedAccountNames.Clear();
+			hasSavedAccounts = false;
+			if (File.Exists(SettingsPath()))
 			{
-				int cut = line.IndexOf('=');
-				if (cut < 1) continue;
-				string key = line.Substring(0, cut);
-				string value = line.Substring(cut + 1);
-				if (key == "sizeByRisk") sizeByRisk = value == "1";
-				else if (key == "targetOn") targetOn = value == "1";
-				else if (key == "beOn") beOn = value == "1";
-				else if (key == "trailOn") trailOn = value == "1";
-				else if (key == "limitsOn") limitsOn = value == "1";
-				else if (key == "flattenOnLock") flattenOnLock = value == "1";
-				else if (key == "pendingByPrice") pendingByPrice = value == "1";
-				else if (key == "lockUntil") DateTime.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out lockUntil);
-				else if (IsBoxKey(key)) loadedText[key] = value.Length > 32 ? value.Substring(0, 32) : value;
+				foreach (string line in File.ReadAllLines(SettingsPath()))
+				{
+					int cut = line.IndexOf('=');
+					if (cut < 1) continue;
+					string key = line.Substring(0, cut);
+					string value = line.Substring(cut + 1);
+					if (key == "sizeByRisk") sizeByRisk = value == "1";
+					else if (key == "targetOn") targetOn = value == "1";
+					else if (key == "beOn") beOn = value == "1";
+					else if (key == "trailOn") trailOn = value == "1";
+					else if (key == "limitsOn") limitsOn = value == "1";
+					else if (key == "flattenOnLock") flattenOnLock = value == "1";
+					else if (key == "pendingByPrice") pendingByPrice = value == "1";
+					else if (key == "hasSavedAccounts") hasSavedAccounts = value == "1";
+					else if (key == "selectedAccounts")
+					{
+						savedAccountNames.Clear();
+						foreach (string raw in value.Split('|'))
+						{
+							string accName = raw.Trim();
+							if (accName.Length > 0) savedAccountNames.Add(accName);
+						}
+						if (savedAccountNames.Count > 0) hasSavedAccounts = true;
+					}
+					else if (key == "panelLeft")
+					{
+						double parsedLeft;
+						if (double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out parsedLeft) && parsedLeft >= 0)
+							savedPanelLeft = parsedLeft;
+					}
+					else if (key == "panelTop")
+					{
+						double parsedTop;
+						if (double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out parsedTop) && parsedTop >= 0)
+							savedPanelTop = parsedTop;
+					}
+					else if (key == "lockUntil") DateTime.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out lockUntil);
+					else if (IsBoxKey(key)) loadedText[key] = value.Length > 32 ? value.Substring(0, 32) : value;
+				}
+			}
+			if (Instrument != null)
+			{
+				lock (Managers)
+				{
+					HashSet<string> cached;
+					if (SavedAccountsByInstrument.TryGetValue(Instrument.FullName, out cached) && cached != null)
+					{
+						savedAccountNames.Clear();
+						foreach (string accName in cached) savedAccountNames.Add(accName);
+						hasSavedAccounts = true;
+					}
+				}
 			}
 		}
 
 		private void SaveSettings()
 		{
+			if (isBuildingPanel) return;
 			try
 			{
+				if (accountList != null && accountList.Children.Count > 0)
+					CaptureSelectedAccounts();
+				if (panel != null)
+				{
+					savedPanelLeft = Math.Max(0, panel.Margin.Left);
+					savedPanelTop = Math.Max(0, panel.Margin.Top);
+				}
+				string accountsJoined = string.Join("|", savedAccountNames.Select(a => a.Replace("|", "").Replace("\r", "").Replace("\n", "").Trim()).Where(a => a.Length > 0).ToArray());
 				File.WriteAllLines(SettingsPath(), new[]
 				{
 					"sizeByRisk=" + (sizeByRisk ? "1" : "0"),
@@ -1645,6 +1772,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 					"limitsOn=" + (limitsOn ? "1" : "0"),
 					"flattenOnLock=" + (flattenOnLock ? "1" : "0"),
 					"pendingByPrice=" + (pendingByPrice ? "1" : "0"),
+					"hasSavedAccounts=" + (hasSavedAccounts ? "1" : "0"),
+					"selectedAccounts=" + accountsJoined,
+					"panelLeft=" + savedPanelLeft.ToString("0.#", CultureInfo.InvariantCulture),
+					"panelTop=" + savedPanelTop.ToString("0.#", CultureInfo.InvariantCulture),
 					"lockUntil=" + lockUntil.ToString("o", CultureInfo.InvariantCulture),
 					BoxLine("qty", qtyBox),
 					BoxLine("risk", riskBox),

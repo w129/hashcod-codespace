@@ -67,6 +67,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private DateTime lockUntil = DateTime.MinValue;
 		private DateTime lastTickWatchUtc = DateTime.MinValue;
 		private DispatcherTimer timer;
+		private TextBlock clockHeadline;
+		private TextBlock clockMarkets;
 		private Grid panel;
 		private TextBlock redBar;
 		private TextBlock projectionText;
@@ -306,6 +308,11 @@ namespace NinjaTrader.NinjaScript.Indicators
 				headerStack.Children.Add(subtitle);
 				header.Child = headerStack;
 				stack.Children.Add(header);
+				clockHeadline = new TextBlock { Foreground = Brushes.Black, FontFamily = new FontFamily("Consolas"), FontWeight = FontWeights.SemiBold, FontSize = 12, Margin = new Thickness(0, 0, 0, 6), TextWrapping = TextWrapping.Wrap };
+				clockMarkets = new TextBlock { Foreground = Brushes.Black, FontFamily = new FontFamily("Consolas"), FontSize = 11, Margin = new Thickness(2, 4, 2, 4), TextWrapping = TextWrapping.Wrap };
+				stack.Children.Add(clockHeadline);
+				stack.Children.Add(Section("Reloj de mercados", clockMarkets, false));
+				RefreshClock();
 				redBar = new TextBlock { Foreground = Brushes.White, Background = new SolidColorBrush(Color.FromRgb(185, 28, 28)), Padding = new Thickness(10, 7, 10, 7), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), Visibility = Visibility.Collapsed };
 				stack.Children.Add(redBar);
 				accountList = new StackPanel { Margin = new Thickness(2, 4, 2, 4) };
@@ -1570,6 +1577,102 @@ namespace NinjaTrader.NinjaScript.Indicators
 				pendingCount.Text = pending == 0 ? "Sin ordenes en espera" : pending + (pending == 1 ? " orden en espera" : " ordenes en espera");
 			}
 			if (statusLine != null) statusLine.Text = statusText;
+			RefreshClock();
+		}
+
+		// ---- Reloj de mercados y cuenta regresiva de vela ----
+		private sealed class ClockMarket
+		{
+			public string Name; public string ZoneId; public int OpenMin; public int CloseMin; public int LunchStart; public int LunchEnd; public bool Cme;
+			public TimeZoneInfo Zone; public bool Resolved;
+		}
+
+		private static readonly ClockMarket[] ClockList = new ClockMarket[]
+		{
+			new ClockMarket { Name = "CME Globex", ZoneId = "Eastern Standard Time", OpenMin = 18 * 60, CloseMin = 17 * 60, Cme = true },
+			new ClockMarket { Name = "Nueva York", ZoneId = "Eastern Standard Time", OpenMin = 9 * 60 + 30, CloseMin = 16 * 60 },
+			new ClockMarket { Name = "Londres", ZoneId = "GMT Standard Time", OpenMin = 8 * 60, CloseMin = 16 * 60 + 30 },
+			new ClockMarket { Name = "Frankfurt", ZoneId = "W. Europe Standard Time", OpenMin = 9 * 60, CloseMin = 17 * 60 + 30 },
+			new ClockMarket { Name = "Tokio", ZoneId = "Tokyo Standard Time", OpenMin = 9 * 60, CloseMin = 15 * 60 + 30, LunchStart = 11 * 60 + 30, LunchEnd = 12 * 60 + 30 },
+			new ClockMarket { Name = "Sidney", ZoneId = "AUS Eastern Standard Time", OpenMin = 10 * 60, CloseMin = 16 * 60 }
+		};
+
+		private int ChartPeriodSeconds()
+		{
+			try
+			{
+				if (BarsPeriod == null || BarsPeriod.Value <= 0) return 0;
+				if (BarsPeriod.BarsPeriodType == BarsPeriodType.Minute) return BarsPeriod.Value * 60;
+				if (BarsPeriod.BarsPeriodType == BarsPeriodType.Second) return BarsPeriod.Value;
+			}
+			catch { }
+			return 0;
+		}
+
+		private static string Mmss(double seconds)
+		{
+			int total = (int)Math.Max(0, Math.Floor(seconds));
+			if (total >= 3600) return (total / 3600) + ":" + ((total % 3600) / 60).ToString("00") + ":" + (total % 60).ToString("00");
+			return (total / 60).ToString("00") + ":" + (total % 60).ToString("00");
+		}
+
+		private static bool ClockIsOpen(ClockMarket m, DateTime local)
+		{
+			int min = local.Hour * 60 + local.Minute;
+			DayOfWeek day = local.DayOfWeek;
+			if (m.Cme)
+			{
+				if (day == DayOfWeek.Saturday) return false;
+				if (day == DayOfWeek.Sunday) return min >= m.OpenMin;
+				if (day == DayOfWeek.Friday) return min < m.CloseMin;
+				return min < m.CloseMin || min >= m.OpenMin;
+			}
+			if (day == DayOfWeek.Saturday || day == DayOfWeek.Sunday) return false;
+			if (m.LunchStart > 0 && min >= m.LunchStart && min < m.LunchEnd) return false;
+			return min >= m.OpenMin && min < m.CloseMin;
+		}
+
+		private void RefreshClock()
+		{
+			if (clockHeadline == null || clockMarkets == null) return;
+			try
+			{
+				DateTime utc = DateTime.UtcNow;
+				DateTime pc = DateTime.Now;
+				int period = ChartPeriodSeconds();
+				string head = "Hora " + pc.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+				if (period > 0)
+				{
+					double sod = pc.TimeOfDay.TotalSeconds;
+					head += "  ·  Vela " + (period % 60 == 0 ? (period / 60) + "m" : period + "s") + " cierra en " + Mmss(period - (sod % period));
+				}
+				clockHeadline.Text = head;
+				StringBuilder sb = new StringBuilder();
+				foreach (ClockMarket m in ClockList)
+				{
+					if (!m.Resolved)
+					{
+						m.Resolved = true;
+						try { m.Zone = TimeZoneInfo.FindSystemTimeZoneById(m.ZoneId); } catch { m.Zone = null; }
+					}
+					if (m.Zone == null) { sb.AppendLine(m.Name.PadRight(11) + " --"); continue; }
+					DateTime local = TimeZoneInfo.ConvertTimeFromUtc(utc, m.Zone);
+					bool open = ClockIsOpen(m, local);
+					string line = m.Name.PadRight(11) + " " + local.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + "  " + (open ? "ABIERTO" : "cerrado");
+					if (open && period > 0)
+					{
+						double anchor = m.OpenMin * 60.0;
+						double since = ((local.TimeOfDay.TotalSeconds - anchor) % period + period) % period;
+						line += "  vela " + Mmss(period - since);
+					}
+					sb.AppendLine(line);
+				}
+				clockMarkets.Text = sb.ToString().TrimEnd();
+			}
+			catch (Exception)
+			{
+				clockHeadline.Text = "Reloj no disponible";
+			}
 		}
 
 		private void RefreshProjection()

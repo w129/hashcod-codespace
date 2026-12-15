@@ -163,7 +163,7 @@ export function RepoCard({
               variant={featured ? 'primary' : 'outline'}
               size="sm"
               ariaLabel={
-                featured && !isPropGuard
+                featured && repo === 'TraderAssistant.cs'
                   ? 'Copiar para NinjaTrader'
                   : `Copiar código de ${title}`
               }

@@ -2,13 +2,13 @@
   "schema_version": 1,
   "generator": "tools/nt8-serde-catalog (Rust + serde-rs/serde)",
   "serde_repo": "https://github.com/serde-rs/serde.git",
-  "total_scripts": 205,
+  "total_scripts": 206,
   "library_scripts": 200,
   "categories": [
     {
       "key": "core",
       "label": "Panel principal",
-      "count": 2
+      "count": 3
     },
     {
       "key": "base_rcc",
@@ -82,10 +82,10 @@
         "oco",
         "diario"
       ],
-      "lines": 3101,
-      "bytes": 116633,
-      "size_label": "113.9 KB",
-      "sha256": "64bc770572bea05ccb9171174673e3fe8951460d573c8c085f9aff7a5c5cd659"
+      "lines": 3204,
+      "bytes": 121170,
+      "size_label": "118.3 KB",
+      "sha256": "ac1db94c40ab4a99e1c3e3be4089fc9af1653205459f0a0b57087970fd919fc4"
     },
     {
       "file": "PropGuardShield.cs",
@@ -108,6 +108,27 @@
       "bytes": 84771,
       "size_label": "82.8 KB",
       "sha256": "505542606d5ec0ace761b5ef6d274e05c718c4a354dfef60e5eeee0099c3bc64"
+    },
+    {
+      "file": "TraderAssistantV2.cs",
+      "class_name": "TraderAssistantV2",
+      "name": "Trader Assistant V2",
+      "about": "Plano de riesgo dibujado sobre el gráfico: contratos por dinero o porcentaje, tope, hasta 5 objetivos, cantidad en Chart Trader, sugerencia de micros, comisiones, límite diario y drawdown. Copytrading a cuentas seguidoras. Panel con degradado Titanium Mist. Ninguna orden sale sin autorizar y confirmar; el gráfico muestra la línea del stop real y si está en inicial, break even o trailing.",
+      "category": "core",
+      "category_label": "Panel principal",
+      "featured": true,
+      "is_overlay": true,
+      "tags": [
+        "panel",
+        "plano",
+        "stop",
+        "copytrading",
+        "degradado"
+      ],
+      "lines": 3100,
+      "bytes": 120993,
+      "size_label": "118.2 KB",
+      "sha256": "100d03d33751acacacfa39271283f75cdcda98bd110cb5b0bcd0415fd4c88d39"
     },
     {
       "file": "RccPriorDay.cs",

@@ -34,6 +34,7 @@ import { RepoCard } from './RepoCard.jsx';
 import {
   PadlockIcon,
   PROPGUARD_WHATSAPP_URL,
+  V2_WHATSAPP_URL,
   SHADOW_WHATSAPP_URL,
   UnlockDialog,
   WhatsAppIcon,
@@ -71,22 +72,28 @@ function formatNumber(value) {
   return Number(value).toLocaleString('en-US', { maximumFractionDigits: 4 });
 }
 
+const FEATURED_FILES = ['TraderAssistant.cs', 'PropGuardShield.cs', 'TraderAssistantV2.cs'];
+
 export function NinjaTraderApp({
   initialScripts,
   initialCategories = [],
   initialBars,
   initialPropGuardBars = [],
+  initialV2Bars = [],
   initialShadowUnlocked = false,
   initialBarsCount = 9,
   initialPropGuardBarsCount = 9,
+  initialV2BarsCount = 9,
   initialTheme = 'light',
   whatsappUrl = '',
   propGuardWhatsappUrl = '',
+  v2WhatsappUrl = '',
   cspNonce = '',
 }) {
   const reduced = useReducedMotion();
   const resolvedWhatsappUrl = whatsappUrl || SHADOW_WHATSAPP_URL;
   const resolvedPropGuardWhatsappUrl = propGuardWhatsappUrl || PROPGUARD_WHATSAPP_URL;
+  const resolvedV2WhatsappUrl = v2WhatsappUrl || V2_WHATSAPP_URL;
   const [theme, setTheme] = useState(initialTheme === 'dark' ? 'dark' : 'light');
   const [cordLength, setCordLength] = useState(() =>
     typeof window !== 'undefined' && window.innerWidth <= 640 ? 74 : 136
@@ -118,6 +125,7 @@ export function NinjaTraderApp({
   const [propGuardBars, setPropGuardBars] = useState(
     Array.isArray(initialPropGuardBars) ? initialPropGuardBars : []
   );
+  const [v2Bars, setV2Bars] = useState(Array.isArray(initialV2Bars) ? initialV2Bars : []);
   const [activeBarsScript, setActiveBarsScript] = useState('TraderAssistant.cs');
   const [unlockOpen, setUnlockOpen] = useState(false);
   const [unlockTargetRepo, setUnlockTargetRepo] = useState('TraderAssistant.cs');
@@ -127,9 +135,19 @@ export function NinjaTraderApp({
   const scriptsSectionRef = useRef(null);
   const barsCount = bars.length || initialBarsCount || 9;
   const propGuardBarsCount = propGuardBars.length || initialPropGuardBarsCount || 9;
-  const activeBars = activeBarsScript === 'PropGuardShield.cs' ? propGuardBars : bars;
+  const v2BarsCount = v2Bars.length || initialV2BarsCount || 9;
+  const activeBars =
+    activeBarsScript === 'PropGuardShield.cs'
+      ? propGuardBars
+      : activeBarsScript === 'TraderAssistantV2.cs'
+        ? v2Bars
+        : bars;
   const activeBarsCount =
-    activeBarsScript === 'PropGuardShield.cs' ? propGuardBarsCount : barsCount;
+    activeBarsScript === 'PropGuardShield.cs'
+      ? propGuardBarsCount
+      : activeBarsScript === 'TraderAssistantV2.cs'
+        ? v2BarsCount
+        : barsCount;
 
   const handleCandleTfChange = useCallback((nextTf) => {
     setCandleTf(nextTf);
@@ -327,14 +345,14 @@ export function NinjaTraderApp({
   }, [allBarsOpen, filteredBars]);
 
   const switchBarsScript = useCallback((scriptFile) => {
-    setActiveBarsScript(scriptFile === 'PropGuardShield.cs' ? 'PropGuardShield.cs' : 'TraderAssistant.cs');
+    setActiveBarsScript(FEATURED_FILES.includes(scriptFile) ? scriptFile : 'TraderAssistant.cs');
     setOpenBars([]);
     setBarQuery('');
   }, []);
 
   const jumpToBars = useCallback(
     (repo) => {
-      if (repo === 'PropGuardShield.cs' || repo === 'TraderAssistant.cs') {
+      if (FEATURED_FILES.includes(repo)) {
         setActiveBarsScript(repo);
         setBarQuery('');
       }
@@ -350,7 +368,7 @@ export function NinjaTraderApp({
   const requestUnlock = useCallback(
     (action = 'lock', repo = '') => {
       const target =
-        repo === 'PropGuardShield.cs' || repo === 'TraderAssistant.cs' ? repo : activeBarsScript;
+        FEATURED_FILES.includes(repo) ? repo : activeBarsScript;
       setUnlockTargetRepo(target);
       setPendingAction(action);
       setUnlockOpen(true);
@@ -375,10 +393,12 @@ export function NinjaTraderApp({
       if (nextPropGuardBars.length > 0) {
         setPropGuardBars(nextPropGuardBars);
       }
-      if (unlockTargetRepo === 'PropGuardShield.cs') {
-        setActiveBarsScript('PropGuardShield.cs');
-      } else if (unlockTargetRepo === 'TraderAssistant.cs') {
-        setActiveBarsScript('TraderAssistant.cs');
+      const nextV2Bars = Array.isArray(payload?.v2Bars) ? payload.v2Bars : [];
+      if (nextV2Bars.length > 0) {
+        setV2Bars(nextV2Bars);
+      }
+      if (FEATURED_FILES.includes(unlockTargetRepo)) {
+        setActiveBarsScript(unlockTargetRepo);
       }
       setUnlockOpen(false);
       const nextAction = pendingAction;
@@ -411,6 +431,7 @@ export function NinjaTraderApp({
       setShadowUnlocked(false);
       setBars([]);
       setPropGuardBars([]);
+      setV2Bars([]);
       setOpenBars([]);
       setBarQuery('');
       setLockBusy(false);
@@ -659,7 +680,12 @@ export function NinjaTraderApp({
               <div className="nt8-repo-grid scripts">
                 {pagedScripts.map((script) => {
                   const isPropGuard = script.file === 'PropGuardShield.cs';
-                  const cardBarsCount = isPropGuard ? propGuardBarsCount : barsCount;
+                  const isV2 = script.file === 'TraderAssistantV2.cs';
+                  const cardBarsCount = isPropGuard
+                    ? propGuardBarsCount
+                    : isV2
+                      ? v2BarsCount
+                      : barsCount;
                   return (
                     <RepoCard
                       key={script.file}
@@ -690,25 +716,35 @@ export function NinjaTraderApp({
                         script.featured
                           ? isPropGuard
                             ? 'copy-propguard'
-                            : 'copy-file'
+                            : isV2
+                              ? 'copy-v2'
+                              : 'copy-file'
                           : undefined
                       }
                       whatsappBtnId={
                         script.featured
                           ? isPropGuard
                             ? 'propguard-whatsapp-btn'
-                            : 'shadow-whatsapp-btn'
+                            : isV2
+                              ? 'v2-whatsapp-btn'
+                              : 'shadow-whatsapp-btn'
                           : undefined
                       }
                       lockBtnId={
                         script.featured
                           ? isPropGuard
                             ? 'propguard-lock-btn'
-                            : 'shadow-lock-btn'
+                            : isV2
+                              ? 'v2-lock-btn'
+                              : 'shadow-lock-btn'
                           : undefined
                       }
                       whatsappUrl={
-                        isPropGuard ? resolvedPropGuardWhatsappUrl : resolvedWhatsappUrl
+                        isPropGuard
+                          ? resolvedPropGuardWhatsappUrl
+                          : isV2
+                            ? resolvedV2WhatsappUrl
+                            : resolvedWhatsappUrl
                       }
                       onRequestUnlock={script.featured ? requestUnlock : undefined}
                       onToggleLock={script.featured ? handleRelock : undefined}
@@ -1075,6 +1111,7 @@ export function NinjaTraderApp({
                 options={[
                   { value: 'TraderAssistant.cs', label: 'Trader Assistant (9 barras)' },
                   { value: 'PropGuardShield.cs', label: 'PropGuardShield (9 barras)' },
+                  { value: 'TraderAssistantV2.cs', label: 'Trader Assistant V2 (9 barras)' },
                 ]}
               />
             </div>
@@ -1085,7 +1122,7 @@ export function NinjaTraderApp({
               <span className="nt8-bars-locked-icon" aria-hidden="true">
                 <PadlockIcon size={20} />
               </span>
-              <h3>Código de Trader Assistant y PropGuardShield bloqueado</h3>
+              <h3>Código de Trader Assistant, Trader Assistant V2 y PropGuardShield bloqueado</h3>
               <p>
                 Ingresa el código de 6 dígitos para desbloquear la copia, descarga y la estructura
                 completa de las {activeBarsCount} barras de <code>TraderAssistant.cs</code> y{' '}
@@ -1237,15 +1274,19 @@ export function NinjaTraderApp({
         }}
         onUnlocked={handleUnlocked}
         targetName={
-          unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield' : 'Trader Assistant'
+          unlockTargetRepo === 'PropGuardShield.cs'
+            ? 'PropGuardShield'
+            : unlockTargetRepo === 'TraderAssistantV2.cs'
+              ? 'Trader Assistant V2'
+              : 'Trader Assistant'
         }
-        targetFile={
-          unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield.cs' : 'TraderAssistant.cs'
-        }
+        targetFile={FEATURED_FILES.includes(unlockTargetRepo) ? unlockTargetRepo : 'TraderAssistant.cs'}
         whatsappUrl={
           unlockTargetRepo === 'PropGuardShield.cs'
             ? resolvedPropGuardWhatsappUrl
-            : resolvedWhatsappUrl
+            : unlockTargetRepo === 'TraderAssistantV2.cs'
+              ? resolvedV2WhatsappUrl
+              : resolvedWhatsappUrl
         }
       />
     </MotionConfig>

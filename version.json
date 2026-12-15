@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.67.7",
+  "version": "200.68.0",
   "channel": "stable",
-  "publishedAt": "2026-12-15T21:50:00Z",
+  "publishedAt": "2026-12-15T22:17:02Z",
   "history": [
+    {
+      "version": "200.68.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T22:17:02Z",
+      "title": "Trader Assistant V2: plano, stop visible y copytrading",
+      "changes": [
+        "El plano dibujado calcula contratos, coloca el stop real y lo explica en el gráfico: inicial, break even o trailing.",
+        "Copytrading a cuentas seguidoras y degradado Titanium Mist en el panel y en las tarjetas destacadas."
+      ]
+    },
     {
       "version": "200.67.7",
       "channel": "stable",
@@ -482,26 +492,6 @@
       "title": "Editor MCSI siempre actualizado",
       "changes": [
         "El editor ya no se queda con la versión vieja guardada en el navegador: el traductor y los iconos nuevos aparecen tras cada despliegue"
-      ]
-    },
-    {
-      "version": "200.41.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-04T22:31:19Z",
-      "title": "Despliegue: mini redes ya no tumba la plataforma",
-      "changes": [
-        "Si el servicio de mini redes (MRN) no arranca, la plataforma arranca igual y MRN se reintenta en segundo plano",
-        "El motivo real, sin secretos, sale en los logs del despliegue"
-      ]
-    },
-    {
-      "version": "200.41.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-04T22:16:44Z",
-      "title": "Traductor al inglés en MCSI",
-      "changes": [
-        "Nuevo botón en la barra de Markdown: traduce al inglés cada línea al terminarla, dentro del navegador (Bergamot de Mozilla), conservando el formato",
-        "Ctrl+Z devuelve el español; la cabecera y el código no se traducen"
       ]
     }
   ]

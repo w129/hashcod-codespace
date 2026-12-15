@@ -4,6 +4,8 @@ Superficie: [https://hashcodcodespace.dev/ninjatrader8](https://hashcodcodespace
 
 La página entrega `TraderAssistant.cs` para copiarlo en `Documentos\NinjaTrader 8\bin\Custom\Indicators\` y compilarlo con F5. El indicador es el panel del manual: tamaño, stop, objetivo OCO, break even, trailing, límite diario, niveles, copytrading y diario.
 
+`TraderAssistantV2.cs` es el plano dibujado sobre el gráfico: tamaño por dinero o porcentaje, hasta cinco objetivos, stop real visible (inicial, break even o trailing), copytrading a cuentas seguidoras y el degradado Titanium Mist en el panel. Ninguna orden sale sin autorizar y sin la ventana de confirmación. El micro se sugiere; no cambia el instrumento ni la cantidad de Chart Trader. Esta sesión no compiló el archivo con F5 (no hay ensamblados de NinjaTrader aquí).
+
 En la misma carpeta van tres indicadores base que solo dibujan (`RccPriorDay.cs`, `RccApertura.cs` y `RccContratos.cs`) más **200 indicadores adicionales** en `ninjatrader8/scripts/` organizados en 10 categorías (Tendencia, Momento, Volatilidad, Volumen, Estructura, Velas, Riesgo, Sesiones, Estadística y Multi-Mercado). Ninguno de estos 203 indicadores auxiliares envía órdenes (`CreateOrder` está prohibido y verificado por pruebas).
 
 El catálogo tipado (`ninjatrader8/scripts-catalog.json`, con 204 scripts y hashes SHA-256) y los 200 archivos `.cs` se generan y validan en desarrollo mediante `tools/nt8-serde-catalog/` usando Rust y [`serde-rs/serde`](https://github.com/serde-rs/serde.git) (`MIT OR Apache-2.0`), sin acoplar Rust al runtime alojado ni al escritorio.

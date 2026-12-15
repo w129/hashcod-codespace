@@ -285,15 +285,15 @@ function ninjatrader8PropGuardAboutMap(): array
 function ninjatrader8V2AboutMap(): array
 {
     return [
-        '1' => 'Propiedades NinjaScript, estado y plan de operación.',
+        '1' => 'Propiedades, estado y cálculo de contratos (dinero o porcentaje, redondeo al entero más cercano).',
         '2' => 'Autorización por sesión: sin ella los botones están bloqueados.',
-        '3' => 'Panel oscuro tipo Chart Trader, arrastrable y sin plantillas frágiles.',
-        '4' => 'Buy/Sell Mkt, Ask y Bid, Rev y Close; todo pasa por confirmación.',
+        '3' => 'Panel con degradado Titanium Mist y recuadro que explica qué hace el stop.',
+        '4' => 'Órdenes con confirmación y copytrading a cuentas seguidoras (igual, riesgo propio o cantidad manual).',
         '5' => 'Ventana "Efectuar operación" con Confirmar y Cancelar (Cancelar por defecto).',
-        '6' => 'Stop y objetivo por ATR, filtros de volatilidad y de sesión.',
-        '7' => 'Protección OCO, break even y trailing por múltiplos de R.',
-        '8' => 'Reloj, cuenta regresiva de vela y sesiones activas.',
-        '9' => 'Diario CSV, estadísticas por hora y sugerencias que apruebas tú.',
+        '6' => 'Riesgo neto, comisiones, micros sugeridos, límite diario y drawdown móvil.',
+        '7' => 'Stop real, break even, trailing y plantilla ATM. La línea del gráfico sigue el precio de la orden.',
+        '8' => 'Plano dibujado, reloj, imán a máximo/mínimo o VWAP y alertas de proximidad.',
+        '9' => 'Diario CSV, captura del gráfico y plantilla predeterminada.',
     ];
 }
 
@@ -527,7 +527,7 @@ function ninjatrader8PageHtml(): string
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=23">'
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=24">'
         . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '" data-nt8-categories="' . $categoriesJson . '" data-nt8-shadow-unlocked="' . ($shadowUnlocked ? '1' : '0') . '" data-nt8-bars-count="' . $barsCount . '" data-nt8-propguard-bars-count="' . $pgBarsCount . '" data-nt8-v2-bars-count="' . $v2BarsCount . '" data-nt8-v2-whatsapp-url="' . $v2WhatsappEsc . '" data-nt8-whatsapp-url="' . $whatsappEsc . '" data-nt8-propguard-whatsapp-url="' . $pgWhatsappEsc . '"><div class="nt8-shell">';
     $marketClockIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><!-- Icon from Majesticons by Gerrit Halfmann - https://github.com/halfmage/majesticons/blob/main/LICENSE --><path fill="currentColor" fill-rule="evenodd" d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12m11-5a1 1 0 1 0-2 0v3.764a3 3 0 0 0 1.658 2.683l2.895 1.447a1 1 0 1 0 .894-1.788l-2.894-1.448a1 1 0 0 1-.553-.894z" clip-rule="evenodd"/></svg>';
     $manualIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><!-- Icon from Vadivam by Praveen Juge - https://github.com/praveenjuge/vadivam/blob/main/LICENSE --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 18c0 2.4.352 4-1.598 4H5.75c-.413 0-.75-.373-.75-.833V5.556C5 3 5.7 2 8.2 2h9.2c1.236 0 1.6.486 1.6 1.778V16.3c0 1.106-.282 1.584-1 1.7H7.25C5.925 18 5 19.25 5 20.5"/></svg>';

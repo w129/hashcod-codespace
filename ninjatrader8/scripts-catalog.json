@@ -113,21 +113,22 @@
       "file": "TraderAssistantV2.cs",
       "class_name": "TraderAssistantV2",
       "name": "Trader Assistant V2",
-      "about": "Panel oscuro tipo Chart Trader con autorización por sesión y ventana de confirmación en cada orden, stop/objetivo por ATR, break even, trailing, filtros de volatilidad y sesión, reloj de mercados y diario con sugerencias aprobadas por ti.",
+      "about": "Plano de riesgo dibujado sobre el gráfico: contratos por dinero o porcentaje, tope, hasta 5 objetivos, cantidad en Chart Trader, sugerencia de micros, comisiones, límite diario y drawdown. Copytrading a cuentas seguidoras. Panel con degradado Titanium Mist. Ninguna orden sale sin autorizar y confirmar; el gráfico muestra la línea del stop real y si está en inicial, break even o trailing.",
       "category": "core",
       "category_label": "Panel principal",
       "featured": true,
       "is_overlay": true,
       "tags": [
         "panel",
-        "confirmacion",
-        "atr",
-        "diario"
+        "plano",
+        "stop",
+        "copytrading",
+        "degradado"
       ],
-      "lines": 938,
-      "bytes": 39589,
-      "size_label": "38.7 KB",
-      "sha256": "390b37578a6e6ef971b87b15f2b218cd24b4b5fcfe7fbd67f71d7bf467c32e40"
+      "lines": 3100,
+      "bytes": 120993,
+      "size_label": "118.2 KB",
+      "sha256": "100d03d33751acacacfa39271283f75cdcda98bd110cb5b0bcd0415fd4c88d39"
     },
     {
       "file": "RccPriorDay.cs",

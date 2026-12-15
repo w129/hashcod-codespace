@@ -34,6 +34,11 @@ check(str_contains($v2Source, 'class TraderAssistantV2 : Indicator') && str_cont
 check(str_contains($v2Source, 'authorized = false;') && str_contains($v2Source, 'if (!authorized)') && str_contains($v2Source, 'ShowDialogBox("Efectuar operacion"'), 'V2 exige autorización y ventana Efectuar operación');
 check(substr_count($v2Source, 'account.Submit(') === 3 && substr_count($v2Source, 'ShowDialogBox("Efectuar operacion"') === 3, 'V2 solo envía órdenes tras confirmar (entrada, reversa; protección aprobada en la entrada)');
 check(preg_match_all('/#region Barra \\d+ - /', $v2Source) === 9, 'V2 tiene 9 barras');
+check(str_contains($v2Source, 'stop.StopPriceChanged = desired;') && str_contains($v2Source, 'stop.QuantityChanged = stop.Quantity;') && str_contains($v2Source, 'account.Change(toChange.ToArray());') && str_contains($v2Source, 'Que hace el stop') && str_contains($v2Source, 'TAV2-LIVE-STOP'), 'V2 mueve el stop con Change y lo explica en el panel y en el gráfico');
+check(str_contains($v2Source, 'ActivarCopytrading') && str_contains($v2Source, 'follower.Submit(') && str_contains($v2Source, 'enum Tav2CopySize') && substr_count($v2Source, 'account.Submit(') === 3, 'V2 copia a seguidoras sin añadir un cuarto account.Submit');
+check(str_contains($v2Source, 'FromRgb(7, 8, 10)') && str_contains($v2Source, 'FromRgb(230, 228, 223)') && str_contains($v2Source, 'MistBackground'), 'el panel de V2 usa el degradado Titanium Mist');
+$v2Css = (string)file_get_contents($root . '/ninjatrader8/panel.css');
+check(str_contains($v2Css, '#07080A') && str_contains($v2Css, '.nt8-repo-card.nt8-repo-card--default'), 'las tarjetas destacadas llevan el degradado Titanium Mist');
 $pgSource = (string)file_get_contents($root . '/ninjatrader8/PropGuardShield.cs');
 check(str_contains($pgSource, 'class PropGuardShield : Indicator') && str_contains($pgSource, 'Name = "PropGuardShield";'), 'PropGuardShield.cs es un indicador llamado PropGuardShield');
 $pgNsPos = strpos($pgSource, 'namespace NinjaTrader.NinjaScript.Indicators');
@@ -45,6 +50,7 @@ $pgBars = ninjatrader8Bars($pgSource, ninjatrader8PropGuardAboutMap());
 check(count($pgBars) === 9 && str_contains($pgBars[0]['title'], 'Licencia'), 'las 9 barras de PropGuardShield se leen del archivo');
 
 $html = ninjatrader8PageHtml();
+check(str_contains($html, 'panel.css?v=24'), 'el CSS del panel no queda en una caché vieja');
 check(str_contains($html, '<h3 class="nt8-repo-title">Trader Assistant</h3>') && str_contains($html, '<h3 class="nt8-repo-title">PropGuardShield</h3>') && str_contains($html, 'radial-gradient') === false, 'el HTML muestra Trader Assistant y PropGuardShield y no incrusta el fondo');
 check(str_contains($html, 'id="calc"') && str_contains($html, 'Copiar para NinjaTrader'), 'calculadora y copia');
 check(str_contains($html, 'data-nt8-shadow-unlocked="0"') && str_contains($html, 'id="shadow-lock-btn"') && str_contains($html, 'id="propguard-lock-btn"') && str_contains($html, 'm4.75 6.25s-1-4.5 3.25-4.5 3.25 4.5 3.25 4.5'), 'ambas tarjetas bloqueadas por defecto con botón de candado Charm Icons');

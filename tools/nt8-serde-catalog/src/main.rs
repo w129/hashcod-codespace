@@ -161,14 +161,14 @@ fn main() {
     entries.push(
         core_entry(
             &nt8_dir,
-            "RiskControlCash.cs",
-            "RiskControlCash",
-            "ShadowControl",
+            "TraderAssistant.cs",
+            "TraderAssistant",
+            "Trader Assistant",
             "Consola de riesgo sobre el gráfico: tamaño por porcentaje o fijo, stop, objetivo OCO, break even, trailing, límite diario, copytrading y diario CSV.",
             true,
             &["panel", "riesgo", "oco", "diario"],
         )
-        .expect("core RiskControlCash"),
+        .expect("core TraderAssistant"),
     );
     entries.push(
         core_entry(

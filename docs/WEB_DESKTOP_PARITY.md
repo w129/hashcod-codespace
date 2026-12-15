@@ -2,7 +2,7 @@
 
 ### Parity note: NinjaTrader 8 / Risk Control Cash
 
-- `/ninjatrader8` serves the `Scriptscode>` page, `RiskControlCash.cs`, the 3 base RCC indicators (`RccPriorDay.cs`, `RccApertura.cs`, `RccContratos.cs`), and the 200 library indicators under `ninjatrader8/scripts/` indexed by the Serde-validated manifest `ninjatrader8/scripts-catalog.json` (204 total) from `router.php` and `ninjatrader8-page.php`. `tools/nt8-serde-catalog/` is a dev-time Rust + `serde-rs/serde` generator with zero runtime coupling. The React/Motion/Radix/Lucide interface (`center-empty-state-build/ninjatrader8/` → `ninjatrader8/panel.bundle.js`) builds in both `Dockerfile` and `.github/workflows/desktop-release.yml`; hosted and local desktop use the exact same tracked files. See `docs/NINJATRADER8.md`.
+- `/ninjatrader8` serves the `Scriptscode>` page, `TraderAssistant.cs`, the 3 base RCC indicators (`RccPriorDay.cs`, `RccApertura.cs`, `RccContratos.cs`), and the 200 library indicators under `ninjatrader8/scripts/` indexed by the Serde-validated manifest `ninjatrader8/scripts-catalog.json` (204 total) from `router.php` and `ninjatrader8-page.php`. `tools/nt8-serde-catalog/` is a dev-time Rust + `serde-rs/serde` generator with zero runtime coupling. The React/Motion/Radix/Lucide interface (`center-empty-state-build/ninjatrader8/` → `ninjatrader8/panel.bundle.js`) builds in both `Dockerfile` and `.github/workflows/desktop-release.yml`; hosted and local desktop use the exact same tracked files. See `docs/NINJATRADER8.md`.
 
 ### Native Markdown editing tools
 

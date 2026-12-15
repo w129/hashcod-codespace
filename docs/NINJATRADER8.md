@@ -2,7 +2,7 @@
 
 Superficie: [https://hashcodcodespace.dev/ninjatrader8](https://hashcodcodespace.dev/ninjatrader8)
 
-La página entrega `RiskControlCash.cs` para copiarlo en `Documentos\NinjaTrader 8\bin\Custom\Indicators\` y compilarlo con F5. El indicador es el panel del manual: tamaño, stop, objetivo OCO, break even, trailing, límite diario, niveles, copytrading y diario.
+La página entrega `TraderAssistant.cs` para copiarlo en `Documentos\NinjaTrader 8\bin\Custom\Indicators\` y compilarlo con F5. El indicador es el panel del manual: tamaño, stop, objetivo OCO, break even, trailing, límite diario, niveles, copytrading y diario.
 
 En la misma carpeta van tres indicadores base que solo dibujan (`RccPriorDay.cs`, `RccApertura.cs` y `RccContratos.cs`) más **200 indicadores adicionales** en `ninjatrader8/scripts/` organizados en 10 categorías (Tendencia, Momento, Volatilidad, Volumen, Estructura, Velas, Riesgo, Sesiones, Estadística y Multi-Mercado). Ninguno de estos 203 indicadores auxiliares envía órdenes (`CreateOrder` está prohibido y verificado por pruebas).
 

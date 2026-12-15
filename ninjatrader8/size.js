@@ -1,5 +1,5 @@
 // Cálculo de tamaño de Risk Control Cash (manual, sección 5.3 y capa 2).
-// El mismo criterio está en RiskControlCash.cs. Redondeo hacia abajo.
+// El mismo criterio está en TraderAssistant.cs. Redondeo hacia abajo.
 function rccSize(input) {
   const stop = Math.floor(Number(input.stopPoints) || 0);
   const point = Number(input.pointValue);

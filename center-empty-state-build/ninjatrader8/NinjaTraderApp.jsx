@@ -23,6 +23,11 @@ import {
   AnimatedValue,
 } from './AnimateUi.jsx';
 import { ManualDialog, ManualIcon } from './ManualDialog.jsx';
+import {
+  getQuickCandleCountdown,
+  MarketClockIcon,
+  MarketHoursDialog,
+} from './MarketHoursDialog.jsx';
 import { PlatformLogos } from './PlatformLogos.jsx';
 import { PullCord } from './PullCord.jsx';
 import { RepoCard } from './RepoCard.jsx';
@@ -98,6 +103,16 @@ export function NinjaTraderApp({
   const [barQuery, setBarQuery] = useState('');
   const [openBars, setOpenBars] = useState([]);
   const [manualOpen, setManualOpen] = useState(false);
+  const [marketsOpen, setMarketsOpen] = useState(false);
+  const [candleTf, setCandleTf] = useState(() => {
+    try {
+      const saved = typeof window !== 'undefined' ? window.localStorage.getItem('nt8-candle-tf') : null;
+      return saved || '5m';
+    } catch {
+      return '5m';
+    }
+  });
+  const [quickNow, setQuickNow] = useState(() => new Date());
   const [shadowUnlocked, setShadowUnlocked] = useState(Boolean(initialShadowUnlocked));
   const [bars, setBars] = useState(Array.isArray(initialBars) ? initialBars : []);
   const [propGuardBars, setPropGuardBars] = useState(
@@ -115,6 +130,25 @@ export function NinjaTraderApp({
   const activeBars = activeBarsScript === 'PropGuardShield.cs' ? propGuardBars : bars;
   const activeBarsCount =
     activeBarsScript === 'PropGuardShield.cs' ? propGuardBarsCount : barsCount;
+
+  const handleCandleTfChange = useCallback((nextTf) => {
+    setCandleTf(nextTf);
+    try {
+      window.localStorage.setItem('nt8-candle-tf', nextTf);
+    } catch (_) {
+      // Ignore storage access errors.
+    }
+  }, []);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setQuickNow(new Date()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const quickCandle = useMemo(
+    () => getQuickCandleCountdown(quickNow, candleTf),
+    [quickNow, candleTf]
+  );
 
   useEffect(() => {
     const next = theme === 'dark' ? 'dark' : 'light';
@@ -428,6 +462,24 @@ export function NinjaTraderApp({
               <Terminal size={12} strokeWidth={2} aria-hidden="true" />
               {initialScripts.length} scripts C# · Serde validated
             </span>
+            <motion.button
+              id="open-market-hours"
+              type="button"
+              className={`nt8-btn nt8-btn--outline nt8-btn--sm nt8-manual-trigger nt8-markets-trigger${quickCandle.imminent ? ' is-imminent' : ''}`}
+              aria-haspopup="dialog"
+              aria-expanded={marketsOpen}
+              aria-controls="nt8-markets-dialog"
+              aria-label="Ver horarios de todos los mercados y cuenta regresiva por apertura de vela"
+              whileTap={reduced ? undefined : { scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 550, damping: 30 }}
+              onClick={() => setMarketsOpen(true)}
+            >
+              <MarketClockIcon size={17} />
+              <span>Mercados</span>
+              <span className="nt8-topbar-candle-pill" aria-hidden="true">
+                {quickCandle.tfLabel} · {quickCandle.formatted}
+              </span>
+            </motion.button>
             <motion.button
               id="open-manual"
               type="button"
@@ -1166,6 +1218,12 @@ export function NinjaTraderApp({
           </p>
         </footer>
       </div>
+      <MarketHoursDialog
+        open={marketsOpen}
+        onClose={() => setMarketsOpen(false)}
+        timeframe={candleTf}
+        onTimeframeChange={handleCandleTfChange}
+      />
       <ManualDialog
         open={manualOpen}
         onClose={() => setManualOpen(false)}

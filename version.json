@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.66.2",
+  "version": "200.67.0",
   "channel": "stable",
-  "publishedAt": "2026-12-15T14:29:00Z",
+  "publishedAt": "2026-12-15T15:55:00Z",
   "history": [
+    {
+      "version": "200.67.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T15:55:00Z",
+      "title": "ShadowRiskControl (A entrada, Anular espera, Cerrar todo) y Reloj de Mercados por apertura de vela",
+      "changes": [
+        "Corregidos en ShadowRiskControl (RiskControlCash.cs) los botones «A entrada», «Anular espera» y «Cerrar todo»: cuenta por defecto inteligente (Chart Trader / cuenta activa / Sim101 en vez de Playback101), resolución automática de cuenta activa, cancelación de todas las órdenes en espera del instrumento (panel, Chart Trader y DOM), cierre atómico con account.Flatten(), soporte BuyToCover/SellShort y validación Bid/Ask para stops, reporte de rechazos vía OrderUpdate y transferencia limpia de liderazgo en ClaimManager al cambiar temporalidad.",
+        "Añadido en /ninjatrader8 el botón «Mercados» con el icono reloj Majesticons y modal en vivo de horarios de todos los mercados (CME Globex/NT8, NYSE/NASDAQ, Londres LSE, Frankfurt XETRA, Tokio TSE, Sídney ASX, Forex + solapamiento Londres–NY y Cripto 24/7) con cuenta regresiva por apertura de vela sincronizada a la sesión de cada mercado (1m, 3m, 5m, 15m, 30m, 1H, 4H, 1D), conversión automática a la zona horaria local y adaptación completa a modo claro y oscuro."
+      ]
+    },
     {
       "version": "200.66.2",
       "channel": "stable",

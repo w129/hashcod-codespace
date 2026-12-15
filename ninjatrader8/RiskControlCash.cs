@@ -555,18 +555,21 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private void SubmitPending(OrderAction action, OrderType type)
 		{
-			if (!isManager) return;
+			if (!isManager) { SetStatus("Indicador duplicado: otra instancia gestiona " + Instrument.MasterInstrument.Name + "."); return; }
 			string licenseReason;
 			if (!LicenseAllowsOrders(out licenseReason)) { SetStatus(licenseReason); return; }
 			if (IsLocked()) { SetStatus("Operativa bloqueada por el límite del día."); return; }
-			if (lastPrice <= 0) { SetStatus("Todavía no hay precio para este instrumento."); return; }
+			double market = CurrentMarketPrice();
+			if (market <= 0) { SetStatus("Todavía no hay precio para este instrumento."); return; }
+			List<Account> accounts = OrderAccounts();
+			if (accounts.Count == 0) { SetStatus(ActivarCopytrading ? "La cuenta maestra no está disponible." : "Marca al menos una cuenta."); return; }
 			ReadBoxes();
 			double distance = ParseDouble(distanceBox, 40);
 			double price = pendingByPrice ? distance : (action == OrderAction.Buy
-				? (type == OrderType.Limit ? lastPrice - distance : lastPrice + distance)
-				: (type == OrderType.Limit ? lastPrice + distance : lastPrice - distance));
+				? (type == OrderType.Limit ? market - distance : market + distance)
+				: (type == OrderType.Limit ? market + distance : market - distance));
 			price = Instrument.MasterInstrument.RoundToTickSize(price);
-			foreach (Account account in OrderAccounts())
+			foreach (Account account in accounts)
 			{
 				RccSizeResult size = ComputeSize(account, Math.Abs(SignedQty(FindPosition(account))));
 				if (size.Blocked || size.Contracts < 1) { SetStatus(size.Reason); continue; }
@@ -576,9 +579,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 				double stop = type == OrderType.StopMarket ? price : 0;
 				Order order = account.CreateOrder(Instrument, action, type, OrderEntry.Manual, TimeInForce.Day, size.Contracts, limit, stop, "", "RCC-PEND", DateTime.MaxValue, null);
 				account.Submit(new[] { order });
-				Log("Orden colocada en " + price.ToString(CultureInfo.InvariantCulture));
-				SetStatus("Orden colocada en " + price.ToString(CultureInfo.InvariantCulture) + ". Arrástrala en el gráfico para moverla.");
+				Log("Orden colocada en " + price.ToString(CultureInfo.InvariantCulture) + " en " + account.Name);
+				SetStatus("Orden en espera colocada en " + price.ToString(CultureInfo.InvariantCulture) + " (" + account.Name + ").");
 			}
+			PaintState();
 		}
 
 		private void SubmitMarket(Account account, OrderAction action, int qty, string name)
@@ -591,27 +595,133 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private void CancelPending()
 		{
+			List<Account> accounts = ResolveActionAccounts(false, true);
+			if (accounts.Count == 0)
+			{
+				SetStatus("No hay cuentas disponibles para anular órdenes en espera.");
+				return;
+			}
 			int count = 0;
-			foreach (Account account in SelectedAccounts())
-				count += CancelNamed(account, "RCC-PEND");
-			SetStatus(count + " orden(es) en espera anuladas.");
+			List<string> acted = new List<string>();
+			foreach (Account account in accounts)
+			{
+				int canceled = CancelPendingEntries(account);
+				if (canceled > 0)
+				{
+					count += canceled;
+					acted.Add(account.Name);
+				}
+			}
+			if (count > 0)
+				SetStatus(count + " orden(es) en espera anuladas en " + string.Join(", ", acted.ToArray()) + ".");
+			else
+				SetStatus("Sin órdenes en espera activas en " + string.Join(", ", accounts.Select(a => a.Name).ToArray()) + " para " + Instrument.MasterInstrument.Name + ".");
+			PaintState();
 		}
 
 		private void FlattenSelected()
 		{
-			foreach (Account account in SelectedAccounts()) FlattenAccount(account);
-			SetStatus("Posiciones cerradas y órdenes anuladas.");
+			List<Account> accounts = ResolveActionAccounts(true, true);
+			if (accounts.Count == 0)
+			{
+				SetStatus("No hay cuentas disponibles para cerrar todo.");
+				return;
+			}
+			int totalContracts = 0;
+			int totalCanceled = 0;
+			List<string> acted = new List<string>();
+			foreach (Account account in accounts)
+			{
+				int closedContracts;
+				int canceledOrders;
+				FlattenAccount(account, out closedContracts, out canceledOrders);
+				if (closedContracts > 0 || canceledOrders > 0)
+				{
+					totalContracts += closedContracts;
+					totalCanceled += canceledOrders;
+					acted.Add(account.Name);
+				}
+			}
+			if (totalContracts > 0 || totalCanceled > 0)
+			{
+				SetStatus("Cerrar todo en " + string.Join(", ", acted.ToArray()) + ": " + totalContracts + " contrato(s) cerrados y " + totalCanceled + " orden(es) anuladas.");
+				ScheduleChartLines();
+			}
+			else
+			{
+				SetStatus("Sin posiciones ni órdenes abiertas en " + string.Join(", ", accounts.Select(a => a.Name).ToArray()) + " para " + Instrument.MasterInstrument.Name + ".");
+			}
+			PaintState();
 		}
 
 		private void FlattenAccount(Account account)
 		{
-			CancelNamed(account, "RCC-STOP");
-			CancelNamed(account, "RCC-TARGET");
-			CancelNamed(account, "RCC-PEND");
+			int ignoredContracts;
+			int ignoredOrders;
+			FlattenAccount(account, out ignoredContracts, out ignoredOrders);
+		}
+
+		private void FlattenAccount(Account account, out int closedContracts, out int canceledOrders)
+		{
+			closedContracts = 0;
+			canceledOrders = 0;
+			if (account == null) return;
+
 			Position position = FindPosition(account);
 			int signed = SignedQty(position);
-			if (signed > 0) SubmitMarket(account, OrderAction.Sell, signed, "RCC-EXIT");
-			else if (signed < 0) SubmitMarket(account, OrderAction.Buy, Math.Abs(signed), "RCC-EXIT");
+			closedContracts = Math.Abs(signed);
+
+			List<Instrument> flattenInstruments = new List<Instrument>();
+			if (Instrument != null) flattenInstruments.Add(Instrument);
+			if (position != null && position.Instrument != null && !flattenInstruments.Any(i => string.Equals(i.FullName, position.Instrument.FullName, StringComparison.OrdinalIgnoreCase)))
+				flattenInstruments.Add(position.Instrument);
+
+			List<Order> workingOrders = new List<Order>();
+			foreach (Order order in Snapshot(account))
+			{
+				if (!MatchesInstrument(order.Instrument) || !IsCancelable(order)) continue;
+				workingOrders.Add(order);
+				if (order.Instrument != null && !flattenInstruments.Any(i => string.Equals(i.FullName, order.Instrument.FullName, StringComparison.OrdinalIgnoreCase)))
+					flattenInstruments.Add(order.Instrument);
+			}
+			canceledOrders = workingOrders.Count;
+
+			if (workingOrders.Count > 0)
+			{
+				try
+				{
+					account.Cancel(workingOrders.ToArray());
+					Log("Canceladas " + workingOrders.Count + " orden(es) en " + account.Name + " (" + Instrument.MasterInstrument.Name + ").");
+				}
+				catch (Exception ex)
+				{
+					Log("Error al cancelar órdenes en " + account.Name + ": " + ex.Message);
+				}
+			}
+
+			if (closedContracts > 0 || canceledOrders > 0)
+			{
+				bool flattened = false;
+				try
+				{
+					account.Flatten(flattenInstruments);
+					flattened = true;
+					Log("Flatten ejecutado en " + account.Name + " (" + closedContracts + " contratos, " + canceledOrders + " órdenes).");
+				}
+				catch (Exception ex)
+				{
+					Log("Account.Flatten falló en " + account.Name + ", usando orden Market: " + ex.Message);
+				}
+
+				if (!flattened && signed != 0)
+				{
+					OrderAction exitAction = signed > 0 ? OrderAction.Sell : OrderAction.Buy;
+					SubmitMarket(account, exitAction, Math.Abs(signed), "RCC-EXIT");
+				}
+			}
+
+			ResetAccountTradeState(account.Name);
+			ScheduleChartLines();
 		}
 		#endregion
 
@@ -620,7 +730,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (!isManager || e.Execution == null || e.Execution.Order == null) return;
 			Order order = e.Execution.Order;
-			if (order.Instrument == null || order.Instrument.FullName != Instrument.FullName) return;
+			if (!MatchesInstrument(order.Instrument)) return;
 			if (order.Name == null || !order.Name.StartsWith(OrderPrefix, StringComparison.Ordinal)) return;
 			AppendExecution(e.Execution);
 			if (order.OrderState != OrderState.Filled) return;
@@ -634,10 +744,30 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ChartControl.Dispatcher.InvokeAsync(new Action(delegate { Protect(order.Account); }));
 		}
 
+		private void OnOrderUpdate(object sender, OrderEventArgs e)
+		{
+			if (!isManager || e == null || e.Order == null) return;
+			if (!MatchesInstrument(e.Order.Instrument)) return;
+			if (e.OrderState == OrderState.Rejected)
+			{
+				string detail = !string.IsNullOrEmpty(e.Comment) ? e.Comment : e.Error.ToString();
+				string orderLabel = string.IsNullOrEmpty(e.Order.Name) ? e.Order.OrderType.ToString() : e.Order.Name;
+				string accName = e.Order.Account == null ? "" : e.Order.Account.Name;
+				string msg = "NT8 rechazó " + orderLabel + " en " + accName + ": " + detail;
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(delegate { SetStatus(msg); PaintState(); }));
+			}
+			else if (e.OrderState == OrderState.Working || e.OrderState == OrderState.Accepted || e.OrderState == OrderState.Cancelled)
+			{
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(delegate { ScheduleChartLines(); }));
+			}
+		}
+
 		private void OnPositionUpdate(object sender, PositionEventArgs e)
 		{
 			if (!isManager || e == null || e.Position == null) return;
-			if (e.Position.Instrument == null || e.Position.Instrument.FullName != Instrument.FullName) return;
+			if (!MatchesInstrument(e.Position.Instrument)) return;
 			Account acc = e.Position.Account;
 			if (acc == null) return;
 			if (e.MarketPosition == MarketPosition.Flat || e.Quantity == 0)
@@ -723,39 +853,70 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private void MoveStopsToEntry()
 		{
+			List<Account> accounts = ResolveActionAccounts(true, false);
+			if (accounts.Count == 0)
+			{
+				SetStatus("No hay cuentas disponibles para mover el stop a entrada.");
+				return;
+			}
 			int moved = 0;
+			List<string> movedAccounts = new List<string>();
 			string lastReason = "";
-			foreach (Account account in SelectedAccounts())
+			foreach (Account account in accounts)
 			{
 				string reason;
-				if (MoveStopTo(account, FindPosition(account), "entry", true, out reason)) moved++;
-				else if (!string.IsNullOrEmpty(reason)) lastReason = reason;
+				if (MoveStopTo(account, FindPosition(account), "entry", true, out reason))
+				{
+					moved++;
+					movedAccounts.Add(account.Name);
+				}
+				else if (!string.IsNullOrEmpty(reason))
+				{
+					lastReason = reason;
+				}
 			}
 			if (moved > 0)
 			{
-				SetStatus("Stop llevado a entrada en " + moved + " posición(es).");
+				SetStatus("Stop llevado a entrada en " + string.Join(", ", movedAccounts.ToArray()) + ".");
 				ScheduleChartLines();
 			}
 			else
 			{
-				SetStatus(string.IsNullOrEmpty(lastReason) ? "No hay posición abierta o el stop ya protege en entrada." : lastReason);
+				SetStatus(string.IsNullOrEmpty(lastReason)
+					? "Sin posición abierta en " + string.Join(", ", accounts.Select(a => a.Name).ToArray()) + " para " + Instrument.MasterInstrument.Name + "."
+					: lastReason);
 			}
+			PaintState();
+		}
+
+		private static bool IsExitAction(OrderAction action, int signed)
+		{
+			if (signed > 0) return action == OrderAction.Sell || action == OrderAction.SellShort;
+			if (signed < 0) return action == OrderAction.Buy || action == OrderAction.BuyToCover;
+			return false;
+		}
+
+		private List<Order> FindProtectiveStops(Account account, int signed)
+		{
+			List<Order> stops = new List<Order>();
+			if (account == null || signed == 0) return stops;
+			foreach (Order order in Snapshot(account))
+			{
+				if (!MatchesInstrument(order.Instrument)) continue;
+				if (!IsWorking(order)) continue;
+				if (order.OrderType != OrderType.StopMarket && order.OrderType != OrderType.StopLimit) continue;
+				if (string.Equals(order.Name, "RCC-STOP", StringComparison.Ordinal) || IsExitAction(order.OrderAction, signed))
+					stops.Add(order);
+			}
+			return stops;
 		}
 
 		private Order FindProtectiveStop(Account account, int signed)
 		{
-			Order named = WorkingOrder(account, "RCC-STOP");
-			if (named != null) return named;
-			OrderAction exitAction = signed > 0 ? OrderAction.Sell : OrderAction.Buy;
-			foreach (Order order in Snapshot(account))
-			{
-				if (order.Instrument == null || order.Instrument.FullName != Instrument.FullName) continue;
-				if (!IsWorking(order)) continue;
-				if (order.OrderAction != exitAction) continue;
-				if (order.OrderType == OrderType.StopMarket || order.OrderType == OrderType.StopLimit)
-					return order;
-			}
-			return null;
+			List<Order> stops = FindProtectiveStops(account, signed);
+			foreach (Order order in stops)
+				if (string.Equals(order.Name, "RCC-STOP", StringComparison.Ordinal)) return order;
+			return stops.Count > 0 ? stops[0] : null;
 		}
 
 		private static bool CanModifyStop(Order order)
@@ -763,6 +924,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			if (order == null) return false;
 			if (order.OrderState == OrderState.PartFilled
 				|| order.OrderState == OrderState.CancelPending
+				|| order.OrderState == OrderState.CancelSubmitted
 				|| order.OrderState == OrderState.ChangePending
 				|| order.OrderState == OrderState.ChangeSubmitted)
 				return false;
@@ -772,9 +934,20 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private double CurrentMarketPrice()
 		{
 			if (lastPrice > 0) return lastPrice;
-			try { if (CurrentBar >= 0) return Close[0]; }
-			catch (Exception) { }
+			try { if (CurrentBar >= 0 && Close[0] > 0) return Close[0]; } catch (Exception) { }
+			try { double bid = GetCurrentBid(); if (bid > 0) return bid; } catch (Exception) { }
+			try { double ask = GetCurrentAsk(); if (ask > 0) return ask; } catch (Exception) { }
 			return 0;
+		}
+
+		private double CurrentExitReferencePrice(bool longSide)
+		{
+			double last = CurrentMarketPrice();
+			double quote = 0;
+			try { quote = longSide ? GetCurrentBid() : GetCurrentAsk(); } catch (Exception) { quote = 0; }
+			if (quote > 0 && last > 0)
+				return longSide ? Math.Min(last, quote) : Math.Max(last, quote);
+			return quote > 0 ? quote : last;
 		}
 
 		private bool MoveStopTo(Account account, Position position, string mode)
@@ -787,8 +960,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			reason = "";
 			int signed = SignedQty(position);
-			if (signed == 0) { reason = "No hay posición abierta."; return false; }
-			double market = CurrentMarketPrice();
+			if (signed == 0) { reason = "No hay posición abierta en " + (account == null ? "" : account.Name) + "."; return false; }
+			bool longSide = signed > 0;
+			double market = CurrentExitReferencePrice(longSide);
 			if (market <= 0) { reason = "Aún no hay precio en tiempo real."; return false; }
 			DateTime lastAt;
 			if (!manual && lastStopChangeUtc.TryGetValue(account.Name, out lastAt) && (DateTime.UtcNow - lastAt).TotalMilliseconds < 350)
@@ -806,12 +980,12 @@ namespace NinjaTrader.NinjaScript.Indicators
 			double desired;
 			if (mode == "entry")
 			{
-				desired = Instrument.MasterInstrument.RoundToTickSize(signed > 0 ? avg + offset : avg - offset);
-				bool validWithOffset = signed > 0 ? desired <= maxValidLong : desired >= minValidShort;
+				desired = Instrument.MasterInstrument.RoundToTickSize(longSide ? avg + offset : avg - offset);
+				bool validWithOffset = longSide ? desired <= maxValidLong : desired >= minValidShort;
 				if (!validWithOffset)
 				{
 					double pureBe = Instrument.MasterInstrument.RoundToTickSize(avg);
-					bool validPureBe = signed > 0 ? pureBe <= maxValidLong : pureBe >= minValidShort;
+					bool validPureBe = longSide ? pureBe <= maxValidLong : pureBe >= minValidShort;
 					if (validPureBe)
 						desired = pureBe;
 					else
@@ -823,87 +997,96 @@ namespace NinjaTrader.NinjaScript.Indicators
 			}
 			else if (mode == "trail")
 			{
-				desired = Instrument.MasterInstrument.RoundToTickSize(signed > 0 ? market - trailDist : market + trailDist);
-				if (signed > 0 && desired > maxValidLong) desired = maxValidLong;
-				if (signed < 0 && desired < minValidShort) desired = minValidShort;
+				desired = Instrument.MasterInstrument.RoundToTickSize(longSide ? market - trailDist : market + trailDist);
+				if (longSide && desired > maxValidLong) desired = maxValidLong;
+				if (!longSide && desired < minValidShort) desired = minValidShort;
 			}
 			else
 			{
 				return false;
 			}
 
-			Order stop = FindProtectiveStop(account, signed);
-			if (stop == null)
+			Instrument orderInstrument = (position != null && position.Instrument != null) ? position.Instrument : Instrument;
+			List<Order> stops = FindProtectiveStops(account, signed);
+			if (stops.Count == 0)
 			{
-				OrderAction exitAction = signed > 0 ? OrderAction.Sell : OrderAction.Buy;
-				Order created = account.CreateOrder(Instrument, exitAction, OrderType.StopMarket, OrderEntry.Manual, TimeInForce.Day, Math.Abs(signed), 0, desired, "", "RCC-STOP", DateTime.MaxValue, null);
+				OrderAction exitAction = longSide ? OrderAction.Sell : OrderAction.Buy;
+				Order created = account.CreateOrder(orderInstrument, exitAction, OrderType.StopMarket, OrderEntry.Manual, TimeInForce.Day, Math.Abs(signed), 0, desired, "", "RCC-STOP", DateTime.MaxValue, null);
 				try
 				{
 					account.Submit(new[] { created });
 					lastStopChangeUtc[account.Name] = DateTime.UtcNow;
 					if (mode == "entry") beDoneAccounts.Add(account.Name);
-					Log("Stop protector creado en " + desired.ToString("0.#####", CultureInfo.InvariantCulture) + " (" + mode + ").");
-					SetStatus((mode == "entry" ? "BE aplicado: stop creado en " : "Trailing activo: stop creado en ") + desired.ToString("0.#####", CultureInfo.InvariantCulture));
+					Log("Stop protector creado en " + desired.ToString("0.#####", CultureInfo.InvariantCulture) + " (" + mode + ") en " + account.Name + ".");
+					SetStatus((mode == "entry" ? "BE aplicado en " : "Trailing activo en ") + account.Name + ": stop creado en " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
 					ScheduleChartLines();
 					return true;
 				}
 				catch (Exception ex)
 				{
-					reason = "No se pudo crear el stop: " + ex.Message;
+					reason = "No se pudo crear el stop en " + account.Name + ": " + ex.Message;
 					Log(reason);
 					return false;
 				}
 			}
 
-			if (!CanModifyStop(stop))
-			{
-				reason = "El stop está en proceso de actualización.";
-				return false;
-			}
-
-			double currentStop = stop.StopPrice;
 			double eps = tick * 0.5;
-			bool improves = signed > 0 ? desired > currentStop + eps : desired < currentStop - eps;
-			if (!improves)
+			List<Order> toChange = new List<Order>();
+			double firstCurrentStop = 0;
+			bool anyPendingChange = false;
+			foreach (Order stop in stops)
 			{
-				if (mode == "entry")
-				{
-					beDoneAccounts.Add(account.Name);
-					reason = "El stop (" + currentStop.ToString("0.#####", CultureInfo.InvariantCulture) + ") ya protege igual o mejor que entrada.";
-				}
-				return false;
-			}
-			if (mode == "trail" && Math.Abs(desired - currentStop) + eps < trailStep)
-				return false;
-
-			try
-			{
+				if (!CanModifyStop(stop)) { anyPendingChange = true; continue; }
+				double currentStop = stop.StopPrice;
+				if (firstCurrentStop <= 0) firstCurrentStop = currentStop;
+				bool improves = currentStop <= 0 || (longSide ? desired > currentStop + eps : desired < currentStop - eps);
+				if (!improves) continue;
+				if (mode == "trail" && currentStop > 0 && Math.Abs(desired - currentStop) + eps < trailStep) continue;
 				// NinjaTrader 8 Account.Change() lee StopPriceChanged / LimitPriceChanged / QuantityChanged (NO StopPrice).
 				stop.QuantityChanged = stop.Quantity;
 				stop.StopPriceChanged = desired;
 				if (stop.OrderType == OrderType.StopLimit)
 					stop.LimitPriceChanged = Instrument.MasterInstrument.RoundToTickSize(desired + (stop.LimitPrice - currentStop));
 				else
-					stop.LimitPriceChanged = stop.LimitPrice;
-				account.Change(new[] { stop });
+					stop.LimitPriceChanged = 0;
+				toChange.Add(stop);
+			}
+
+			if (toChange.Count == 0)
+			{
+				if (anyPendingChange)
+				{
+					reason = "El stop está en proceso de actualización.";
+				}
+				else if (mode == "entry")
+				{
+					beDoneAccounts.Add(account.Name);
+					reason = "El stop (" + firstCurrentStop.ToString("0.#####", CultureInfo.InvariantCulture) + ") ya protege igual o mejor que entrada.";
+				}
+				return false;
+			}
+
+			try
+			{
+				account.Change(toChange.ToArray());
 				lastStopChangeUtc[account.Name] = DateTime.UtcNow;
 				if (mode == "entry")
 				{
 					beDoneAccounts.Add(account.Name);
-					Log("Break Even ejecutado en " + account.Name + ": stop movido de " + currentStop.ToString("0.#####", CultureInfo.InvariantCulture) + " a " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
-					SetStatus("Break Even aplicado: stop en " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
+					Log("Break Even ejecutado en " + account.Name + ": stop movido de " + firstCurrentStop.ToString("0.#####", CultureInfo.InvariantCulture) + " a " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
+					SetStatus("Break Even aplicado en " + account.Name + ": stop en " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
 				}
 				else if (mode == "trail")
 				{
 					Log("Trailing ejecutado en " + account.Name + ": stop movido a " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
-					SetStatus("Trailing activo: stop movido a " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
+					SetStatus("Trailing activo en " + account.Name + ": stop movido a " + desired.ToString("0.#####", CultureInfo.InvariantCulture));
 				}
 				ScheduleChartLines();
 				return true;
 			}
 			catch (Exception ex)
 			{
-				reason = "No se pudo mover el stop: " + ex.Message;
+				reason = "No se pudo mover el stop en " + account.Name + ": " + ex.Message;
 				Log(reason);
 				return false;
 			}
@@ -927,7 +1110,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			if (market <= 0) return;
 			double beTrig = Math.Max(0, ParseDouble(beTriggerBox, 10));
 			double trailStart = Math.Max(0, ParseDouble(trailStartBox, 14));
-			foreach (Account account in SelectedAccounts())
+			foreach (Account account in ResolveActionAccounts(true, false))
 			{
 				Position position = FindPosition(account);
 				int signed = SignedQty(position);
@@ -1005,6 +1188,20 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Account account = FindAccount(accName);
 				Position position = account == null ? null : FindPosition(account);
 				int signed = SignedQty(position);
+				if (signed == 0)
+				{
+					foreach (Account candidate in Account.All)
+					{
+						Position candPos = FindPosition(candidate);
+						if (SignedQty(candPos) != 0)
+						{
+							account = candidate;
+							position = candPos;
+							signed = SignedQty(candPos);
+							break;
+						}
+					}
+				}
 				if (signed == 0)
 				{
 					RemoveDrawObject(LineTagBe);
@@ -1312,22 +1509,45 @@ namespace NinjaTrader.NinjaScript.Indicators
 			if (sellButton != null) sellButton.IsEnabled = canEnter;
 			if (resetBox != null) resetBox.IsEnabled = !locked;
 			Account primary = PrimaryAccount();
-			Position position = primary == null ? null : FindPosition(primary);
+			Account displayAcc = primary;
+			Position position = displayAcc == null ? null : FindPosition(displayAcc);
 			int signed = SignedQty(position);
+			if (signed == 0)
+			{
+				foreach (Account candidate in ResolveActionAccounts(true, false))
+				{
+					Position candPos = FindPosition(candidate);
+					if (SignedQty(candPos) != 0)
+					{
+						displayAcc = candidate;
+						position = candPos;
+						signed = SignedQty(candPos);
+						break;
+					}
+				}
+			}
+			double livePrice = CurrentMarketPrice();
 			if (positionText != null)
 			{
 				if (signed == 0) positionText.Text = "Sin posicion abierta";
 				else
 				{
-					double points = signed > 0 ? lastPrice - position.AveragePrice : position.AveragePrice - lastPrice;
-					positionText.Text = (signed > 0 ? "Comprado " : "Vendido ") + Math.Abs(signed) + " desde " + position.AveragePrice.ToString("0.#####", CultureInfo.InvariantCulture) + "   " + (points >= 0 ? "+" : "−") + Math.Abs(points).ToString("0.##", CultureInfo.InvariantCulture) + " pts";
+					double points = signed > 0 ? livePrice - position.AveragePrice : position.AveragePrice - livePrice;
+					string prefix = (primary != null && displayAcc != null && !string.Equals(primary.Name, displayAcc.Name, StringComparison.Ordinal))
+						? "[" + displayAcc.Name + "] "
+						: "";
+					positionText.Text = prefix + (signed > 0 ? "Comprado " : "Vendido ") + Math.Abs(signed) + " desde " + position.AveragePrice.ToString("0.#####", CultureInfo.InvariantCulture) + "   " + (points >= 0 ? "+" : "−") + Math.Abs(points).ToString("0.##", CultureInfo.InvariantCulture) + " pts";
 				}
 			}
 			if (accountText != null && primary != null)
-				accountText.Text = primary.Name + " · Hoy " + DayPnl(primary).ToString("+0.00;-0.00;0", CultureInfo.InvariantCulture);
+			{
+				List<Account> sel = SelectedAccounts();
+				string accSummary = sel.Count > 1 ? primary.Name + " (+" + (sel.Count - 1) + ")" : primary.Name;
+				accountText.Text = accSummary + " · Hoy " + DayPnl(primary).ToString("+0.00;-0.00;0", CultureInfo.InvariantCulture);
+			}
 			if (stopMgmtStatusText != null)
 			{
-				if (signed == 0 || primary == null)
+				if (signed == 0 || displayAcc == null)
 				{
 					stopMgmtStatusText.Text = (beOn ? "BE armado (" + ParseDouble(beTriggerBox, 10).ToString("0.##", CultureInfo.InvariantCulture) + " pts)" : "BE apagado")
 						+ " · "
@@ -1335,11 +1555,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 				}
 				else
 				{
-					double market = CurrentMarketPrice();
-					double fav = signed > 0 ? market - position.AveragePrice : position.AveragePrice - market;
-					Order activeStop = FindProtectiveStop(primary, signed);
+					double fav = signed > 0 ? livePrice - position.AveragePrice : position.AveragePrice - livePrice;
+					Order activeStop = FindProtectiveStop(displayAcc, signed);
 					string stopLabel = activeStop != null ? activeStop.StopPrice.ToString("0.#####", CultureInfo.InvariantCulture) : "sin stop";
-					string beState = !beOn ? "BE off" : (beDoneAccounts.Contains(primary.Name) ? "BE activo" : "BE " + fav.ToString("+0.##;-0.##;0", CultureInfo.InvariantCulture) + "/" + ParseDouble(beTriggerBox, 10).ToString("0.##", CultureInfo.InvariantCulture) + " pts");
+					string beState = !beOn ? "BE off" : (beDoneAccounts.Contains(displayAcc.Name) ? "BE activo" : "BE " + fav.ToString("+0.##;-0.##;0", CultureInfo.InvariantCulture) + "/" + ParseDouble(beTriggerBox, 10).ToString("0.##", CultureInfo.InvariantCulture) + " pts");
 					string trState = !trailOn ? "Trail off" : (fav >= ParseDouble(trailStartBox, 14) ? "Trail siguiendo" : "Trail en " + ParseDouble(trailStartBox, 14).ToString("0.##", CultureInfo.InvariantCulture) + " pts");
 					stopMgmtStatusText.Text = beState + " · " + trState + " · Stop: " + stopLabel;
 				}
@@ -1347,7 +1566,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			if (pendingCount != null)
 			{
 				int pending = 0;
-				foreach (Account account in SelectedAccounts()) pending += CountNamed(account, "RCC-PEND");
+				foreach (Account account in ResolveActionAccounts(false, true)) pending += CountPendingEntries(account);
 				pendingCount.Text = pending == 0 ? "Sin ordenes en espera" : pending + (pending == 1 ? " orden en espera" : " ordenes en espera");
 			}
 			if (statusLine != null) statusLine.Text = statusText;
@@ -1409,6 +1628,86 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return accounts.Count == 0 ? null : accounts[0];
 		}
 
+		private Account TryGetChartTraderAccount()
+		{
+			try
+			{
+				if (ChartControl == null) return null;
+				object ownerChart = null;
+				System.Reflection.PropertyInfo ownerProp = ChartControl.GetType().GetProperty("OwnerChart");
+				if (ownerProp != null) ownerChart = ownerProp.GetValue(ChartControl, null);
+				if (ownerChart == null) return null;
+				System.Reflection.PropertyInfo ctProp = ownerChart.GetType().GetProperty("ChartTrader");
+				object chartTrader = ctProp == null ? null : ctProp.GetValue(ownerChart, null);
+				if (chartTrader == null) return null;
+				System.Reflection.PropertyInfo accProp = chartTrader.GetType().GetProperty("Account");
+				return accProp == null ? null : accProp.GetValue(chartTrader, null) as Account;
+			}
+			catch (Exception)
+			{
+				return null;
+			}
+		}
+
+		private Account PickDefaultAccount()
+		{
+			Account chartTraderAcc = TryGetChartTraderAccount();
+			if (chartTraderAcc != null) return chartTraderAcc;
+			foreach (Account account in Account.All)
+				if (HasActivePosition(account) || HasWorkingOrders(account)) return account;
+			foreach (Account account in Account.All)
+				if (string.Equals(account.Name, "Sim101", StringComparison.OrdinalIgnoreCase)) return account;
+			foreach (Account account in Account.All)
+				if (!string.Equals(account.Name, "Playback101", StringComparison.OrdinalIgnoreCase)) return account;
+			foreach (Account account in Account.All) return account;
+			return null;
+		}
+
+		private bool HasActivePosition(Account account)
+		{
+			return SignedQty(FindPosition(account)) != 0;
+		}
+
+		private bool HasWorkingOrders(Account account)
+		{
+			if (account == null) return false;
+			foreach (Order order in Snapshot(account))
+				if (MatchesInstrument(order.Instrument) && IsCancelable(order)) return true;
+			return false;
+		}
+
+		private List<Account> ResolveActionAccounts(bool preferPosition, bool preferOrders)
+		{
+			List<Account> selected = SelectedAccounts();
+			bool selectedHasActivity = false;
+			foreach (Account acc in selected)
+			{
+				if ((preferPosition && HasActivePosition(acc)) || (preferOrders && HasWorkingOrders(acc)))
+				{
+					selectedHasActivity = true;
+					break;
+				}
+			}
+			if (selectedHasActivity) return selected;
+
+			List<Account> active = new List<Account>();
+			Account chartTraderAcc = TryGetChartTraderAccount();
+			if (chartTraderAcc != null && ((preferPosition && HasActivePosition(chartTraderAcc)) || (preferOrders && HasWorkingOrders(chartTraderAcc))))
+				active.Add(chartTraderAcc);
+
+			foreach (Account acc in Account.All)
+			{
+				if (active.Any(a => string.Equals(a.Name, acc.Name, StringComparison.Ordinal))) continue;
+				if ((preferPosition && HasActivePosition(acc)) || (preferOrders && HasWorkingOrders(acc)))
+					active.Add(acc);
+			}
+			if (active.Count > 0) return active;
+			if (selected.Count > 0) return selected;
+			Account fallback = PickDefaultAccount();
+			if (fallback != null) active.Add(fallback);
+			return active;
+		}
+
 		private void CaptureSelectedAccounts()
 		{
 			if (accountList == null || accountList.Children.Count == 0) return;
@@ -1440,11 +1739,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 				foreach (Account account in Account.All)
 					if (savedAccountNames.Contains(account.Name)) matchedSaved++;
 			}
-			bool fallbackToFirst = !useSaved || (savedAccountNames.Count > 0 && matchedSaved == 0);
-			int index = 0;
+			bool fallbackToDefault = !useSaved || (savedAccountNames.Count > 0 && matchedSaved == 0);
+			Account defaultAccount = fallbackToDefault ? PickDefaultAccount() : null;
+			string defaultName = defaultAccount == null ? "" : defaultAccount.Name;
 			foreach (Account account in Account.All)
 			{
-				bool check = fallbackToFirst ? (index == 0) : savedAccountNames.Contains(account.Name);
+				bool check = fallbackToDefault
+					? string.Equals(account.Name, defaultName, StringComparison.OrdinalIgnoreCase)
+					: savedAccountNames.Contains(account.Name);
 				CheckBox box = new CheckBox
 				{
 					Content = account.Name,
@@ -1476,7 +1778,6 @@ namespace NinjaTrader.NinjaScript.Indicators
 					ScheduleChartLines();
 				};
 				accountList.Children.Add(box);
-				index++;
 			}
 		}
 
@@ -1488,13 +1789,30 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return null;
 		}
 
+		private bool MatchesInstrument(Instrument candidate)
+		{
+			if (candidate == null || Instrument == null) return false;
+			if (string.Equals(candidate.FullName, Instrument.FullName, StringComparison.OrdinalIgnoreCase))
+				return true;
+			if (candidate.MasterInstrument != null && Instrument.MasterInstrument != null
+				&& string.Equals(candidate.MasterInstrument.Name, Instrument.MasterInstrument.Name, StringComparison.OrdinalIgnoreCase))
+				return true;
+			return false;
+		}
+
 		private Position FindPosition(Account account)
 		{
 			if (account == null) return null;
+			Position fallback = null;
 			foreach (Position position in account.Positions)
-				if (position.Instrument != null && position.Instrument.FullName == Instrument.FullName && position.MarketPosition != MarketPosition.Flat)
+			{
+				if (position.Instrument == null || position.MarketPosition == MarketPosition.Flat) continue;
+				if (string.Equals(position.Instrument.FullName, Instrument.FullName, StringComparison.OrdinalIgnoreCase))
 					return position;
-			return null;
+				if (fallback == null && MatchesInstrument(position.Instrument))
+					fallback = position;
+			}
+			return fallback;
 		}
 
 		private static int SignedQty(Position position)
@@ -1508,8 +1826,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			int qty = 0;
 			foreach (Order order in Snapshot(account))
 			{
+				if (!MatchesInstrument(order.Instrument)) continue;
 				if (order.Name != "RCC-COPY" || !IsWorking(order)) continue;
-				if (order.OrderAction == OrderAction.Buy) qty += order.Quantity;
+				if (order.OrderAction == OrderAction.Buy || order.OrderAction == OrderAction.BuyToCover) qty += order.Quantity;
 				else qty -= order.Quantity;
 			}
 			return qty;
@@ -1526,18 +1845,76 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private Order WorkingOrder(Account account, string name)
 		{
 			foreach (Order order in Snapshot(account))
-				if (order.Instrument != null && order.Instrument.FullName == Instrument.FullName && order.Name == name && IsWorking(order))
+				if (MatchesInstrument(order.Instrument) && order.Name == name && IsWorking(order))
 					return order;
 			return null;
+		}
+
+		private static bool IsCancelable(Order order)
+		{
+			if (order == null) return false;
+			if (order.OrderState == OrderState.CancelPending || order.OrderState == OrderState.CancelSubmitted)
+				return false;
+			return IsWorking(order) || order.OrderState == OrderState.ChangePending || order.OrderState == OrderState.ChangeSubmitted;
+		}
+
+		private bool IsPendingEntryOrder(Order order, int signedPosition)
+		{
+			if (order == null || !MatchesInstrument(order.Instrument) || !IsCancelable(order)) return false;
+			if (string.Equals(order.Name, "RCC-PEND", StringComparison.Ordinal)) return true;
+			if (signedPosition == 0) return true;
+			if (string.Equals(order.Name, "RCC-STOP", StringComparison.Ordinal) || string.Equals(order.Name, "RCC-TARGET", StringComparison.Ordinal))
+				return false;
+			if (IsExitAction(order.OrderAction, signedPosition) && (order.OrderType == OrderType.StopMarket || order.OrderType == OrderType.StopLimit || order.OrderType == OrderType.Limit))
+				return false;
+			return order.OrderType == OrderType.Limit || order.OrderType == OrderType.StopMarket || order.OrderType == OrderType.StopLimit;
+		}
+
+		private int CancelPendingEntries(Account account)
+		{
+			if (account == null) return 0;
+			int signed = SignedQty(FindPosition(account));
+			List<Order> batch = new List<Order>();
+			foreach (Order order in Snapshot(account))
+				if (IsPendingEntryOrder(order, signed))
+					batch.Add(order);
+			if (batch.Count > 0)
+			{
+				try
+				{
+					account.Cancel(batch.ToArray());
+					Log("Canceladas " + batch.Count + " orden(es) en espera en " + account.Name + ".");
+				}
+				catch (Exception ex)
+				{
+					Log("Error al cancelar órdenes en espera en " + account.Name + ": " + ex.Message);
+					return 0;
+				}
+			}
+			return batch.Count;
+		}
+
+		private int CountPendingEntries(Account account)
+		{
+			if (account == null) return 0;
+			int signed = SignedQty(FindPosition(account));
+			int count = 0;
+			foreach (Order order in Snapshot(account))
+				if (IsPendingEntryOrder(order, signed)) count++;
+			return count;
 		}
 
 		private int CancelNamed(Account account, string name)
 		{
 			List<Order> batch = new List<Order>();
 			foreach (Order order in Snapshot(account))
-				if (order.Instrument != null && order.Instrument.FullName == Instrument.FullName && order.Name == name && IsWorking(order))
+				if (MatchesInstrument(order.Instrument) && order.Name == name && IsCancelable(order))
 					batch.Add(order);
-			if (batch.Count > 0) account.Cancel(batch.ToArray());
+			if (batch.Count > 0)
+			{
+				try { account.Cancel(batch.ToArray()); }
+				catch (Exception ex) { Log("Error cancelando " + name + ": " + ex.Message); }
+			}
 			return batch.Count;
 		}
 
@@ -1545,7 +1922,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			int count = 0;
 			foreach (Order order in Snapshot(account))
-				if (order.Instrument != null && order.Instrument.FullName == Instrument.FullName && order.Name == name && IsWorking(order))
+				if (MatchesInstrument(order.Instrument) && order.Name == name && IsWorking(order))
 					count++;
 			return count;
 		}
@@ -1560,12 +1937,23 @@ namespace NinjaTrader.NinjaScript.Indicators
 			lock (Managers)
 			{
 				RiskControlCash current;
-				if (!ManagerByInstrument.TryGetValue(Instrument.FullName, out current) || current == null)
+				bool canTake = !ManagerByInstrument.TryGetValue(Instrument.FullName, out current)
+					|| current == null
+					|| current == this
+					|| current.State == State.Terminated
+					|| current.State == State.Finalized
+					|| current.panel == null
+					|| (ChartControl != null && current.ChartControl == ChartControl);
+				if (canTake)
 				{
+					if (current != null && current != this) current.isManager = false;
 					ManagerByInstrument[Instrument.FullName] = this;
 					isManager = true;
 				}
-				else isManager = current == this;
+				else
+				{
+					isManager = false;
+				}
 			}
 		}
 
@@ -1585,6 +1973,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			foreach (Account account in Account.All)
 			{
 				account.ExecutionUpdate += OnExecution;
+				account.OrderUpdate += OnOrderUpdate;
 				account.PositionUpdate += OnPositionUpdate;
 			}
 			subscribed = true;
@@ -1596,6 +1985,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			foreach (Account account in Account.All)
 			{
 				account.ExecutionUpdate -= OnExecution;
+				account.OrderUpdate -= OnOrderUpdate;
 				account.PositionUpdate -= OnPositionUpdate;
 			}
 			subscribed = false;

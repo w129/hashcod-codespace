@@ -76,6 +76,25 @@ RUN go test ./internal/convert ./internal/sheet ./internal/meeting ./internal/fi
     && go build -trimpath -ldflags="-s -w" -o /out/hashcod-docmd ./cmd/docmd \
     && test -s /out/opencriptg-server && test -s /out/hashcod-docmd
 
+# Botica de Cápsulas de Commit (/CCS): núcleo criptográfico Rust (Dilithium-5 ML-DSA-87 + AES-256-GCM + ZIP) y servidor Go.
+FROM mirror.gcr.io/library/rust:1-alpine AS ccs-botica-rust-builder
+RUN apk add --no-cache musl-dev
+WORKDIR /src
+COPY ccs-botica/botica-rust/Cargo.toml ccs-botica/botica-rust/Cargo.lock ./
+COPY ccs-botica/botica-rust/src ./src
+RUN RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --locked \
+    && cp target/release/botica-core /out-botica-core \
+    && test -s /out-botica-core
+
+FROM mirror.gcr.io/library/golang:1.24-alpine AS ccs-botica-go-builder
+ENV GOTOOLCHAIN=local CGO_ENABLED=0
+WORKDIR /src
+COPY ccs-botica/botica-go/go.mod ccs-botica/botica-go/go.sum ./
+RUN go mod download
+COPY ccs-botica/botica-go/ ./
+RUN go build -trimpath -ldflags="-s -w" -o /out/ccs-botica-server . \
+    && test -s /out/ccs-botica-server
+
 # Bun binaries from the official Debian image; no GitHub release download in RUN.
 FROM oven/bun:1-debian AS bun-runtime
 
@@ -140,10 +159,12 @@ COPY --from=caddy-builder /usr/bin/caddy /usr/local/bin/caddy
 RUN chmod +x /usr/local/bin/caddy
 COPY --from=opencriptg-builder /out/opencriptg-server /usr/local/bin/opencriptg-server
 COPY --from=ai-relay-builder /out/hashcod-ai-relay /usr/local/bin/hashcod-ai-relay
+COPY --from=ccs-botica-rust-builder /out-botica-core /usr/local/bin/ccs-botica-core
+COPY --from=ccs-botica-go-builder /out/ccs-botica-server /usr/local/bin/ccs-botica-server
 # «hashcod ver» de Hashcod Command: el conversor a Markdown de OpencriptG como programa aparte (hashcod-file-text.php).
 COPY --from=opencriptg-builder /out/hashcod-docmd /usr/local/bin/hashcod-docmd
 # Motores opcionales del Convertidor de archivos de OpencriptG (audio/vídeo, documentos, imágenes, PostScript).
-RUN chmod 0755 /usr/local/bin/opencriptg-server /usr/local/bin/hashcod-docmd \
+RUN chmod 0755 /usr/local/bin/opencriptg-server /usr/local/bin/hashcod-docmd /usr/local/bin/ccs-botica-core /usr/local/bin/ccs-botica-server \
     && apt-get update && apt-get install -y --no-install-recommends ffmpeg pandoc imagemagick ghostscript \
     && rm -rf /var/lib/apt/lists/*
 

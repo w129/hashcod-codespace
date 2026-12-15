@@ -148,7 +148,7 @@ http://:{$PORT:8000} {
 	}
 
 	# Bloqueo de herramientas internas peligrosas en producción pública.
-	@privateMcp path /mcp /mcp/* /minired-runtime /minired-runtime/* /internal/minired /internal/minired/* /tools/markdown-edit /tools/markdown-edit/*
+	@privateMcp path /mcp /mcp/* /minired-runtime /minired-runtime/* /internal/minired /internal/minired/* /tools/markdown-edit /tools/markdown-edit/* /ccs-botica /ccs-botica/*
 	handle @privateMcp {
 		header Cache-Control "no-store"
 		respond "Not Found" 404
@@ -222,6 +222,20 @@ http://:{$PORT:8000} {
 			transport http {
 				dial_timeout 3s
 				response_header_timeout 300s
+			}
+		}
+	}
+
+	# Botica de Cápsulas de Commit (/CCS): Go + Rust Dilithium-5 en 127.0.0.1:8088.
+	@boticaCcs path /CCS /CCS/* /ccs /ccs/*
+	handle @boticaCcs {
+		reverse_proxy 127.0.0.1:8088 {
+			flush_interval -1
+			header_up X-Forwarded-Host {host}
+			header_up X-Forwarded-Proto {http.request.header.X-Forwarded-Proto}
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 120s
 			}
 		}
 	}
@@ -416,6 +430,8 @@ http://:{$PORT:8000} {
 		not path /third_party/filecodebox/*
 		# GitDock (docs/GITDOCK.md): su protocolo lo responde PHP (y el WSS, ai-relay), nunca el servidor de archivos
 		not path /gitdock/*
+		# Botica CCS (/CCS): sus archivos fuente nunca se sirven directamente; solo vía reverse_proxy en /CCS
+		not path /ccs-botica/*
 	}
 	handle @static {
 		root * /var/www/html
@@ -430,7 +446,7 @@ http://:{$PORT:8000} {
 
 		file_server {
 			precompressed gzip
-			hide .git data_storage uploads supabase vendor node_modules review-backend sandbox-runner tools/review tools/markdown-edit skill-chat mcp minired-runtime third_party/filecodebox
+			hide .git data_storage uploads supabase vendor node_modules review-backend sandbox-runner tools/review tools/markdown-edit skill-chat mcp minired-runtime third_party/filecodebox ccs-botica
 		}
 	}
 

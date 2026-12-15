@@ -149,6 +149,29 @@ if [ -x /usr/local/bin/opencriptg-server ]; then
   echo "[l8] opencriptg on 127.0.0.1:8090 (/admin/opencriptg/)"
 fi
 
+# Botica de Cápsulas de Commit (/CCS): servidor Go + núcleo Rust Dilithium-5 en 127.0.0.1:8088.
+if [ -x /usr/local/bin/ccs-botica-server ] && [ -d /var/www/html/ccs-botica ]; then
+  ccs_data=/var/www/html/data_storage/ccs-botica
+  mkdir -p "$ccs_data/exports"
+  if [ "$(id -u)" = "0" ]; then chown -R l8user:l8group "$ccs_data"; ccs_run="gosu l8user"; else ccs_run=""; fi
+  touch /tmp/l8-ccs-botica.log; chmod 666 /tmp/l8-ccs-botica.log
+  (
+    while true; do
+      HOME=/home/l8user CCS_RUST_BIN=/usr/local/bin/ccs-botica-core CCS_PYTHON_BIN=/opt/l8-py/bin/python \
+        $ccs_run /usr/local/bin/ccs-botica-server \
+        -port 8088 -http \
+        -root /var/www/html/ccs-botica \
+        -data-dir "$ccs_data" \
+        -base-path /CCS \
+        -public \
+        -public-host "hashcodcodespace.dev,www.hashcodcodespace.dev"
+      echo "[l8] ccs-botica exited ($?); restarting in 5s"
+      sleep 5
+    done
+  ) >>/tmp/l8-ccs-botica.log 2>&1 &
+  echo "[l8] ccs-botica on 127.0.0.1:8088 (/CCS/)"
+fi
+
 # OpencriptG › Consigna (docs/OPENCRIPTG_CONSIGNA.md): FileCodeBox (third_party/filecodebox, LGPL-3.0, sin modificar) en 127.0.0.1:8097,
 # solo por HTTPS (certificado propio en data_storage/consigna-tls, que la plataforma fija y verifica) y nunca expuesto: la plataforma lo usa por HTTPS y entrega lo guardado en /c/<código>.<firma>. Sus datos (base SQLite + archivos) viven en
 # data_storage/filecodebox; sin Railway Volume, scripts/consigna.php los restaura al arrancar desde el almacén compartido (copia cifrada) y

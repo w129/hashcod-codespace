@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.68.0",
+  "version": "200.68.1",
   "channel": "stable",
-  "publishedAt": "2026-12-15T22:17:02Z",
+  "publishedAt": "2026-12-15T22:56:00Z",
   "history": [
+    {
+      "version": "200.68.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T22:56:00Z",
+      "title": "Trader Assistant V2 ya compila en NinjaTrader",
+      "changes": [
+        "El método Tick() chocaba con Tick(int) de NinjaTrader (CS0111 y CS0121). El tamaño de tick ahora es MinTick() y el reloj del panel es Pulse().",
+        "El panel muestra en la misma tarjeta el riesgo, los cinco objetivos, el break even, el trailing, el fondeo y el copytrading."
+      ]
+    },
     {
       "version": "200.68.0",
       "channel": "stable",
@@ -483,15 +493,6 @@
       "changes": [
         "El traductor al inglés ahora traduce el título, la descripción y los comentarios de los bloques Trace, las etiquetas de los diagramas y los comentarios de los bloques de código",
         "Nunca toca el código, los datos JSON ni los identificadores"
-      ]
-    },
-    {
-      "version": "200.41.2",
-      "channel": "stable",
-      "publishedAt": "2026-12-04T22:50:14Z",
-      "title": "Editor MCSI siempre actualizado",
-      "changes": [
-        "El editor ya no se queda con la versión vieja guardada en el navegador: el traductor y los iconos nuevos aparecen tras cada despliegue"
       ]
     }
   ]

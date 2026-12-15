@@ -149,7 +149,7 @@ if [ -x /usr/local/bin/opencriptg-server ]; then
   echo "[l8] opencriptg on 127.0.0.1:8090 (/admin/opencriptg/)"
 fi
 
-# Botica de Cápsulas de Commit (/CCS): servidor Go + núcleo Rust Dilithium-5 en 127.0.0.1:8088.
+# CRSM (/CRSM): servidor Go + núcleo Rust Dilithium-5 en 127.0.0.1:8088.
 # Sus datos viven en data_storage/ccs-botica. Sin Railway Volume, scripts/ccs-botica-backup.php los restaura al arrancar desde
 # el almacén PostgreSQL compartido (o Supabase Storage), cifrados con AES-256-GCM, y sincroniza cada 15s si hubo cambios.
 if [ -x /usr/local/bin/ccs-botica-server ] && [ -d /var/www/html/ccs-botica ]; then
@@ -179,14 +179,14 @@ if [ -x /usr/local/bin/ccs-botica-server ] && [ -d /var/www/html/ccs-botica ]; t
         -port 8088 -http \
         -root /var/www/html/ccs-botica \
         -data-dir "$ccs_data" \
-        -base-path /CCS \
+        -base-path /CRSM \
         -public \
         -public-host "hashcodcodespace.dev,www.hashcodcodespace.dev"
       echo "[l8] ccs-botica exited ($?); restarting in 5s"
       sleep 5
     done
   ) >>/tmp/l8-ccs-botica.log 2>&1 &
-  echo "[l8] ccs-botica on 127.0.0.1:8088 (/CCS/)"
+  echo "[l8] ccs-botica on 127.0.0.1:8088 (/CRSM/)"
 fi
 
 # OpencriptG › Consigna (docs/OPENCRIPTG_CONSIGNA.md): FileCodeBox (third_party/filecodebox, LGPL-3.0, sin modificar) en 127.0.0.1:8097,

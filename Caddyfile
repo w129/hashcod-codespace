@@ -226,8 +226,8 @@ http://:{$PORT:8000} {
 		}
 	}
 
-	# Botica de Cápsulas de Commit (/CCS): Go + Rust Dilithium-5 en 127.0.0.1:8088.
-	@boticaCcs path /CCS /CCS/* /ccs /ccs/*
+	# CRSM (/CRSM): Go + Rust Dilithium-5 en 127.0.0.1:8088. /CCS redirige dentro del servidor.
+	@boticaCcs path /CRSM /CRSM/* /crsm /crsm/* /CCS /CCS/* /ccs /ccs/*
 	handle @boticaCcs {
 		reverse_proxy 127.0.0.1:8088 {
 			flush_interval -1
@@ -430,7 +430,7 @@ http://:{$PORT:8000} {
 		not path /third_party/filecodebox/*
 		# GitDock (docs/GITDOCK.md): su protocolo lo responde PHP (y el WSS, ai-relay), nunca el servidor de archivos
 		not path /gitdock/*
-		# Botica CCS (/CCS): sus archivos fuente nunca se sirven directamente; solo vía reverse_proxy en /CCS
+		# CRSM: sus archivos fuente nunca se sirven directamente; solo vía reverse_proxy en /CRSM
 		not path /ccs-botica/*
 	}
 	handle @static {

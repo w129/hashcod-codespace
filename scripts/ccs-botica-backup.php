@@ -1,5 +1,5 @@
 <?php
-// Copia cifrada de la base de datos y exports de CCS Capsule laboratory (/CCS), para no perder las cápsulas en cada
+// Copia cifrada de la base de datos y exports de CRSM (/CRSM), para no perder las cápsulas en cada
 // despliegue de Railway aunque el servicio no tenga Volume. Destino: el almacén PostgreSQL compartido de la plataforma
 // (shared-kv.php, HASHCOD_STATE_DATABASE_URL / HASHCOD_SEAL_DATABASE_URL) o, si no está, Supabase Storage.
 //

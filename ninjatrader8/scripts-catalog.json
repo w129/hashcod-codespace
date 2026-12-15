@@ -125,10 +125,10 @@
         "copytrading",
         "degradado"
       ],
-      "lines": 3100,
-      "bytes": 120993,
-      "size_label": "118.2 KB",
-      "sha256": "100d03d33751acacacfa39271283f75cdcda98bd110cb5b0bcd0415fd4c88d39"
+      "lines": 3297,
+      "bytes": 133011,
+      "size_label": "129.9 KB",
+      "sha256": "3c48915e0e72261b23ca55ca562fabe1c0a065ee87e09d186201143944793f72"
     },
     {
       "file": "RccPriorDay.cs",

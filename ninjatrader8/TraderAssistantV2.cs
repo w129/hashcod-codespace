@@ -621,6 +621,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			});
 
 			stack.Children.Add(PairRow(OrderButton("Buy Mkt", "BuyMkt"), OrderButton("Sell Mkt", "SellMkt")));
+			stack.Children.Add(PairRow(OrderButton("Buy Lmt", "BuyLmt"), OrderButton("Sell Lmt", "SellLmt")));
 			stack.Children.Add(PairRow(OrderButton("Buy Ask", "BuyAsk"), OrderButton("Sell Ask", "SellAsk")));
 			stack.Children.Add(PairRow(OrderButton("Buy Bid", "BuyBid"), OrderButton("Sell Bid", "SellBid")));
 			stack.Children.Add(PairRow(OrderButton("Rev", "Rev"), OrderButton("Close", "Close")));
@@ -690,6 +691,15 @@ namespace NinjaTrader.NinjaScript.Indicators
 			};
 			copyBox.TextChanged += delegate { CuentasSeguidoras = copyBox.Text ?? ""; };
 			stack.Children.Add(copyBox);
+			stack.Children.Add(PairRow(
+				CycleButton(CopySizeLabel, delegate { TamanoCopia = TamanoCopia == Tav2CopySize.Igual ? Tav2CopySize.RiesgoPropio : TamanoCopia == Tav2CopySize.RiesgoPropio ? Tav2CopySize.AsignacionManual : Tav2CopySize.Igual; }),
+				CycleButton(CopyStopLabel, delegate { StopCopia = StopCopia == Tav2CopyStop.Replicada ? Tav2CopyStop.Local : Tav2CopyStop.Replicada; })));
+			TextBox topeCopia = NumBox(TopeCopia.ToString(CultureInfo.InvariantCulture));
+			OnNum(topeCopia, delegate(double v) { TopeCopia = (int)v; });
+			stack.Children.Add(Caption("Tope por seguidora (0 = sin tope)"));
+			stack.Children.Add(topeCopia);
+
+			AddTradingFunctions(stack);
 
 			Button save = DarkButton("Guardar como predeterminado", Color.FromRgb(52, 52, 56));
 			save.Click += delegate { SaveDefaults(); SetStatus("Plantilla guardada. La proxima vez que cargues el indicador usa estos valores."); };
@@ -716,7 +726,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			RefreshPlanText();
 			RefreshCoach();
 			timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
-			timer.Tick += delegate { Tick(); };
+			timer.Tick += delegate { Pulse(); };
 			timer.Start();
 			SetStatus("Pulsa Autorizar. Arrastra la linea roja del plano para el stop: la cantidad y el texto se actualizan.");
 		}
@@ -858,6 +868,191 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return new TextBlock { Text = text, Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)), FontSize = 10, Margin = new Thickness(2, 6, 0, 1) };
 		}
 
+		private string CopySizeLabel()
+		{
+			if (TamanoCopia == Tav2CopySize.RiesgoPropio) return "Copia: riesgo";
+			if (TamanoCopia == Tav2CopySize.AsignacionManual) return "Copia: manual";
+			return "Copia: igual";
+		}
+
+		private string CopyStopLabel()
+		{
+			return StopCopia == Tav2CopyStop.Local ? "Stop: local" : "Stop: replicado";
+		}
+
+		private Button CycleButton(Func<string> label, Action step)
+		{
+			Button b = DarkButton(label(), Color.FromRgb(58, 70, 84));
+			b.Click += delegate { step(); b.Content = label(); RefreshPlanText(); RequestPaint(); };
+			return b;
+		}
+
+		private Button SwitchButton(string onText, string offText, Func<bool> read, Action<bool> write)
+		{
+			Button b = DarkButton(read() ? onText : offText, read() ? Color.FromRgb(58, 70, 84) : Color.FromRgb(52, 52, 56));
+			b.Click += delegate
+			{
+				bool next = !read();
+				write(next);
+				b.Content = next ? onText : offText;
+				b.Background = Freeze(next ? Color.FromRgb(58, 70, 84) : Color.FromRgb(52, 52, 56));
+				RefreshPlanText();
+				RequestPaint();
+			};
+			return b;
+		}
+
+		private TextBox NumBox(string text)
+		{
+			return new TextBox
+			{
+				Text = text,
+				Background = Freeze(Color.FromRgb(7, 8, 10)),
+				Foreground = Freeze(Color.FromRgb(230, 228, 223)),
+				BorderBrush = LineBrush,
+				BorderThickness = new Thickness(1),
+				Padding = new Thickness(6, 3, 6, 3),
+				Margin = new Thickness(2, 1, 2, 1),
+				FontSize = 12,
+				CaretBrush = Brushes.White,
+				HorizontalContentAlignment = HorizontalAlignment.Right
+			};
+		}
+
+		private void OnNum(TextBox box, Action<double> apply)
+		{
+			Action commit = delegate
+			{
+				double v;
+				string raw = (box.Text ?? "").Trim().Replace(',', '.');
+				if (!double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out v)) return;
+				apply(v);
+				RefreshPlanText();
+				RequestPaint();
+			};
+			box.LostFocus += delegate { commit(); };
+			box.KeyDown += delegate(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) commit(); };
+		}
+
+		private Grid TpEditor(string name, Func<bool> on, Action<bool> setOn, Func<double> ratio, Action<double> setRatio, Func<int> pct, Action<int> setPct)
+		{
+			Button tog = SwitchButton(name, name + " off", on, setOn);
+			TextBox ratioBox = NumBox(ratio().ToString("0.##", CultureInfo.InvariantCulture));
+			TextBox pctBox = NumBox(pct().ToString(CultureInfo.InvariantCulture));
+			OnNum(ratioBox, setRatio);
+			OnNum(pctBox, delegate(double v) { setPct((int)v); });
+			Grid g = new Grid();
+			g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(86) });
+			g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+			g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(54) });
+			Grid.SetColumn(tog, 0);
+			Grid.SetColumn(ratioBox, 1);
+			Grid.SetColumn(pctBox, 2);
+			g.Children.Add(tog);
+			g.Children.Add(ratioBox);
+			g.Children.Add(pctBox);
+			return g;
+		}
+
+		private void AddTradingFunctions(StackPanel stack)
+		{
+			stack.Children.Add(Caption("Riesgo: dinero o % de la cuenta. El plano redondea al entero mas cercano."));
+			stack.Children.Add(SwitchButton("Riesgo %", "Riesgo $", delegate { return ModoRiesgo == Tav2RiskMode.Porcentaje; }, delegate(bool on) { ModoRiesgo = on ? Tav2RiskMode.Porcentaje : Tav2RiskMode.Dinero; }));
+			TextBox dinero = NumBox(RiesgoDinero.ToString(CultureInfo.InvariantCulture));
+			TextBox pct = NumBox(RiesgoPorcentaje.ToString(CultureInfo.InvariantCulture));
+			OnNum(dinero, delegate(double v) { RiesgoDinero = v; });
+			OnNum(pct, delegate(double v) { RiesgoPorcentaje = v; });
+			stack.Children.Add(PairRowBox("Dinero $", dinero, "% cuenta", pct));
+			TextBox tope = NumBox(MaxContratos.ToString(CultureInfo.InvariantCulture));
+			OnNum(tope, delegate(double v) { MaxContratos = (int)v; });
+			stack.Children.Add(Caption("Tope de contratos (0 = sin tope, prop firm)"));
+			stack.Children.Add(tope);
+			stack.Children.Add(SwitchButton("Cantidad auto ON", "Cantidad auto OFF", delegate { return AutoCantidad; }, delegate(bool v) { AutoCantidad = v; if (v) qtyPinned = false; }));
+			stack.Children.Add(SwitchButton("Chart Trader ON", "Chart Trader OFF", delegate { return AutoChartTrader; }, delegate(bool v) { AutoChartTrader = v; }));
+			stack.Children.Add(SwitchButton("Sugerir micro ON", "Sugerir micro OFF", delegate { return SugerirMicro; }, delegate(bool v) { SugerirMicro = v; }));
+
+			stack.Children.Add(Caption("Costos que se restan del riesgo (comision ida y vuelta + slippage)"));
+			TextBox comision = NumBox(ComisionPorLado.ToString(CultureInfo.InvariantCulture));
+			TextBox slip = NumBox(SlippageTicks.ToString(CultureInfo.InvariantCulture));
+			OnNum(comision, delegate(double v) { ComisionPorLado = v; });
+			OnNum(slip, delegate(double v) { SlippageTicks = (int)v; });
+			stack.Children.Add(PairRowBox("Comision", comision, "Slip ticks", slip));
+
+			stack.Children.Add(Caption("Fondeo: si el trade se pasa, no calcula ni envia"));
+			TextBox daily = NumBox(PerdidaMaximaDiaria.ToString(CultureInfo.InvariantCulture));
+			TextBox dd = NumBox(TrailingDrawdownMax.ToString(CultureInfo.InvariantCulture));
+			OnNum(daily, delegate(double v) { PerdidaMaximaDiaria = v; });
+			OnNum(dd, delegate(double v) { TrailingDrawdownMax = v; });
+			stack.Children.Add(PairRowBox("Perdida dia", daily, "Drawdown", dd));
+
+			stack.Children.Add(Caption("Hasta 5 objetivos: ratio R y % de contratos"));
+			stack.Children.Add(TpEditor("TP1", delegate { return Tp1On; }, delegate(bool v) { Tp1On = v; }, delegate { return Tp1R; }, delegate(double v) { Tp1R = v; }, delegate { return Tp1Pct; }, delegate(int v) { Tp1Pct = v; }));
+			stack.Children.Add(TpEditor("TP2", delegate { return Tp2On; }, delegate(bool v) { Tp2On = v; }, delegate { return Tp2R; }, delegate(double v) { Tp2R = v; }, delegate { return Tp2Pct; }, delegate(int v) { Tp2Pct = v; }));
+			stack.Children.Add(TpEditor("TP3", delegate { return Tp3On; }, delegate(bool v) { Tp3On = v; }, delegate { return Tp3R; }, delegate(double v) { Tp3R = v; }, delegate { return Tp3Pct; }, delegate(int v) { Tp3Pct = v; }));
+			stack.Children.Add(TpEditor("TP4", delegate { return Tp4On; }, delegate(bool v) { Tp4On = v; }, delegate { return Tp4R; }, delegate(double v) { Tp4R = v; }, delegate { return Tp4Pct; }, delegate(int v) { Tp4Pct = v; }));
+			stack.Children.Add(TpEditor("TP5", delegate { return Tp5On; }, delegate(bool v) { Tp5On = v; }, delegate { return Tp5R; }, delegate(double v) { Tp5R = v; }, delegate { return Tp5Pct; }, delegate(int v) { Tp5Pct = v; }));
+
+			stack.Children.Add(Caption("Despues de entrar: break even y trailing. El stop real se mueve."));
+			stack.Children.Add(SwitchButton("Gestion auto ON", "Gestion auto OFF", delegate { return GestionAutomatica; }, delegate(bool v) { GestionAutomatica = v; }));
+			TextBox be = NumBox(BreakEvenEnR.ToString(CultureInfo.InvariantCulture));
+			TextBox beTicks = NumBox(BeOffsetTicks.ToString(CultureInfo.InvariantCulture));
+			OnNum(be, delegate(double v) { BreakEvenEnR = v; });
+			OnNum(beTicks, delegate(double v) { BeOffsetTicks = (int)v; });
+			stack.Children.Add(PairRowBox("BE en R", be, "BE ticks", beTicks));
+			stack.Children.Add(SwitchButton("BE en TP1 ON", "BE en TP1 OFF", delegate { return BeEnTp1; }, delegate(bool v) { BeEnTp1 = v; }));
+			TextBox trailFrom = NumBox(TrailingDesdeR.ToString(CultureInfo.InvariantCulture));
+			TextBox trailDist = NumBox(DistanciaTrailingR.ToString(CultureInfo.InvariantCulture));
+			OnNum(trailFrom, delegate(double v) { TrailingDesdeR = v; });
+			OnNum(trailDist, delegate(double v) { DistanciaTrailingR = v; });
+			stack.Children.Add(PairRowBox("Trail desde R", trailFrom, "Distancia R", trailDist));
+			stack.Children.Add(SwitchButton("Trail ATR", "Trail estructura", delegate { return ModoTrailing == Tav2TrailMode.Atr; }, delegate(bool v) { ModoTrailing = v ? Tav2TrailMode.Atr : Tav2TrailMode.Estructura; }));
+
+			stack.Children.Add(Caption("Iman del plano, alerta y lo que se lee en el grafico"));
+			stack.Children.Add(SwitchButton("Iman ON", "Iman OFF", delegate { return ImanActivo; }, delegate(bool v) { ImanActivo = v; }));
+			TextBox iman = NumBox(ImanTicks.ToString(CultureInfo.InvariantCulture));
+			TextBox margen = NumBox(MargenTicks.ToString(CultureInfo.InvariantCulture));
+			OnNum(iman, delegate(double v) { ImanTicks = Math.Max(1, (int)v); });
+			OnNum(margen, delegate(double v) { MargenTicks = (int)v; });
+			stack.Children.Add(PairRowBox("Iman ticks", iman, "Margen", margen));
+			stack.Children.Add(SwitchButton("Alerta ON", "Alerta OFF", delegate { return AlertasActivas; }, delegate(bool v) { AlertasActivas = v; }));
+			TextBox alerta = NumBox(AlertTicks.ToString(CultureInfo.InvariantCulture));
+			OnNum(alerta, delegate(double v) { AlertTicks = Math.Max(1, (int)v); });
+			stack.Children.Add(Caption("Alerta de proximidad (ticks)"));
+			stack.Children.Add(alerta);
+			stack.Children.Add(SwitchButton("Texto derecha", "Texto izquierda", delegate { return TextoALaDerecha; }, delegate(bool v) { TextoALaDerecha = v; }));
+			stack.Children.Add(SwitchButton("Sombra ON", "Sombra OFF", delegate { return SombraActiva; }, delegate(bool v) { SombraActiva = v; }));
+			stack.Children.Add(PairRow(
+				SwitchButton("Contratos", "Contratos off", delegate { return VerContratos; }, delegate(bool v) { VerContratos = v; }),
+				SwitchButton("Dinero", "Dinero off", delegate { return VerDineroTotal; }, delegate(bool v) { VerDineroTotal = v; })));
+			stack.Children.Add(PairRow(
+				SwitchButton("Ticks T", "Ticks off", delegate { return VerTicks; }, delegate(bool v) { VerTicks = v; }),
+				SwitchButton("Precios", "Precios off", delegate { return VerPrecios; }, delegate(bool v) { VerPrecios = v; })));
+			stack.Children.Add(PairRow(
+				SwitchButton("Ratios", "Ratios off", delegate { return VerRatios; }, delegate(bool v) { VerRatios = v; }),
+				SwitchButton("Etiquetas", "Etiquetas off", delegate { return VerEtiquetas; }, delegate(bool v) { VerEtiquetas = v; })));
+			Button atm = DarkButton("Guardar ATM del plano", Color.FromRgb(58, 70, 84));
+			atm.Click += delegate { WriteAtm(); SetStatus("Plantilla ATM escrita en Documentos\\NinjaTrader 8\\templates\\AtmStrategy. La orden la manda este panel, no el ATM."); };
+			stack.Children.Add(atm);
+		}
+
+		private Grid PairRowBox(string leftCaption, TextBox left, string rightCaption, TextBox right)
+		{
+			Grid g = new Grid();
+			g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+			g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+			StackPanel a = new StackPanel();
+			a.Children.Add(Caption(leftCaption));
+			a.Children.Add(left);
+			StackPanel b = new StackPanel();
+			b.Children.Add(Caption(rightCaption));
+			b.Children.Add(right);
+			Grid.SetColumn(a, 0);
+			Grid.SetColumn(b, 1);
+			g.Children.Add(a);
+			g.Children.Add(b);
+			return g;
+		}
+
 		private static Border ReadOnlyCell(string text)
 		{
 			return new Border
@@ -944,6 +1139,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 					case "SellAsk": Propose(OrderAction.Sell, OrderType.Limit, Ask()); break;
 					case "BuyBid": Propose(OrderAction.Buy, OrderType.Limit, Bid()); break;
 					case "SellBid": Propose(OrderAction.Sell, OrderType.Limit, Bid()); break;
+					case "BuyLmt": drawingLimitAtEntry = true; Propose(OrderAction.Buy, OrderType.Limit, drawingReady ? entryPrice : Ask()); break;
+					case "SellLmt": drawingLimitAtEntry = true; Propose(OrderAction.Sell, OrderType.Limit, drawingReady ? entryPrice : Bid()); break;
 					case "Rev": ProposeReverse(); break;
 					case "Close": ProposeClose(); break;
 				}
@@ -1058,7 +1255,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ratios = new double[] { RiesgoBeneficio };
 				weights = new int[] { 100 };
 			}
-			double tick = Tick();
+			double tick = MinTick();
 			if (tick <= 0) { SetStatus("Este instrumento no tiene tick. No envio la orden."); return; }
 			if (useStops)
 			{
@@ -1429,7 +1626,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private void PlaceFollowerProtection(Account follower, int quantity, double avg)
 		{
 			if (follower == null || plan == null || quantity < 1) return;
-			double tick = Tick();
+			double tick = MinTick();
 			if (tick <= 0) return;
 			double[] ratios = plan.Ratios ?? new double[] { 1 };
 			int[] weights = plan.Weights ?? new int[] { 100 };
@@ -1474,7 +1671,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 					if (stop.Instrument == null || !string.Equals(stop.Instrument.FullName, Instrument.FullName, StringComparison.OrdinalIgnoreCase)) continue;
 					if (stop.Name == null || stop.Name.IndexOf("TAV2-STOP", StringComparison.Ordinal) != 0) continue;
 					if (!CanModify(stop)) continue;
-					bool improves = longSide ? desired > stop.StopPrice + Tick() * 0.5 : desired < stop.StopPrice - Tick() * 0.5;
+					bool improves = longSide ? desired > stop.StopPrice + MinTick() * 0.5 : desired < stop.StopPrice - MinTick() * 0.5;
 					if (!improves) continue;
 					stop.QuantityChanged = stop.Quantity;
 					stop.StopPriceChanged = desired;
@@ -1563,7 +1760,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		#endregion
 
 		#region Barra 6 - Riesgo costos y fondeo
-		private double Tick()
+		private double MinTick()
 		{
 			try
 			{
@@ -1587,7 +1784,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private double RoundPts(double pts)
 		{
-			double tick = Tick();
+			double tick = MinTick();
 			if (tick <= 0) return pts;
 			return Math.Max(Math.Round(pts / tick) * tick, tick);
 		}
@@ -1725,7 +1922,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private double FeePerContract(double pointValue)
 		{
-			double tick = Tick();
+			double tick = MinTick();
 			return Math.Max(0, ComisionPorLado) * 2 + Math.Max(0, SlippageTicks) * (tick > 0 ? tick : 0) * Math.Max(0, pointValue);
 		}
 
@@ -1834,7 +2031,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private List<string> Warnings(double atrPts)
 		{
 			List<string> list = new List<string>();
-			double tick = Tick();
+			double tick = MinTick();
 			if (tick > 0 && atrPts > 0)
 			{
 				double atrTicks = atrPts / tick;
@@ -1873,7 +2070,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		#endregion
 
 		#region Barra 7 - Stop real, break even y trailing
-		private void Tick()
+		private void Pulse()
 		{
 			try
 			{
@@ -1902,7 +2099,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private void EnsureDrawing()
 		{
 			if (drawingReady || lastPrice <= 0) return;
-			double tick = Tick();
+			double tick = MinTick();
 			if (tick <= 0) return;
 			double dist = AtrPoints();
 			dist = dist > 0 ? RoundPts(dist * MultiplicadorStop) : tick * 20;
@@ -1976,7 +2173,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			else if (!plan.BreakEvenDone && fav >= beAt)
 			{
 				int extra = BeOffsetTicksForCost();
-				desired = avg + plan.Sign * Tick() * extra;
+				desired = avg + plan.Sign * MinTick() * extra;
 				why = "break even (el precio avanzo " + fav.ToString("0.##", CultureInfo.InvariantCulture) + " pts, umbral " + beAt.ToString("0.##", CultureInfo.InvariantCulture) + ")";
 			}
 			if (desired == 0) return;
@@ -1986,7 +2183,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private int BeOffsetTicksForCost()
 		{
 			int minTicks = Math.Max(0, BeOffsetTicks);
-			double tick = Tick();
+			double tick = MinTick();
 			double pv = PointValue();
 			double perTick = tick * pv;
 			if (perTick <= 0) return Math.Max(1, minTicks);
@@ -1996,7 +2193,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private double TrailPrice(bool longSide, double market)
 		{
-			double tick = Tick();
+			double tick = MinTick();
 			double dist = plan.StopPts * DistanciaTrailingR;
 			double desired;
 			if (ModoTrailing == Tav2TrailMode.Estructura && CurrentBar >= TrailBarras)
@@ -2016,7 +2213,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private void PlaceProtection(int quantity, double avg)
 		{
-			double tick = Tick();
+			double tick = MinTick();
 			if (tick <= 0 || plan == null || account == null) return;
 			double[] ratios = plan.Ratios ?? new double[] { plan.TargetPts > 0 && plan.StopPts > 0 ? plan.TargetPts / plan.StopPts : 1 };
 			int[] weights = plan.Weights ?? new int[] { 100 };
@@ -2073,8 +2270,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (plan == null || account == null) return;
 			lastRepairUtc = DateTime.UtcNow;
-			double desired = plan.BreakEvenDone ? RoundTick(avg + plan.Sign * Tick() * Math.Max(1, BeOffsetTicks)) : RoundTick(avg - plan.Sign * plan.StopPts);
-			double tick = Tick();
+			double desired = plan.BreakEvenDone ? RoundTick(avg + plan.Sign * MinTick() * Math.Max(1, BeOffsetTicks)) : RoundTick(avg - plan.Sign * plan.StopPts);
+			double tick = MinTick();
 			double market = plan.Sign > 0 ? Bid() : Ask();
 			bool valid = plan.Sign > 0 ? desired <= market - tick : desired >= market + tick;
 			if (!valid)
@@ -2104,7 +2301,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private void MoveStops(bool longSide, double desired, string why)
 		{
-			double tick = Tick();
+			double tick = MinTick();
 			if (tick <= 0) return;
 			double market = longSide ? Bid() : Ask();
 			if (market <= 0) return;
@@ -2247,7 +2444,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 					double dist = Math.Abs(entryPrice - stopPrice);
 					SizeQuote q = ComputeSize(dist);
 					sb.Append("Plano " + (stopPrice < entryPrice ? "largo" : "corto") + ": stop en " + Px(stopPrice) + " (" + dist.ToString("0.##", CultureInfo.InvariantCulture) + " pts");
-					double tick = Tick();
+					double tick = MinTick();
 					if (tick > 0) sb.Append(", " + Math.Round(dist / tick).ToString("0", CultureInfo.InvariantCulture) + " T");
 					sb.Append("). ");
 					if (q.Block != "") sb.Append(q.Block);
@@ -2412,7 +2609,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			if (VerEtiquetas) sb.Append("Stop Loss ");
 			if (VerPrecios) sb.Append(Px(stopPrice) + " ");
 			if (VerPuntos) sb.Append(dist.ToString("0.##", CultureInfo.InvariantCulture) + " pts ");
-			double tick = Tick();
+			double tick = MinTick();
 			if (VerTicks && tick > 0) sb.Append(Math.Round(dist / tick).ToString("0", CultureInfo.InvariantCulture) + " T ");
 			SizeQuote q = ComputeSize(dist);
 			if (VerDineroContrato && q.Contracts > 0) sb.Append("$" + q.RiskPer.ToString("0.00", CultureInfo.InvariantCulture) + "/ct ");
@@ -2428,7 +2625,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			if (VerPrecios) sb.Append(Px(price) + " ");
 			double pts = Math.Abs(price - entryPrice);
 			if (VerPuntos) sb.Append(pts.ToString("0.##", CultureInfo.InvariantCulture) + " pts ");
-			double tick = Tick();
+			double tick = MinTick();
 			if (VerTicks && tick > 0) sb.Append(Math.Round(pts / tick).ToString("0", CultureInfo.InvariantCulture) + " T ");
 			double pv = PointValue();
 			SizeQuote q = ComputeSize(dist);
@@ -2463,7 +2660,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			try
 			{
 				if (plan == null) return;
-				double tick = Tick();
+				double tick = MinTick();
 				if (tick <= 0) return;
 				int stopTicks = Math.Max(1, (int)Math.Round(plan.StopPts / tick));
 				int[] parts = SplitContracts(Math.Max(1, plan.Contracts), plan.Weights ?? new int[] { 100 });
@@ -2632,7 +2829,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			}
 			if (dragMode == 1 || dragMode == 2)
 			{
-				double tick = Tick();
+				double tick = MinTick();
 				if (tick > 0 && Math.Abs(entryPrice - stopPrice) < tick)
 					stopPrice = RoundTick(entryPrice - (longSide ? tick * 4 : -tick * 4));
 			}
@@ -2662,7 +2859,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			price = RoundTick(price);
 			if (!ImanActivo) return price;
-			double tick = Tick();
+			double tick = MinTick();
 			if (tick <= 0) return price;
 			double best = 0;
 			double bestDist = ImanTicks * tick + tick;
@@ -2748,8 +2945,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private void WatchAlert()
 		{
-			if (!AlertasActivas || !drawingReady || Tick() <= 0 || lastPrice <= 0) return;
-			double ticks = Math.Abs(lastPrice - entryPrice) / Tick();
+			if (!AlertasActivas || !drawingReady || MinTick() <= 0 || lastPrice <= 0) return;
+			double ticks = Math.Abs(lastPrice - entryPrice) / MinTick();
 			if (ticks > AlertTicks) { alertArmed = true; return; }
 			if (!alertArmed || (DateTime.UtcNow - lastAlertUtc).TotalSeconds < 20) return;
 			alertArmed = false;

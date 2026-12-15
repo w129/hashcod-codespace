@@ -82,8 +82,9 @@ RUN apk add --no-cache musl-dev
 WORKDIR /src
 COPY ccs-botica/botica-rust/Cargo.toml ccs-botica/botica-rust/Cargo.lock ./
 COPY ccs-botica/botica-rust/src ./src
-RUN RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --locked \
-    && cp target/release/botica-core /out-botica-core \
+RUN TARGET="$(rustc -vV | awk '/^host:/ {print $2}')" \
+    && RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --locked --target "$TARGET" \
+    && cp "target/$TARGET/release/botica-core" /out-botica-core \
     && test -s /out-botica-core
 
 FROM mirror.gcr.io/library/golang:1.24-alpine AS ccs-botica-go-builder

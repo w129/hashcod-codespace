@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig, motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
@@ -24,6 +24,7 @@ import {
 } from './AnimateUi.jsx';
 import { ManualDialog, ManualIcon } from './ManualDialog.jsx';
 import { PlatformLogos } from './PlatformLogos.jsx';
+import { PullCord } from './PullCord.jsx';
 import { RepoCard } from './RepoCard.jsx';
 import {
   PadlockIcon,
@@ -70,11 +71,16 @@ export function NinjaTraderApp({
   initialBars,
   initialShadowUnlocked = false,
   initialBarsCount = 9,
+  initialTheme = 'light',
   whatsappUrl = '',
   cspNonce = '',
 }) {
   const reduced = useReducedMotion();
   const resolvedWhatsappUrl = whatsappUrl || SHADOW_WHATSAPP_URL;
+  const [theme, setTheme] = useState(initialTheme === 'dark' ? 'dark' : 'light');
+  const [cordLength, setCordLength] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 640 ? 74 : 136
+  );
   const [form, setForm] = useState(DEFAULT_FORM);
   const [scriptCategory, setScriptCategory] = useState('all');
   const [scriptQuery, setScriptQuery] = useState('');
@@ -95,6 +101,33 @@ export function NinjaTraderApp({
   const barsSectionRef = useRef(null);
   const scriptsSectionRef = useRef(null);
   const barsCount = bars.length || initialBarsCount || 9;
+
+  useEffect(() => {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', next === 'dark' ? '#09090b' : '#ffffff');
+    }
+    try {
+      window.localStorage.setItem('nt8-theme', next);
+    } catch (_) {
+      // Ignore storage access errors.
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia('(max-width: 640px)');
+    const sync = () => setCordLength(mq.matches ? 74 : 136);
+    sync();
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', sync);
+      return () => mq.removeEventListener('change', sync);
+    }
+    mq.addListener(sync);
+    return () => mq.removeListener(sync);
+  }, []);
 
   const updateField = useCallback((name, value) => {
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -320,6 +353,17 @@ export function NinjaTraderApp({
 
   return (
     <MotionConfig reducedMotion="user" nonce={cspNonce || undefined}>
+      <div className="nt8-pull-cord-dock">
+        <PullCord
+          id="nt8-theme-cord"
+          className="nt8-theme-cord"
+          length={cordLength}
+          checked={theme === 'dark'}
+          onCheckedChange={(isDark) => setTheme(isDark ? 'dark' : 'light')}
+          label={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+          title={theme === 'dark' ? 'Tira para modo claro' : 'Tira para modo oscuro'}
+        />
+      </div>
       <div className="nt8-shell">
         {/* Top bar */}
         <div className="nt8-topbar">

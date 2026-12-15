@@ -109,11 +109,12 @@ check(stripos($body, 'libreta') === false, 'se quitó el texto y diseño de libr
 check($cssStatus === 200 && stripos($cssHeaders, 'text/css') !== false, 'la hoja de estilos se sirve');
 check(str_contains($cssBody, '--nt8-bg: #ffffff') && str_contains($cssBody, 'radial-gradient') && !str_contains($cssBody, '#efeae0') && !str_contains($cssBody, '.sheet::before'), 'fondo blanco con puntos negros y sin diseño de libreta');
 check(str_contains($cssBody, '.nt8-manual-dialog') && str_contains($cssBody, '.nt8-manual-trigger') && str_contains($cssBody, '.nt8-unlock-dialog') && str_contains($cssBody, '.nt8-lock-btn'), 'estilos del botón/modal de manual y candado/desbloqueo presentes');
+check(str_contains($cssBody, '.fui-pull-cord.pcd') && str_contains($cssBody, '.pcd-pull') && str_contains($cssBody, ':root[data-theme="dark"]'), 'estilos del PullCord izquierdo y modo oscuro completo presentes');
 check(str_contains($cssBody, "background: transparent;\n  color: #09090b;"), 'icono principal en negro sin fondo negro');
 [$jsStatus] = $get('/ninjatrader8/size.js');
 check($jsStatus === 200, 'el cálculo se sirve');
-[$bundleStatus, $bundleHeaders] = $get('/ninjatrader8/panel.bundle.js');
-check($bundleStatus === 200 && stripos($bundleHeaders, 'javascript') !== false, 'el bundle React/Animate UI se sirve');
+[$bundleStatus, $bundleHeaders, $bundleBody] = $get('/ninjatrader8/panel.bundle.js');
+check($bundleStatus === 200 && stripos($bundleHeaders, 'javascript') !== false && str_contains($bundleBody, 'fui-pull-cord') && str_contains($bundleBody, 'nt8-theme'), 'el bundle React/Animate UI con PullCord y cambio de tema se sirve');
 
 // Locked by default: RiskControlCash.cs and its JSON endpoint return 403.
 [$lockedCsStatus, , $lockedCsBody] = $get('/ninjatrader8/RiskControlCash.cs');

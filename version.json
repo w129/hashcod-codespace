@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.64.0",
+  "version": "200.65.0",
   "channel": "stable",
-  "publishedAt": "2026-12-15T01:35:00Z",
+  "publishedAt": "2026-12-15T02:24:00Z",
   "history": [
+    {
+      "version": "200.65.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T02:24:00Z",
+      "title": "Interruptor colgante PullCord y modo oscuro completo en /ninjatrader8",
+      "changes": [
+        "Añadido el interruptor físico colgante PullCord (cuerda trenzada con física Verlet, arrastre, toque, balanceo al pasar el cursor, soporte teclado Enter/Space y clic sintetizado con Web Audio) en el lateral izquierdo de /ninjatrader8.",
+        "Implementada adaptación completa de modo claro ↔ modo oscuro (fondo de puntos, cabecera, logos de plataformas, tarjetas RepoCard, calculadora, acordeón de 9 barras, candado, modales de manual/desbloqueo y bloque legal) con persistencia en localStorage."
+      ]
+    },
     {
       "version": "200.64.0",
       "channel": "stable",

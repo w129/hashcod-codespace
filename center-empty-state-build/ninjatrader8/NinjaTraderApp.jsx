@@ -527,7 +527,7 @@ export function NinjaTraderApp({
           </div>
 
           <p className="nt8-lead">
-            Entras tú. <strong>ShadowRiskControl</strong> calcula los contratos, stop, OCO y límite
+            Entras tú. <strong>ShadowControl</strong> calcula los contratos, stop, OCO y límite
             diario, mientras <strong>PropGuardShield</strong> blinda tu Trailing Drawdown,
             psicología (Cooldown anti-revenge), consistencia y noticias; además dispones de{' '}
             <strong>{extraCount} indicadores profesionales</strong> adicionales organizados en 10
@@ -552,7 +552,7 @@ export function NinjaTraderApp({
             <li className="nt8-step">
               <span className="nt8-step-num">03 · SIMULACIÓN</span>
               <p>
-                En el gráfico abre <strong>Indicators → ShadowRiskControl</strong>,{' '}
+                En el gráfico abre <strong>Indicators → ShadowControl</strong>,{' '}
                 <strong>PropGuardShield</strong> o cualquier indicador <strong>RCC</strong> en
                 cuenta simulada.
               </p>
@@ -1073,7 +1073,7 @@ export function NinjaTraderApp({
                 onChange={switchBarsScript}
                 buttonDataAttr="data-bars-script"
                 options={[
-                  { value: 'RiskControlCash.cs', label: 'ShadowRiskControl (9 barras)' },
+                  { value: 'RiskControlCash.cs', label: 'ShadowControl (9 barras)' },
                   { value: 'PropGuardShield.cs', label: 'PropGuardShield (9 barras)' },
                 ]}
               />
@@ -1085,7 +1085,7 @@ export function NinjaTraderApp({
               <span className="nt8-bars-locked-icon" aria-hidden="true">
                 <PadlockIcon size={20} />
               </span>
-              <h3>Código de ShadowRiskControl y PropGuardShield bloqueado</h3>
+              <h3>Código de ShadowControl y PropGuardShield bloqueado</h3>
               <p>
                 Ingresa el código de 6 dígitos para desbloquear la copia, descarga y la estructura
                 completa de las {activeBarsCount} barras de <code>RiskControlCash.cs</code> y{' '}
@@ -1136,7 +1136,7 @@ export function NinjaTraderApp({
         <section className="nt8-notice" aria-label="Aviso de riesgo">
           <ShieldAlert size={18} strokeWidth={1.85} className="nt8-notice-icon" aria-hidden="true" />
           <p>
-            Operar futuros, forex o cripto puede hacerte perder más que el margen. ShadowRiskControl
+            Operar futuros, forex o cripto puede hacerte perder más que el margen. ShadowControl
             y PropGuardShield no dicen cuándo entrar y no garantizan una pérdida máxima: un hueco de
             precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu
             NinjaTrader, no desde esta página.
@@ -1237,7 +1237,7 @@ export function NinjaTraderApp({
         }}
         onUnlocked={handleUnlocked}
         targetName={
-          unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield' : 'ShadowRiskControl'
+          unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield' : 'ShadowControl'
         }
         targetFile={
           unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield.cs' : 'RiskControlCash.cs'

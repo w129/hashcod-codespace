@@ -130,7 +130,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (State == State.SetDefaults)
 			{
-				Name = "ShadowRiskControl";
+				Name = "ShadowControl";
 				Description = "Panel de ejecución y control de riesgo. No genera señales.";
 				Calculate = Calculate.OnEachTick;
 				IsOverlay = true;
@@ -300,7 +300,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				};
 				header.MouseLeftButtonDown += DragTitle;
 				StackPanel headerStack = new StackPanel();
-				TextBlock title = new TextBlock { Text = "ShadowRiskControl  ·  " + Instrument.MasterInstrument.Name, Foreground = Brushes.Black, FontSize = 15, FontWeight = FontWeights.Bold };
+				TextBlock title = new TextBlock { Text = "ShadowControl  ·  " + Instrument.MasterInstrument.Name, Foreground = Brushes.Black, FontSize = 15, FontWeight = FontWeights.Bold };
 				TextBlock subtitle = new TextBlock { Text = "Arrastra aqui para mover el panel", Foreground = new SolidColorBrush(Color.FromRgb(63, 63, 70)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0) };
 				headerStack.Children.Add(title);
 				headerStack.Children.Add(subtitle);

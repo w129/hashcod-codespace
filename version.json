@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.69.0",
+  "version": "200.70.0",
   "channel": "stable",
-  "publishedAt": "2026-12-15T23:26:30Z",
+  "publishedAt": "2026-12-15T23:31:04Z",
   "history": [
+    {
+      "version": "200.70.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T23:31:04Z",
+      "title": "200 perfiles propios",
+      "changes": [
+        "El elegidor a la derecha del manual ofrece 200 caras circulares distintas de los ejemplos de Inkfolk.",
+        "Al elegir una, se guarda en la página."
+      ]
+    },
     {
       "version": "200.69.0",
       "channel": "stable",
@@ -481,18 +491,6 @@
         "Sello cifrado de punta a punta: Hashcod solo guarda el sobre; se abre en tu navegador con la frase",
         "Búsqueda BM25, crear y editar con todos los campos, skills (SKILL.md), contexto para IA con tope de tokens y resumen con actividad",
         "Biblioteca inicial de 17 recursos y bandeja sin red que sube sola al volver la conexión, sin pisar cambios ajenos"
-      ]
-    },
-    {
-      "version": "200.43.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-05T01:00:07Z",
-      "title": "GitDock conectado al MCSI",
-      "changes": [
-        "Botón GitDock (computadora retro) a la derecha del traductor en la barra de Markdown",
-        "Hashcod habla el protocolo HTTPS + WSS de gitdock: gitdock.exe se sincroniza con tu cuenta en https://hashcodcodespace.dev/gitdock",
-        "Subir el .md abierto, abrir en el editor lo que subió gitdock, borrar, y crear o revocar tokens (se muestran una vez)",
-        "WSS en vivo con el relevo en Go: avisos de cambios al momento"
       ]
     }
   ]

@@ -50,7 +50,8 @@ $pgBars = ninjatrader8Bars($pgSource, ninjatrader8PropGuardAboutMap());
 check(count($pgBars) === 9 && str_contains($pgBars[0]['title'], 'Licencia'), 'las 9 barras de PropGuardShield se leen del archivo');
 
 $html = ninjatrader8PageHtml();
-check(str_contains($html, 'panel.css?v=24'), 'el CSS del panel no queda en una caché vieja');
+check(str_contains($html, 'panel.css?v=25'), 'el CSS del panel no queda en una caché vieja');
+check(str_contains($v2Css, '#393F56') && str_contains($v2Css, '#F8EADB') && str_contains($v2Css, '.nt8-repo-card.nt8-repo-card--outline'), 'las tarjetas de biblioteca llevan Moon Ash dentro del cristal');
 check(str_contains($html, '<h3 class="nt8-repo-title">Trader Assistant</h3>') && str_contains($html, '<h3 class="nt8-repo-title">PropGuardShield</h3>') && str_contains($html, 'radial-gradient') === false, 'el HTML muestra Trader Assistant y PropGuardShield y no incrusta el fondo');
 check(str_contains($html, 'id="calc"') && str_contains($html, 'Copiar para NinjaTrader'), 'calculadora y copia');
 check(str_contains($html, 'data-nt8-shadow-unlocked="0"') && str_contains($html, 'id="shadow-lock-btn"') && str_contains($html, 'id="propguard-lock-btn"') && str_contains($html, 'm4.75 6.25s-1-4.5 3.25-4.5 3.25 4.5 3.25 4.5'), 'ambas tarjetas bloqueadas por defecto con botón de candado Charm Icons');
@@ -125,6 +126,9 @@ check(str_contains($body, '<h1 class="nt8-h1">Scriptscode&gt;</h1>') && str_cont
 check(str_contains($body, 'data-platform="ninjatrader8"') && str_contains($body, 'data-platform="tradingview"') && str_contains($body, 'data-platform="metatrader5"') && str_contains($body, 'data-platform="forex"'), 'logos de NinjaTrader 8 + TradingView + MetaTrader 5 + Forex');
 check(str_contains($body, 'id="open-market-hours"') && str_contains($body, 'M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12') && str_contains($body, 'id="nt8-markets"') && str_contains($body, 'apertura de vela'), 'botón de horarios de mercados con icono Majesticons y fallback SSR');
 check(str_contains($body, 'id="open-manual"') && str_contains($body, 'M18 18c0 2.4.352 4-1.598 4H5.75') && str_contains($body, 'Strategies') && str_contains($body, 'NinjaScript Editor') && str_contains($body, 'Sim101'), 'botón de manual con icono Vadivam y guía de instalación en Indicators');
+$manualAt = strpos($body, 'id="open-manual"');
+$profileAt = strpos($body, 'id="nt8-profile"');
+check($manualAt !== false && $profileAt !== false && $manualAt < $profileAt && str_contains($body, '/ninjatrader8/profiles/nora.svg') && str_contains($body, 'nt8-profile-ring'), 'el elegidor circular de perfiles queda a la derecha del manual');
 check(str_contains($body, 'id="shadow-lock-btn"') && str_contains($body, 'id="shadow-whatsapp-btn"') && str_contains($body, 'id="propguard-lock-btn"') && str_contains($body, 'id="propguard-whatsapp-btn"') && str_contains($body, 'data-nt8-shadow-unlocked="0"'), 'candados Charm Icons y enlaces WhatsApp presentes en SSR para ambos paneles');
 check(str_contains($body, 'id="nt8-legal-info"') && str_contains($body, 'Plataforma creada por <strong>hashcodcodespace.dev</strong>, marca de <strong>DIKTATCART</strong>') && str_contains($body, '402-0936929-3') && str_contains($body, '3323LV-PF') && str_contains($body, '/legal/rnc.pdf') && str_contains($body, '/legal/mercantil.pdf'), 'pie de página incluye información legal, RNC, Registro Mercantil y marca DIKTATCART');
 [$rncPdfStatus, $rncPdfHeaders] = $get('/legal/rnc.pdf', 'HEAD');
@@ -141,7 +145,7 @@ check(str_contains($cssBody, "background: transparent;\n  color: #09090b;"), 'ic
 [$jsStatus] = $get('/ninjatrader8/size.js');
 check($jsStatus === 200, 'el cálculo se sirve');
 [$bundleStatus, $bundleHeaders, $bundleBody] = $get('/ninjatrader8/panel.bundle.js');
-check($bundleStatus === 200 && stripos($bundleHeaders, 'javascript') !== false && str_contains($bundleBody, 'fui-pull-cord') && str_contains($bundleBody, 'nt8-theme') && str_contains($bundleBody, 'propguard-lock-btn') && str_contains($bundleBody, 'nt8-markets-dialog') && str_contains($bundleBody, 'nt8-candle-tf'), 'el bundle React/Animate UI con PullCord, tema, PropGuardShield y reloj de mercados/velas se sirve');
+check($bundleStatus === 200 && stripos($bundleHeaders, 'javascript') !== false && str_contains($bundleBody, 'fui-pull-cord') && str_contains($bundleBody, 'nt8-theme') && str_contains($bundleBody, 'propguard-lock-btn') && str_contains($bundleBody, 'nt8-markets-dialog') && str_contains($bundleBody, 'nt8-candle-tf') && str_contains($bundleBody, 'nt8-profile') && str_contains($bundleBody, 'data-nt8-profile'), 'el bundle React/Animate UI con PullCord, tema, PropGuardShield, reloj de mercados y el perfil guardado se sirve');
 
 // Locked by default: TraderAssistant.cs, PropGuardShield.cs and their JSON endpoints return 403.
 [$lockedCsStatus, , $lockedCsBody] = $get('/ninjatrader8/TraderAssistant.cs');

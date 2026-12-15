@@ -23,6 +23,7 @@ import {
   AnimatedValue,
 } from './AnimateUi.jsx';
 import { ManualDialog, ManualIcon } from './ManualDialog.jsx';
+import { ProfilePicker } from './ProfilePicker.jsx';
 import {
   getQuickCandleCountdown,
   MarketClockIcon,
@@ -516,6 +517,7 @@ export function NinjaTraderApp({
               <ManualIcon size={17} />
               <span>Manual</span>
             </motion.button>
+            <ProfilePicker />
           </div>
         </div>
 

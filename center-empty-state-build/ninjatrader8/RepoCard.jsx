@@ -4,12 +4,14 @@ import {
   ArrowDownToLine,
   BookMarked,
   Code2,
+  Copy,
   FileCode2,
   Layers,
   Loader2,
   X,
 } from 'lucide-react';
 import { CopyButton } from './AnimateUi.jsx';
+import { PadlockIcon, SHADOW_WHATSAPP_URL, WhatsAppIcon } from './UnlockDialog.jsx';
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
 const codeCache = new Map();
@@ -32,6 +34,10 @@ export function RepoCard({
   sizeLabel,
   metaTag,
   featured = false,
+  locked = false,
+  whatsappUrl = SHADOW_WHATSAPP_URL,
+  onRequestUnlock,
+  onToggleLock,
   initialCode = '',
   onJumpToBars,
 }) {
@@ -44,6 +50,10 @@ export function RepoCard({
   const jsonUrl = `/ninjatrader8/script?file=${encodeURIComponent(repo)}`;
 
   const togglePreview = useCallback(async () => {
+    if (featured && locked) {
+      onRequestUnlock?.('bars');
+      return;
+    }
     if (featured && typeof onJumpToBars === 'function') {
       onJumpToBars();
       return;
@@ -66,11 +76,11 @@ export function RepoCard({
     } catch (_) {
       setPreviewState('error');
     }
-  }, [featured, jsonUrl, onJumpToBars, previewCode, previewOpen, previewState, repo]);
+  }, [featured, jsonUrl, locked, onJumpToBars, onRequestUnlock, previewCode, previewOpen, previewState, repo]);
 
   return (
     <motion.article
-      className={`nt8-repo-card nt8-repo-card--${variant}`}
+      className={`nt8-repo-card nt8-repo-card--${variant}${featured && locked ? ' nt8-repo-card--locked' : ''}`}
       initial={reduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={reduced ? { duration: 0 } : { duration: 0.2, ease: EASE_OUT }}
@@ -118,35 +128,72 @@ export function RepoCard({
           ) : null}
         </div>
 
-        <div className="nt8-repo-actions">
-          <CopyButton
-            id={featured ? 'copy-file' : undefined}
-            text={previewCode || undefined}
-            fetchUrl={href}
-            fetchJsonUrl={jsonUrl}
-            label="Copiar"
-            copiedLabel="Copiado"
-            variant={featured ? 'primary' : 'outline'}
-            size="sm"
-            ariaLabel={featured ? 'Copiar para NinjaTrader' : `Copiar código de ${title}`}
-          />
-          <motion.a
-            href={href}
-            download={downloadName}
-            whileTap={reduced ? undefined : { scale: 0.97 }}
-            className="nt8-btn nt8-btn--outline nt8-btn--sm"
-            aria-label={`Descargar ${downloadName}`}
-          >
-            <ArrowDownToLine size={14} strokeWidth={1.85} aria-hidden="true" />
-            <span>Descargar</span>
-          </motion.a>
+        <div className={`nt8-repo-actions${featured ? ' nt8-repo-actions--featured' : ''}`}>
+          {featured && locked ? (
+            <motion.button
+              id="copy-file"
+              type="button"
+              onClick={() => onRequestUnlock?.('copy')}
+              whileTap={reduced ? undefined : { scale: 0.97 }}
+              className="nt8-btn nt8-btn--primary nt8-btn--sm"
+              aria-label="Copiar para NinjaTrader (bloqueado, requiere código)"
+              data-locked="true"
+            >
+              <Copy size={14} strokeWidth={1.85} aria-hidden="true" />
+              <span>Copiar</span>
+            </motion.button>
+          ) : (
+            <CopyButton
+              id={featured ? 'copy-file' : undefined}
+              text={previewCode || undefined}
+              fetchUrl={href}
+              fetchJsonUrl={jsonUrl}
+              label="Copiar"
+              copiedLabel="Copiado"
+              variant={featured ? 'primary' : 'outline'}
+              size="sm"
+              ariaLabel={featured ? 'Copiar para NinjaTrader' : `Copiar código de ${title}`}
+            />
+          )}
+
+          {featured && locked ? (
+            <motion.button
+              type="button"
+              onClick={() => onRequestUnlock?.('download')}
+              whileTap={reduced ? undefined : { scale: 0.97 }}
+              className="nt8-btn nt8-btn--outline nt8-btn--sm"
+              aria-label={`Desbloquear para descargar ${downloadName}`}
+              data-locked="true"
+            >
+              <ArrowDownToLine size={14} strokeWidth={1.85} aria-hidden="true" />
+              <span>Descargar</span>
+            </motion.button>
+          ) : (
+            <motion.a
+              href={href}
+              download={downloadName}
+              whileTap={reduced ? undefined : { scale: 0.97 }}
+              className="nt8-btn nt8-btn--outline nt8-btn--sm"
+              aria-label={`Descargar ${downloadName}`}
+            >
+              <ArrowDownToLine size={14} strokeWidth={1.85} aria-hidden="true" />
+              <span>Descargar</span>
+            </motion.a>
+          )}
+
           <motion.button
             type="button"
             onClick={togglePreview}
             whileTap={reduced ? undefined : { scale: 0.97 }}
             className={`nt8-btn nt8-btn--ghost nt8-btn--sm ${previewOpen ? 'is-active' : ''}`}
             aria-expanded={featured ? undefined : previewOpen}
-            aria-label={featured ? 'Ver las 9 barras de código' : `Ver código de ${title}`}
+            aria-label={
+              featured
+                ? locked
+                  ? 'Desbloquear para ver las 9 barras de código'
+                  : 'Ver las 9 barras de código'
+                : `Ver código de ${title}`
+            }
           >
             {previewOpen ? (
               <X size={14} strokeWidth={1.9} aria-hidden="true" />
@@ -155,6 +202,43 @@ export function RepoCard({
             )}
             <span>{featured ? '9 barras' : previewOpen ? 'Cerrar' : 'Código'}</span>
           </motion.button>
+
+          {featured ? (
+            <div className="nt8-repo-actions-end">
+              <motion.a
+                id="shadow-whatsapp-btn"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileTap={reduced ? undefined : { scale: 0.95 }}
+                className="nt8-icon-btn nt8-whatsapp-btn"
+                aria-label="Solicitar código de desbloqueo por WhatsApp"
+                title="Solicitar código por WhatsApp"
+              >
+                <WhatsAppIcon size={18} />
+              </motion.a>
+              <motion.button
+                id="shadow-lock-btn"
+                type="button"
+                onClick={() => (locked ? onRequestUnlock?.('lock') : onToggleLock?.())}
+                whileTap={reduced ? undefined : { scale: 0.95 }}
+                className={`nt8-icon-btn nt8-lock-btn ${locked ? 'is-locked' : 'is-unlocked'}`}
+                aria-pressed={!locked}
+                aria-label={
+                  locked
+                    ? 'Desbloquear ShadowRiskControl con código'
+                    : 'Bloquear ShadowRiskControl nuevamente'
+                }
+                title={
+                  locked
+                    ? 'Bloqueado · clic para ingresar el código'
+                    : 'Desbloqueado · clic para volver a bloquear'
+                }
+              >
+                <PadlockIcon size={16} />
+              </motion.button>
+            </div>
+          ) : null}
         </div>
       </div>
 

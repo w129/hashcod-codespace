@@ -25,6 +25,12 @@ import {
 import { ManualDialog, ManualIcon } from './ManualDialog.jsx';
 import { PlatformLogos } from './PlatformLogos.jsx';
 import { RepoCard } from './RepoCard.jsx';
+import {
+  PadlockIcon,
+  SHADOW_WHATSAPP_URL,
+  UnlockDialog,
+  WhatsAppIcon,
+} from './UnlockDialog.jsx';
 
 const PAGE_SIZE = 12;
 
@@ -62,9 +68,13 @@ export function NinjaTraderApp({
   initialScripts,
   initialCategories = [],
   initialBars,
+  initialShadowUnlocked = false,
+  initialBarsCount = 9,
+  whatsappUrl = '',
   cspNonce = '',
 }) {
   const reduced = useReducedMotion();
+  const resolvedWhatsappUrl = whatsappUrl || SHADOW_WHATSAPP_URL;
   const [form, setForm] = useState(DEFAULT_FORM);
   const [scriptCategory, setScriptCategory] = useState('all');
   const [scriptQuery, setScriptQuery] = useState('');
@@ -77,8 +87,14 @@ export function NinjaTraderApp({
   const [barQuery, setBarQuery] = useState('');
   const [openBars, setOpenBars] = useState([]);
   const [manualOpen, setManualOpen] = useState(false);
+  const [shadowUnlocked, setShadowUnlocked] = useState(Boolean(initialShadowUnlocked));
+  const [bars, setBars] = useState(Array.isArray(initialBars) ? initialBars : []);
+  const [unlockOpen, setUnlockOpen] = useState(false);
+  const [pendingAction, setPendingAction] = useState(null);
+  const [lockBusy, setLockBusy] = useState(false);
   const barsSectionRef = useRef(null);
   const scriptsSectionRef = useRef(null);
+  const barsCount = bars.length || initialBarsCount || 9;
 
   const updateField = useCallback((name, value) => {
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -208,14 +224,14 @@ export function NinjaTraderApp({
 
   const filteredBars = useMemo(() => {
     const q = barQuery.trim().toLowerCase();
-    if (!q) return initialBars;
-    return initialBars.filter(
+    if (!q) return bars;
+    return bars.filter(
       (bar) =>
         bar.title.toLowerCase().includes(q) ||
         bar.about.toLowerCase().includes(q) ||
         String(bar.n) === q
     );
-  }, [barQuery, initialBars]);
+  }, [barQuery, bars]);
 
   const allBarsOpen =
     filteredBars.length > 0 &&
@@ -236,6 +252,53 @@ export function NinjaTraderApp({
       block: 'start',
     });
   }, [reduced]);
+
+  const requestUnlock = useCallback((action = 'lock') => {
+    setPendingAction(action);
+    setUnlockOpen(true);
+  }, []);
+
+  const handleUnlocked = useCallback(
+    (unlockedBars) => {
+      setShadowUnlocked(true);
+      if (Array.isArray(unlockedBars) && unlockedBars.length > 0) {
+        setBars(unlockedBars);
+      }
+      setUnlockOpen(false);
+      const nextAction = pendingAction;
+      setPendingAction(null);
+      if (nextAction === 'bars') {
+        setOpenBars(['bar-1']);
+        setTimeout(() => {
+          barsSectionRef.current?.scrollIntoView({
+            behavior: reduced ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        }, 60);
+      }
+    },
+    [pendingAction, reduced]
+  );
+
+  const handleRelock = useCallback(async () => {
+    if (lockBusy) return;
+    setLockBusy(true);
+    try {
+      await fetch('/ninjatrader8/lock', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' },
+      });
+    } catch {
+      // Fall back to locking UI state even if offline.
+    } finally {
+      setShadowUnlocked(false);
+      setBars([]);
+      setOpenBars([]);
+      setBarQuery('');
+      setLockBusy(false);
+    }
+  }, [lockBusy]);
 
   const priceNum = Number(form.price);
   const stopNum = Number(form.stop);
@@ -465,12 +528,16 @@ export function NinjaTraderApp({
                     sizeLabel={script.sizeLabel}
                     metaTag={
                       script.featured
-                        ? `${initialBars.length} barras`
+                        ? `${barsCount} barras`
                         : script.isOverlay === false
                           ? 'Subpanel'
                           : 'Overlay'
                     }
                     featured={script.featured}
+                    locked={script.featured ? !shadowUnlocked : false}
+                    whatsappUrl={resolvedWhatsappUrl}
+                    onRequestUnlock={script.featured ? requestUnlock : undefined}
+                    onToggleLock={script.featured ? handleRelock : undefined}
                     onJumpToBars={script.featured ? jumpToBars : undefined}
                   />
                 ))}
@@ -788,37 +855,72 @@ export function NinjaTraderApp({
                 Animate UI Accordion · RiskControlCash.cs
               </p>
               <h2 id="nt8-bars-heading" className="nt8-h2">
-                Estructura del indicador ({initialBars.length} barras)
+                Estructura del indicador ({barsCount} barras)
               </h2>
             </div>
 
-            <div className="nt8-bars-controls">
-              <label className="nt8-search-box">
-                <Search size={14} strokeWidth={1.9} aria-hidden="true" />
-                <input
-                  type="search"
-                  placeholder="Filtrar barra…"
-                  aria-label="Filtrar barras de código"
-                  value={barQuery}
-                  onChange={(e) => setBarQuery(e.target.value)}
-                />
-              </label>
-              <button
-                type="button"
-                onClick={toggleAllBars}
-                className="nt8-btn nt8-btn--outline nt8-btn--sm"
-              >
-                {allBarsOpen ? (
-                  <ChevronsDownUp size={14} strokeWidth={1.9} aria-hidden="true" />
-                ) : (
-                  <ChevronsUpDown size={14} strokeWidth={1.9} aria-hidden="true" />
-                )}
-                <span>{allBarsOpen ? 'Contraer' : 'Expandir todo'}</span>
-              </button>
-            </div>
+            {shadowUnlocked ? (
+              <div className="nt8-bars-controls">
+                <label className="nt8-search-box">
+                  <Search size={14} strokeWidth={1.9} aria-hidden="true" />
+                  <input
+                    type="search"
+                    placeholder="Filtrar barra…"
+                    aria-label="Filtrar barras de código"
+                    value={barQuery}
+                    onChange={(e) => setBarQuery(e.target.value)}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={toggleAllBars}
+                  className="nt8-btn nt8-btn--outline nt8-btn--sm"
+                >
+                  {allBarsOpen ? (
+                    <ChevronsDownUp size={14} strokeWidth={1.9} aria-hidden="true" />
+                  ) : (
+                    <ChevronsUpDown size={14} strokeWidth={1.9} aria-hidden="true" />
+                  )}
+                  <span>{allBarsOpen ? 'Contraer' : 'Expandir todo'}</span>
+                </button>
+              </div>
+            ) : (
+              <span className="nt8-pill-state is-blocked">Bloqueado</span>
+            )}
           </div>
 
-          {filteredBars.length === 0 ? (
+          {!shadowUnlocked ? (
+            <div className="nt8-bars-locked" id="nt8-bars-locked">
+              <span className="nt8-bars-locked-icon" aria-hidden="true">
+                <PadlockIcon size={20} />
+              </span>
+              <h3>Código de ShadowRiskControl bloqueado</h3>
+              <p>
+                Ingresa el código de 6 dígitos para desbloquear la copia, descarga y la estructura
+                completa de las {barsCount} barras de <code>RiskControlCash.cs</code>.
+              </p>
+              <div className="nt8-bars-locked-actions">
+                <button
+                  type="button"
+                  id="nt8-bars-unlock-btn"
+                  className="nt8-btn nt8-btn--primary nt8-btn--sm"
+                  onClick={() => requestUnlock('bars')}
+                >
+                  <PadlockIcon size={14} />
+                  <span>Desbloquear con código</span>
+                </button>
+                <a
+                  href={resolvedWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nt8-btn nt8-btn--outline nt8-btn--sm nt8-whatsapp-cta"
+                >
+                  <WhatsAppIcon size={16} />
+                  <span>Solicitar por WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          ) : filteredBars.length === 0 ? (
             <div className="nt8-empty">
               <p>No hay barras que coincidan con “{barQuery}”.</p>
               <button
@@ -873,6 +975,15 @@ export function NinjaTraderApp({
         open={manualOpen}
         onClose={() => setManualOpen(false)}
         scriptCount={initialScripts.length}
+      />
+      <UnlockDialog
+        open={unlockOpen}
+        onClose={() => {
+          setUnlockOpen(false);
+          setPendingAction(null);
+        }}
+        onUnlocked={handleUnlocked}
+        whatsappUrl={resolvedWhatsappUrl}
       />
     </MotionConfig>
   );

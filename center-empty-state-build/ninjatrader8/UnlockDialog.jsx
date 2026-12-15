@@ -14,6 +14,12 @@ export const PROPGUARD_WHATSAPP_URL =
     'Hola DIKTATCART. Quiero solicitar el código de desbloqueo para PropGuardShield (NinjaTrader 8) en Hashcod Codespace.'
   );
 
+export const V2_WHATSAPP_URL =
+  'https://wa.me/18294721257?text=' +
+  encodeURIComponent(
+    'Hola DIKTATCART. Quiero solicitar el código de desbloqueo para Trader Assistant V2 (NinjaTrader 8) en Hashcod Codespace.'
+  );
+
 /**
  * Icon from Charm Icons by Jay Newey
  * https://github.com/jaynewey/charm-icons/blob/main/LICENSE

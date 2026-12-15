@@ -1,0 +1,393 @@
+/* CCS Capsule laboratory — cromo de consola Tk sobre la terminal #!ccs.
+   Relieve clásico de tkinter (raised / sunken / groove) y pozo de texto negro,
+   con los tokens de esta página. Sin fuentes ni URLs externas (CSP 'self').
+   light-dark() sigue color-scheme, así que el modo oscuro del sistema entra solo.
+   Referencia de relieve: Tk Text + Button (IDLE / tkinter), adaptado a la
+   jerarquía ya montada (header, aside, section de la terminal, diálogos). */
+
+body.ccs-console {
+  color-scheme: light dark;
+  --ccs-face: light-dark(#d9d9d9, #3a3a3a);
+  --ccs-face-2: light-dark(#ececec, #2f2f2f);
+  --ccs-page: light-dark(#cfcfcf, #242424);
+  --ccs-hi: light-dark(#ffffff, #6a6a6a);
+  --ccs-lo: light-dark(#404040, #141414);
+  --ccs-mid: light-dark(#808080, #1c1c1c);
+  --ccs-ink: light-dark(#141414, #f4f4f5);
+  --ccs-muted: light-dark(#3f3f46, #d4d4d8);
+  --ccs-well: #0c0c0c;
+  --ccs-well-ink: #e8e8e8;
+  --ccs-caret: #f5c542;
+  --ccs-select: #141414;
+  --ccs-danger: light-dark(#9b1c1c, #ffb4b4);
+  background: var(--ccs-page);
+  color: var(--ccs-ink);
+  font-family: Tahoma, "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+body.ccs-console.ccs-force-dark {
+  color-scheme: dark;
+}
+
+body.ccs-console .min-h-screen.bg-zinc-50 {
+  background: var(--ccs-page);
+  color: var(--ccs-ink);
+}
+
+/* Barra de ventana: título + barra de herramientas, separador groove. */
+body.ccs-console header.sticky {
+  background: var(--ccs-face);
+  backdrop-filter: none;
+  border-bottom: 2px groove var(--ccs-face);
+  box-shadow: inset 0 1px 0 var(--ccs-hi);
+}
+
+body.ccs-console header .text-zinc-950,
+body.ccs-console header .text-zinc-900,
+body.ccs-console header .text-zinc-800 {
+  color: var(--ccs-ink);
+}
+
+body.ccs-console header .text-zinc-500,
+body.ccs-console header .text-zinc-600,
+body.ccs-console header .text-zinc-700 {
+  color: var(--ccs-muted);
+}
+
+body.ccs-console header .rounded-full {
+  border-radius: 2px;
+}
+
+body.ccs-console header p.font-mono {
+  margin-top: 4px;
+  padding: 1px 6px;
+  border: 2px solid var(--ccs-lo);
+  border-color: var(--ccs-lo) var(--ccs-hi) var(--ccs-hi) var(--ccs-lo);
+  background: var(--ccs-face-2);
+  color: var(--ccs-ink);
+}
+
+body.ccs-console kbd {
+  border-radius: 2px;
+  border: 2px solid var(--ccs-lo);
+  border-color: var(--ccs-lo) var(--ccs-hi) var(--ccs-hi) var(--ccs-lo);
+  background: var(--ccs-face-2);
+  color: var(--ccs-ink);
+}
+
+/* Botones Tk: cara raised, se hunden al pulsar. */
+body.ccs-console button {
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--ccs-hi) var(--ccs-lo) var(--ccs-lo) var(--ccs-hi);
+  border-radius: 2px;
+  background-color: var(--ccs-face);
+  color: var(--ccs-ink);
+  box-shadow: none;
+  transition: none;
+}
+
+body.ccs-console button:hover {
+  background-color: var(--ccs-face-2);
+}
+
+body.ccs-console button:active {
+  border-color: var(--ccs-lo) var(--ccs-hi) var(--ccs-hi) var(--ccs-lo);
+  background-color: var(--ccs-face);
+  transform: translate(1px, 1px);
+}
+
+body.ccs-console button:disabled {
+  opacity: 0.45;
+  transform: none;
+}
+
+body.ccs-console button:focus-visible,
+body.ccs-console input:focus-visible,
+body.ccs-console select:focus-visible,
+body.ccs-console textarea:focus-visible {
+  outline: 1px dotted var(--ccs-ink);
+  outline-offset: 2px;
+}
+
+/* Interruptor hundido (Comparar, Terminal, vista, editor). */
+body.ccs-console button.border-zinc-950.bg-zinc-950,
+body.ccs-console aside button.bg-zinc-950 {
+  border-color: var(--ccs-lo) var(--ccs-hi) var(--ccs-hi) var(--ccs-lo);
+  background-color: var(--ccs-face-2);
+  color: var(--ccs-ink);
+  box-shadow: inset 1px 1px 0 var(--ccs-mid);
+}
+
+/* Acción por defecto de la barra (Fórmulas): anillo interior, como el botón default de Tk. */
+body.ccs-console header button.bg-zinc-950:not(.border-zinc-950) {
+  background-color: var(--ccs-face);
+  color: var(--ccs-ink);
+  box-shadow: inset 0 0 0 1px var(--ccs-ink);
+}
+
+body.ccs-console header button.bg-zinc-950:not(.border-zinc-950) .rounded-full {
+  background: var(--ccs-select);
+  color: #f4f4f5;
+}
+
+body.ccs-console button[aria-label="Apagar servidor"] {
+  color: var(--ccs-danger);
+}
+
+/* Paneles: lista y ficha con marco raised; el listado es un pozo. */
+body.ccs-console .min-h-screen .rounded-2xl,
+body.ccs-console .min-h-screen .rounded-xl,
+body.ccs-console dialog {
+  border-radius: 2px;
+}
+
+body.ccs-console aside,
+body.ccs-console section.bg-white,
+body.ccs-console .rounded-2xl.bg-white,
+body.ccs-console .rounded-2xl.bg-zinc-100 {
+  background-color: var(--ccs-face-2);
+  border-radius: 2px;
+  border: 2px solid var(--ccs-hi);
+  border-color: var(--ccs-hi) var(--ccs-lo) var(--ccs-lo) var(--ccs-hi);
+  box-shadow: none;
+}
+
+body.ccs-console aside > div:last-child {
+  background: light-dark(#ffffff, #161616);
+  border: 2px solid var(--ccs-lo);
+  border-color: var(--ccs-lo) var(--ccs-hi) var(--ccs-hi) var(--ccs-lo);
+  padding: 4px;
+}
+
+body.ccs-console aside .rounded-xl.border {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+body.ccs-console aside .bg-white:not(button),
+body.ccs-console .min-h-screen .bg-white:not(button) {
+  background-color: light-dark(#ffffff, #2c2c2c);
+}
+
+body.ccs-console aside .text-zinc-950,
+body.ccs-console aside .text-zinc-900,
+body.ccs-console section.bg-white .text-zinc-950,
+body.ccs-console section.bg-white .text-zinc-900,
+body.ccs-console section.bg-white .text-zinc-800,
+body.ccs-console dialog .text-zinc-950,
+body.ccs-console dialog .text-zinc-900,
+body.ccs-console dialog .text-zinc-800 {
+  color: var(--ccs-ink);
+}
+
+body.ccs-console aside .text-zinc-500,
+body.ccs-console aside .text-zinc-600,
+body.ccs-console aside .text-zinc-700,
+body.ccs-console section.bg-white .text-zinc-500,
+body.ccs-console section.bg-white .text-zinc-600,
+body.ccs-console section.bg-white .text-zinc-700,
+body.ccs-console dialog .text-zinc-500,
+body.ccs-console dialog .text-zinc-600 {
+  color: var(--ccs-muted);
+}
+
+body.ccs-console aside div.bg-zinc-950 {
+  background-color: var(--ccs-select);
+  border-color: var(--ccs-select);
+  border-radius: 2px;
+  box-shadow: inset 3px 0 0 var(--ccs-caret);
+}
+
+body.ccs-console aside div.bg-zinc-950 .text-zinc-200,
+body.ccs-console aside div.bg-zinc-950 .text-zinc-300,
+body.ccs-console aside div.bg-zinc-950 .text-zinc-600,
+body.ccs-console aside div.bg-zinc-950 .text-white,
+body.ccs-console aside div.bg-zinc-950 .text-zinc-950 {
+  color: #f4f4f5;
+}
+
+body.ccs-console aside input,
+body.ccs-console aside select,
+body.ccs-console section.bg-white input,
+body.ccs-console section.bg-white select,
+body.ccs-console section.bg-white textarea,
+body.ccs-console dialog input,
+body.ccs-console dialog select,
+body.ccs-console dialog textarea {
+  border-radius: 2px;
+  border: 2px solid var(--ccs-lo);
+  border-color: var(--ccs-lo) var(--ccs-hi) var(--ccs-hi) var(--ccs-lo);
+  background: light-dark(#ffffff, #161616);
+  color: light-dark(#141414, #f4f4f5);
+}
+
+body.ccs-console dialog {
+  border: 2px solid var(--ccs-hi);
+  border-color: var(--ccs-hi) var(--ccs-lo) var(--ccs-lo) var(--ccs-hi);
+  background: var(--ccs-face);
+  color: var(--ccs-ink);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+body.ccs-console dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+body.ccs-console .fixed.right-4.bottom-4 {
+  border-radius: 2px;
+  background: var(--ccs-face);
+  color: var(--ccs-ink);
+  border: 2px solid var(--ccs-hi);
+  border-color: var(--ccs-hi) var(--ccs-lo) var(--ccs-lo) var(--ccs-hi);
+  box-shadow: 2px 2px 0 var(--ccs-mid);
+}
+
+/* Terminal #!ccs: marco raised, barra de herramientas y pozo sunken. */
+body.ccs-console .min-h-screen section[aria-label="Terminal interactiva #!ccs"] {
+  border-radius: 2px;
+  border: 2px solid var(--ccs-hi);
+  border-color: var(--ccs-hi) var(--ccs-lo) var(--ccs-lo) var(--ccs-hi);
+  background: var(--ccs-face);
+  color: var(--ccs-ink);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
+  animation: ccs-window-in 160ms ease-out;
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:first-child,
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:nth-child(2) {
+  background: var(--ccs-face);
+  color: var(--ccs-ink);
+  border-bottom: 2px groove var(--ccs-face);
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:first-child .text-zinc-100,
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:first-child .text-zinc-200,
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:first-child .text-zinc-300,
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:first-child .text-zinc-400,
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:first-child .text-zinc-500 {
+  color: var(--ccs-ink);
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:first-child .rounded-md,
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:first-child .rounded-full {
+  background: var(--ccs-face-2);
+  color: var(--ccs-ink);
+  border: 2px solid var(--ccs-lo);
+  border-color: var(--ccs-lo) var(--ccs-hi) var(--ccs-hi) var(--ccs-lo);
+  border-radius: 2px;
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:first-child .rounded-full.animate-pulse {
+  background-color: #3d9a4a;
+  box-shadow: inset 0 0 0 1px #14532d;
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:first-child .rounded-full.bg-zinc-600 {
+  background-color: #6b6b6b;
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:nth-child(3) {
+  margin: 8px 8px 0;
+  background: var(--ccs-well);
+  color: var(--ccs-well-ink);
+  border: 2px solid var(--ccs-lo);
+  border-color: var(--ccs-lo) var(--ccs-hi) var(--ccs-hi) var(--ccs-lo);
+  box-shadow: inset 1px 1px 0 #000;
+  scrollbar-color: var(--ccs-face) var(--ccs-mid);
+  scrollbar-width: auto;
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:nth-child(3)::-webkit-scrollbar {
+  width: 16px;
+  background: var(--ccs-mid);
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:nth-child(3)::-webkit-scrollbar-thumb {
+  background: var(--ccs-face);
+  border: 2px solid var(--ccs-hi);
+  border-color: var(--ccs-hi) var(--ccs-lo) var(--ccs-lo) var(--ccs-hi);
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:nth-child(3) .text-zinc-200,
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:nth-child(3) .text-white {
+  color: var(--ccs-well-ink);
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:nth-child(3) .text-zinc-500 {
+  color: #a3a3a3;
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:nth-child(3) .font-bold.text-zinc-400 {
+  color: var(--ccs-caret);
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > form {
+  background: var(--ccs-face);
+  border-top: 0;
+  padding: 6px 8px 8px;
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > form > span {
+  color: var(--ccs-ink);
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] input {
+  border-radius: 0;
+  border: 2px solid var(--ccs-lo);
+  border-color: var(--ccs-lo) var(--ccs-hi) var(--ccs-hi) var(--ccs-lo);
+  background: var(--ccs-well);
+  color: var(--ccs-well-ink);
+  caret-color: var(--ccs-caret);
+  caret-shape: block;
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] input::placeholder {
+  color: #8a8a8a;
+}
+
+body.ccs-console section[aria-label="Terminal interactiva #!ccs"] form button[type="submit"] {
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--ccs-ink);
+}
+
+body.ccs-console aside > div:last-child {
+  scrollbar-color: var(--ccs-face) var(--ccs-mid);
+  scrollbar-width: auto;
+}
+
+@keyframes ccs-window-in {
+  from { transform: translateY(6px); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ccs-console section[aria-label="Terminal interactiva #!ccs"] {
+    animation: none;
+  }
+
+  body.ccs-console button:active {
+    transform: none;
+  }
+
+  body.ccs-console .animate-pulse {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  body.ccs-console header .px-4 {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  body.ccs-console section[aria-label="Terminal interactiva #!ccs"] {
+    margin-right: 8px;
+    margin-left: 8px;
+  }
+
+  /* El pozo no se come el teléfono: la línea de comando queda sobre el aviso. */
+  body.ccs-console section[aria-label="Terminal interactiva #!ccs"] > div:nth-child(3) {
+    height: 11rem;
+  }
+}

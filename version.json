@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.67.1",
+  "version": "200.67.2",
   "channel": "stable",
-  "publishedAt": "2026-12-15T16:05:00Z",
+  "publishedAt": "2026-12-15T19:14:39Z",
   "history": [
+    {
+      "version": "200.67.2",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T19:14:39Z",
+      "title": "Consola Tk en el laboratorio CCS",
+      "changes": [
+        "El laboratorio /CCS usa relieve de consola Tk (botones hundidos, marco y pozo negro de la terminal #!ccs), con modo oscuro, caret de bloque y movimiento reducido."
+      ]
+    },
     {
       "version": "200.67.1",
       "channel": "stable",
@@ -484,223 +493,6 @@
       "title": "MCSI",
       "changes": [
         "El Editor de skills ahora se llama MCSI: su página, la tarjeta de Jupyter MFA, el cobro RaaS y los textos"
-      ]
-    },
-    {
-      "version": "200.38.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-04T01:13:42Z",
-      "title": "Consulta por SMS",
-      "changes": [
-        "Consulta tu límite y gasto RaaS por SMS desde cualquier teléfono, sin internet, con número propio (chip + Android)",
-        "Webhook firmado POST /sms para SMS Gateway for Android; responde por SMS con el mismo PIN y bloqueo del USSD",
-        "La tarjeta «Acceso USSD» muestra el número SMS cuando está configurado"
-      ]
-    },
-    {
-      "version": "200.37.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-04T00:53:34Z",
-      "title": "Acceso USSD",
-      "changes": [
-        "Nueva tarjeta «Acceso USSD» bajo «Tu límite»: vinculas tu teléfono y un PIN de 4 dígitos",
-        "Al marcar el código USSD consultas tu límite y tu gasto RaaS del mes sin internet (webhook real POST /ussd)",
-        "PIN cifrado, número único por cuenta, bloqueo a los 5 PIN incorrectos y secreto opcional del agregador"
-      ]
-    },
-    {
-      "version": "200.36.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T22:46:56Z",
-      "title": "Tu hora en Hashcod",
-      "changes": [
-        "El Mercado de la pantalla principal se cambia por «Tu hora en Hashcod»: un dial de 24 horas (Kokonut UI) con tu reloj, las horas pico de la plataforma y tus horas de uso.",
-        "Eliges días y hora, escribes qué vas a hacer y la plataforma te lo recuerda (calendario .ics); el servidor apunta tu asistencia con su reloj, con racha, fuerza del hábito y meta de 66 sesiones.",
-        "Buscar la mejor hora evita las pausas TBU y cae en tu jornada y la de las personas que añadas."
-      ]
-    },
-    {
-      "version": "200.35.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T21:48:51Z",
-      "title": "Despliegue: Alpine fijado",
-      "changes": [
-        "El despliegue falló porque Alpine publicó la 3.25 y sus espejos aún no estaban al día; la imagen de Hashcod Bash ahora usa Alpine 3.24 fija"
-      ]
-    },
-    {
-      "version": "200.35.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T21:37:34Z",
-      "title": "Tu límite de gasto",
-      "changes": [
-        "Debajo de Horas pico hay un teclado para poner cuánto quieres gastar en RaaS al mes y guardarlo",
-        "Es un tope real: lo que lo pasaría no se abre ni se cobra (Toolbook, barra, Jupyter MFA)",
-        "La cara del teclado se cambia con un toque: la original o una de mujer del mismo estilo"
-      ]
-    },
-    {
-      "version": "200.34.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T21:04:13Z",
-      "title": "Precios RaaS: la llave una sola vez",
-      "changes": [
-        "Al cambiar precios en el admin, la llave de Windows Hello se pide solo la primera vez; después no vuelve a salir en esa sesión del admin",
-        "El panel avisa si la llave se pedirá o hasta cuándo está confirmada"
-      ]
-    },
-    {
-      "version": "200.34.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T19:56:12Z",
-      "title": "Precios RaaS desde el admin",
-      "changes": [
-        "El administrador asigna y cambia el precio de cada herramienta en Negocio › Precios RaaS, con su llave y auditoría",
-        "Un cambio de precio nunca es retroactivo: cada uso se cobra al precio que tenía",
-        "El checkout, la FAQ, Seal y Jupyter MFA muestran los precios reales del servidor; se quitó «US$0.15–100.00 por herramienta»",
-        "La tooldock ya no puede tumbar la página con una respuesta inesperada del servidor"
-      ]
-    },
-    {
-      "version": "200.33.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T19:03:10Z",
-      "title": "Gitbook",
-      "changes": [
-        "La Toolbook ahora se llama Gitbook",
-        "Al ampliar el lienzo, Cerrar sesión, la barra de políticas y Control IA quedan detrás de la ventana",
-        "Al soltar una tarjeta arrastrada ya no vuelve a su sitio anterior",
-        "El recorrido del manual vuelve a mostrar Enviar archivos y Mis servidores (dentro de Herramientas)"
-      ]
-    },
-    {
-      "version": "200.33.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T18:18:12Z",
-      "title": "Tooldock más amplia y libre",
-      "changes": [
-        "Los repositorios y bloques de código ahora aparecen como tarjetas en el lienzo de puntos, no en la barra",
-        "La barra se mueve a cualquier parte del lienzo y se acopla sola cerca de un borde",
-        "Nuevo botón Ampliar (E) para usar el lienzo casi a pantalla completa",
-        "Las tarjetas se ordenan arrastrando o con Alt + flechas en una rejilla que se adapta al ancho"
-      ]
-    },
-    {
-      "version": "200.32.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T17:25:14Z",
-      "title": "Registrar pagos RaaS en el admin",
-      "changes": [
-        "Arreglado «Acción no válida.» al registrar un pago o ajuste: la llave de hardware ya puede firmar la acción",
-        "Aviso cuando el monto pasa del saldo: lo que sobra queda a favor para los próximos meses"
-      ]
-    },
-    {
-      "version": "200.32.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T16:59:41Z",
-      "title": "Políticas de uso y Política RaaS",
-      "changes": [
-        "Nuevas Políticas de uso y privacidad en /privacy: privacidad, Política RaaS, conservación y cookies; todas las cuentas deben aceptarlas de nuevo",
-        "Con saldo RaaS pendiente no se descarga nada hasta pagar",
-        "Si el saldo vence el día 15, la cuenta se bloquea y su trabajo queda retenido 90 días (no se borra ni se usa); al pagar vuelve todo",
-        "Admin: registrar y anular pagos, filtro de cuentas con deuda"
-      ]
-    },
-    {
-      "version": "200.31.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T15:24:36Z",
-      "title": "Tooldock de la Toolbook",
-      "changes": [
-        "La Toolbook ahora es una tooldock: guarda repositorios públicos de GitHub con la foto de su dueño y su tarjeta (RepoCard)",
-        "Agrega repositorios con (+) y bloques de código que se ven con el Markdown del Editor de skills",
-        "Arrastra o lanza la barra a cualquier borde y mueve cada ícono (también con Alt + flechas); todo se guarda en tu cuenta",
-        "Las herramientas de la plataforma están en el botón «Herramientas» de la dock, con el mismo cobro RaaS"
-      ]
-    },
-    {
-      "version": "200.30.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T02:59:04Z",
-      "title": "Premium+ y gasto RaaS por cuenta",
-      "changes": [
-        "La etiqueta junto a «Inicio» ahora dice Premium+, en negro con letras blancas y el + un poco más grande",
-        "En toda la plataforma el plan de pago se llama Premium+ (antes Hashcod Pro), con el modelo RaaS",
-        "Admin: nueva vista Negocio › Gasto RaaS con lo que gastó cada cuenta, todos los meses desde su primer cobro, por herramienta, con CSV"
-      ]
-    },
-    {
-      "version": "200.29.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T01:12:19Z",
-      "title": "Horas pico",
-      "changes": [
-        "La tarjeta «Horas pico» ocupa el sitio del Editor de skills en la pantalla principal: ERDT (12:00, plataforma lenta 30 min), TBU (00:00, 16:00, 18:00 y 20:00, herramientas en pausa 30 min), HUM y Database con tu bitácora real; rojo en la hora y amarillo la hora antes",
-        "El freno es real: en la pausa las herramientas no abren ni se cobran y el servidor responde peak_pause; en ERDT abren tarde; el guardado automático no se corta",
-        "El Editor de skills sigue en /skills-editor y en Jupyter MFA; el chat de IA sigue usando sus archivos; su página ya no corta la vista previa Markdown ni el explorador"
-      ]
-    },
-    {
-      "version": "200.28.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-03T00:19:00Z",
-      "title": "Editor de skills en Jupyter MFA",
-      "changes": [
-        "En Jupyter MFA, «Other» tiene la tarjeta «Editor de skills» con el logo HFM del editor",
-        "Al tocarla se abre el Editor de skills completo en una pestaña de Jupyter, con los mismos archivos que la pantalla principal",
-        "El editor también tiene su propia página: /skills-editor"
-      ]
-    },
-    {
-      "version": "200.27.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T23:57:48Z",
-      "title": "Rango de RaaS en la página de pago",
-      "changes": [
-        "Bajo el precio ahora dice «US$0.15–100.00 por herramienta»"
-      ]
-    },
-    {
-      "version": "200.27.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T23:45:55Z",
-      "title": "RaaS en certificados PSOT y Jupyter MFA",
-      "changes": [
-        "Cada certificado PSOT emitido a una cuenta suma US$67 a su RaaS, cobrado a esa cuenta en el servidor",
-        "Jupyter MFA queda abierto a todas las cuentas y cada entrada suma US$20 (una recarga dentro de 30 minutos es la misma entrada)",
-        "El navegador ya no puede anotar estos cobros: solo el servidor"
-      ]
-    },
-    {
-      "version": "200.26.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T23:20:20Z",
-      "title": "RaaS en PdfCraft y Hashcod Craft",
-      "changes": [
-        "Usar Hashcod Craft cuesta US$3.00 por uso (Toolbook y paginador) y PdfCraft US$0.80",
-        "Se cobra solo cuando la herramienta se abre de verdad; el aviso «viene con Hashcod Pro» no cobra"
-      ]
-    },
-    {
-      "version": "200.25.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T22:56:34Z",
-      "title": "RaaS como único plan",
-      "changes": [
-        "Se retiran los planes fijos Mensual (US$20) y Anual (US$192) y sus descuentos de socios: Hashcod Pro se paga solo con RaaS (pago por uso)",
-        "La página de pago muestra el consumo del mes herramienta por herramienta; sin consumo, el pedido pide la activación por US$0.00",
-        "El administrador activa Hashcod Pro por 30 días con cada pago; panel, solicitudes de IA, preguntas frecuentes y manual actualizados"
-      ]
-    },
-    {
-      "version": "200.24.2",
-      "channel": "stable",
-      "publishedAt": "2026-12-02T22:34:02Z",
-      "title": "Paginador con PdfCraft y Hashcod Craft",
-      "changes": [
-        "El paginador del Toolbook queda solo con las páginas 1 (PdfCraft) y 2 (Hashcod Craft): se quitan las páginas 3, 4 y 5",
-        "Se quitan de la pantalla de inicio la Tortuga y el anillo de Stirling PDF sobre Files; Files sigue en su sitio"
       ]
     }
   ]

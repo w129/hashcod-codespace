@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.66.0",
+  "version": "200.66.1",
   "channel": "stable",
-  "publishedAt": "2026-12-15T14:05:00Z",
+  "publishedAt": "2026-12-15T14:24:00Z",
   "history": [
+    {
+      "version": "200.66.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T14:24:00Z",
+      "title": "ShadowRiskControl: Break Even / Trailing reales en gráfico y limpieza de F9/F10 y guía",
+      "changes": [
+        "Corregida la modificación real de órdenes Stop en NinjaTrader 8 usando stop.StopPriceChanged y stop.QuantityChanged antes de account.Change(), permitiendo que Break Even automático, Trailing automático y el botón «A entrada» muevan realmente la orden en el gráfico (incluyendo stops existentes y creación automática si faltaba stop).",
+        "Añadida vigilancia reactiva por tick (OnBarUpdate + timer 250ms), reinicio automático del estado por cuenta al cerrar/cambiar posición (PositionUpdate), estado en vivo dentro de «Gestión automática del stop» y líneas visuales en el gráfico (BE, Trailing y Stop activo).",
+        "Eliminados los textos/atajos F9/F10/F11/F12 de cabecera y estado y retirada la sección inferior de teoría («Guía: qué poner y qué esperar») del panel de ShadowRiskControl."
+      ]
+    },
     {
       "version": "200.66.0",
       "channel": "stable",

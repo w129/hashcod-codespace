@@ -82,10 +82,10 @@
         "oco",
         "diario"
       ],
-      "lines": 2230,
-      "bytes": 87397,
-      "size_label": "85.3 KB",
-      "sha256": "2bea87b551409a23daa9d01b7a9a2b3659ce1d527717503010d0cdd3745fc1ff"
+      "lines": 2580,
+      "bytes": 97869,
+      "size_label": "95.6 KB",
+      "sha256": "3621c0c6db2a51d0e55e7ab190535ed78bd178bf04848ada77b9c89b81ce7a85"
     },
     {
       "file": "PropGuardShield.cs",

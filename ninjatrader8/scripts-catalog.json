@@ -70,7 +70,7 @@
     {
       "file": "RiskControlCash.cs",
       "class_name": "RiskControlCash",
-      "name": "ShadowRiskControl",
+      "name": "ShadowControl",
       "about": "Consola de riesgo sobre el gráfico: tamaño por porcentaje o fijo, stop, objetivo OCO, break even, trailing, límite diario, copytrading y diario CSV.",
       "category": "core",
       "category_label": "Panel principal",
@@ -83,9 +83,9 @@
         "diario"
       ],
       "lines": 3101,
-      "bytes": 116635,
+      "bytes": 116627,
       "size_label": "113.9 KB",
-      "sha256": "42ca52811a8847d8117e989eaf8611b3a7570eeee47e8eeecf5cb12fb323ebcd"
+      "sha256": "a79584b41aec15fcc6322500c7e27ce5b2bca1b375f746d5aef5d1aae2385b55"
     },
     {
       "file": "PropGuardShield.cs",

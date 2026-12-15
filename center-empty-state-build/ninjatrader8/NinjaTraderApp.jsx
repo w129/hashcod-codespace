@@ -951,9 +951,64 @@ export function NinjaTraderApp({
           </p>
         </section>
 
-        {/* Footer */}
-        <footer className="nt8-footer">
-          <p>
+        {/* Footer & Legal Information */}
+        <footer className="nt8-footer" aria-label="Información legal y referencias">
+          <div className="nt8-legal-card" id="nt8-legal-info">
+            <div className="nt8-legal-head">
+              <div>
+                <p className="nt8-eyebrow">Información legal</p>
+                <p className="nt8-legal-brand">
+                  Plataforma creada por <strong>hashcodcodespace.dev</strong>, marca de{' '}
+                  <strong>DIKTATCART</strong>.
+                </p>
+              </div>
+              <span className="nt8-legal-country">República Dominicana</span>
+            </div>
+
+            <div className="nt8-legal-grid">
+              <div className="nt8-legal-item">
+                <span className="nt8-legal-label">DGII · RNC</span>
+                <strong className="nt8-legal-value">402-0936929-3</strong>
+                <span className="nt8-legal-meta">
+                  Contribuyente Activo · Cert. C0426011487298 · Diseño y Desarrollo de Software
+                </span>
+                <a
+                  className="nt8-legal-link"
+                  href="/legal/rnc.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver certificado RNC (PDF)
+                </a>
+              </div>
+
+              <div className="nt8-legal-item">
+                <span className="nt8-legal-label">Cámara de Comercio · Registro Mercantil</span>
+                <strong className="nt8-legal-value">No. 3323LV-PF · DIKTATCART</strong>
+                <span className="nt8-legal-meta">
+                  Cámara de Comercio y Producción de La Vega · ONAPI Nombre Comercial 925063 · Marca
+                  Mixta HASHCOD 336973 (Clase 42)
+                </span>
+                <a
+                  className="nt8-legal-link"
+                  href="/legal/mercantil.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver Registro Mercantil (PDF)
+                </a>
+              </div>
+            </div>
+
+            <p className="nt8-legal-holder">
+              Titular: Emil Enmanuel Pieter Mora ·{' '}
+              <a href="/legal/onapi.pdf" target="_blank" rel="noopener noreferrer">
+                Certificado de Marca ONAPI (PDF)
+              </a>
+            </p>
+          </div>
+
+          <p className="nt8-footer-credits">
             Precio de referencia:{' '}
             <a href="https://github.com/ranaroussi/yfinance" target="_blank" rel="noopener noreferrer">
               yfinance

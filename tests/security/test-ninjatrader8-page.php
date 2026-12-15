@@ -99,6 +99,11 @@ check(str_contains($body, '<h1 class="nt8-h1">Scriptscode&gt;</h1>') && str_cont
 check(str_contains($body, 'data-platform="ninjatrader8"') && str_contains($body, 'data-platform="tradingview"') && str_contains($body, 'data-platform="metatrader5"') && str_contains($body, 'data-platform="forex"'), 'logos de NinjaTrader 8 + TradingView + MetaTrader 5 + Forex');
 check(str_contains($body, 'id="open-manual"') && str_contains($body, 'M18 18c0 2.4.352 4-1.598 4H5.75') && str_contains($body, 'Strategies') && str_contains($body, 'NinjaScript Editor') && str_contains($body, 'Sim101'), 'botón de manual con icono Vadivam y guía de instalación en Indicators');
 check(str_contains($body, 'id="shadow-lock-btn"') && str_contains($body, 'id="shadow-whatsapp-btn"') && str_contains($body, 'data-nt8-shadow-unlocked="0"'), 'candado Charm Icons y enlace WhatsApp presentes en SSR');
+check(str_contains($body, 'id="nt8-legal-info"') && str_contains($body, 'Plataforma creada por <strong>hashcodcodespace.dev</strong>, marca de <strong>DIKTATCART</strong>') && str_contains($body, '402-0936929-3') && str_contains($body, '3323LV-PF') && str_contains($body, '/legal/rnc.pdf') && str_contains($body, '/legal/mercantil.pdf'), 'pie de página incluye información legal, RNC, Registro Mercantil y marca DIKTATCART');
+[$rncPdfStatus, $rncPdfHeaders] = $get('/legal/rnc.pdf', 'HEAD');
+check($rncPdfStatus === 200 && stripos($rncPdfHeaders, 'application/pdf') !== false, '/legal/rnc.pdf responde 200 PDF');
+[$rmPdfStatus, $rmPdfHeaders] = $get('/legal/mercantil.pdf', 'HEAD');
+check($rmPdfStatus === 200 && stripos($rmPdfHeaders, 'application/pdf') !== false, '/legal/mercantil.pdf responde 200 PDF');
 check(stripos($body, 'libreta') === false, 'se quitó el texto y diseño de libreta');
 [$cssStatus, $cssHeaders, $cssBody] = $get('/ninjatrader8/panel.css');
 check($cssStatus === 200 && stripos($cssHeaders, 'text/css') !== false, 'la hoja de estilos se sirve');

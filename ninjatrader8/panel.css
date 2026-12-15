@@ -1459,7 +1459,10 @@ details.bar pre {
 }
 
 .nt8-footer {
-  padding: 4px 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0 0;
   color: var(--nt8-subtle);
   font-size: 12px;
 }
@@ -1472,6 +1475,102 @@ details.bar pre {
   color: var(--nt8-ink);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.nt8-legal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: var(--nt8-radius-lg);
+  border: 1px solid var(--nt8-border);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--nt8-shadow-xs);
+}
+
+.nt8-legal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.nt8-legal-brand {
+  font-size: 13.5px;
+  color: var(--nt8-ink);
+  line-height: 1.45;
+}
+
+.nt8-legal-country {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--nt8-border);
+  background: var(--nt8-surface-subtle);
+  color: var(--nt8-muted);
+  font-family: var(--nt8-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.nt8-legal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nt8-legal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--nt8-radius-md);
+  border: 1px solid var(--nt8-border);
+  background: var(--nt8-surface-subtle);
+}
+
+.nt8-legal-label {
+  font-family: var(--nt8-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nt8-subtle);
+}
+
+.nt8-legal-value {
+  font-family: var(--nt8-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--nt8-ink);
+  letter-spacing: -0.01em;
+}
+
+.nt8-legal-meta {
+  font-size: 12px;
+  color: var(--nt8-muted);
+  line-height: 1.45;
+}
+
+.nt8-legal-link {
+  margin-top: 4px;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--nt8-ink);
+}
+
+.nt8-legal-holder {
+  padding-top: 10px;
+  border-top: 1px solid var(--nt8-border);
+  font-size: 12px;
+  color: var(--nt8-muted);
+}
+
+.nt8-footer-credits {
+  padding: 0 4px;
+  line-height: 1.55;
 }
 
 /* Topbar actions + Manual button & modal */
@@ -2010,7 +2109,8 @@ details.bar pre {
 /* Responsive */
 @media (max-width: 900px) {
   .nt8-calc-grid,
-  .nt8-repo-grid {
+  .nt8-repo-grid,
+  .nt8-legal-grid {
     grid-template-columns: 1fr;
   }
 

@@ -50,8 +50,9 @@ $pgBars = ninjatrader8Bars($pgSource, ninjatrader8PropGuardAboutMap());
 check(count($pgBars) === 9 && str_contains($pgBars[0]['title'], 'Licencia'), 'las 9 barras de PropGuardShield se leen del archivo');
 
 $html = ninjatrader8PageHtml();
-check(str_contains($html, 'panel.css?v=26'), 'el CSS del panel no queda en una caché vieja');
-check(str_contains($v2Css, '#393F56') && str_contains($v2Css, '#F8EADB') && str_contains($v2Css, '.nt8-repo-card.nt8-repo-card--outline'), 'las tarjetas de biblioteca llevan Moon Ash dentro del cristal');
+check(str_contains($html, 'panel.css?v=27'), 'el CSS del panel no queda en una caché vieja');
+check(str_contains($v2Css, 'backdrop-filter: blur(22px) saturate(180%)') && str_contains($v2Css, '.nt8-repo-card.nt8-repo-card--outline') && str_contains($v2Css, 'rgba(255, 255, 255, 0.22)') && !str_contains($v2Css, '#F8EADB 0%'), 'las tarjetas de biblioteca son cristal transparente, sin velo de color');
+check(str_contains($v2Css, '.nt8-topbar') && preg_match('/\.nt8-topbar\s*\{[^}]*z-index:\s*50/', $v2Css) === 1 && str_contains($v2Css, '.nt8-profile-pop') && preg_match('/\.nt8-profile-pop\s*\{[^}]*background:\s*var\(--nt8-surface\)/', $v2Css) === 1 && !str_contains($v2Css, '#F8EADB'), 'el elegidor de perfiles queda por delante y usa el color de la plataforma en los dos modos');
 check(str_contains($html, '<h3 class="nt8-repo-title">Trader Assistant</h3>') && str_contains($html, '<h3 class="nt8-repo-title">PropGuardShield</h3>') && str_contains($html, 'radial-gradient') === false, 'el HTML muestra Trader Assistant y PropGuardShield y no incrusta el fondo');
 check(str_contains($html, 'id="calc"') && str_contains($html, 'Copiar para NinjaTrader'), 'calculadora y copia');
 check(str_contains($html, 'data-nt8-shadow-unlocked="0"') && str_contains($html, 'id="shadow-lock-btn"') && str_contains($html, 'id="propguard-lock-btn"') && str_contains($html, 'm4.75 6.25s-1-4.5 3.25-4.5 3.25 4.5 3.25 4.5'), 'ambas tarjetas bloqueadas por defecto con botón de candado Charm Icons');

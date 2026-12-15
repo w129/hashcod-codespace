@@ -90,6 +90,7 @@ export function NinjaTraderApp({
   propGuardWhatsappUrl = '',
   v2WhatsappUrl = '',
   cspNonce = '',
+  initialProfiles = [],
 }) {
   const reduced = useReducedMotion();
   const resolvedWhatsappUrl = whatsappUrl || SHADOW_WHATSAPP_URL;
@@ -517,7 +518,7 @@ export function NinjaTraderApp({
               <ManualIcon size={17} />
               <span>Manual</span>
             </motion.button>
-            <ProfilePicker />
+            <ProfilePicker profiles={initialProfiles} />
           </div>
         </div>
 

@@ -1,27 +1,17 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 /**
- * Circular profile picker. Faces are Inkfolk Folks (MIT), vendored under
- * /ninjatrader8/profiles/ — https://github.com/mdanassaif/Inkfolk
- * The chosen id is stored on this page (localStorage + data-nt8-profile).
+ * 200 circular faces. Artwork is generated with Inkfolk (MIT) from seeds that
+ * are not the example faces in https://github.com/mdanassaif/Inkfolk
+ * (Nora, Kai, Amir, Cleo, Sam, Priya, Leo, Yuki). Files live in
+ * /ninjatrader8/profiles/. The chosen id is stored on this page.
  */
-export const NT8_PROFILES = [
-  { id: 'nora', name: 'Nora', role: 'Diseño' },
-  { id: 'kai', name: 'Kai', role: 'Ingeniería' },
-  { id: 'amir', name: 'Amir', role: 'Ingeniería' },
-  { id: 'cleo', name: 'Cleo', role: 'Producto' },
-  { id: 'sam', name: 'Sam', role: 'Operaciones' },
-  { id: 'priya', name: 'Priya', role: 'Investigación' },
-  { id: 'leo', name: 'Leo', role: 'Soporte' },
-  { id: 'yuki', name: 'Yuki', role: 'Análisis' },
-];
-
 const STORAGE_KEY = 'nt8-profile';
 
-function readSavedId() {
+function readSavedId(profiles) {
   try {
     const id = window.localStorage.getItem(STORAGE_KEY) || '';
-    return NT8_PROFILES.some((profile) => profile.id === id) ? id : '';
+    return profiles.some((profile) => profile.id === id) ? id : '';
   } catch {
     return '';
   }
@@ -40,13 +30,22 @@ function remember(id) {
   else root.removeAttribute('data-nt8-profile');
 }
 
-export function ProfilePicker() {
+export function ProfilePicker({ profiles = [] }) {
+  const list = Array.isArray(profiles) ? profiles : [];
   const [open, setOpen] = useState(false);
-  const [profileId, setProfileId] = useState(readSavedId);
+  const [query, setQuery] = useState('');
+  const [profileId, setProfileId] = useState(() => readSavedId(list));
   const rootRef = useRef(null);
   const titleId = useId();
-  const selected = NT8_PROFILES.find((profile) => profile.id === profileId) || null;
-  const shift = Math.max(0, NT8_PROFILES.findIndex((profile) => profile.id === profileId));
+  const selected = list.find((profile) => profile.id === profileId) || null;
+  const needle = query.trim().toLocaleLowerCase();
+  const visible = useMemo(
+    () =>
+      needle
+        ? list.filter((profile) => profile.name.toLocaleLowerCase().includes(needle))
+        : list,
+    [list, needle]
+  );
 
   useEffect(() => {
     remember(profileId);
@@ -106,36 +105,46 @@ export function ProfilePicker() {
           aria-modal="false"
           aria-labelledby={titleId}
         >
-          <p id={titleId} className="nt8-profile-center">
-            {selected ? selected.name : 'Elige'}
-            <small>{selected ? selected.role : 'Se guarda en esta página'}</small>
+          <p id={titleId} className="nt8-profile-heading">
+            {list.length} perfiles
+            <small>{selected ? selected.name : 'Se guarda en esta página'}</small>
           </p>
-          <div
-            className="nt8-profile-ring"
-            style={{ '--nt8-shift': shift }}
-            role="list"
-          >
-            {NT8_PROFILES.map((profile, index) => (
-              <button
-                key={profile.id}
-                type="button"
-                role="listitem"
-                className="nt8-profile-face-btn"
-                style={{ '--i': index }}
-                aria-pressed={profile.id === profileId}
-                aria-label={`${profile.name}, ${profile.role}`}
-                onClick={() => choose(profile.id)}
-              >
-                <img
-                  className="nt8-profile-face"
-                  src={`/ninjatrader8/profiles/${profile.id}.svg`}
-                  width="44"
-                  height="44"
-                  alt=""
-                />
-              </button>
-            ))}
-          </div>
+          <input
+            className="nt8-profile-search"
+            type="search"
+            value={query}
+            placeholder="Buscar persona"
+            aria-label="Buscar persona"
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          {visible.length > 0 ? (
+            <div className="nt8-profile-grid" role="list">
+              {visible.map((profile) => (
+                <button
+                  key={profile.id}
+                  type="button"
+                  role="listitem"
+                  className="nt8-profile-face-btn"
+                  aria-pressed={profile.id === profileId}
+                  aria-label={profile.name}
+                  title={profile.name}
+                  onClick={() => choose(profile.id)}
+                >
+                  <img
+                    className="nt8-profile-face"
+                    src={`/ninjatrader8/profiles/${profile.id}.svg`}
+                    width="44"
+                    height="44"
+                    alt=""
+                  />
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="nt8-profile-empty-note" role="status">
+              Nadie con ese nombre.
+            </p>
+          )}
         </div>
       ) : null}
     </div>

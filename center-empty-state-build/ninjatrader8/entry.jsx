@@ -44,6 +44,14 @@ function readInitialData(root) {
   const v2WhatsappUrl = root.getAttribute('data-nt8-v2-whatsapp-url') || '';
   const whatsappUrl = root.getAttribute('data-nt8-whatsapp-url') || '';
   const propGuardWhatsappUrl = root.getAttribute('data-nt8-propguard-whatsapp-url') || '';
+  let profiles = [];
+  try {
+    const rawProfiles = root.getAttribute('data-nt8-profiles');
+    if (rawProfiles) profiles = JSON.parse(rawProfiles);
+  } catch (_) {
+    profiles = [];
+  }
+  if (!Array.isArray(profiles)) profiles = [];
 
   return {
     scripts,
@@ -58,6 +66,7 @@ function readInitialData(root) {
     whatsappUrl,
     propGuardWhatsappUrl,
     v2WhatsappUrl,
+    profiles,
   };
 }
 
@@ -99,6 +108,7 @@ function mount() {
     whatsappUrl,
     propGuardWhatsappUrl,
     v2WhatsappUrl,
+    profiles,
   } = readInitialData(root);
   createRoot(root).render(
     <NinjaTraderApp
@@ -116,6 +126,7 @@ function mount() {
       whatsappUrl={whatsappUrl}
       propGuardWhatsappUrl={propGuardWhatsappUrl}
       cspNonce={cspNonce}
+      initialProfiles={profiles}
     />
   );
 }

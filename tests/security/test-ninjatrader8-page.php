@@ -24,12 +24,22 @@ check(substr_count($source, '#region Barra') === 9, 'nueve barras de código');
 $bars = ninjatrader8Bars($source);
 check(count($bars) === 9 && $bars[0]['title'] === 'Licencia', 'las barras se leen del archivo');
 
+$pgSource = (string)file_get_contents($root . '/ninjatrader8/PropGuardShield.cs');
+check(str_contains($pgSource, 'class PropGuardShield : Indicator') && str_contains($pgSource, 'Name = "PropGuardShield";'), 'PropGuardShield.cs es un indicador llamado PropGuardShield');
+$pgNsPos = strpos($pgSource, 'namespace NinjaTrader.NinjaScript.Indicators');
+$pgEnumPos = strpos($pgSource, 'public enum PgsDrawdownMode');
+check($pgNsPos !== false && $pgEnumPos !== false && $pgEnumPos < $pgNsPos, 'PgsDrawdownMode está fuera de Indicators para evitar CS0246');
+check(str_contains($pgSource, 'ApplyLightTheme(card)') && str_contains($pgSource, 'BuildButtonTemplate()') && str_contains($pgSource, 'BuildTextBoxTemplate()') && str_contains($pgSource, 'PART_ContentHost') && str_contains($pgSource, 'BuildCheckBoxTemplate()') && !str_contains($pgSource, 'new Expander') && str_contains($pgSource, 'HandleNumKey(') && str_contains($pgSource, 'InsertChar(') && str_contains($pgSource, 'FieldWithControls(') && str_contains($pgSource, 'BuildFieldGuide()') && str_contains($pgSource, 'Guia: que poner y que esperar') && str_contains($pgSource, 'HMACSHA256') && str_contains($pgSource, 'news_calendar.csv') && str_contains($pgSource, 'auditoria_'), 'PropGuardShield incluye los 4 escudos, HMAC-SHA256, calendario de noticias, CSV y panel WPF inmune al skin oscuro con edición directa');
+check(substr_count($pgSource, '#region Barra') === 9, 'PropGuardShield tiene nueve barras de código');
+$pgBars = ninjatrader8Bars($pgSource, ninjatrader8PropGuardAboutMap());
+check(count($pgBars) === 9 && str_contains($pgBars[0]['title'], 'Licencia'), 'las 9 barras de PropGuardShield se leen del archivo');
+
 $html = ninjatrader8PageHtml();
-check(str_contains($html, '<h3 class="nt8-repo-title">ShadowRiskControl</h3>') && str_contains($html, 'radial-gradient') === false, 'el HTML muestra ShadowRiskControl y no incrusta el fondo');
+check(str_contains($html, '<h3 class="nt8-repo-title">ShadowRiskControl</h3>') && str_contains($html, '<h3 class="nt8-repo-title">PropGuardShield</h3>') && str_contains($html, 'radial-gradient') === false, 'el HTML muestra ShadowRiskControl y PropGuardShield y no incrusta el fondo');
 check(str_contains($html, 'id="calc"') && str_contains($html, 'Copiar para NinjaTrader'), 'calculadora y copia');
-check(str_contains($html, 'data-nt8-shadow-unlocked="0"') && str_contains($html, 'id="shadow-lock-btn"') && str_contains($html, 'm4.75 6.25s-1-4.5 3.25-4.5 3.25 4.5 3.25 4.5'), 'tarjeta bloqueada por defecto con botón de candado Charm Icons');
-check(str_contains($html, 'id="shadow-whatsapp-btn"') && str_contains($html, 'https://wa.me/18294721257?text='), 'botón de WhatsApp con número oficial de la plataforma');
-check(str_contains($html, 'id="nt8-bars-locked"') && substr_count($html, '<details class="bar">') === 0 && !str_contains($html, 'HardwareId'), 'las 9 barras de código no se filtran en SSR mientras está bloqueado');
+check(str_contains($html, 'data-nt8-shadow-unlocked="0"') && str_contains($html, 'id="shadow-lock-btn"') && str_contains($html, 'id="propguard-lock-btn"') && str_contains($html, 'm4.75 6.25s-1-4.5 3.25-4.5 3.25 4.5 3.25 4.5'), 'ambas tarjetas bloqueadas por defecto con botón de candado Charm Icons');
+check(str_contains($html, 'id="shadow-whatsapp-btn"') && str_contains($html, 'id="propguard-whatsapp-btn"') && str_contains($html, 'https://wa.me/18294721257?text='), 'botones de WhatsApp con número oficial de la plataforma en ambos paneles');
+check(str_contains($html, 'id="nt8-bars-locked"') && substr_count($html, '<details class="bar"') === 0 && substr_count($html, '<details class="bar-pg"') === 0 && !str_contains($html, 'HardwareId') && !str_contains($html, 'EvaluateTrailingDrawdown'), 'las 9 barras de ambos paneles no se filtran en SSR mientras está bloqueado');
 check(!str_contains($html, '592010'), 'el código de desbloqueo nunca aparece en texto plano en el HTML');
 check(stripos($html, '<script>') === false, 'sin script en línea');
 
@@ -92,13 +102,13 @@ $req = static function (string $path, string $method = 'GET', ?string $payload =
 $get = static fn(string $path, string $method = 'GET'): array => $req($path, $method);
 
 [$status, $headers, $body] = $get('/ninjatrader8');
-check($status === 200 && stripos($headers, 'text/html') !== false && str_contains($body, 'id="copy-file"'), 'la página responde');
+check($status === 200 && stripos($headers, 'text/html') !== false && str_contains($body, 'id="copy-file"') && str_contains($body, 'id="copy-propguard"'), 'la página responde con ShadowRiskControl y PropGuardShield');
 check(stripos($headers, 'noindex') !== false, 'no se indexa');
 check(str_contains($body, 'id="nt8-root"') && str_contains($body, 'nt8-repo-card--default') && str_contains($body, 'nt8-repo-card--outline'), 'cada script se presenta en tarjeta RepoCard');
 check(str_contains($body, '<h1 class="nt8-h1">Scriptscode&gt;</h1>') && str_contains($body, 'm196.19 75.562'), 'cabecera Scriptscode> y nuevo icono SVG');
 check(str_contains($body, 'data-platform="ninjatrader8"') && str_contains($body, 'data-platform="tradingview"') && str_contains($body, 'data-platform="metatrader5"') && str_contains($body, 'data-platform="forex"'), 'logos de NinjaTrader 8 + TradingView + MetaTrader 5 + Forex');
 check(str_contains($body, 'id="open-manual"') && str_contains($body, 'M18 18c0 2.4.352 4-1.598 4H5.75') && str_contains($body, 'Strategies') && str_contains($body, 'NinjaScript Editor') && str_contains($body, 'Sim101'), 'botón de manual con icono Vadivam y guía de instalación en Indicators');
-check(str_contains($body, 'id="shadow-lock-btn"') && str_contains($body, 'id="shadow-whatsapp-btn"') && str_contains($body, 'data-nt8-shadow-unlocked="0"'), 'candado Charm Icons y enlace WhatsApp presentes en SSR');
+check(str_contains($body, 'id="shadow-lock-btn"') && str_contains($body, 'id="shadow-whatsapp-btn"') && str_contains($body, 'id="propguard-lock-btn"') && str_contains($body, 'id="propguard-whatsapp-btn"') && str_contains($body, 'data-nt8-shadow-unlocked="0"'), 'candados Charm Icons y enlaces WhatsApp presentes en SSR para ambos paneles');
 check(str_contains($body, 'id="nt8-legal-info"') && str_contains($body, 'Plataforma creada por <strong>hashcodcodespace.dev</strong>, marca de <strong>DIKTATCART</strong>') && str_contains($body, '402-0936929-3') && str_contains($body, '3323LV-PF') && str_contains($body, '/legal/rnc.pdf') && str_contains($body, '/legal/mercantil.pdf'), 'pie de página incluye información legal, RNC, Registro Mercantil y marca DIKTATCART');
 [$rncPdfStatus, $rncPdfHeaders] = $get('/legal/rnc.pdf', 'HEAD');
 check($rncPdfStatus === 200 && stripos($rncPdfHeaders, 'application/pdf') !== false, '/legal/rnc.pdf responde 200 PDF');
@@ -114,14 +124,19 @@ check(str_contains($cssBody, "background: transparent;\n  color: #09090b;"), 'ic
 [$jsStatus] = $get('/ninjatrader8/size.js');
 check($jsStatus === 200, 'el cálculo se sirve');
 [$bundleStatus, $bundleHeaders, $bundleBody] = $get('/ninjatrader8/panel.bundle.js');
-check($bundleStatus === 200 && stripos($bundleHeaders, 'javascript') !== false && str_contains($bundleBody, 'fui-pull-cord') && str_contains($bundleBody, 'nt8-theme'), 'el bundle React/Animate UI con PullCord y cambio de tema se sirve');
+check($bundleStatus === 200 && stripos($bundleHeaders, 'javascript') !== false && str_contains($bundleBody, 'fui-pull-cord') && str_contains($bundleBody, 'nt8-theme') && str_contains($bundleBody, 'propguard-lock-btn'), 'el bundle React/Animate UI con PullCord, tema y PropGuardShield se sirve');
 
-// Locked by default: RiskControlCash.cs and its JSON endpoint return 403.
+// Locked by default: RiskControlCash.cs, PropGuardShield.cs and their JSON endpoints return 403.
 [$lockedCsStatus, , $lockedCsBody] = $get('/ninjatrader8/RiskControlCash.cs');
 check($lockedCsStatus === 403 && !str_contains($lockedCsBody, 'class RiskControlCash'), 'RiskControlCash.cs responde 403 mientras está bloqueado');
 [$lockedJsonStatus, , $lockedJsonBody] = $get('/ninjatrader8/script?file=RiskControlCash.cs');
 $lockedJson = json_decode($lockedJsonBody, true);
 check($lockedJsonStatus === 403 && !empty($lockedJson['locked']) && empty($lockedJson['code']), '/ninjatrader8/script?file=RiskControlCash.cs responde 403 bloqueado');
+[$lockedPgCsStatus, , $lockedPgCsBody] = $get('/ninjatrader8/PropGuardShield.cs');
+check($lockedPgCsStatus === 403 && !str_contains($lockedPgCsBody, 'class PropGuardShield'), 'PropGuardShield.cs responde 403 mientras está bloqueado');
+[$lockedPgJsonStatus, , $lockedPgJsonBody] = $get('/ninjatrader8/script?file=PropGuardShield.cs');
+$lockedPgJson = json_decode($lockedPgJsonBody, true);
+check($lockedPgJsonStatus === 403 && !empty($lockedPgJson['locked']) && empty($lockedPgJson['code']), '/ninjatrader8/script?file=PropGuardShield.cs responde 403 bloqueado');
 
 // Unlock endpoint rejects GET (405), cross-origin (403), and wrong code (403).
 [$unlockGetStatus, $unlockGetHeaders] = $get('/ninjatrader8/unlock', 'GET');
@@ -133,28 +148,37 @@ $cookieJar = tempnam(sys_get_temp_dir(), 'nt8cj');
 [$badUnlockStatus, $badUnlockHeaders, $badUnlockBody] = $req('/ninjatrader8/unlock', 'POST', '{"code":"000000"}', $cookieJar);
 check($badUnlockStatus === 403 && stripos($badUnlockHeaders, 'nt8_shadow_unlock=') === false, 'código incorrecto devuelve 403 sin emitir cookie');
 
-// Valid code unlocks and issues HttpOnly SameSite=Lax cookie + 9 bars payload.
+// Valid code unlocks and issues HttpOnly SameSite=Lax cookie + both 9-bar payloads.
 [$okUnlockStatus, $okUnlockHeaders, $okUnlockBody] = $req('/ninjatrader8/unlock', 'POST', '{"code":"592010"}', $cookieJar);
 $okUnlock = json_decode($okUnlockBody, true);
-check($okUnlockStatus === 200 && !empty($okUnlock['ok']) && !empty($okUnlock['unlocked']) && count($okUnlock['bars'] ?? []) === 9, 'código válido desbloquea y entrega las 9 barras');
+check($okUnlockStatus === 200 && !empty($okUnlock['ok']) && !empty($okUnlock['unlocked']) && count($okUnlock['bars'] ?? []) === 9 && count($okUnlock['propGuardBars'] ?? []) === 9, 'código válido desbloquea y entrega las 9 barras de ambos paneles');
 check(stripos($okUnlockHeaders, 'Set-Cookie: nt8_shadow_unlock=') !== false && stripos($okUnlockHeaders, 'HttpOnly') !== false && stripos($okUnlockHeaders, 'SameSite=Lax') !== false, 'cookie de desbloqueo firmada con HttpOnly y SameSite=Lax');
 
-// With unlock cookie: .cs download, script JSON, and SSR 9 bars all succeed.
+// With unlock cookie: .cs downloads, script JSON, and SSR 9 bars for both scripts succeed.
 [$srcStatus, $srcHeaders, $srcBody] = $req('/ninjatrader8/RiskControlCash.cs', 'GET', null, $cookieJar);
-check($srcStatus === 200 && str_contains($srcBody, 'class RiskControlCash'), 'con cookie válida el .cs se descarga');
+check($srcStatus === 200 && str_contains($srcBody, 'class RiskControlCash'), 'con cookie válida RiskControlCash.cs se descarga');
 check(stripos($srcHeaders, 'text/plain') !== false, 'el .cs no es HTML');
 [$unlockedJsonStatus, , $unlockedJsonBody] = $req('/ninjatrader8/script?file=RiskControlCash.cs', 'GET', null, $cookieJar);
 $unlockedJson = json_decode($unlockedJsonBody, true);
 check($unlockedJsonStatus === 200 && !empty($unlockedJson['ok']) && str_contains((string)($unlockedJson['code'] ?? ''), 'class RiskControlCash'), 'con cookie válida /ninjatrader8/script entrega RiskControlCash.cs');
-[$unlockedPageStatus, , $unlockedPageBody] = $req('/ninjatrader8', 'GET', null, $cookieJar);
-check($unlockedPageStatus === 200 && str_contains($unlockedPageBody, 'data-nt8-shadow-unlocked="1"') && substr_count($unlockedPageBody, '<details class="bar">') === 9, 'con cookie válida SSR muestra las 9 barras');
 
-// Re-lock clears cookie and restores 403 gate.
+[$pgSrcStatus, $pgSrcHeaders, $pgSrcBody] = $req('/ninjatrader8/PropGuardShield.cs', 'GET', null, $cookieJar);
+check($pgSrcStatus === 200 && str_contains($pgSrcBody, 'class PropGuardShield') && stripos($pgSrcHeaders, 'text/plain') !== false, 'con cookie válida PropGuardShield.cs se descarga en text/plain');
+[$unlockedPgJsonStatus, , $unlockedPgJsonBody] = $req('/ninjatrader8/script?file=PropGuardShield.cs', 'GET', null, $cookieJar);
+$unlockedPgJson = json_decode($unlockedPgJsonBody, true);
+check($unlockedPgJsonStatus === 200 && !empty($unlockedPgJson['ok']) && str_contains((string)($unlockedPgJson['code'] ?? ''), 'class PropGuardShield'), 'con cookie válida /ninjatrader8/script entrega PropGuardShield.cs');
+
+[$unlockedPageStatus, , $unlockedPageBody] = $req('/ninjatrader8', 'GET', null, $cookieJar);
+check($unlockedPageStatus === 200 && str_contains($unlockedPageBody, 'data-nt8-shadow-unlocked="1"') && substr_count($unlockedPageBody, '<details class="bar"') === 9 && substr_count($unlockedPageBody, '<details class="bar-pg"') === 9, 'con cookie válida SSR muestra las 9 barras de ambos paneles');
+
+// Re-lock clears cookie and restores 403 gate for both scripts.
 [$relockStatus, , $relockBody] = $req('/ninjatrader8/lock', 'POST', '{}', $cookieJar);
 $relockData = json_decode($relockBody, true);
 check($relockStatus === 200 && !empty($relockData['ok']) && ($relockData['unlocked'] ?? true) === false, 'POST /ninjatrader8/lock vuelve a bloquear');
 [$relockedCsStatus] = $req('/ninjatrader8/RiskControlCash.cs', 'GET', null, $cookieJar);
 check($relockedCsStatus === 403, 'tras re-bloquear RiskControlCash.cs vuelve a responder 403');
+[$relockedPgCsStatus] = $req('/ninjatrader8/PropGuardShield.cs', 'GET', null, $cookieJar);
+check($relockedPgCsStatus === 403, 'tras re-bloquear PropGuardShield.cs vuelve a responder 403');
 @unlink($cookieJar);
 
 foreach (ninjatrader8ExtraScripts() as $script) {
@@ -171,7 +195,7 @@ check($missingJsonStatus === 404, 'traversal en /ninjatrader8/script bloqueado')
 [$catStatus, $catHeaders, $catBody] = $get('/ninjatrader8/scripts-catalog.json');
 check($catStatus === 200 && stripos($catHeaders, 'application/json') !== false, 'scripts-catalog.json se sirve');
 $manifest = json_decode($catBody, true);
-check(is_array($manifest) && (int)($manifest['total_scripts'] ?? 0) === 204 && (int)($manifest['library_scripts'] ?? 0) === 200, 'catálogo Serde reporta 204 totales y 200 nuevos');
+check(is_array($manifest) && (int)($manifest['total_scripts'] ?? 0) === 205 && (int)($manifest['library_scripts'] ?? 0) === 200, 'catálogo Serde reporta 205 totales y 200 nuevos');
 $libCount = 0;
 foreach ($manifest['scripts'] as $entry) {
     $resolved = ninjatrader8AllowedSource((string)($entry['file'] ?? ''));

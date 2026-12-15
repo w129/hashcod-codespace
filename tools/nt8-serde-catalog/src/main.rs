@@ -157,7 +157,7 @@ fn main() {
     let specs = build_specs();
     validate_specs(&specs).expect("validate 200 specs via Serde");
 
-    let mut entries = Vec::with_capacity(204);
+    let mut entries = Vec::with_capacity(205);
     entries.push(
         core_entry(
             &nt8_dir,
@@ -169,6 +169,18 @@ fn main() {
             &["panel", "riesgo", "oco", "diario"],
         )
         .expect("core RiskControlCash"),
+    );
+    entries.push(
+        core_entry(
+            &nt8_dir,
+            "PropGuardShield.cs",
+            "PropGuardShield",
+            "PropGuardShield",
+            "Escudo de Trailing Drawdown dinámico (HWM), psicología operativa anti-overtrading/anti-revenge con Cooldown, regla de consistencia, horario, filtro de noticias (CPI/FOMC/NFP) y auditoría CSV.",
+            true,
+            &["panel", "propfirm", "drawdown", "psicologia", "consistencia", "noticias"],
+        )
+        .expect("core PropGuardShield"),
     );
     entries.push(
         core_entry(
@@ -267,7 +279,7 @@ fn main() {
     let json = serde_json::to_string_pretty(&manifest).expect("serialize manifest");
     // Verify the emitted JSON parses back cleanly via Serde.
     let parsed: CatalogManifest = serde_json::from_str(&json).expect("deserialize manifest");
-    assert_eq!(parsed.total_scripts, 204);
+    assert_eq!(parsed.total_scripts, 205);
     assert_eq!(parsed.library_scripts, 200);
 
     let catalog_path = nt8_dir.join("scripts-catalog.json");

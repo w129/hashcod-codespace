@@ -20,10 +20,12 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -43,6 +45,27 @@ type Server struct {
 	tlsEnabled    bool
 	socketFam     string
 	shutdownFn    func()
+	backupCmd     string
+	syncMu        sync.Mutex
+	syncTimer     *time.Timer
+}
+
+func (s *Server) scheduleCloudSync() {
+	if s.backupCmd == "" {
+		return
+	}
+	s.syncMu.Lock()
+	defer s.syncMu.Unlock()
+	if s.syncTimer != nil {
+		s.syncTimer.Reset(2 * time.Second)
+		return
+	}
+	s.syncTimer = time.AfterFunc(2*time.Second, func() {
+		cmd := exec.Command("sh", "-c", s.backupCmd)
+		if out, err := cmd.CombinedOutput(); err != nil {
+			log.Printf("[Botica CloudSync] aviso: %v (%s)", err, strings.TrimSpace(string(out)))
+		}
+	})
 }
 
 func (s *Server) setSecurityHeaders(w http.ResponseWriter) {
@@ -168,9 +191,17 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		s.sendJSON(w, 500, map[string]any{"ok": false, "error": "No se encontró ipv6-web/dist/index.html"})
 		return
 	}
+	htmlStr := string(raw)
+	if !strings.Contains(htmlStr, "<base ") {
+		baseHref := "/"
+		if s.basePath != "" {
+			baseHref = s.basePath + "/"
+		}
+		htmlStr = strings.Replace(htmlStr, "<head>", `<head><base href="`+baseHref+`" />`, 1)
+	}
 	s.setSecurityHeaders(w)
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	_, _ = w.Write(raw)
+	_, _ = w.Write([]byte(htmlStr))
 }
 
 func (s *Server) serveStaticSubdir(w http.ResponseWriter, r *http.Request, baseDir, rel string) {
@@ -192,6 +223,9 @@ func (s *Server) serveStaticSubdir(w http.ResponseWriter, r *http.Request, baseD
 func (s *Server) handleAPI(w http.ResponseWriter, r *http.Request) {
 	path := r.URL.Path
 	q := r.URL.Query()
+	if r.Method != http.MethodGet && r.Method != http.MethodHead && !strings.HasPrefix(path, "/api/auth/") {
+		defer s.scheduleCloudSync()
+	}
 
 	switch {
 	case path == "/api/auth/status" && r.Method == http.MethodGet:
@@ -601,6 +635,31 @@ func (s *Server) handleAPI(w http.ResponseWriter, r *http.Request) {
 		s.sendJSON(w, code, map[string]any{"ok": ok})
 		return
 
+	case path == "/api/workspace/state" && r.Method == http.MethodGet:
+		if !s.requireUnlockedGET(w, r) {
+			return
+		}
+		st, upd := s.db.GetWorkspaceState()
+		s.sendJSON(w, 200, map[string]any{"ok": true, "state": st, "updated_at": upd})
+		return
+
+	case path == "/api/workspace/state" && (r.Method == http.MethodPut || r.Method == http.MethodPost):
+		if !s.requireUnlockedMutation(w, r) {
+			return
+		}
+		body := readJSONBody(r)
+		patch, ok := body["state"].(map[string]any)
+		if !ok {
+			patch = body
+		}
+		st, upd, err := s.db.SaveWorkspaceState(patch)
+		if err != nil {
+			s.sendJSON(w, 500, map[string]any{"ok": false, "error": err.Error()})
+			return
+		}
+		s.sendJSON(w, 200, map[string]any{"ok": true, "state": st, "updated_at": upd})
+		return
+
 	case path == "/api/terminal/status" && r.Method == http.MethodGet:
 		if !s.requireUnlockedGET(w, r) {
 			return
@@ -838,6 +897,7 @@ func main() {
 		startedAt:     time.Now(),
 		tlsEnabled:    tlsActive,
 		socketFam:     "AF_INET6 (::1) · Go+Rust",
+		backupCmd:     strings.TrimSpace(os.Getenv("CCS_BACKUP_CMD")),
 	}
 
 	var tlsCfg *tls.Config

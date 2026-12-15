@@ -174,6 +174,7 @@ if [ -x /usr/local/bin/ccs-botica-server ] && [ -d /var/www/html/ccs-botica ]; t
     while true; do
       HOME=/home/l8user CCS_RUST_BIN=/usr/local/bin/ccs-botica-core CCS_PYTHON_BIN=/opt/l8-py/bin/python \
         CCS_BOTICA_DB="$ccs_data/ccs_botica.db" \
+        CCS_BACKUP_CMD="php /var/www/html/scripts/ccs-botica-backup.php push $ccs_data >>/tmp/l8-ccs-botica-backup.log 2>&1" \
         $ccs_run /usr/local/bin/ccs-botica-server \
         -port 8088 -http \
         -root /var/www/html/ccs-botica \

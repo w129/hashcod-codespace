@@ -163,6 +163,11 @@ func (b *BoticaDB) initSchema() error {
 			client_ip TEXT NOT NULL,
 			detail TEXT NOT NULL DEFAULT ''
 		);`,
+		`CREATE TABLE IF NOT EXISTS workspace_state (
+			key TEXT PRIMARY KEY,
+			value_json TEXT NOT NULL,
+			updated_at TEXT NOT NULL
+		);`,
 	}
 	for _, s := range stmts {
 		if _, err := b.db.Exec(s); err != nil {
@@ -669,4 +674,67 @@ func (b *BoticaDB) GetAuditEvents(limit int) []AuditEvent {
 		}
 	}
 	return out
+}
+
+func (b *BoticaDB) GetWorkspaceState() (map[string]any, string) {
+	b.mu.RLock()
+	defer b.mu.RUnlock()
+	state := map[string]any{}
+	lastUpdated := ""
+	rows, err := b.db.Query(`SELECT key, value_json, updated_at FROM workspace_state`)
+	if err != nil {
+		return state, lastUpdated
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var k, raw, ts string
+		if rows.Scan(&k, &raw, &ts) == nil {
+			var v any
+			if json.Unmarshal([]byte(raw), &v) == nil {
+				state[k] = v
+			}
+			if ts > lastUpdated {
+				lastUpdated = ts
+			}
+		}
+	}
+	return state, lastUpdated
+}
+
+func (b *BoticaDB) SaveWorkspaceState(patch map[string]any) (map[string]any, string, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	now := utcNow()
+	for k, v := range patch {
+		k = strings.TrimSpace(k)
+		if k == "" || len(k) > 64 {
+			continue
+		}
+		raw, err := json.Marshal(v)
+		if err != nil || len(raw) > 256*1024 {
+			continue
+		}
+		if _, err := b.db.Exec(
+			`INSERT INTO workspace_state (key, value_json, updated_at) VALUES (?, ?, ?)
+			ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json, updated_at=excluded.updated_at`,
+			k, string(raw), now,
+		); err != nil {
+			return nil, now, err
+		}
+	}
+	state := map[string]any{}
+	rows, err := b.db.Query(`SELECT key, value_json FROM workspace_state`)
+	if err == nil {
+		defer rows.Close()
+		for rows.Next() {
+			var k, raw string
+			if rows.Scan(&k, &raw) == nil {
+				var v any
+				if json.Unmarshal([]byte(raw), &v) == nil {
+					state[k] = v
+				}
+			}
+		}
+	}
+	return state, now, nil
 }

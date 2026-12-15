@@ -35,9 +35,30 @@ function readInitialData(root) {
   return { scripts, categories, bars, shadowUnlocked, barsCount, whatsappUrl };
 }
 
+function readInitialTheme() {
+  try {
+    const saved = window.localStorage.getItem('nt8-theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch (_) {
+    // Ignore storage access restrictions.
+  }
+  return 'light';
+}
+
+function applyDocumentTheme(theme) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute('content', next === 'dark' ? '#09090b' : '#ffffff');
+  }
+}
+
 function mount() {
   const root = document.getElementById('nt8-root');
   if (!root) return;
+  const initialTheme = readInitialTheme();
+  applyDocumentTheme(initialTheme);
   const cspNonce = root.getAttribute('data-csp-nonce') || '';
   const { scripts, categories, bars, shadowUnlocked, barsCount, whatsappUrl } =
     readInitialData(root);
@@ -48,6 +69,7 @@ function mount() {
       initialBars={bars}
       initialShadowUnlocked={shadowUnlocked}
       initialBarsCount={barsCount}
+      initialTheme={initialTheme}
       whatsappUrl={whatsappUrl}
       cspNonce={cspNonce}
     />

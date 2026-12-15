@@ -20,7 +20,7 @@ function TradingViewIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" className="nt8-plat-svg">
       <path
-        fill="#09090B"
+        fill="currentColor"
         d="M15.8654 8.2789c0 1.3541-1.0978 2.4519-2.452 2.4519-1.354 0-2.4519-1.0978-2.4519-2.452 0-1.354 1.0978-2.4518 2.452-2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"
       />
     </svg>
@@ -57,7 +57,7 @@ function MetaTrader5Icon() {
         d="M32.48 26.57l2.053 1.185-3.881 6.723-2.053-1.185m7.31 5.175a5.177 5.177 0 0 1-7.07 1.894l-3.316-1.915a2.97 2.97 0 0 1-1.112-4.036m6.894-11.94a2.98 2.98 0 0 1 4.051-1.055l3.317 1.914a5.177 5.177 0 0 1 1.894 7.07"
       />
       <path
-        stroke="#09090B"
+        stroke="currentColor"
         strokeWidth="2.8"
         strokeLinecap="round"
         strokeLinejoin="round"

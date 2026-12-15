@@ -36,6 +36,32 @@ function ninjatrader8IsLockedFile(string $file): bool
     return in_array($file, ninjatrader8LockedFiles(), true);
 }
 
+/** Caras circulares de Inkfolk (MIT), a la derecha del manual. El bundle guarda la elección. */
+function ninjatrader8ProfilePickerHtml(): string
+{
+    $profiles = [
+        ['id' => 'nora', 'name' => 'Nora', 'role' => 'Diseño'],
+        ['id' => 'kai', 'name' => 'Kai', 'role' => 'Ingeniería'],
+        ['id' => 'amir', 'name' => 'Amir', 'role' => 'Ingeniería'],
+        ['id' => 'cleo', 'name' => 'Cleo', 'role' => 'Producto'],
+        ['id' => 'sam', 'name' => 'Sam', 'role' => 'Operaciones'],
+        ['id' => 'priya', 'name' => 'Priya', 'role' => 'Investigación'],
+        ['id' => 'leo', 'name' => 'Leo', 'role' => 'Soporte'],
+        ['id' => 'yuki', 'name' => 'Yuki', 'role' => 'Análisis'],
+    ];
+    $faces = '';
+    foreach ($profiles as $index => $profile) {
+        $id = htmlspecialchars($profile['id'], ENT_QUOTES, 'UTF-8');
+        $name = htmlspecialchars($profile['name'], ENT_QUOTES, 'UTF-8');
+        $role = htmlspecialchars($profile['role'], ENT_QUOTES, 'UTF-8');
+        $faces .= '<a class="nt8-profile-face-btn" style="--i:' . $index . '" href="#nt8-profile" aria-label="' . $name . ', ' . $role . '">'
+            . '<img class="nt8-profile-face" src="/ninjatrader8/profiles/' . $id . '.svg" width="44" height="44" alt=""></a>';
+    }
+    return '<details class="nt8-profile" id="nt8-profile"><summary class="nt8-btn nt8-btn--outline nt8-btn--sm nt8-manual-trigger nt8-profile-trigger" aria-label="Elegir perfil"><span class="nt8-profile-empty" aria-hidden="true"></span><span>Perfil</span></summary>'
+        . '<div class="nt8-profile-pop" role="dialog" aria-label="Elegir perfil"><p class="nt8-profile-center">Elige<small>Se guarda en esta página</small></p>'
+        . '<div class="nt8-profile-ring" style="--nt8-shift:0" role="list">' . $faces . '</div></div></details>';
+}
+
 function ninjatrader8WhatsappUrlFor(string $productName = 'Trader Assistant'): string
 {
     $msg = 'Hola DIKTATCART. Quiero solicitar el código de desbloqueo para ' . $productName . ' (NinjaTrader 8) en Hashcod Codespace.';
@@ -527,14 +553,16 @@ function ninjatrader8PageHtml(): string
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=24">'
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=25">'
         . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '" data-nt8-categories="' . $categoriesJson . '" data-nt8-shadow-unlocked="' . ($shadowUnlocked ? '1' : '0') . '" data-nt8-bars-count="' . $barsCount . '" data-nt8-propguard-bars-count="' . $pgBarsCount . '" data-nt8-v2-bars-count="' . $v2BarsCount . '" data-nt8-v2-whatsapp-url="' . $v2WhatsappEsc . '" data-nt8-whatsapp-url="' . $whatsappEsc . '" data-nt8-propguard-whatsapp-url="' . $pgWhatsappEsc . '"><div class="nt8-shell">';
     $marketClockIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><!-- Icon from Majesticons by Gerrit Halfmann - https://github.com/halfmage/majesticons/blob/main/LICENSE --><path fill="currentColor" fill-rule="evenodd" d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12m11-5a1 1 0 1 0-2 0v3.764a3 3 0 0 0 1.658 2.683l2.895 1.447a1 1 0 1 0 .894-1.788l-2.894-1.448a1 1 0 0 1-.553-.894z" clip-rule="evenodd"/></svg>';
     $manualIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><!-- Icon from Vadivam by Praveen Juge - https://github.com/praveenjuge/vadivam/blob/main/LICENSE --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 18c0 2.4.352 4-1.598 4H5.75c-.413 0-.75-.373-.75-.833V5.556C5 3 5.7 2 8.2 2h9.2c1.236 0 1.6.486 1.6 1.778V16.3c0 1.106-.282 1.584-1 1.7H7.25C5.925 18 5 19.25 5 20.5"/></svg>';
     $html .= '<div class="nt8-topbar"><div class="nt8-crumb"><span class="nt8-crumb-dot" aria-hidden="true"></span><span class="nt8-crumb-host">hashcodcodespace.dev</span><span class="nt8-crumb-sep" aria-hidden="true">/</span><span class="nt8-crumb-route">ninjatrader8</span></div>'
         . '<div class="nt8-topbar-actions"><span class="nt8-status-pill">' . count($scripts) . ' scripts C# · Serde validated</span>'
         . '<a id="open-market-hours" href="#nt8-markets" class="nt8-btn nt8-btn--outline nt8-btn--sm nt8-manual-trigger nt8-markets-trigger" aria-label="Ver horarios en vivo de todos los mercados y cuenta regresiva por apertura de vela">' . $marketClockIcon . '<span>Mercados</span></a>'
-        . '<a id="open-manual" href="#nt8-manual" class="nt8-btn nt8-btn--outline nt8-btn--sm nt8-manual-trigger" aria-label="Abrir manual de instalación en NinjaTrader 8">' . $manualIcon . '<span>Manual</span></a></div></div>';
+        . '<a id="open-manual" href="#nt8-manual" class="nt8-btn nt8-btn--outline nt8-btn--sm nt8-manual-trigger" aria-label="Abrir manual de instalación en NinjaTrader 8">' . $manualIcon . '<span>Manual</span></a>'
+        . ninjatrader8ProfilePickerHtml()
+        . '</div></div>';
     $platformStrip = '<div class="nt8-platform-strip" role="list" aria-label="Plataformas y mercados compatibles">'
         . '<span role="listitem" class="nt8-platform-pill" data-platform="ninjatrader8"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="nt8-plat-svg"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#FF5A1F"/><path d="M7 17.2V6.8h2.6l5.2 6.8V6.8H17v10.4h-2.5l-5.2-6.8v6.8H7Z" fill="#FFFFFF"/></svg><span class="nt8-platform-name">NinjaTrader 8</span></span>'
         . '<span class="nt8-platform-plus" aria-hidden="true">+</span>'
@@ -672,7 +700,7 @@ function ninjatrader8PageHtml(): string
         . '<p class="nt8-legal-holder">Titular: Emil Enmanuel Pieter Mora · <a href="/legal/onapi.pdf" target="_blank" rel="noopener noreferrer">Certificado de Marca ONAPI (PDF)</a></p>'
         . '</div>'
         . '<p class="nt8-footer-credits">Precio de referencia: <a href="https://github.com/ranaroussi/yfinance" target="_blank" rel="noopener noreferrer">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt" target="_blank" rel="noopener noreferrer">CCXT</a> (MIT), solo lectura de tickers públicos. Catálogo tipado con <a href="https://github.com/serde-rs/serde" target="_blank" rel="noopener noreferrer">Serde</a> (MIT/Apache-2.0) e interfaz construida con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
-        . '</div></main><script src="/ninjatrader8/size.js?v=23"></script><script src="/ninjatrader8/panel.bundle.js?v=23"></script></body></html>';
+        . '</div></main><script src="/ninjatrader8/size.js?v=24"></script><script src="/ninjatrader8/panel.bundle.js?v=24"></script></body></html>';
     return $html;
 }
 

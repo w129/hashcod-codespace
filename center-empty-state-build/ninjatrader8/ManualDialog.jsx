@@ -117,8 +117,8 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
 
           <div className="nt8-manual-body">
             <p id="nt8-manual-desc" className="nt8-manual-intro">
-              Sigue cualquiera de las dos opciones para instalar <strong>ShadowControl</strong>{' '}
-              (<code>RiskControlCash.cs</code>) o cualquiera de los indicadores <code>Rcc*.cs</code>{' '}
+              Sigue cualquiera de las dos opciones para instalar <strong>Trader Assistant</strong>{' '}
+              (<code>TraderAssistant.cs</code>) o cualquiera de los indicadores <code>Rcc*.cs</code>{' '}
               en tu NinjaTrader 8.
             </p>
 
@@ -175,8 +175,8 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
                   <div>
                     <strong>Pon el nombre exacto de la clase (sin .cs)</strong>
                     <p>
-                      Para <strong>ShadowControl</strong> escribe exactamente{' '}
-                      <code>RiskControlCash</code>. Para cualquier otro indicador escribe el nombre
+                      Para <strong>Trader Assistant</strong> escribe exactamente{' '}
+                      <code>TraderAssistant</code>. Para cualquier otro indicador escribe el nombre
                       del archivo sin extensión (por ejemplo <code>RccSuperTrend</code> o{' '}
                       <code>RccVwapBands</code>) y pulsa <strong>Generate / Finish</strong>.
                     </p>
@@ -203,7 +203,7 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
                       <strong>Descarga el archivo .cs</strong>
                       <p>
                         Pulsa el botón <strong>Descargar</strong> en la tarjeta del script que
-                        quieres instalar (por ejemplo <code>RiskControlCash.cs</code>).
+                        quieres instalar (por ejemplo <code>TraderAssistant.cs</code>).
                       </p>
                     </div>
                   </li>
@@ -261,7 +261,7 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
                   <code>Ctrl + I</code>).
                 </li>
                 <li>
-                  Busca <strong>ShadowControl</strong> (o el indicador <code>RCC...</code> que
+                  Busca <strong>Trader Assistant</strong> (o el indicador <code>RCC...</code> que
                   instalaste), pulsa <strong>Add</strong> y luego <strong>OK</strong>.
                 </li>
                 <li>
@@ -286,7 +286,7 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
                 <dt>Error de clase o nombre de archivo</dt>
                 <dd>
                   El nombre del archivo debe coincidir con la clase del código (por ejemplo,{' '}
-                  <strong>ShadowControl</strong> usa el archivo <code>RiskControlCash.cs</code>).
+                  <strong>Trader Assistant</strong> usa el archivo <code>TraderAssistant.cs</code>).
                 </dd>
                 <dt>Quedó código duplicado o llaves de más</dt>
                 <dd>
@@ -298,7 +298,7 @@ export function ManualDialog({ open, onClose, scriptCount = 204 }) {
                   Es el buscador rápido de instrumentos del gráfico de NinjaTrader 8 cuando escribes
                   fuera de una caja de texto o las teclas rebotan al gráfico. Pulsa{' '}
                   <strong>Esc</strong> para cerrarlo; la última versión de{' '}
-                  <strong>ShadowControl</strong> ya captura el foco y bloquea el rebote de
+                  <strong>Trader Assistant</strong> ya captura el foco y bloquea el rebote de
                   teclas en todos sus campos.
                 </dd>
                 <dt>No aparece en la lista de Indicators</dt>

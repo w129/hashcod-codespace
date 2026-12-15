@@ -1,5 +1,5 @@
 // Risk Control Cash para NinjaTrader 8.
-// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\RiskControlCash.cs
+// Copia este archivo en Documentos\NinjaTrader 8\bin\Custom\Indicators\TraderAssistant.cs
 // y compila con F5. Prueba primero en simulación.
 // RequireLicense está en false: el panel opera al compilar. La barra de licencia del manual
 // aparece si pones esa propiedad en true.
@@ -36,14 +36,14 @@ public enum RccCopyStop { Local, Replicada }
 
 namespace NinjaTrader.NinjaScript.Indicators
 {
-	public class RiskControlCash : Indicator
+	public class TraderAssistant : Indicator
 	{
 		private const string OrderPrefix = "RCC";
 		private const string LineTagBe = "RCC-LINE-BE";
 		private const string LineTagTrail = "RCC-LINE-TRAIL";
 		private const string LineTagStop = "RCC-LINE-STOP";
 		private static readonly object Managers = new object();
-		private static readonly Dictionary<string, RiskControlCash> ManagerByInstrument = new Dictionary<string, RiskControlCash>();
+		private static readonly Dictionary<string, TraderAssistant> ManagerByInstrument = new Dictionary<string, TraderAssistant>();
 		private static readonly Dictionary<string, HashSet<string>> SavedAccountsByInstrument = new Dictionary<string, HashSet<string>>();
 		private static readonly SolidColorBrush ChartBeBrush = FreezeBrush(Color.FromRgb(2, 132, 199));
 		private static readonly SolidColorBrush ChartTrailBrush = FreezeBrush(Color.FromRgb(217, 119, 6));
@@ -130,7 +130,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (State == State.SetDefaults)
 			{
-				Name = "ShadowControl";
+				Name = "Trader Assistant";
 				Description = "Panel de ejecución y control de riesgo. No genera señales.";
 				Calculate = Calculate.OnEachTick;
 				IsOverlay = true;
@@ -227,7 +227,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			string path = Path.Combine(DataFolder(), "license.ini");
 			if (!File.Exists(path))
 			{
-				reason = "Sin licencia global. Ingresa clave en RiskControlCash\\license.ini para HWID: " + hwid;
+				reason = "Sin licencia global. Ingresa clave en TraderAssistant\\license.ini para HWID: " + hwid;
 				return false;
 			}
 			string key = "";
@@ -300,7 +300,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				};
 				header.MouseLeftButtonDown += DragTitle;
 				StackPanel headerStack = new StackPanel();
-				TextBlock title = new TextBlock { Text = "ShadowControl  ·  " + Instrument.MasterInstrument.Name, Foreground = Brushes.Black, FontSize = 15, FontWeight = FontWeights.Bold };
+				TextBlock title = new TextBlock { Text = "Trader Assistant  ·  " + Instrument.MasterInstrument.Name, Foreground = Brushes.Black, FontSize = 15, FontWeight = FontWeights.Bold };
 				TextBlock subtitle = new TextBlock { Text = "Arrastra aqui para mover el panel", Foreground = new SolidColorBrush(Color.FromRgb(63, 63, 70)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0) };
 				headerStack.Children.Add(title);
 				headerStack.Children.Add(subtitle);
@@ -1936,7 +1936,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			lock (Managers)
 			{
-				RiskControlCash current;
+				TraderAssistant current;
 				bool canTake = !ManagerByInstrument.TryGetValue(Instrument.FullName, out current)
 					|| current == null
 					|| current == this
@@ -1961,7 +1961,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			lock (Managers)
 			{
-				RiskControlCash current;
+				TraderAssistant current;
 				if (ManagerByInstrument.TryGetValue(Instrument.FullName, out current) && current == this)
 					ManagerByInstrument.Remove(Instrument.FullName);
 			}
@@ -2052,7 +2052,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private string DataFolder()
 		{
-			string root = Path.Combine(Globals.UserDataDir, "RiskControlCash");
+			string root = Path.Combine(Globals.UserDataDir, "TraderAssistant");
 			Directory.CreateDirectory(root);
 			return root;
 		}
@@ -3050,19 +3050,19 @@ namespace NinjaTrader.NinjaScript.Indicators
 {
 	public partial class Indicator : NinjaTrader.Gui.NinjaScript.IndicatorRenderBase
 	{
-		private RiskControlCash[] cacheRiskControlCash;
-		public RiskControlCash RiskControlCash()
+		private TraderAssistant[] cacheTraderAssistant;
+		public TraderAssistant TraderAssistant()
 		{
-			return RiskControlCash(Input);
+			return TraderAssistant(Input);
 		}
 
-		public RiskControlCash RiskControlCash(ISeries<double> input)
+		public TraderAssistant TraderAssistant(ISeries<double> input)
 		{
-			if (cacheRiskControlCash != null)
-				for (int idx = 0; idx < cacheRiskControlCash.Length; idx++)
-					if (cacheRiskControlCash[idx] != null && cacheRiskControlCash[idx].EqualsInput(input))
-						return cacheRiskControlCash[idx];
-			return CacheIndicator<RiskControlCash>(new RiskControlCash(), input, ref cacheRiskControlCash);
+			if (cacheTraderAssistant != null)
+				for (int idx = 0; idx < cacheTraderAssistant.Length; idx++)
+					if (cacheTraderAssistant[idx] != null && cacheTraderAssistant[idx].EqualsInput(input))
+						return cacheTraderAssistant[idx];
+			return CacheIndicator<TraderAssistant>(new TraderAssistant(), input, ref cacheTraderAssistant);
 		}
 	}
 }
@@ -3071,14 +3071,14 @@ namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns
 {
 	public partial class MarketAnalyzerColumn : MarketAnalyzerColumnBase
 	{
-		public Indicators.RiskControlCash RiskControlCash()
+		public Indicators.TraderAssistant TraderAssistant()
 		{
-			return indicator.RiskControlCash(Input);
+			return indicator.TraderAssistant(Input);
 		}
 
-		public Indicators.RiskControlCash RiskControlCash(ISeries<double> input)
+		public Indicators.TraderAssistant TraderAssistant(ISeries<double> input)
 		{
-			return indicator.RiskControlCash(input);
+			return indicator.TraderAssistant(input);
 		}
 	}
 }
@@ -3087,14 +3087,14 @@ namespace NinjaTrader.NinjaScript.Strategies
 {
 	public partial class Strategy : NinjaTrader.Gui.NinjaScript.StrategyRenderBase
 	{
-		public Indicators.RiskControlCash RiskControlCash()
+		public Indicators.TraderAssistant TraderAssistant()
 		{
-			return indicator.RiskControlCash(Input);
+			return indicator.TraderAssistant(Input);
 		}
 
-		public Indicators.RiskControlCash RiskControlCash(ISeries<double> input)
+		public Indicators.TraderAssistant TraderAssistant(ISeries<double> input)
 		{
-			return indicator.RiskControlCash(input);
+			return indicator.TraderAssistant(input);
 		}
 	}
 }

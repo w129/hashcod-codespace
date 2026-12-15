@@ -5,7 +5,7 @@ import { AlertCircle, CheckCircle2, Loader2, X } from 'lucide-react';
 export const SHADOW_WHATSAPP_URL =
   'https://wa.me/18294721257?text=' +
   encodeURIComponent(
-    'Hola DIKTATCART. Quiero solicitar el código de desbloqueo para ShadowControl (NinjaTrader 8) en Hashcod Codespace.'
+    'Hola DIKTATCART. Quiero solicitar el código de desbloqueo para Trader Assistant (NinjaTrader 8) en Hashcod Codespace.'
   );
 
 export const PROPGUARD_WHATSAPP_URL =
@@ -73,15 +73,15 @@ export function WhatsAppIcon({ size = 18, className = 'nt8-whatsapp-icon' }) {
 }
 
 /**
- * Native <dialog> modal to unlock ShadowControl & PropGuardShield (9 bars each)
+ * Native <dialog> modal to unlock Trader Assistant & PropGuardShield (9 bars each)
  * via server-side POST /ninjatrader8/unlock.
  */
 export function UnlockDialog({
   open,
   onClose,
   onUnlocked,
-  targetName = 'ShadowControl',
-  targetFile = 'RiskControlCash.cs',
+  targetName = 'Trader Assistant',
+  targetFile = 'TraderAssistant.cs',
   whatsappUrl = SHADOW_WHATSAPP_URL,
 }) {
   const reduced = useReducedMotion();

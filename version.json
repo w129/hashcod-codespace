@@ -8,7 +8,7 @@
       "version": "200.67.1",
       "channel": "stable",
       "publishedAt": "2026-12-15T16:05:00Z",
-      "title": "Fondo Silver Gelatin con puntos y ShadowRiskControl renombrado a ShadowControl",
+      "title": "Fondo Silver Gelatin, liquid glass y ShadowControl renombrado a Trader Assistant (TraderAssistant.cs)",
       "changes": [
         "Aplicado el gradiente diagonal Silver Gelatin (#F4F3EE -> #BAB8B1 -> #545558 -> #0D0E10) detrás de la trama de puntos en /ninjatrader8 (modo claro y adaptación nocturna en modo oscuro con PullCord), con superficies esmeriladas en encabezados flotantes y pie de página para mantener el contraste."
       ]

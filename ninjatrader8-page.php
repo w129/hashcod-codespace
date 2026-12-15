@@ -8,7 +8,7 @@
 
 function ninjatrader8SourcePath(): string
 {
-    return __DIR__ . '/ninjatrader8/RiskControlCash.cs';
+    return __DIR__ . '/ninjatrader8/TraderAssistant.cs';
 }
 
 function ninjatrader8PropGuardPath(): string
@@ -18,12 +18,12 @@ function ninjatrader8PropGuardPath(): string
 
 function ninjatrader8ShadowFile(): string
 {
-    return 'RiskControlCash.cs';
+    return 'TraderAssistant.cs';
 }
 
 function ninjatrader8LockedFiles(): array
 {
-    return ['RiskControlCash.cs', 'PropGuardShield.cs'];
+    return ['TraderAssistant.cs', 'PropGuardShield.cs'];
 }
 
 function ninjatrader8IsLockedFile(string $file): bool
@@ -31,7 +31,7 @@ function ninjatrader8IsLockedFile(string $file): bool
     return in_array($file, ninjatrader8LockedFiles(), true);
 }
 
-function ninjatrader8WhatsappUrlFor(string $productName = 'ShadowControl'): string
+function ninjatrader8WhatsappUrlFor(string $productName = 'Trader Assistant'): string
 {
     $msg = 'Hola DIKTATCART. Quiero solicitar el código de desbloqueo para ' . $productName . ' (NinjaTrader 8) en Hashcod Codespace.';
     return 'https://wa.me/18294721257?text=' . rawurlencode($msg);
@@ -39,7 +39,7 @@ function ninjatrader8WhatsappUrlFor(string $productName = 'ShadowControl'): stri
 
 function ninjatrader8ShadowWhatsappUrl(): string
 {
-    return ninjatrader8WhatsappUrlFor('ShadowControl');
+    return ninjatrader8WhatsappUrlFor('Trader Assistant');
 }
 
 function ninjatrader8PropGuardWhatsappUrl(): string
@@ -214,7 +214,7 @@ function ninjatrader8Manifest(): ?array
 function ninjatrader8AllowedSource(string $file): ?string
 {
     if (!preg_match('/^[A-Za-z0-9]+\.cs$/', $file)) return null;
-    $allowed = ['RiskControlCash.cs' => true, 'PropGuardShield.cs' => true];
+    $allowed = ['TraderAssistant.cs' => true, 'PropGuardShield.cs' => true];
     foreach (ninjatrader8ExtraScripts() as $script) $allowed[$script['file']] = true;
     $manifest = ninjatrader8Manifest();
     if ($manifest !== null) {
@@ -376,8 +376,8 @@ function ninjatrader8ScriptCatalog(): array
 
     $entries = array_merge(
         [[
-            'file' => 'RiskControlCash.cs',
-            'name' => 'ShadowControl',
+            'file' => 'TraderAssistant.cs',
+            'name' => 'Trader Assistant',
             'about' => 'Consola de riesgo sobre el gráfico: tamaño por porcentaje o fijo, stop, objetivo OCO, break even, trailing, límite diario, copytrading y diario CSV.',
             'featured' => true,
         ]],
@@ -512,10 +512,10 @@ function ninjatrader8PageHtml(): string
     $html .= '<header class="nt8-card nt8-hero"><div class="nt8-hero-top"><div class="nt8-hero-brand"><div class="nt8-mark">' . $mark . '</div><div>'
         . '<p class="nt8-kicker">NinjaTrader 8 · ' . count($scripts) . ' Scripts C#</p><h1 class="nt8-h1">Scriptscode&gt;</h1></div></div>'
         . $platformStrip . '</div>'
-        . '<p class="nt8-lead">Entras tú. ShadowControl calcula los contratos, stop, OCO y límite diario, mientras PropGuardShield blinda tu Trailing Drawdown, psicología (Cooldown anti-revenge), consistencia y noticias; además dispones de ' . $libraryCount . ' indicadores profesionales adicionales organizados en 10 categorías y validados con Serde.</p>'
+        . '<p class="nt8-lead">Entras tú. Trader Assistant calcula los contratos, stop, OCO y límite diario, mientras PropGuardShield blinda tu Trailing Drawdown, psicología (Cooldown anti-revenge), consistencia y noticias; además dispones de ' . $libraryCount . ' indicadores profesionales adicionales organizados en 10 categorías y validados con Serde.</p>'
         . '<ol class="nt8-steps"><li class="nt8-step"><span class="nt8-step-num">01 · INSTALAR</span><p>Copia el archivo en <code>Documentos\NinjaTrader 8\bin\Custom\Indicators\</code></p></li>'
         . '<li class="nt8-step"><span class="nt8-step-num">02 · COMPILAR</span><p>En el NinjaScript Editor pulsa <strong>Compile (F5)</strong>.</p></li>'
-        . '<li class="nt8-step"><span class="nt8-step-num">03 · SIMULACIÓN</span><p>En el gráfico: <strong>Indicators → ShadowControl</strong>, <strong>PropGuardShield</strong> o cualquiera de los indicadores RCC. Empieza en simulación.</p></li></ol></header>';
+        . '<li class="nt8-step"><span class="nt8-step-num">03 · SIMULACIÓN</span><p>En el gráfico: <strong>Indicators → Trader Assistant</strong>, <strong>PropGuardShield</strong> o cualquiera de los indicadores RCC. Empieza en simulación.</p></li></ol></header>';
     $html .= '<details id="nt8-markets" class="nt8-card nt8-manual-fallback"><summary><strong>Horas de todos los mercados y apertura de velas</strong></summary>'
         . '<p>Horarios oficiales con cuenta regresiva por apertura de vela (1m, 3m, 5m, 15m, 30m, 1H, 4H, 1D):</p>'
         . '<ul><li><strong>Futuros CME / NinjaTrader 8 (Globex):</strong> Dom 18:00 – Vie 17:00 ET (pausa diaria 17:00–18:00 ET).</li>'
@@ -527,9 +527,9 @@ function ninjatrader8PageHtml(): string
     $html .= '<details id="nt8-manual" class="nt8-card nt8-manual-fallback"><summary><strong>Manual: cómo pegar los scripts en NinjaTrader 8</strong></summary>'
         . '<p>Todos los scripts se pegan en <strong>Indicators (Indicadores)</strong>, nunca en <strong>Strategies (Estrategias)</strong>.</p>'
         . '<ol><li>Abre <strong>Control Center → New → NinjaScript Editor</strong>.</li>'
-        . '<li>Haz clic derecho en <strong>Indicators</strong> → <strong>New Indicator...</strong> y pon el nombre exacto de la clase (por ejemplo <code>RiskControlCash</code>, <code>PropGuardShield</code> o <code>RccSuperTrend</code>).</li>'
+        . '<li>Haz clic derecho en <strong>Indicators</strong> → <strong>New Indicator...</strong> y pon el nombre exacto de la clase (por ejemplo <code>TraderAssistant</code>, <code>PropGuardShield</code> o <code>RccSuperTrend</code>).</li>'
         . '<li>Pulsa <code>Ctrl + A</code>, borra la plantilla, pega el código y pulsa <strong>F5</strong> (Compile). También puedes guardar el <code>.cs</code> en <code>Documentos\NinjaTrader 8\bin\Custom\Indicators\</code> y pulsar <strong>F5</strong>.</li>'
-        . '<li>En el gráfico: clic derecho → <strong>Indicators...</strong> (<code>Ctrl + I</code>) → selecciona <strong>ShadowControl</strong> o <strong>PropGuardShield</strong> → <strong>Add → OK</strong> (prueba en <strong>Sim101</strong>).</li></ol></details>';
+        . '<li>En el gráfico: clic derecho → <strong>Indicators...</strong> (<code>Ctrl + I</code>) → selecciona <strong>Trader Assistant</strong> o <strong>PropGuardShield</strong> → <strong>Add → OK</strong> (prueba en <strong>Sim101</strong>).</li></ol></details>';
     $html .= '<section class="nt8-section" aria-label="Scripts para el gráfico"><div class="nt8-section-head"><div><p class="nt8-eyebrow">Scripts NinjaScript · RepoCard</p><h2 class="nt8-h2">Indicadores listos para el gráfico (' . count($scripts) . ')</h2>'
         . '<p class="nt8-section-sub">Se guardan en la misma carpeta Indicators y se compilan con el mismo F5. Los indicadores auxiliares solo dibujan y no envían órdenes.</p></div></div><div class="nt8-repo-grid scripts">';
     foreach (array_slice($scripts, 0, 12) as $script) {
@@ -540,10 +540,10 @@ function ninjatrader8PageHtml(): string
         $variant = $isFeatured ? 'default' : 'outline';
         $badge = $isFeatured ? 'Panel principal' : ($script['categoryLabel'] ?? 'Solo gráfico');
         $badgeClass = $isFeatured ? 'nt8-repo-badge nt8-repo-badge--solid' : 'nt8-repo-badge';
-        $copyId = ($script['file'] ?? '') === 'RiskControlCash.cs'
+        $copyId = ($script['file'] ?? '') === 'TraderAssistant.cs'
             ? ' id="copy-file"'
             : ($isPropGuard ? ' id="copy-propguard"' : '');
-        $copyAria = ($script['file'] ?? '') === 'RiskControlCash.cs'
+        $copyAria = ($script['file'] ?? '') === 'TraderAssistant.cs'
             ? ' aria-label="Copiar para NinjaTrader"'
             : ' aria-label="Copiar ' . htmlspecialchars($script['name'], ENT_QUOTES, 'UTF-8') . '"';
         $copyAttrs = $isFeatured
@@ -593,9 +593,9 @@ function ninjatrader8PageHtml(): string
         . '<p class="nt8-manual-hint">Ejemplo del manual: saldo $50,000, riesgo 0,50 %, stop de 20 puntos y el punto vale $2. El tope por orden deja la cantidad en 5.</p></div></form></section>';
     $html .= '<section class="nt8-card nt8-bars-section" aria-label="Código del indicador">';
     if ($shadowUnlocked) {
-        $html .= '<div class="nt8-accordion" data-bars-script="RiskControlCash.cs">';
+        $html .= '<div class="nt8-accordion" data-bars-script="TraderAssistant.cs">';
         foreach ($bars as $bar) {
-            $html .= '<details class="bar" data-script="RiskControlCash.cs"><summary><span class="index">' . htmlspecialchars($bar['n'], ENT_QUOTES, 'UTF-8') . '</span><span><strong>'
+            $html .= '<details class="bar" data-script="TraderAssistant.cs"><summary><span class="index">' . htmlspecialchars($bar['n'], ENT_QUOTES, 'UTF-8') . '</span><span><strong>'
                 . htmlspecialchars($bar['title'], ENT_QUOTES, 'UTF-8') . '</strong><span class="about">'
                 . htmlspecialchars($bar['about'], ENT_QUOTES, 'UTF-8') . '</span></span></summary><pre>'
                 . htmlspecialchars($bar['code'], ENT_QUOTES, 'UTF-8') . '</pre><div class="bar-tools"><button type="button" data-copy-block>Copiar bloque</button></div></details>';
@@ -609,10 +609,10 @@ function ninjatrader8PageHtml(): string
         }
         $html .= '</div>';
     } else {
-        $html .= '<div class="nt8-bars-locked" id="nt8-bars-locked"><p><strong>ShadowControl y PropGuardShield (' . $barsCount . ' barras) están bloqueados.</strong> Ingresa el código de acceso con el candado o solicítalo por <a href="' . $whatsappEsc . '" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p></div>';
+        $html .= '<div class="nt8-bars-locked" id="nt8-bars-locked"><p><strong>Trader Assistant y PropGuardShield (' . $barsCount . ' barras) están bloqueados.</strong> Ingresa el código de acceso con el candado o solicítalo por <a href="' . $whatsappEsc . '" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p></div>';
     }
     $html .= '</section>';
-    $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. ShadowControl y PropGuardShield no dicen cuándo entrar y no garantizan una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
+    $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. Trader Assistant y PropGuardShield no dicen cuándo entrar y no garantizan una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
     $html .= '<footer class="nt8-footer" aria-label="Información legal y referencias">'
         . '<div class="nt8-legal-card" id="nt8-legal-info">'
         . '<div class="nt8-legal-head"><div><p class="nt8-eyebrow">Información legal</p>'
@@ -629,7 +629,7 @@ function ninjatrader8PageHtml(): string
         . '<p class="nt8-legal-holder">Titular: Emil Enmanuel Pieter Mora · <a href="/legal/onapi.pdf" target="_blank" rel="noopener noreferrer">Certificado de Marca ONAPI (PDF)</a></p>'
         . '</div>'
         . '<p class="nt8-footer-credits">Precio de referencia: <a href="https://github.com/ranaroussi/yfinance" target="_blank" rel="noopener noreferrer">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt" target="_blank" rel="noopener noreferrer">CCXT</a> (MIT), solo lectura de tickers públicos. Catálogo tipado con <a href="https://github.com/serde-rs/serde" target="_blank" rel="noopener noreferrer">Serde</a> (MIT/Apache-2.0) e interfaz construida con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
-        . '</div></main><script src="/ninjatrader8/size.js?v=19"></script><script src="/ninjatrader8/panel.bundle.js?v=19"></script></body></html>';
+        . '</div></main><script src="/ninjatrader8/size.js?v=20"></script><script src="/ninjatrader8/panel.bundle.js?v=20"></script></body></html>';
     return $html;
 }
 
@@ -747,7 +747,7 @@ function ninjatrader8ServeScriptJson(string $method): void
     if (ninjatrader8IsLockedFile($file) && !ninjatrader8IsShadowUnlocked()) {
         http_response_code(403);
         if ($method !== 'HEAD') {
-            $label = $file === 'PropGuardShield.cs' ? 'PropGuardShield' : 'ShadowControl';
+            $label = $file === 'PropGuardShield.cs' ? 'PropGuardShield' : 'Trader Assistant';
             echo json_encode([
                 'ok' => false,
                 'locked' => true,

@@ -68,9 +68,9 @@
   ],
   "scripts": [
     {
-      "file": "RiskControlCash.cs",
-      "class_name": "RiskControlCash",
-      "name": "ShadowControl",
+      "file": "TraderAssistant.cs",
+      "class_name": "TraderAssistant",
+      "name": "Trader Assistant",
       "about": "Consola de riesgo sobre el gráfico: tamaño por porcentaje o fijo, stop, objetivo OCO, break even, trailing, límite diario, copytrading y diario CSV.",
       "category": "core",
       "category_label": "Panel principal",
@@ -83,9 +83,9 @@
         "diario"
       ],
       "lines": 3101,
-      "bytes": 116627,
+      "bytes": 116633,
       "size_label": "113.9 KB",
-      "sha256": "a79584b41aec15fcc6322500c7e27ce5b2bca1b375f746d5aef5d1aae2385b55"
+      "sha256": "64bc770572bea05ccb9171174673e3fe8951460d573c8c085f9aff7a5c5cd659"
     },
     {
       "file": "PropGuardShield.cs",

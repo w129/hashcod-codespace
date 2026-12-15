@@ -118,9 +118,9 @@ export function NinjaTraderApp({
   const [propGuardBars, setPropGuardBars] = useState(
     Array.isArray(initialPropGuardBars) ? initialPropGuardBars : []
   );
-  const [activeBarsScript, setActiveBarsScript] = useState('RiskControlCash.cs');
+  const [activeBarsScript, setActiveBarsScript] = useState('TraderAssistant.cs');
   const [unlockOpen, setUnlockOpen] = useState(false);
-  const [unlockTargetRepo, setUnlockTargetRepo] = useState('RiskControlCash.cs');
+  const [unlockTargetRepo, setUnlockTargetRepo] = useState('TraderAssistant.cs');
   const [pendingAction, setPendingAction] = useState(null);
   const [lockBusy, setLockBusy] = useState(false);
   const barsSectionRef = useRef(null);
@@ -327,14 +327,14 @@ export function NinjaTraderApp({
   }, [allBarsOpen, filteredBars]);
 
   const switchBarsScript = useCallback((scriptFile) => {
-    setActiveBarsScript(scriptFile === 'PropGuardShield.cs' ? 'PropGuardShield.cs' : 'RiskControlCash.cs');
+    setActiveBarsScript(scriptFile === 'PropGuardShield.cs' ? 'PropGuardShield.cs' : 'TraderAssistant.cs');
     setOpenBars([]);
     setBarQuery('');
   }, []);
 
   const jumpToBars = useCallback(
     (repo) => {
-      if (repo === 'PropGuardShield.cs' || repo === 'RiskControlCash.cs') {
+      if (repo === 'PropGuardShield.cs' || repo === 'TraderAssistant.cs') {
         setActiveBarsScript(repo);
         setBarQuery('');
       }
@@ -350,7 +350,7 @@ export function NinjaTraderApp({
   const requestUnlock = useCallback(
     (action = 'lock', repo = '') => {
       const target =
-        repo === 'PropGuardShield.cs' || repo === 'RiskControlCash.cs' ? repo : activeBarsScript;
+        repo === 'PropGuardShield.cs' || repo === 'TraderAssistant.cs' ? repo : activeBarsScript;
       setUnlockTargetRepo(target);
       setPendingAction(action);
       setUnlockOpen(true);
@@ -377,8 +377,8 @@ export function NinjaTraderApp({
       }
       if (unlockTargetRepo === 'PropGuardShield.cs') {
         setActiveBarsScript('PropGuardShield.cs');
-      } else if (unlockTargetRepo === 'RiskControlCash.cs') {
-        setActiveBarsScript('RiskControlCash.cs');
+      } else if (unlockTargetRepo === 'TraderAssistant.cs') {
+        setActiveBarsScript('TraderAssistant.cs');
       }
       setUnlockOpen(false);
       const nextAction = pendingAction;
@@ -527,7 +527,7 @@ export function NinjaTraderApp({
           </div>
 
           <p className="nt8-lead">
-            Entras tú. <strong>ShadowControl</strong> calcula los contratos, stop, OCO y límite
+            Entras tú. <strong>Trader Assistant</strong> calcula los contratos, stop, OCO y límite
             diario, mientras <strong>PropGuardShield</strong> blinda tu Trailing Drawdown,
             psicología (Cooldown anti-revenge), consistencia y noticias; además dispones de{' '}
             <strong>{extraCount} indicadores profesionales</strong> adicionales organizados en 10
@@ -552,7 +552,7 @@ export function NinjaTraderApp({
             <li className="nt8-step">
               <span className="nt8-step-num">03 · SIMULACIÓN</span>
               <p>
-                En el gráfico abre <strong>Indicators → ShadowControl</strong>,{' '}
+                En el gráfico abre <strong>Indicators → Trader Assistant</strong>,{' '}
                 <strong>PropGuardShield</strong> o cualquier indicador <strong>RCC</strong> en
                 cuenta simulada.
               </p>
@@ -1073,7 +1073,7 @@ export function NinjaTraderApp({
                 onChange={switchBarsScript}
                 buttonDataAttr="data-bars-script"
                 options={[
-                  { value: 'RiskControlCash.cs', label: 'ShadowControl (9 barras)' },
+                  { value: 'TraderAssistant.cs', label: 'Trader Assistant (9 barras)' },
                   { value: 'PropGuardShield.cs', label: 'PropGuardShield (9 barras)' },
                 ]}
               />
@@ -1085,10 +1085,10 @@ export function NinjaTraderApp({
               <span className="nt8-bars-locked-icon" aria-hidden="true">
                 <PadlockIcon size={20} />
               </span>
-              <h3>Código de ShadowControl y PropGuardShield bloqueado</h3>
+              <h3>Código de Trader Assistant y PropGuardShield bloqueado</h3>
               <p>
                 Ingresa el código de 6 dígitos para desbloquear la copia, descarga y la estructura
-                completa de las {activeBarsCount} barras de <code>RiskControlCash.cs</code> y{' '}
+                completa de las {activeBarsCount} barras de <code>TraderAssistant.cs</code> y{' '}
                 <code>PropGuardShield.cs</code>.
               </p>
               <div className="nt8-bars-locked-actions">
@@ -1136,7 +1136,7 @@ export function NinjaTraderApp({
         <section className="nt8-notice" aria-label="Aviso de riesgo">
           <ShieldAlert size={18} strokeWidth={1.85} className="nt8-notice-icon" aria-hidden="true" />
           <p>
-            Operar futuros, forex o cripto puede hacerte perder más que el margen. ShadowControl
+            Operar futuros, forex o cripto puede hacerte perder más que el margen. Trader Assistant
             y PropGuardShield no dicen cuándo entrar y no garantizan una pérdida máxima: un hueco de
             precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu
             NinjaTrader, no desde esta página.
@@ -1237,10 +1237,10 @@ export function NinjaTraderApp({
         }}
         onUnlocked={handleUnlocked}
         targetName={
-          unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield' : 'ShadowControl'
+          unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield' : 'Trader Assistant'
         }
         targetFile={
-          unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield.cs' : 'RiskControlCash.cs'
+          unlockTargetRepo === 'PropGuardShield.cs' ? 'PropGuardShield.cs' : 'TraderAssistant.cs'
         }
         whatsappUrl={
           unlockTargetRepo === 'PropGuardShield.cs'

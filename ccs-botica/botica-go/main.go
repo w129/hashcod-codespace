@@ -603,6 +603,7 @@ func (s *Server) handleAPI(w http.ResponseWriter, r *http.Request) {
 		res, err := s.rust.BundleZip(map[string]any{
 			"name":           strField(body, "name"),
 			"mcsi_notes":     strField(body, "mcsi_notes"),
+			"readme_aplicar": strField(body, "readme_aplicar"),
 			"include_coffee": boolOr("include_coffee", true),
 			"include_csharp": boolOr("include_csharp", true),
 			"include_yaml":   boolOr("include_yaml", true),

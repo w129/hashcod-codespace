@@ -140,6 +140,8 @@ struct BundleCapsule {
 struct BundleReq {
     name: String,
     mcsi_notes: String,
+    #[serde(default)]
+    readme_aplicar: String,
     include_coffee: bool,
     #[serde(default)]
     include_csharp: bool,
@@ -835,16 +837,20 @@ fn cmd_bundle_zip(input: &str) -> String {
             serde_json::to_string_pretty(&manifest).unwrap().as_bytes(),
         );
 
-        let readme = format!(
-            "# Fórmula de Botica CCS (Rust Core): {}\n\n- Cápsulas: **{}**\n\n## Verificación\n```bash\nsha256sum -c checksums.sha256\n```\n\n## Aplicación\n```bash\n{}\n```\n",
-            req.name,
-            manifest_caps.len(),
-            if apply_cmds.is_empty() {
-                "# Sin archivos .patch".into()
-            } else {
-                apply_cmds.join("\n")
-            }
-        );
+        let readme = if !req.readme_aplicar.trim().is_empty() {
+            req.readme_aplicar.clone()
+        } else {
+            format!(
+                "# Fórmula de Botica CCS (Rust Core): {}\n\n- Cápsulas: **{}**\n\n## Verificación\n```bash\nsha256sum -c checksums.sha256\n```\n\n## Aplicación\n```bash\n{}\n```\n",
+                req.name,
+                manifest_caps.len(),
+                if apply_cmds.is_empty() {
+                    "# Sin archivos .patch".into()
+                } else {
+                    apply_cmds.join("\n")
+                }
+            )
+        };
         add("README_APLICAR.md", readme.as_bytes());
 
         zf.start_file("checksums.sha256", opts).unwrap();

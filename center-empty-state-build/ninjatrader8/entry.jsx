@@ -33,12 +33,15 @@ function readInitialData(root) {
 
   const bars = parseBars('details.bar');
   const propGuardBars = parseBars('details.bar-pg');
+  const v2Bars = parseBars('details.bar-v2');
 
   const shadowUnlocked = root.getAttribute('data-nt8-shadow-unlocked') === '1';
   const barsCount = Number(root.getAttribute('data-nt8-bars-count') || bars.length || 9);
   const propGuardBarsCount = Number(
     root.getAttribute('data-nt8-propguard-bars-count') || propGuardBars.length || 9
   );
+  const v2BarsCount = Number(root.getAttribute('data-nt8-v2-bars-count') || v2Bars.length || 9);
+  const v2WhatsappUrl = root.getAttribute('data-nt8-v2-whatsapp-url') || '';
   const whatsappUrl = root.getAttribute('data-nt8-whatsapp-url') || '';
   const propGuardWhatsappUrl = root.getAttribute('data-nt8-propguard-whatsapp-url') || '';
 
@@ -47,11 +50,14 @@ function readInitialData(root) {
     categories,
     bars,
     propGuardBars,
+    v2Bars,
     shadowUnlocked,
     barsCount,
     propGuardBarsCount,
+    v2BarsCount,
     whatsappUrl,
     propGuardWhatsappUrl,
+    v2WhatsappUrl,
   };
 }
 
@@ -85,11 +91,14 @@ function mount() {
     categories,
     bars,
     propGuardBars,
+    v2Bars,
     shadowUnlocked,
     barsCount,
     propGuardBarsCount,
+    v2BarsCount,
     whatsappUrl,
     propGuardWhatsappUrl,
+    v2WhatsappUrl,
   } = readInitialData(root);
   createRoot(root).render(
     <NinjaTraderApp
@@ -97,6 +106,9 @@ function mount() {
       initialCategories={categories}
       initialBars={bars}
       initialPropGuardBars={propGuardBars}
+      initialV2Bars={v2Bars}
+      initialV2BarsCount={v2BarsCount}
+      v2WhatsappUrl={v2WhatsappUrl}
       initialShadowUnlocked={shadowUnlocked}
       initialBarsCount={barsCount}
       initialPropGuardBarsCount={propGuardBarsCount}

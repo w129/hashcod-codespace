@@ -2,13 +2,13 @@
   "schema_version": 1,
   "generator": "tools/nt8-serde-catalog (Rust + serde-rs/serde)",
   "serde_repo": "https://github.com/serde-rs/serde.git",
-  "total_scripts": 205,
+  "total_scripts": 206,
   "library_scripts": 200,
   "categories": [
     {
       "key": "core",
       "label": "Panel principal",
-      "count": 2
+      "count": 3
     },
     {
       "key": "base_rcc",
@@ -108,6 +108,26 @@
       "bytes": 84771,
       "size_label": "82.8 KB",
       "sha256": "505542606d5ec0ace761b5ef6d274e05c718c4a354dfef60e5eeee0099c3bc64"
+    },
+    {
+      "file": "TraderAssistantV2.cs",
+      "class_name": "TraderAssistantV2",
+      "name": "Trader Assistant V2",
+      "about": "Panel oscuro tipo Chart Trader con autorización por sesión y ventana de confirmación en cada orden, stop/objetivo por ATR, break even, trailing, filtros de volatilidad y sesión, reloj de mercados y diario con sugerencias aprobadas por ti.",
+      "category": "core",
+      "category_label": "Panel principal",
+      "featured": true,
+      "is_overlay": true,
+      "tags": [
+        "panel",
+        "confirmacion",
+        "atr",
+        "diario"
+      ],
+      "lines": 938,
+      "bytes": 39589,
+      "size_label": "38.7 KB",
+      "sha256": "390b37578a6e6ef971b87b15f2b218cd24b4b5fcfe7fbd67f71d7bf467c32e40"
     },
     {
       "file": "RccPriorDay.cs",

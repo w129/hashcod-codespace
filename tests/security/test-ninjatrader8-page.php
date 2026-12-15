@@ -29,6 +29,11 @@ check(substr_count($source, '#region Barra') === 9, 'nueve barras de código');
 $bars = ninjatrader8Bars($source);
 check(count($bars) === 9 && $bars[0]['title'] === 'Licencia', 'las barras se leen del archivo');
 
+$v2Source = (string)file_get_contents($root . '/ninjatrader8/TraderAssistantV2.cs');
+check(str_contains($v2Source, 'class TraderAssistantV2 : Indicator') && str_contains($v2Source, 'Name = "Trader Assistant V2";'), 'TraderAssistantV2.cs es un indicador llamado Trader Assistant V2');
+check(str_contains($v2Source, 'authorized = false;') && str_contains($v2Source, 'if (!authorized)') && str_contains($v2Source, 'ShowDialogBox("Efectuar operacion"'), 'V2 exige autorización y ventana Efectuar operación');
+check(substr_count($v2Source, 'account.Submit(') === 3 && substr_count($v2Source, 'ShowDialogBox("Efectuar operacion"') === 3, 'V2 solo envía órdenes tras confirmar (entrada, reversa; protección aprobada en la entrada)');
+check(preg_match_all('/#region Barra \\d+ - /', $v2Source) === 9, 'V2 tiene 9 barras');
 $pgSource = (string)file_get_contents($root . '/ninjatrader8/PropGuardShield.cs');
 check(str_contains($pgSource, 'class PropGuardShield : Indicator') && str_contains($pgSource, 'Name = "PropGuardShield";'), 'PropGuardShield.cs es un indicador llamado PropGuardShield');
 $pgNsPos = strpos($pgSource, 'namespace NinjaTrader.NinjaScript.Indicators');
@@ -140,6 +145,8 @@ $lockedJson = json_decode($lockedJsonBody, true);
 check($lockedJsonStatus === 403 && !empty($lockedJson['locked']) && empty($lockedJson['code']), '/ninjatrader8/script?file=TraderAssistant.cs responde 403 bloqueado');
 [$lockedPgCsStatus, , $lockedPgCsBody] = $get('/ninjatrader8/PropGuardShield.cs');
 check($lockedPgCsStatus === 403 && !str_contains($lockedPgCsBody, 'class PropGuardShield'), 'PropGuardShield.cs responde 403 mientras está bloqueado');
+[$lockedV2Status, , $lockedV2Body] = $get('/ninjatrader8/TraderAssistantV2.cs');
+check($lockedV2Status === 403 && !str_contains($lockedV2Body, 'class TraderAssistantV2'), 'TraderAssistantV2.cs responde 403 mientras está bloqueado');
 [$lockedPgJsonStatus, , $lockedPgJsonBody] = $get('/ninjatrader8/script?file=PropGuardShield.cs');
 $lockedPgJson = json_decode($lockedPgJsonBody, true);
 check($lockedPgJsonStatus === 403 && !empty($lockedPgJson['locked']) && empty($lockedPgJson['code']), '/ninjatrader8/script?file=PropGuardShield.cs responde 403 bloqueado');
@@ -168,6 +175,8 @@ check(stripos($srcHeaders, 'text/plain') !== false, 'el .cs no es HTML');
 $unlockedJson = json_decode($unlockedJsonBody, true);
 check($unlockedJsonStatus === 200 && !empty($unlockedJson['ok']) && str_contains((string)($unlockedJson['code'] ?? ''), 'class TraderAssistant'), 'con cookie válida /ninjatrader8/script entrega TraderAssistant.cs');
 
+[$v2SrcStatus, , $v2SrcBody] = $req('/ninjatrader8/TraderAssistantV2.cs', 'GET', null, $cookieJar);
+check($v2SrcStatus === 200 && str_contains($v2SrcBody, 'class TraderAssistantV2'), 'con cookie válida TraderAssistantV2.cs se descarga');
 [$pgSrcStatus, $pgSrcHeaders, $pgSrcBody] = $req('/ninjatrader8/PropGuardShield.cs', 'GET', null, $cookieJar);
 check($pgSrcStatus === 200 && str_contains($pgSrcBody, 'class PropGuardShield') && stripos($pgSrcHeaders, 'text/plain') !== false, 'con cookie válida PropGuardShield.cs se descarga en text/plain');
 [$unlockedPgJsonStatus, , $unlockedPgJsonBody] = $req('/ninjatrader8/script?file=PropGuardShield.cs', 'GET', null, $cookieJar);
@@ -201,7 +210,7 @@ check($missingJsonStatus === 404, 'traversal en /ninjatrader8/script bloqueado')
 [$catStatus, $catHeaders, $catBody] = $get('/ninjatrader8/scripts-catalog.json');
 check($catStatus === 200 && stripos($catHeaders, 'application/json') !== false, 'scripts-catalog.json se sirve');
 $manifest = json_decode($catBody, true);
-check(is_array($manifest) && (int)($manifest['total_scripts'] ?? 0) === 205 && (int)($manifest['library_scripts'] ?? 0) === 200, 'catálogo Serde reporta 205 totales y 200 nuevos');
+check(is_array($manifest) && (int)($manifest['total_scripts'] ?? 0) === 206 && (int)($manifest['library_scripts'] ?? 0) === 200, 'catálogo Serde reporta 206 totales y 200 nuevos');
 $libCount = 0;
 foreach ($manifest['scripts'] as $entry) {
     $resolved = ninjatrader8AllowedSource((string)($entry['file'] ?? ''));

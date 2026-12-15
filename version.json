@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.67.6",
+  "version": "200.67.7",
   "channel": "stable",
-  "publishedAt": "2026-12-15T20:13:12Z",
+  "publishedAt": "2026-12-15T21:50:00Z",
   "history": [
+    {
+      "version": "200.67.7",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T21:50:00Z",
+      "title": "Trader Assistant V2: panel oscuro con autorización y confirmación por orden",
+      "changes": [
+        "Nuevo script TraderAssistantV2.cs (bloqueado con el mismo código que los demás): botones Buy/Sell Mkt, Ask, Bid, Rev y Close, y ninguna orden sale sin autorizar y confirmar en la ventana Efectuar operación.",
+        "Stop y objetivo por ATR, break even y trailing por múltiplos de R, filtros de volatilidad y sesión, reloj de mercados y diario CSV con sugerencias que apruebas tú.",
+        "Trader Assistant (V1) muestra ahora el reloj de mercados y la cuenta regresiva de vela dentro del panel de NinjaTrader."
+      ]
+    },
     {
       "version": "200.67.6",
       "channel": "stable",

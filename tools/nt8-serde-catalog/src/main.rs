@@ -157,7 +157,7 @@ fn main() {
     let specs = build_specs();
     validate_specs(&specs).expect("validate 200 specs via Serde");
 
-    let mut entries = Vec::with_capacity(205);
+    let mut entries = Vec::with_capacity(206);
     entries.push(
         core_entry(
             &nt8_dir,
@@ -181,6 +181,18 @@ fn main() {
             &["panel", "propfirm", "drawdown", "psicologia", "consistencia", "noticias"],
         )
         .expect("core PropGuardShield"),
+    );
+    entries.push(
+        core_entry(
+            &nt8_dir,
+            "TraderAssistantV2.cs",
+            "TraderAssistantV2",
+            "Trader Assistant V2",
+            "Panel oscuro tipo Chart Trader con autorización por sesión y ventana de confirmación en cada orden, stop/objetivo por ATR, break even, trailing, filtros de volatilidad y sesión, reloj de mercados y diario con sugerencias aprobadas por ti.",
+            true,
+            &["panel", "confirmacion", "atr", "diario"],
+        )
+        .expect("core TraderAssistantV2"),
     );
     entries.push(
         core_entry(
@@ -279,7 +291,7 @@ fn main() {
     let json = serde_json::to_string_pretty(&manifest).expect("serialize manifest");
     // Verify the emitted JSON parses back cleanly via Serde.
     let parsed: CatalogManifest = serde_json::from_str(&json).expect("deserialize manifest");
-    assert_eq!(parsed.total_scripts, 205);
+    assert_eq!(parsed.total_scripts, 206);
     assert_eq!(parsed.library_scripts, 200);
 
     let catalog_path = nt8_dir.join("scripts-catalog.json");

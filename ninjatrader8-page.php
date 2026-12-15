@@ -435,7 +435,7 @@ function ninjatrader8PageHtml(): string
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">'
-        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=13">'
+        . '<link rel="stylesheet" href="/ninjatrader8/panel.css?v=14">'
         . '</head><body><main id="nt8-root" data-csp-nonce="' . $cspNonce . '" data-nt8-scripts="' . $scriptsJson . '" data-nt8-categories="' . $categoriesJson . '" data-nt8-shadow-unlocked="' . ($shadowUnlocked ? '1' : '0') . '" data-nt8-bars-count="' . $barsCount . '" data-nt8-whatsapp-url="' . $whatsappEsc . '"><div class="nt8-shell">';
     $manualIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><!-- Icon from Vadivam by Praveen Juge - https://github.com/praveenjuge/vadivam/blob/main/LICENSE --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 18c0 2.4.352 4-1.598 4H5.75c-.413 0-.75-.373-.75-.833V5.556C5 3 5.7 2 8.2 2h9.2c1.236 0 1.6.486 1.6 1.778V16.3c0 1.106-.282 1.584-1 1.7H7.25C5.925 18 5 19.25 5 20.5"/></svg>';
     $html .= '<div class="nt8-topbar"><div class="nt8-crumb"><span class="nt8-crumb-dot" aria-hidden="true"></span><span class="nt8-crumb-host">hashcodcodespace.dev</span><span class="nt8-crumb-sep" aria-hidden="true">/</span><span class="nt8-crumb-route">ninjatrader8</span></div>'
@@ -529,8 +529,23 @@ function ninjatrader8PageHtml(): string
     }
     $html .= '</section>';
     $html .= '<section class="nt8-notice"><p>Operar futuros, forex o cripto puede hacerte perder más que el margen. ShadowRiskControl no dice cuándo entrar y no garantiza una pérdida máxima: un hueco de precio puede saltarse el stop. Prueba en simulación. Las órdenes salen solo dentro de tu NinjaTrader, no desde esta página.</p></section>';
-    $html .= '<footer class="nt8-footer"><p>Precio de referencia: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt">CCXT</a> (MIT), solo lectura de tickers públicos. Catálogo tipado con <a href="https://github.com/serde-rs/serde">Serde</a> (MIT/Apache-2.0) e interfaz construida con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
-        . '</div></main><script src="/ninjatrader8/size.js?v=13"></script><script src="/ninjatrader8/panel.bundle.js?v=13"></script></body></html>';
+    $html .= '<footer class="nt8-footer" aria-label="Información legal y referencias">'
+        . '<div class="nt8-legal-card" id="nt8-legal-info">'
+        . '<div class="nt8-legal-head"><div><p class="nt8-eyebrow">Información legal</p>'
+        . '<p class="nt8-legal-brand">Plataforma creada por <strong>hashcodcodespace.dev</strong>, marca de <strong>DIKTATCART</strong>.</p></div>'
+        . '<span class="nt8-legal-country">República Dominicana</span></div>'
+        . '<div class="nt8-legal-grid">'
+        . '<div class="nt8-legal-item"><span class="nt8-legal-label">DGII · RNC</span><strong class="nt8-legal-value">402-0936929-3</strong>'
+        . '<span class="nt8-legal-meta">Contribuyente Activo · Cert. C0426011487298 · Diseño y Desarrollo de Software</span>'
+        . '<a class="nt8-legal-link" href="/legal/rnc.pdf" target="_blank" rel="noopener noreferrer">Ver certificado RNC (PDF)</a></div>'
+        . '<div class="nt8-legal-item"><span class="nt8-legal-label">Cámara de Comercio · Registro Mercantil</span><strong class="nt8-legal-value">No. 3323LV-PF · DIKTATCART</strong>'
+        . '<span class="nt8-legal-meta">Cámara de Comercio y Producción de La Vega · ONAPI Nombre Comercial 925063 · Marca Mixta HASHCOD 336973 (Clase 42)</span>'
+        . '<a class="nt8-legal-link" href="/legal/mercantil.pdf" target="_blank" rel="noopener noreferrer">Ver Registro Mercantil (PDF)</a></div>'
+        . '</div>'
+        . '<p class="nt8-legal-holder">Titular: Emil Enmanuel Pieter Mora · <a href="/legal/onapi.pdf" target="_blank" rel="noopener noreferrer">Certificado de Marca ONAPI (PDF)</a></p>'
+        . '</div>'
+        . '<p class="nt8-footer-credits">Precio de referencia: <a href="https://github.com/ranaroussi/yfinance" target="_blank" rel="noopener noreferrer">yfinance</a> (Apache-2.0) y <a href="https://github.com/ccxt/ccxt" target="_blank" rel="noopener noreferrer">CCXT</a> (MIT), solo lectura de tickers públicos. Catálogo tipado con <a href="https://github.com/serde-rs/serde" target="_blank" rel="noopener noreferrer">Serde</a> (MIT/Apache-2.0) e interfaz construida con Radix UI, Motion (Animate UI) y tarjetas estilo RepoCard.</p></footer>'
+        . '</div></main><script src="/ninjatrader8/size.js?v=14"></script><script src="/ninjatrader8/panel.bundle.js?v=14"></script></body></html>';
     return $html;
 }
 

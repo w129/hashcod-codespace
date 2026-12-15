@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.70.0",
+  "version": "200.70.1",
   "channel": "stable",
-  "publishedAt": "2026-12-15T23:31:04Z",
+  "publishedAt": "2026-12-15T23:55:58Z",
   "history": [
+    {
+      "version": "200.70.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T23:55:58Z",
+      "title": "Cristal limpio y perfiles al frente",
+      "changes": [
+        "Las tarjetas de la biblioteca quedan en cristal transparente, sin el velo de color.",
+        "El elegidor de perfiles se pinta por delante de la cabecera y usa el color de la plataforma en claro y en oscuro."
+      ]
+    },
     {
       "version": "200.70.0",
       "channel": "stable",
@@ -478,19 +488,6 @@
         "Una frase terminada (. ! ? …) pasa al inglés tras una pausa, sin tener que pulsar Enter",
         "Alt+Enter traduce ya la línea o la selección, también lo escrito antes de encender el traductor",
         "Se conservan emojis, citas dentro de listas y tablas dentro de una cita"
-      ]
-    },
-    {
-      "version": "200.44.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-05T03:52:57Z",
-      "title": "GitDock completo dentro del MCSI",
-      "changes": [
-        "El botón de GitDock abre una ventana completa con todo gitdock sin el .exe; su título es solo el icono",
-        "Bóveda con modos de memoria (estricto, histórico, asociativo, con fuente) y lo que cada modo deja fuera con su razón",
-        "Sello cifrado de punta a punta: Hashcod solo guarda el sobre; se abre en tu navegador con la frase",
-        "Búsqueda BM25, crear y editar con todos los campos, skills (SKILL.md), contexto para IA con tope de tokens y resumen con actividad",
-        "Biblioteca inicial de 17 recursos y bandeja sin red que sube sola al volver la conexión, sin pisar cambios ajenos"
       ]
     }
   ]

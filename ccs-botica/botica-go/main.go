@@ -128,12 +128,18 @@ func (s *Server) requireUnlockedMutation(w http.ResponseWriter, r *http.Request)
 	return true
 }
 
-func (s *Server) stripBasePath(path string) string {
-	candidates := []string{"/CCS", "/ccs"}
-	if s.basePath != "" && s.basePath != "/CCS" && s.basePath != "/ccs" {
-		candidates = append([]string{s.basePath}, candidates...)
+func canonicalPublicBase(configured string) string {
+	if configured != "" {
+		return configured
 	}
-	for _, pref := range candidates {
+	return "/CRSM"
+}
+
+func stripPublicBase(path, configured string) string {
+	for _, pref := range []string{configured, "/CRSM", "/crsm"} {
+		if pref == "" {
+			continue
+		}
 		if path == pref {
 			return "/"
 		}
@@ -144,9 +150,33 @@ func (s *Server) stripBasePath(path string) string {
 	return path
 }
 
+func legacyCCSTarget(path, configured string) (string, bool) {
+	base := canonicalPublicBase(configured)
+	for _, old := range []string{"/CCS", "/ccs"} {
+		if path == old {
+			return base + "/", true
+		}
+		if strings.HasPrefix(path, old+"/") {
+			return base + strings.TrimPrefix(path, old), true
+		}
+	}
+	return "", false
+}
+
+func (s *Server) stripBasePath(path string) string {
+	return stripPublicBase(path, s.basePath)
+}
+
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	origPath := r.URL.Path
-	if origPath == "/CCS" || origPath == "/ccs" || (s.basePath != "" && origPath == s.basePath) {
+	if target, ok := legacyCCSTarget(origPath, s.basePath); ok {
+		if r.URL.RawQuery != "" {
+			target += "?" + r.URL.RawQuery
+		}
+		http.Redirect(w, r, target, http.StatusPermanentRedirect)
+		return
+	}
+	if origPath == "/CRSM" || origPath == "/crsm" || (s.basePath != "" && origPath == s.basePath) {
 		http.Redirect(w, r, origPath+"/", http.StatusTemporaryRedirect)
 		return
 	}
@@ -803,7 +833,7 @@ func main() {
 	useHTTP := flag.Bool("http", false, "Usar HTTP local (ideal detrás de Nginx/Caddy/Cloudflare TLS)")
 	rootFlag := flag.String("root", "", "Carpeta raíz de la aplicación")
 	dataDirFlag := flag.String("data-dir", "", "Carpeta de datos persistentes (SQLite, bóveda y exports)")
-	basePathFlag := flag.String("base-path", "", "Subruta pública opcional (ej. /CCS)")
+	basePathFlag := flag.String("base-path", "", "Subruta pública opcional (ej. /CRSM)")
 	publicFlag := flag.Bool("public", false, "Modo público (desactiva auto-desbloqueo y habilita proxy headers)")
 	publicHostFlag := flag.String("public-host", "hashcodcodespace.dev,www.hashcodcodespace.dev", "Dominios públicos autorizados (separados por coma)")
 	flag.Parse()

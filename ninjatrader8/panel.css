@@ -1664,6 +1664,10 @@ details.bar pre {
   background: var(--nt8-surface-muted);
 }
 
+[data-theme="dark"] .nt8-profile-face {
+  filter: invert(1) hue-rotate(180deg);
+}
+
 .nt8-profile-pop {
   position: absolute;
   z-index: 80;

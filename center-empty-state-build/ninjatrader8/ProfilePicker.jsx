@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 /**
- * 200 circular faces. Artwork is generated with Inkfolk (MIT) from seeds that
+ * 200 circular Ink faces. Artwork is the Inkfolk Ink style (MIT) from seeds that
  * are not the example faces in https://github.com/mdanassaif/Inkfolk
  * (Nora, Kai, Amir, Cleo, Sam, Priya, Leo, Yuki). Files live in
  * /ninjatrader8/profiles/. The chosen id is stored on this page.

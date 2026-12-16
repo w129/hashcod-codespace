@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.70.4",
+  "version": "200.70.5",
   "channel": "stable",
-  "publishedAt": "2026-12-16T00:39:27Z",
+  "publishedAt": "2026-12-16T00:58:09Z",
   "history": [
+    {
+      "version": "200.70.5",
+      "channel": "stable",
+      "publishedAt": "2026-12-16T00:58:09Z",
+      "title": "Paneles Fluent en NinjaTrader",
+      "changes": [
+        "Las guias de los scripts y el panel V2 usan la superficie de WPF-UI.",
+        "El fondo de cada tarjeta es propio, asi se lee igual en un grafico claro o oscuro."
+      ]
+    },
     {
       "version": "200.70.4",
       "channel": "stable",
@@ -481,16 +491,6 @@
       "title": "Icono ZIP con insignia M↓ limpia",
       "changes": [
         "La insignia Markdown del botón Exportar como skill se redibujó con curvas limpias: borde recto, hueco uniforme y centrado con el archivo"
-      ]
-    },
-    {
-      "version": "200.45.2",
-      "channel": "stable",
-      "publishedAt": "2026-12-05T16:13:19Z",
-      "title": "Iconos con una sola escala de radios",
-      "changes": [
-        "Nueva skill de iconos: control del radio de las esquinas",
-        "El icono Exportar como skill (ZIP) usa la escala exterior 2 px · interior concéntrico, con curvas Bézier cúbicas"
       ]
     }
   ]

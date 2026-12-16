@@ -125,10 +125,10 @@
         "copytrading",
         "degradado"
       ],
-      "lines": 3510,
-      "bytes": 144327,
-      "size_label": "140.9 KB",
-      "sha256": "c3826f60f57a53ba202de372766af56876bc9bbcb58fa52ea6b912d087e4b662"
+      "lines": 3501,
+      "bytes": 143990,
+      "size_label": "140.6 KB",
+      "sha256": "1d7f7e71c60cd076508bcadcd0a549fb88b139c58720a8db5b675a7fa308c155"
     },
     {
       "file": "RccPriorDay.cs",
@@ -144,10 +144,10 @@
         "diaprevio",
         "overlay"
       ],
-      "lines": 219,
-      "bytes": 8101,
-      "size_label": "7.9 KB",
-      "sha256": "d403e80a6ef71673fde4aaac894fb18aab8243623a8469888f2c7a576933988c"
+      "lines": 220,
+      "bytes": 8214,
+      "size_label": "8.0 KB",
+      "sha256": "a7ce817d61f5fa8155ce63f5e8ddbcc6f4c72e00042067df67335ebae7207ed3"
     },
     {
       "file": "RccApertura.cs",
@@ -163,10 +163,10 @@
         "sesion",
         "overlay"
       ],
-      "lines": 217,
-      "bytes": 7837,
-      "size_label": "7.7 KB",
-      "sha256": "63165a2f071f99a2265d72cc3c25333b1bfbf5e005b16c11ad13409841430d06"
+      "lines": 218,
+      "bytes": 7950,
+      "size_label": "7.8 KB",
+      "sha256": "77eab7b9921a21a45a07cebf6fa8cd1f7de026539f7319576d7cc283b0bf4932"
     },
     {
       "file": "RccContratos.cs",
@@ -182,10 +182,10 @@
         "contratos",
         "sizing"
       ],
-      "lines": 300,
-      "bytes": 11637,
-      "size_label": "11.4 KB",
-      "sha256": "eff216cfb863d8c717d7382ecbc1d96f9f08b645ad5ea231091b5043d0afda56"
+      "lines": 301,
+      "bytes": 11750,
+      "size_label": "11.5 KB",
+      "sha256": "651e6c51a3aaaaf64bb0a7143c89e55898bfac38355f315ecd12b5ed73e1295b"
     },
     {
       "file": "RccEmaRibbon.cs",
@@ -201,10 +201,10 @@
         "tendencia",
         "medias"
       ],
-      "lines": 238,
-      "bytes": 9490,
-      "size_label": "9.3 KB",
-      "sha256": "bf8b57c868b0377591f01c58fe452d5d467bda529e94819daeb326cd61802f67"
+      "lines": 239,
+      "bytes": 9603,
+      "size_label": "9.4 KB",
+      "sha256": "53f0f7fe25f680d70bc33cf55fdaff1330897d8a625871896ef5a384e9e41dd0"
     },
     {
       "file": "RccVwapBands.cs",
@@ -220,10 +220,10 @@
         "bandas",
         "institucional"
       ],
-      "lines": 253,
-      "bytes": 9795,
-      "size_label": "9.6 KB",
-      "sha256": "a3edb20b13b56d09898da2fa439aff8e1bcf1f3ace5b7172f25f9af8f7a3fd49"
+      "lines": 254,
+      "bytes": 9908,
+      "size_label": "9.7 KB",
+      "sha256": "60c05f42885142ce529f6bbb1fb151c88529b04c782e8d25e20d15d9113222e6"
     },
     {
       "file": "RccSuperTrend.cs",
@@ -239,10 +239,10 @@
         "atr",
         "stop"
       ],
-      "lines": 249,
-      "bytes": 9899,
-      "size_label": "9.7 KB",
-      "sha256": "6faa927a89c0a46929d37d36237d6cb9ce64cfd78417a82cb539bab644fac5d5"
+      "lines": 250,
+      "bytes": 10012,
+      "size_label": "9.8 KB",
+      "sha256": "07106e36f2293ab782449dc94310fbe6e2177d0e9a84c4e0dadcc38f22d82e26"
     },
     {
       "file": "RccHullSlope.cs",
@@ -258,10 +258,10 @@
         "pendiente",
         "tendencia"
       ],
-      "lines": 227,
-      "bytes": 8473,
-      "size_label": "8.3 KB",
-      "sha256": "0726279088f0ac6b8545b4902053ed7c01be61c6d271b37879473f6071dcb7f3"
+      "lines": 228,
+      "bytes": 8586,
+      "size_label": "8.4 KB",
+      "sha256": "a01b03094f2744ba951e4d55a1668d4274a32a5e42e6efcc8775105452ee7e99"
     },
     {
       "file": "RccKamaTrend.cs",
@@ -277,10 +277,10 @@
         "adaptativa",
         "eficiencia"
       ],
-      "lines": 248,
-      "bytes": 9945,
-      "size_label": "9.7 KB",
-      "sha256": "29306b5787848e4c25e9b0c0ebc3ce062e2d249102ae2f50f295bd3dcb9058e7"
+      "lines": 249,
+      "bytes": 10058,
+      "size_label": "9.8 KB",
+      "sha256": "8ff2e530ca3be3c8bcfc3ea71774d3d7aa332c18d23e48ec1298accec9ce78c2"
     },
     {
       "file": "RccTemaCross.cs",
@@ -296,10 +296,10 @@
         "cruce",
         "rapida"
       ],
-      "lines": 237,
-      "bytes": 9277,
-      "size_label": "9.1 KB",
-      "sha256": "78c2afd5dd549cd88c04e3947ae879fa36cd6247e1c7ceb626e5fe4b4ad0f061"
+      "lines": 238,
+      "bytes": 9390,
+      "size_label": "9.2 KB",
+      "sha256": "1847e0e6ccfe4dc1f6aa58ea75ac2d9f4981b041b673058131dc014002735818"
     },
     {
       "file": "RccDemaSlope.cs",
@@ -315,10 +315,10 @@
         "pendiente",
         "tendencia"
       ],
-      "lines": 227,
-      "bytes": 8449,
-      "size_label": "8.3 KB",
-      "sha256": "97814645c5be3b6abd52cf1c1676b6c9bca7fef43f3c52fa62edb00a4ccec1f7"
+      "lines": 228,
+      "bytes": 8562,
+      "size_label": "8.4 KB",
+      "sha256": "f149ffe99d0554031963ebd3182ab5012b501529c7d929173b7ef36e228cee05"
     },
     {
       "file": "RccWmaCloud.cs",
@@ -334,10 +334,10 @@
         "nube",
         "sesgo"
       ],
-      "lines": 231,
-      "bytes": 8878,
-      "size_label": "8.7 KB",
-      "sha256": "1c235d60d117c5ec67590b6dc2b631bdbbd5dde6918fe0af9bbb6279aee45430"
+      "lines": 232,
+      "bytes": 8991,
+      "size_label": "8.8 KB",
+      "sha256": "8907495625ce1542a092143a6756c676953a04125d8fbfb40ee7fa79ec315312"
     },
     {
       "file": "RccLinRegChannel.cs",
@@ -353,10 +353,10 @@
         "canal",
         "desviacion"
       ],
-      "lines": 235,
-      "bytes": 9243,
-      "size_label": "9.0 KB",
-      "sha256": "7c5ab3807cfbd1f95c4e05cb11a66f99c7db7570fe31fa0626c16059ed2e11e8"
+      "lines": 236,
+      "bytes": 9356,
+      "size_label": "9.1 KB",
+      "sha256": "a014a1657dc0cbc329b5f4bf4e9e818277c25cebeba19016fa427d3c24258dc0"
     },
     {
       "file": "RccIchimokuCloud.cs",
@@ -372,10 +372,10 @@
         "kumo",
         "niveles"
       ],
-      "lines": 243,
-      "bytes": 9983,
-      "size_label": "9.7 KB",
-      "sha256": "455162d7024176733048e2e68cbbf6d97052d9c96fdc4265f7871f7971da22cb"
+      "lines": 244,
+      "bytes": 10096,
+      "size_label": "9.9 KB",
+      "sha256": "cd1bd73fb0f179f280eb668f73266b487596a51b90002082d690bcac1257facf"
     },
     {
       "file": "RccAlligator.cs",
@@ -391,10 +391,10 @@
         "williams",
         "smma"
       ],
-      "lines": 254,
-      "bytes": 9962,
-      "size_label": "9.7 KB",
-      "sha256": "bba569130c82151b264192ee2973b2c2277f2461214fc80264fc017384b6390f"
+      "lines": 255,
+      "bytes": 10075,
+      "size_label": "9.8 KB",
+      "sha256": "01e4de1ef561898a694754568b39ed740c8d24aa269cb3b89dd3cec676aa53fc"
     },
     {
       "file": "RccParabolicSarPro.cs",
@@ -410,10 +410,10 @@
         "trailing",
         "tendencia"
       ],
-      "lines": 236,
-      "bytes": 9572,
-      "size_label": "9.3 KB",
-      "sha256": "007aa30f18a66fb47d13450d1dbc5a212a9fd3121a618c237382092ce53bf000"
+      "lines": 237,
+      "bytes": 9685,
+      "size_label": "9.5 KB",
+      "sha256": "63e49dad143de7227e5e1f1f6dda335f3a16bcc1a8ab95fe31edc7c4f11c32bd"
     },
     {
       "file": "RccAdxTrend.cs",
@@ -429,10 +429,10 @@
         "di",
         "fuerza"
       ],
-      "lines": 234,
-      "bytes": 8992,
-      "size_label": "8.8 KB",
-      "sha256": "19b10685febaf7c484c26a96a295781b1c3330eba9f8135ecb9d366ed872a8ca"
+      "lines": 235,
+      "bytes": 9105,
+      "size_label": "8.9 KB",
+      "sha256": "86e000e4993ffed22715c5390376a2bbaf5266e415783c24f3ad4b6c94b842a1"
     },
     {
       "file": "RccMcGinley.cs",
@@ -448,10 +448,10 @@
         "dinamica",
         "suavizada"
       ],
-      "lines": 233,
-      "bytes": 8676,
-      "size_label": "8.5 KB",
-      "sha256": "715def7724f971483c78534a5f2fd2a2e3b3415cfe026ac8a43055e36f04c371"
+      "lines": 234,
+      "bytes": 8789,
+      "size_label": "8.6 KB",
+      "sha256": "8dafb66bbd8e3b8c044a55f9b40c09fc21decc830290f7c7fb525d6fd0f1ef05"
     },
     {
       "file": "RccAlmaTrend.cs",
@@ -467,10 +467,10 @@
         "gaussiana",
         "filtro"
       ],
-      "lines": 243,
-      "bytes": 9400,
-      "size_label": "9.2 KB",
-      "sha256": "05ac1911cfcd94e714db97f8ef8773a0d919340916266cc0ac50d1fe97ce1689"
+      "lines": 244,
+      "bytes": 9513,
+      "size_label": "9.3 KB",
+      "sha256": "b052a13960a5809f41ff02af7d90860afa6e80f83efa7ef2744a448c6c46bf25"
     },
     {
       "file": "RccZlEma.cs",
@@ -486,10 +486,10 @@
         "cero-retardo",
         "rapida"
       ],
-      "lines": 231,
-      "bytes": 8444,
-      "size_label": "8.2 KB",
-      "sha256": "b20dadbe58f84f1eadfc2059429c9eecd04006a06900a93ee801dda0aca1c8fb"
+      "lines": 232,
+      "bytes": 8557,
+      "size_label": "8.4 KB",
+      "sha256": "4a10124b4c4c1c84095dc3f2540acb20e3096057fdb43495befa949a9c97e9e4"
     },
     {
       "file": "RccSmmaRibbon.cs",
@@ -505,10 +505,10 @@
         "wilder",
         "filtro"
       ],
-      "lines": 243,
-      "bytes": 9313,
-      "size_label": "9.1 KB",
-      "sha256": "2c6f2d3503844be1fbc5bec414dfd7d4f4d9138c2bb5a7cd9da65b3ea5d32b69"
+      "lines": 244,
+      "bytes": 9426,
+      "size_label": "9.2 KB",
+      "sha256": "869d21265fa8b3391ed484b2e39413eb578d86738ae1567865a4d40b8b06aef1"
     },
     {
       "file": "RccGuppyTrend.cs",
@@ -524,10 +524,10 @@
         "expansion",
         "compresion"
       ],
-      "lines": 234,
-      "bytes": 9218,
-      "size_label": "9.0 KB",
-      "sha256": "a390f65dba4f14f10d26750e8f1306ffeb864a44e4f24efd7908bd804cff197a"
+      "lines": 235,
+      "bytes": 9331,
+      "size_label": "9.1 KB",
+      "sha256": "06c7989714cb7d03857b35f235d73743c295549b9383149d4fd34c3d667f010c"
     },
     {
       "file": "RccTrendScore.cs",
@@ -543,10 +543,10 @@
         "tendencia",
         "oscilador"
       ],
-      "lines": 228,
-      "bytes": 8630,
-      "size_label": "8.4 KB",
-      "sha256": "ee578980a80980f7ab8f50a0bde821cc1d0bf72371cf695329c09c7b113ea6f1"
+      "lines": 229,
+      "bytes": 8743,
+      "size_label": "8.5 KB",
+      "sha256": "39b125e8f344e3666a1babc73976094bdcf5d721c5aca397633d384d44a738af"
     },
     {
       "file": "RccSlopeAngle.cs",
@@ -562,10 +562,10 @@
         "angulo",
         "atr"
       ],
-      "lines": 233,
-      "bytes": 9055,
-      "size_label": "8.8 KB",
-      "sha256": "9047ed13d3ef1fcc179fb0f972da835bde6db68fb6d6001b2009f152c71f0610"
+      "lines": 234,
+      "bytes": 9168,
+      "size_label": "9.0 KB",
+      "sha256": "746bf4c45f23eea5e2ab62c3834bbea4ea26e0e562d2c9333f8e2c14e7819ac8"
     },
     {
       "file": "RccRsiZones.cs",
@@ -581,10 +581,10 @@
         "sobrecompra",
         "momento"
       ],
-      "lines": 239,
-      "bytes": 9489,
-      "size_label": "9.3 KB",
-      "sha256": "20a712783131a20617cedfaa7a84f405e4b30d93b44be910f22707529c4c4314"
+      "lines": 240,
+      "bytes": 9602,
+      "size_label": "9.4 KB",
+      "sha256": "c92767f7615fef94bb843d33327b23ebad635554a93160e2c1bfc16eb194cb14"
     },
     {
       "file": "RccStochRsi.cs",
@@ -600,10 +600,10 @@
         "giro",
         "oscilador"
       ],
-      "lines": 249,
-      "bytes": 9759,
-      "size_label": "9.5 KB",
-      "sha256": "ea833c5b219069d981f09fe187899456545e0a93bb1cc35a53454aa0f9d600ed"
+      "lines": 250,
+      "bytes": 9872,
+      "size_label": "9.6 KB",
+      "sha256": "2fe7fa6dcb85295949efd6233b582aedcba27bc912ffaecd7e0bd79463b65ee9"
     },
     {
       "file": "RccMacdZero.cs",
@@ -619,10 +619,10 @@
         "histograma",
         "divergencia"
       ],
-      "lines": 241,
-      "bytes": 9256,
-      "size_label": "9.0 KB",
-      "sha256": "88f18fa430486381bf560b38abd5c73d9ba97327a1018aed45c2282d0c46eb68"
+      "lines": 242,
+      "bytes": 9369,
+      "size_label": "9.1 KB",
+      "sha256": "d97d373db08234882e0914d567f4033bfcf35ca96ef0cfcc073166e6f5329ef3"
     },
     {
       "file": "RccCciTurbo.cs",
@@ -638,10 +638,10 @@
         "ruptura",
         "extremos"
       ],
-      "lines": 234,
-      "bytes": 8924,
-      "size_label": "8.7 KB",
-      "sha256": "90ddc14e75a75d2ce006ce27572041a765761da749300d6874e74c6870b1ca9e"
+      "lines": 235,
+      "bytes": 9037,
+      "size_label": "8.8 KB",
+      "sha256": "49d17dd1a12193a67eb1b05baef1829c0e35f69a117cff6b32ae16a0980b2fb3"
     },
     {
       "file": "RccWilliamsR.cs",
@@ -657,10 +657,10 @@
         "rango",
         "rapido"
       ],
-      "lines": 226,
-      "bytes": 8363,
-      "size_label": "8.2 KB",
-      "sha256": "03ed7a70d74c06922a7eecabb83505e6eedcfd0afc47e500ab99e4fa3c737909"
+      "lines": 227,
+      "bytes": 8476,
+      "size_label": "8.3 KB",
+      "sha256": "bde2fd62e6d2e7a1a47aa1f0a106d206ac509626a56b28c78c1ce6e8c1ef86ec"
     },
     {
       "file": "RccMfiFlow.cs",
@@ -676,10 +676,10 @@
         "volumen",
         "flujo"
       ],
-      "lines": 226,
-      "bytes": 8335,
-      "size_label": "8.1 KB",
-      "sha256": "4d1baa1b36487bcf7eea3b283a9cdaff2196d70cdf45008be9051e42c0dc0531"
+      "lines": 227,
+      "bytes": 8448,
+      "size_label": "8.2 KB",
+      "sha256": "176314c66b0cef4d28b051b635e8660769178b9d07c82559e8e8ce15b1ff2208"
     },
     {
       "file": "RccRocImpulse.cs",
@@ -695,10 +695,10 @@
         "impulso",
         "porcentaje"
       ],
-      "lines": 227,
-      "bytes": 8465,
-      "size_label": "8.3 KB",
-      "sha256": "3fcbc7f89d200528da9ec5679747025c7a31803b8cf71a39566eae9917f3ce3f"
+      "lines": 228,
+      "bytes": 8578,
+      "size_label": "8.4 KB",
+      "sha256": "c7dbc5a87acf8bd24e9904e7bfe0e2b036ab0a2fc95593753beb42af83c0dc2b"
     },
     {
       "file": "RccMomentumShift.cs",
@@ -714,10 +714,10 @@
         "cruce",
         "aceleracion"
       ],
-      "lines": 227,
-      "bytes": 8580,
-      "size_label": "8.4 KB",
-      "sha256": "fb17413e561c651a8dd4d733a39900a6c43863df53304266280343cf77e04ffb"
+      "lines": 228,
+      "bytes": 8693,
+      "size_label": "8.5 KB",
+      "sha256": "b4e178b6e602d4ed9fe3037544c9ea94e05e1a0017be45ead3eb3519927c8353"
     },
     {
       "file": "RccTrixSignal.cs",
@@ -733,10 +733,10 @@
         "suavizado",
         "filtro"
       ],
-      "lines": 233,
-      "bytes": 9013,
-      "size_label": "8.8 KB",
-      "sha256": "d54b2228a64ff69fd9dd70e38d26f1b96ae9cb719ac3bf7b2cb294fa1278e1df"
+      "lines": 234,
+      "bytes": 9126,
+      "size_label": "8.9 KB",
+      "sha256": "768e3542a981eb0a611bb87fc956bbb8cba41cc5a7cb6dd6fdc54e53bd64008b"
     },
     {
       "file": "RccAwesomeOsc.cs",
@@ -752,10 +752,10 @@
         "williams",
         "histograma"
       ],
-      "lines": 238,
-      "bytes": 9187,
-      "size_label": "9.0 KB",
-      "sha256": "0175edc4ad981374cd0eceead279939f07bc5c32f430e449c8dc0266e0e3b477"
+      "lines": 239,
+      "bytes": 9300,
+      "size_label": "9.1 KB",
+      "sha256": "414a981646a417b72b82de9990fd25664559957b6f60f67b8c062deb47b811dc"
     },
     {
       "file": "RccUltimateOsc.cs",
@@ -771,10 +771,10 @@
         "multi-horizonte",
         "divergencia"
       ],
-      "lines": 236,
-      "bytes": 9246,
-      "size_label": "9.0 KB",
-      "sha256": "a426ff78b7d3297a93d28971eeea30294b838b3ae0ee261cc3c76f1477d43a8d"
+      "lines": 237,
+      "bytes": 9359,
+      "size_label": "9.1 KB",
+      "sha256": "db10314a6ce990ccf6fbe80d597ffe510d8327a7be21855b3fffa0ef3e3ebbc4"
     },
     {
       "file": "RccFisherTransform.cs",
@@ -790,10 +790,10 @@
         "ehlers",
         "giros"
       ],
-      "lines": 228,
-      "bytes": 8685,
-      "size_label": "8.5 KB",
-      "sha256": "277a147a43a95422d5d449f64d4919ef61c2535e20030dece1d7bb533b2bbf89"
+      "lines": 229,
+      "bytes": 8798,
+      "size_label": "8.6 KB",
+      "sha256": "81ad6ae4accc846c0f90bdbfdc801b9895e3b85e0eef169e9413d180db72814c"
     },
     {
       "file": "RccStochFast.cs",
@@ -809,10 +809,10 @@
         "scalping",
         "rapido"
       ],
-      "lines": 234,
-      "bytes": 8925,
-      "size_label": "8.7 KB",
-      "sha256": "6110530c0d35cc5ffb033d91d45155378af188c982a19a77bdb22d689a2430c2"
+      "lines": 235,
+      "bytes": 9038,
+      "size_label": "8.8 KB",
+      "sha256": "33139853253c1bf6c883ef8a60321c210049c7153becaf3c419c868d3d067a55"
     },
     {
       "file": "RccStochSlow.cs",
@@ -828,10 +828,10 @@
         "suave",
         "intradia"
       ],
-      "lines": 239,
-      "bytes": 9300,
-      "size_label": "9.1 KB",
-      "sha256": "efe4c8e306a9edfe72ba7388df90f4d1d61aced7f8280804c5c23d7510f1844c"
+      "lines": 240,
+      "bytes": 9413,
+      "size_label": "9.2 KB",
+      "sha256": "9f0e747e7f00f6ce6fbcaeaeb46575dfd2874755ea85caedc31312be1fdad854"
     },
     {
       "file": "RccDpoCycle.cs",
@@ -847,10 +847,10 @@
         "ciclos",
         "oscilador"
       ],
-      "lines": 226,
-      "bytes": 8370,
-      "size_label": "8.2 KB",
-      "sha256": "0223c74dcb7dfdb335dc7ee233a4d55fc74aa4fbb5033962c797b1e66b2863c9"
+      "lines": 227,
+      "bytes": 8483,
+      "size_label": "8.3 KB",
+      "sha256": "8635233b88cf51714743d7de88877a3baf28b4dd31641053f4f25132e100a061"
     },
     {
       "file": "RccCmoChande.cs",
@@ -866,10 +866,10 @@
         "chande",
         "momento"
       ],
-      "lines": 234,
-      "bytes": 8661,
-      "size_label": "8.5 KB",
-      "sha256": "298203ba3b99be63ac8ad476690b963895d4b4114b011007217c13bc3788184e"
+      "lines": 235,
+      "bytes": 8774,
+      "size_label": "8.6 KB",
+      "sha256": "9e5a96b7e272422baa564ae72f5adf73499b9552ef130a18c6bd9e039bfa9e70"
     },
     {
       "file": "RccPpoSpread.cs",
@@ -885,10 +885,10 @@
         "porcentual",
         "macd"
       ],
-      "lines": 239,
-      "bytes": 9536,
-      "size_label": "9.3 KB",
-      "sha256": "8aa07ca152f66a0ed4d36d4139354ed88937a3e7f82e0bbb2984aebd7a030e7c"
+      "lines": 240,
+      "bytes": 9649,
+      "size_label": "9.4 KB",
+      "sha256": "81f31dd5aa67e76cd563fc2f6a06abc5d02f4e3122b7074db3d5ee88ecd8a31a"
     },
     {
       "file": "RccRviEnergy.cs",
@@ -904,10 +904,10 @@
         "vigor",
         "velas"
       ],
-      "lines": 229,
-      "bytes": 8643,
-      "size_label": "8.4 KB",
-      "sha256": "9875cf700b9259040fad499303b65ff14cc834eb740658882f89623e5e3a794c"
+      "lines": 230,
+      "bytes": 8756,
+      "size_label": "8.6 KB",
+      "sha256": "27792ad1577eb1f4bb44dcc5d5782a54848fb9f72a429fe7f2a4ec75705bf154"
     },
     {
       "file": "RccElderRay.cs",
@@ -923,10 +923,10 @@
         "bull",
         "bear"
       ],
-      "lines": 228,
-      "bytes": 8442,
-      "size_label": "8.2 KB",
-      "sha256": "1d50ac2a18402c6bbed347f08aa69cb5318f55cd5bc5a0264208514bb17048d6"
+      "lines": 229,
+      "bytes": 8555,
+      "size_label": "8.4 KB",
+      "sha256": "505fa3ad488747313a0377926cb89c73dac59ad43d87dec169d1c24b2e9c19a4"
     },
     {
       "file": "RccBopPressure.cs",
@@ -942,10 +942,10 @@
         "presion",
         "orden"
       ],
-      "lines": 227,
-      "bytes": 8465,
-      "size_label": "8.3 KB",
-      "sha256": "2693fe45163d76eda5cbac3dfb13c4bde71dafe52952209c428cc8b88d347d27"
+      "lines": 228,
+      "bytes": 8578,
+      "size_label": "8.4 KB",
+      "sha256": "722ba5f73a2a61cb52648eb1b298aca2db533c87cf042ecec60e624666db14ee"
     },
     {
       "file": "RccAtrDynamic.cs",
@@ -961,10 +961,10 @@
         "volatilidad",
         "ratio"
       ],
-      "lines": 232,
-      "bytes": 9022,
-      "size_label": "8.8 KB",
-      "sha256": "47bfa608069c66a122c76d92f723d3f5accbe9c4a0588061edc58531818fecbf"
+      "lines": 233,
+      "bytes": 9135,
+      "size_label": "8.9 KB",
+      "sha256": "efa74015282720398b839e0b56a536d14d6b664ad1ec74121218fba3deda1b21"
     },
     {
       "file": "RccBollingerWidth.cs",
@@ -980,10 +980,10 @@
         "squeeze",
         "ancho"
       ],
-      "lines": 231,
-      "bytes": 9088,
-      "size_label": "8.9 KB",
-      "sha256": "636dfd3a88ef4afb60b87fe1f63a3dc505c44034ca8bb4c6b08488dc68efb854"
+      "lines": 232,
+      "bytes": 9201,
+      "size_label": "9.0 KB",
+      "sha256": "15ebad9c78cb81b8a01a4b61c2a1635f382436f4ec172947f6bededb4e4eead8"
     },
     {
       "file": "RccKeltnerChannels.cs",
@@ -999,10 +999,10 @@
         "canal",
         "atr"
       ],
-      "lines": 235,
-      "bytes": 9262,
-      "size_label": "9.0 KB",
-      "sha256": "31fbd16ce861b2a5976664dd65f01fb05f328ee3974f5d9a2ec7e25a75e9b686"
+      "lines": 236,
+      "bytes": 9375,
+      "size_label": "9.2 KB",
+      "sha256": "d27907f8150c17b3fdf02612a3753d251ac442b82ac0fbf974869d6e9f612efc"
     },
     {
       "file": "RccDonchianBreakout.cs",
@@ -1018,10 +1018,10 @@
         "ruptura",
         "canal"
       ],
-      "lines": 230,
-      "bytes": 8800,
-      "size_label": "8.6 KB",
-      "sha256": "469df18f69da8ca9fa38193cce164c7573358f8c76ab2b045712ccc32624e093"
+      "lines": 231,
+      "bytes": 8913,
+      "size_label": "8.7 KB",
+      "sha256": "c60e5e9746bcfae2a9e3c0dc5df6ca752c8b05728c6fd12ea84a03c5e1d52c20"
     },
     {
       "file": "RccTtmSqueeze.cs",
@@ -1037,10 +1037,10 @@
         "bollinger",
         "keltner"
       ],
-      "lines": 244,
-      "bytes": 9705,
-      "size_label": "9.5 KB",
-      "sha256": "aef38f3d8bf7b7e9c132f31823e6336ade60c94ff22530baa608025f86884532"
+      "lines": 245,
+      "bytes": 9818,
+      "size_label": "9.6 KB",
+      "sha256": "c9387b504ff4159525345ce526757fd52509cef54cc6ab1042659144f9cdbfe2"
     },
     {
       "file": "RccNatrPercent.cs",
@@ -1056,10 +1056,10 @@
         "porcentaje",
         "volatilidad"
       ],
-      "lines": 224,
-      "bytes": 8423,
-      "size_label": "8.2 KB",
-      "sha256": "633978b39b4ef620187bf4fd9972b03db4317678582fc562a20f23f492fda636"
+      "lines": 225,
+      "bytes": 8536,
+      "size_label": "8.3 KB",
+      "sha256": "5413bff8f1cef668771c263120c8b3df8b9423fcbb063d7004da5fa808f60f1d"
     },
     {
       "file": "RccStdDevChannel.cs",
@@ -1075,10 +1075,10 @@
         "bandas",
         "sigma"
       ],
-      "lines": 235,
-      "bytes": 9131,
-      "size_label": "8.9 KB",
-      "sha256": "96096d6bc979179ff5395d0d53c2746a6db0aa73eb67548fa35f0c15f7afcb67"
+      "lines": 236,
+      "bytes": 9244,
+      "size_label": "9.0 KB",
+      "sha256": "b3b47f5cdd291bb6be9f253ce42d3476e34fd72ba2d9108b5590d67a4cf4ba33"
     },
     {
       "file": "RccChaikinVolatility.cs",
@@ -1094,10 +1094,10 @@
         "rango",
         "volatilidad"
       ],
-      "lines": 238,
-      "bytes": 9394,
-      "size_label": "9.2 KB",
-      "sha256": "8456770fd0c53589a8ad7878c7a2bb09420ed1bff7f06a2ca867f3a9ea06a787"
+      "lines": 239,
+      "bytes": 9507,
+      "size_label": "9.3 KB",
+      "sha256": "90a9e4579dffaf8902a90b9d4abbc95315d23fb5d76710bbc0901a1d3be7f99a"
     },
     {
       "file": "RccTrueRangeSpike.cs",
@@ -1113,10 +1113,10 @@
         "pico",
         "expansion"
       ],
-      "lines": 233,
-      "bytes": 9201,
-      "size_label": "9.0 KB",
-      "sha256": "d67f8d6f3daebf08ae0d1e3878bece354f2bbcd3a5f0bc79a159b6b513ed37eb"
+      "lines": 234,
+      "bytes": 9314,
+      "size_label": "9.1 KB",
+      "sha256": "d11ea5cd3438b8c270b91ce5952c324641ed63cfa3cb32159974c4d7cdc46d18"
     },
     {
       "file": "RccUlcerIndex.cs",
@@ -1132,10 +1132,10 @@
         "drawdown",
         "riesgo"
       ],
-      "lines": 232,
-      "bytes": 8637,
-      "size_label": "8.4 KB",
-      "sha256": "0984854afce7b7b24eb13dd1f1d72e6ac19bd4fe6245f55dd20229d0283dac62"
+      "lines": 233,
+      "bytes": 8750,
+      "size_label": "8.5 KB",
+      "sha256": "7c7e9f41124587ab1ac7c0d9ac9c736f4f9e4757def7313e9a5ad647db968e5e"
     },
     {
       "file": "RccHistoricalVol.cs",
@@ -1151,10 +1151,10 @@
         "anualizada",
         "log"
       ],
-      "lines": 231,
-      "bytes": 8766,
-      "size_label": "8.6 KB",
-      "sha256": "6c045df5411bef82b04201c6336ee14a9e47acdb99f77bbe8550776c9b64a3ae"
+      "lines": 232,
+      "bytes": 8879,
+      "size_label": "8.7 KB",
+      "sha256": "f6426cd040ce23ba668e04e31ac5a7b9f72ed7d1708bd8825c6c7e7fbd6441ef"
     },
     {
       "file": "RccMassIndex.cs",
@@ -1170,10 +1170,10 @@
         "reversion",
         "rango"
       ],
-      "lines": 246,
-      "bytes": 9380,
-      "size_label": "9.2 KB",
-      "sha256": "24ce859fc33d415f9addfbfc409875c077019c1e6dd85f54bbfa191d0cbbf244"
+      "lines": 247,
+      "bytes": 9493,
+      "size_label": "9.3 KB",
+      "sha256": "6effcaa5655b6dedc0fd36e959749d4ae5d07aae24944e053f31977c6f45bcd4"
     },
     {
       "file": "RccRangeExpansion.cs",
@@ -1189,10 +1189,10 @@
         "expansion",
         "barras"
       ],
-      "lines": 235,
-      "bytes": 9260,
-      "size_label": "9.0 KB",
-      "sha256": "6a227a1ddfb9a0096d5b7fe36f6a06df8318e355deae071a9adc9e040e2d4081"
+      "lines": 236,
+      "bytes": 9373,
+      "size_label": "9.2 KB",
+      "sha256": "703205bb3ac990e183ff5f27502e0a076e6009fe05f54045744597b56af03f08"
     },
     {
       "file": "RccInsideBarRange.cs",
@@ -1208,10 +1208,10 @@
         "compresion",
         "ruptura"
       ],
-      "lines": 229,
-      "bytes": 8750,
-      "size_label": "8.5 KB",
-      "sha256": "e6365127dfffb5002d9d047861513842ee60e4431c8259cf6ee3214897b79f82"
+      "lines": 230,
+      "bytes": 8863,
+      "size_label": "8.7 KB",
+      "sha256": "7fac9989aa873ec309bd9cc295c0c6dfbc46cf50df52bbb6536a1aa5e10a67dc"
     },
     {
       "file": "RccNr7Detector.cs",
@@ -1227,10 +1227,10 @@
         "estrecho",
         "breakout"
       ],
-      "lines": 227,
-      "bytes": 8601,
-      "size_label": "8.4 KB",
-      "sha256": "83341e634c79d93360b73b79cfb7a4a45e45954b11370f974f17c609f61fdce8"
+      "lines": 228,
+      "bytes": 8714,
+      "size_label": "8.5 KB",
+      "sha256": "905d0c3fd27e83c6b4bac1276500d8d8d0f4977a9fb67a62e8eb59a22a518965"
     },
     {
       "file": "RccNr4Detector.cs",
@@ -1246,10 +1246,10 @@
         "compresion",
         "rapido"
       ],
-      "lines": 227,
-      "bytes": 8599,
-      "size_label": "8.4 KB",
-      "sha256": "8dc648269aaf14b411e8a468920e18def49f479b118244ff872096d09849afd7"
+      "lines": 228,
+      "bytes": 8712,
+      "size_label": "8.5 KB",
+      "sha256": "a0bdf4eb1caa896d86423aac49cbe3b91aebef2e36ffb4ae110d396cbc1d3509"
     },
     {
       "file": "RccAtrStopLong.cs",
@@ -1265,10 +1265,10 @@
         "trailing",
         "largo"
       ],
-      "lines": 229,
-      "bytes": 8922,
-      "size_label": "8.7 KB",
-      "sha256": "a617f7c4023e818fc04f66599943ce7af1d7dffee34fc6cfdc0aa90749ed0604"
+      "lines": 230,
+      "bytes": 9035,
+      "size_label": "8.8 KB",
+      "sha256": "196b2139875a714ed8f1709a6a92ac2d1716eaf5929e24ea4b6c5132dc58e80a"
     },
     {
       "file": "RccAtrStopShort.cs",
@@ -1284,10 +1284,10 @@
         "trailing",
         "corto"
       ],
-      "lines": 229,
-      "bytes": 8949,
-      "size_label": "8.7 KB",
-      "sha256": "3ea57b78a1923f6a8212a6a38fec0cf4ca67acadfb783e827c5e627718f3d1ac"
+      "lines": 230,
+      "bytes": 9062,
+      "size_label": "8.8 KB",
+      "sha256": "c998684ea28a5a9d32421edb5c2d76183340b0aa64057a2aefc7d1416cf072c9"
     },
     {
       "file": "RccVolRegime.cs",
@@ -1303,10 +1303,10 @@
         "filtro",
         "volatilidad"
       ],
-      "lines": 233,
-      "bytes": 9132,
-      "size_label": "8.9 KB",
-      "sha256": "6a38eb4b4ee952d7c66e13f7386a20889c23fe880175a617adce4b7b35df6897"
+      "lines": 234,
+      "bytes": 9245,
+      "size_label": "9.0 KB",
+      "sha256": "d121c1e8ed3c940ae4e38c550a96cadac73ec295467d255fe4c58f4fa445fb36"
     },
     {
       "file": "RccEnvelopeBands.cs",
@@ -1322,10 +1322,10 @@
         "porcentaje",
         "bandas"
       ],
-      "lines": 235,
-      "bytes": 9122,
-      "size_label": "8.9 KB",
-      "sha256": "99ccb96a46a56352930e4b9169dae2a1521111f175a33d2339bda518601d2c8b"
+      "lines": 236,
+      "bytes": 9235,
+      "size_label": "9.0 KB",
+      "sha256": "a8312def075c9b72e33d8df309b1c32aa791fde5f0ab1096ac1bd61ca111ff4e"
     },
     {
       "file": "RccRelativeVolume.cs",
@@ -1341,10 +1341,10 @@
         "volumen",
         "institucional"
       ],
-      "lines": 234,
-      "bytes": 9275,
-      "size_label": "9.1 KB",
-      "sha256": "ea0fff797fba577191e128c3b417163bdad0e893c5bc2c5f505bc9f9839b891d"
+      "lines": 235,
+      "bytes": 9388,
+      "size_label": "9.2 KB",
+      "sha256": "273a09794f7205d8594ba118adf11d86e1f2f7fd2fc424729ed8ba74cd552c59"
     },
     {
       "file": "RccObvTrend.cs",
@@ -1360,10 +1360,10 @@
         "acumulacion",
         "tendencia"
       ],
-      "lines": 226,
-      "bytes": 8503,
-      "size_label": "8.3 KB",
-      "sha256": "0d842c14db05108a36a7c6483fa56e325df40c5426e9e5a1fc8188c6e2aea0b7"
+      "lines": 227,
+      "bytes": 8616,
+      "size_label": "8.4 KB",
+      "sha256": "b0616d6aa4691c8a45815d1f6e297a045bcca358251b13b21545e3b622770f2e"
     },
     {
       "file": "RccVwapDelta.cs",
@@ -1379,10 +1379,10 @@
         "extension",
         "atr"
       ],
-      "lines": 236,
-      "bytes": 8931,
-      "size_label": "8.7 KB",
-      "sha256": "cbbd61b9845ea7abb875de175f146c4f936edf94d7857b06c2eed9c5661db4f4"
+      "lines": 237,
+      "bytes": 9044,
+      "size_label": "8.8 KB",
+      "sha256": "c03afed1f8be06bcc2e2d7d88b6052b8ac3638cd5ca4546245c64b28a0feb9c2"
     },
     {
       "file": "RccChaikinMoneyFlow.cs",
@@ -1398,10 +1398,10 @@
         "flujo",
         "acumulacion"
       ],
-      "lines": 227,
-      "bytes": 8674,
-      "size_label": "8.5 KB",
-      "sha256": "429205b50a7db2209bcdeaabcbe6ed9984c194fd2269a39f7676d117ad67758c"
+      "lines": 228,
+      "bytes": 8787,
+      "size_label": "8.6 KB",
+      "sha256": "30686b45fde39cbb6395b5402da2cf12ff88b3eae049737a7308c0936fc49eff"
     },
     {
       "file": "RccAccumDist.cs",
@@ -1417,10 +1417,10 @@
         "acumulacion",
         "distribucion"
       ],
-      "lines": 226,
-      "bytes": 8557,
-      "size_label": "8.4 KB",
-      "sha256": "3b7ce933766e10ec5aa3484ca933fe923b94d8ced8df70ef80120e5baf1bb946"
+      "lines": 227,
+      "bytes": 8670,
+      "size_label": "8.5 KB",
+      "sha256": "88d977891d39622800e56c3b1eb19083aedfb6713a71c638d96874c126285b9f"
     },
     {
       "file": "RccVolumeSpike.cs",
@@ -1436,10 +1436,10 @@
         "volumen",
         "alerta"
       ],
-      "lines": 234,
-      "bytes": 9108,
-      "size_label": "8.9 KB",
-      "sha256": "3a11a69a74388249fe7abe7b7c80279a5a9ac8120baad215e22fe7365117a59e"
+      "lines": 235,
+      "bytes": 9221,
+      "size_label": "9.0 KB",
+      "sha256": "97caf29f1cb313fc3feedde8359e33d8e3d8e02895ba60918251b7a45cdf405a"
     },
     {
       "file": "RccForceIndex.cs",
@@ -1455,10 +1455,10 @@
         "elder",
         "volumen"
       ],
-      "lines": 232,
-      "bytes": 8635,
-      "size_label": "8.4 KB",
-      "sha256": "cd67bf8dbe81b3f16fe28f3dc584d6f4886b4c4b730baa120ef8ece610095ad3"
+      "lines": 233,
+      "bytes": 8748,
+      "size_label": "8.5 KB",
+      "sha256": "183bd77284a834df88e7f4f886b0606a9e8d68cce893f3f6026c98914ef94fa6"
     },
     {
       "file": "RccEaseOfMovement.cs",
@@ -1474,10 +1474,10 @@
         "eficiencia",
         "volumen"
       ],
-      "lines": 235,
-      "bytes": 8965,
-      "size_label": "8.8 KB",
-      "sha256": "a842f1834559b23246749e911d777bf58a1936bf434b00acb68557621a6ea23e"
+      "lines": 236,
+      "bytes": 9078,
+      "size_label": "8.9 KB",
+      "sha256": "eb2ccd3adccb6209c0dbfab11bf95e52d7ce48e4aa8e7a4d0b4dea29083e7537"
     },
     {
       "file": "RccKlingerOsc.cs",
@@ -1493,10 +1493,10 @@
         "flujo",
         "oscilador"
       ],
-      "lines": 248,
-      "bytes": 9814,
-      "size_label": "9.6 KB",
-      "sha256": "c62fdfa310c1afa9f94448ec8443d57dc7a1f53f4c706601b97f74ea5ba7a5f2"
+      "lines": 249,
+      "bytes": 9927,
+      "size_label": "9.7 KB",
+      "sha256": "70c862602d55ddf1567f82be912e0399dd6e2221dfce0b7dac983281f68fc240"
     },
     {
       "file": "RccVolumeOsc.cs",
@@ -1512,10 +1512,10 @@
         "oscilador",
         "confirmacion"
       ],
-      "lines": 233,
-      "bytes": 8998,
-      "size_label": "8.8 KB",
-      "sha256": "48556978b05e4521c2d748e1917836605c3a71df5d74eab2a5d9b40517c52545"
+      "lines": 234,
+      "bytes": 9111,
+      "size_label": "8.9 KB",
+      "sha256": "eae435a2eedf50e34a44663421fd9c519d7b232f85af1a00a4c6e94e51205c4d"
     },
     {
       "file": "RccVptTrend.cs",
@@ -1531,10 +1531,10 @@
         "tendencia",
         "volumen"
       ],
-      "lines": 232,
-      "bytes": 8741,
-      "size_label": "8.5 KB",
-      "sha256": "76cd66ba18f32421fc5fe2258715d1312e70eff724da097598e7f1fc90339b05"
+      "lines": 233,
+      "bytes": 8854,
+      "size_label": "8.6 KB",
+      "sha256": "c5a3f498c1cc22b5901f2f9a3a00d80416a76c94e8cb47b81285381e80abd35b"
     },
     {
       "file": "RccNviIndex.cs",
@@ -1550,10 +1550,10 @@
         "smartmoney",
         "volumen"
       ],
-      "lines": 232,
-      "bytes": 8792,
-      "size_label": "8.6 KB",
-      "sha256": "31316a19e4d7cc79aa9f71a9f526e6a9674a93165a32ca17b39a59708238cdc8"
+      "lines": 233,
+      "bytes": 8905,
+      "size_label": "8.7 KB",
+      "sha256": "fb09343ac49b796fcb7fd28f6ff5f54d969da44006b674751785415c275721b0"
     },
     {
       "file": "RccPviIndex.cs",
@@ -1569,10 +1569,10 @@
         "participacion",
         "volumen"
       ],
-      "lines": 232,
-      "bytes": 8780,
-      "size_label": "8.6 KB",
-      "sha256": "199c2171866853d3954d02ad19535a3e77fbf50e19652568b6d781f4780b9cc9"
+      "lines": 233,
+      "bytes": 8893,
+      "size_label": "8.7 KB",
+      "sha256": "3f8f88d9d21fc5e356d76635b3a57fb884f47c1cdf5dcdcb9b91e11bd6f00ec0"
     },
     {
       "file": "RccTickDeltaProxy.cs",
@@ -1588,10 +1588,10 @@
         "proxy",
         "orderflow"
       ],
-      "lines": 234,
-      "bytes": 8913,
-      "size_label": "8.7 KB",
-      "sha256": "d293e0c99408535bfabc8fee0c25deb151de2ebb6db8026c3b535e5d1ee21fcf"
+      "lines": 235,
+      "bytes": 9026,
+      "size_label": "8.8 KB",
+      "sha256": "8b24db3d13163bccf09bc73ca9255334c82e3604f550028b39f033f6d7e5a43f"
     },
     {
       "file": "RccCumDeltaProxy.cs",
@@ -1607,10 +1607,10 @@
         "sesion",
         "orderflow"
       ],
-      "lines": 225,
-      "bytes": 8472,
-      "size_label": "8.3 KB",
-      "sha256": "269efa213f63b587936eb41e359d0956dd99027e1ee83a992459bc4bb73b5fb4"
+      "lines": 226,
+      "bytes": 8585,
+      "size_label": "8.4 KB",
+      "sha256": "0e926cd0f5df14997c36086644f9cc771dddf25388369244f52626f188989c16"
     },
     {
       "file": "RccVwapSlope.cs",
@@ -1626,10 +1626,10 @@
         "pendiente",
         "sesion"
       ],
-      "lines": 239,
-      "bytes": 8966,
-      "size_label": "8.8 KB",
-      "sha256": "b127b635a83f8d6fc91cb0de11f5629930582c2861399a939721c54b4577b153"
+      "lines": 240,
+      "bytes": 9079,
+      "size_label": "8.9 KB",
+      "sha256": "0ac000aee9315b5f15bfa7e6f0f08d88c300ef8953611dc58832c17423e73dd6"
     },
     {
       "file": "RccVolWeightedEma.cs",
@@ -1645,10 +1645,10 @@
         "media",
         "volumen"
       ],
-      "lines": 226,
-      "bytes": 8596,
-      "size_label": "8.4 KB",
-      "sha256": "ac03242ca9d91f3822c4e8032ff73c9f27a8b1fdb1a7236a3c7eb62a0dc93cd8"
+      "lines": 227,
+      "bytes": 8709,
+      "size_label": "8.5 KB",
+      "sha256": "cfe8f858d664b402da8a6a1a25c5625b6d49126c9cb8a84c25e166c0b914ce7e"
     },
     {
       "file": "RccClimaxVolume.cs",
@@ -1664,10 +1664,10 @@
         "agotamiento",
         "volumen"
       ],
-      "lines": 237,
-      "bytes": 9539,
-      "size_label": "9.3 KB",
-      "sha256": "ecc4ea245e1f9158e332f3c520eb05fb5f19918a72e28f5a96f75458d2a8d216"
+      "lines": 238,
+      "bytes": 9652,
+      "size_label": "9.4 KB",
+      "sha256": "07e4b9165558b6b6f599af7f5673b3f053fc21734989e914c0776eb306abb6e7"
     },
     {
       "file": "RccDryUpVolume.cs",
@@ -1683,10 +1683,10 @@
         "pullback",
         "volumen"
       ],
-      "lines": 230,
-      "bytes": 8905,
-      "size_label": "8.7 KB",
-      "sha256": "08cbc35e9715f725b36a29e398e0a5cb2b5c80629461f2a7f21a6bcbefcdb4cc"
+      "lines": 231,
+      "bytes": 9018,
+      "size_label": "8.8 KB",
+      "sha256": "bcac1b1bc71ef59d3470a0cf8045bb63c4f6910408f17b10e2dd700936dd4b9d"
     },
     {
       "file": "RccVolumeRatio.cs",
@@ -1702,10 +1702,10 @@
         "presion",
         "volumen"
       ],
-      "lines": 227,
-      "bytes": 8589,
-      "size_label": "8.4 KB",
-      "sha256": "fdbbf79354cc44c708e30365e1efab0ebd913ca3387f960dbe16e055ef3a7da0"
+      "lines": 228,
+      "bytes": 8702,
+      "size_label": "8.5 KB",
+      "sha256": "cd178594669e7365ea9d33974697af96224164c287ed34cf5dd41fe0c93fa1e4"
     },
     {
       "file": "RccOpeningRange5.cs",
@@ -1721,10 +1721,10 @@
         "5m",
         "apertura"
       ],
-      "lines": 243,
-      "bytes": 9053,
-      "size_label": "8.8 KB",
-      "sha256": "b012acbc56a5dc20afa8df7cc91cc261724b3a4067e4f65bde3954d9351ea9f2"
+      "lines": 244,
+      "bytes": 9166,
+      "size_label": "9.0 KB",
+      "sha256": "6793a6fd8c4ffc540565fda55096736bf8a79af7e2ebd6f97833ea470cc69c25"
     },
     {
       "file": "RccOpeningRange15.cs",
@@ -1740,10 +1740,10 @@
         "15m",
         "apertura"
       ],
-      "lines": 248,
-      "bytes": 9320,
-      "size_label": "9.1 KB",
-      "sha256": "b2050e3bcff00c6aef6c1add441175de82c9f84208a411ddc22aa75fe8076e18"
+      "lines": 249,
+      "bytes": 9433,
+      "size_label": "9.2 KB",
+      "sha256": "68183f57c4c161d11ba3c0a4a8f0fcacb07517692b88bd69712bff87d7ad4ced"
     },
     {
       "file": "RccOpeningRange30.cs",
@@ -1759,10 +1759,10 @@
         "30m",
         "apertura"
       ],
-      "lines": 248,
-      "bytes": 9322,
-      "size_label": "9.1 KB",
-      "sha256": "8b10a366dd3be925dd7d43f0f824fdcd9d68d5a38e8bd9f862ffd8bea2b327ab"
+      "lines": 249,
+      "bytes": 9435,
+      "size_label": "9.2 KB",
+      "sha256": "0f11f5c3982a3ef17c24ff04c3d3e1c75035f1bd864b31894a4577fd38d1f5eb"
     },
     {
       "file": "RccInitialBalance.cs",
@@ -1778,10 +1778,10 @@
         "marketprofile",
         "niveles"
       ],
-      "lines": 248,
-      "bytes": 9337,
-      "size_label": "9.1 KB",
-      "sha256": "1640ce77d9e57b1bdb1928403746cdf52a2d568096d34338002d1ab6359a96b0"
+      "lines": 249,
+      "bytes": 9450,
+      "size_label": "9.2 KB",
+      "sha256": "d50e7ad1cbf2803a39e5f7cea6ac799345c36960f71ba42b4b07db6d6844eac9"
     },
     {
       "file": "RccFloorPivots.cs",
@@ -1797,10 +1797,10 @@
         "soportes",
         "resistencias"
       ],
-      "lines": 248,
-      "bytes": 9137,
-      "size_label": "8.9 KB",
-      "sha256": "f2ed0ad293d90e39b9c406a19eb3c08e62c1892df0325909220f70bf546a4b69"
+      "lines": 249,
+      "bytes": 9250,
+      "size_label": "9.0 KB",
+      "sha256": "99aa3cce333c70b566c236cb214973cb2cae8386d2e5200ca67d531b3578862c"
     },
     {
       "file": "RccCamarillaPivots.cs",
@@ -1816,10 +1816,10 @@
         "pivotes",
         "intradia"
       ],
-      "lines": 248,
-      "bytes": 9298,
-      "size_label": "9.1 KB",
-      "sha256": "b93cd99add7d887b69a601fe7aa47394a71ada6aa94c2341c7f5febcf4fc0ae4"
+      "lines": 249,
+      "bytes": 9411,
+      "size_label": "9.2 KB",
+      "sha256": "adadb476d2cc36f47857e1dd89bf9e8e743d3662b0441d746b41a3c6798da1f2"
     },
     {
       "file": "RccWoodiePivots.cs",
@@ -1835,10 +1835,10 @@
         "pivotes",
         "diario"
       ],
-      "lines": 248,
-      "bytes": 9153,
-      "size_label": "8.9 KB",
-      "sha256": "6b380d8ca2f6e0ca8a91c788213eb2bf2459fde7ffbbce2f420a322f64bb5363"
+      "lines": 249,
+      "bytes": 9266,
+      "size_label": "9.0 KB",
+      "sha256": "4dd4c900df4c29954546c6106174232cde11810b0008fe0978db6173771e99d8"
     },
     {
       "file": "RccFibonacciPivots.cs",
@@ -1854,10 +1854,10 @@
         "pivotes",
         "niveles"
       ],
-      "lines": 248,
-      "bytes": 9260,
-      "size_label": "9.0 KB",
-      "sha256": "60763746036284d500cc84b5e26a2dd436a38324065f83ebd19c73106af8d715"
+      "lines": 249,
+      "bytes": 9373,
+      "size_label": "9.2 KB",
+      "sha256": "b0ae261e779348c8f39d3393ed5c2b07d7f34ed4d3a3ef3e8af8fca4ebb0d3a7"
     },
     {
       "file": "RccWeeklyLevels.cs",
@@ -1873,10 +1873,10 @@
         "liquidez",
         "niveles"
       ],
-      "lines": 230,
-      "bytes": 8854,
-      "size_label": "8.6 KB",
-      "sha256": "ea8ba4a4058f54b534ed8da26ae66fa1185c56a5e42a9a7e986bfda30002a8b1"
+      "lines": 231,
+      "bytes": 8967,
+      "size_label": "8.8 KB",
+      "sha256": "37013ceba66513e0cb2ccf004cfde2008b3df2ff80a660a3ecc7684a85d1eb06"
     },
     {
       "file": "RccAsianRange.cs",
@@ -1892,10 +1892,10 @@
         "sesion",
         "rango"
       ],
-      "lines": 240,
-      "bytes": 9352,
-      "size_label": "9.1 KB",
-      "sha256": "b0f19bf793e49f5832b0365045d5e9c09edfc0a464af18b0c49f103ab767c188"
+      "lines": 241,
+      "bytes": 9465,
+      "size_label": "9.2 KB",
+      "sha256": "9823a72dc66bb3dca36bcd36d5f8976aa7a9dec22715998d458c15cc398140ae"
     },
     {
       "file": "RccLondonRange.cs",
@@ -1911,10 +1911,10 @@
         "sesion",
         "rango"
       ],
-      "lines": 240,
-      "bytes": 9388,
-      "size_label": "9.2 KB",
-      "sha256": "2d202009be64f4bb380a40456ccfae7de1a3c43faf0b87adfc0e3860d756b919"
+      "lines": 241,
+      "bytes": 9501,
+      "size_label": "9.3 KB",
+      "sha256": "7943065844f9e9b64d823a1ea75041b2dc8d953d7ccae126d7070db8ddb5042c"
     },
     {
       "file": "RccNyMidpoint.cs",
@@ -1930,10 +1930,10 @@
         "50%",
         "intradia"
       ],
-      "lines": 222,
-      "bytes": 8246,
-      "size_label": "8.1 KB",
-      "sha256": "a7527f6bf1f7a96c7716df4951de2133d63629c32c2913e3cc286158ecf4f3ff"
+      "lines": 223,
+      "bytes": 8359,
+      "size_label": "8.2 KB",
+      "sha256": "28fe0c3a05eaa4a4157d269311e9217f0ac323241c4a95dd43d72e80188735b8"
     },
     {
       "file": "RccSwingHighLow.cs",
@@ -1949,10 +1949,10 @@
         "fractales",
         "estructura"
       ],
-      "lines": 238,
-      "bytes": 8993,
-      "size_label": "8.8 KB",
-      "sha256": "b6b5f8cbd1a4d185561fcb039ca0bce8033a324c64c3aab992aa622a56e01895"
+      "lines": 239,
+      "bytes": 9106,
+      "size_label": "8.9 KB",
+      "sha256": "f6971a42c7bba3b8a94ac05d20c067118292d56c0c1ae9b50aacc04538855119"
     },
     {
       "file": "RccBosStructure.cs",
@@ -1968,10 +1968,10 @@
         "estructura",
         "smc"
       ],
-      "lines": 248,
-      "bytes": 9349,
-      "size_label": "9.1 KB",
-      "sha256": "a9ebde88db148a996b5d3950cec3cb2c85f2d8c2e63f149d1e2f92c8aa73643e"
+      "lines": 249,
+      "bytes": 9462,
+      "size_label": "9.2 KB",
+      "sha256": "4c8e019e93936da5612c79ceb5318085499cfa4ecc46f88c9ad3351dd16120da"
     },
     {
       "file": "RccRoundNumbers.cs",
@@ -1987,10 +1987,10 @@
         "redondos",
         "grilla"
       ],
-      "lines": 227,
-      "bytes": 8709,
-      "size_label": "8.5 KB",
-      "sha256": "a2bdf865c7d1bef911fd73504f83b42e4c220fc770449d2232287232f8606e7a"
+      "lines": 228,
+      "bytes": 8822,
+      "size_label": "8.6 KB",
+      "sha256": "1bfd83b9df68e74abda88b023b0aef531db11c4e440157ef8557b78a58ed6189"
     },
     {
       "file": "RccGapLevels.cs",
@@ -2006,10 +2006,10 @@
         "apertura",
         "cierre"
       ],
-      "lines": 226,
-      "bytes": 8353,
-      "size_label": "8.2 KB",
-      "sha256": "f57923d8bfb887db4fdb7ee74342bdb02220c17dbc12ff39426184a32044e3eb"
+      "lines": 227,
+      "bytes": 8466,
+      "size_label": "8.3 KB",
+      "sha256": "a3d309bf9fe3e4d0c34bd7517342c9e3c4d2c5f7049ada762390efb249792608"
     },
     {
       "file": "RccPriorDayMid.cs",
@@ -2025,10 +2025,10 @@
         "50%",
         "niveles"
       ],
-      "lines": 228,
-      "bytes": 8592,
-      "size_label": "8.4 KB",
-      "sha256": "589f5466cf07b79d23c765f52e0db3ef3336b743b6965adce0d9e4f138664761"
+      "lines": 229,
+      "bytes": 8705,
+      "size_label": "8.5 KB",
+      "sha256": "de3e549e0f555c3a7bc47663b43a5ab88b7764aff7048384b4fc3ec4d53deed5"
     },
     {
       "file": "RccDayRangePct.cs",
@@ -2044,10 +2044,10 @@
         "rango",
         "agotamiento"
       ],
-      "lines": 238,
-      "bytes": 9012,
-      "size_label": "8.8 KB",
-      "sha256": "b42fbe46ba4868084ab8f405daa92b1366c564cc4147c80219cdad68c6fbe684"
+      "lines": 239,
+      "bytes": 9125,
+      "size_label": "8.9 KB",
+      "sha256": "4e6ea8f280d130e98609653d5f66637e6029f1a0c74c3ab6abfbafa52725b9de"
     },
     {
       "file": "RccQuarterLevels.cs",
@@ -2063,10 +2063,10 @@
         "niveles",
         "intradia"
       ],
-      "lines": 226,
-      "bytes": 8553,
-      "size_label": "8.4 KB",
-      "sha256": "a23f9adc5187ff1a978c513c1e34e48d73a5103f30580f11986c0fe01d4c8710"
+      "lines": 227,
+      "bytes": 8666,
+      "size_label": "8.5 KB",
+      "sha256": "a6bb2d85a5bd657537ff138d503527e70d9d8c086c2318d089f9eea446697f2c"
     },
     {
       "file": "RccPremDiscount.cs",
@@ -2082,10 +2082,10 @@
         "discount",
         "smc"
       ],
-      "lines": 230,
-      "bytes": 8760,
-      "size_label": "8.6 KB",
-      "sha256": "c4382ba110b5c835fe7aeda7482a8e2130fe9c0254af86386aa7d4f6b4de441b"
+      "lines": 231,
+      "bytes": 8873,
+      "size_label": "8.7 KB",
+      "sha256": "55697b506786f0ce0bdbe418b5b5184993f14c846ef0d8d88856e501b7b2ac6e"
     },
     {
       "file": "RccPinBar.cs",
@@ -2101,10 +2101,10 @@
         "mecha",
         "reversion"
       ],
-      "lines": 228,
-      "bytes": 8725,
-      "size_label": "8.5 KB",
-      "sha256": "e21d835b32c8ff8afd389fb270a0f91b4b27deb9aa42e24788e45fbf2b987063"
+      "lines": 229,
+      "bytes": 8838,
+      "size_label": "8.6 KB",
+      "sha256": "00ae63efd520e2aa8dd5f02f841ab7b2e628f54ab3b4d2cf4cc9fc89c098d0aa"
     },
     {
       "file": "RccEngulfing.cs",
@@ -2120,10 +2120,10 @@
         "envolvente",
         "velas"
       ],
-      "lines": 229,
-      "bytes": 8901,
-      "size_label": "8.7 KB",
-      "sha256": "d131e43bcd6edf987126a80057ed723801cbebb4ac7c0847014391bbe1fba6da"
+      "lines": 230,
+      "bytes": 9014,
+      "size_label": "8.8 KB",
+      "sha256": "428c1732ad6c2c71fab416dfce60d2c412e8af8e092b75419f75e696b9c91bbf"
     },
     {
       "file": "RccInsideBar.cs",
@@ -2139,10 +2139,10 @@
         "pausa",
         "ruptura"
       ],
-      "lines": 219,
-      "bytes": 8043,
-      "size_label": "7.9 KB",
-      "sha256": "c8fef2560423839cfd9197c745d7bb010192056923bced425988b97523afc7f7"
+      "lines": 220,
+      "bytes": 8156,
+      "size_label": "8.0 KB",
+      "sha256": "3f37bb24af87486dcb466ed530a98125ada3782b1479dedddb18c04a478157ff"
     },
     {
       "file": "RccOutsideBar.cs",
@@ -2158,10 +2158,10 @@
         "expansion",
         "reversion"
       ],
-      "lines": 223,
-      "bytes": 8232,
-      "size_label": "8.0 KB",
-      "sha256": "22ac6cdfefa1fe0eab39e704f195f784da77b8ff28e79ad42ca0a9b99bf56246"
+      "lines": 224,
+      "bytes": 8345,
+      "size_label": "8.1 KB",
+      "sha256": "4d4e076ab3047261ea2155b0506f2a9ae4316251721f0c36ef1a7f11f04ac3d8"
     },
     {
       "file": "RccDojiScanner.cs",
@@ -2177,10 +2177,10 @@
         "indecision",
         "velas"
       ],
-      "lines": 225,
-      "bytes": 8578,
-      "size_label": "8.4 KB",
-      "sha256": "33a9d2353547b9f48307465ba721c3d547de0164418c1d2c8ce05b26fb16cd57"
+      "lines": 226,
+      "bytes": 8691,
+      "size_label": "8.5 KB",
+      "sha256": "67437f0891ca0491715cd63d0036452190135c5d8921d53e6accaf6599fc9e9f"
     },
     {
       "file": "RccThreeBarPlay.cs",
@@ -2196,10 +2196,10 @@
         "continuacion",
         "setup"
       ],
-      "lines": 230,
-      "bytes": 8910,
-      "size_label": "8.7 KB",
-      "sha256": "6c28b885b47d1654e7156fc4199681dfab2e252546f511a6ff51db41549694b3"
+      "lines": 231,
+      "bytes": 9023,
+      "size_label": "8.8 KB",
+      "sha256": "8bbddb39a7dd87391aab1f79d4d9b3abcad538a520681148a5c0c40c4033030c"
     },
     {
       "file": "RccFvgDetector.cs",
@@ -2215,10 +2215,10 @@
         "imbalance",
         "smc"
       ],
-      "lines": 227,
-      "bytes": 8675,
-      "size_label": "8.5 KB",
-      "sha256": "1edd17c95f314159e6ced24af0ac8ed8b89b78c0ffd457a7fee1835a731dd439"
+      "lines": 228,
+      "bytes": 8788,
+      "size_label": "8.6 KB",
+      "sha256": "68889a322751f6481f5a619f1a171ed91bfec3bd1bd3d8ef3927442043cce9ef"
     },
     {
       "file": "RccOrderBlock.cs",
@@ -2234,10 +2234,10 @@
         "impulso",
         "smc"
       ],
-      "lines": 236,
-      "bytes": 9333,
-      "size_label": "9.1 KB",
-      "sha256": "3b212bcdc15cb5d96530bc25137873baecf49d7c298aeb42533aeb03d08586cf"
+      "lines": 237,
+      "bytes": 9446,
+      "size_label": "9.2 KB",
+      "sha256": "0bc052f9671abc6b34eebb6f06719d3879a62b59705838c9b13cc0f3b52214c2"
     },
     {
       "file": "RccBodyRatio.cs",
@@ -2253,10 +2253,10 @@
         "fuerza",
         "velas"
       ],
-      "lines": 231,
-      "bytes": 8581,
-      "size_label": "8.4 KB",
-      "sha256": "b0addc68fb6703f1752feab84b751c49ddfee9e3a189099a9486e1e29f75ddf5"
+      "lines": 232,
+      "bytes": 8694,
+      "size_label": "8.5 KB",
+      "sha256": "54847e93080c10f7b5190cab2994597ce30f1ab9d4a258d9ec5a4764181dc573"
     },
     {
       "file": "RccWickRejection.cs",
@@ -2272,10 +2272,10 @@
         "rechazo",
         "presion"
       ],
-      "lines": 234,
-      "bytes": 8842,
-      "size_label": "8.6 KB",
-      "sha256": "c39735b520fef1998b258cdda7d599b2659cf09b245e032128d7efd105dc356e"
+      "lines": 235,
+      "bytes": 8955,
+      "size_label": "8.7 KB",
+      "sha256": "c79201e4facd5a0251417a6f8ec1dbe2a73bead04beef9a234cf70747c8d5c5b"
     },
     {
       "file": "RccHeikinAshiSmooth.cs",
@@ -2291,10 +2291,10 @@
         "suavizado",
         "tendencia"
       ],
-      "lines": 235,
-      "bytes": 9028,
-      "size_label": "8.8 KB",
-      "sha256": "c1aafbde2ce85d96c6dec799f166afc6dcfb60abedefb39852b4f17f2d799428"
+      "lines": 236,
+      "bytes": 9141,
+      "size_label": "8.9 KB",
+      "sha256": "f0d00606faddae2ae6f8dab90e1956ad877064209872f56876560201d2063d6c"
     },
     {
       "file": "RccMarubozu.cs",
@@ -2310,10 +2310,10 @@
         "impulso",
         "conviccion"
       ],
-      "lines": 228,
-      "bytes": 8653,
-      "size_label": "8.5 KB",
-      "sha256": "4bdc1a6b2cb39c3fb926089f6463e8fe62b189d36f327d6078dea6424af838c0"
+      "lines": 229,
+      "bytes": 8766,
+      "size_label": "8.6 KB",
+      "sha256": "28131f3d20a952767bc5e9839d8fd44d8dd07c9dedbd4e072582797ed50d4a67"
     },
     {
       "file": "RccMorningEveningStar.cs",
@@ -2329,10 +2329,10 @@
         "reversion",
         "velas"
       ],
-      "lines": 229,
-      "bytes": 9251,
-      "size_label": "9.0 KB",
-      "sha256": "79f6545b0265ee662b5d669ea6ef33ce6cbef1e9c5d5b6243c03b9563859914f"
+      "lines": 230,
+      "bytes": 9364,
+      "size_label": "9.1 KB",
+      "sha256": "83de1b4c75aae85d3b27346adbb96dee2ede65a221566764c8d63a867726b81c"
     },
     {
       "file": "RccTweezerPattern.cs",
@@ -2348,10 +2348,10 @@
         "doble",
         "giro"
       ],
-      "lines": 227,
-      "bytes": 8963,
-      "size_label": "8.8 KB",
-      "sha256": "7fa9dc6c0c0a24362d6cfd7b418f56e04dccf71811f67c2166e3560667521e58"
+      "lines": 228,
+      "bytes": 9076,
+      "size_label": "8.9 KB",
+      "sha256": "ed88b9692d5908c7355517b6edd39363d2c31a85c84a2004b14d59918a2800f9"
     },
     {
       "file": "RccConsecutiveBars.cs",
@@ -2367,10 +2367,10 @@
         "consecutivas",
         "agotamiento"
       ],
-      "lines": 224,
-      "bytes": 8424,
-      "size_label": "8.2 KB",
-      "sha256": "a2e4d31f3ef5fb6075762bc94c0444bd9a68e7b384b21a99413275723f7cd359"
+      "lines": 225,
+      "bytes": 8537,
+      "size_label": "8.3 KB",
+      "sha256": "2f09ad660a5b637d9a769c57e68fc91bb86302a4138e58c94d0bb8163f118c04"
     },
     {
       "file": "RccBreakoutBar.cs",
@@ -2386,10 +2386,10 @@
         "breakout",
         "cierres"
       ],
-      "lines": 226,
-      "bytes": 8635,
-      "size_label": "8.4 KB",
-      "sha256": "599513fd19710f87ef0225f381b5722b71878f6cb3409ab9df3a7f93b623ce9b"
+      "lines": 227,
+      "bytes": 8748,
+      "size_label": "8.5 KB",
+      "sha256": "e44710bfce7233ede957917a357b72f1d5cb0697d5f30b8ec14bb084c098c053"
     },
     {
       "file": "RccPullbackDepth.cs",
@@ -2405,10 +2405,10 @@
         "retroceso",
         "fibonacci"
       ],
-      "lines": 229,
-      "bytes": 8734,
-      "size_label": "8.5 KB",
-      "sha256": "d6a1c9bd61199a2941fd1df515bb497f81f104e20b5d95d210818fd545040cb6"
+      "lines": 230,
+      "bytes": 8847,
+      "size_label": "8.6 KB",
+      "sha256": "39966c5576b3d368f962b97f83545ce914d124af21d77002b7f61d1d94d27b1b"
     },
     {
       "file": "RccImpulseWave.cs",
@@ -2424,10 +2424,10 @@
         "atr",
         "desplazamiento"
       ],
-      "lines": 233,
-      "bytes": 9149,
-      "size_label": "8.9 KB",
-      "sha256": "334a61d54240e21770033cfb639e1e58ef824c43ef933c50e35c27dbf895ec60"
+      "lines": 234,
+      "bytes": 9262,
+      "size_label": "9.0 KB",
+      "sha256": "272ffe50d06d365af6bd4287585d076202160dded0e71395f5ac9e73bc677d1d"
     },
     {
       "file": "RccLiquiditySweep.cs",
@@ -2443,10 +2443,10 @@
         "sweep",
         "trampa"
       ],
-      "lines": 228,
-      "bytes": 8858,
-      "size_label": "8.7 KB",
-      "sha256": "875bb8748216753ddf1176494660b40bcaf6c96cb61a7b76d67b7c4ce457c07c"
+      "lines": 229,
+      "bytes": 8971,
+      "size_label": "8.8 KB",
+      "sha256": "669166df3b2207c214e6edc7beead786cff9e6235d870effe489c386c5161476"
     },
     {
       "file": "RccMicroDouble.cs",
@@ -2462,10 +2462,10 @@
         "doblesuelo",
         "soporte"
       ],
-      "lines": 234,
-      "bytes": 9303,
-      "size_label": "9.1 KB",
-      "sha256": "8fb97d6a08c09ad014a6aed18b131dad204c3ef4624137cc4b8e3b3de831b0f5"
+      "lines": 235,
+      "bytes": 9416,
+      "size_label": "9.2 KB",
+      "sha256": "a5442a8f6e0e204325f7725ddc5aff35aedbd9cb645cc583f7a898fc03c5f394"
     },
     {
       "file": "RccRiskRewardBox.cs",
@@ -2481,10 +2481,10 @@
         "riesgo",
         "panel"
       ],
-      "lines": 278,
-      "bytes": 10804,
-      "size_label": "10.6 KB",
-      "sha256": "569d752cc9974530a2209edce69acbc612b02e055e67dee9be2bc6dd403058b2"
+      "lines": 279,
+      "bytes": 10917,
+      "size_label": "10.7 KB",
+      "sha256": "a9cbced14fc9dd5186bb0fb072a31392e4f036f9603b81320cdf11c068406c5e"
     },
     {
       "file": "RccDailyPnlHud.cs",
@@ -2500,10 +2500,10 @@
         "limite",
         "diario"
       ],
-      "lines": 278,
-      "bytes": 10769,
-      "size_label": "10.5 KB",
-      "sha256": "f94035094c3c4bfed1b2145cac68401527e70cd628d5a13be42b198389f25a3f"
+      "lines": 279,
+      "bytes": 10882,
+      "size_label": "10.6 KB",
+      "sha256": "0abb170332f702cf724e2027cb7d4f5f4d45ad6fb670acaf3047cabc1583577b"
     },
     {
       "file": "RccDrawdownMeter.cs",
@@ -2519,10 +2519,10 @@
         "caida",
         "riesgo"
       ],
-      "lines": 226,
-      "bytes": 8610,
-      "size_label": "8.4 KB",
-      "sha256": "eb5c06773973b68320abe68de73ddb4787ddc06bf54b7052195860784a6c1e6c"
+      "lines": 227,
+      "bytes": 8723,
+      "size_label": "8.5 KB",
+      "sha256": "589f491f8f6eb1e6f41b2d7d1112e1c5072d8a81c9ed74cc643142fdb4414149"
     },
     {
       "file": "RccMaxLossGuard.cs",
@@ -2538,10 +2538,10 @@
         "candado",
         "riesgo"
       ],
-      "lines": 277,
-      "bytes": 10771,
-      "size_label": "10.5 KB",
-      "sha256": "f3a83b269f18763cba174960cae332b6d77716cff8e307d782d7f471f96363b7"
+      "lines": 278,
+      "bytes": 10884,
+      "size_label": "10.6 KB",
+      "sha256": "cb53e9cfa8a7870a9a4d025cae235117a90e70116fc3c908398e3c2448b3df39"
     },
     {
       "file": "RccAtrStopCalc.cs",
@@ -2557,10 +2557,10 @@
         "stop",
         "dolares"
       ],
-      "lines": 279,
-      "bytes": 10875,
-      "size_label": "10.6 KB",
-      "sha256": "fc1b2be4c037a851fc6ca49b991bcefa477b35615aa8a28b7370665921a08a6b"
+      "lines": 280,
+      "bytes": 10988,
+      "size_label": "10.7 KB",
+      "sha256": "8a9165ccfdeda4a705ffdc7f6ad2a07d5276259d329c1da0e8d1242e314c8768"
     },
     {
       "file": "RccTickValueHud.cs",
@@ -2576,10 +2576,10 @@
         "instrumento",
         "info"
       ],
-      "lines": 276,
-      "bytes": 10667,
-      "size_label": "10.4 KB",
-      "sha256": "941c1faa0ff42fafe176e87dd0bfd20dd65d029ff4a3662c99d8f1bc2803cd19"
+      "lines": 277,
+      "bytes": 10780,
+      "size_label": "10.5 KB",
+      "sha256": "8346d2bb9c09eec4a5d4d05439669efbacaffdcddd272569da6e7e4ccc08f39c"
     },
     {
       "file": "RccBreakevenLine.cs",
@@ -2595,10 +2595,10 @@
         "comisiones",
         "ticks"
       ],
-      "lines": 277,
-      "bytes": 10819,
-      "size_label": "10.6 KB",
-      "sha256": "cad99ff9cd831642e89a2e6e38e5bf21b4ab3b0fd418a264157a7161a897ed0a"
+      "lines": 278,
+      "bytes": 10932,
+      "size_label": "10.7 KB",
+      "sha256": "8783dfc722e5cf582c86303aa4eed472645c3d5f2142076126c387a9501bfb30"
     },
     {
       "file": "RccPositionHeat.cs",
@@ -2614,10 +2614,10 @@
         "exposicion",
         "cuenta"
       ],
-      "lines": 277,
-      "bytes": 10743,
-      "size_label": "10.5 KB",
-      "sha256": "c0edf528f5f55442dd5cde64f82e07b0ff90153edf4bd59532f583cfd6df4f54"
+      "lines": 278,
+      "bytes": 10856,
+      "size_label": "10.6 KB",
+      "sha256": "531ab29d979de6ba1971d367d043fbbcd7c3c29beea1443427606bad0903a8a6"
     },
     {
       "file": "RccKellySizing.cs",
@@ -2633,10 +2633,10 @@
         "sizing",
         "estadistica"
       ],
-      "lines": 278,
-      "bytes": 10746,
-      "size_label": "10.5 KB",
-      "sha256": "324e929ba22bdf7013e62714dc32c51a07bef65c5282c0358db169e5bafd9352"
+      "lines": 279,
+      "bytes": 10859,
+      "size_label": "10.6 KB",
+      "sha256": "8f98e6d4e4b8938e46c063451c89f309203cbdab56f38c5d164514abff0fb225"
     },
     {
       "file": "RccFixedFractional.cs",
@@ -2652,10 +2652,10 @@
         "contratos",
         "tabla"
       ],
-      "lines": 278,
-      "bytes": 10919,
-      "size_label": "10.7 KB",
-      "sha256": "dd6947d189b730a3bef34767b38f5c63e9ffbdc2ae94e389b3ae4112c67b3ef7"
+      "lines": 279,
+      "bytes": 11032,
+      "size_label": "10.8 KB",
+      "sha256": "3ea9ad8bea37c4e2e69ba51de02087c691ee9bab804273a11785357ea5cd8945"
     },
     {
       "file": "RccMarginEstimator.cs",
@@ -2671,10 +2671,10 @@
         "capital",
         "futuros"
       ],
-      "lines": 276,
-      "bytes": 10799,
-      "size_label": "10.5 KB",
-      "sha256": "5585f98697c915d36a123c370ac10785f94dc9cb36902899d6038d9e214d2a4e"
+      "lines": 277,
+      "bytes": 10912,
+      "size_label": "10.7 KB",
+      "sha256": "9fc85dbf81b1a8a98b391922642e20736613806af6f48c97a9d09e0271f6b327"
     },
     {
       "file": "RccVolatilityTarget.cs",
@@ -2690,10 +2690,10 @@
         "atr",
         "sizing"
       ],
-      "lines": 278,
-      "bytes": 10989,
-      "size_label": "10.7 KB",
-      "sha256": "cd647e8c2afdf2d2cd83122183b51925d24c1c7ecc0247ced454affabc347af8"
+      "lines": 279,
+      "bytes": 11102,
+      "size_label": "10.8 KB",
+      "sha256": "3268b4a3e82d7a0a86478096e6fdb605013249fa1b8f795b464886178e00be05"
     },
     {
       "file": "RccWinRateNeeded.cs",
@@ -2709,10 +2709,10 @@
         "esperanza",
         "matematicas"
       ],
-      "lines": 276,
-      "bytes": 10643,
-      "size_label": "10.4 KB",
-      "sha256": "326cf7024bf00777a41207b6968b1cb9121e2e627af4c88a26864f5811479d49"
+      "lines": 277,
+      "bytes": 10756,
+      "size_label": "10.5 KB",
+      "sha256": "835099c573e3640239cdab3cacf95ba6d5afbcdfda375b68684379fcc53584ee"
     },
     {
       "file": "RccExpectancyHud.cs",
@@ -2728,10 +2728,10 @@
         "expectancy",
         "edge"
       ],
-      "lines": 277,
-      "bytes": 10752,
-      "size_label": "10.5 KB",
-      "sha256": "1c477a398d48296d2461bfff8b3475ceb074861260032f5b76de9609fd079b84"
+      "lines": 278,
+      "bytes": 10865,
+      "size_label": "10.6 KB",
+      "sha256": "4e62055b4152f0cefeb8d1457e6cc4a551ee8c454ed034200a26d95d9a79f59b"
     },
     {
       "file": "RccRMultipleLevels.cs",
@@ -2747,10 +2747,10 @@
         "objetivos",
         "niveles"
       ],
-      "lines": 233,
-      "bytes": 9140,
-      "size_label": "8.9 KB",
-      "sha256": "ddad64121bef22f02b7c9e48ce31e9e80e16852bd313c2a1788010258e7bbda0"
+      "lines": 234,
+      "bytes": 9253,
+      "size_label": "9.0 KB",
+      "sha256": "d32c3f5e340982e1c54a46f0b7ca3fcf6106b0d6bf6a76b1b5de6415ba0ab306"
     },
     {
       "file": "RccTrailingBuffer.cs",
@@ -2766,10 +2766,10 @@
         "colchon",
         "atr"
       ],
-      "lines": 277,
-      "bytes": 10813,
-      "size_label": "10.6 KB",
-      "sha256": "ae4b8d2c2c85b4a86b951a26a58ad611407c604cd45839037e768c7aa515735a"
+      "lines": 278,
+      "bytes": 10926,
+      "size_label": "10.7 KB",
+      "sha256": "9f35af828ca11a4f37547d430350581e2123cbb08806db16a748efb0004ab405"
     },
     {
       "file": "RccLossStreakCalc.cs",
@@ -2785,10 +2785,10 @@
         "drawdown",
         "proteccion"
       ],
-      "lines": 278,
-      "bytes": 10847,
-      "size_label": "10.6 KB",
-      "sha256": "59398e0bd362e074fb75dba038975fb1c69a1865254adad8d8dda568f21bd44c"
+      "lines": 279,
+      "bytes": 10960,
+      "size_label": "10.7 KB",
+      "sha256": "9fa1e20eff7d0cdbb5a6f96c80e763ddd129ec65f67b6d9c85436fc231cb6efa"
     },
     {
       "file": "RccProfitLockZone.cs",
@@ -2804,10 +2804,10 @@
         "objetivo",
         "sesion"
       ],
-      "lines": 275,
-      "bytes": 10727,
-      "size_label": "10.5 KB",
-      "sha256": "7bb713f30d71c71871fffc015491fbbec4419956b8054b169bd98ab448c049bd"
+      "lines": 276,
+      "bytes": 10840,
+      "size_label": "10.6 KB",
+      "sha256": "566fdaa65a527aa6fced410a1ff7cb7f861a339829cb9f7943257ce4e43eb0f0"
     },
     {
       "file": "RccScaleOutPlan.cs",
@@ -2823,10 +2823,10 @@
         "parciales",
         "contratos"
       ],
-      "lines": 279,
-      "bytes": 10813,
-      "size_label": "10.6 KB",
-      "sha256": "81dc30eded31ac4a4aec2af6f4e7fa1faff8d7c3112b4f1d3f908a3fdb208b73"
+      "lines": 280,
+      "bytes": 10926,
+      "size_label": "10.7 KB",
+      "sha256": "192c4e49281eb532b4a020cc86028cc67526c36d0299e1bce95cddb206675eba"
     },
     {
       "file": "RccSessionRiskCap.cs",
@@ -2842,10 +2842,10 @@
         "disciplina",
         "riesgo"
       ],
-      "lines": 278,
-      "bytes": 10880,
-      "size_label": "10.6 KB",
-      "sha256": "bee6bb55de1112bac77dc9d3d6ff4343ab866d00451174def74c0f9e8a1fac55"
+      "lines": 279,
+      "bytes": 10993,
+      "size_label": "10.7 KB",
+      "sha256": "15cafb70ddcdd4d979225043720ad1123efeabc2117a297467b5dd3f39dab0b3"
     },
     {
       "file": "RccBarCountdown.cs",
@@ -2861,10 +2861,10 @@
         "barra",
         "tiempo"
       ],
-      "lines": 259,
-      "bytes": 9326,
-      "size_label": "9.1 KB",
-      "sha256": "0711cd890c623cd670dccfc7d991f5ba29c94f26919770e7ce59ba8cce36edab"
+      "lines": 260,
+      "bytes": 9439,
+      "size_label": "9.2 KB",
+      "sha256": "1fe483fccd1e77bb73184846a9b3f47049ceb00a8f29f619d0330e466d97dd6d"
     },
     {
       "file": "RccSessionClock.cs",
@@ -2881,10 +2881,10 @@
         "londres",
         "ny"
       ],
-      "lines": 260,
-      "bytes": 9358,
-      "size_label": "9.1 KB",
-      "sha256": "cdceee086bd9303a28fa01447bf21c1a9c9889ce0797ce3cba02b2f4249184fc"
+      "lines": 261,
+      "bytes": 9471,
+      "size_label": "9.2 KB",
+      "sha256": "afeba4ea14d378f5071dea1cfc93d9e043dcd6527b6a00301b0f7dbdc5108e06"
     },
     {
       "file": "RccKillzones.cs",
@@ -2900,10 +2900,10 @@
         "ict",
         "horarios"
       ],
-      "lines": 240,
-      "bytes": 9185,
-      "size_label": "9.0 KB",
-      "sha256": "d95a746a10235f42ffb27e75cdc49369272ed1f07c636852aae867a84ed73581"
+      "lines": 241,
+      "bytes": 9298,
+      "size_label": "9.1 KB",
+      "sha256": "2dd136e2de650532de48a8815ae4dbcf0cd74e047ae5fff33b6f8299dd034f60"
     },
     {
       "file": "RccPowerHour.cs",
@@ -2919,10 +2919,10 @@
         "cierre",
         "rth"
       ],
-      "lines": 235,
-      "bytes": 8913,
-      "size_label": "8.7 KB",
-      "sha256": "1bab7663dce26b90d596f7be6697fb84942315288103cfb77f9a66198cd0b341"
+      "lines": 236,
+      "bytes": 9026,
+      "size_label": "8.8 KB",
+      "sha256": "7c34270c16afb89cae381a531b5cae632c5f5fb74adb682ee005dcb5f8c14938"
     },
     {
       "file": "RccOpenDriveWindow.cs",
@@ -2938,10 +2938,10 @@
         "apertura",
         "ny"
       ],
-      "lines": 235,
-      "bytes": 9089,
-      "size_label": "8.9 KB",
-      "sha256": "a7df43f4aef3014150625a390f7d95ee2a310f240d74d33f19a6c2a6011879b6"
+      "lines": 236,
+      "bytes": 9202,
+      "size_label": "9.0 KB",
+      "sha256": "0648190fb0afa8ea1d008822195fe543f224b259c6c685b4ac8d9bcb2b8391b6"
     },
     {
       "file": "RccLunchLull.cs",
@@ -2957,10 +2957,10 @@
         "filtro",
         "liquidez"
       ],
-      "lines": 235,
-      "bytes": 8913,
-      "size_label": "8.7 KB",
-      "sha256": "0976aa5bf2e470f1dfe23700fc4f277f599e9879c7309c283b568ae850caa0a0"
+      "lines": 236,
+      "bytes": 9026,
+      "size_label": "8.8 KB",
+      "sha256": "3a13b1c37b52823841a6241de10a4b0fd0068e4fdef494018b048f7e0acc0b0a"
     },
     {
       "file": "RccNewsBuffer.cs",
@@ -2976,10 +2976,10 @@
         "macro",
         "riesgo"
       ],
-      "lines": 235,
-      "bytes": 8940,
-      "size_label": "8.7 KB",
-      "sha256": "01b8ba8beb418d99f0889af0de52db2b31105495d0f054bd3f80442489fce1ba"
+      "lines": 236,
+      "bytes": 9053,
+      "size_label": "8.8 KB",
+      "sha256": "f94828cf16c5642e4de70b63e57269627ddfdc2876e33f1eae5adc0ab475c651"
     },
     {
       "file": "RccDayOfWeekStats.cs",
@@ -2995,10 +2995,10 @@
         "dia",
         "rango"
       ],
-      "lines": 262,
-      "bytes": 9601,
-      "size_label": "9.4 KB",
-      "sha256": "9eeff69c4b1f502c98c0e2e0d9035aab24e709ad10a9064babd0e3b7cb10bae3"
+      "lines": 263,
+      "bytes": 9714,
+      "size_label": "9.5 KB",
+      "sha256": "db63e9ef2ca51ecd5141f3ea5030121039d1b2644a025242a43cc6bf26390cf1"
     },
     {
       "file": "RccHourlyRange.cs",
@@ -3014,10 +3014,10 @@
         "rango",
         "volatilidad"
       ],
-      "lines": 222,
-      "bytes": 8239,
-      "size_label": "8.0 KB",
-      "sha256": "c91a3d724235885c528c263da7bd6f5b6f20517180fc791445505c534ef49960"
+      "lines": 223,
+      "bytes": 8352,
+      "size_label": "8.2 KB",
+      "sha256": "b578829169de9ccf91691ced813ebcba22a2499b47640d618929548552e75a97"
     },
     {
       "file": "RccPreMarketHighLow.cs",
@@ -3033,10 +3033,10 @@
         "niveles",
         "apertura"
       ],
-      "lines": 238,
-      "bytes": 9454,
-      "size_label": "9.2 KB",
-      "sha256": "903bc8bc4af2a3a167a6e5a2a5aafe784579212115bc84deb2dcf9ab929f907b"
+      "lines": 239,
+      "bytes": 9567,
+      "size_label": "9.3 KB",
+      "sha256": "8b6692bfb5ce73216a3bc9e2e6c404a1396329822c1936893d1db64cda83a20c"
     },
     {
       "file": "RccRthCloseLine.cs",
@@ -3052,10 +3052,10 @@
         "cierre",
         "nivel"
       ],
-      "lines": 227,
-      "bytes": 8659,
-      "size_label": "8.5 KB",
-      "sha256": "a05bddf27a1d588f45cf28123a721f63d75fb708c9a7d5392624945d76a047fc"
+      "lines": 228,
+      "bytes": 8772,
+      "size_label": "8.6 KB",
+      "sha256": "e782cce0a62f830a5a9dd58849d836b8ff664f33f9ac61333c38b4035503d067"
     },
     {
       "file": "RccOvernightHighLow.cs",
@@ -3071,10 +3071,10 @@
         "overnight",
         "niveles"
       ],
-      "lines": 238,
-      "bytes": 9434,
-      "size_label": "9.2 KB",
-      "sha256": "830eea38e291be5bea6efd530d65231845a98daa01eb946ef1a81b34bc529ee4"
+      "lines": 239,
+      "bytes": 9547,
+      "size_label": "9.3 KB",
+      "sha256": "5c44a115b5cb87e7d72b7e839b147acf31c50b29d4915a5a37f3b5b7d7d3c2fe"
     },
     {
       "file": "RccSessionBarCount.cs",
@@ -3090,10 +3090,10 @@
         "barras",
         "sesion"
       ],
-      "lines": 221,
-      "bytes": 8259,
-      "size_label": "8.1 KB",
-      "sha256": "22bcbe43f769b8646b9dca54e3a3e6b042454569daac65b365e250ab2eaab25a"
+      "lines": 222,
+      "bytes": 8372,
+      "size_label": "8.2 KB",
+      "sha256": "ea3e5baa2ee88df6b92b02b4de98065938ca4820f202c95612042aab80d38a75"
     },
     {
       "file": "RccTimeSinceHighLow.cs",
@@ -3109,10 +3109,10 @@
         "lod",
         "tiempo"
       ],
-      "lines": 228,
-      "bytes": 8652,
-      "size_label": "8.4 KB",
-      "sha256": "77ca7b8cb793d5be3c2a110eba219c5d4569c9143e74e88c5ed67b2a1831fd39"
+      "lines": 229,
+      "bytes": 8765,
+      "size_label": "8.6 KB",
+      "sha256": "d98ae3900998026e8c1e1d6e07775ea8338660fd164f216cd831bee263f013ce"
     },
     {
       "file": "RccEndOfDayAlert.cs",
@@ -3128,10 +3128,10 @@
         "alerta",
         "disciplina"
       ],
-      "lines": 235,
-      "bytes": 9057,
-      "size_label": "8.8 KB",
-      "sha256": "9ebb43cb3e419a97d41d4a86389ca71a9cc7ddb922fb6756ca637a44e0b47d54"
+      "lines": 236,
+      "bytes": 9170,
+      "size_label": "9.0 KB",
+      "sha256": "6af05bc59b407fa678dee70eb6b8841989661df7c61b8ef37662a10176ec6136"
     },
     {
       "file": "RccRolloverWindow.cs",
@@ -3147,10 +3147,10 @@
         "rollover",
         "futuros"
       ],
-      "lines": 235,
-      "bytes": 9062,
-      "size_label": "8.8 KB",
-      "sha256": "e4475f3a7a4a88c51c99436fbed8bc9bf34b9c43f7001e9768c40a17fb4d10c3"
+      "lines": 236,
+      "bytes": 9175,
+      "size_label": "9.0 KB",
+      "sha256": "b60038430d613653f7739dc4647d5e734d1c5725e73f88303e173890d842f1f6"
     },
     {
       "file": "RccWeeklyOpen.cs",
@@ -3166,10 +3166,10 @@
         "apertura",
         "ancla"
       ],
-      "lines": 222,
-      "bytes": 8244,
-      "size_label": "8.1 KB",
-      "sha256": "db94ba0f18cfc616ed0e2e63c3ab2cef285cdd5afc98c62523b2773b62915943"
+      "lines": 223,
+      "bytes": 8357,
+      "size_label": "8.2 KB",
+      "sha256": "9446936984176f12194ea2418354e70e11fa6877f31154a2ae581ec0541d7e82"
     },
     {
       "file": "RccMonthlyOpen.cs",
@@ -3185,10 +3185,10 @@
         "apertura",
         "macro"
       ],
-      "lines": 221,
-      "bytes": 8148,
-      "size_label": "8.0 KB",
-      "sha256": "b949bbe35bd9df6df4e0584d11ea904330dcce825747d8f0005a0ce7e8ddfed9"
+      "lines": 222,
+      "bytes": 8261,
+      "size_label": "8.1 KB",
+      "sha256": "3f4dfe963ccb3f346095b689585a2d877ebd6d9f8feb924195969c73b04927c3"
     },
     {
       "file": "RccFirstHourMid.cs",
@@ -3204,10 +3204,10 @@
         "equilibrio",
         "ib"
       ],
-      "lines": 235,
-      "bytes": 9140,
-      "size_label": "8.9 KB",
-      "sha256": "b178d49544a99272569ec098a9bab9b0a60740e6a22c7a85ccc8ff4229d88d8f"
+      "lines": 236,
+      "bytes": 9253,
+      "size_label": "9.0 KB",
+      "sha256": "4fc69882d4151db879240e0d6a3e53bdbfa6c0247ec7c4e269d2712afd8c09fe"
     },
     {
       "file": "RccSessionElapsed.cs",
@@ -3223,10 +3223,10 @@
         "tiempo",
         "sesion"
       ],
-      "lines": 234,
-      "bytes": 9183,
-      "size_label": "9.0 KB",
-      "sha256": "479ba918fcc8341591ad93a6a3bb6a03f4ab7d73e298a68d57c8564e08360c3a"
+      "lines": 235,
+      "bytes": 9296,
+      "size_label": "9.1 KB",
+      "sha256": "e778b1738af947305bdffc331b78ef2b19f0b51e68257e404044dba5bbf20b27"
     },
     {
       "file": "RccZScorePrice.cs",
@@ -3242,10 +3242,10 @@
         "estadistica",
         "reversion"
       ],
-      "lines": 233,
-      "bytes": 9085,
-      "size_label": "8.9 KB",
-      "sha256": "e50e5b8640eec92f2aa0b05146ca0cd1ed3146682e51cbb06097f37a3d35c18f"
+      "lines": 234,
+      "bytes": 9198,
+      "size_label": "9.0 KB",
+      "sha256": "6acd4df24f61947198afe8caf9a4df72ff1fe3ab7722de98dcb97d9e70f9af49"
     },
     {
       "file": "RccZScoreVolume.cs",
@@ -3261,10 +3261,10 @@
         "volumen",
         "anomalia"
       ],
-      "lines": 232,
-      "bytes": 9078,
-      "size_label": "8.9 KB",
-      "sha256": "4307a675c4508b761b43c11d4fbdb21d6eb1aa7c592ab71d9791aa4c71b17feb"
+      "lines": 233,
+      "bytes": 9191,
+      "size_label": "9.0 KB",
+      "sha256": "7a72a8f97239e40453cd7497cea2890df12de7ecef1507e26523000538337dcb"
     },
     {
       "file": "RccLinearSlope.cs",
@@ -3280,10 +3280,10 @@
         "pendiente",
         "regresion"
       ],
-      "lines": 230,
-      "bytes": 8912,
-      "size_label": "8.7 KB",
-      "sha256": "8f1a2710d89950bf1dd7877bb40b7df599172c9cca456f7200e4997265be2623"
+      "lines": 231,
+      "bytes": 9025,
+      "size_label": "8.8 KB",
+      "sha256": "1c4c5e37a8ae37d99ff120f4bc9830c754c4098508e3b9580037a353eed54223"
     },
     {
       "file": "RccRSquaredTrend.cs",
@@ -3299,10 +3299,10 @@
         "regresion",
         "calidad"
       ],
-      "lines": 239,
-      "bytes": 9399,
-      "size_label": "9.2 KB",
-      "sha256": "5820383039a2d1877d391d483d3699a8f506bac8b63ad7eddc4a8d8083d67f33"
+      "lines": 240,
+      "bytes": 9512,
+      "size_label": "9.3 KB",
+      "sha256": "7628c1d15b0605f9c9fd40aa45df7e539d69066ff34278fbe1bad1cbadeb02be"
     },
     {
       "file": "RccPercentileRank.cs",
@@ -3318,10 +3318,10 @@
         "rango",
         "estadistica"
       ],
-      "lines": 233,
-      "bytes": 9161,
-      "size_label": "8.9 KB",
-      "sha256": "759ab5d3d85bb8967ad4533abd18a956a79529dcdf10fce3d6d18c57639c8a38"
+      "lines": 234,
+      "bytes": 9274,
+      "size_label": "9.1 KB",
+      "sha256": "7326d28b5dc00fab6f52d59fb8c838982b337e053f1ed5e209ac18c04b0cd5c1"
     },
     {
       "file": "RccSkewnessRolling.cs",
@@ -3337,10 +3337,10 @@
         "colas",
         "retornos"
       ],
-      "lines": 237,
-      "bytes": 9536,
-      "size_label": "9.3 KB",
-      "sha256": "aefb8162ad945c2a2c60e153886d9562de5f957e297e4e0dec3e449c13d38f09"
+      "lines": 238,
+      "bytes": 9649,
+      "size_label": "9.4 KB",
+      "sha256": "17e67695bc8e9720724c5b2f97937d581e29f761f96f0751aa1e1b0b90f96e34"
     },
     {
       "file": "RccKurtosisRolling.cs",
@@ -3356,10 +3356,10 @@
         "colas",
         "riesgo"
       ],
-      "lines": 237,
-      "bytes": 9525,
-      "size_label": "9.3 KB",
-      "sha256": "5de832aea26777451cc59c0aef59421be88f97c02e4e265ba28443c7dbafa29b"
+      "lines": 238,
+      "bytes": 9638,
+      "size_label": "9.4 KB",
+      "sha256": "54ac6f3adbbcae2fb27171a5a3c5a89cec59777f0dac7c80e640839b0c12be75"
     },
     {
       "file": "RccSharpeRolling.cs",
@@ -3375,10 +3375,10 @@
         "calidad",
         "cuant"
       ],
-      "lines": 235,
-      "bytes": 9294,
-      "size_label": "9.1 KB",
-      "sha256": "bc117d689647374e10211924f97a878f186d8f119dac72cfa06990f1d4182368"
+      "lines": 236,
+      "bytes": 9407,
+      "size_label": "9.2 KB",
+      "sha256": "e3d010f8939f7f811c6859772efe7216aef4bc211c14ee769dc99959c36e07d6"
     },
     {
       "file": "RccSortinoRolling.cs",
@@ -3394,10 +3394,10 @@
         "riesgo",
         "cuant"
       ],
-      "lines": 235,
-      "bytes": 9333,
-      "size_label": "9.1 KB",
-      "sha256": "e65f3aedcd5c73101d5b92be3e7fa01bfda7d91b69bb8362c804a540ecb24860"
+      "lines": 236,
+      "bytes": 9446,
+      "size_label": "9.2 KB",
+      "sha256": "be3f3d4c6700e1b521f76a9b7c001e9d752e1206fcb8d6d4b77ee0058b27be28"
     },
     {
       "file": "RccHurstProxy.cs",
@@ -3413,10 +3413,10 @@
         "regimen",
         "fractal"
       ],
-      "lines": 238,
-      "bytes": 9429,
-      "size_label": "9.2 KB",
-      "sha256": "08afcde639d79110146fadb2897263c5e94845cab438d06561538b500327f367"
+      "lines": 239,
+      "bytes": 9542,
+      "size_label": "9.3 KB",
+      "sha256": "888eb9e60ff03baec790bfea2e947361b9eba1ba6f0100c0940af0c93a45595a"
     },
     {
       "file": "RccAutocorrLag1.cs",
@@ -3432,10 +3432,10 @@
         "retornos",
         "regimen"
       ],
-      "lines": 236,
-      "bytes": 9317,
-      "size_label": "9.1 KB",
-      "sha256": "8b09b85053d45ed6551936ba79ef9fb12c8adffdf0249be2470320308a8a0276"
+      "lines": 237,
+      "bytes": 9430,
+      "size_label": "9.2 KB",
+      "sha256": "f9af08627fed445cbbb997d038717edd51a54c2401aece00e9347cd43feb59a1"
     },
     {
       "file": "RccEfficiencyRatio.cs",
@@ -3451,10 +3451,10 @@
         "kaufman",
         "ruido"
       ],
-      "lines": 233,
-      "bytes": 9233,
-      "size_label": "9.0 KB",
-      "sha256": "69d7cce9b23fc63a35b45cf8f254f7adabe4cebe3bc2c0a3315ae1b92311d58c"
+      "lines": 234,
+      "bytes": 9346,
+      "size_label": "9.1 KB",
+      "sha256": "b8cca13d8ed6407572b2a99cdc517ae860fd43a5c1af7fdf16587d6091f22cf2"
     },
     {
       "file": "RccVarianceRatio.cs",
@@ -3470,10 +3470,10 @@
         "randomwalk",
         "cuant"
       ],
-      "lines": 233,
-      "bytes": 9232,
-      "size_label": "9.0 KB",
-      "sha256": "c885cf4d73a99c0da1cc17e6aa57c03f9fe3e8e66a22153315a6ae2afce50f63"
+      "lines": 234,
+      "bytes": 9345,
+      "size_label": "9.1 KB",
+      "sha256": "14c21efc0d704b81c44fcd74425a0e3fd86dc5da7f001ded9bdcf61c56d5f2ad"
     },
     {
       "file": "RccMedianFilter.cs",
@@ -3489,10 +3489,10 @@
         "robusto",
         "filtro"
       ],
-      "lines": 232,
-      "bytes": 8999,
-      "size_label": "8.8 KB",
-      "sha256": "c47968635bff8fe601fd01fb2f21d1d093b194d1ca04b486aa12ea598fd4c1b9"
+      "lines": 233,
+      "bytes": 9112,
+      "size_label": "8.9 KB",
+      "sha256": "8d69f9f1de6d42540b3c95505ea96a98f301f62b9e34e77a4788a6ce18ee9d85"
     },
     {
       "file": "RccMadBands.cs",
@@ -3508,10 +3508,10 @@
         "mediana",
         "bandas"
       ],
-      "lines": 241,
-      "bytes": 9328,
-      "size_label": "9.1 KB",
-      "sha256": "548fb0676a2cc337cb5a16b70a923ef9d2695a7e6bfa6c5b352306539e211cf0"
+      "lines": 242,
+      "bytes": 9441,
+      "size_label": "9.2 KB",
+      "sha256": "740505a9cf8e3c2901e17ec274d137208bd3524cca115d7ed12cc4467a101fd2"
     },
     {
       "file": "RccLogReturn.cs",
@@ -3527,10 +3527,10 @@
         "retornos",
         "cuant"
       ],
-      "lines": 232,
-      "bytes": 9008,
-      "size_label": "8.8 KB",
-      "sha256": "c97dacb8e4ef43c4e8f991055e75664224a62ff3ed8e6d1b0e8a29518a51a442"
+      "lines": 233,
+      "bytes": 9121,
+      "size_label": "8.9 KB",
+      "sha256": "a2ca6af105cebe24fc6fa76f2e01da135615fe322b73b5f4b33fa482e4337743"
     },
     {
       "file": "RccDrawdownDuration.cs",
@@ -3546,10 +3546,10 @@
         "drawdown",
         "barras"
       ],
-      "lines": 231,
-      "bytes": 9180,
-      "size_label": "9.0 KB",
-      "sha256": "afaa598e59e4db67a696a0727a89249ad487b34e70f6961df632b28feb10990f"
+      "lines": 232,
+      "bytes": 9293,
+      "size_label": "9.1 KB",
+      "sha256": "0cb86d2d20cc45af8b6711a21d8ff1d8827909f437044bc59423bb83bb697e42"
     },
     {
       "file": "RccTailRatio.cs",
@@ -3565,10 +3565,10 @@
         "asimetria",
         "cuant"
       ],
-      "lines": 235,
-      "bytes": 9120,
-      "size_label": "8.9 KB",
-      "sha256": "83f3a78b43d917c2d3bb49ea399ad0af0467537a8a501a43ab7d845e81ea0b21"
+      "lines": 236,
+      "bytes": 9233,
+      "size_label": "9.0 KB",
+      "sha256": "d06d88b801cefe6299a2bab58712bbd1f04816b62db5e97efdf9fcec80fd840e"
     },
     {
       "file": "RccMeanReversionBand.cs",
@@ -3584,10 +3584,10 @@
         "bandas",
         "zscore"
       ],
-      "lines": 235,
-      "bytes": 9319,
-      "size_label": "9.1 KB",
-      "sha256": "ea5e47d3776f9a555ab7a1fc33c9fa20f713e135b0b84134e6428a44ed7569f2"
+      "lines": 236,
+      "bytes": 9432,
+      "size_label": "9.2 KB",
+      "sha256": "2101c01ad88de4d4dc761750b5f81483a1a47efa5efbad823337a3249379d561"
     },
     {
       "file": "RccEntropyProxy.cs",
@@ -3603,10 +3603,10 @@
         "chop",
         "ruido"
       ],
-      "lines": 232,
-      "bytes": 9121,
-      "size_label": "8.9 KB",
-      "sha256": "1e98ea49a020b563e22764b166ead01d022154eaa25958b3abfd41c46e6c9a57"
+      "lines": 233,
+      "bytes": 9234,
+      "size_label": "9.0 KB",
+      "sha256": "6fa44a47852ee2376780758be8550f26640b02a84e99fc1eacade53ef4c0d91e"
     },
     {
       "file": "RccSpreadMonitor.cs",
@@ -3622,10 +3622,10 @@
         "forex",
         "futuros"
       ],
-      "lines": 274,
-      "bytes": 10394,
-      "size_label": "10.2 KB",
-      "sha256": "6e60e9b9fdf104a364349d4055a991d7b4eaa4f652e2c13338dd2198a153610c"
+      "lines": 275,
+      "bytes": 10507,
+      "size_label": "10.3 KB",
+      "sha256": "a02c5c2cc847d0b2e1f905fc5d324fe97743457e620e1c16cb61b42f1dfad095"
     },
     {
       "file": "RccAtrTicks.cs",
@@ -3641,10 +3641,10 @@
         "ticks",
         "stops"
       ],
-      "lines": 229,
-      "bytes": 8803,
-      "size_label": "8.6 KB",
-      "sha256": "9d98c1c344fb818c8541ce941337f28b034668e03313e8bcec412d1c9b7fa7c0"
+      "lines": 230,
+      "bytes": 8916,
+      "size_label": "8.7 KB",
+      "sha256": "96979c46d8103bdccc5f8540da48c1216eb74ec62f6feaa18c4eaa1cb78864b9"
     },
     {
       "file": "RccPipCounter.cs",
@@ -3660,10 +3660,10 @@
         "forex",
         "rango"
       ],
-      "lines": 273,
-      "bytes": 10256,
-      "size_label": "10.0 KB",
-      "sha256": "a12f25e137a6c8618182a64c5fe073679dd51937d4dd45fa0427e216d0e9c3c6"
+      "lines": 274,
+      "bytes": 10369,
+      "size_label": "10.1 KB",
+      "sha256": "82ff57dde07763d5f7d52ee092dbbb11d89c93d8ee46eaacb80850f8266afadf"
     },
     {
       "file": "RccAdrExhaustion.cs",
@@ -3679,10 +3679,10 @@
         "limites",
         "forex"
       ],
-      "lines": 238,
-      "bytes": 9557,
-      "size_label": "9.3 KB",
-      "sha256": "bf9924102699981816f2c2eaf2327f3016fb3ebfd4b4fc58961bff3c63cd2354"
+      "lines": 239,
+      "bytes": 9670,
+      "size_label": "9.4 KB",
+      "sha256": "4889a46d600dc439b3b55c46ef97c0a1bf078c7f2f0d115ae591074677f02956"
     },
     {
       "file": "RccPointValueHud.cs",
@@ -3698,10 +3698,10 @@
         "futuros",
         "hud"
       ],
-      "lines": 272,
-      "bytes": 10327,
-      "size_label": "10.1 KB",
-      "sha256": "25e242d289cf6dae37cc4bcab7555650b7c10fe47f859a3c2bee16d2f073f133"
+      "lines": 273,
+      "bytes": 10440,
+      "size_label": "10.2 KB",
+      "sha256": "98c528cc16e6d02923d1b64222b31a64dbf4fa9735a63433ca5609a40ad1a160"
     },
     {
       "file": "RccContractCompare.cs",
@@ -3717,10 +3717,10 @@
         "mini",
         "futuros"
       ],
-      "lines": 270,
-      "bytes": 10285,
-      "size_label": "10.0 KB",
-      "sha256": "e0a65c7d9ff5c4d3b487e48956ae93bab32701620c8245c0442bad0d27e536aa"
+      "lines": 271,
+      "bytes": 10398,
+      "size_label": "10.2 KB",
+      "sha256": "9b5586520a3dd2e7c084c3a164a319edbfc7e810c2e51f3c0584b72abb5bb125"
     },
     {
       "file": "RccSessionIndex.cs",
@@ -3736,10 +3736,10 @@
         "rendimiento",
         "sesion"
       ],
-      "lines": 231,
-      "bytes": 9049,
-      "size_label": "8.8 KB",
-      "sha256": "50243221bdf475f847dc5f1566221bdb31d70202e8c49207281a3665e40aa325"
+      "lines": 232,
+      "bytes": 9162,
+      "size_label": "8.9 KB",
+      "sha256": "239d79261fb0fe113f53fecb922c105889db998ea586eb83e0415a71a085bcd5"
     },
     {
       "file": "RccOvernightGapPct.cs",
@@ -3755,10 +3755,10 @@
         "atr",
         "futuros"
       ],
-      "lines": 232,
-      "bytes": 9159,
-      "size_label": "8.9 KB",
-      "sha256": "fc027192fc6ed588c97f0c99ddf4ba28ed66c7f14d8a4086c28a2d22c5e999dd"
+      "lines": 233,
+      "bytes": 9272,
+      "size_label": "9.1 KB",
+      "sha256": "82940c181b93da9f8781e8d188b3b1ac9a38a4d42e61bc748379bf5347b70226"
     },
     {
       "file": "RccBreakoutQuality.cs",
@@ -3774,10 +3774,10 @@
         "calidad",
         "rvol"
       ],
-      "lines": 235,
-      "bytes": 9311,
-      "size_label": "9.1 KB",
-      "sha256": "c7173d75823fdc5a7064a44844da3d34d9f2da114ca90abf100596f2ccb8ee03"
+      "lines": 236,
+      "bytes": 9424,
+      "size_label": "9.2 KB",
+      "sha256": "20538f3adf6d86603628fb20c836e9395030eb4d29c7d32a05434fdcac8ff8e2"
     },
     {
       "file": "RccTrendAlignment.cs",
@@ -3793,10 +3793,10 @@
         "alineacion",
         "multitrend"
       ],
-      "lines": 236,
-      "bytes": 9226,
-      "size_label": "9.0 KB",
-      "sha256": "866010cb13cdbbb5b35f5c04273e433801b15bae46c0c85fd254b9873ac2ed5b"
+      "lines": 237,
+      "bytes": 9339,
+      "size_label": "9.1 KB",
+      "sha256": "f6837194820cae545f636715b9a0a82fd50ff7ca5e9cc09e4380c97c025c48e8"
     },
     {
       "file": "RccPullbackZone.cs",
@@ -3812,10 +3812,10 @@
         "ema20",
         "zona"
       ],
-      "lines": 235,
-      "bytes": 9147,
-      "size_label": "8.9 KB",
-      "sha256": "337cb0caebaacf501a852c4610863e3eb0b6c3fb45198beba8fda49d2fe1c9f6"
+      "lines": 236,
+      "bytes": 9260,
+      "size_label": "9.0 KB",
+      "sha256": "d47ddb2c5181c34153daf02ad2cf165f3c12f9184273bcc5208f0dec2a193db5"
     },
     {
       "file": "RccValueAreaProxy.cs",
@@ -3831,10 +3831,10 @@
         "vwap",
         "perfil"
       ],
-      "lines": 239,
-      "bytes": 9530,
-      "size_label": "9.3 KB",
-      "sha256": "fdd4f891becc6e28eaa9f31bd6d39b06d43b083dd6eb45e099cb4290878827c0"
+      "lines": 240,
+      "bytes": 9643,
+      "size_label": "9.4 KB",
+      "sha256": "cf96ed8d554a04122a859a9ee6802920e2611b5ca69384a29bbb07fa46e0941d"
     },
     {
       "file": "RccVwapCrossCounter.cs",
@@ -3850,10 +3850,10 @@
         "chop",
         "lateral"
       ],
-      "lines": 238,
-      "bytes": 9490,
-      "size_label": "9.3 KB",
-      "sha256": "b7adf08f6b437aa149d4b2577721d55ecb0ec70577b71f1f62cae506df948a66"
+      "lines": 239,
+      "bytes": 9603,
+      "size_label": "9.4 KB",
+      "sha256": "d258caed66937359b34d3f679e0127b8e00aeb1949c9923b4d27e943c32cd52d"
     },
     {
       "file": "RccChopIndex.cs",
@@ -3869,10 +3869,10 @@
         "tendencia",
         "lateral"
       ],
-      "lines": 234,
-      "bytes": 9134,
-      "size_label": "8.9 KB",
-      "sha256": "749ea13d561e71bd07bd64db502074bec14e1f9189c0f15598838042695358ff"
+      "lines": 235,
+      "bytes": 9247,
+      "size_label": "9.0 KB",
+      "sha256": "21956d42be82d6cc2eaaeb3c2069b8a52548b76bdb78107ecfa2595b90067c09"
     },
     {
       "file": "RccAdxFilter.cs",
@@ -3888,10 +3888,10 @@
         "adx",
         "filtro"
       ],
-      "lines": 272,
-      "bytes": 10160,
-      "size_label": "9.9 KB",
-      "sha256": "c0cc705c750bec47fd2a0a42cd7880576ae77a183b073298448e2a14ef6afb8f"
+      "lines": 273,
+      "bytes": 10273,
+      "size_label": "10.0 KB",
+      "sha256": "bf821127d5f5894d4b291b03335ea6e797d2fb01353d6a9daa78db0b97d3db55"
     },
     {
       "file": "RccVolatilityStop.cs",
@@ -3907,10 +3907,10 @@
         "trailing",
         "atr"
       ],
-      "lines": 235,
-      "bytes": 9438,
-      "size_label": "9.2 KB",
-      "sha256": "b89a3a7d0a761e2d6da96bdbf4e00c2141ad9308814b90805b8693cfb27ece19"
+      "lines": 236,
+      "bytes": 9551,
+      "size_label": "9.3 KB",
+      "sha256": "71b3747c7442d0009a70e80b241c5316f65cb25ee60bf214f8c3481244e3e171"
     },
     {
       "file": "RccMomentumRegime.cs",
@@ -3926,10 +3926,10 @@
         "cuadrante",
         "momento"
       ],
-      "lines": 234,
-      "bytes": 9224,
-      "size_label": "9.0 KB",
-      "sha256": "810ba712ac064f818fac401ed79f385992ca3cf88ed010a33213a5ecaf13dcf4"
+      "lines": 235,
+      "bytes": 9337,
+      "size_label": "9.1 KB",
+      "sha256": "608ee32f5d8f0b9558a938246cca890ba96f1f248948ff2f396dacb040259764"
     },
     {
       "file": "RccSupportResistBands.cs",
@@ -3945,10 +3945,10 @@
         "resistencia",
         "zonas"
       ],
-      "lines": 232,
-      "bytes": 9324,
-      "size_label": "9.1 KB",
-      "sha256": "644000d3a6dafeeb6359b1c1dcd7ad8b3bddb38c3d1ffd59b98b64e8d2623f3d"
+      "lines": 233,
+      "bytes": 9437,
+      "size_label": "9.2 KB",
+      "sha256": "f2d53bef705f8a55ed085cfa45872c62ecd750d9ac96df8579fd3e9d1b4a80b4"
     },
     {
       "file": "RccTradeReadiness.cs",
@@ -3964,10 +3964,10 @@
         "disciplina",
         "panel"
       ],
-      "lines": 273,
-      "bytes": 10438,
-      "size_label": "10.2 KB",
-      "sha256": "849b35bd8a302f68ca846ebfc4f29cb8b366ba931b14b08f7b4428d8476851ce"
+      "lines": 274,
+      "bytes": 10551,
+      "size_label": "10.3 KB",
+      "sha256": "5a9f9a576a170a396c7de623646be5d92641c3f7c00d2f23bd7720a5d08d7e7d"
     },
     {
       "file": "RccMultiLevelPivot.cs",
@@ -3983,10 +3983,10 @@
         "vwap",
         "apertura"
       ],
-      "lines": 277,
-      "bytes": 10648,
-      "size_label": "10.4 KB",
-      "sha256": "14d7f7de189ec71e087e6fb8f6cea058a393310ea840e9ea2f6b286c6c878b79"
+      "lines": 278,
+      "bytes": 10761,
+      "size_label": "10.5 KB",
+      "sha256": "372236998e18e987f531ecfe32a392858ccac46651dee2da28aacbe4cfc995b1"
     }
   ]
 }

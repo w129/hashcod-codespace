@@ -69,41 +69,42 @@ namespace NinjaTrader.NinjaScript.Indicators
 			FontFamily font = new FontFamily("Segoe UI");
 			Border card = new Border
 			{
-				Background = Brushes.White,
-				BorderBrush = FrozenBrush(212, 212, 216),
-				BorderThickness = new Thickness(1.5),
-				CornerRadius = new CornerRadius(10),
-				Padding = new Thickness(10, 8, 10, 8),
+				// Superficie Fluent de WPF-UI (https://github.com/lepoco/wpfui, MIT): #2D2D2D, borde #454545, radio 8.
+				Background = FrozenBrush(45, 45, 45),
+				BorderBrush = FrozenBrush(69, 69, 69),
+				BorderThickness = new Thickness(1),
+				CornerRadius = new CornerRadius(8),
+				Padding = new Thickness(12, 10, 12, 10),
 				Margin = new Thickness(12),
 				MaxWidth = 340,
 				HorizontalAlignment = HorizontalAlignment.Left,
 				VerticalAlignment = VerticalAlignment.Bottom
 			};
-			TextElement.SetForeground(card, Brushes.Black);
+			TextElement.SetForeground(card, Brushes.White);
 			TextElement.SetFontFamily(card, font);
 			Style textStyle = new Style(typeof(TextBlock));
-			textStyle.Setters.Add(new Setter(TextBlock.ForegroundProperty, Brushes.Black));
+			textStyle.Setters.Add(new Setter(TextBlock.ForegroundProperty, Brushes.White));
 			textStyle.Setters.Add(new Setter(TextBlock.FontFamilyProperty, font));
 			card.Resources[typeof(TextBlock)] = textStyle;
 
 			bool open = true;
-			TextBlock arrow = new TextBlock { Text = "▾", Foreground = Brushes.Black, FontSize = 11.5, FontWeight = FontWeights.Bold, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+			TextBlock arrow = new TextBlock { Text = "▾", Foreground = Brushes.White, FontSize = 11.5, FontWeight = FontWeights.Bold, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
 			Border badge = new Border
 			{
-				Background = FrozenBrush(244, 244, 245),
-				BorderBrush = FrozenBrush(212, 212, 216),
+				Background = FrozenBrush(32, 32, 32),
+				BorderBrush = FrozenBrush(96, 205, 255),
 				BorderThickness = new Thickness(1),
-				CornerRadius = new CornerRadius(5),
+				CornerRadius = new CornerRadius(4),
 				Padding = new Thickness(6, 1, 6, 1),
 				Margin = new Thickness(8, 0, 0, 0),
 				VerticalAlignment = VerticalAlignment.Center,
-				Child = new TextBlock { Text = "Volatilidad", Foreground = Brushes.Black, FontSize = 10, FontWeight = FontWeights.SemiBold }
+				Child = new TextBlock { Text = "Volatilidad", Foreground = Brushes.White, FontSize = 10, FontWeight = FontWeights.SemiBold }
 			};
 			Grid headerGrid = new Grid();
 			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 			headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-			TextBlock title = new TextBlock { Text = "RCC Detector NR4", Foreground = Brushes.Black, FontSize = 12.5, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center };
+			TextBlock title = new TextBlock { Text = "RCC Detector NR4", Foreground = Brushes.White, FontSize = 12.5, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center };
 			Grid.SetColumn(title, 0);
 			Grid.SetColumn(badge, 1);
 			Grid.SetColumn(arrow, 2);
@@ -111,16 +112,16 @@ namespace NinjaTrader.NinjaScript.Indicators
 			headerGrid.Children.Add(badge);
 			headerGrid.Children.Add(arrow);
 
-			Border headerBar = new Border { Background = Brushes.White, Cursor = Cursors.Hand, Child = headerGrid };
+			Border headerBar = new Border { Background = Brushes.Transparent, Cursor = Cursors.Hand, Child = headerGrid };
 			StackPanel body = new StackPanel();
-			body.Children.Add(new TextBlock { Text = "Que poner en cada campo (Ctrl+I):", Foreground = Brushes.Black, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 2) });
-			body.Children.Add(new TextBlock { Text = "Ventana NR=4", Foreground = Brushes.Black, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 5) });
-			body.Children.Add(new TextBlock { Text = "Que esperar al ejecutar:", Foreground = Brushes.Black, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 2) });
-			body.Children.Add(new TextBlock { Text = "Marca la barra con el rango más estrecho de las últimas 4 barras para gatillos rápidos.", Foreground = Brushes.Black, FontSize = 11, TextWrapping = TextWrapping.Wrap });
+			body.Children.Add(new TextBlock { Text = "Que poner en cada campo (Ctrl+I):", Foreground = Brushes.White, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 2) });
+			body.Children.Add(new TextBlock { Text = "Ventana NR=4", Foreground = Brushes.White, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 5) });
+			body.Children.Add(new TextBlock { Text = "Que esperar al ejecutar:", Foreground = Brushes.White, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 2) });
+			body.Children.Add(new TextBlock { Text = "Marca la barra con el rango más estrecho de las últimas 4 barras para gatillos rápidos.", Foreground = Brushes.White, FontSize = 11, TextWrapping = TextWrapping.Wrap });
 
 			Border bodyBox = new Border
 			{
-				BorderBrush = FrozenBrush(228, 228, 231),
+				BorderBrush = FrozenBrush(69, 69, 69),
 				BorderThickness = new Thickness(0, 1, 0, 0),
 				Margin = new Thickness(0, 6, 0, 0),
 				Padding = new Thickness(0, 6, 0, 0),

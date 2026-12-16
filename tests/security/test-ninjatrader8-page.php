@@ -36,7 +36,7 @@ check(substr_count($v2Source, 'account.Submit(') === 3 && substr_count($v2Source
 check(preg_match_all('/#region Barra \\d+ - /', $v2Source) === 9, 'V2 tiene 9 barras');
 check(str_contains($v2Source, 'stop.StopPriceChanged = desired;') && str_contains($v2Source, 'stop.QuantityChanged = stop.Quantity;') && str_contains($v2Source, 'account.Change(toChange.ToArray());') && str_contains($v2Source, 'Que hace el stop') && str_contains($v2Source, 'TAV2-LIVE-STOP'), 'V2 mueve el stop con Change y lo explica en el panel y en el gráfico');
 check(str_contains($v2Source, 'ActivarCopytrading') && str_contains($v2Source, 'follower.Submit(') && str_contains($v2Source, 'enum Tav2CopySize') && substr_count($v2Source, 'account.Submit(') === 3, 'V2 copia a seguidoras sin añadir un cuarto account.Submit');
-check(str_contains($v2Source, 'FromRgb(7, 8, 10)') && str_contains($v2Source, 'FromRgb(230, 228, 223)') && str_contains($v2Source, 'MistBackground'), 'el panel de V2 usa el degradado Titanium Mist');
+check(str_contains($v2Source, 'FromRgb(32, 32, 32)') && str_contains($v2Source, 'lepoco/wpfui') && str_contains($v2Source, 'MistBackground'), 'el panel de V2 usa la superficie Fluent de WPF-UI');
 $v2Css = (string)file_get_contents($root . '/ninjatrader8/panel.css');
 check(str_contains($v2Css, '#07080A') && str_contains($v2Css, '.nt8-repo-card.nt8-repo-card--default'), 'las tarjetas destacadas llevan el degradado Titanium Mist');
 $pgSource = (string)file_get_contents($root . '/ninjatrader8/PropGuardShield.cs');
@@ -235,7 +235,7 @@ foreach ($manifest['scripts'] as $entry) {
     if (empty($entry['featured'])) {
         check(str_contains($raw, 'class ' . $entry['class_name'] . ' : Indicator'), $entry['file'] . ' declara Indicator');
         check(str_contains($raw, 'OnBarUpdate') && str_contains($raw, 'NinjaScript generated code') && str_contains($raw, 'namespace NinjaTrader.NinjaScript.MarketAnalyzerColumns') && str_contains($raw, 'namespace NinjaTrader.NinjaScript.Strategies') && !str_contains($raw, 'CreateOrder'), $entry['file'] . ' es seguro, tiene regiones NT8 completas y sin CreateOrder');
-        check(str_contains($raw, 'card.Resources[typeof(TextBlock)] = textStyle;') && str_contains($raw, 'UserControlCollection.Add(guideCard);') && str_contains($raw, 'UserControlCollection.Remove(guideCard);') && !str_contains($raw, 'Draw.TextFixed('), $entry['file'] . ' usa tarjeta WPF redondeada blanca/negra inmune al skin oscuro');
+        check(str_contains($raw, 'card.Resources[typeof(TextBlock)] = textStyle;') && str_contains($raw, 'UserControlCollection.Add(guideCard);') && str_contains($raw, 'UserControlCollection.Remove(guideCard);') && str_contains($raw, 'FrozenBrush(45, 45, 45)') && str_contains($raw, 'lepoco/wpfui') && !str_contains($raw, 'Draw.TextFixed('), $entry['file'] . ' usa tarjeta Fluent de WPF-UI, con fondo propio');
         $onBarPos = strpos($raw, 'OnBarUpdate()');
         $genPos = strpos($raw, '#region NinjaScript generated code');
         $onBarSlice = ($onBarPos !== false && $genPos !== false && $genPos > $onBarPos) ? substr($raw, $onBarPos, $genPos - $onBarPos) : '';

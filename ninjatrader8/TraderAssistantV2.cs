@@ -22,6 +22,7 @@ using System.Xml.Serialization;
 using NinjaTrader.Cbi;
 using NinjaTrader.Gui;
 using NinjaTrader.Gui.Chart;
+using NinjaTrader.Gui.Tools;
 using NinjaTrader.NinjaScript;
 using NinjaTrader.NinjaScript.DrawingTools;
 using NinjaTrader.Data;
@@ -574,7 +575,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private TextBlock qtyText;
 		private TextBlock stopStory;
 		private TextBlock hotStop;
-		private Button accountButton;
+		private AccountSelector accountPicker;
+		private bool accountPickGuard;
 		private Button tifButton;
 		private Button strategyButton;
 		private TextBlock statusText;
@@ -621,7 +623,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			account = PickAccount();
 			HookAccount(account);
 			panel = new Grid { Width = 248, Margin = new Thickness(12, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
-			Border card = new Border { Background = PanelBg, BorderBrush = LineBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(2) };
+			Border card = new Border { Background = PanelBg, BorderBrush = SkinBrush("BorderThinBrush", LineBrush), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(2) };
 			card.SetValue(TextElement.FontFamilyProperty, new FontFamily("Segoe UI"));
 			StackPanel stack = new StackPanel();
 
@@ -680,10 +682,12 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 			exec.Children.Add(Caption("Instrumento"));
 			exec.Children.Add(ReadOnlyCell(Instrument.FullName));
-			accountButton = DarkButton(account == null ? "Sin cuenta" : account.Name, Color.FromRgb(58, 58, 58));
-			accountButton.Click += delegate { CycleAccount(); };
-			exec.Children.Add(Caption("Cuenta (clic para cambiar)"));
-			exec.Children.Add(accountButton);
+			accountPicker = new AccountSelector { Margin = new Thickness(2, 2, 2, 4) };
+			accountPicker.SelectionChanged += delegate { OnAccountPicked(); };
+			if (account != null) accountPicker.DesiredAccount = account.Name;
+			accountPicker.ToolTip = "Elige la cuenta como en el Control Center. Solo cambia si no hay posicion ni ordenes abiertas.";
+			exec.Children.Add(Caption("Cuenta"));
+			exec.Children.Add(accountPicker);
 			tifButton = DarkButton(tifNames[tifIndex], Color.FromRgb(58, 58, 58));
 			tifButton.Click += delegate { tifIndex = (tifIndex + 1) % tifNames.Length; tifButton.Content = tifNames[tifIndex]; };
 			exec.Children.Add(Caption("TIF (clic para cambiar)"));
@@ -788,7 +792,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (ChartControl == null || hotbar != null) return;
 			hotbar = new StackPanel { Orientation = Orientation.Vertical, Width = 210, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
-			Border box = new Border { Background = PanelBg, BorderBrush = LineBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(2) };
+			Border box = new Border { Background = PanelBg, BorderBrush = SkinBrush("BorderThinBrush", LineBrush), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(2) };
 			Border hotVeil = new Border { Background = MistVeil, CornerRadius = new CornerRadius(8), Padding = new Thickness(6) };
 			StackPanel inner = new StackPanel();
 			hotStop = new TextBlock { Foreground = Brushes.White, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4), Text = "Stop del plano" };
@@ -1139,6 +1143,22 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return Freeze(Color.FromRgb(32, 32, 32));
 		}
 
+		// El AddOn de ejemplo (https://github.com/HalfTick/NinjaTraderAddOnProject, MIT, Samuel Caldas)
+		// toma BorderThinBrush del skin. Si NinjaTrader no lo tiene cargado, queda el borde Fluent.
+		private static Brush SkinBrush(string key, Brush fallback)
+		{
+			try
+			{
+				if (Application.Current != null)
+				{
+					Brush skin = Application.Current.TryFindResource(key) as Brush;
+					if (skin != null) return skin;
+				}
+			}
+			catch (Exception) { }
+			return fallback;
+		}
+
 		private static Brush HexBrush(string hex, byte r, byte g, byte b)
 		{
 			byte rr = r, gg = g, bb = b;
@@ -1465,19 +1485,20 @@ namespace NinjaTrader.NinjaScript.Indicators
 				|| o.OrderState == OrderState.Submitted || o.OrderState == OrderState.ChangePending || o.OrderState == OrderState.ChangeSubmitted;
 		}
 
-		private void CycleAccount()
+		private void OnAccountPicked()
 		{
-			List<Account> all = new List<Account>();
-			foreach (Account a in Account.All) all.Add(a);
-			if (all.Count == 0) return;
+			if (accountPickGuard || accountPicker == null) return;
+			Account next = accountPicker.SelectedAccount;
+			if (next == null || next == account) return;
 			if (Signed(PositionOf(account)) != 0 || WorkingOrders(account).Count > 0)
 			{
 				SetStatus("Cierra la posicion y las ordenes antes de cambiar de cuenta.");
+				accountPickGuard = true;
+				try { if (account != null) accountPicker.DesiredAccount = account.Name; }
+				finally { accountPickGuard = false; }
 				return;
 			}
-			int idx = account == null ? -1 : all.FindIndex(a => a.Name == account.Name);
-			account = all[(idx + 1) % all.Count];
-			accountButton.Content = account.Name;
+			account = next;
 			HookAccount(account);
 			plan = null;
 		}
@@ -1496,12 +1517,24 @@ namespace NinjaTrader.NinjaScript.Indicators
 			if (hookedAccount != null)
 			{
 				try { hookedAccount.OrderUpdate -= OnOrderUpdate; } catch (Exception) { }
+				try { hookedAccount.PositionUpdate -= OnPositionUpdate; } catch (Exception) { }
 			}
 			hookedAccount = next;
 			if (hookedAccount != null)
 			{
 				try { hookedAccount.OrderUpdate += OnOrderUpdate; } catch (Exception) { }
+				try { hookedAccount.PositionUpdate += OnPositionUpdate; } catch (Exception) { }
 			}
+		}
+
+		private void OnPositionUpdate(object sender, PositionEventArgs e)
+		{
+			try
+			{
+				if (ChartControl != null)
+					ChartControl.Dispatcher.InvokeAsync(new Action(RefreshStopStory));
+			}
+			catch (Exception) { }
 		}
 
 		private void OnOrderUpdate(object sender, OrderEventArgs e)

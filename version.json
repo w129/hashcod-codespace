@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.70.5",
+  "version": "200.71.0",
   "channel": "stable",
-  "publishedAt": "2026-12-16T00:58:09Z",
+  "publishedAt": "2026-12-16T01:01:24Z",
   "history": [
+    {
+      "version": "200.71.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-16T01:01:24Z",
+      "title": "Cuenta del AddOn en NinjaTrader",
+      "changes": [
+        "El panel V2 elige la cuenta con el selector de NinjaTrader y sigue la posicion al momento.",
+        "El borde de las tarjetas de scripts usa el skin cuando NinjaTrader lo tiene."
+      ]
+    },
     {
       "version": "200.70.5",
       "channel": "stable",
@@ -482,15 +492,6 @@
         "Nuevo botón M↓ + PSOT en la barra de Markdown, a la derecha del ZIP: emite el mismo certificado que OpencriptG con el documento abierto como activo",
         "Mismos pasos: cuenta, titular, activo, códigos QR, texto y Code 128 con vista previa en vivo, y declaración",
         "Solo con la sesión del administrador; el documento nunca se sube, solo su SHA-512"
-      ]
-    },
-    {
-      "version": "200.45.3",
-      "channel": "stable",
-      "publishedAt": "2026-12-05T16:25:41Z",
-      "title": "Icono ZIP con insignia M↓ limpia",
-      "changes": [
-        "La insignia Markdown del botón Exportar como skill se redibujó con curvas limpias: borde recto, hueco uniforme y centrado con el archivo"
       ]
     }
   ]

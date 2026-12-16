@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.70.2",
+  "version": "200.70.3",
   "channel": "stable",
-  "publishedAt": "2026-12-16T00:06:32Z",
+  "publishedAt": "2026-12-16T00:25:00Z",
   "history": [
+    {
+      "version": "200.70.3",
+      "channel": "stable",
+      "publishedAt": "2026-12-16T00:25:00Z",
+      "title": "Caras Ink con nombre según el género",
+      "changes": [
+        "Los perfiles usan el estilo Ink, sin caras repetidas.",
+        "Un avatar masculino lleva nombre de varón y uno femenino lleva nombre de mujer.",
+        "En modo oscuro la tinta se invierte para seguir el tema."
+      ]
+    },
     {
       "version": "200.70.2",
       "channel": "stable",
@@ -479,16 +490,6 @@
       "title": "Skills de iconos",
       "changes": [
         "Las tres skills de iconos del dueño (keylines, curvas Bézier limpias y estilo de plataforma) quedan instaladas y se aplican al crear cualquier icono"
-      ]
-    },
-    {
-      "version": "200.45.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-05T15:48:18Z",
-      "title": "Exportar como skill (ZIP)",
-      "changes": [
-        "Nuevo botón M↓ + ZIP en la barra de Markdown del MCSI: descarga el documento como <nombre>/SKILL.md listo para Claude Code, Open Vetta y otros agentes",
-        "La cabecera sale en el formato abierto de Agent Skills (nombre con guiones, descripción, lo demás en metadata) y avisa si falta algo"
       ]
     }
   ]

@@ -50,7 +50,7 @@ $pgBars = ninjatrader8Bars($pgSource, ninjatrader8PropGuardAboutMap());
 check(count($pgBars) === 9 && str_contains($pgBars[0]['title'], 'Licencia'), 'las 9 barras de PropGuardShield se leen del archivo');
 
 $html = ninjatrader8PageHtml();
-check(str_contains($html, 'panel.css?v=27'), 'el CSS del panel no queda en una caché vieja');
+check(str_contains($html, 'panel.css?v=28'), 'el CSS del panel no queda en una caché vieja');
 check(str_contains($v2Css, 'backdrop-filter: blur(22px) saturate(180%)') && str_contains($v2Css, '.nt8-repo-card.nt8-repo-card--outline') && str_contains($v2Css, 'rgba(255, 255, 255, 0.22)') && !str_contains($v2Css, '#F8EADB 0%'), 'las tarjetas de biblioteca son cristal transparente, sin velo de color');
 check(str_contains($v2Css, '.nt8-topbar') && preg_match('/\.nt8-topbar\s*\{[^}]*z-index:\s*50/', $v2Css) === 1 && str_contains($v2Css, '.nt8-profile-pop') && preg_match('/\.nt8-profile-pop\s*\{[^}]*background:\s*var\(--nt8-surface\)/', $v2Css) === 1 && !str_contains($v2Css, '#F8EADB'), 'el elegidor de perfiles queda por delante y usa el color de la plataforma en los dos modos');
 check(str_contains($html, '<h3 class="nt8-repo-title">Trader Assistant</h3>') && str_contains($html, '<h3 class="nt8-repo-title">PropGuardShield</h3>') && str_contains($html, 'radial-gradient') === false, 'el HTML muestra Trader Assistant y PropGuardShield y no incrusta el fondo');
@@ -130,7 +130,10 @@ check(str_contains($body, 'id="open-manual"') && str_contains($body, 'M18 18c0 2
 $manualAt = strpos($body, 'id="open-manual"');
 $profileAt = strpos($body, 'id="nt8-profile"');
 $profileFaces = glob($root . '/ninjatrader8/profiles/*.svg') ?: [];
-check($manualAt !== false && $profileAt !== false && $manualAt < $profileAt && str_contains($body, 'data-nt8-profile-count="200"') && str_contains($body, 'sol-vega') && !str_contains($body, 'profiles/nora.svg') && count($profileFaces) === 200 && is_file($root . '/ninjatrader8/profiles/sol-vega.svg') && !is_file($root . '/ninjatrader8/profiles/nora.svg'), 'a la derecha del manual hay 200 perfiles distintos de los ejemplos de Inkfolk');
+$mateo = (string)file_get_contents($root . '/ninjatrader8/profiles/mateo-vega.svg');
+$elena = (string)file_get_contents($root . '/ninjatrader8/profiles/elena-vega.svg');
+check($manualAt !== false && $profileAt !== false && $manualAt < $profileAt && str_contains($body, 'data-nt8-profile-count="200"') && str_contains($body, 'mateo-vega') && str_contains($body, 'elena-vega') && str_contains($body, 'Mateo Vega') && str_contains($body, 'Elena Vega') && !str_contains($body, 'profiles/nora.svg') && count($profileFaces) === 200 && str_contains($mateo, 'aria-label="Ink avatar"') && str_contains($elena, 'aria-label="Ink avatar"') && !is_file($root . '/ninjatrader8/profiles/nora.svg') && !is_file($root . '/ninjatrader8/profiles/sol-vega.svg'), 'a la derecha del manual hay 200 caras Ink, con nombre masculino o femenino según la cara');
+check(str_contains($v2Css, '[data-theme="dark"] .nt8-profile-face') && str_contains($v2Css, 'invert(1) hue-rotate(180deg)'), 'las caras Ink se invierten en modo oscuro');
 check(str_contains($body, 'id="shadow-lock-btn"') && str_contains($body, 'id="shadow-whatsapp-btn"') && str_contains($body, 'id="propguard-lock-btn"') && str_contains($body, 'id="propguard-whatsapp-btn"') && str_contains($body, 'data-nt8-shadow-unlocked="0"'), 'candados Charm Icons y enlaces WhatsApp presentes en SSR para ambos paneles');
 check(str_contains($body, 'id="nt8-legal-info"') && str_contains($body, 'Plataforma creada por <strong>hashcodcodespace.dev</strong>, marca de <strong>DIKTATCART</strong>') && str_contains($body, '402-0936929-3') && str_contains($body, '3323LV-PF') && str_contains($body, '/legal/rnc.pdf') && str_contains($body, '/legal/mercantil.pdf'), 'pie de página incluye información legal, RNC, Registro Mercantil y marca DIKTATCART');
 [$rncPdfStatus, $rncPdfHeaders] = $get('/legal/rnc.pdf', 'HEAD');

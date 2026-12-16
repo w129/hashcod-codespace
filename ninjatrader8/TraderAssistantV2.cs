@@ -583,8 +583,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private TextBlock planText;
 		private TextBlock coachText;
 		private static readonly Brush PanelBg = MistBackground();
-		private static readonly Brush MistVeil = Freeze(Color.FromArgb(216, 7, 8, 10));
-		private static readonly Brush LineBrush = Freeze(Color.FromRgb(142, 139, 134));
+		private static readonly Brush MistVeil = Freeze(Color.FromRgb(45, 45, 45));
+		private static readonly Brush LineBrush = Freeze(Color.FromRgb(69, 69, 69));
 
 		private Border Fold(string title, bool open, UIElement body)
 		{
@@ -595,10 +595,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 			head.Children.Add(label);
 			Border header = new Border
 			{
-				Background = Freeze(Color.FromRgb(28, 28, 31)),
+				Background = Freeze(Color.FromRgb(50, 50, 50)),
 				Padding = new Thickness(8, 6, 8, 6),
 				Margin = new Thickness(0, 4, 0, 0),
-				CornerRadius = new CornerRadius(6),
+				CornerRadius = new CornerRadius(4),
 				Cursor = Cursors.Hand,
 				Child = head
 			};
@@ -621,14 +621,15 @@ namespace NinjaTrader.NinjaScript.Indicators
 			account = PickAccount();
 			HookAccount(account);
 			panel = new Grid { Width = 248, Margin = new Thickness(12, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
-			Border card = new Border { Background = PanelBg, BorderBrush = LineBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12), Padding = new Thickness(2) };
+			Border card = new Border { Background = PanelBg, BorderBrush = LineBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(2) };
+			card.SetValue(TextElement.FontFamilyProperty, new FontFamily("Segoe UI"));
 			StackPanel stack = new StackPanel();
 
 			Border header = new Border { Background = PanelBg, Padding = new Thickness(0, 0, 0, 6), Cursor = Cursors.SizeAll };
 			header.MouseLeftButtonDown += DragPanel;
 			StackPanel head = new StackPanel();
 			head.Children.Add(new TextBlock { Text = "Trader Assistant V2 · " + Instrument.MasterInstrument.Name, Foreground = Brushes.White, FontWeight = FontWeights.Bold, FontSize = 13 });
-			clockText = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0), TextWrapping = TextWrapping.Wrap };
+			clockText = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(200, 200, 200)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0), TextWrapping = TextWrapping.Wrap };
 			head.Children.Add(clockText);
 			header.Child = head;
 			stack.Children.Add(header);
@@ -636,7 +637,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			authButton = DarkButton("Autorizar", Color.FromRgb(185, 28, 28));
 			authButton.Click += delegate { ToggleAuthorization(); };
 			stack.Children.Add(authButton);
-			authLabel = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)), FontSize = 10, Margin = new Thickness(0, 3, 0, 6), TextWrapping = TextWrapping.Wrap };
+			authLabel = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(200, 200, 200)), FontSize = 10, Margin = new Thickness(0, 3, 0, 6), TextWrapping = TextWrapping.Wrap };
 			stack.Children.Add(authLabel);
 
 			stack.Children.Add(Caption("Que hace el stop"));
@@ -655,7 +656,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			stack.Children.Add(new TextBlock
 			{
 				Text = "Linea roja = stop real. Azul punteada = break even. Naranja = trailing. Este recuadro dice el ultimo cambio.",
-				Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)),
+				Foreground = new SolidColorBrush(Color.FromRgb(200, 200, 200)),
 				FontSize = 10,
 				TextWrapping = TextWrapping.Wrap,
 				Margin = new Thickness(2, 0, 2, 6)
@@ -679,17 +680,17 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 			exec.Children.Add(Caption("Instrumento"));
 			exec.Children.Add(ReadOnlyCell(Instrument.FullName));
-			accountButton = DarkButton(account == null ? "Sin cuenta" : account.Name, Color.FromRgb(52, 52, 56));
+			accountButton = DarkButton(account == null ? "Sin cuenta" : account.Name, Color.FromRgb(58, 58, 58));
 			accountButton.Click += delegate { CycleAccount(); };
 			exec.Children.Add(Caption("Cuenta (clic para cambiar)"));
 			exec.Children.Add(accountButton);
-			tifButton = DarkButton(tifNames[tifIndex], Color.FromRgb(52, 52, 56));
+			tifButton = DarkButton(tifNames[tifIndex], Color.FromRgb(58, 58, 58));
 			tifButton.Click += delegate { tifIndex = (tifIndex + 1) % tifNames.Length; tifButton.Content = tifNames[tifIndex]; };
 			exec.Children.Add(Caption("TIF (clic para cambiar)"));
 			exec.Children.Add(tifButton);
 
-			Button minus = DarkButton("-", Color.FromRgb(52, 52, 56));
-			Button plus = DarkButton("+", Color.FromRgb(52, 52, 56));
+			Button minus = DarkButton("-", Color.FromRgb(58, 58, 58));
+			Button plus = DarkButton("+", Color.FromRgb(58, 58, 58));
 			qtyText = new TextBlock { Text = qty.ToString(CultureInfo.InvariantCulture), Foreground = Brushes.White, FontWeight = FontWeights.Bold, FontSize = 14, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
 			minus.Click += delegate { if (qty > 1) qty--; qtyPinned = true; qtyText.Text = qty.ToString(CultureInfo.InvariantCulture); };
 			plus.Click += delegate { if (qty < 500) qty++; qtyPinned = true; qtyText.Text = qty.ToString(CultureInfo.InvariantCulture); };
@@ -705,14 +706,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 			stack.Children.Add(Fold("Ejecucion", true, exec));
 
 			StackPanel more = new StackPanel();
-			strategyButton = DarkButton(strategyNames[strategyIndex], Color.FromRgb(52, 52, 56));
+			strategyButton = DarkButton(strategyNames[strategyIndex], Color.FromRgb(58, 58, 58));
 			strategyButton.Click += delegate { strategyIndex = (strategyIndex + 1) % strategyNames.Length; strategyButton.Content = strategyNames[strategyIndex]; RefreshPlanText(); };
 			more.Children.Add(Caption("Estrategia (clic para cambiar)"));
 			more.Children.Add(strategyButton);
-			planText = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)), FontSize = 10, Margin = new Thickness(0, 3, 0, 0), TextWrapping = TextWrapping.Wrap };
+			planText = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(200, 200, 200)), FontSize = 10, Margin = new Thickness(0, 3, 0, 0), TextWrapping = TextWrapping.Wrap };
 			more.Children.Add(planText);
 
-			Button copyToggle = DarkButton(ActivarCopytrading ? "Copytrading ON" : "Copytrading OFF", Color.FromRgb(58, 70, 84));
+			Button copyToggle = DarkButton(ActivarCopytrading ? "Copytrading ON" : "Copytrading OFF", Color.FromRgb(0, 120, 212));
 			copyToggle.Click += delegate
 			{
 				ActivarCopytrading = !ActivarCopytrading;
@@ -725,8 +726,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 			copyBox = new TextBox
 			{
 				Text = CuentasSeguidoras ?? "",
-				Background = Freeze(Color.FromRgb(7, 8, 10)),
-				Foreground = Freeze(Color.FromRgb(230, 228, 223)),
+				Background = Freeze(Color.FromRgb(32, 32, 32)),
+				Foreground = Freeze(Color.FromRgb(255, 255, 255)),
 				BorderBrush = LineBrush,
 				BorderThickness = new Thickness(1),
 				Padding = new Thickness(6, 4, 6, 4),
@@ -746,14 +747,14 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 			StackPanel stopFold = new StackPanel();
 			StackPanel hours = new StackPanel();
-			clockMarkets = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)), FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2, 2, 2, 4) };
+			clockMarkets = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(200, 200, 200)), FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2, 2, 2, 4) };
 			hours.Children.Add(clockMarkets);
 			AddTradingFunctions(stopFold, hours, more);
 			stack.Children.Add(Fold("Gestion de stop", false, stopFold));
 			stack.Children.Add(Fold("Horarios y limites", false, hours));
 			stack.Children.Add(Fold("Ajustes", false, more));
 
-			Button save = DarkButton("Guardar como predeterminado", Color.FromRgb(52, 52, 56));
+			Button save = DarkButton("Guardar como predeterminado", Color.FromRgb(58, 58, 58));
 			save.Click += delegate { SaveDefaults(); SetStatus("Plantilla guardada. La proxima vez que cargues el indicador usa estos valores."); };
 			save.FontSize = 11;
 			stack.Children.Add(save);
@@ -761,7 +762,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			stack.Children.Add(new Border { Height = 1, Background = LineBrush, Margin = new Thickness(0, 8, 0, 6) });
 			coachText = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(212, 212, 216)), FontSize = 10, TextWrapping = TextWrapping.Wrap };
 			stack.Children.Add(coachText);
-			Button applyTip = DarkButton("Aplicar sugerencia (con confirmacion)", Color.FromRgb(52, 52, 56));
+			Button applyTip = DarkButton("Aplicar sugerencia (con confirmacion)", Color.FromRgb(58, 58, 58));
 			applyTip.Click += delegate { ApplySuggestion(); };
 			applyTip.FontSize = 10;
 			stack.Children.Add(applyTip);
@@ -787,7 +788,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (ChartControl == null || hotbar != null) return;
 			hotbar = new StackPanel { Orientation = Orientation.Vertical, Width = 210, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
-			Border box = new Border { Background = PanelBg, BorderBrush = LineBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), Padding = new Thickness(2) };
+			Border box = new Border { Background = PanelBg, BorderBrush = LineBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(2) };
 			Border hotVeil = new Border { Background = MistVeil, CornerRadius = new CornerRadius(8), Padding = new Thickness(6) };
 			StackPanel inner = new StackPanel();
 			hotStop = new TextBlock { Foreground = Brushes.White, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4), Text = "Stop del plano" };
@@ -851,7 +852,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private Button OrderButton(string text, string key)
 		{
-			Button b = DarkButton(text, Color.FromRgb(52, 52, 56));
+			Button b = DarkButton(text, Color.FromRgb(58, 58, 58));
 			b.IsEnabled = false;
 			b.Click += delegate { OnOrderClick(key); };
 			actionButtons.Add(b);
@@ -883,7 +884,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			border.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
 			border.SetValue(Border.BorderBrushProperty, new TemplateBindingExtension(Control.BorderBrushProperty));
 			border.SetValue(Border.BorderThicknessProperty, new TemplateBindingExtension(Control.BorderThicknessProperty));
-			border.SetValue(Border.CornerRadiusProperty, new CornerRadius(5));
+			border.SetValue(Border.CornerRadiusProperty, new CornerRadius(4));
 			border.SetValue(Border.PaddingProperty, new TemplateBindingExtension(Control.PaddingProperty));
 			FrameworkElementFactory cp = new FrameworkElementFactory(typeof(ContentPresenter));
 			cp.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
@@ -917,7 +918,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private static TextBlock Caption(string text)
 		{
-			return new TextBlock { Text = text, Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)), FontSize = 10, Margin = new Thickness(2, 6, 0, 1) };
+			return new TextBlock { Text = text, Foreground = new SolidColorBrush(Color.FromRgb(200, 200, 200)), FontSize = 10, Margin = new Thickness(2, 6, 0, 1) };
 		}
 
 		private string CopySizeLabel()
@@ -934,20 +935,20 @@ namespace NinjaTrader.NinjaScript.Indicators
 
 		private Button CycleButton(Func<string> label, Action step)
 		{
-			Button b = DarkButton(label(), Color.FromRgb(58, 70, 84));
+			Button b = DarkButton(label(), Color.FromRgb(0, 120, 212));
 			b.Click += delegate { step(); b.Content = label(); RefreshPlanText(); RequestPaint(); };
 			return b;
 		}
 
 		private Button SwitchButton(string onText, string offText, Func<bool> read, Action<bool> write)
 		{
-			Button b = DarkButton(read() ? onText : offText, read() ? Color.FromRgb(58, 70, 84) : Color.FromRgb(52, 52, 56));
+			Button b = DarkButton(read() ? onText : offText, read() ? Color.FromRgb(0, 120, 212) : Color.FromRgb(58, 58, 58));
 			b.Click += delegate
 			{
 				bool next = !read();
 				write(next);
 				b.Content = next ? onText : offText;
-				b.Background = Freeze(next ? Color.FromRgb(58, 70, 84) : Color.FromRgb(52, 52, 56));
+				b.Background = Freeze(next ? Color.FromRgb(0, 120, 212) : Color.FromRgb(58, 58, 58));
 				RefreshPlanText();
 				RequestPaint();
 			};
@@ -959,8 +960,8 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return new TextBox
 			{
 				Text = text,
-				Background = Freeze(Color.FromRgb(7, 8, 10)),
-				Foreground = Freeze(Color.FromRgb(230, 228, 223)),
+				Background = Freeze(Color.FromRgb(32, 32, 32)),
+				Foreground = Freeze(Color.FromRgb(255, 255, 255)),
 				BorderBrush = LineBrush,
 				BorderThickness = new Thickness(1),
 				Padding = new Thickness(6, 3, 6, 3),
@@ -1082,7 +1083,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			stack.Children.Add(PairRow(
 				SwitchButton("Ratios", "Ratios off", delegate { return VerRatios; }, delegate(bool v) { VerRatios = v; }),
 				SwitchButton("Etiquetas", "Etiquetas off", delegate { return VerEtiquetas; }, delegate(bool v) { VerEtiquetas = v; })));
-			Button atm = DarkButton("Guardar ATM del plano", Color.FromRgb(58, 70, 84));
+			Button atm = DarkButton("Guardar ATM del plano", Color.FromRgb(0, 120, 212));
 			atm.Click += delegate { WriteAtm(); SetStatus("Plantilla ATM escrita en Documentos\\NinjaTrader 8\\templates\\AtmStrategy. La orden la manda este panel, no el ATM."); };
 			stack.Children.Add(atm);
 		}
@@ -1109,7 +1110,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			return new Border
 			{
-				Background = Freeze(Color.FromRgb(42, 42, 46)),
+				Background = Freeze(Color.FromRgb(32, 32, 32)),
 				BorderBrush = LineBrush,
 				BorderThickness = new Thickness(1),
 				CornerRadius = new CornerRadius(4),
@@ -1131,21 +1132,11 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return brush;
 		}
 
+		// Superficie de aplicacion de WPF-UI (https://github.com/lepoco/wpfui, MIT): #202020.
+		// NinjaTrader 8 no puede referenciar esa libreria (.NET 8), asi que el panel pinta los mismos tonos.
 		private static Brush MistBackground()
 		{
-			LinearGradientBrush mist = new LinearGradientBrush
-			{
-				StartPoint = new Point(0.15, 0),
-				EndPoint = new Point(0.85, 1)
-			};
-			mist.GradientStops.Add(new GradientStop(Color.FromRgb(7, 8, 10), 0));
-			mist.GradientStops.Add(new GradientStop(Color.FromRgb(7, 8, 10), 0.18));
-			mist.GradientStops.Add(new GradientStop(Color.FromRgb(28, 34, 42), 0.48));
-			mist.GradientStops.Add(new GradientStop(Color.FromRgb(58, 70, 84), 0.74));
-			mist.GradientStops.Add(new GradientStop(Color.FromRgb(142, 139, 134), 0.9));
-			mist.GradientStops.Add(new GradientStop(Color.FromRgb(230, 228, 223), 1));
-			if (mist.CanFreeze) mist.Freeze();
-			return mist;
+			return Freeze(Color.FromRgb(32, 32, 32));
 		}
 
 		private static Brush HexBrush(string hex, byte r, byte g, byte b)

@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.70.1",
+  "version": "200.70.2",
   "channel": "stable",
-  "publishedAt": "2026-12-15T23:55:58Z",
+  "publishedAt": "2026-12-16T00:06:32Z",
   "history": [
+    {
+      "version": "200.70.2",
+      "channel": "stable",
+      "publishedAt": "2026-12-16T00:06:32Z",
+      "title": "Trader Assistant V2 en un clic",
+      "changes": [
+        "La confirmación de cada orden viene apagada: un clic envía la operación.",
+        "Al cargar se escribe una plantilla ATM que NinjaTrader puede abrir.",
+        "El panel queda en secciones y el reloj muestra Globex, Nueva York, Londres y Tokio.",
+        "Al mover el plano, la cantidad se empuja a Chart Trader."
+      ]
+    },
     {
       "version": "200.70.1",
       "channel": "stable",
@@ -477,17 +489,6 @@
       "changes": [
         "Nuevo botón M↓ + ZIP en la barra de Markdown del MCSI: descarga el documento como <nombre>/SKILL.md listo para Claude Code, Open Vetta y otros agentes",
         "La cabecera sale en el formato abierto de Agent Skills (nombre con guiones, descripción, lo demás en metadata) y avisa si falta algo"
-      ]
-    },
-    {
-      "version": "200.44.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-05T15:25:52Z",
-      "title": "Traductor al inglés más fiable",
-      "changes": [
-        "Una frase terminada (. ! ? …) pasa al inglés tras una pausa, sin tener que pulsar Enter",
-        "Alt+Enter traduce ya la línea o la selección, también lo escrito antes de encender el traductor",
-        "Se conservan emojis, citas dentro de listas y tablas dentro de una cita"
       ]
     }
   ]

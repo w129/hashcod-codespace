@@ -68,6 +68,21 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return brush;
 		}
 
+		// Borde del skin, como el AddOn (https://github.com/HalfTick/NinjaTraderAddOnProject, MIT).
+		private static Brush SkinBrush(string key, Brush fallback)
+		{
+			try
+			{
+				if (Application.Current != null)
+				{
+					Brush skin = Application.Current.TryFindResource(key) as Brush;
+					if (skin != null) return skin;
+				}
+			}
+			catch (Exception) { }
+			return fallback;
+		}
+
 		private void UpdateHud(string text)
 		{
 			lastHudText = text ?? "";
@@ -90,7 +105,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			{
 				// Superficie Fluent de WPF-UI (https://github.com/lepoco/wpfui, MIT): #2D2D2D, borde #454545, radio 8.
 				Background = FrozenBrush(45, 45, 45),
-				BorderBrush = FrozenBrush(69, 69, 69),
+				BorderBrush = SkinBrush("BorderThinBrush", FrozenBrush(69, 69, 69)),
 				BorderThickness = new Thickness(1),
 				CornerRadius = new CornerRadius(8),
 				Padding = new Thickness(12, 10, 12, 10),

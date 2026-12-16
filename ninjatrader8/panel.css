@@ -1661,11 +1661,7 @@ details.bar pre {
   border-radius: 50%;
   object-fit: cover;
   display: block;
-  background: var(--nt8-surface-muted);
-}
-
-[data-theme="dark"] .nt8-profile-face {
-  filter: invert(1) hue-rotate(180deg);
+  background: transparent;
 }
 
 .nt8-profile-pop {
@@ -3354,33 +3350,36 @@ html:not([data-theme="dark"]) .nt8-repo-card.nt8-repo-card--default:hover,
   color: #E6E4DF;
 }
 
-/* Cristal liquido de las tarjetas de biblioteca: transparente, sin velo de color. */
+/* Tarjetas de biblioteca: cristal, pero opacas lo bastante para que el texto
+   no se pierda sobre el degradado del fondo. */
 html:not([data-theme="dark"]) .nt8-repo-card.nt8-repo-card--outline {
-  background: rgba(255, 255, 255, 0.22);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: var(--nt8-ink);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 8px 24px rgba(9, 9, 11, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 10px 24px rgba(9, 9, 11, 0.08);
 }
 
 html:not([data-theme="dark"]) .nt8-repo-card.nt8-repo-card--outline:hover {
-  background: rgba(255, 255, 255, 0.3);
-  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.9);
 }
 
 [data-theme="dark"] .nt8-repo-card.nt8-repo-card--outline {
-  background: rgba(18, 18, 21, 0.28);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(18, 18, 21, 0.88);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--nt8-ink);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 10px 28px rgba(0, 0, 0, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 28px rgba(0, 0, 0, 0.4);
 }
 
 [data-theme="dark"] .nt8-repo-card.nt8-repo-card--outline:hover {
-  background: rgba(18, 18, 21, 0.4);
+  background: rgba(24, 24, 27, 0.94);
   border-color: rgba(255, 255, 255, 0.28);
 }

@@ -113,7 +113,7 @@
       "file": "TraderAssistantV2.cs",
       "class_name": "TraderAssistantV2",
       "name": "Trader Assistant V2",
-      "about": "Plano de riesgo dibujado sobre el gráfico: contratos por dinero o porcentaje, tope, hasta 5 objetivos, cantidad en Chart Trader, sugerencia de micros, comisiones, límite diario y drawdown. Copytrading a cuentas seguidoras. Panel con degradado Titanium Mist. Ninguna orden sale sin autorizar y confirmar; el gráfico muestra la línea del stop real y si está en inicial, break even o trailing.",
+      "about": "Panel oscuro por secciones (ejecución, stop, horarios). Contratos por dinero o porcentaje, stop real, break even y trailing. La confirmación de cada orden viene apagada. Al cargar escribe una plantilla ATM que NinjaTrader puede abrir y empuja la cantidad a Chart Trader al mover el plano.",
       "category": "core",
       "category_label": "Panel principal",
       "featured": true,
@@ -125,10 +125,10 @@
         "copytrading",
         "degradado"
       ],
-      "lines": 3297,
-      "bytes": 133011,
-      "size_label": "129.9 KB",
-      "sha256": "3c48915e0e72261b23ca55ca562fabe1c0a065ee87e09d186201143944793f72"
+      "lines": 3510,
+      "bytes": 144327,
+      "size_label": "140.9 KB",
+      "sha256": "c3826f60f57a53ba202de372766af56876bc9bbcb58fa52ea6b912d087e4b662"
     },
     {
       "file": "RccPriorDay.cs",

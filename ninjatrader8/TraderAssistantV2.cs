@@ -1,6 +1,7 @@
 // Trader Assistant V2 para NinjaTrader 8 (C# 7.3).
-// Panel oscuro + plano de riesgo. Ninguna orden sale sin Autorizar y sin la ventana
-// "Efectuar operacion". El stop es una orden real: la linea en el grafico es su precio
+// Panel oscuro en secciones. Ninguna orden sale sin Autorizar.
+// La ventana "Efectuar operacion" solo sale si Confirmar ordenes esta encendido (apagado por defecto).
+// El stop es una orden real: la linea en el grafico es su precio
 // y el recuadro dice que esta haciendo (inicial, break even o trailing).
 #region Using declarations
 using System;
@@ -210,6 +211,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 		public bool AutoChartTrader { get; set; }
 
 		[NinjaScriptProperty]
+		[Display(Name = "Confirmar ordenes", GroupName = "Ejecucion", Order = 1)]
+		public bool ConfirmarOrdenes { get; set; }
+
+		[NinjaScriptProperty]
 		[Display(Name = "Sugerir micro si el estandar da 0", GroupName = "Riesgo", Order = 7)]
 		public bool SugerirMicro { get; set; }
 
@@ -400,7 +405,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			if (State == State.SetDefaults)
 			{
 				Name = "Trader Assistant V2";
-				Description = "Plano de riesgo y stop visible. No envia ordenes sin autorizar y confirmar.";
+				Description = "Panel oscuro por secciones. No envia ordenes sin autorizar. La confirmacion es opcional y viene apagada.";
 				Calculate = Calculate.OnEachTick;
 				IsOverlay = true;
 				DisplayInDataBox = false;
@@ -427,6 +432,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				MaxContratos = 0;
 				AutoCantidad = true;
 				AutoChartTrader = true;
+				ConfirmarOrdenes = false;
 				SugerirMicro = true;
 				ComisionPorLado = 0;
 				SlippageTicks = 0;
@@ -469,6 +475,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			else if (State == State.DataLoaded)
 			{
 				LoadDefaults();
+				EnsureAtmFile();
 			}
 			else if (State == State.Realtime)
 			{
@@ -539,7 +546,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 			string text = "Vas a AUTORIZAR a Trader Assistant V2 para preparar ordenes en la cuenta "
 				+ (account == null ? "(sin cuenta)" : account.Name) + " sobre " + Instrument.FullName + ".\n\n"
 				+ "El stop es una orden real. En el grafico veras su linea y un texto que dice si esta inicial, en break even o en trailing.\n\n"
-				+ "Aun con la autorizacion, CADA orden pide confirmar. La autorizacion se pierde al recargar el indicador.";
+				+ (ConfirmarOrdenes
+					? "La confirmacion de cada orden esta encendida. La autorizacion se pierde al recargar el indicador."
+					: "La confirmacion esta apagada: cada clic envia la orden. La autorizacion se pierde al recargar el indicador.");
 			if (ShowDialogBox("Autorizar Trader Assistant V2", text, "Autorizar", "No autorizar"))
 			{
 				authorized = true;
@@ -551,7 +560,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 		{
 			if (authButton != null) authButton.Content = authorized ? "Autorizado (clic para revocar)" : "Autorizar";
 			if (authButton != null) authButton.Background = authorized ? new SolidColorBrush(Color.FromRgb(21, 128, 61)) : new SolidColorBrush(Color.FromRgb(185, 28, 28));
-			if (authLabel != null) authLabel.Text = authorized ? "Cada orden pedira tu confirmacion. El stop se dibuja al enviarse." : "Sin autorizacion: los botones estan bloqueados.";
+			if (authLabel != null) authLabel.Text = !authorized
+				? "Sin autorizacion: los botones estan bloqueados."
+				: (ConfirmarOrdenes ? "Cada orden pedira confirmacion. El stop se dibuja al enviarse." : "Un clic envia la orden. El stop se dibuja al enviarse.");
 			foreach (Button b in actionButtons) b.IsEnabled = authorized;
 		}
 		#endregion
@@ -568,11 +579,41 @@ namespace NinjaTrader.NinjaScript.Indicators
 		private Button strategyButton;
 		private TextBlock statusText;
 		private TextBlock clockText;
+		private TextBlock clockMarkets;
 		private TextBlock planText;
 		private TextBlock coachText;
 		private static readonly Brush PanelBg = MistBackground();
 		private static readonly Brush MistVeil = Freeze(Color.FromArgb(216, 7, 8, 10));
 		private static readonly Brush LineBrush = Freeze(Color.FromRgb(142, 139, 134));
+
+		private Border Fold(string title, bool open, UIElement body)
+		{
+			TextBlock arrow = new TextBlock { Text = open ? "▾" : "▸", Foreground = Brushes.White, FontSize = 12, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center };
+			TextBlock label = new TextBlock { Text = title, Foreground = Brushes.White, FontSize = 12, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+			StackPanel head = new StackPanel { Orientation = Orientation.Horizontal };
+			head.Children.Add(arrow);
+			head.Children.Add(label);
+			Border header = new Border
+			{
+				Background = Freeze(Color.FromRgb(28, 28, 31)),
+				Padding = new Thickness(8, 6, 8, 6),
+				Margin = new Thickness(0, 4, 0, 0),
+				CornerRadius = new CornerRadius(6),
+				Cursor = Cursors.Hand,
+				Child = head
+			};
+			Border box = new Border { Child = body, Visibility = open ? Visibility.Visible : Visibility.Collapsed, Margin = new Thickness(2, 4, 0, 2) };
+			header.MouseLeftButtonDown += delegate
+			{
+				bool show = box.Visibility != Visibility.Visible;
+				box.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+				arrow.Text = show ? "▾" : "▸";
+			};
+			StackPanel wrap = new StackPanel();
+			wrap.Children.Add(header);
+			wrap.Children.Add(box);
+			return new Border { Child = wrap, Margin = new Thickness(0, 2, 0, 2) };
+		}
 
 		private void BuildPanel()
 		{
@@ -587,7 +628,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			header.MouseLeftButtonDown += DragPanel;
 			StackPanel head = new StackPanel();
 			head.Children.Add(new TextBlock { Text = "Trader Assistant V2 · " + Instrument.MasterInstrument.Name, Foreground = Brushes.White, FontWeight = FontWeights.Bold, FontSize = 13 });
-			clockText = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0) };
+			clockText = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)), FontSize = 10.5, Margin = new Thickness(0, 2, 0, 0), TextWrapping = TextWrapping.Wrap };
 			head.Children.Add(clockText);
 			header.Child = head;
 			stack.Children.Add(header);
@@ -620,11 +661,12 @@ namespace NinjaTrader.NinjaScript.Indicators
 				Margin = new Thickness(2, 0, 2, 6)
 			});
 
-			stack.Children.Add(PairRow(OrderButton("Buy Mkt", "BuyMkt"), OrderButton("Sell Mkt", "SellMkt")));
-			stack.Children.Add(PairRow(OrderButton("Buy Lmt", "BuyLmt"), OrderButton("Sell Lmt", "SellLmt")));
-			stack.Children.Add(PairRow(OrderButton("Buy Ask", "BuyAsk"), OrderButton("Sell Ask", "SellAsk")));
-			stack.Children.Add(PairRow(OrderButton("Buy Bid", "BuyBid"), OrderButton("Sell Bid", "SellBid")));
-			stack.Children.Add(PairRow(OrderButton("Rev", "Rev"), OrderButton("Close", "Close")));
+			StackPanel exec = new StackPanel();
+			exec.Children.Add(PairRow(OrderButton("Buy Mkt", "BuyMkt"), OrderButton("Sell Mkt", "SellMkt")));
+			exec.Children.Add(PairRow(OrderButton("Buy Lmt", "BuyLmt"), OrderButton("Sell Lmt", "SellLmt")));
+			exec.Children.Add(PairRow(OrderButton("Buy Ask", "BuyAsk"), OrderButton("Sell Ask", "SellAsk")));
+			exec.Children.Add(PairRow(OrderButton("Buy Bid", "BuyBid"), OrderButton("Sell Bid", "SellBid")));
+			exec.Children.Add(PairRow(OrderButton("Rev", "Rev"), OrderButton("Close", "Close")));
 
 			stateText = new TextBlock { Text = "Flat", Foreground = Brushes.White, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center };
 			pnlText = new TextBlock { Text = "$ 0.00", Foreground = Brushes.White, FontWeight = FontWeights.Bold, FontSize = 13, HorizontalAlignment = HorizontalAlignment.Center };
@@ -633,18 +675,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 			pnlStack.Children.Add(stateText);
 			pnlStack.Children.Add(pnlText);
 			pnlBox.Child = pnlStack;
-			stack.Children.Add(pnlBox);
+			exec.Children.Add(pnlBox);
 
-			stack.Children.Add(Caption("Instrumento"));
-			stack.Children.Add(ReadOnlyCell(Instrument.FullName));
+			exec.Children.Add(Caption("Instrumento"));
+			exec.Children.Add(ReadOnlyCell(Instrument.FullName));
 			accountButton = DarkButton(account == null ? "Sin cuenta" : account.Name, Color.FromRgb(52, 52, 56));
 			accountButton.Click += delegate { CycleAccount(); };
-			stack.Children.Add(Caption("Cuenta (clic para cambiar)"));
-			stack.Children.Add(accountButton);
+			exec.Children.Add(Caption("Cuenta (clic para cambiar)"));
+			exec.Children.Add(accountButton);
 			tifButton = DarkButton(tifNames[tifIndex], Color.FromRgb(52, 52, 56));
 			tifButton.Click += delegate { tifIndex = (tifIndex + 1) % tifNames.Length; tifButton.Content = tifNames[tifIndex]; };
-			stack.Children.Add(Caption("TIF (clic para cambiar)"));
-			stack.Children.Add(tifButton);
+			exec.Children.Add(Caption("TIF (clic para cambiar)"));
+			exec.Children.Add(tifButton);
 
 			Button minus = DarkButton("-", Color.FromRgb(52, 52, 56));
 			Button plus = DarkButton("+", Color.FromRgb(52, 52, 56));
@@ -657,15 +699,18 @@ namespace NinjaTrader.NinjaScript.Indicators
 			qtyRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(44) });
 			Grid.SetColumn(minus, 0); Grid.SetColumn(qtyText, 1); Grid.SetColumn(plus, 2);
 			qtyRow.Children.Add(minus); qtyRow.Children.Add(qtyText); qtyRow.Children.Add(plus);
-			stack.Children.Add(Caption("Cantidad (el plano la actualiza si no la fijas con +/-)"));
-			stack.Children.Add(qtyRow);
+			exec.Children.Add(Caption("Cantidad (el plano la actualiza si no la fijas con +/-)"));
+			exec.Children.Add(qtyRow);
+			exec.Children.Add(SwitchButton("Confirmar ON", "Confirmar OFF", delegate { return ConfirmarOrdenes; }, delegate(bool v) { ConfirmarOrdenes = v; RefreshAuthState(); }));
+			stack.Children.Add(Fold("Ejecucion", true, exec));
 
+			StackPanel more = new StackPanel();
 			strategyButton = DarkButton(strategyNames[strategyIndex], Color.FromRgb(52, 52, 56));
 			strategyButton.Click += delegate { strategyIndex = (strategyIndex + 1) % strategyNames.Length; strategyButton.Content = strategyNames[strategyIndex]; RefreshPlanText(); };
-			stack.Children.Add(Caption("Estrategia (clic para cambiar)"));
-			stack.Children.Add(strategyButton);
+			more.Children.Add(Caption("Estrategia (clic para cambiar)"));
+			more.Children.Add(strategyButton);
 			planText = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)), FontSize = 10, Margin = new Thickness(0, 3, 0, 0), TextWrapping = TextWrapping.Wrap };
-			stack.Children.Add(planText);
+			more.Children.Add(planText);
 
 			Button copyToggle = DarkButton(ActivarCopytrading ? "Copytrading ON" : "Copytrading OFF", Color.FromRgb(58, 70, 84));
 			copyToggle.Click += delegate
@@ -673,10 +718,10 @@ namespace NinjaTrader.NinjaScript.Indicators
 				ActivarCopytrading = !ActivarCopytrading;
 				copyToggle.Content = ActivarCopytrading ? "Copytrading ON" : "Copytrading OFF";
 				if (copyBox != null) CuentasSeguidoras = copyBox.Text ?? "";
-				SetStatus(ActivarCopytrading ? "Copytrading activo. Las seguidoras reciben la misma orden al confirmar." : "Copytrading apagado. Solo opera la cuenta del panel.");
+				SetStatus(ActivarCopytrading ? "Copytrading activo. Las seguidoras reciben la misma orden." : "Copytrading apagado. Solo opera la cuenta del panel.");
 			};
-			stack.Children.Add(Caption("Copytrading (igual, riesgo propio o Nombre:cantidad)"));
-			stack.Children.Add(copyToggle);
+			more.Children.Add(Caption("Copytrading (igual, riesgo propio o Nombre:cantidad)"));
+			more.Children.Add(copyToggle);
 			copyBox = new TextBox
 			{
 				Text = CuentasSeguidoras ?? "",
@@ -690,16 +735,23 @@ namespace NinjaTrader.NinjaScript.Indicators
 				CaretBrush = Brushes.White
 			};
 			copyBox.TextChanged += delegate { CuentasSeguidoras = copyBox.Text ?? ""; };
-			stack.Children.Add(copyBox);
-			stack.Children.Add(PairRow(
+			more.Children.Add(copyBox);
+			more.Children.Add(PairRow(
 				CycleButton(CopySizeLabel, delegate { TamanoCopia = TamanoCopia == Tav2CopySize.Igual ? Tav2CopySize.RiesgoPropio : TamanoCopia == Tav2CopySize.RiesgoPropio ? Tav2CopySize.AsignacionManual : Tav2CopySize.Igual; }),
 				CycleButton(CopyStopLabel, delegate { StopCopia = StopCopia == Tav2CopyStop.Replicada ? Tav2CopyStop.Local : Tav2CopyStop.Replicada; })));
 			TextBox topeCopia = NumBox(TopeCopia.ToString(CultureInfo.InvariantCulture));
 			OnNum(topeCopia, delegate(double v) { TopeCopia = (int)v; });
-			stack.Children.Add(Caption("Tope por seguidora (0 = sin tope)"));
-			stack.Children.Add(topeCopia);
+			more.Children.Add(Caption("Tope por seguidora (0 = sin tope)"));
+			more.Children.Add(topeCopia);
 
-			AddTradingFunctions(stack);
+			StackPanel stopFold = new StackPanel();
+			StackPanel hours = new StackPanel();
+			clockMarkets = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(161, 161, 170)), FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2, 2, 2, 4) };
+			hours.Children.Add(clockMarkets);
+			AddTradingFunctions(stopFold, hours, more);
+			stack.Children.Add(Fold("Gestion de stop", false, stopFold));
+			stack.Children.Add(Fold("Horarios y limites", false, hours));
+			stack.Children.Add(Fold("Ajustes", false, more));
 
 			Button save = DarkButton("Guardar como predeterminado", Color.FromRgb(52, 52, 56));
 			save.Click += delegate { SaveDefaults(); SetStatus("Plantilla guardada. La proxima vez que cargues el indicador usa estos valores."); };
@@ -954,7 +1006,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			return g;
 		}
 
-		private void AddTradingFunctions(StackPanel stack)
+		private void AddTradingFunctions(StackPanel stopStack, StackPanel hoursStack, StackPanel stack)
 		{
 			stack.Children.Add(Caption("Riesgo: dinero o % de la cuenta. El plano redondea al entero mas cercano."));
 			stack.Children.Add(SwitchButton("Riesgo %", "Riesgo $", delegate { return ModoRiesgo == Tav2RiskMode.Porcentaje; }, delegate(bool on) { ModoRiesgo = on ? Tav2RiskMode.Porcentaje : Tav2RiskMode.Dinero; }));
@@ -978,12 +1030,12 @@ namespace NinjaTrader.NinjaScript.Indicators
 			OnNum(slip, delegate(double v) { SlippageTicks = (int)v; });
 			stack.Children.Add(PairRowBox("Comision", comision, "Slip ticks", slip));
 
-			stack.Children.Add(Caption("Fondeo: si el trade se pasa, no calcula ni envia"));
+			hoursStack.Children.Add(Caption("Fondeo: si el trade se pasa, no calcula ni envia"));
 			TextBox daily = NumBox(PerdidaMaximaDiaria.ToString(CultureInfo.InvariantCulture));
 			TextBox dd = NumBox(TrailingDrawdownMax.ToString(CultureInfo.InvariantCulture));
 			OnNum(daily, delegate(double v) { PerdidaMaximaDiaria = v; });
 			OnNum(dd, delegate(double v) { TrailingDrawdownMax = v; });
-			stack.Children.Add(PairRowBox("Perdida dia", daily, "Drawdown", dd));
+			hoursStack.Children.Add(PairRowBox("Perdida dia", daily, "Drawdown", dd));
 
 			stack.Children.Add(Caption("Hasta 5 objetivos: ratio R y % de contratos"));
 			stack.Children.Add(TpEditor("TP1", delegate { return Tp1On; }, delegate(bool v) { Tp1On = v; }, delegate { return Tp1R; }, delegate(double v) { Tp1R = v; }, delegate { return Tp1Pct; }, delegate(int v) { Tp1Pct = v; }));
@@ -992,20 +1044,20 @@ namespace NinjaTrader.NinjaScript.Indicators
 			stack.Children.Add(TpEditor("TP4", delegate { return Tp4On; }, delegate(bool v) { Tp4On = v; }, delegate { return Tp4R; }, delegate(double v) { Tp4R = v; }, delegate { return Tp4Pct; }, delegate(int v) { Tp4Pct = v; }));
 			stack.Children.Add(TpEditor("TP5", delegate { return Tp5On; }, delegate(bool v) { Tp5On = v; }, delegate { return Tp5R; }, delegate(double v) { Tp5R = v; }, delegate { return Tp5Pct; }, delegate(int v) { Tp5Pct = v; }));
 
-			stack.Children.Add(Caption("Despues de entrar: break even y trailing. El stop real se mueve."));
-			stack.Children.Add(SwitchButton("Gestion auto ON", "Gestion auto OFF", delegate { return GestionAutomatica; }, delegate(bool v) { GestionAutomatica = v; }));
+			stopStack.Children.Add(Caption("Despues de entrar: break even y trailing. El stop real se mueve."));
+			stopStack.Children.Add(SwitchButton("Gestion auto ON", "Gestion auto OFF", delegate { return GestionAutomatica; }, delegate(bool v) { GestionAutomatica = v; }));
 			TextBox be = NumBox(BreakEvenEnR.ToString(CultureInfo.InvariantCulture));
 			TextBox beTicks = NumBox(BeOffsetTicks.ToString(CultureInfo.InvariantCulture));
 			OnNum(be, delegate(double v) { BreakEvenEnR = v; });
 			OnNum(beTicks, delegate(double v) { BeOffsetTicks = (int)v; });
-			stack.Children.Add(PairRowBox("BE en R", be, "BE ticks", beTicks));
-			stack.Children.Add(SwitchButton("BE en TP1 ON", "BE en TP1 OFF", delegate { return BeEnTp1; }, delegate(bool v) { BeEnTp1 = v; }));
+			stopStack.Children.Add(PairRowBox("BE en R", be, "BE ticks", beTicks));
+			stopStack.Children.Add(SwitchButton("BE en TP1 ON", "BE en TP1 OFF", delegate { return BeEnTp1; }, delegate(bool v) { BeEnTp1 = v; }));
 			TextBox trailFrom = NumBox(TrailingDesdeR.ToString(CultureInfo.InvariantCulture));
 			TextBox trailDist = NumBox(DistanciaTrailingR.ToString(CultureInfo.InvariantCulture));
 			OnNum(trailFrom, delegate(double v) { TrailingDesdeR = v; });
 			OnNum(trailDist, delegate(double v) { DistanciaTrailingR = v; });
-			stack.Children.Add(PairRowBox("Trail desde R", trailFrom, "Distancia R", trailDist));
-			stack.Children.Add(SwitchButton("Trail ATR", "Trail estructura", delegate { return ModoTrailing == Tav2TrailMode.Atr; }, delegate(bool v) { ModoTrailing = v ? Tav2TrailMode.Atr : Tav2TrailMode.Estructura; }));
+			stopStack.Children.Add(PairRowBox("Trail desde R", trailFrom, "Distancia R", trailDist));
+			stopStack.Children.Add(SwitchButton("Trail ATR", "Trail estructura", delegate { return ModoTrailing == Tav2TrailMode.Atr; }, delegate(bool v) { ModoTrailing = v ? Tav2TrailMode.Atr : Tav2TrailMode.Estructura; }));
 
 			stack.Children.Add(Caption("Iman del plano, alerta y lo que se lee en el grafico"));
 			stack.Children.Add(SwitchButton("Iman ON", "Iman OFF", delegate { return ImanActivo; }, delegate(bool v) { ImanActivo = v; }));
@@ -1326,7 +1378,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 					: "Copytrading: la misma operacion y el stop se copian a " + string.Join(", ", followers.ConvertAll(a => a.Name)) + ".");
 			}
 			foreach (string w in warnings) sb.AppendLine("Aviso: " + w);
-			if (!ShowDialogBox("Efectuar operacion", sb.ToString().TrimEnd(), "Confirmar", "Cancelar"))
+			if (ConfirmarOrdenes && !ShowDialogBox("Efectuar operacion", sb.ToString().TrimEnd(), "Confirmar", "Cancelar"))
 			{
 				SetStatus("Operacion cancelada. No se envio ninguna orden ni el stop.");
 				return;
@@ -1371,7 +1423,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			string text = "CERRAR TODO en " + account.Name + " (" + Instrument.FullName + ")\n"
 				+ (signed == 0 ? "Sin posicion abierta." : "Posicion: " + signed + " contratos.") + "\nOrdenes en espera a cancelar: " + working.Count
 				+ "\nLa linea del stop desaparece al cerrar.";
-			if (!ShowDialogBox("Efectuar operacion", text, "Confirmar", "Cancelar")) { SetStatus("Cierre cancelado por el usuario."); return; }
+			if (ConfirmarOrdenes && !ShowDialogBox("Efectuar operacion", text, "Confirmar", "Cancelar")) { SetStatus("Cierre cancelado por el usuario."); return; }
 			if (working.Count > 0) account.Cancel(working.ToArray());
 			if (signed != 0) account.Flatten(new List<Instrument> { Instrument });
 			CopyFlatten();
@@ -1392,7 +1444,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 			string text = "REVERTIR posicion en " + account.Name + " (" + Instrument.FullName + ")\n"
 				+ "Hoy: " + (signed > 0 ? "Largo " : "Corto ") + Math.Abs(signed) + "\nOrden: " + action + " " + total + " a mercado.\n"
 				+ "El stop anterior se cancela. La reversa NO crea un stop nuevo: queda desprotegida hasta que armes otro plano.";
-			if (!ShowDialogBox("Efectuar operacion", text, "Confirmar", "Cancelar")) { SetStatus("Reversa cancelada por el usuario."); return; }
+			if (ConfirmarOrdenes && !ShowDialogBox("Efectuar operacion", text, "Confirmar", "Cancelar")) { SetStatus("Reversa cancelada por el usuario."); return; }
 			List<Order> working = WorkingOrders(account);
 			if (working.Count > 0) account.Cancel(working.ToArray());
 			Order order = account.CreateOrder(Instrument, action, OrderType.Market, OrderEntry.Manual, TimeInForce.Day, total, 0, 0, "", "TAV2-REV", DateTime.MaxValue, null);
@@ -2655,41 +2707,158 @@ namespace NinjaTrader.NinjaScript.Indicators
 			}
 		}
 
+		private string AtmPath()
+		{
+			string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "NinjaTrader 8", "templates", "AtmStrategy");
+			Directory.CreateDirectory(dir);
+			return Path.Combine(dir, "TraderAssistantV2.xml");
+		}
+
+		private void EnsureAtmFile()
+		{
+			try
+			{
+				string path = AtmPath();
+				if (File.Exists(path))
+				{
+					string raw = File.ReadAllText(path);
+					if (raw.Contains("<NinjaTrader>") && raw.Contains("<Brackets>") && raw.Contains("<Target>")) return;
+				}
+				WriteAtmFile(1, 20, new int[] { 1 }, new int[] { 40 });
+			}
+			catch (Exception) { }
+		}
+
 		private void WriteAtm()
 		{
 			try
 			{
-				if (plan == null) return;
+				if (plan == null || MinTick() <= 0)
+				{
+					EnsureAtmFile();
+					return;
+				}
 				double tick = MinTick();
-				if (tick <= 0) return;
 				int stopTicks = Math.Max(1, (int)Math.Round(plan.StopPts / tick));
 				int[] parts = SplitContracts(Math.Max(1, plan.Contracts), plan.Weights ?? new int[] { 100 });
-				StringBuilder sb = new StringBuilder();
-				sb.AppendLine("<?xml version=\"1.0\" encoding=\"utf-8\"?>");
-				sb.AppendLine("<AtmStrategy>");
-				sb.AppendLine("  <Template>TraderAssistantV2</Template>");
-				sb.AppendLine("  <TimeInForce>Day</TimeInForce>");
-				sb.AppendLine("  <CalculationMode>Ticks</CalculationMode>");
-				sb.AppendLine("  <Brackets>");
 				double[] ratios = plan.Ratios ?? new double[] { 1 };
+				List<int> qtys = new List<int>();
+				List<int> targets = new List<int>();
 				for (int i = 0; i < parts.Length; i++)
 				{
 					if (parts[i] <= 0) continue;
 					double ratio = i < ratios.Length && ratios[i] > 0 ? ratios[i] : 1;
-					int targetTicks = Math.Max(1, (int)Math.Round(plan.StopPts * ratio / tick));
-					sb.AppendLine("    <Bracket>");
-					sb.AppendLine("      <Quantity>" + parts[i] + "</Quantity>");
-					sb.AppendLine("      <StopLoss>" + stopTicks + "</StopLoss>");
-					sb.AppendLine("      <ProfitTarget>" + targetTicks + "</ProfitTarget>");
-					sb.AppendLine("    </Bracket>");
+					qtys.Add(parts[i]);
+					targets.Add(Math.Max(1, (int)Math.Round(plan.StopPts * ratio / tick)));
 				}
-				sb.AppendLine("  </Brackets>");
-				sb.AppendLine("</AtmStrategy>");
-				string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "NinjaTrader 8", "templates", "AtmStrategy");
-				Directory.CreateDirectory(dir);
-				File.WriteAllText(Path.Combine(dir, "TraderAssistantV2.xml"), sb.ToString(), Encoding.UTF8);
+				if (qtys.Count == 0)
+				{
+					qtys.Add(Math.Max(1, plan.Contracts));
+					targets.Add(Math.Max(1, stopTicks * 2));
+				}
+				WriteAtmFile(qtys.Sum(), stopTicks, qtys.ToArray(), targets.ToArray());
 			}
 			catch (Exception) { }
+		}
+
+		private void WriteAtmFile(int totalQty, int stopTicks, int[] qtys, int[] targets)
+		{
+			StringBuilder sb = new StringBuilder();
+			sb.AppendLine("<?xml version=\"1.0\" encoding=\"utf-8\"?>");
+			sb.AppendLine("<NinjaTrader>");
+			sb.AppendLine("  <AtmStrategy xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">");
+			sb.AppendLine("    <IsVisible>true</IsVisible>");
+			sb.AppendLine("    <calculate2>OnBarClose</calculate2>");
+			sb.AppendLine("    <AreLinesConfigurable>true</AreLinesConfigurable>");
+			sb.AppendLine("    <ArePlotsConfigurable>true</ArePlotsConfigurable>");
+			sb.AppendLine("    <BarsToLoad>0</BarsToLoad>");
+			sb.AppendLine("    <Calculate>OnBarClose</Calculate>");
+			sb.AppendLine("    <Displacement>0</Displacement>");
+			sb.AppendLine("    <DisplayInDataBox>true</DisplayInDataBox>");
+			sb.AppendLine("    <From>2099-12-01T00:00:00</From>");
+			sb.AppendLine("    <IsAutoScale>true</IsAutoScale>");
+			sb.AppendLine("    <Lines />");
+			sb.AppendLine("    <MaximumBarsLookBack>TwoHundredFiftySix</MaximumBarsLookBack>");
+			sb.AppendLine("    <Name>AtmStrategy</Name>");
+			sb.AppendLine("    <Panel>0</Panel>");
+			sb.AppendLine("    <Plots />");
+			sb.AppendLine("    <ScaleJustification>Right</ScaleJustification>");
+			sb.AppendLine("    <ShowTransparentPlotsInDataBox>false</ShowTransparentPlotsInDataBox>");
+			sb.AppendLine("    <To>1800-01-01T00:00:00</To>");
+			sb.AppendLine("    <IsDataSeriesRequired>false</IsDataSeriesRequired>");
+			sb.AppendLine("    <IsOverlay>false</IsOverlay>");
+			sb.AppendLine("    <SelectedValueSeries>0</SelectedValueSeries>");
+			sb.AppendLine("    <Gtd>1800-01-01T00:00:00</Gtd>");
+			sb.AppendLine("    <Template>TraderAssistantV2</Template>");
+			sb.AppendLine("    <TimeInForce>Day</TimeInForce>");
+			sb.AppendLine("    <BarsRequiredToTrade>0</BarsRequiredToTrade>");
+			sb.AppendLine("    <Category>Atm</Category>");
+			sb.AppendLine("    <ConnectionLossHandling>KeepRunning</ConnectionLossHandling>");
+			sb.AppendLine("    <DaysToLoad>1</DaysToLoad>");
+			sb.AppendLine("    <DefaultQuantity>" + Math.Max(1, totalQty) + "</DefaultQuantity>");
+			sb.AppendLine("    <DisconnectDelaySeconds>0</DisconnectDelaySeconds>");
+			sb.AppendLine("    <EntriesPerDirection>1</EntriesPerDirection>");
+			sb.AppendLine("    <EntryHandling>AllEntries</EntryHandling>");
+			sb.AppendLine("    <ExitOnSessionCloseSeconds>0</ExitOnSessionCloseSeconds>");
+			sb.AppendLine("    <IncludeCommission>false</IncludeCommission>");
+			sb.AppendLine("    <IsAggregated>false</IsAggregated>");
+			sb.AppendLine("    <IsExitOnSessionCloseStrategy>false</IsExitOnSessionCloseStrategy>");
+			sb.AppendLine("    <IsFillLimitOnTouch>false</IsFillLimitOnTouch>");
+			sb.AppendLine("    <IsOptimizeDataSeries>false</IsOptimizeDataSeries>");
+			sb.AppendLine("    <IsStableSession>false</IsStableSession>");
+			sb.AppendLine("    <IsTickReplay>false</IsTickReplay>");
+			sb.AppendLine("    <IsTradingHoursBreakLineVisible>false</IsTradingHoursBreakLineVisible>");
+			sb.AppendLine("    <IsWaitUntilFlat>false</IsWaitUntilFlat>");
+			sb.AppendLine("    <NumberRestartAttempts>0</NumberRestartAttempts>");
+			sb.AppendLine("    <OptimizationPeriod>10</OptimizationPeriod>");
+			sb.AppendLine("    <OrderFillResolution>High</OrderFillResolution>");
+			sb.AppendLine("    <OrderFillResolutionType>Tick</OrderFillResolutionType>");
+			sb.AppendLine("    <OrderFillResolutionValue>1</OrderFillResolutionValue>");
+			sb.AppendLine("    <RestartsWithinMinutes>0</RestartsWithinMinutes>");
+			sb.AppendLine("    <SetOrderQuantity>Strategy</SetOrderQuantity>");
+			sb.AppendLine("    <Slippage>0</Slippage>");
+			sb.AppendLine("    <StartBehavior>AdoptAccountPosition</StartBehavior>");
+			sb.AppendLine("    <StopTargetHandling>PerEntryExecution</StopTargetHandling>");
+			sb.AppendLine("    <SupportsOptimizationGraph>false</SupportsOptimizationGraph>");
+			sb.AppendLine("    <TestPeriod>28</TestPeriod>");
+			sb.AppendLine("    <TradingHoursSerializable />");
+			sb.AppendLine("    <Brackets>");
+			for (int i = 0; i < qtys.Length && i < targets.Length; i++)
+			{
+				sb.AppendLine("      <Bracket>");
+				sb.AppendLine("        <Quantity>" + Math.Max(1, qtys[i]) + "</Quantity>");
+				sb.AppendLine("        <StopLoss>" + Math.Max(1, stopTicks) + "</StopLoss>");
+				sb.AppendLine("        <StopStrategy>");
+				sb.AppendLine("          <AutoBreakEvenPlus>0</AutoBreakEvenPlus>");
+				sb.AppendLine("          <AutoBreakEvenProfitTrigger>0</AutoBreakEvenProfitTrigger>");
+				sb.AppendLine("          <AutoTrailSteps />");
+				sb.AppendLine("          <IsSimStopEnabled>false</IsSimStopEnabled>");
+				sb.AppendLine("          <VolumeTrigger>0</VolumeTrigger>");
+				sb.AppendLine("          <Template />");
+				sb.AppendLine("        </StopStrategy>");
+				sb.AppendLine("        <Target>" + Math.Max(1, targets[i]) + "</Target>");
+				sb.AppendLine("      </Bracket>");
+			}
+			sb.AppendLine("    </Brackets>");
+			sb.AppendLine("    <CalculationMode>Ticks</CalculationMode>");
+			sb.AppendLine("    <ChaseLimit>0</ChaseLimit>");
+			sb.AppendLine("    <EntryQuantity>" + Math.Max(1, totalQty) + "</EntryQuantity>");
+			sb.AppendLine("    <InitialTickSize>0</InitialTickSize>");
+			sb.AppendLine("    <IsChase>false</IsChase>");
+			sb.AppendLine("    <IsChaseIfTouched>false</IsChaseIfTouched>");
+			sb.AppendLine("    <IsTargetChase>false</IsTargetChase>");
+			sb.AppendLine("    <ReverseAtStop>false</ReverseAtStop>");
+			sb.AppendLine("    <ReverseAtTarget>false</ReverseAtTarget>");
+			sb.AppendLine("    <UseMitForProfit>false</UseMitForProfit>");
+			sb.AppendLine("    <UseStopLimitForStopLossOrders>false</UseStopLimitForStopLossOrders>");
+			sb.AppendLine("    <OnBehalfOf />");
+			sb.AppendLine("    <ReverseAtStopStrategyId>-1</ReverseAtStopStrategyId>");
+			sb.AppendLine("    <ReverseAtTargetStrategyId>-1</ReverseAtTargetStrategyId>");
+			sb.AppendLine("    <ShadowStrategyStrategyId>-1</ShadowStrategyStrategyId>");
+			sb.AppendLine("    <ShadowTemplate />");
+			sb.AppendLine("  </AtmStrategy>");
+			sb.AppendLine("</NinjaTrader>");
+			File.WriteAllText(AtmPath(), sb.ToString(), Encoding.UTF8);
 		}
 
 		private double Realized(Account acc)
@@ -2918,15 +3087,23 @@ namespace NinjaTrader.NinjaScript.Indicators
 			try
 			{
 				if (ChartControl == null || contracts < 1) return;
-				System.Reflection.PropertyInfo ownerProp = ChartControl.GetType().GetProperty("OwnerChart");
-				object owner = ownerProp == null ? null : ownerProp.GetValue(ChartControl, null);
-				if (owner == null) return;
-				System.Reflection.PropertyInfo ctProp = owner.GetType().GetProperty("ChartTrader");
-				object chartTrader = ctProp == null ? null : ctProp.GetValue(owner, null);
+				object chart = null;
+				foreach (string name in new string[] { "OwnerChart", "Chart" })
+				{
+					System.Reflection.PropertyInfo prop = ChartControl.GetType().GetProperty(name, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+					if (prop == null) continue;
+					chart = prop.GetValue(ChartControl, null);
+					if (chart != null) break;
+				}
+				if (chart == null) chart = Window.GetWindow(ChartControl);
+				if (chart == null) return;
+				System.Reflection.PropertyInfo ctProp = chart.GetType().GetProperty("ChartTrader", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+				object chartTrader = ctProp == null ? null : ctProp.GetValue(chart, null);
 				if (chartTrader == null) return;
-				System.Reflection.PropertyInfo qtyProp = chartTrader.GetType().GetProperty("Quantity");
-				if (qtyProp != null && qtyProp.CanWrite && qtyProp.PropertyType == typeof(int))
-					qtyProp.SetValue(chartTrader, contracts, null);
+				System.Reflection.PropertyInfo qtyProp = chartTrader.GetType().GetProperty("Quantity", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+				if (qtyProp == null || !qtyProp.CanWrite) return;
+				if (qtyProp.PropertyType == typeof(int)) qtyProp.SetValue(chartTrader, contracts, null);
+				else if (qtyProp.PropertyType == typeof(double)) qtyProp.SetValue(chartTrader, (double)contracts, null);
 			}
 			catch (Exception) { }
 		}
@@ -3005,9 +3182,43 @@ namespace NinjaTrader.NinjaScript.Indicators
 				int rem = (int)Math.Max(0, Math.Floor(period - (sod % period)));
 				text += "  ·  vela cierra en " + (rem / 60).ToString("00") + ":" + (rem % 60).ToString("00");
 			}
-			text += "  ·  " + (InAnyMajorSession(DateTime.UtcNow) ? "sesion activa" : "fuera de sesion");
+			DateTime utc = DateTime.UtcNow;
+			text += "  ·  " + GlobexState(utc);
+			text += "  ·  " + ZoneClock(utc, "Eastern Standard Time", "NY");
+			text += "  ·  " + ZoneClock(utc, "GMT Standard Time", "Lon");
+			text += "  ·  " + ZoneClock(utc, "Tokyo Standard Time", "Tok");
 			clockText.Text = text;
+			if (clockMarkets != null)
+				clockMarkets.Text = GlobexState(utc) + "\n" + ZoneClock(utc, "Eastern Standard Time", "Nueva York") + "\n" + ZoneClock(utc, "GMT Standard Time", "Londres") + "\n" + ZoneClock(utc, "Tokyo Standard Time", "Tokio");
 			if (planText != null && plan == null) RefreshPlanText();
+		}
+
+		private static string ZoneClock(DateTime utc, string zoneId, string label)
+		{
+			try
+			{
+				TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById(zoneId);
+				DateTime local = TimeZoneInfo.ConvertTimeFromUtc(utc, zone);
+				return label + " " + local.ToString("HH:mm", CultureInfo.InvariantCulture);
+			}
+			catch (Exception) { return label; }
+		}
+
+		private static string GlobexState(DateTime utc)
+		{
+			try
+			{
+				TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
+				DateTime local = TimeZoneInfo.ConvertTimeFromUtc(utc, zone);
+				int min = local.Hour * 60 + local.Minute;
+				bool open = false;
+				if (local.DayOfWeek == DayOfWeek.Saturday) open = false;
+				else if (local.DayOfWeek == DayOfWeek.Sunday) open = min >= 18 * 60;
+				else if (local.DayOfWeek == DayOfWeek.Friday) open = min < 17 * 60;
+				else open = min < 17 * 60 || min >= 18 * 60;
+				return "Globex " + local.ToString("HH:mm", CultureInfo.InvariantCulture) + (open ? " abierto" : " cerrado");
+			}
+			catch (Exception) { return "Globex"; }
 		}
 		#endregion
 
@@ -3146,6 +3357,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				sb.AppendLine("max=" + MaxContratos.ToString(CultureInfo.InvariantCulture));
 				sb.AppendLine("auto=" + (AutoCantidad ? "1" : "0"));
 				sb.AppendLine("chart=" + (AutoChartTrader ? "1" : "0"));
+				sb.AppendLine("confirm=" + (ConfirmarOrdenes ? "1" : "0"));
 				sb.AppendLine("micro=" + (SugerirMicro ? "1" : "0"));
 				sb.AppendLine("comision=" + ComisionPorLado.ToString(CultureInfo.InvariantCulture));
 				sb.AppendLine("slip=" + SlippageTicks.ToString(CultureInfo.InvariantCulture));
@@ -3205,6 +3417,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 				MaxContratos = (int)ReadD(map, "max", MaxContratos);
 				AutoCantidad = ReadB(map, "auto", AutoCantidad);
 				AutoChartTrader = ReadB(map, "chart", AutoChartTrader);
+				ConfirmarOrdenes = ReadB(map, "confirm", ConfirmarOrdenes);
 				SugerirMicro = ReadB(map, "micro", SugerirMicro);
 				ComisionPorLado = ReadD(map, "comision", ComisionPorLado);
 				SlippageTicks = (int)ReadD(map, "slip", SlippageTicks);

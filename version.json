@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.70.3",
+  "version": "200.70.4",
   "channel": "stable",
-  "publishedAt": "2026-12-16T00:25:00Z",
+  "publishedAt": "2026-12-16T00:39:27Z",
   "history": [
+    {
+      "version": "200.70.4",
+      "channel": "stable",
+      "publishedAt": "2026-12-16T00:39:27Z",
+      "title": "Tarjetas legibles y caras sin fondo",
+      "changes": [
+        "Las tarjetas de scripts se leen en claro y en oscuro.",
+        "Los perfiles vuelven al estilo de color, sin papel de fondo y sin filtro."
+      ]
+    },
     {
       "version": "200.70.3",
       "channel": "stable",
@@ -481,15 +491,6 @@
       "changes": [
         "Nueva skill de iconos: control del radio de las esquinas",
         "El icono Exportar como skill (ZIP) usa la escala exterior 2 px · interior concéntrico, con curvas Bézier cúbicas"
-      ]
-    },
-    {
-      "version": "200.45.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-05T16:01:51Z",
-      "title": "Skills de iconos",
-      "changes": [
-        "Las tres skills de iconos del dueño (keylines, curvas Bézier limpias y estilo de plataforma) quedan instaladas y se aplican al crear cualquier icono"
       ]
     }
   ]

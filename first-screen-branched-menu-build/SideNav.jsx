@@ -45,11 +45,9 @@ const PANEL_ICONS = {
   more: <Line><circle cx="5.5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="18.5" cy="12" r="1" /></Line>,
 };
 
-// La marca de la plataforma (el mismo monitor de favicon-tab.svg), en tinta.
-const Mark = () => <svg className="hcs-mark" viewBox="26 34 460 460" width="26" height="26" fill="none" aria-hidden="true" focusable="false">
-  <path d="M128 344H80C60.118 344 44 327.882 44 308V104C44 84.118 60.118 68 80 68H432C451.882 68 468 84.118 468 104V308C468 327.882 451.882 344 432 344H384" stroke="currentColor" strokeWidth="38" strokeLinecap="round" strokeLinejoin="round" />
-  <path d="M247.5 278.5C251.2 272.1 260.8 272.1 264.5 278.5L380.5 448.2C384.5 454.9 379.7 460 372 460H140C132.3 460 127.5 454.9 131.5 448.2L247.5 278.5Z" fill="currentColor" />
-</svg>;
+// Logotipo en cursiva negro (components/side-nav/hashcod-wordmark.svg, el diseño que envió el dueño el 2026-12-18), en lugar del
+// monitor y el texto «Codespace». Se sirve como archivo para no cargar sus trazos en el bundle.
+const WORDMARK = '/components/side-nav/hashcod-wordmark.svg?v=1';
 
 // ——— estado guardado en este navegador ———
 function readStore() {
@@ -404,7 +402,7 @@ export default function SideNav({ panels, section, onSection, onNavigate, compac
 
   return <aside ref={root} className="hcs" aria-label="Barra lateral de Hashcod Codespace" data-tab={tab} data-searching={searching ? '' : undefined}>
     <header className="hcs-head">
-      <span className="hcs-brand"><Mark /><span className="hcs-brand__name">Codespace</span><SubscriptionBadge plan={plan} /></span>
+      <span className="hcs-brand"><img className="hcs-wordmark" src={WORDMARK} alt="crosspiece" width="92" height="38" draggable="false" decoding="async" /><SubscriptionBadge plan={plan} /></span>
       <span className="hcs-head__actions">
         <button ref={searchButton} type="button" className="hcs-icon-btn" aria-label={searching ? 'Cerrar la búsqueda' : 'Buscar en la barra'} aria-expanded={searching} aria-controls="hcs-search" onClick={() => (searching ? closeSearch() : setSearching(true))}>
           <Icon icon={searching ? Cancel01Icon : Search01Icon} size={18} />

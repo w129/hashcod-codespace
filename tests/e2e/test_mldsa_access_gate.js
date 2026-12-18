@@ -260,28 +260,27 @@ for(const selector of [
 assert(componentCss.includes('fill: none'),'SVG branches must remain unfilled');
 assert(componentCss.includes('stroke-width: var(--bm-line-w)'),'SVG stroke width binding missing');
 
+// La columna izquierda es la barra lateral (SideNav.jsx): pestañas, desplegables y todos los destinos del menú anterior.
+const sideNav=fs.readFileSync('first-screen-branched-menu-build/SideNav.jsx','utf8');
+assert(entry.includes("import SideNav from './SideNav'"),'entry must use the sidebar');
+assert(entry.includes('<SideNav panels={panels}'),'entry must hand the panels to the sidebar');
 for(const token of [
-  "label: 'Inicio'",
-  "children: INFO_SECTIONS.map(({ value, label, icon }) => ({ value, label, icon }))",
-  "label: 'Componentes'",
-  "{ value: 'buttons', label: 'Botones' }",
-  "{ value: 'overlays', label: 'Capas' }",
-  'defaultOpen={compact ? [] : [0]}',
-  'defaultActive="info-start"',
-  'color="#0a0a0a"',
-  'accentColor="#0a0a0a"',
-  'lineColor="#0a0a0a"',
-  'width={240}',
-  'rowHeight={compact ? 44 : 36}',
-  'indent={40}',
-  'trunk={14}',
-  'radius={10}',
-  'lineWidth={1.5}',
-  'fontSize={14}',
-  'drawDuration={400}',
-  'foldDuration={300}'
+  "{ id: 'inicio', label: 'Inicio' }",
+  "{ id: 'agenda', label: 'Agenda' }",
+  "{ id: 'cuenta', label: 'Cuenta' }",
+  "const PRIMARY = ['info-start', 'info-account', 'info-status', 'info-tools', 'info-files'];",
+  "title=\"Componentes\"",
+  "label=\"Botones\"",
+  "label=\"Capas\"",
+  "label=\"Documents\"",
+  "go('documents',",
+  "title=\"Inteligencias artificiales\"",
+  "role=\"tablist\"",
+  "aria-haspopup=\"menu\"",
+  "localStorage.setItem(STORE",
+  "const [active, setActive] = React.useState('info-start');"
 ]){
-  assert(entry.includes(token),`requested BranchedMenu usage missing: ${token}`);
+  assert(sideNav.includes(token),`sidebar usage missing: ${token}`);
 }
 assert(entry.includes("document.getElementById('d5FirstBranchedMenuMount')"),'entry must mount into first-screen host');
 assert(entry.includes('function CalendarExample()'),'functional calendar component missing below menu');
@@ -337,7 +336,7 @@ assert(!entry.includes("label: 'Installation'"),'Installation label must be remo
 // «Inicio» abre el Centro de información (InfoCenter.jsx); los diálogos antiguos (FAQ, Card, Workspace, Text Card, Documents)
 // ya no están en el menú, aunque siguen respondiendo a su evento.
 for(const label of ["label: 'FAQ'","label: 'Card'","label: 'Workspace'","label: 'Text Card'"]) assert(!entry.includes(label),`old menu item still in Inicio: ${label}`);
-assert(entry.includes("label: 'Documents',\n    value: 'documents'"),'Documents menu leaf missing');
+assert(sideNav.includes("label=\"Documents\""),'Documents sidebar row missing');
 const infoCenter=fs.readFileSync('first-screen-branched-menu-build/InfoCenter.jsx','utf8');
 assert(!infoCenter.includes("label: 'Documents'"),'Documents stays out of the Centro de información');
 for(const label of ['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Comandos','Atajos','Seguridad','Ayuda']) assert(infoCenter.includes(`label: '${label}'`),`Centro de información section missing: ${label}`);

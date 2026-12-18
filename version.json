@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.78.0",
+  "version": "200.79.0",
   "channel": "stable",
-  "publishedAt": "2026-12-18T23:18:39Z",
+  "publishedAt": "2026-12-18T23:34:33Z",
   "history": [
+    {
+      "version": "200.79.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-18T23:34:33Z",
+      "title": "Servidor en Rust delante de PHP",
+      "changes": [
+        "Las peticiones de la plataforma pasan por un servidor en Rust que irá tomando las rutas de PHP una por una",
+        "Si ese servidor no responde, Caddy vuelve solo a PHP"
+      ]
+    },
     {
       "version": "200.78.0",
       "channel": "stable",
@@ -479,15 +489,6 @@
       "title": "Más scripts en NinjaTrader 8",
       "changes": [
         "La ruta /ninjatrader8 también deja copiar el día previo, la apertura de la sesión y los contratos del riesgo."
-      ]
-    },
-    {
-      "version": "200.55.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T14:22:36Z",
-      "title": "Risk Control Cash en NinjaTrader 8",
-      "changes": [
-        "La ruta /ninjatrader8 muestra el indicador para copiar en NinjaTrader y la proyección del manual."
       ]
     }
   ]

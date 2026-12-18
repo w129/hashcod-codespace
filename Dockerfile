@@ -65,6 +65,16 @@ WORKDIR /src
 COPY ai-relay/ ./
 RUN go vet ./... && go test ./... && go build -trimpath -ldflags="-s -w" -o /out/hashcod-ai-relay . && test -s /out/hashcod-ai-relay
 
+# Servidor en Rust delante de PHP (rust-gateway/, docs/RUST_GATEWAY.md): atiende las rutas migradas a Rust y pasa el resto a PHP.
+# Binario estático (musl); sus pruebas deben pasar para construirlo.
+FROM mirror.gcr.io/library/rust:1-alpine AS rust-gateway-builder
+RUN apk add --no-cache musl-dev
+WORKDIR /src
+COPY rust-gateway/ ./
+RUN cargo test --release --locked \
+    && cargo build --release --locked \
+    && mkdir -p /out && cp target/release/hashcod-gateway /out/hashcod-gateway && test -s /out/hashcod-gateway
+
 FROM mirror.gcr.io/library/golang:1.26-alpine AS opencriptg-builder
 ENV GOTOOLCHAIN=local CGO_ENABLED=0
 WORKDIR /src
@@ -160,6 +170,7 @@ COPY --from=caddy-builder /usr/bin/caddy /usr/local/bin/caddy
 RUN chmod +x /usr/local/bin/caddy
 COPY --from=opencriptg-builder /out/opencriptg-server /usr/local/bin/opencriptg-server
 COPY --from=ai-relay-builder /out/hashcod-ai-relay /usr/local/bin/hashcod-ai-relay
+COPY --from=rust-gateway-builder /out/hashcod-gateway /usr/local/bin/hashcod-gateway
 COPY --from=ccs-botica-rust-builder /out-botica-core /usr/local/bin/ccs-botica-core
 COPY --from=ccs-botica-go-builder /out/ccs-botica-server /usr/local/bin/ccs-botica-server
 # «hashcod ver» de Hashcod Command: el conversor a Markdown de OpencriptG como programa aparte (hashcod-file-text.php).

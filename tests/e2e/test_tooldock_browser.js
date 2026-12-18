@@ -77,6 +77,8 @@ const shots = process.env.TOOLDOCK_SHOTS;
     await panel.locator('.htb-slot--tool[data-slot="1-4"]').click();
     assert.deepEqual(await page.evaluate(() => window.__opened), ['drawdb'], 'the tool opens through its event');
     assert.ok(await panel.isVisible(), 'the menu stays open while a tool is used (its circle gets the focus back)');
+    // Each tool loads its own file the first time it opens (build-entry-split.cjs): close its window once it is there.
+    await page.locator('.htk-backdrop').first().waitFor({ state: 'visible', timeout: 15000 });
     await page.keyboard.press('Escape');   // the tool window that opened
     await page.waitForTimeout(400);
     if (await panel.isVisible()) await page.locator('[data-testid="tooldock-tools"]').click();

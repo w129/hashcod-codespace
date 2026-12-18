@@ -107,7 +107,7 @@ async function waitFor(page,predicate,arg,options){
           radius:menuStyle.borderRadius,
           background:menuStyle.backgroundColor
         },
-        brand:document.querySelector('.hcs-brand__name')?.textContent.trim()||'',
+        brand:(()=>{const i=document.querySelector('.hcs-brand img.hcs-wordmark');return i?{src:i.getAttribute('src'),loaded:i.complete&&i.naturalWidth>0,height:i.getBoundingClientRect().height}:null;})(),
         tabs:Array.from(document.querySelectorAll('.hcs-tab')).map(t=>({label:t.textContent.trim(),selected:t.getAttribute('aria-selected')})),
         folds:Array.from(document.querySelectorAll('#hcs-panel-inicio .hcs-fold')).map(f=>({id:f.dataset.fold,expanded:f.querySelector('.hcs-fold__toggle').getAttribute('aria-expanded')})),
         labels:navItems.map(n=>n.querySelector('.hcs-item__label').textContent.trim()),
@@ -178,7 +178,8 @@ async function waitFor(page,predicate,arg,options){
     assert(Math.abs(state.menu.width-300)<=2,'sidebar card fills the 300px column');
     assert(state.menu.height>=420,'sidebar card takes the height of the window');
     assert.equal(state.menu.radius,'22px','sidebar card has rounded corners');
-    assert.equal(state.brand,'Codespace','sidebar header names the platform');
+    assert(state.brand&&state.brand.src.startsWith('/components/side-nav/hashcod-wordmark.svg'),'sidebar header shows the cursive wordmark');
+    assert(Math.abs(state.brand.height-38)<=1,'wordmark is 38px tall');
     assert.deepEqual(state.tabs,[{label:'Inicio',selected:'true'},{label:'Agenda',selected:'false'},{label:'Cuenta',selected:'false'}],'three segmented tabs, Inicio first');
     assert.deepEqual(state.folds,[{id:'more',expanded:'false'},{id:'components',expanded:'false'},{id:'ais',expanded:'true'}],'Más and Componentes start folded, the AI list open');
     assert.deepEqual(state.labels,['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Comandos','Atajos','Seguridad','Ayuda','Botones','Capas','Documents'],'every destination of the old menu is still in the sidebar');

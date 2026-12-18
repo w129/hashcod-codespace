@@ -260,6 +260,11 @@ for(const selector of [
 assert(componentCss.includes('fill: none'),'SVG branches must remain unfilled');
 assert(componentCss.includes('stroke-width: var(--bm-line-w)'),'SVG stroke width binding missing');
 
+// Logotipo en cursiva de la cabecera: solo trazos negros, sin fondo ni nada ejecutable.
+const wordmark=fs.readFileSync('components/side-nav/hashcod-wordmark.svg','utf8');
+assert(/^<svg[\s>]/.test(wordmark),'wordmark is an SVG');
+assert(!/<script|\son[a-z]+=|href=|<foreignObject|<rect|#ffffff/i.test(wordmark),'wordmark has no script, link or white background');
+assert.equal((wordmark.match(/<path /g)||[]).length,10,'wordmark keeps its ten letters');
 // La columna izquierda es la barra lateral (SideNav.jsx): pestañas, desplegables y todos los destinos del menú anterior.
 const sideNav=fs.readFileSync('first-screen-branched-menu-build/SideNav.jsx','utf8');
 assert(entry.includes("import SideNav from './SideNav'"),'entry must use the sidebar');
@@ -278,7 +283,8 @@ for(const token of [
   "role=\"tablist\"",
   "aria-haspopup=\"menu\"",
   "localStorage.setItem(STORE",
-  "const [active, setActive] = React.useState('info-start');"
+  "const [active, setActive] = React.useState('info-start');",
+  "const WORDMARK = '/components/side-nav/hashcod-wordmark.svg"
 ]){
   assert(sideNav.includes(token),`sidebar usage missing: ${token}`);
 }

@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.76.1",
+  "version": "200.77.0",
   "channel": "stable",
-  "publishedAt": "2026-12-18T22:09:34Z",
+  "publishedAt": "2026-12-18T22:36:54Z",
   "history": [
+    {
+      "version": "200.77.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-18T22:36:54Z",
+      "title": "Paginador: CRSM y NinjaTrader 8",
+      "changes": [
+        "Las páginas 1 y 2 abren CRSM y NinjaTrader 8 con el icono de cada página; Hashcod Craft pasa a la 3 y PdfCraft a la 4"
+      ]
+    },
     {
       "version": "200.76.1",
       "channel": "stable",
@@ -478,15 +487,6 @@
       "title": "NinjaTrader 8 en blanco",
       "changes": [
         "La ruta /ninjatrader8 queda en blanco hasta que se desarrolle la primera función."
-      ]
-    },
-    {
-      "version": "200.53.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T13:34:49Z",
-      "title": "Marca de CCS en la barra",
-      "changes": [
-        "La barra de CCS muestra «CCS authorized to issue · created by» con el icono del monitor, en blanco."
       ]
     }
   ]

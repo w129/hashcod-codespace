@@ -3,12 +3,17 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import './tool-icon-pager.css';
 import PdfcraftIcon from './PdfcraftIcon';
 import WordcraftIcon from './WordcraftIcon';
+import CrsmIcon from './CrsmIcon';
+import NinjaTraderIcon from './NinjaTraderIcon';
 
-// Páginas (decisión del dueño, 2026-12-02): 1 PdfCraft y 2 Hashcod Craft (incluido en Hashcod Pro); las páginas 3, 4 y 5 (Nube
-// pendiente, Magpie y Biblioteca Markdown) se quitaron. `open` es la prop que abre cada una; `pending` deja una página sin herramienta.
+// Páginas (decisión del dueño, 2026-12-18): 1 CRSM (página de la plataforma en /CRSM/ipv6/…), 2 NinjaTrader 8 y 3 Hashcod Craft
+// (antes en la 2). PdfCraft, que era la 1, pasa a la 4 para no quitar la herramienta. `href` abre una página del sitio; `open` es la
+// prop que abre un diálogo; `pending` deja una página sin herramienta.
 const tools = [
-  { name: 'PdfCraft', id: 'd5PdfcraftTrigger', open: 'onOpenPdfcraft', expanded: 'pdfcraftOpen', Icon: PdfcraftIcon },
+  { name: 'CRSM', id: 'd5CrsmPagerLink', href: '/CRSM/ipv6/fddd:e905:1a9c:93c4:a952:a7e:cfa0:5c5b', Icon: CrsmIcon },
+  { name: 'NinjaTrader 8', id: 'd5NinjaTraderPagerLink', href: '/ninjatrader8', Icon: NinjaTraderIcon },
   { name: 'Hashcod Craft', id: 'd5CraftPagerTrigger', open: 'onOpenCraft', expanded: 'craftOpen', Icon: WordcraftIcon },
+  { name: 'PdfCraft', id: 'd5PdfcraftTrigger', open: 'onOpenPdfcraft', expanded: 'pdfcraftOpen', Icon: PdfcraftIcon },
 ];
 
 const iconMotion = {
@@ -64,26 +69,45 @@ export default function ToolIconPager(props) {
       </nav>
       <div className="hashcod-tool-pager__preview" title={label}>
         <AnimatePresence mode="wait" initial={false} custom={direction}>
-          <motion.button
-            key={page}
-            type="button"
-            id={tool.id}
-            disabled={Boolean(tool.pending)}
-            onClick={tool.pending ? undefined : props[tool.open]}
-            aria-haspopup={tool.pending ? undefined : 'dialog'}
-            aria-expanded={tool.pending ? undefined : Boolean(props[tool.expanded])}
-            data-tool-page={page}
-            className="hashcod-tool-pager__icon"
-            aria-label={label}
-            custom={direction}
-            variants={iconMotion}
-            initial={reduce ? false : 'enter'}
-            animate="present"
-            exit={reduce ? {} : 'exit'}
-            transition={reduce ? { duration: 0 } : { duration: 0.16, ease: 'easeOut' }}
-          >
-            {Icon ? <Icon /> : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d={tool.path} /></svg>}
-          </motion.button>
+          {tool.href ? (
+            <motion.a
+              key={page}
+              id={tool.id}
+              href={tool.href}
+              data-tool-page={page}
+              className="hashcod-tool-pager__icon"
+              aria-label={label}
+              custom={direction}
+              variants={iconMotion}
+              initial={reduce ? false : 'enter'}
+              animate="present"
+              exit={reduce ? {} : 'exit'}
+              transition={reduce ? { duration: 0 } : { duration: 0.16, ease: 'easeOut' }}
+            >
+              <Icon />
+            </motion.a>
+          ) : (
+            <motion.button
+              key={page}
+              type="button"
+              id={tool.id}
+              disabled={Boolean(tool.pending)}
+              onClick={tool.pending ? undefined : props[tool.open]}
+              aria-haspopup={tool.pending ? undefined : 'dialog'}
+              aria-expanded={tool.pending ? undefined : Boolean(props[tool.expanded])}
+              data-tool-page={page}
+              className="hashcod-tool-pager__icon"
+              aria-label={label}
+              custom={direction}
+              variants={iconMotion}
+              initial={reduce ? false : 'enter'}
+              animate="present"
+              exit={reduce ? {} : 'exit'}
+              transition={reduce ? { duration: 0 } : { duration: 0.16, ease: 'easeOut' }}
+            >
+              {Icon ? <Icon /> : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d={tool.path} /></svg>}
+            </motion.button>
+          )}
         </AnimatePresence>
       </div>
       <span className="hashcod-tool-pager__status" role="status">{tool.pending ? `${tool.name} · Herramienta pendiente` : tool.name}</span>

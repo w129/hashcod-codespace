@@ -261,6 +261,21 @@ if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]
   php_pid=$!
   echo "[l8] php pid=$php_pid"
 
+  # Servidor en Rust delante de PHP (rust-gateway/, docs/RUST_GATEWAY.md) en 127.0.0.1:8002. Caddy le manda las peticiones de la
+  # plataforma y, si no responde, vuelve solo a PHP (127.0.0.1:8001), así que nunca deja la plataforma sin servicio.
+  # HASHCOD_GATEWAY=0 lo apaga.
+  if [ -x /usr/local/bin/hashcod-gateway ] && [ "${HASHCOD_GATEWAY:-1}" != "0" ]; then
+    if [ "$(id -u)" = "0" ]; then gw_run="gosu l8user"; else gw_run=""; fi
+    (
+      while true; do
+        HASHCOD_GATEWAY_LISTEN=127.0.0.1:8002 HASHCOD_GATEWAY_UPSTREAM=127.0.0.1:8001 $gw_run /usr/local/bin/hashcod-gateway
+        echo "[l8] rust gateway exited ($?); restarting in 2s"
+        sleep 2
+      done
+    ) >/tmp/l8-gateway.log 2>&1 &
+    echo "[l8] rust gateway on 127.0.0.1:8002 (in front of PHP)"
+  fi
+
   # Do not block startup waiting for PHP. Caddy must bind the public PORT
   # immediately; /healthz below is proxied to PHP and becomes healthy only when
   # the backend is actually ready.

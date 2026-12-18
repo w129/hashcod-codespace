@@ -56,18 +56,18 @@ const waitFor = async (url, ms = 20000) => { const end = Date.now() + ms; for (;
     // El editor de código arranca con un archivo conocido (el agente trabajará sobre él).
     await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('hashcodCodeEditor', JSON.stringify({ files: [{ id: 'f1', name: 'saludo.js', doc: 'function saludo() {\n  return "hola";\n}\n', highlighted: [] }], active: 'f1', wrap: false, folders: [] })); } });
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('nav.hc-ai-orbit[data-ready="true"]', { timeout: 30000 });
+    await page.waitForSelector('.hcs-ai[data-ai="claude"]', { timeout: 30000 });   // la lista de IA de la barra lateral (SideNav.jsx)
     // Desde 2026-12-03 el MCSI skill-creation ya no está en la pantalla principal (allí van las «Horas pico»): el agente trabaja sobre los
     // mismos archivos guardados en este navegador (ai-chat/editor-bridge.js), que el editor muestra al abrirse en /skills-editor.
     assert.equal(await page.locator('section.hce').count(), 0);
     const chat = page.locator('.hai');
 
     // ── A) Proveedores reales ────────────────────────────────────────────────────────────────────────────────────────────────────
-    await page.locator('.hc-ai-orbit__item[data-ai="claude"]').click();
+    await page.locator('.hcs-ai[data-ai="claude"]').click();
     await chat.waitFor();
     assert.equal(await chat.getAttribute('data-ai'), 'claude');
     assert.equal(await chat.evaluate(n => getComputedStyle(n).getPropertyValue('--ai').trim()), '#D97757', 'el color de Claude');
-    assert.equal(await page.locator('.hc-ai-orbit__item[data-ai="claude"]').getAttribute('aria-pressed'), 'true', 'el botón de la IA abierta queda marcado');
+    assert.equal(await page.locator('.hcs-ai[data-ai="claude"]').getAttribute('aria-pressed'), 'true', 'el botón de la IA abierta queda marcado');
     assert.equal(await chat.locator('.hai-brand-text').textContent(), 'ClaudeAnthropic');
     assert.equal(await chat.locator('.hai-key-steps a').getAttribute('href'), 'https://console.anthropic.com/settings/keys');
     if (shots) await page.screenshot({ path: path.join(shots, 'ia-clave.png') });
@@ -80,9 +80,9 @@ const waitFor = async (url, ms = 20000) => { const end = Date.now() + ms; for (;
     assert.equal(await page.evaluate(() => sessionStorage.getItem('hashcodAiKey:claude') || localStorage.getItem('hashcodAiKey:claude')), null, 'una clave rechazada no se guarda');
     await page.keyboard.press('Escape');
     await chat.waitFor({ state: 'detached' });
-    assert.equal(await page.locator('.hc-ai-orbit__item[aria-pressed="true"]').count(), 0, 'al cerrar, ningún botón marcado');
+    assert.equal(await page.locator('.hcs-ai[aria-pressed="true"]').count(), 0, 'al cerrar, ningún botón marcado');
     // Gemini: su color y su degradado; Google también rechaza la clave de verdad.
-    await page.locator('.hc-ai-orbit__item[data-ai="gemini"]').click();
+    await page.locator('.hcs-ai[data-ai="gemini"]').click();
     await chat.waitFor();
     assert.equal(await chat.evaluate(n => getComputedStyle(n).getPropertyValue('--ai').trim()), '#3186FF');
     assert.match(await chat.locator('.hai-line').evaluate(n => getComputedStyle(n).backgroundImage), /linear-gradient/);
@@ -117,7 +117,7 @@ const waitFor = async (url, ms = 20000) => { const end = Date.now() + ms; for (;
     });
     await new Promise(z => fake.listen(fakePort, '127.0.0.1', z));
     relayPort = fakeRelayPort;
-    await page.locator('.hc-ai-orbit__item[data-ai="chatgpt"]').click();
+    await page.locator('.hcs-ai[data-ai="chatgpt"]').click();
     await chat.waitFor();
     assert.equal(await chat.evaluate(n => getComputedStyle(n).getPropertyValue('--ai').trim()), '#10A37F', 'el verde de ChatGPT');
     await chat.getByLabel(/Tu clave de API de OpenAI/).fill('sk-ok-local-0000000000');
@@ -186,7 +186,7 @@ const waitFor = async (url, ms = 20000) => { const end = Date.now() + ms; for (;
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('hashcodCodeEditor')).files.some(f => f.name === 'notas.txt')), false, 'rechazado: no se creó');
     // La conversación se recuerda al cerrar y volver a abrir.
     await page.keyboard.press('Escape'); await chat.waitFor({ state: 'detached' });
-    await page.locator('.hc-ai-orbit__item[data-ai="chatgpt"]').click(); await chat.waitFor();
+    await page.locator('.hcs-ai[data-ai="chatgpt"]').click(); await chat.waitFor();
     assert.ok(await chat.locator('.hai-msg.is-user').count() >= 2, 'la conversación sigue ahí');
     await chat.getByRole('button', { name: 'Conversación nueva' }).click();
     await chat.locator('.hai-empty').waitFor();

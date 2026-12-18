@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.74.1",
+  "version": "200.75.0",
   "channel": "stable",
-  "publishedAt": "2026-12-18T05:23:33Z",
+  "publishedAt": "2026-12-18T21:10:20Z",
   "history": [
+    {
+      "version": "200.75.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-18T21:10:20Z",
+      "title": "Barra lateral organizada",
+      "changes": [
+        "La columna izquierda es ahora una tarjeta con pestañas Inicio, Agenda y Cuenta, y secciones desplegables",
+        "Búsqueda en toda la barra y botón + para crear comando, documento, archivo o chat",
+        "Tarjeta de gasto del mes frente a tu límite y perfil abajo",
+        "Las 10 IA pasan de la barra flotante a una sección de la barra"
+      ]
+    },
     {
       "version": "200.74.1",
       "channel": "stable",
@@ -470,15 +482,6 @@
       "title": "Portada de revisión de artículos científicos",
       "changes": [
         "La página pública presenta una ilustración original de árboles negros con versiones para escritorio y móvil."
-      ]
-    },
-    {
-      "version": "200.51.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-07T12:50:00Z",
-      "title": "Proyecto de revisión de artículos científicos",
-      "changes": [
-        "La página pública, su lógica y las instrucciones de desarrollo se organizan en una carpeta propia."
       ]
     }
   ]

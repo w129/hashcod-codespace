@@ -3191,10 +3191,10 @@ body:has(#d5DocumentsModal:not([hidden])) .hwm-status{
     top:8px;
     z-index:6;
     margin:0;
+    /* La barra lateral (SideNav.jsx) es una tarjeta del alto de la ventana con su propio desplazamiento. */
+    padding:0;
     max-height:calc(100dvh - 16px);
-    overflow-y:auto;
-    overscroll-behavior:contain;
-    scrollbar-gutter:stable;
+    overflow:visible;
   }
   body[data-hashcod-entry-intro="1"] .entry-branched-menu-stage::-webkit-scrollbar{
     width:10px;

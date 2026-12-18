@@ -61,6 +61,10 @@ const shots = process.env.USSD_SHOTS;
       page.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.push(m.text()); });
       await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp, trial: { active: true } }, days: 10, expiresAt: exp, serverNow: now } }));
       await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+      // El acceso USSD vive en la pestaña «Cuenta» de la barra lateral (SideNav.jsx), en su propio desplegable
+      await page.locator('#hcs-tab-cuenta').click();
+      const fold = page.locator('[data-fold="ussd"] .hcs-fold__toggle');
+      if (await fold.getAttribute('aria-expanded') !== 'true') await fold.click();
       const card = page.locator('#d5FirstScreenUssd');
       await card.locator('.v-ussd__card:is([data-state="ready"],[data-state="session"])').waitFor({ timeout: 30000 });
       const api = (url, init = {}) => page.evaluate(([u, i]) => fetch(u, { credentials: 'same-origin', ...i, headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/json', ...(i.headers || {}) } })
@@ -70,13 +74,9 @@ const shots = process.env.USSD_SHOTS;
 
     let s = await open({ width: 1440, height: 1000 });
     const { page, card, api } = s;
-    // justo debajo de «Tu límite» y encima de «Invitar»
-    const order = await page.evaluate(() => {
-      const u = document.querySelector('#d5FirstScreenUssd');
-      return { prev: u.previousElementSibling?.id, nextInvite: !!u.parentElement && [...u.parentElement.children].indexOf(u) < [...u.parentElement.children].findIndex(e => /invitar/i.test(e.querySelector('.v-calendar-example__eyebrow, h2, h3')?.textContent || '')) };
-    });
-    assert.equal(order.prev, 'd5FirstScreenBudget', 'va justo debajo de «Tu límite»');
-    assert.equal(order.nextInvite, true, 'va encima de «Invitar»');
+    // en la pestaña «Cuenta»: justo debajo de «Tu límite» y encima de «Invitar» (cuenta Premium+)
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#hcs-panel-cuenta [data-panel]')].map(n => n.dataset.panel)), ['budget', 'ussd', 'invite'], 'va entre «Tu límite» e «Invitar»');
+    assert.equal(await page.evaluate(() => Boolean(document.querySelector('[data-panel="ussd"] #d5FirstScreenUssd'))), true);
     assert.equal(await card.locator('.v-calendar-example__eyebrow').textContent(), 'Acceso USSD');
     assert.equal(await card.locator('.v-ussd__who strong').textContent(), 'Consulta sin internet');
     assert.equal(await card.locator('[data-testid="ussd-shortcode"]').textContent(), 'Marca *1290# desde tu teléfono');

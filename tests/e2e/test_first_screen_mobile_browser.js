@@ -22,7 +22,7 @@ async function layout(page, width) {
   const result = await page.evaluate(width => {
     const box = selector => { const r = document.querySelector(selector).getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY }; };
     return {
-      calendar: box('#d5FirstScreenCalendar'), firstScreenStack: box('.first-screen-menu-stack'), actions: box('.hashcod-empty-state-actions-row'), files: box('#d5FilesExplorer'), recommendation: box('.hpa-panel'),
+      calendar: box('.hcs'), firstScreenStack: box('.first-screen-menu-stack'), actions: box('.hashcod-empty-state-actions-row'), files: box('#d5FilesExplorer'), recommendation: box('.hpa-panel'),
       stagePosition: getComputedStyle(document.querySelector('.entry-empty-state-stage')).position,
       policyBar: Boolean(document.getElementById('d5PreviewPolicyFooter')),
       documentWidth: document.documentElement.scrollWidth,
@@ -30,14 +30,15 @@ async function layout(page, width) {
         const r = n.getBoundingClientRect();
         return r.width > 0 && (r.right > width + 1 || r.left < -1);
       }).slice(0, 12).map(n => ({ id: n.id, class: n.className?.baseVal ?? n.className, left: n.getBoundingClientRect().left, right: n.getBoundingClientRect().right })),
-      calendarTarget: document.querySelector('.v-calendar__day').getBoundingClientRect().height,
-      buttons: ['#d5CalendarToday', '#d5CalendarPreviousMonth', '#d5CenterEmptyStateAction', '#d5FileVaultTrigger'].map(selector => document.querySelector(selector).getBoundingClientRect().height),
+      // Los controles de la barra lateral que están a la vista (los plegados miden 0).
+      calendarTarget: Math.min(...[...document.querySelectorAll('.hcs-item, .hcs-tab, .hcs-fold__toggle, .hcs-icon-btn')].map(n => n.getBoundingClientRect().height).filter(h => h > 0)),
+      buttons: ['#d5CenterEmptyStateAction', '#d5FileVaultTrigger', ...[...document.querySelectorAll('#d5CalendarToday, #d5CalendarPreviousMonth')].filter(n => n.getClientRects().length).map(n => '#' + n.id)].map(selector => document.querySelector(selector).getBoundingClientRect().height),
       cursorDisplay: document.getElementById('d5AnimateCursorLayer') ? getComputedStyle(document.getElementById('d5AnimateCursorLayer')).display : 'none',
     };
   }, width);
   assert.equal(result.stagePosition, 'static', 'phone actions must participate in normal document flow');
   assert.equal(result.policyBar, false, 'an accepted account sees no consent bar');
-  assert(result.actions.top >= result.calendar.bottom + 8, 'actions must follow the complete calendar without overlap');
+  assert(result.actions.top >= result.calendar.bottom + 8, 'actions must follow the complete sidebar without overlap');
   // Below the calendar the first screen also stacks Activity (and Invite for Pro); the gap is measured from the last panel.
   assert(result.actions.top <= result.firstScreenStack.bottom + 120, 'hidden desktop wrappers must not leave a large gap: ' + JSON.stringify(result));
   assert(result.files.top >= result.actions.bottom + 8, 'Files must follow the action buttons');
@@ -101,16 +102,20 @@ async function run() {
       await page.waitForSelector('#d5FilesExplorer');
       await checkBrandIcon(page);
       await page.waitForFunction(() => document.querySelector('#d5FilesExplorer [data-slot="folder-content"]')?.getBoundingClientRect().height > 30);
-      assert.deepEqual(await page.locator('.branched-menu__head').evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-expanded'))), ['false', 'false'], 'phone navigation must start compact');
+      assert.deepEqual(await page.locator('#hcs-panel-inicio .hcs-fold__toggle').evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-expanded'))), ['false', 'false', 'true'], 'phone sidebar starts with Más and Componentes folded');
       await layout(page, viewport.width);
       await noHorizontalScroll(page);
-      await page.locator('.branched-menu__head').first().tap();
+      await page.locator('[data-fold="more"] .hcs-fold__toggle').tap();
       await page.getByRole('button', { name: 'Ayuda', exact: true }).waitFor({ state: 'visible' });
       const row = await page.getByRole('button', { name: 'Ayuda', exact: true }).boundingBox();
-      assert.equal(Math.round(row.height), 44, 'branch geometry and phone rows must share the same height');
+      assert.equal(Math.round(row.height), 44, 'phone rows are 44px touch targets');
       await layout(page, viewport.width);
-      await page.locator('.branched-menu__head').first().tap();
-      await page.waitForFunction(() => document.querySelector('.branched-menu__section')?.getAttribute('data-open') === null);
+      await page.locator('[data-fold="more"] .hcs-fold__toggle').tap();
+      await page.waitForFunction(() => document.querySelector('[data-fold="more"]')?.getAttribute('data-open') === null);
+      await page.locator('#hcs-tab-agenda').tap();
+      const calendarFold = page.locator('[data-fold="calendar"] .hcs-fold__toggle');
+      if (await calendarFold.getAttribute('aria-expanded') !== 'true') await calendarFold.tap();
+      await page.locator('#d5CalendarNextMonth').waitFor({ state: 'visible' });
       await page.locator('#d5CalendarNextMonth').tap();
       await layout(page, viewport.width);
       await page.locator('#d5CalendarToday').tap();
@@ -155,8 +160,8 @@ async function run() {
     assert.equal(await desktop.locator('#d5AnimateCursorLayer, #d5AnimateCursor, #d5AnimateCursorFollow').count(), 0, 'custom cursor and book must be absent');
     assert.equal(await desktop.evaluate(() => document.documentElement.classList.contains('hashcod-animate-cursor-active')), false);
     assert(!/none|url\(/.test(await desktop.locator('#d5CenterEmptyStateAction').evaluate(n => getComputedStyle(n).cursor)), 'desktop controls must use the native cursor');
-    assert.equal(await desktop.locator('.branched-menu__head').first().getAttribute('aria-expanded'), 'true');
-    assert.equal(await desktop.locator('.branched-menu__item').first().evaluate(n => getComputedStyle(n).height), '36px');
+    assert.equal(await desktop.locator('#hcs-tab-inicio').getAttribute('aria-selected'), 'true');
+    assert.equal(await desktop.locator('.hcs-item').first().evaluate(n => getComputedStyle(n).height), '40px');
     assert.equal(await desktop.locator('.entry-empty-state-stage').evaluate(n => getComputedStyle(n).position), 'absolute');
     assert.equal(await desktop.locator('#d5PreviewPolicyFooter').count(), 0, 'accepted: no consent bar on desktop either');
     await desktop.locator('.hpa-panel').waitFor({ state: 'visible' });

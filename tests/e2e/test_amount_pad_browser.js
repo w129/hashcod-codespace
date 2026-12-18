@@ -52,6 +52,10 @@ const shots = process.env.PAD_SHOTS;
       page.on('request', r => { if (/dicebear/i.test(r.url())) outside.push(r.url()); });
       await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp, trial: { active: true } }, days: 10, expiresAt: exp, serverNow: now } }));
       await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+      // «Tu límite» vive en la pestaña «Cuenta» de la barra lateral (SideNav.jsx), en su propio desplegable
+      await page.locator('#hcs-tab-cuenta').click();
+      const fold = page.locator('[data-fold="budget"] .hcs-fold__toggle');
+      if (await fold.getAttribute('aria-expanded') !== 'true') await fold.click();
       const pad = page.locator('#d5FirstScreenBudget');
       await pad.locator('.v-pad__card[data-state="ready"]').waitFor({ timeout: 30000 });
       const api = (url, init = {}) => page.evaluate(([u, i]) => fetch(u, { credentials: 'same-origin', ...i, headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/json', ...(i.headers || {}) } })
@@ -61,9 +65,9 @@ const shots = process.env.PAD_SHOTS;
 
     let s = await open({ width: 1440, height: 1000 });
     const { page, pad, api } = s;
-    // debajo de Horas pico
-    assert.equal(await page.evaluate(() => document.querySelector('#d5FirstScreenPeak')?.closest('.v-calendar-example, section')?.nextElementSibling?.id
-      ?? document.querySelector('#d5FirstScreenPeak')?.nextElementSibling?.id), 'd5FirstScreenBudget', 'el teclado va justo debajo de Horas pico');
+    // primero en la pestaña «Cuenta» de la barra lateral
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#hcs-panel-cuenta [data-panel]')].map(n => n.dataset.panel).slice(0, 2)), ['budget', 'ussd'], 'Tu límite va primero en Cuenta, antes del acceso USSD');
+    assert.equal(await page.evaluate(() => Boolean(document.querySelector('[data-panel="budget"] #d5FirstScreenBudget'))), true);
     assert.equal(await pad.locator('.v-calendar-example__eyebrow').textContent(), 'Tu límite');
     const note = pad.locator('[data-testid="pad-note"]'), amount = pad.locator('[data-testid="pad-amount"]'), save = pad.locator('[data-testid="pad-save"]');
     assert.equal(await note.textContent(), 'Sin límite · este mes llevas US$0.00');
@@ -166,7 +170,7 @@ const shots = process.env.PAD_SHOTS;
     assert.equal(await s.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'sin desplazamiento horizontal');
     if (shots) await s.pad.screenshot({ path: path.join(shots, 'pad-390.png') });
     assert.deepEqual([s.errors, s.csp, s.outside], [[], [], []]);
-    console.log('Tu límite: debajo de Horas pico, cara local cambiable y guardada, teclado (pantalla y físico), guardar, tope real (402, Toolbook, Jupyter MFA), quitar, 1440/390 px OK');
+    console.log('Tu límite: primero en la pestaña Cuenta, cara local cambiable y guardada, teclado (pantalla y físico), guardar, tope real (402, Toolbook, Jupyter MFA), quitar, 1440/390 px OK');
   } finally {
     if (browser) await browser.close();
     if (app) await app.close();

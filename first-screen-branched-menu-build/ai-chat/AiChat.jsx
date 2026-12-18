@@ -1,4 +1,4 @@
-// Chat de IA de la página de comienzo (docs/AI_CHAT.md). Al tocar una IA de la barra vertical (components/ai-orbit.js) se abre esta
+// Chat de IA de la página de comienzo (docs/AI_CHAT.md). Al tocar una IA de la barra lateral (SideNav.jsx) se abre esta
 // pantalla, con la forma de la vista amplia del editor de código y el color de esa IA. Funciona con la clave de la propia persona
 // (se guarda solo en su navegador) a través del relevo de Hashcod (ai-relay/), que no la guarda. Componentes de IA de KokonutUI
 // (MIT, kokonutui.com) adaptados a la plataforma: AI Input Selector (redactor), AI Model Selector, AI Context Meter, AI State Loading

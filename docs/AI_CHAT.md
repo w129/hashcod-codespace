@@ -1,6 +1,7 @@
 # Chat de IA de la página de comienzo
 
-Al tocar una de las IA de la barra vertical (sobre la línea entre el menú y Hashcod Command, `components/ai-orbit.js`) se abre su
+Al tocar una de las IA de la barra lateral (sección «Inteligencias artificiales» de `first-screen-branched-menu-build/SideNav.jsx`;
+antes, la barra vertical flotante `components/ai-orbit.js`, que ya no se carga) se abre su
 chat: una pantalla con la forma de la vista amplia del editor de código y el color característico de esa IA (sacado de su logo).
 
 | IA | Proveedor y API | Clave |

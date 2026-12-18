@@ -303,7 +303,7 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     require_once __DIR__ . '/platform-version-lib.php';
     $base='/' . trim($base,'/') . '/';
     if($base==='//')$base='/';
-    $css=entryAssetUrl($base,'components/mldsa-access-gate.css?v=20261206-legaldocs1');
+    $css=entryAssetUrl($base,'components/mldsa-access-gate.css?v=20261218-sidenav1');
     $js=entryAssetUrl($base,'components/mldsa-access-gate.js?v=20261206-legaldocs1');
     $pqcJs=htmlspecialchars($base.'components/pqc-action-runtime.js?v=20260928-pqcactions1',ENT_QUOTES,'UTF-8');
     $uiSoundsJs=htmlspecialchars($base.'components/ui-interaction-sounds.js?v=20261006-ui-sounds1',ENT_QUOTES,'UTF-8');
@@ -315,8 +315,8 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     $keyMouseJs=entryAssetUrl($base,'components/keyboard-mouse.js?v=20261201-kbmouse2');
     $introCss=entryAssetUrl($base,'components/platform-intro.css?v=20261128-ticker1');
     $introJs=entryAssetUrl($base,'components/platform-intro.js?v=20261128-ticker1');
-    $aiOrbitCss=entryAssetUrl($base,'components/ai-orbit.css?v=20261202-orbit5');
-    $aiOrbitJs=entryAssetUrl($base,'components/ai-orbit.js?v=20261202-orbit5');
+    // La barra de IA que flotaba al lado del menú (components/ai-orbit.js) ahora vive dentro de la barra lateral (SideNav.jsx,
+    // sección «Inteligencias artificiales»); sus logos siguen en components/ai-orbit/.
     $vpnJs=entryAssetUrl($base,'components/vpn-gate.js?v=20261101-1');
     $tabClockJs=entryAssetUrl($base,'components/tab-clock.js?v=20261202-1');
     $tabIcon=entryAssetUrl($base,'favicon-tab.svg?v=1');
@@ -325,8 +325,8 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     $brandHeroCss=entryAssetUrl($base,'components/entry-brand-hero.css?v=20261127-brand1');
     $brandHashcodLogo=htmlspecialchars($base.'assets/brand/hashcod-codespace-logo.png',ENT_QUOTES,'UTF-8');
     $brandOcgMark=htmlspecialchars($base.'assets/brand/opencriptg-mark.png',ENT_QUOTES,'UTF-8');
-    $branchedMenuCss=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.css?v=20261206-legaldocs1');
-    $branchedMenuJs=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.js?v=20261206-legaldocs1');
+    $branchedMenuCss=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.css?v=20261218-sidenav1');
+    $branchedMenuJs=entryAssetUrl($base,'components/first-screen-branched-menu.bundle.js?v=20261218-sidenav1');
     $centerEmptyStateCss=entryAssetUrl($base,'components/center-empty-state.bundle.css?v=20261104-aiprov1');
     $centerEmptyStateJs=entryAssetUrl($base,'components/center-empty-state.bundle.js?v=20261104-aiprov1');
     $agentCursorCss=entryAssetUrl($base,'components/hashcod-agent-cursor.css');
@@ -369,7 +369,7 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
         .'<p id="d5Status" class="status" role="status" aria-live="polite"></p>'
         .'<p class="fingerprint">ML-DSA-87 · NIST FIPS 204 · fingerprint <span id="d5Fingerprint">—</span></p>'
         .'</section>';
-    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="robots" content="noindex,nofollow"><title>Hashcod Codespace</title><link rel="icon" href="'.$tabIcon.'" type="image/svg+xml"><link rel="stylesheet" href="'.$css.'"><link rel="stylesheet" href="'.$mascotCss.'"><link rel="stylesheet" href="'.$walkerCss.'"><link rel="stylesheet" href="'.$keyMouseCss.'"><link rel="stylesheet" href="'.$promptStudioCss.'"><link rel="stylesheet" href="'.$brandHeroCss.'">'.($entryIntro?'<link rel="stylesheet" href="'.$branchedMenuCss.'"><link rel="stylesheet" href="'.$centerEmptyStateCss.'"><link rel="stylesheet" href="'.$mobileCss.'"><link rel="stylesheet" href="'.$aiOrbitCss.'">':'').'<link rel="stylesheet" href="'.$introCss.'"><link rel="stylesheet" href="'.$agentCursorCss.'"></head><body'.$bodyAttr.'>'.platformVersionScript().'<script src="'.$introJs.'"></script><script src="'.$vpnJs.'" defer></script><script src="'.$tabClockJs.'" defer></script>'
+    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="robots" content="noindex,nofollow"><title>Hashcod Codespace</title><link rel="icon" href="'.$tabIcon.'" type="image/svg+xml"><link rel="stylesheet" href="'.$css.'"><link rel="stylesheet" href="'.$mascotCss.'"><link rel="stylesheet" href="'.$walkerCss.'"><link rel="stylesheet" href="'.$keyMouseCss.'"><link rel="stylesheet" href="'.$promptStudioCss.'"><link rel="stylesheet" href="'.$brandHeroCss.'">'.($entryIntro?'<link rel="stylesheet" href="'.$branchedMenuCss.'"><link rel="stylesheet" href="'.$centerEmptyStateCss.'"><link rel="stylesheet" href="'.$mobileCss.'">':'').'<link rel="stylesheet" href="'.$introCss.'"><link rel="stylesheet" href="'.$agentCursorCss.'"></head><body'.$bodyAttr.'>'.platformVersionScript().'<script src="'.$introJs.'"></script><script src="'.$vpnJs.'" defer></script><script src="'.$tabClockJs.'" defer></script>'
       .'<main class="access-stage">'
       .($entryIntro?'<div id="d5BrandHero" class="entry-brand-hero"><img class="entry-brand-hashcod" src="'.$brandHashcodLogo.'" width="519" height="142" alt="Hashcod Codespace"><span class="entry-brand-sep" aria-hidden="true"></span><span class="entry-brand-ocg"><img src="'.$brandOcgMark.'" width="126" height="126" alt=""><span class="entry-brand-ocg-words"><span class="entry-brand-ocg-name">OpencriptG</span><span class="entry-brand-ocg-by">by Hashcod</span></span></span></div>':'')
       .($entryIntro?'<section id="d5CenterEmptyStateStage" class="entry-empty-state-stage" aria-label="VC"><div id="d5CenterEmptyStateMount" class="entry-empty-state-mount" data-hashcod-component="EmptyState"></div></section>':'')
@@ -560,7 +560,7 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
       .'</div>'
       .'</section>'
       .($entryIntro&&!$policyAccepted?'<footer id="d5PreviewPolicyFooter" class="preview-policy-footer" aria-label="Aceptación de las Políticas de uso y privacidad"><div id="d5PolicyConsentMount" class="policy-consent-mount" data-hashcod-component="PolicyConsent"></div></footer>':'')
-      .'<script src="'.$agentCursorJs.'" defer data-hashcod-agent-cursor="true"></script><script src="'.$webmcpJs.'" defer data-hashcod-webmcp="true"></script><script src="'.$uiSoundsJs.'" defer data-hashcod-ui-sounds="true"></script><script src="'.$pqcJs.'" defer></script><script src="'.$mascotJs.'" defer></script><script src="'.$walkerJs.'" defer></script><script src="'.$keyMouseJs.'" defer></script><script src="'.$js.'" defer></script><script src="'.$promptStudioJs.'" defer></script>'.($entryIntro?'<script src="'.$branchedMenuJs.'" defer></script><script src="'.$centerEmptyStateJs.'" defer></script><script src="'.$entryBootstrapJs.'" defer data-hashcod-entry-bootstrap="true"></script><script src="'.$aiOrbitJs.'" defer data-hashcod-ai-orbit="true"></script>':'').'</body></html>';
+      .'<script src="'.$agentCursorJs.'" defer data-hashcod-agent-cursor="true"></script><script src="'.$webmcpJs.'" defer data-hashcod-webmcp="true"></script><script src="'.$uiSoundsJs.'" defer data-hashcod-ui-sounds="true"></script><script src="'.$pqcJs.'" defer></script><script src="'.$mascotJs.'" defer></script><script src="'.$walkerJs.'" defer></script><script src="'.$keyMouseJs.'" defer></script><script src="'.$js.'" defer></script><script src="'.$promptStudioJs.'" defer></script>'.($entryIntro?'<script src="'.$branchedMenuJs.'" defer></script><script src="'.$centerEmptyStateJs.'" defer></script><script src="'.$entryBootstrapJs.'" defer data-hashcod-entry-bootstrap="true"></script>':'').'</body></html>';
 }
 
 

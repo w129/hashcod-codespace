@@ -117,7 +117,7 @@ const series = Array(9865).fill('1 2 3 4 5 6 7 8').join('\n');
           if(!failed){failed=true; await route.fulfill({status:503,contentType:'application/json',body:'{"ok":false}'});} else await route.continue();
         });
       }
-      await page.getByRole('button',{name:'Documents',exact:true}).click();
+      await page.locator('.hcs-rail__btn[aria-label="Documents"]').click();
       if(viewport.width<500){await page.locator('#d5ScratchCouponRetry').waitFor({state:'visible'});await page.locator('#d5ScratchCouponRetry').click();}
       await page.locator('#d5ScratchCanvas').waitFor({state:'visible'});
       await waitFor(page,()=>document.getElementById('d5ScratchCopy')?.disabled===false);

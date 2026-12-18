@@ -3187,13 +3187,14 @@ body:has(#d5DocumentsModal:not([hidden])) .hwm-status{
 @media(min-width:1180px){
   body[data-hashcod-entry-intro="1"] .entry-branched-menu-stage{
     position:fixed;
-    left:18px;
-    top:8px;
+    /* La barra lateral va pegada a los bordes de la ventana: sin espacio arriba, abajo ni a la izquierda (dueño, 2026-12-18). */
+    left:0;
+    top:0;
     z-index:6;
     margin:0;
     /* La barra lateral (SideNav.jsx) es una tarjeta del alto de la ventana con su propio desplazamiento. */
     padding:0;
-    max-height:calc(100dvh - 16px);
+    max-height:100dvh;
     overflow:visible;
   }
   body[data-hashcod-entry-intro="1"] .entry-branched-menu-stage::-webkit-scrollbar{

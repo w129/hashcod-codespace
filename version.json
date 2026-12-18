@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.76.0",
+  "version": "200.76.1",
   "channel": "stable",
-  "publishedAt": "2026-12-18T21:49:38Z",
+  "publishedAt": "2026-12-18T22:09:34Z",
   "history": [
+    {
+      "version": "200.76.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-18T22:09:34Z",
+      "title": "Ajustes de la barra lateral",
+      "changes": [
+        "La barra va pegada a los bordes de la ventana y el panel es blanco",
+        "Riel negro con iconos blancos y botón de la cuenta blanco con el número negro",
+        "El logotipo en cursiva baja al nivel de / Inicio",
+        "La tarjeta del gasto cabe entera y avisa cuando pasas del límite"
+      ]
+    },
     {
       "version": "200.76.0",
       "channel": "stable",
@@ -475,16 +487,6 @@
       "title": "Marca de CCS en la barra",
       "changes": [
         "La barra de CCS muestra «CCS authorized to issue · created by» con el icono del monitor, en blanco."
-      ]
-    },
-    {
-      "version": "200.53.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T05:42:59Z",
-      "title": "CCS en el admin",
-      "changes": [
-        "La terminal CCS publica cada servidor IPv6 en hashcodcodespace.dev/ipv6",
-        "La página del commit queda en el admin, con el MCSI y OpencriptG debajo"
       ]
     }
   ]

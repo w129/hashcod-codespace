@@ -216,24 +216,34 @@ function SubscriptionBadge({ plan }) {
   return <span className={`bm-badge bm-badge--${plan.guest ? 'guest' : 'trial'}`}>{plan.guest ? 'Invitado' : 'Prueba'}</span>;
 }
 
-// Tarjeta del plan, abajo del panel: el gasto RaaS del mes frente a «Tu límite», con su barra.
+// Tarjeta del plan, abajo del panel: el gasto RaaS del mes frente a «Tu límite», con su barra. Todo cabe en el ancho del panel (el
+// importe en su propia línea, que puede partirse) y, si el gasto pasa del límite, la barra va llena en rojo y dice por cuánto.
 function PlanCard({ budget, plan, onOpen }) {
   const month = new Date().toLocaleDateString('es', { month: 'long' });
   const { spent = 0, limit = null } = budget;
   const pct = limit ? spent / limit : null;
+  const over = pct !== null && spent > limit;
   const tone = budget.failed || pct === null ? 'muted' : pct >= 1 ? 'danger' : pct >= 0.8 ? 'warn' : 'ok';
-  const status = budget.loading ? 'Leyendo…' : budget.failed ? 'No disponible' : pct === null ? 'Sin límite' : pct >= 1 ? 'Límite alcanzado' : pct >= 0.8 ? 'Cerca del límite' : 'Dentro del límite';
+  const status = budget.loading ? 'Leyendo…' : budget.failed ? 'No disponible' : pct === null ? 'Sin límite'
+    : over ? `Sobre el límite por ${money(Math.round((spent - limit) * 100) / 100)}` : pct >= 1 ? 'Límite alcanzado' : pct >= 0.8 ? 'Cerca del límite' : 'Dentro del límite';
   const planLabel = plan?.pro ? 'Premium+' : plan?.guest ? 'Invitado' : plan?.trial ? 'Prueba' : plan ? 'Gratis' : '';
-  return <div className="hcs-plan" data-tone={tone} aria-busy={budget.loading || undefined}>
+  const percent = pct === null ? '' : `${Math.round(pct * 100).toLocaleString('es')} %`;
+  return <div className="hcs-plan" data-tone={tone} data-over={over ? '' : undefined} aria-busy={budget.loading || undefined}>
     <div className="hcs-plan__top">
       <span className="hcs-plan__icon"><Icon name="bolt" size={16} /></span>
-      <strong>{budget.loading ? 'Gasto del mes' : `${money(spent)}${limit ? ` de ${money(limit)}` : ''}`}</strong>
+      <span className="hcs-plan__label">Gasto · {month}</span>
       {planLabel ? <span className="hcs-plan__chip">{planLabel}</span> : null}
     </div>
-    <span className="hcs-plan__bar" aria-hidden="true"><i style={{ width: `${pct === null ? 0 : Math.min(100, pct * 100)}%` }} /></span>
+    <p className="hcs-plan__amount">
+      <strong>{budget.loading ? '—' : money(spent)}</strong>
+      {limit ? <span>de {money(limit)}</span> : null}
+      {percent ? <em>{percent}</em> : null}
+    </p>
+    <span className="hcs-plan__bar" role="progressbar" aria-label="Gasto del mes frente a tu límite" aria-valuemin={0} aria-valuemax={100}
+      aria-valuenow={pct === null ? undefined : Math.min(100, Math.round(pct * 100))}><i style={{ width: `${pct === null ? 0 : Math.min(100, pct * 100)}%` }} /></span>
     <div className="hcs-plan__foot">
-      <span className="hcs-plan__status"><i aria-hidden="true" />{status} · {month}</span>
-      <button type="button" className="hcs-link" onClick={onOpen} aria-label={`Gasto de ${month}: ${money(spent)}${limit ? ` de ${money(limit)}` : ''}. ${status}. Abrir Tu límite`}>{limit ? 'Ajustar' : 'Poner límite'}</button>
+      <span className="hcs-plan__status" role="status"><i aria-hidden="true" />{status}</span>
+      <button type="button" className="hcs-link" onClick={onOpen} aria-label={`${limit ? 'Ajustar' : 'Poner'} tu límite de gasto`}>{limit ? 'Ajustar' : 'Poner límite'}</button>
     </div>
   </div>;
 }

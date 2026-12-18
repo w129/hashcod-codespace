@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.71.0",
+  "version": "200.71.1",
   "channel": "stable",
-  "publishedAt": "2026-12-16T01:01:24Z",
+  "publishedAt": "2026-12-18T01:04:58Z",
   "history": [
+    {
+      "version": "200.71.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-18T01:04:58Z",
+      "title": "Solicitudes de tokenización más claras en el admin",
+      "changes": [
+        "Cada solicitud es una tarjeta: archivo, quién la pidió (correo y teléfono), cuándo y su estado de un vistazo",
+        "Filtros por estado con contadores, orden (recientes, antiguas, por estado) y búsqueda por archivo, correo, teléfono, ID o constancia",
+        "Acciones agrupadas (cambiar estado, emitir constancia, revocar certificado con motivo), estados vacío y de carga, y diseño apilado en móvil"
+      ]
+    },
     {
       "version": "200.71.0",
       "channel": "stable",
@@ -481,17 +492,6 @@
         "«Del catálogo» en cada código: busca entre los 10 100 tipos del Catálogo de OpencriptG y genera el valor con su motor, en el navegador",
         "El valor se ajusta al código (QR, texto o Code 128) y queda firmado con su procedencia en la credencial",
         "El catálogo se descarga solo al abrirlo; Docker lo conserva para el build del editor"
-      ]
-    },
-    {
-      "version": "200.46.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-05T16:49:12Z",
-      "title": "Constancia PSOT desde el MCSI",
-      "changes": [
-        "Nuevo botón M↓ + PSOT en la barra de Markdown, a la derecha del ZIP: emite el mismo certificado que OpencriptG con el documento abierto como activo",
-        "Mismos pasos: cuenta, titular, activo, códigos QR, texto y Code 128 con vista previa en vivo, y declaración",
-        "Solo con la sesión del administrador; el documento nunca se sube, solo su SHA-512"
       ]
     }
   ]

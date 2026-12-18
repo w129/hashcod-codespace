@@ -55,8 +55,8 @@ async function scenario(origin) {
   await until(()=>button('Usar la clave una vez'));assert(!w.document.querySelector('#htk-admin-key'),'no key screen in the way');assert(!w.document.querySelector('.hadm-tokenization .htk-error'),'no sign-in error in the admin');assert(w.document.querySelector('.hadm-tokenization').textContent.includes('Railway'));
   assert(!w.document.querySelector('.htk-backdrop'));assert(!w.document.querySelector('[aria-label="Cerrar tokenización"]'));
   button('Usar la clave una vez').click();await until(()=>w.document.querySelector('#htk-admin-key'));await set('htk-admin-key','wrong');submit();await until(()=>w.document.querySelector('.htk-error'));
-  assert.equal(calls.filter(c=>c.action==='list').length,0);await set('htk-admin-key','test-admin-key');submit();await until(()=>w.document.querySelector('.htk-records-table'));
-  assert(w.document.querySelector('.htk-records-table').textContent.includes('fixture@example.test'));assert(!w.document.querySelector('#d5TokenizationTool img'));assert(!w.document.querySelector('#htk-admin-key'));
+  assert.equal(calls.filter(c=>c.action==='list').length,0);await set('htk-admin-key','test-admin-key');submit();await until(()=>w.document.querySelector('.htk-req-list'));
+  assert(w.document.querySelector('.htk-req-list').textContent.includes('fixture@example.test'));assert(!w.document.querySelector('#d5TokenizationTool img'));assert(!w.document.querySelector('#htk-admin-key'));
   const change=async value=>{const input=w.document.querySelector('.htk-status-select');input.value=value;input.dispatchEvent(new w.Event('change',{bubbles:true}));await wait();await until(()=>!w.document.querySelector('.htk-status-select').disabled);};
   assert.equal(w.document.querySelectorAll('.htk-status-select option:not(:disabled)').length,5);
   assert.equal(w.document.querySelectorAll('.htk-status-select option:disabled').length,3);

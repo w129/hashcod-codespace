@@ -1,4 +1,4 @@
-// Las 10 IA del chat (las de la barra de la página de comienzo, components/ai-orbit.js). Colores sacados de sus logos originales;
+// Las 10 IA del chat (las de la barra lateral de la página de comienzo, SideNav.jsx; logos en components/ai-orbit/). Colores sacados de sus logos originales;
 // «on» es el color del texto sobre el color de la marca. keyUrl: dónde crea cada quien su clave. Los modelos son solo los de partida:
 // con la clave se piden los reales al proveedor (relevo /api/ai-chat/models).
 export const AI_PROVIDERS = [

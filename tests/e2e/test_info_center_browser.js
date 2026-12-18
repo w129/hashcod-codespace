@@ -43,15 +43,15 @@ const server = http.createServer((req, res) => {
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(base);
     const menu = page.locator('#d5FirstBranchedMenuMount');
-    await menu.getByRole('button', { name: 'Mi cuenta' }).waitFor({ timeout: 20000 });
+    await menu.getByRole('button', { name: 'Mi cuenta', exact: true }).waitFor({ timeout: 20000 });
 
     // 1) El menú Inicio: las 9 secciones nuevas, nada de lo anterior.
-    const labels = await menu.locator('.branched-menu__item').allTextContents();
+    const labels = await menu.locator('.hcs-item[data-nav] .hcs-item__label').allTextContents();
     for (const label of ['Inicio rápido', 'Mi cuenta', 'Estado', 'Herramientas', 'Archivos', 'Comandos', 'Atajos', 'Seguridad', 'Ayuda']) assert(labels.some(text => text.trim() === label), `falta «${label}» en el menú`);
-    for (const old of ['FAQ', 'Card', 'Workspace', 'Text Card', 'Documents', 'Configuración']) assert(!labels.some(text => text.trim() === old), `«${old}» sigue en el menú`);
+    for (const old of ['FAQ', 'Card', 'Workspace', 'Text Card', 'Configuración']) assert(!labels.some(text => text.trim() === old), `«${old}» sigue en el menú`);
 
     // 2) Mi cuenta: plan real, correo enmascarado, complementos y consumo RaaS.
-    await menu.getByRole('button', { name: 'Mi cuenta' }).click();
+    await menu.getByRole('button', { name: 'Mi cuenta', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Tu cuenta y tu plan' }); await dialog.waitFor();
     assert.equal(new URL(page.url()).hash, '#info-account');
     await dialog.getByText('Premium+', { exact: true }).waitFor();
@@ -117,7 +117,8 @@ const server = http.createServer((req, res) => {
     await page.keyboard.press('Escape');
 
     // 8) Teclado: Esc cierra y quita el enlace; un enlace directo abre su sección.
-    await menu.getByRole('button', { name: 'Ayuda' }).click();
+    await menu.locator('[data-fold="more"] .hcs-fold__toggle').click();   // Ayuda está en el desplegable «Más»
+    await menu.getByRole('button', { name: 'Ayuda', exact: true }).click();
     await page.getByRole('dialog', { name: 'Preguntas frecuentes y contacto' }).waitFor();
     await page.keyboard.press('Escape');
     await page.getByRole('dialog', { name: 'Preguntas frecuentes y contacto' }).waitFor({ state: 'detached' });

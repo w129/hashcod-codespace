@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import BranchedMenu from './BranchedMenu';
+import SideNav from './SideNav';
+import './BranchedMenu.css';   // insignias Premium+/Prueba/Invitado y estilos de los paneles (calendario…)
 import { ActivityGraph } from './ActivityGraph';
 import { recordPlatformVisit } from './lib/platform-visits';
 import { fetchSubscriptionStatus } from './lib/platform-subscription';
@@ -13,44 +14,6 @@ import PeakHoursCard from './PeakHoursCard';
 import AmountPad from './AmountPad';
 import UssdAccess from './UssdAccess';   // «Acceso USSD», bajo «Tu límite» (docs/USSD.md)
 import AiChat from './ai-chat/AiChat';
-
-// Next to "Inicio": "Prueba" while the free trial month is active, "Premium+" once the account is active
-// with RaaS (the paid tier, called «Pro» in the code; renamed by the owner 2026-12-03), nothing otherwise. Reads the same /api/platform-period the checkout
-// itself polls, independently — this is a different bundle, not shared state.
-function SubscriptionBadge() {
-  const [status, setStatus] = React.useState(null);
-  React.useEffect(() => {
-    let live = true;
-    const read = () => fetchSubscriptionStatus().then(s => { if (live && s) setStatus(s); });
-    read();
-    const poll = setInterval(read, 60000);
-    return () => { live = false; clearInterval(poll); };
-  }, []);
-  if (!status || (!status.pro && !status.trial && !status.guest)) return null;
-  if (status.pro) return <span className="bm-badge bm-badge--premium" aria-label="Premium+">Premium<b aria-hidden="true">+</b></span>;
-  return <span className={`bm-badge bm-badge--${status.guest ? 'guest' : 'trial'}`}>{status.guest ? 'Invitado' : 'Prueba'}</span>;
-}
-
-const items = [
-  {
-    label: 'Inicio',
-    // A la derecha: la velocidad de internet de la persona, medida contra la plataforma (InternetSpeed.jsx).
-    badge: <><SubscriptionBadge /><InternetSpeed /></>,
-    // Todo lo esencial de la plataforma: cada opción abre su sección del Centro de información (InfoCenter.jsx).
-    children: INFO_SECTIONS.map(({ value, label, icon }) => ({ value, label, icon }))
-  },
-  {
-    label: 'Componentes',
-    children: [
-      { value: 'buttons', label: 'Botones' },
-      { value: 'overlays', label: 'Capas' }
-    ]
-  },
-  {
-    label: 'Documents',
-    value: 'documents'
-  }
-];
 
 function navigate(value, item) {
   try {
@@ -371,42 +334,22 @@ function FirstScreenMenuStack() {
     try { if (isInfoSection(window.location.hash.slice(1))) history.replaceState(history.state, '', location.pathname + location.search); } catch (_) {}
   }, []);
   const selectSection = React.useCallback(value => { setSection(value); navigate(value, null); }, []);
-  const [compact, setCompact] = React.useState(() => window.matchMedia('(max-width: 1179px)').matches);
-  React.useEffect(() => {
-    const media = window.matchMedia('(max-width: 1179px)');
-    const update = () => setCompact(media.matches);
-    media.addEventListener('change', update);
-    update();
-    return () => media.removeEventListener('change', update);
-  }, []);
+  const [compact] = React.useState(() => window.matchMedia('(max-width: 1179px)').matches);
+  // Cada panel con su propia red de seguridad: si uno falla, la barra sigue entera. SideNav los acomoda en pestañas y desplegables.
+  const panels = React.useMemo(() => ({
+    speed: <PanelBoundary><InternetSpeed /></PanelBoundary>,
+    calendar: <PanelBoundary><CalendarExample /></PanelBoundary>,
+    activity: <PanelBoundary><PlatformActivity /></PanelBoundary>,
+    journal: <PanelBoundary><PlatformJournal /></PanelBoundary>,
+    peak: <PanelBoundary><PeakHoursCard /></PanelBoundary>,
+    budget: <PanelBoundary><AmountPad /></PanelBoundary>,
+    ussd: <PanelBoundary><UssdAccess /></PanelBoundary>,
+    invite: <PanelBoundary><InviteSection /></PanelBoundary>,
+  }), []);
   return (
     <div className="first-screen-menu-stack">
-      <BranchedMenu
-        items={items}
-        defaultOpen={compact ? [] : [0]}
-        defaultActive="info-start"
-        onSelect={(value, item) => { navigate(value, item); if (isInfoSection(value)) setSection(value); }}
-        color="#0a0a0a"
-        accentColor="#0a0a0a"
-        lineColor="#0a0a0a"
-        width={240}
-        rowHeight={compact ? 44 : 36}
-        indent={40}
-        trunk={14}
-        radius={10}
-        lineWidth={1.5}
-        fontSize={14}
-        drawDuration={400}
-        foldDuration={300}
-      />
-      <PanelBoundary><CalendarExample /></PanelBoundary>
-      <PanelBoundary><PlatformActivity /></PanelBoundary>
-      <PanelBoundary><PlatformJournal /></PanelBoundary>
-      <PanelBoundary><PeakHoursCard /></PanelBoundary>
-      <PanelBoundary><AmountPad /></PanelBoundary>
-      <PanelBoundary><UssdAccess /></PanelBoundary>
+      <SideNav panels={panels} section={section} onSection={selectSection} onNavigate={navigate} compact={compact} />
       <PanelBoundary><AiChat /></PanelBoundary>
-      <PanelBoundary><InviteSection /></PanelBoundary>
       <PanelBoundary><InfoCenter section={section} onSection={selectSection} onClose={closeInfo} /></PanelBoundary>
     </div>
   );
@@ -423,7 +366,7 @@ function mountBranchedMenu() {
   node.dataset.reactMounted = 'true';
   window.HashcodFirstScreenBranchedMenu = Object.freeze({
     mounted: true,
-    version: '20261203-peak1'
+    version: '20261218-sidenav1'
   });
   return true;
 }

@@ -68,30 +68,17 @@ async function waitFor(page,predicate,arg,options){
 
     const state=await page.evaluate(()=>{
       const stage=document.getElementById('d5FirstBranchedMenuStage');
-      const menu=document.querySelector('.branched-menu');
-      const heads=Array.from(document.querySelectorAll('.branched-menu__head'));
-      const active=document.querySelector('.branched-menu__item[aria-current="true"]');
-      const firstItem=document.querySelector('.branched-menu__item');
-      const icon=document.querySelector('.branched-menu__icon svg');
-      const faqItem=Array.from(document.querySelectorAll('.branched-menu__item')).find(n=>n.textContent.trim()==='FAQ');
-      const faqIcon=faqItem?.querySelector('svg');
-      const cardItem=Array.from(document.querySelectorAll('.branched-menu__item')).find(n=>n.textContent.trim()==='Card');
-      const cardIcon=cardItem?.querySelector('svg');
-      const workspaceItem=Array.from(document.querySelectorAll('.branched-menu__item')).find(n=>n.textContent.trim()==='Workspace');
-      const workspaceIcon=workspaceItem?.querySelector('svg');
-      const textCardItem=Array.from(document.querySelectorAll('.branched-menu__item')).find(n=>n.textContent.trim()==='Text Card');
-      const textCardIcon=textCardItem?.querySelector('svg');
-      const documentsItem=Array.from(document.querySelectorAll('.branched-menu__item')).find(n=>n.textContent.trim()==='Documents');
-      const documentsIcon=documentsItem?.querySelector('svg');
-      const basePath=document.querySelector('.branched-menu__base');
+      // Barra lateral (SideNav.jsx): tarjeta con pestañas, lista con iconos, desplegables, IA y perfil.
+      const menu=document.querySelector('.hcs');
+      const navItems=Array.from(document.querySelectorAll('#hcs-panel-inicio .hcs-item[data-nav]'));
+      const active=document.querySelector('.hcs-item[aria-current="page"]');
+      const plainItem=navItems.find(n=>!n.hasAttribute('aria-current'));
+      const icon=navItems[0]?.querySelector('.hcs-item__icon svg');
       const stageStyle=getComputedStyle(stage);
       const menuStyle=getComputedStyle(menu);
-      const itemStyle=getComputedStyle(firstItem);
-      const headStyle=getComputedStyle(heads[0]);
+      const itemStyle=getComputedStyle(plainItem);
       const activeStyle=getComputedStyle(active);
       const iconStyle=getComputedStyle(icon);
-      const marker=document.querySelector('.branched-menu__marker');
-      const markerStyle=getComputedStyle(marker);
       return {
         formerWindow:{
           accessCard:document.querySelector('.entry-access-card')!==null,
@@ -115,12 +102,23 @@ async function waitFor(page,predicate,arg,options){
         },
         menu:{
           width:menu.getBoundingClientRect().width,
+          height:menu.getBoundingClientRect().height,
           display:menuStyle.display,
-          paddingLeft:menuStyle.paddingLeft
+          radius:menuStyle.borderRadius,
+          background:menuStyle.backgroundColor
         },
-        heads:heads.map(h=>({label:h.textContent.trim(),expanded:h.getAttribute('aria-expanded')})),
-        labels:Array.from(document.querySelectorAll('.branched-menu__label')).map(n=>n.textContent.trim()),
-        active:active?.textContent.trim()||'',
+        brand:document.querySelector('.hcs-brand__name')?.textContent.trim()||'',
+        tabs:Array.from(document.querySelectorAll('.hcs-tab')).map(t=>({label:t.textContent.trim(),selected:t.getAttribute('aria-selected')})),
+        folds:Array.from(document.querySelectorAll('#hcs-panel-inicio .hcs-fold')).map(f=>({id:f.dataset.fold,expanded:f.querySelector('.hcs-fold__toggle').getAttribute('aria-expanded')})),
+        labels:navItems.map(n=>n.querySelector('.hcs-item__label').textContent.trim()),
+        visibleLabels:navItems.filter(n=>n.getClientRects().length&&!n.closest('[inert]')).map(n=>n.querySelector('.hcs-item__label').textContent.trim()),
+        ais:Array.from(document.querySelectorAll('.hcs-ai')).map(n=>n.dataset.ai),
+        aiLogos:Array.from(document.querySelectorAll('.hcs-ai img')).every(i=>i.getAttribute('src').startsWith('/components/ai-orbit/')),
+        floatingAiBar:document.querySelectorAll('.hc-ai-orbit').length,
+        metric:Boolean(document.querySelector('.hcs-metric')),
+        profile:Boolean(document.querySelector('.hcs-foot .hcs-profile')),
+        panelTabs:Object.fromEntries(Array.from(document.querySelectorAll('[data-panel]')).filter(n=>n.dataset.panel!=='invite').map(n=>[n.dataset.panel,n.dataset.tab])),
+        active:active?.querySelector('.hcs-item__label')?.textContent.trim()||'',
         item:{
           display:itemStyle.display,
           height:itemStyle.height,
@@ -129,54 +127,12 @@ async function waitFor(page,predicate,arg,options){
           fontSize:itemStyle.fontSize,
           color:itemStyle.color
         },
-        headColor:headStyle.color,
         activeColor:activeStyle.color,
         icon:{
           width:icon?iconStyle.width:'',
           height:icon?iconStyle.height:'',
           color:icon?iconStyle.color:''
         },
-        faq:{
-          exists:Boolean(faqItem),
-          width:faqIcon?getComputedStyle(faqIcon).width:'',
-          height:faqIcon?getComputedStyle(faqIcon).height:'',
-          fill:faqIcon?getComputedStyle(faqIcon).fill:'',
-          viewBox:faqIcon?.getAttribute('viewBox')||''
-        },
-        cardMenu:{
-          exists:Boolean(cardItem),
-          width:cardIcon?getComputedStyle(cardIcon).width:'',
-          height:cardIcon?getComputedStyle(cardIcon).height:'',
-          fill:cardIcon?getComputedStyle(cardIcon).fill:'',
-          viewBox:cardIcon?.getAttribute('viewBox')||''
-        },
-        workspaceMenu:{
-          exists:Boolean(workspaceItem),
-          width:workspaceIcon?getComputedStyle(workspaceIcon).width:'',
-          height:workspaceIcon?getComputedStyle(workspaceIcon).height:'',
-          fill:workspaceIcon?getComputedStyle(workspaceIcon).fill:'',
-          viewBox:workspaceIcon?.getAttribute('viewBox')||''
-        },
-        textCardMenu:{
-          exists:Boolean(textCardItem),
-          width:textCardIcon?getComputedStyle(textCardIcon).width:'',
-          height:textCardIcon?getComputedStyle(textCardIcon).height:'',
-          fill:textCardIcon?getComputedStyle(textCardIcon).fill:'',
-          viewBox:textCardIcon?.getAttribute('viewBox')||''
-        },
-        documentsMenu:{
-          exists:Boolean(documentsItem),
-          width:documentsIcon?getComputedStyle(documentsIcon).width:'',
-          height:documentsIcon?getComputedStyle(documentsIcon).height:'',
-          fill:documentsIcon?getComputedStyle(documentsIcon).fill:'',
-          viewBox:documentsIcon?.getAttribute('viewBox')||''
-        },
-        svg:{
-          fill:basePath?getComputedStyle(basePath).fill:'',
-          stroke:basePath?getComputedStyle(basePath).stroke:'',
-          strokeWidth:basePath?getComputedStyle(basePath).strokeWidth:''
-        },
-        markerBackground:markerStyle.backgroundColor,
         codeAccess:{
           exists:Boolean(document.getElementById('d5CodeAccessMount')),
           component:document.getElementById('d5CodeAccessMount')?.getAttribute('data-hashcod-component')||'',
@@ -194,7 +150,6 @@ async function waitFor(page,predicate,arg,options){
         },
         calendar:{
           exists:Boolean(document.getElementById('d5FirstScreenCalendar')),
-          belowMenu:(document.getElementById('d5FirstScreenCalendar')?.getBoundingClientRect().top||0)>menu.getBoundingClientRect().bottom,
           month:document.getElementById('d5CalendarMonthLabel')?.textContent?.trim()||'',
           selected:document.querySelector('.v-calendar__day[data-selected="true"]')?.getAttribute('data-calendar-date')||'',
           expected:(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;})(),
@@ -215,18 +170,27 @@ async function waitFor(page,predicate,arg,options){
     assert(Math.abs(state.stage.width-300)<=2,'BranchedMenu host width must be 300px');
     assert(Math.abs(state.stage.left-18)<=2,'BranchedMenu must be inset from the left edge');
     assert(Math.abs(state.stage.top-8)<=2,'BranchedMenu must sit higher on the first screen');
-    assert.equal(state.stage.background,'rgba(0, 0, 0, 0)','BranchedMenu host must be transparent with no black panel');
-    assert.equal(state.stage.color,'rgb(10, 10, 10)','BranchedMenu host ink must be black');
-    assert.equal(state.stage.borderRadius,'0px','replacement must not retain rounded window chrome');
-    assert.equal(state.stage.boxShadow,'none','replacement must not retain window shadow');
-    assert.equal(state.menu.display,'flex','BranchedMenu must use source flex layout');
-    assert.equal(state.menu.paddingLeft,'14px','source rail offset must remain exact');
-    assert(state.menu.width<=240.5,'BranchedMenu width prop must remain 240px');
-    assert.deepEqual(state.heads,[{label:'Inicio',expanded:'true'},{label:'Componentes',expanded:'false'},{label:'Documents',expanded:null}],'Inicio stays open; Documents is its own menu entry');
-    assert.deepEqual(state.labels,['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Comandos','Atajos','Seguridad','Ayuda','Botones','Capas'],'Inicio lists the Centro de información sections');
-    assert.equal(state.active,'Inicio rápido','defaultActive is the quick start section');
-    assert.equal(state.calendar.exists,true,'calendar must render below the BranchedMenu');
-    assert.equal(state.calendar.belowMenu,true,'calendar must be positioned below the BranchedMenu');
+    assert.equal(state.stage.background,'rgba(0, 0, 0, 0)','the stage stays transparent; the sidebar card draws itself');
+    assert.equal(state.stage.color,'rgb(10, 10, 10)','sidebar ink must be black');
+    assert.equal(state.stage.borderRadius,'0px','the stage keeps no window chrome of its own');
+    assert.equal(state.stage.boxShadow,'none','the stage keeps no shadow of its own');
+    assert.equal(state.menu.display,'flex','sidebar card is a flex column');
+    assert(Math.abs(state.menu.width-300)<=2,'sidebar card fills the 300px column');
+    assert(state.menu.height>=420,'sidebar card takes the height of the window');
+    assert.equal(state.menu.radius,'22px','sidebar card has rounded corners');
+    assert.equal(state.brand,'Codespace','sidebar header names the platform');
+    assert.deepEqual(state.tabs,[{label:'Inicio',selected:'true'},{label:'Agenda',selected:'false'},{label:'Cuenta',selected:'false'}],'three segmented tabs, Inicio first');
+    assert.deepEqual(state.folds,[{id:'more',expanded:'false'},{id:'components',expanded:'false'},{id:'ais',expanded:'true'}],'Más and Componentes start folded, the AI list open');
+    assert.deepEqual(state.labels,['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Comandos','Atajos','Seguridad','Ayuda','Botones','Capas','Documents'],'every destination of the old menu is still in the sidebar');
+    assert.deepEqual(state.visibleLabels,['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Documents'],'five main sections and Documents are in view; the rest is in its dropdown');
+    assert.deepEqual(state.ais,['claude','chatgpt','gemini','mistral','deepseek','grok','meta','perplexity','qwen','copilot'],'the ten AIs of the old side bar are listed');
+    assert.equal(state.aiLogos,true,'AI rows use the local brand logos');
+    assert.equal(state.floatingAiBar,0,'the floating AI bar is folded into the sidebar');
+    assert.equal(state.metric,true,'spend card is in the Inicio tab');
+    assert.equal(state.profile,true,'profile row is pinned at the bottom');
+    assert.deepEqual(state.panelTabs,{calendar:'agenda',peak:'agenda',journal:'agenda',activity:'agenda',budget:'cuenta',ussd:'cuenta'},'panels are grouped in Agenda and Cuenta');
+    assert.equal(state.active,'Inicio rápido','quick start is the active section');
+    assert.equal(state.calendar.exists,true,'calendar must still render');
     assert.equal(state.calendar.month,state.calendar.expectedMonth,'calendar must open on the current local month');
     assert.equal(state.calendar.selected,state.calendar.expected,'calendar must select the current local date');
     assert.equal(state.calendar.today,state.calendar.expected,'today marker must use the real current date');
@@ -240,17 +204,16 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(state.previewPolicy.consent,'1','A valid consent cookie marks the page as accepted');
     assert.equal(state.previewPolicy.exists,false,'Accepted: the consent bar is not rendered at all');
     assert.equal(state.previewPolicy.checkbox,false,'Accepted: no consent checkbox is left on the page');
-    assert.equal(state.item.display,'flex','child row source layout changed');
-    assert.equal(state.item.height,'36px','rowHeight=36 must remain exact');
+    assert.equal(state.item.display,'flex','nav row layout changed');
+    assert.equal(state.item.height,'40px','nav rows are 40px tall on desktop');
     assert.equal(state.item.borderTopWidth,'0px','browser-default button border must not leak through');
-    assert.equal(state.item.background,'rgba(0, 0, 0, 0)','source child rows must remain transparent');
-    assert.equal(state.item.fontSize,'14px','fontSize=14 must remain exact');
-    assert.equal(state.item.color,'rgb(10, 10, 10)','inactive child labels must be black');
-    assert.equal(state.headColor,'rgb(10, 10, 10)','section labels must be black');
+    assert.equal(state.item.background,'rgba(0, 0, 0, 0)','inactive rows stay transparent');
+    assert.equal(state.item.fontSize,'15px','nav rows use 15px labels');
+    assert.equal(state.item.color,'rgb(10, 10, 10)','inactive labels must be black');
     assert.equal(state.activeColor,'rgb(10, 10, 10)','active label must be black');
-    assert.equal(state.icon.width,'16px','Hugeicon width must be 16px');
-    assert.equal(state.icon.height,'16px','Hugeicon height must be 16px');
-    assert.equal(state.icon.color,'rgb(10, 10, 10)','menu icons must be black');
+    assert.equal(state.icon.width,'18px','Hugeicon width must be 18px');
+    assert.equal(state.icon.height,'18px','Hugeicon height must be 18px');
+    assert.equal(state.icon.color,'rgb(63, 63, 70)','nav icons use zinc-700');
 
     const privacyResponse=await page.request.get(new URL('/privacy',target).href);
     assert.equal(privacyResponse.status(),200,'Use and Privacy Policy link target must return 200');
@@ -258,6 +221,9 @@ async function waitFor(page,predicate,arg,options){
     assert(privacyHtml.includes('Documento de Aceptación Contractual, Privacidad y Evidencia de Registro'),'privacy route must render the repository contract');
     assert(privacyHtml.includes('Hashcod Codespace® / Documento contractual'),'privacy route must render the platform legal document header');
 
+    // El calendario vive en la pestaña «Agenda», abierto por defecto
+    await page.locator('#hcs-tab-agenda').click();
+    await page.waitForSelector('#d5FirstScreenCalendar',{state:'visible',timeout:5000});
     const chosenDate=state.calendar.expected.slice(0,8)+(state.calendar.expected.endsWith('18')?'17':'18');
     await page.locator(`[data-calendar-date="${chosenDate}"]`).click();
     await waitFor(page,()=>document.getElementById('d5CalendarSummary')?.textContent?.includes('Fecha seleccionada'));
@@ -276,10 +242,7 @@ async function waitFor(page,predicate,arg,options){
     await page.locator('#d5CalendarClear').click();
     await waitFor(page,()=>document.getElementById('d5CalendarSummary')?.textContent?.trim()==='Selecciona una fecha.');
     assert.equal(await page.locator('.v-calendar__day[data-selected="true"]').count(),0,'Clear selection must remove the chosen day');
-    assert.equal(state.svg.fill,'none','branch SVG must never render as filled polygons');
-    assert.equal(state.svg.stroke,'rgb(10, 10, 10)','branch lines must be black');
-    assert.equal(state.svg.strokeWidth,'1.5px','lineWidth=1.5 must remain exact');
-    assert.equal(state.markerBackground,'rgb(10, 10, 10)','active rail marker must be black');
+    await page.locator('#hcs-tab-inicio').click();
     assert.equal(state.mounted,true,'React island mount marker missing');
     assert.equal(state.secondEntry,false,'retired second screen must remain absent');
     assert.equal(state.toolbook,false,'retired Toolbook screen must remain absent');
@@ -663,18 +626,36 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(await page.locator('#d5NumberTickerDemo').isVisible(),false,'NumberTicker must hide again after Documents closes');
     assert.equal(await page.locator('#d5ScratchCardDemo').isVisible(),false,'ScratchCard must hide again after Documents closes');
 
-    await page.getByRole('button',{name:'Componentes'}).click();
-    await waitFor(page,()=>Array.from(document.querySelectorAll('.branched-menu__head')).find(n=>n.textContent.trim()==='Componentes')?.getAttribute('aria-expanded')==='true');
-    await page.getByRole('button',{name:'Capas'}).click();
-    assert.equal(new URL(page.url()).hash,'#overlays','onSelect navigate(value) must update the selected destination');
+    await page.locator('[data-fold="components"] .hcs-fold__toggle').click();
+    await waitFor(page,()=>document.querySelector('[data-fold="components"] .hcs-fold__toggle')?.getAttribute('aria-expanded')==='true');
+    await page.locator('.hcs-item[data-nav="overlays"]').click();
+    assert.equal(new URL(page.url()).hash,'#overlays','onNavigate(value) must update the selected destination');
 
-    const selected=await page.locator('.branched-menu__item[aria-current="true"]').textContent();
+    const selected=await page.locator('.hcs-item[aria-current="page"] .hcs-item__label').textContent();
     assert.equal(selected.trim(),'Capas','selected item must become active');
+
+    // Desplegables y pestaña recordados al recargar; búsqueda y menú «+» funcionales.
+    await page.locator('#hcs-tab-agenda').click();
+    await page.reload({waitUntil:'domcontentloaded'});
+    await waitFor(page,()=>document.querySelector('#hcs-tab-agenda')?.getAttribute('aria-selected')==='true',{timeout:15000});
+    assert.equal(await page.locator('[data-fold="components"] .hcs-fold__toggle').getAttribute('aria-expanded'),'true','open dropdowns are remembered');
+    await page.locator('#hcs-tab-agenda').press('ArrowRight');
+    assert.equal(await page.locator('#hcs-tab-cuenta').getAttribute('aria-selected'),'true','arrow keys move between tabs');
+    await page.getByRole('button',{name:'Buscar en la barra'}).click();
+    await page.locator('.hcs-search input').fill('horas');
+    assert.deepEqual(await page.locator('.hcs-results [data-result]').evaluateAll(n=>n.map(x=>x.dataset.result)),['peak'],'search finds panels in other tabs');
+    await page.locator('.hcs-search input').press('Enter');
+    await waitFor(page,()=>document.querySelector('#hcs-tab-agenda')?.getAttribute('aria-selected')==='true'&&document.querySelector('[data-fold="peak"] .hcs-fold__toggle')?.getAttribute('aria-expanded')==='true');
+    await page.getByRole('button',{name:'Crear'}).click();
+    assert.deepEqual((await page.locator('.hcs-menu [role="menuitem"]').allTextContents()).slice(0,4),['Nuevo comando','Nuevo documento','Subir a Files','Chat con una IA'],'the + menu lists what can be created');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.hcs-menu').count(),0,'Escape closes the + menu');
+    await page.locator('#hcs-tab-inicio').click();
 
     response=await page.goto(target+'?hashcod_enter=1',{waitUntil:'domcontentloaded',timeout:15000});
     assert(response&&response.status()===200,'legacy query must still return first screen');
     await waitFor(page,()=>document.getElementById('d5FirstBranchedMenuMount')?.dataset.reactMounted==='true',{timeout:15000});
-    assert.equal(await page.locator('.branched-menu').count(),1,'legacy query must still show exactly one BranchedMenu');
+    assert.equal(await page.locator('.hcs').count(),1,'legacy query must still show exactly one sidebar');
     assert.equal(await page.locator('.entry-access-card').count(),0,'legacy query must not restore old window');
     await waitFor(page,()=>document.getElementById('d5CenterEmptyStateMount')?.dataset.reactMounted==='true',{timeout:15000});
 

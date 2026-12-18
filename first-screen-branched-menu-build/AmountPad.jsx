@@ -86,7 +86,11 @@ export default function AmountPad() {
   const empty = chars.length === 0;
   const max = budget?.max ?? 9999999.99;
 
-  const apply = useCallback(data => { setBudgetState(data); setBudget(data.budget || null); setStatus('ready'); }, []);
+  const apply = useCallback(data => {
+    setBudgetState(data); setBudget(data.budget || null); setStatus('ready');
+    // la tarjeta de gasto de la barra lateral (SideNav.jsx) se pone al día sin volver a pedirlo
+    try { window.dispatchEvent(new CustomEvent('hashcod:budget-state', { detail: data })); } catch { /* navegador viejo */ }
+  }, []);
   const load = useCallback(() => call().then(apply).catch(() => setStatus(s => (s === 'ready' ? s : 'error'))), [apply]);
   useEffect(() => {
     installBudgetGate();

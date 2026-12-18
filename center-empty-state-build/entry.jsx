@@ -37,22 +37,17 @@ import WebMCPStatus from './WebMCPStatus';
 import SessionAlert from './SessionAlert';
 import HashcodCloudTool from './HashcodCloudTool';
 import CloudServicesTool from './CloudServicesTool';
-import CloudServicesIcon from './CloudServicesIcon';
 import NotebookTool from './NotebookTool';
 import FormsTool from './FormsTool';
 import FormsIcon from './FormsIcon';
 import ManualTool from './ManualTool';
 import ManualIcon from './ManualIcon';
 import CloudroomTool from './CloudroomTool';
-import CloudroomIcon from './CloudroomIcon';
 import UbuntuTool from './UbuntuTool';
 import JupyterTool from './JupyterTool';
 import JupyterIcon from './JupyterIcon';
-import UbuntuIcon from './UbuntuIcon';
 import MailflareTool from './MailflareTool';
-import MailflareIcon from './MailflareIcon';
 import SherlockTool from './SherlockTool';
-import SherlockIcon from './SherlockIcon';
 import InboxTool, { inboxCall } from './InboxTool';
 import InboxIcon from './InboxIcon';
 import SealTool from './SealTool';
@@ -2441,55 +2436,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <SealIcon />
         {sealUnseen > 0 && <span className="hashcod-seal-dot" aria-hidden="true" />}
       </button>
-      <button
-        id="d5CloudroomTrigger" data-raas="m-cloudroom"
-        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-cloudroom-trigger"
-        type="button"
-        aria-label="Cloudroom: sala de agentes"
-        aria-haspopup="dialog"
-        aria-expanded={cloudroomOpen ? "true" : "false"}
-        title="Cloudroom: varios agentes de IA en la misma sala"
-        onClick={() => setCloudroomOpen(true)}
-      >
-        <CloudroomIcon />
-      </button>
-      <button
-        id="d5UbuntuTrigger" data-raas="m-ubuntu"
-        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-ubuntu-trigger"
-        type="button"
-        aria-label="Ubuntu Server en tu equipo"
-        aria-haspopup="dialog"
-        aria-expanded={ubuntuOpen ? "true" : "false"}
-        title="Ubuntu Server 24.04 LTS real en tu equipo (Multipass)"
-        onClick={() => setUbuntuOpen(true)}
-      >
-        <UbuntuIcon />
-      </button>
-      <button
-        id="d5MailflareTrigger" data-raas="m-mail"
-        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-mailflare-trigger"
-        type="button"
-        aria-label="Correo (Mailflare)"
-        aria-haspopup="dialog"
-        aria-expanded={mailflareOpen ? "true" : "false"}
-        title="Correo @hashcodcodespace.dev (Mailflare)"
-        onClick={() => setMailflareOpen(true)}
-      >
-        <MailflareIcon />
-      </button>
-      <button
-        id="d5SherlockTrigger" data-raas="m-sherlock"
-        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-sherlock-trigger"
-        type="button"
-        aria-label="Sherlock: buscar un nombre de usuario en redes sociales"
-        aria-haspopup="dialog"
-        aria-expanded={sherlockOpen ? "true" : "false"}
-        title="Sherlock: ¿en qué redes existe este nombre de usuario?"
-        onClick={() => setSherlockOpen(true)}
-      >
-        <SherlockIcon />
-      </button>
-      <button id="d5CloudServicesTrigger" data-raas="m-cloud-services" className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger" type="button" aria-label="Hashcod Cloud Services" aria-haspopup="dialog" aria-expanded={cloudServicesOpen ? "true" : "false"} title="Hashcod Cloud Services: AWS, Azure y Google Cloud" onClick={() => setCloudServicesOpen(true)}><CloudServicesIcon /></button>
+      {/* Rectángulo redondeado en el lugar de los cinco botones que había aquí (Cloudroom, Ubuntu, Correo, Sherlock y Cloud Services). */}
+      <div className="hashcod-toolbar-placeholder" aria-hidden="true" />
       </div>
       <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
       {notice && !open && <p className="hfv-explorer-notice" role="status">{notice}</p>}

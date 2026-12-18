@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.71.1",
+  "version": "200.71.2",
   "channel": "stable",
-  "publishedAt": "2026-12-18T01:04:58Z",
+  "publishedAt": "2026-12-18T02:18:11Z",
   "history": [
+    {
+      "version": "200.71.2",
+      "channel": "stable",
+      "publishedAt": "2026-12-18T02:18:11Z",
+      "title": "Barra de herramientas más limpia",
+      "changes": [
+        "Los botones de Cloudroom, Ubuntu, Correo, Sherlock y Cloud Services dejan su lugar a un solo rectángulo con esquinas redondeadas"
+      ]
+    },
     {
       "version": "200.71.1",
       "channel": "stable",
@@ -481,17 +490,6 @@
         "Recibo firmado verificable por cualquiera y elección de cara Notionists",
         "«Continuar (Crear desde 0)» vuelve al inicio de sesión",
         "Admin: Negocio › Entregas firmadas (D5) con verificación, datos descifrados, descarga y borrado"
-      ]
-    },
-    {
-      "version": "200.47.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-05T16:58:58Z",
-      "title": "Catálogo de OpencriptG en la constancia PSOT del MCSI",
-      "changes": [
-        "«Del catálogo» en cada código: busca entre los 10 100 tipos del Catálogo de OpencriptG y genera el valor con su motor, en el navegador",
-        "El valor se ajusta al código (QR, texto o Code 128) y queda firmado con su procedencia en la credencial",
-        "El catálogo se descarga solo al abrirlo; Docker lo conserva para el build del editor"
       ]
     }
   ]

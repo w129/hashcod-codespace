@@ -932,17 +932,34 @@ body.hashcod-hatch-open {
   box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
 }
 
-/* The rectangle is the Issue ticket button (IssueTicketTool.jsx): ticket icon on the left, label on the right. */
-.hashcod-issue-ticket-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; color: #0a0a0a; font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1;
-  letter-spacing: -.005em; white-space: nowrap; cursor: pointer;
+/* The rectangle is the Issue ticket button (IssueTicketTool.jsx): a solid blue block with square corners and
+   crosshair marks on its four corners, content aligned to the left (icon, then label). */
+.hashcod-issue-ticket-trigger { --itk-blue: #1f4fe0; --itk-blue-hover: #1a43c4; --itk-blue-press: #1639a6; --itk-mark: #0a0a0a; --itk-mark-len: 9px;
+  position: relative; display: inline-flex; align-items: center; justify-content: flex-start; gap: 9px; padding: 0 14px;
+  border: 1px solid var(--itk-blue); border-radius: 0; background: var(--itk-blue); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 1px 2px rgba(31, 79, 224, .22);
+  font-family: inherit; font-size: 13px; font-weight: 550; line-height: 1; letter-spacing: -.01em; text-align: left; white-space: nowrap; cursor: pointer;
   transition: background-color var(--duration-fast, 150ms) ease, border-color var(--duration-fast, 150ms) ease, transform var(--duration-fast, 150ms) ease; }
 .hashcod-issue-ticket-trigger svg { flex: none; }
-@media (hover: hover) and (pointer: fine) { .hashcod-issue-ticket-trigger:hover { background: #f4f4f4; border-color: rgba(10, 10, 10, .22); } }
-.hashcod-issue-ticket-trigger:active { transform: scale(.98); }
-.hashcod-issue-ticket-trigger:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
-.hashcod-issue-ticket-trigger[aria-expanded="true"] { background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+.hashcod-issue-ticket-trigger span { overflow: hidden; text-overflow: ellipsis; }
+/* Corner marks: a small cross centred on each corner, its arms running a few pixels past the edge. */
+.hashcod-issue-ticket-trigger::before { content: ""; position: absolute; inset: -5px; pointer-events: none;
+  background:
+    linear-gradient(var(--itk-mark), var(--itk-mark)) left 0 top 4px / var(--itk-mark-len) 1px,
+    linear-gradient(var(--itk-mark), var(--itk-mark)) left 4px top 0 / 1px var(--itk-mark-len),
+    linear-gradient(var(--itk-mark), var(--itk-mark)) right 0 top 4px / var(--itk-mark-len) 1px,
+    linear-gradient(var(--itk-mark), var(--itk-mark)) right 4px top 0 / 1px var(--itk-mark-len),
+    linear-gradient(var(--itk-mark), var(--itk-mark)) left 0 bottom 4px / var(--itk-mark-len) 1px,
+    linear-gradient(var(--itk-mark), var(--itk-mark)) left 4px bottom 0 / 1px var(--itk-mark-len),
+    linear-gradient(var(--itk-mark), var(--itk-mark)) right 0 bottom 4px / var(--itk-mark-len) 1px,
+    linear-gradient(var(--itk-mark), var(--itk-mark)) right 4px bottom 0 / 1px var(--itk-mark-len);
+  background-repeat: no-repeat; }
+@media (hover: hover) and (pointer: fine) { .hashcod-issue-ticket-trigger:hover { background: var(--itk-blue-hover); border-color: var(--itk-blue-hover); } }
+.hashcod-issue-ticket-trigger:active { background: var(--itk-blue-press); border-color: var(--itk-blue-press); transform: scale(.985); }
+.hashcod-issue-ticket-trigger:focus-visible { outline: 2px solid var(--itk-blue); outline-offset: 7px; }
+.hashcod-issue-ticket-trigger[aria-expanded="true"] { background: var(--itk-blue-press); border-color: var(--itk-blue-press); }
 
-@media (prefers-reduced-motion: reduce) { .hashcod-issue-ticket-trigger { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hashcod-issue-ticket-trigger { transition: none; } .hashcod-issue-ticket-trigger:active { transform: none; } }
 
 @media (max-width: 520px) {
   .hashcod-toolbar-placeholder { --hashcod-placeholder-gap: 8px; }

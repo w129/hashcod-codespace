@@ -1,7 +1,9 @@
 # Issue ticket
 
-El rectángulo de la barra de herramientas es el botón **Issue ticket**: icono de ticket a la izquierda (`ph:ticket-fill` de Phosphor,
-MIT, elegido en [Icônes](https://github.com/made-in-common/icones)) y el texto a la derecha. Abre la lista de tickets de la cuenta.
+El rectángulo de la barra de herramientas es el botón **Issue ticket**: un bloque azul de esquinas rectas con marcas en cruz en sus
+cuatro esquinas, y el contenido alineado a la izquierda: el icono de ticket con verificación (`solar:ticket-check-linear` de Solar
+Icons por 480 Design, CC BY 4.0, elegido en [Icônes](https://github.com/made-in-common/icones)) y después el texto. Abre la lista de
+tickets de la cuenta.
 
 Cada vez que una cuenta **envía un archivo a tokenizar** (`/api/tokenization`, acción `submit`), el **servidor** emite y sella un
 ticket para esa solicitud. El navegador no crea nada: solo lo lee. El ticket se ve con el estilo del «Boarding Pass» de

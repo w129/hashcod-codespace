@@ -1,6 +1,6 @@
 # Issue ticket
 
-El rectángulo de la barra de herramientas es el botón **Issue ticket**: un bloque azul de esquinas rectas con marcas en cruz en sus
+El rectángulo de la barra de herramientas es el botón **Issue ticket**: un bloque negro de esquinas rectas con marcas en cruz en sus
 cuatro esquinas, y el contenido alineado a la izquierda: el icono de ticket con verificación (`solar:ticket-check-linear` de Solar
 Icons por 480 Design, CC BY 4.0, elegido en [Icônes](https://github.com/made-in-common/icones)) y después el texto. Abre la lista de
 tickets de la cuenta.

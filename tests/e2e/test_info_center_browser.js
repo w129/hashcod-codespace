@@ -117,8 +117,8 @@ const server = http.createServer((req, res) => {
     await page.keyboard.press('Escape');
 
     // 8) Teclado: Esc cierra y quita el enlace; un enlace directo abre su sección.
-    await menu.locator('[data-fold="more"] .hcs-fold__toggle').click();   // Ayuda está en el desplegable «Más»
-    await menu.getByRole('button', { name: 'Ayuda', exact: true }).click();
+    await menu.locator('[data-fold="center"] .hcs-fold__toggle').click();   // Ayuda está en el desplegable «Centro»
+    await menu.locator('#hcs-panel-inicio [data-nav="info-help"]').click();
     await page.getByRole('dialog', { name: 'Preguntas frecuentes y contacto' }).waitFor();
     await page.keyboard.press('Escape');
     await page.getByRole('dialog', { name: 'Preguntas frecuentes y contacto' }).waitFor({ state: 'detached' });

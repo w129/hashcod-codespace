@@ -1,9 +1,21 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.75.1",
+  "version": "200.76.0",
   "channel": "stable",
-  "publishedAt": "2026-12-18T21:33:56Z",
+  "publishedAt": "2026-12-18T21:49:38Z",
   "history": [
+    {
+      "version": "200.76.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-18T21:49:38Z",
+      "title": "Barra lateral con riel de iconos",
+      "changes": [
+        "La barra izquierda pasa a un riel de iconos con un panel al lado, sin bordes redondeados",
+        "Iconos vectoriales del set Solar elegidos en Icônes",
+        "Logotipo en cursiva arriba, botón Nuevo, secciones Centro, Proyecto y Probar, y la tarjeta del plan con el gasto abajo",
+        "El panel se puede plegar y queda solo el riel"
+      ]
+    },
     {
       "version": "200.75.1",
       "channel": "stable",
@@ -473,15 +485,6 @@
       "changes": [
         "La terminal CCS publica cada servidor IPv6 en hashcodcodespace.dev/ipv6",
         "La página del commit queda en el admin, con el MCSI y OpencriptG debajo"
-      ]
-    },
-    {
-      "version": "200.52.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-13T19:07:08Z",
-      "title": "Dock en el MCSI",
-      "changes": [
-        "En el MCSI, la herramienta de la barra de Markdown se llama Dock: el botón, la ventana y los avisos."
       ]
     }
   ]

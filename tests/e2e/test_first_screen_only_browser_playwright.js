@@ -107,16 +107,19 @@ async function waitFor(page,predicate,arg,options){
           radius:menuStyle.borderRadius,
           background:menuStyle.backgroundColor
         },
-        brand:(()=>{const i=document.querySelector('.hcs-brand img.hcs-wordmark');return i?{src:i.getAttribute('src'),loaded:i.complete&&i.naturalWidth>0,height:i.getBoundingClientRect().height}:null;})(),
-        tabs:Array.from(document.querySelectorAll('.hcs-tab')).map(t=>({label:t.textContent.trim(),selected:t.getAttribute('aria-selected')})),
+        brand:(()=>{const i=document.querySelector('.hcs-head img.hcs-wordmark');return i?{src:i.getAttribute('src'),loaded:i.complete&&i.naturalWidth>0,height:i.getBoundingClientRect().height}:null;})(),
+        tabs:Array.from(document.querySelectorAll('.hcs-rail .hcs-tab')).map(t=>({label:t.getAttribute('aria-label'),selected:t.getAttribute('aria-selected')})),
+        railIcons:Array.from(document.querySelectorAll('.hcs-rail svg')).every(s=>s.classList.contains('hcs-svg')&&s.getAttribute('viewBox')==='0 0 24 24'),
+        roundCorners:Array.from(document.querySelectorAll('.hcs, .hcs *')).filter(n=>parseFloat(getComputedStyle(n).borderTopLeftRadius)>0).length,
         folds:Array.from(document.querySelectorAll('#hcs-panel-inicio .hcs-fold')).map(f=>({id:f.dataset.fold,expanded:f.querySelector('.hcs-fold__toggle').getAttribute('aria-expanded')})),
         labels:navItems.map(n=>n.querySelector('.hcs-item__label').textContent.trim()),
         visibleLabels:navItems.filter(n=>n.getClientRects().length&&!n.closest('[inert]')).map(n=>n.querySelector('.hcs-item__label').textContent.trim()),
-        ais:Array.from(document.querySelectorAll('.hcs-ai')).map(n=>n.dataset.ai),
+        ais:Array.from(document.querySelectorAll('#hcs-panel-ia .hcs-ai')).map(n=>n.dataset.ai),
+        tryAis:Array.from(document.querySelectorAll('#hcs-panel-inicio .hcs-ai')).map(n=>n.dataset.ai),
         aiLogos:Array.from(document.querySelectorAll('.hcs-ai img')).every(i=>i.getAttribute('src').startsWith('/components/ai-orbit/')),
         floatingAiBar:document.querySelectorAll('.hc-ai-orbit').length,
-        metric:Boolean(document.querySelector('.hcs-metric')),
-        profile:Boolean(document.querySelector('.hcs-foot .hcs-profile')),
+        metric:Boolean(document.querySelector('.hcs-foot .hcs-plan')),
+        profile:Boolean(document.querySelector('.hcs-rail .hcs-rail__me')),
         panelTabs:Object.fromEntries(Array.from(document.querySelectorAll('[data-panel]')).filter(n=>n.dataset.panel!=='invite').map(n=>[n.dataset.panel,n.dataset.tab])),
         active:active?.querySelector('.hcs-item__label')?.textContent.trim()||'',
         item:{
@@ -177,18 +180,21 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(state.menu.display,'flex','sidebar card is a flex column');
     assert(Math.abs(state.menu.width-300)<=2,'sidebar card fills the 300px column');
     assert(state.menu.height>=420,'sidebar card takes the height of the window');
-    assert.equal(state.menu.radius,'22px','sidebar card has rounded corners');
+    assert.equal(state.menu.radius,'0px','sidebar card has square corners');
+    assert.equal(state.roundCorners,0,'nothing in the sidebar has rounded corners');
+    assert.equal(state.railIcons,true,'rail icons are 24px vector icons from the Solar set');
     assert(state.brand&&state.brand.src.startsWith('/components/side-nav/hashcod-wordmark.svg'),'sidebar header shows the cursive wordmark');
     assert(Math.abs(state.brand.height-38)<=1,'wordmark is 38px tall');
-    assert.deepEqual(state.tabs,[{label:'Inicio',selected:'true'},{label:'Agenda',selected:'false'},{label:'Cuenta',selected:'false'}],'three segmented tabs, Inicio first');
-    assert.deepEqual(state.folds,[{id:'more',expanded:'false'},{id:'components',expanded:'false'},{id:'ais',expanded:'true'}],'Más and Componentes start folded, the AI list open');
+    assert.deepEqual(state.tabs,[{label:'Inicio',selected:'true'},{label:'Agenda',selected:'false'},{label:'Cuenta',selected:'false'},{label:'IA',selected:'false'}],'four views in the rail, Inicio first');
+    assert.deepEqual(state.folds,[{id:'center',expanded:'false'},{id:'project',expanded:'true'},{id:'try',expanded:'true'}],'Centro starts folded; Proyecto and Probar open');
     assert.deepEqual(state.labels,['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Comandos','Atajos','Seguridad','Ayuda','Botones','Capas','Documents'],'every destination of the old menu is still in the sidebar');
-    assert.deepEqual(state.visibleLabels,['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Documents'],'five main sections and Documents are in view; the rest is in its dropdown');
+    assert.deepEqual(state.visibleLabels,['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Botones','Capas','Documents'],'five main sections and the project tree are in view; the rest is in Centro');
     assert.deepEqual(state.ais,['claude','chatgpt','gemini','mistral','deepseek','grok','meta','perplexity','qwen','copilot'],'the ten AIs of the old side bar are listed');
     assert.equal(state.aiLogos,true,'AI rows use the local brand logos');
+    assert.deepEqual(state.tryAis,['claude','chatgpt','gemini'],'Probar offers three AIs');
     assert.equal(state.floatingAiBar,0,'the floating AI bar is folded into the sidebar');
-    assert.equal(state.metric,true,'spend card is in the Inicio tab');
-    assert.equal(state.profile,true,'profile row is pinned at the bottom');
+    assert.equal(state.metric,true,'plan card with the month spend is pinned at the bottom');
+    assert.equal(state.profile,true,'account button sits at the bottom of the rail');
     assert.deepEqual(state.panelTabs,{calendar:'agenda',peak:'agenda',journal:'agenda',activity:'agenda',budget:'cuenta',ussd:'cuenta'},'panels are grouped in Agenda and Cuenta');
     assert.equal(state.active,'Inicio rápido','quick start is the active section');
     assert.equal(state.calendar.exists,true,'calendar must still render');
@@ -206,14 +212,14 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(state.previewPolicy.exists,false,'Accepted: the consent bar is not rendered at all');
     assert.equal(state.previewPolicy.checkbox,false,'Accepted: no consent checkbox is left on the page');
     assert.equal(state.item.display,'flex','nav row layout changed');
-    assert.equal(state.item.height,'40px','nav rows are 40px tall on desktop');
+    assert.equal(state.item.height,'38px','nav rows are 38px tall on desktop');
     assert.equal(state.item.borderTopWidth,'0px','browser-default button border must not leak through');
     assert.equal(state.item.background,'rgba(0, 0, 0, 0)','inactive rows stay transparent');
-    assert.equal(state.item.fontSize,'15px','nav rows use 15px labels');
+    assert.equal(state.item.fontSize,'14.5px','nav rows use 14.5px labels');
     assert.equal(state.item.color,'rgb(10, 10, 10)','inactive labels must be black');
     assert.equal(state.activeColor,'rgb(10, 10, 10)','active label must be black');
-    assert.equal(state.icon.width,'18px','Hugeicon width must be 18px');
-    assert.equal(state.icon.height,'18px','Hugeicon height must be 18px');
+    assert.equal(state.icon.width,'18px','nav icon width must be 18px');
+    assert.equal(state.icon.height,'18px','nav icon height must be 18px');
     assert.equal(state.icon.color,'rgb(63, 63, 70)','nav icons use zinc-700');
 
     const privacyResponse=await page.request.get(new URL('/privacy',target).href);
@@ -627,8 +633,8 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(await page.locator('#d5NumberTickerDemo').isVisible(),false,'NumberTicker must hide again after Documents closes');
     assert.equal(await page.locator('#d5ScratchCardDemo').isVisible(),false,'ScratchCard must hide again after Documents closes');
 
-    await page.locator('[data-fold="components"] .hcs-fold__toggle').click();
-    await waitFor(page,()=>document.querySelector('[data-fold="components"] .hcs-fold__toggle')?.getAttribute('aria-expanded')==='true');
+    await page.locator('[data-fold="center"] .hcs-fold__toggle').click();
+    await waitFor(page,()=>document.querySelector('[data-fold="center"] .hcs-fold__toggle')?.getAttribute('aria-expanded')==='true');
     await page.locator('.hcs-item[data-nav="overlays"]').click();
     assert.equal(new URL(page.url()).hash,'#overlays','onNavigate(value) must update the selected destination');
 
@@ -639,10 +645,10 @@ async function waitFor(page,predicate,arg,options){
     await page.locator('#hcs-tab-agenda').click();
     await page.reload({waitUntil:'domcontentloaded'});
     await waitFor(page,()=>document.querySelector('#hcs-tab-agenda')?.getAttribute('aria-selected')==='true',{timeout:15000});
-    assert.equal(await page.locator('[data-fold="components"] .hcs-fold__toggle').getAttribute('aria-expanded'),'true','open dropdowns are remembered');
-    await page.locator('#hcs-tab-agenda').press('ArrowRight');
+    assert.equal(await page.locator('[data-fold="center"] .hcs-fold__toggle').getAttribute('aria-expanded'),'true','open dropdowns are remembered');
+    await page.locator('#hcs-tab-agenda').press('ArrowDown');
     assert.equal(await page.locator('#hcs-tab-cuenta').getAttribute('aria-selected'),'true','arrow keys move between tabs');
-    await page.getByRole('button',{name:'Buscar en la barra'}).click();
+    await page.locator('.hcs-rail [aria-label="Buscar en la barra"]').click();
     await page.locator('.hcs-search input').fill('horas');
     assert.deepEqual(await page.locator('.hcs-results [data-result]').evaluateAll(n=>n.map(x=>x.dataset.result)),['peak'],'search finds panels in other tabs');
     await page.locator('.hcs-search input').press('Enter');

@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.77.0",
+  "version": "200.78.0",
   "channel": "stable",
-  "publishedAt": "2026-12-18T22:36:54Z",
+  "publishedAt": "2026-12-18T23:18:39Z",
   "history": [
+    {
+      "version": "200.78.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-18T23:18:39Z",
+      "title": "Pantalla de inicio más ligera",
+      "changes": [
+        "La pantalla de inicio baja 1,4 MB en lugar de 5,5 MB: cada herramienta se descarga la primera vez que se abre",
+        "El navegador guarda los archivos de entrada que no cambian, así que las siguientes visitas cargan más rápido"
+      ]
+    },
     {
       "version": "200.77.0",
       "channel": "stable",
@@ -478,15 +488,6 @@
       "title": "Risk Control Cash en NinjaTrader 8",
       "changes": [
         "La ruta /ninjatrader8 muestra el indicador para copiar en NinjaTrader y la proyección del manual."
-      ]
-    },
-    {
-      "version": "200.54.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T13:51:58Z",
-      "title": "NinjaTrader 8 en blanco",
-      "changes": [
-        "La ruta /ninjatrader8 queda en blanco hasta que se desarrolle la primera función."
       ]
     }
   ]

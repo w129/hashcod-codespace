@@ -99,8 +99,8 @@ assert(css.includes('color:#0a0a0a'),'BranchedMenu host text color must be black
 assert(css.includes('--bm-muted:#0a0a0a'),'idle BranchedMenu text must remain black');
 assert(css.includes('border-radius:0'),'former rounded window chrome must not survive');
 assert(css.includes('box-shadow:none'),'former window shadow must not survive');
-assert(css.includes('left:18px'),'desktop BranchedMenu must keep a comfortable left inset');
-assert(css.includes('top:8px'),'desktop BranchedMenu must be lifted toward the top edge');
+assert(/left:0;\s*top:0;/.test(css),'desktop sidebar sits flush with the top and left edges');
+assert(css.includes('max-height:100dvh'),'desktop sidebar takes the full height of the window');
 
 assert(gate.includes('id="d5CenterEmptyStateStage"'),'center EmptyState stage missing');
 assert(gate.includes('id="d5CenterEmptyStateMount"'),'center EmptyState mount missing');

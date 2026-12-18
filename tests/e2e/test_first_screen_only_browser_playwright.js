@@ -107,6 +107,7 @@ async function waitFor(page,predicate,arg,options){
           radius:menuStyle.borderRadius,
           background:menuStyle.backgroundColor
         },
+        rail:(()=>{const r=getComputedStyle(document.querySelector('.hcs-rail'));const me=getComputedStyle(document.querySelector('.hcs-rail__me'));return {bg:r.backgroundColor,icon:getComputedStyle(document.querySelector('.hcs-rail .hcs-tab')).color,me:me.backgroundColor,meInk:me.color,panel:getComputedStyle(document.querySelector('.hcs')).backgroundColor};})(),
         brand:(()=>{const i=document.querySelector('.hcs-head img.hcs-wordmark');return i?{src:i.getAttribute('src'),loaded:i.complete&&i.naturalWidth>0,height:i.getBoundingClientRect().height}:null;})(),
         tabs:Array.from(document.querySelectorAll('.hcs-rail .hcs-tab')).map(t=>({label:t.getAttribute('aria-label'),selected:t.getAttribute('aria-selected')})),
         railIcons:Array.from(document.querySelectorAll('.hcs-rail svg')).every(s=>s.classList.contains('hcs-svg')&&s.getAttribute('viewBox')==='0 0 24 24'),
@@ -171,8 +172,8 @@ async function waitFor(page,predicate,arg,options){
     assert.deepEqual(state.formerWindow,{accessCard:false,enter:false,revenue:false},'old white access window must be completely gone');
     assert.deepEqual(state.removedCards,{tilt:false,savedChat:false,tiltText:false,savedText:false},'removed price and Saved Messages cards must not exist in the live page');
     assert(Math.abs(state.stage.width-300)<=2,'BranchedMenu host width must be 300px');
-    assert(Math.abs(state.stage.left-18)<=2,'BranchedMenu must be inset from the left edge');
-    assert(Math.abs(state.stage.top-8)<=2,'BranchedMenu must sit higher on the first screen');
+    assert(Math.abs(state.stage.left)<=1,'sidebar is flush with the left edge');
+    assert(Math.abs(state.stage.top)<=1,'sidebar is flush with the top edge');
     assert.equal(state.stage.background,'rgba(0, 0, 0, 0)','the stage stays transparent; the sidebar card draws itself');
     assert.equal(state.stage.color,'rgb(10, 10, 10)','sidebar ink must be black');
     assert.equal(state.stage.borderRadius,'0px','the stage keeps no window chrome of its own');
@@ -181,6 +182,7 @@ async function waitFor(page,predicate,arg,options){
     assert(Math.abs(state.menu.width-300)<=2,'sidebar card fills the 300px column');
     assert(state.menu.height>=420,'sidebar card takes the height of the window');
     assert.equal(state.menu.radius,'0px','sidebar card has square corners');
+    assert.deepEqual(state.rail,{bg:'rgb(10, 10, 10)',icon:'rgb(255, 255, 255)',me:'rgb(255, 255, 255)',meInk:'rgb(10, 10, 10)',panel:'rgb(255, 255, 255)'},'black rail with white icons, white account button with black ink, white panel');
     assert.equal(state.roundCorners,0,'nothing in the sidebar has rounded corners');
     assert.equal(state.railIcons,true,'rail icons are 24px vector icons from the Solar set');
     assert(state.brand&&state.brand.src.startsWith('/components/side-nav/hashcod-wordmark.svg'),'sidebar header shows the cursive wordmark');

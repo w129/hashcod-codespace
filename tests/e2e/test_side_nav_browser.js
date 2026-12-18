@@ -65,8 +65,11 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
       const card = box('.hcs'), row = box('.hashcod-empty-state-actions-row'), foot = box('.hcs-foot');
       return { card: { l: card.left, r: card.right, t: card.top, b: card.bottom }, row: { l: row.left, r: row.right }, foot: foot.bottom, vh: innerHeight };
     });
-    assert.ok(Math.abs(geo.card.l - 18) < 2 && Math.abs(geo.card.t - 8) < 2, 'la tarjeta empieza arriba a la izquierda');
-    assert.ok(Math.abs(geo.card.b - (geo.vh - 8)) < 2, 'la tarjeta llega al pie de la ventana');
+    assert.ok(Math.abs(geo.card.l) < 1 && Math.abs(geo.card.t) < 1, 'la barra va pegada arriba y a la izquierda, sin espacio');
+    assert.ok(Math.abs(geo.card.b - geo.vh) < 1, 'la barra llega al pie de la ventana, sin espacio');
+    // el logotipo en cursiva queda al nivel de «/ Inicio»: el centro del cuerpo de sus letras (39 % de su alto; la «p» baja más) con el centro del texto
+    const align = await page.evaluate(() => { const i = document.querySelector('.hcs-head .hcs-wordmark').getBoundingClientRect(), t = document.querySelector('.hcs-crumb--current').getBoundingClientRect(); return { letters: i.top + i.height * 0.39, text: t.top + t.height / 2 }; });
+    assert.ok(Math.abs(align.letters - align.text) <= 3, `logotipo alineado con «/ Inicio» (${align.letters.toFixed(1)} vs ${align.text.toFixed(1)})`);
     assert.ok(geo.foot <= geo.vh, 'la tarjeta del plan queda a la vista abajo');
     assert.ok(geo.row.l >= geo.card.r + 8, `la fila de Hashcod Command no queda debajo de la tarjeta (${Math.round(geo.row.l)} vs ${Math.round(geo.card.r)})`);
     const rowLines = await page.evaluate(() => new Set([...document.querySelector('.hashcod-empty-state-actions-row').children].filter(k => k.getBoundingClientRect().width).map(k => { const b = k.getBoundingClientRect(); return Math.round((b.top + b.bottom) / 2 / 8); })).size);
@@ -82,6 +85,19 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
     await page.keyboard.press('Escape');
     await page.locator('.hai').waitFor({ state: 'detached' });
     assert.equal(await side.locator('.hcs-ai[aria-pressed="true"]').count(), 0);
+
+    // 2b) Tarjeta del plan: todo cabe en el ancho y, sobre el límite, la barra va llena y dice por cuánto.
+    await page.route('**/api/platform-raas', r => (r.request().method() === 'GET' ? r.fulfill({ json: { ok: true, items: [], totalUsd: 281.46, budget: { limit: 250, spent: 281.46 } } }) : r.continue()));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await side.locator('.hcs-plan[data-over]').waitFor({ timeout: 30000 });
+    const plan = await page.evaluate(() => { const c = document.querySelector('.hcs-plan'), bar = c.querySelector('.hcs-plan__bar i'), bb = c.getBoundingClientRect();
+      return { status: c.querySelector('.hcs-plan__status').textContent, amount: c.querySelector('.hcs-plan__amount').textContent, bar: bar.getBoundingClientRect().width / bar.parentElement.getBoundingClientRect().width,
+        fits: [...c.querySelectorAll('*')].every(n => { const r = n.getBoundingClientRect(); return !r.width || (r.left >= bb.left - 0.5 && r.right <= bb.right + 0.5); }) }; });
+    assert.equal(plan.status, 'Sobre el límite por US$31.46');
+    assert.equal(plan.amount, 'US$281.46de US$250113 %');
+    assert.ok(plan.bar > 0.99, 'barra llena');
+    assert.equal(plan.fits, true, 'nada de la tarjeta se sale de su ancho');
+    await page.unroute('**/api/platform-raas');
 
     // 3) Riel con flechas, desplegables recordados, plegar el panel, búsqueda y menú «Nuevo».
     await side.locator('#hcs-tab-inicio').click();

@@ -916,6 +916,26 @@ body.hashcod-hatch-open {
   outline-offset: 3px;
 }
 
+/* Rounded rectangle that takes the place of five 34 px trigger buttons and their four 10 px gaps:
+   same border, fill and shadow as the buttons, one piece, no divisions. */
+.hashcod-toolbar-placeholder {
+  --hashcod-placeholder-slot: 34px;
+  --hashcod-placeholder-gap: 10px;
+  box-sizing: border-box;
+  width: calc(5 * var(--hashcod-placeholder-slot) + 4 * var(--hashcod-placeholder-gap));
+  max-width: 100%;
+  height: var(--hashcod-placeholder-slot);
+  flex: 0 1 auto;
+  border: 1px solid rgba(10, 10, 10, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
+}
+
+@media (max-width: 520px) {
+  .hashcod-toolbar-placeholder { --hashcod-placeholder-gap: 8px; }
+}
+
 .hashcod-file-vault-trigger svg {
   width: 16px;
   height: 16px;

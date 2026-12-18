@@ -97,9 +97,9 @@ const at = hhmm => Math.floor(Date.parse(`${rdDay}T${hhmm}:00-04:00`) / 1000);
     assert.equal(await toast.textContent(), 'Hora pico (TBU): las herramientas están en pausa hasta las 16:30.');
     await page.waitForTimeout(800);
     assert.equal(await page.locator('[role="dialog"]:visible').count(), 0, 'la herramienta no se abrió');
-    const sherlock = page.locator('#d5SherlockTrigger');
-    await sherlock.click(); await page.waitForTimeout(800);
-    assert.equal(await sherlock.getAttribute('aria-expanded').catch(() => null) !== 'true', true, 'Sherlock tampoco se abre');
+    const forms = page.locator('#d5FormsTrigger');
+    await forms.click(); await page.waitForTimeout(800);
+    assert.equal(await forms.getAttribute('aria-expanded').catch(() => null) !== 'true', true, 'Formularios tampoco se abre');
     assert.equal(await raasTotal(api), before, 'nada se cobra en la pausa');
     if (shots) await page.screenshot({ path: path.join(shots, 'peak-aviso.png') });
     // el servidor, aunque alguien se salte la pantalla

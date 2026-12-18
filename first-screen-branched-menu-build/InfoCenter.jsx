@@ -211,12 +211,7 @@ const PLATFORM_TOOLS = [
   { id: 'pdf', label: 'Analizar PDF', text: 'Saca el texto, las tablas y la estructura de un PDF y publícalo en Files.', target: '#d5PdfExtractTrigger' },
   { id: 'forms', label: 'Formularios PSOT', text: '100 formularios PDF rellenables por categorías.', target: '#d5FormsTrigger' },
   { id: 'seal', label: 'Constancias de autoría', text: 'Certificados firmados y con sello de tiempo de tus obras; solo se envía la huella SHA-512.', target: '#d5SealTrigger' },
-  { id: 'cloudroom', label: 'Cloudroom', text: 'Varios agentes de IA trabajando juntos en la misma carpeta; lo que crean va a Files.', target: '#d5CloudroomTrigger' },
   { id: 'jupyter', label: 'Jupyter', text: 'Cuadernos de Python en tu navegador (JupyterLab con Pyodide); el código corre en tu equipo.', target: '#d5JupyterTrigger' },
-  { id: 'ubuntu', label: 'Ubuntu Server', text: 'Una máquina virtual Ubuntu 24.04 en tu propio equipo, con Multipass y tu permiso.', target: '#d5UbuntuTrigger' },
-  { id: 'mail', label: 'Correo (Mailflare)', text: 'Tu dirección @hashcodcodespace.dev y tu bandeja.', target: '#d5MailflareTrigger' },
-  { id: 'sherlock', label: 'Sherlock', text: 'Busca un nombre de usuario en más de 400 redes sociales.', target: '#d5SherlockTrigger' },
-  { id: 'cloud-services', label: 'Hashcod Cloud Services', text: 'Servicios emulados compatibles con AWS, Azure y Google Cloud; los activa el administrador.', target: '#d5CloudServicesTrigger' },
   { id: 'manual', label: 'Manual y tour', text: 'El manual completo, el tour guiado y el PDF para descargar.', target: '#d5ManualTrigger' },
 ];
 const BROWSER_ONLY = new Set(['bash', 'opencode', 'ocr', 'craft', 'drawdb', 'empaquetador']);

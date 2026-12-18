@@ -88,6 +88,8 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
       return { ctx, page, pager, errors, csp };
     };
     const P = await open(PRO_C);
+    // Páginas (2026-12-18): 1 CRSM, 2 NinjaTrader 8, 3 Hashcod Craft, 4 PdfCraft.
+    await P.pager.getByRole('button', { name: 'Página 4', exact: true }).click();
     await P.page.locator('#d5PdfcraftTrigger').click();
     const pdfFrame = P.page.locator('#d5PdfcraftTool iframe');
     await pdfFrame.waitFor({ timeout: 15000 });
@@ -129,7 +131,7 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
     await P.page.locator('#d5PdfcraftTool').waitFor({ state: 'detached' });
 
     // 3) Hashcod Craft (página 2) con Hashcod Pro: se abre el editor.
-    await P.pager.getByRole('button', { name: 'Página 2', exact: true }).click();
+    await P.pager.getByRole('button', { name: 'Página 3', exact: true }).click();
     await P.page.locator('#d5CraftPagerTrigger').click();
     await P.page.frameLocator('#d5WordcraftTool iframe').locator('#wordcraft_canvas').waitFor({ timeout: 30000 });
     await P.page.waitForFunction(() => { const fr = document.querySelector('#d5WordcraftTool iframe'); return fr && fr.contentDocument && !fr.contentDocument.getElementById('wordcraft_loading'); }, null, { timeout: 120000 });
@@ -147,7 +149,7 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
 
     // 4) Sin Hashcod Pro (mes de prueba): PdfCraft abre igual; Hashcod Craft explica que viene con Pro.
     const F = await open(FREE_C);
-    await F.pager.getByRole('button', { name: 'Página 2', exact: true }).click();
+    await F.pager.getByRole('button', { name: 'Página 3', exact: true }).click();
     await F.page.locator('#d5CraftPagerTrigger').click();
     assert.equal(await F.page.locator('#d5WordcraftTool [role="alert"]').textContent({ timeout: 15000 }), 'Hashcod Craft viene con Premium+. Activa Premium+ en tu cuenta para usarlo.');
     assert.equal(await F.page.locator('#d5WordcraftTool iframe').count(), 0);
@@ -155,7 +157,7 @@ const PRO = '11111111-2222-4333-8444-555555555555', FREE = '77777777-2222-4333-8
     await F.page.waitForTimeout(1500);
     assert.equal(await line(F.page, '3-2'), null, 'el aviso «viene con Hashcod Pro» no cobra nada');
     await F.page.locator('#d5WordcraftTool .hwc-frame-close').click();
-    await F.pager.getByRole('button', { name: 'Página 1', exact: true }).click();
+    await F.pager.getByRole('button', { name: 'Página 4', exact: true }).click();
     await F.page.locator('#d5PdfcraftTrigger').click();
     await F.page.locator('#d5PdfcraftTool iframe').waitFor({ timeout: 15000 });
     assert.equal((await charged(F.page, 'm-pdfcraft', 1)).count, 1, 'PdfCraft también se cobra en el mes de prueba');

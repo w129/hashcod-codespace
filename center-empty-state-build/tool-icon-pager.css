@@ -102,6 +102,8 @@
   cursor: default;
 }
 .hashcod-tool-pager__icon:not(:disabled) { cursor: pointer; }
+/* Las páginas 1 (CRSM) y 2 (NinjaTrader 8) son enlaces: mismo mosaico que los botones, sin subrayado ni color de enlace. */
+a.hashcod-tool-pager__icon { box-sizing: border-box; color: #0a0a0a; text-decoration: none; -webkit-user-drag: none; }
 .hashcod-tool-pager__icon:not(:disabled):hover { background: #f5f5f5; }
 .hashcod-tool-pager__icon:focus-visible { outline: 2px solid #0a0a0a; outline-offset: -4px; border-radius: 13px; }
 .hashcod-tool-pager__icon svg { display: block; }

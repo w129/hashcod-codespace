@@ -31,7 +31,7 @@ async function layout(page, width) {
         return r.width > 0 && (r.right > width + 1 || r.left < -1);
       }).slice(0, 12).map(n => ({ id: n.id, class: n.className?.baseVal ?? n.className, left: n.getBoundingClientRect().left, right: n.getBoundingClientRect().right })),
       // Los controles de la barra lateral que están a la vista (los plegados miden 0).
-      calendarTarget: Math.min(...[...document.querySelectorAll('.hcs-item, .hcs-tab, .hcs-fold__toggle, .hcs-icon-btn')].map(n => n.getBoundingClientRect().height).filter(h => h > 0)),
+      calendarTarget: Math.min(...[...document.querySelectorAll('.hcs-item, .hcs-tab, .hcs-fold__toggle, .hcs-icon-btn, .hcs-rail__btn')].map(n => n.getBoundingClientRect().height).filter(h => h > 0)),
       buttons: ['#d5CenterEmptyStateAction', '#d5FileVaultTrigger', ...[...document.querySelectorAll('#d5CalendarToday, #d5CalendarPreviousMonth')].filter(n => n.getClientRects().length).map(n => '#' + n.id)].map(selector => document.querySelector(selector).getBoundingClientRect().height),
       cursorDisplay: document.getElementById('d5AnimateCursorLayer') ? getComputedStyle(document.getElementById('d5AnimateCursorLayer')).display : 'none',
     };
@@ -102,16 +102,16 @@ async function run() {
       await page.waitForSelector('#d5FilesExplorer');
       await checkBrandIcon(page);
       await page.waitForFunction(() => document.querySelector('#d5FilesExplorer [data-slot="folder-content"]')?.getBoundingClientRect().height > 30);
-      assert.deepEqual(await page.locator('#hcs-panel-inicio .hcs-fold__toggle').evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-expanded'))), ['false', 'false', 'true'], 'phone sidebar starts with Más and Componentes folded');
+      assert.deepEqual(await page.locator('#hcs-panel-inicio .hcs-fold__toggle').evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-expanded'))), ['false', 'true', 'true'], 'phone sidebar starts with Centro folded');
       await layout(page, viewport.width);
       await noHorizontalScroll(page);
-      await page.locator('[data-fold="more"] .hcs-fold__toggle').tap();
+      await page.locator('[data-fold="center"] .hcs-fold__toggle').tap();
       await page.getByRole('button', { name: 'Ayuda', exact: true }).waitFor({ state: 'visible' });
       const row = await page.getByRole('button', { name: 'Ayuda', exact: true }).boundingBox();
       assert.equal(Math.round(row.height), 44, 'phone rows are 44px touch targets');
       await layout(page, viewport.width);
-      await page.locator('[data-fold="more"] .hcs-fold__toggle').tap();
-      await page.waitForFunction(() => document.querySelector('[data-fold="more"]')?.getAttribute('data-open') === null);
+      await page.locator('[data-fold="center"] .hcs-fold__toggle').tap();
+      await page.waitForFunction(() => document.querySelector('[data-fold="center"]')?.getAttribute('data-open') === null);
       await page.locator('#hcs-tab-agenda').tap();
       const calendarFold = page.locator('[data-fold="calendar"] .hcs-fold__toggle');
       if (await calendarFold.getAttribute('aria-expanded') !== 'true') await calendarFold.tap();

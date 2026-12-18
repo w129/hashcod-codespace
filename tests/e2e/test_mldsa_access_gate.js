@@ -265,21 +265,30 @@ const wordmark=fs.readFileSync('components/side-nav/hashcod-wordmark.svg','utf8'
 assert(/^<svg[\s>]/.test(wordmark),'wordmark is an SVG');
 assert(!/<script|\son[a-z]+=|href=|<foreignObject|<rect|#ffffff/i.test(wordmark),'wordmark has no script, link or white background');
 assert.equal((wordmark.match(/<path /g)||[]).length,10,'wordmark keeps its ten letters');
+// Iconos de la barra: vectoriales, del set Solar elegido en Icônes; sin scripts ni enlaces; la barra no usa otro set.
+const solar=fs.readFileSync('first-screen-branched-menu-build/solar-icons.js','utf8');
+assert(solar.includes('https://github.com/made-in-common/icones'),'icon source must be credited');
+assert(!/<script|\son[a-z]+=|href=/i.test(solar),'icon bodies must be plain drawing');
+assert(!fs.readFileSync('first-screen-branched-menu-build/SideNav.jsx','utf8').includes('@hugeicons'),'the sidebar uses only the Solar icons');
+assert(fs.readFileSync('first-screen-branched-menu-build/side-nav.css','utf8').includes('.hcs *::after { border-radius: 0 !important; }'),'the sidebar has square corners');
 // La columna izquierda es la barra lateral (SideNav.jsx): pestañas, desplegables y todos los destinos del menú anterior.
 const sideNav=fs.readFileSync('first-screen-branched-menu-build/SideNav.jsx','utf8');
 assert(entry.includes("import SideNav from './SideNav'"),'entry must use the sidebar');
 assert(entry.includes('<SideNav panels={panels}'),'entry must hand the panels to the sidebar');
 for(const token of [
-  "{ id: 'inicio', label: 'Inicio' }",
-  "{ id: 'agenda', label: 'Agenda' }",
-  "{ id: 'cuenta', label: 'Cuenta' }",
+  "{ id: 'inicio', label: 'Inicio', icon: 'home' }",
+  "{ id: 'agenda', label: 'Agenda', icon: 'calendar' }",
+  "{ id: 'cuenta', label: 'Cuenta', icon: 'budget' }",
+  "{ id: 'ia', label: 'IA', icon: 'ai' }",
+  "aria-orientation=\"vertical\"",
+  "import { SOLAR } from './solar-icons'",
   "const PRIMARY = ['info-start', 'info-account', 'info-status', 'info-tools', 'info-files'];",
-  "title=\"Componentes\"",
   "label=\"Botones\"",
   "label=\"Capas\"",
   "label=\"Documents\"",
   "go('documents',",
-  "title=\"Inteligencias artificiales\"",
+  "title=\"Proyecto\"",
+  "title=\"Probar\"",
   "role=\"tablist\"",
   "aria-haspopup=\"menu\"",
   "localStorage.setItem(STORE",

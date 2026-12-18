@@ -51,9 +51,14 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
     // 1) A 1440 × 900: la tarjeta ocupa la columna y el alto; las 10 IA con sus logos cargados; ya no hay barra flotante.
     const { ctx, page, errors, csp } = await open({ width: 1440, height: 900 });
     const side = page.locator('aside.hcs');
-    await side.locator('.hcs-ai[data-ai="claude"]').waitFor({ timeout: 30000 });
-    await page.waitForFunction(() => [...document.querySelectorAll('.hcs-ai img')].length === 10 && [...document.querySelectorAll('.hcs-ai img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 15000 });
-    assert.deepEqual(await side.locator('.hcs-ai').evaluateAll(b => b.map(x => x.dataset.ai)), AIS);
+    await side.locator('#hcs-tab-ia').waitFor({ timeout: 30000 });
+    await side.locator('#hcs-tab-ia').click();
+    await side.locator('#hcs-panel-ia .hcs-ai[data-ai="claude"]').waitFor();
+    await page.waitForFunction(() => [...document.querySelectorAll('#hcs-panel-ia .hcs-ai img')].length === 10 && [...document.querySelectorAll('#hcs-panel-ia .hcs-ai img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 15000 });
+    assert.deepEqual(await side.locator('#hcs-panel-ia .hcs-ai').evaluateAll(b => b.map(x => x.dataset.ai)), AIS);
+    // esquinas rectas en toda la barra y el logotipo en cursiva cargado arriba
+    assert.equal(await page.evaluate(() => [...document.querySelectorAll('.hcs, .hcs *')].filter(n => parseFloat(getComputedStyle(n).borderTopLeftRadius) > 0).length), 0, 'sin bordes redondeados');
+    assert.equal(await page.evaluate(() => { const i = document.querySelector('.hcs-head .hcs-wordmark'); return i.complete && i.naturalWidth > 0; }), true, 'el logotipo en cursiva carga arriba');
     assert.equal(await page.locator('.hc-ai-orbit').count(), 0, 'la barra flotante ya no se carga');
     const geo = await page.evaluate(() => {
       const box = s => document.querySelector(s).getBoundingClientRect();
@@ -62,7 +67,7 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
     });
     assert.ok(Math.abs(geo.card.l - 18) < 2 && Math.abs(geo.card.t - 8) < 2, 'la tarjeta empieza arriba a la izquierda');
     assert.ok(Math.abs(geo.card.b - (geo.vh - 8)) < 2, 'la tarjeta llega al pie de la ventana');
-    assert.ok(geo.foot <= geo.vh, 'el perfil queda a la vista abajo');
+    assert.ok(geo.foot <= geo.vh, 'la tarjeta del plan queda a la vista abajo');
     assert.ok(geo.row.l >= geo.card.r + 8, `la fila de Hashcod Command no queda debajo de la tarjeta (${Math.round(geo.row.l)} vs ${Math.round(geo.card.r)})`);
     const rowLines = await page.evaluate(() => new Set([...document.querySelector('.hashcod-empty-state-actions-row').children].filter(k => k.getBoundingClientRect().width).map(k => { const b = k.getBoundingClientRect(); return Math.round((b.top + b.bottom) / 2 / 8); })).size);
     assert.equal(rowLines, 1, 'a 1440 la fila de Hashcod Command va en un renglón');
@@ -70,33 +75,39 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
 
     // 2) Tocar una IA abre su chat (docs/AI_CHAT.md) y la fila queda marcada; al cerrarlo se desmarca.
     await page.evaluate(() => { window.__ai = []; window.addEventListener('hashcod:ai-orbit', e => window.__ai.push(e.detail)); });
-    await side.locator('.hcs-ai[data-ai="deepseek"]').click();
+    await side.locator('#hcs-panel-ia .hcs-ai[data-ai="deepseek"]').click();
     await page.locator('.hai[data-ai="deepseek"]').waitFor();
-    assert.equal(await side.locator('.hcs-ai[aria-pressed="true"]').getAttribute('data-ai'), 'deepseek');
+    assert.equal(await side.locator('#hcs-panel-ia .hcs-ai[aria-pressed="true"]').getAttribute('data-ai'), 'deepseek');
     assert.deepEqual(await page.evaluate(() => window.__ai), [{ id: 'deepseek', name: 'DeepSeek', selected: true }]);
     await page.keyboard.press('Escape');
     await page.locator('.hai').waitFor({ state: 'detached' });
     assert.equal(await side.locator('.hcs-ai[aria-pressed="true"]').count(), 0);
 
-    // 3) Pestañas con flechas, desplegables recordados, búsqueda y menú «+».
+    // 3) Riel con flechas, desplegables recordados, plegar el panel, búsqueda y menú «Nuevo».
+    await side.locator('#hcs-tab-inicio').click();
     await side.locator('#hcs-tab-inicio').focus();
-    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowDown');
     assert.equal(await side.locator('#hcs-tab-agenda').getAttribute('aria-selected'), 'true');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'hcs-tab-agenda');
-    await page.keyboard.press('End');
+    await page.keyboard.press('ArrowDown');
     assert.equal(await side.locator('#hcs-tab-cuenta').getAttribute('aria-selected'), 'true');
     await side.locator('[data-fold="ussd"] .hcs-fold__toggle').click();
     await side.locator('#d5FirstScreenUssd').waitFor({ state: 'visible' });
     await page.reload({ waitUntil: 'domcontentloaded' });
     await side.locator('#d5FirstScreenUssd').waitFor({ state: 'visible', timeout: 30000 });
     assert.equal(await side.locator('#hcs-tab-cuenta').getAttribute('aria-selected'), 'true', 'la pestaña se recuerda');
-    await side.getByRole('button', { name: 'Buscar en la barra' }).click();
+    await side.getByRole('button', { name: 'Plegar el panel' }).click();
+    assert.ok(Math.abs((await page.locator('#d5FirstBranchedMenuStage').boundingBox()).width - 54) < 2, 'plegado: solo queda el riel');
+    await side.locator('#hcs-tab-cuenta').click();
+    assert.equal(await side.locator('.hcs-body').isVisible(), true, 'tocar el riel vuelve a abrir el panel');
+    await side.locator('.hcs-rail [aria-label="Buscar en la barra"]').click();
     await page.keyboard.type('gemini');
     assert.deepEqual(await side.locator('.hcs-results [data-result]').evaluateAll(n => n.map(x => x.dataset.result)), ['ai-gemini']);
     await page.keyboard.press('Enter');
     await page.locator('.hai[data-ai="gemini"]').waitFor();
     await page.keyboard.press('Escape');
     await page.locator('.hai').waitFor({ state: 'detached' });
+    await side.locator('#hcs-tab-inicio').click();
     await side.getByRole('button', { name: 'Crear' }).click();
     await page.keyboard.press('ArrowDown');
     assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Nuevo documento', 'las flechas recorren el menú');

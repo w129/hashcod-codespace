@@ -68,6 +68,7 @@ if ($action === 'submit') {
     platformPaidGuard();
     $session = hashcodAuthSession();
     if (!$session || !empty($session['guestUntil'])) hcsJson(['ok' => false, 'error' => 'Inicia sesión con tu cuenta.'], 401);
+    $ticketClock = ['received' => (int)floor(microtime(true) * 1000)];   // pasos del Issue ticket (issue-ticket-lib.php)
     $attempt = securityRateAllowSliding('tokenization_xudni_' . $session['uid'], 8, 60);
     if (empty($attempt['allowed'])) hcsJson(['ok' => false, 'error' => 'Espera un minuto antes de volver a verificar tu xu.dni.'], 429);
     // The proxy test has no Supabase account store. The hatch is off unless both the test
@@ -79,6 +80,7 @@ if ($action === 'submit') {
         $credential = pqAccountsVerifyCredential($body['privateKey'] ?? null, $session['uid']);
         if (!$credential['ok']) hcsJson(['ok' => false, 'error' => 'El xu.dni no corresponde a la cuenta que inició sesión.'], 403);
     }
+    $ticketClock['identity'] = (int)floor(microtime(true) * 1000);
     foreach (['id', 'code'] as $name) $forward[$name] = is_string($body[$name] ?? null) ? $body[$name] : '';
     // Optional AI provenance: only a small object with known keys is forwarded (the edge validates it again).
     if (is_array($body['aiProvenance'] ?? null) && strlen((string)json_encode($body['aiProvenance'])) <= 2048) {
@@ -115,8 +117,15 @@ if ($action === 'submit') {
         try { require_once __DIR__.'/hashcod-market-lib.php'; hmAssetOwnerRemember($result['request']['id'], $session['uid'], $forward['id']); }
         catch (Throwable $error) { error_log('[market-assets] owner binding unavailable'); }
         // Índice automático de la tokenización en el Mercado (hashcod-market-tokenization.php): nace en 100 con la solicitud.
-        try { tokIndexRecord($result['request']['id'], ['status' => (string)($result['request']['status'] ?? 'pending'), 'at' => $result['request']['createdAt'] ?? null, 'uid' => $session['uid']]); }
+        $ticketClock['queued'] = (int)floor(microtime(true) * 1000);
+        $marketIndexed = false;
+        try { tokIndexRecord($result['request']['id'], ['status' => (string)($result['request']['status'] ?? 'pending'), 'at' => $result['request']['createdAt'] ?? null, 'uid' => $session['uid']]); $marketIndexed = true; }
         catch (Throwable $error) { error_log('[market-tokenization] index unavailable: ' . get_class($error)); }
+        // Issue ticket: lo emite el servidor aquí mismo, con los datos del registro de archivos y de la sesión (nunca del navegador).
+        try {
+            require_once __DIR__ . '/issue-ticket-submit.php';
+            $result['ticket'] = itkIssueForSubmission($result['request'], $forward['id'], $session, $ticketClock, $marketIndexed);
+        } catch (Throwable $error) { error_log('[issue-ticket] not issued: ' . get_class($error)); $result['ticket'] = null; }
         $rental = hashcodAuthRentalActive($session);
         $result['canIssue'] = $rental !== null;
         $result['rental'] = $rental;
@@ -134,6 +143,14 @@ if (!empty($data['ok']) && in_array($action, ['update', 'link', 'list'], true)) 
         if ($action === 'link' && is_array($data['request'] ?? null)) tokIndexRecord((string)$data['request']['id'], ['constancia' => $data['request']['constanciaNumber'] ?? null, 'at' => $data['request']['updatedAt'] ?? null]);
         if ($action === 'list' && is_array($data['requests'] ?? null)) tokIndexSync($data['requests']);
     } catch (Throwable $error) { error_log('[market-tokenization] index sync unavailable: ' . get_class($error)); }
+    // El log del Issue ticket de esa solicitud suma el paso (solo se añade; los tickets anteriores a esta función no tienen log).
+    if (in_array($action, ['update', 'link'], true) && is_array($data['request'] ?? null) && is_string($data['request']['id'] ?? null)) {
+        try {
+            require_once __DIR__ . '/issue-ticket-lib.php';
+            if ($action === 'update') itkRecordStatus($data['request']['id'], (string)($data['request']['status'] ?? ''));
+            elseif (is_string($data['request']['constanciaNumber'] ?? null) && preg_match('/^HC-\d{4}-\d{6}$/D', $data['request']['constanciaNumber'])) itkAppend($data['request']['id'], 'constancia', 'Constancia vinculada', 'Constancia ' . $data['request']['constanciaNumber']);
+        } catch (Throwable $error) { error_log('[issue-ticket] log step unavailable: ' . get_class($error)); }
+    }
 }
 if ($action === 'auth' && !empty($data['ok']) && !$sealTicket($data)) hcsJson(['ok' => false, 'error' => 'No se pudo verificar el acceso.'], 503);
 unset($data['adminTicket']);

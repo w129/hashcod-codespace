@@ -53,7 +53,8 @@ export async function tokenization(action: string, request: Request, body: any) 
       on conflict (period_id, file_id) do nothing returning id, status, created_at`;
     });
     const result = saved[0] || (await sql`select id, status, created_at from hashcod_shared.tokenization_requests where period_id = ${period} and file_id = ${id}`)[0];
-    return json({ ok: true, request: { id: result.id, status: result.status, createdAt: result.created_at } });
+    // file: metadata from the file ledger, for the server-issued Issue ticket (issue-ticket-submit.php); never the file code.
+    return json({ ok: true, request: { id: result.id, status: result.status, createdAt: result.created_at, file: { name: file.name, mime: file.mime, size: Number(file.size) } } });
   }
   if (action === 'mine') {
     // The caller's own requests only (scoped by the signed period); no contact data, file code or admin fields.

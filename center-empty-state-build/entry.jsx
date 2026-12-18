@@ -49,6 +49,8 @@ import JupyterIcon from './JupyterIcon';
 import MailflareTool from './MailflareTool';
 import SherlockTool from './SherlockTool';
 import InboxTool, { inboxCall } from './InboxTool';
+import IssueTicketTool from './IssueTicketTool.jsx';
+import IssueTicketIcon from './IssueTicketIcon.jsx';
 import InboxIcon from './InboxIcon';
 import SealTool from './SealTool';
 import DiagramTool from './DiagramTool';
@@ -1799,6 +1801,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   // Buzón (docs/INBOX.md): punto rojo con los envíos sin leer, solo para cuentas con sesión; se revisa cada 2 minutos.
   const [inboxOpen, setInboxOpen] = useState(false);
   const [inboxUnread, setInboxUnread] = useState(0);
+  // Issue ticket (docs/ISSUE_TICKETS.md): los tickets sellados que el servidor emite al enviar cada archivo a tokenizar (solo lectura).
+  const [issueTicketOpen, setIssueTicketOpen] = useState(false);
   // RaaS: cada herramienta de esta barra (data-raas) se cobra con su precio al abrirse y queda en la bitácora diaria. La barra
   // solo existe con las herramientas activas (Pro o prueba), así que cada clic abre la herramienta de verdad.
   useEffect(() => {
@@ -2436,8 +2440,20 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <SealIcon />
         {sealUnseen > 0 && <span className="hashcod-seal-dot" aria-hidden="true" />}
       </button>
-      {/* Rectángulo redondeado en el lugar de los cinco botones que había aquí (Cloudroom, Ubuntu, Correo, Sherlock y Cloud Services). */}
-      <div className="hashcod-toolbar-placeholder" aria-hidden="true" />
+      {/* El rectángulo redondeado (en el lugar de los cinco botones que había aquí) es ahora el botón de Issue ticket: icono a la izquierda y texto a la derecha. */}
+      <button
+        id="d5IssueTicketTrigger"
+        className="hashcod-toolbar-placeholder hashcod-issue-ticket-trigger"
+        type="button"
+        aria-label="Issue ticket: los tickets sellados de tus archivos enviados a tokenizar"
+        aria-haspopup="dialog"
+        aria-expanded={issueTicketOpen ? "true" : "false"}
+        title="Issue ticket: un ticket sellado por cada archivo que envías a tokenizar"
+        onClick={() => setIssueTicketOpen(true)}
+      >
+        <IssueTicketIcon size={16} />
+        <span>Issue ticket</span>
+      </button>
       </div>
       <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
       {notice && !open && <p className="hfv-explorer-notice" role="status">{notice}</p>}
@@ -2469,6 +2485,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {ubuntuOpen && <UbuntuTool onClose={() => setUbuntuOpen(false)} />}
       {mailflareOpen && <MailflareTool onClose={() => setMailflareOpen(false)} />}
       {inboxOpen && <InboxTool onUnread={setInboxUnread} onClose={() => setInboxOpen(false)} />}
+      {issueTicketOpen && <IssueTicketTool onClose={() => setIssueTicketOpen(false)} />}
       {sherlockOpen && <SherlockTool onPublish={file => saveFiles([file])} onClose={() => setSherlockOpen(false)} />}
       {cloudServicesOpen && <CloudServicesTool onClose={() => setCloudServicesOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}

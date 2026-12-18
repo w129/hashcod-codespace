@@ -13,7 +13,7 @@ async function main() {
     if (url.pathname.startsWith('/components/center-empty-state.bundle.')) {
       const name = path.basename(url.pathname);
       response.setHeader('Content-Type', name.endsWith('.css') ? 'text/css' : 'application/javascript');
-      response.end(fs.readFileSync(path.join(root, 'components', name))); return;
+      response.end(fs.readFileSync(name === 'center-empty-state.bundle.js' ? path.join(root, 'center-empty-state-build/dist/center-empty-state.iife.js') : path.join(root, 'components', name))); return;
     }
     if (url.pathname.startsWith('/api/')) {
       response.setHeader('Content-Type', 'application/json');

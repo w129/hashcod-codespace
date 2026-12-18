@@ -27,7 +27,7 @@ async function scenario(origin, offline = false, active = false) {
     }
     return new Response(JSON.stringify(server));
   };
-  w.eval(fs.readFileSync(path.resolve(__dirname, '../../components/center-empty-state.bundle.js'), 'utf8'));
+  w.eval(fs.readFileSync(path.resolve(__dirname, '../../center-empty-state-build/dist/center-empty-state.iife.js'), 'utf8'));
   try {
     await until(() => w.document.querySelector('.hpa-panel'));
     const free = () => [...w.document.querySelectorAll('button')].find(n => n.textContent === 'Entrar Gratis');

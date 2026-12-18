@@ -33,7 +33,7 @@ const { chromium } = require('playwright');
    });
    await page.goto('https://app.test/');
    await page.addStyleTag({path:path.resolve(__dirname,'../../components/center-empty-state.bundle.css')});
-   await page.addScriptTag({path:path.resolve(__dirname,'../../components/center-empty-state.bundle.js')});
+   await page.addScriptTag({path:path.resolve(__dirname,'../../center-empty-state-build/dist/center-empty-state.iife.js')});
    await page.locator('#d5ExpandingAction1').click();
    await page.locator('.htk-send').click();
    await page.locator('#htk-dni').setInputFiles({name:'account.dni',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({alg:'test'}))});

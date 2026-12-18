@@ -32,7 +32,7 @@ async function scenario(origin) {
  const submit=()=>w.document.querySelector('#d5TokenizationTool form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
  const button=text=>Array.from(w.document.querySelectorAll('#d5TokenizationTool button, .hadm-tokenization button')).find(n=>n.textContent.trim()===text);
  try {
-  w.eval(fs.readFileSync(path.resolve(__dirname,'../../components/center-empty-state.bundle.js'),'utf8'));
+  w.eval(fs.readFileSync(path.resolve(__dirname,'../../center-empty-state-build/dist/center-empty-state.iife.js'),'utf8'));
   await until(()=>w.document.querySelector('#d5ExpandingAction1'));
   w.document.querySelector('#d5ExpandingAction1').click();await until(()=>w.document.querySelector('[data-htk-file-id]'));
   assert.equal(w.document.querySelector('main').inert,true);assert(!w.document.querySelector('#d5TokenizationTool img'),'Filename caused HTML injection');

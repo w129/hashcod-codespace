@@ -1,0 +1,1 @@
+import{a as T}from"./chunk-6UXT2QNH.js";import{d as c}from"./chunk-QNZMGCAX.js";var e=c(T());function f(s){let{value:t,defaultValue:l,onChange:a}=s,[r,n]=e.useState(t!==void 0?t:l);e.useEffect(()=>{t!==void 0&&n(t)},[t]);let u=e.useCallback((o,...d)=>{n(o),a?.(o,...d)},[a]);return[r,u]}export{f as a};

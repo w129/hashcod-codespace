@@ -1,5 +1,4 @@
 import { parseHashcodCommand, COMMANDS, TOOL_TARGETS } from './hashcod-command-language.js';
-import { openMarkdownStore } from './markdown-store.js';
 import { getPanes } from './hatch-pane-registry.js';
 import { describeWorkspace } from './command-workspace-data.js';
 import { findFile } from './file-command-store.js';
@@ -145,7 +144,7 @@ export async function executeHashcodCommand(input, { signal, language, languages
   if (command.id === 'search') {
     let connection;
     try {
-      connection = await openMarkdownStore(ownerId, { signal }); abort(signal); await verifyOwner(ownerId, signal);
+      connection = await (await import('./markdown-store.js')).openMarkdownStore(ownerId, { signal }); abort(signal); await verifyOwner(ownerId, signal);
       const rows = await connection.list(command.args.query); abort(signal); await verifyOwner(ownerId, signal);
       if (!Array.isArray(rows) || rows.length > 100 || rows.some(row => !UUID.test(row?.id || '') || !bounded(row.title, 2000))) throw new Error('La biblioteca devolvió resultados no válidos.');
       const lines = rows.length ? rows.slice(0, 20).map(row => row.title) : ['No hay coincidencias guardadas para esta búsqueda.'];

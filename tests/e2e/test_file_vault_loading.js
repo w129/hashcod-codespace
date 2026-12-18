@@ -39,7 +39,7 @@ async function scenario(origin) {
   const complete = files => release(new Response(JSON.stringify({ ok: true, files })));
   const transfer = (id, pending) => w.dispatchEvent(new w.CustomEvent('hashcod:file-vault-transfer', { detail: { id, pending } }));
   try {
-    w.eval(fs.readFileSync(path.join(root, 'components/center-empty-state.bundle.js'), 'utf8'));
+    w.eval(fs.readFileSync(path.join(root, 'center-empty-state-build/dist/center-empty-state.iife.js'), 'utf8'));
     await until(() => loader() && release);
     assert.equal(loader().getAttribute('role'), 'status');
     assert.equal(loader().querySelectorAll('.hfv-loading-pixel').length, 9);

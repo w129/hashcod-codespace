@@ -26,7 +26,7 @@ async function withinViewport(page, selector) {
 
 
 // Policy consent: until the checkbox is ticked nothing else on the platform works; ticking records the
-// acceptance on the server (append-only evidence + signed cookie) and cannot be undone from the page.
+// acceptance on the server (append-only evidence + signed cookie, and the account when signed in); then the bar goes away.
 (async () => {
   const server = http.createServer((req, res) => {
     const pathname = new URL(req.url, 'http://localhost').pathname;
@@ -60,11 +60,11 @@ async function withinViewport(page, selector) {
       await page.waitForFunction(() => document.body.dataset.hashcodPolicyConsent === '1');
       assert.deepEqual(posts, [{ accept: true, version: '2026.12.03-1' }], 'acceptance must be sent once with the current policy version');
       assert.equal(await page.locator('main').evaluate(n => n.inert), false, 'the platform unlocks after acceptance');
-      assert.equal(await page.locator('#hpc-consent').isDisabled(), true, 'acceptance cannot be withdrawn from the page');
-      assert.equal(await page.locator('#hpc-consent').getAttribute('aria-checked'), 'true');
+      await page.locator('#d5PreviewPolicyFooter').waitFor({ state: 'hidden' });
+      assert.equal(await page.locator('#d5PreviewPolicyFooter').evaluate(n => getComputedStyle(n).display), 'none', 'the bar leaves the page once accepted');
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(`Policy consent ${viewport.width}x${viewport.height}: locked until accepted, evidence posted once, one-way checkbox OK`);
+      console.log(`Policy consent ${viewport.width}x${viewport.height}: locked until accepted, evidence posted once, bar gone after accepting`);
     }
     // A server failure must fail closed: still locked, with a visible error.
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });

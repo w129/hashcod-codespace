@@ -13,18 +13,18 @@ const source = execFileSync(process.env.PHP_BIN || 'php', ['-r', "putenv('L8_COD
 let styles = source.match(/<link rel="stylesheet"[^>]+>/g).join('');
 if (process.env.HASHCOD_TEST_WITHOUT_MOBILE_LAYOUT) styles = styles.replace(/<link[^>]+first-screen-mobile[^>]+>/, '');
 const mainMarkup = source.slice(source.indexOf('<main '), source.indexOf('</main>') + 7);
-const footer = source.match(/<footer id="d5PreviewPolicyFooter"[\s\S]*?<\/footer>/)[0];
+// The policies are accepted here, so the page carries no consent bar (the server leaves it out, policy-consent-lib.php).
 const scripts = ['ui-interaction-sounds.js', 'mldsa-access-gate.js', 'file-vault-totp.bundle.js', 'first-screen-branched-menu.bundle.js', 'center-empty-state.bundle.js', 'page-mascot-panda.js'].map(name => `<script src="/components/${name}"></script>`).join('');
-const html = `<html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><link rel="stylesheet" href="/components/file-vault-totp.css">${styles}</head><body data-hashcod-entry-intro="1" data-hashcod-policy-consent="1">${mainMarkup}${footer}${scripts}</body></html>`;
+const html = `<html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><link rel="stylesheet" href="/components/file-vault-totp.css">${styles}</head><body data-hashcod-entry-intro="1" data-hashcod-policy-consent="1">${mainMarkup}${scripts}</body></html>`;
 const privacyHtml = execFileSync(process.env.PHP_BIN || 'php', ['privacy.php'], { cwd: root }).toString();
 
 async function layout(page, width) {
   const result = await page.evaluate(width => {
     const box = selector => { const r = document.querySelector(selector).getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY }; };
     return {
-      calendar: box('#d5FirstScreenCalendar'), firstScreenStack: box('.first-screen-menu-stack'), actions: box('.hashcod-empty-state-actions-row'), files: box('#d5FilesExplorer'), recommendation: box('.hpa-panel'), footer: box('#d5PreviewPolicyFooter'),
+      calendar: box('#d5FirstScreenCalendar'), firstScreenStack: box('.first-screen-menu-stack'), actions: box('.hashcod-empty-state-actions-row'), files: box('#d5FilesExplorer'), recommendation: box('.hpa-panel'),
       stagePosition: getComputedStyle(document.querySelector('.entry-empty-state-stage')).position,
-      footerPosition: getComputedStyle(document.querySelector('#d5PreviewPolicyFooter')).position,
+      policyBar: Boolean(document.getElementById('d5PreviewPolicyFooter')),
       documentWidth: document.documentElement.scrollWidth,
       overflow: Array.from(document.querySelectorAll('body *')).filter(n => {
         const r = n.getBoundingClientRect();
@@ -36,15 +36,14 @@ async function layout(page, width) {
     };
   }, width);
   assert.equal(result.stagePosition, 'static', 'phone actions must participate in normal document flow');
-  assert.equal(result.footerPosition, 'static', 'phone footer must not cover content');
+  assert.equal(result.policyBar, false, 'an accepted account sees no consent bar');
   assert(result.actions.top >= result.calendar.bottom + 8, 'actions must follow the complete calendar without overlap');
   // Below the calendar the first screen also stacks Activity (and Invite for Pro); the gap is measured from the last panel.
   assert(result.actions.top <= result.firstScreenStack.bottom + 120, 'hidden desktop wrappers must not leave a large gap: ' + JSON.stringify(result));
   assert(result.files.top >= result.actions.bottom + 8, 'Files must follow the action buttons');
   assert(result.recommendation.top >= result.files.bottom + 8, 'recommendation must follow Files');
-  assert(result.footer.top >= result.recommendation.bottom + 8, 'privacy control must follow the recommendation: ' + JSON.stringify(result));
   assert(result.documentWidth <= width + 1, 'phone must not scroll horizontally: ' + JSON.stringify(result));
-  for (const item of [result.calendar, result.actions, result.files, result.recommendation, result.footer]) assert(item.left >= 0 && item.right <= width + 1, 'every section must fit the phone width');
+  for (const item of [result.calendar, result.actions, result.files, result.recommendation]) assert(item.left >= 0 && item.right <= width + 1, 'every section must fit the phone width');
   assert(result.calendarTarget >= 43.9 && result.buttons.every(h => h >= 43.9), 'phone controls need touch-sized heights');
   assert.equal(result.cursorDisplay, 'none', 'decorative mouse cursor must not overlay the touch screen');
 }
@@ -144,9 +143,6 @@ async function run() {
       await page.getByRole('button', { name: 'Close preview', exact: true }).tap();
       await page.locator('#d5FilePreview').waitFor({ state: 'detached' });
       await layout(page, viewport.width);
-      await page.locator('#hpc-consent').scrollIntoViewIfNeeded();
-      await withinViewport(page, '#d5PreviewPolicyFooter');
-      await layout(page, viewport.width);
       assert.deepEqual(errors, []);
       console.log(`Phone ${viewport.width}x${viewport.height}: flow, scrolling, touch targets, month navigation, long filenames and protected preview passed`);
       await context.close();
@@ -162,7 +158,7 @@ async function run() {
     assert.equal(await desktop.locator('.branched-menu__head').first().getAttribute('aria-expanded'), 'true');
     assert.equal(await desktop.locator('.branched-menu__item').first().evaluate(n => getComputedStyle(n).height), '36px');
     assert.equal(await desktop.locator('.entry-empty-state-stage').evaluate(n => getComputedStyle(n).position), 'absolute');
-    assert.equal(await desktop.locator('#d5PreviewPolicyFooter').evaluate(n => getComputedStyle(n).position), 'fixed');
+    assert.equal(await desktop.locator('#d5PreviewPolicyFooter').count(), 0, 'accepted: no consent bar on desktop either');
     await desktop.locator('.hpa-panel').waitFor({ state: 'visible' });
     // Windows reserves space for its native scrollbar. A stable gutter exercises
     // that narrower layout width even in Chromium's headless/overlay environment.
@@ -187,12 +183,11 @@ async function run() {
         assert(await desktop.evaluate(() => document.documentElement.scrollHeight > innerHeight), 'a short desktop must have a native page scrollbar');
         // The paid status and admin controls now follow the card; reveal the
         // card itself rather than scrolling past it to the end of the page.
-        await card.evaluate(n => { const footer=document.getElementById('d5PreviewPolicyFooter'); scrollTo(0,scrollY+n.getBoundingClientRect().bottom-footer.getBoundingClientRect().top+16); });
+        await card.evaluate(n => scrollTo(0, scrollY + n.getBoundingClientRect().bottom - innerHeight + 16));
         await desktop.waitForFunction(() => scrollY > 0);
         await noHorizontalScroll(desktop);
         const bottom = await card.boundingBox();
-        const footer = await desktop.locator('#d5PreviewPolicyFooter').boundingBox();
-        assert(bottom.y >= 0 && bottom.y + bottom.height <= footer.y - 8, 'scrolling must reveal the complete card above the fixed footer');
+        assert(bottom.y >= 0 && bottom.y + bottom.height <= desktop.viewportSize().height, 'scrolling must reveal the complete card');
         if (process.env.HASHCOD_MOBILE_SCREENSHOT_DIR) await desktop.screenshot({ path: path.join(process.env.HASHCOD_MOBILE_SCREENSHOT_DIR, 'desktop-workspace-scrolled.png') });
       }
     }
@@ -200,7 +195,7 @@ async function run() {
     await desktop.evaluate(() => scrollTo(0, 0));
     console.log('Desktop preserves the original Files level and reveals the complete recommendation using native page scrolling');
     await desktop.locator('#hpc-consent').waitFor({ state: 'visible' });
-    console.log('Desktop retains its original menu, centered workspace and footer placement');
+    console.log('Desktop retains its original menu, centered workspace and no consent bar once accepted');
   } finally { await browser?.close(); await new Promise(resolve => server.close(resolve)); }
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

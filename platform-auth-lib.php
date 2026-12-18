@@ -140,6 +140,9 @@ function hashcodAuthStartRaw(string $uid, string $email, int $ca, int $ep, int $
 function hashcodAuthStart(string $uid, string $email, array $user = []): void {
     $f = hashcodAuthFields($user);
     hashcodAuthStartRaw($uid, $email, $f['ca'], $f['ep'], $f['guestUntil'], $f['rental']);
+    // The policy acceptance belongs to the account: carry it to this browser, or hand this browser's acceptance to the account
+    // (policy-consent-lib.php, loaded by the sign-in endpoints; page loads also sync through policyConsentSyncAccount).
+    if (function_exists('policyConsentOnLogin')) policyConsentOnLogin($uid, $user);
 }
 
 /**

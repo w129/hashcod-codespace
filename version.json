@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.73.0",
+  "version": "200.73.1",
   "channel": "stable",
-  "publishedAt": "2026-12-18T04:34:04Z",
+  "publishedAt": "2026-12-18T04:48:15Z",
   "history": [
+    {
+      "version": "200.73.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-18T04:48:15Z",
+      "title": "Botón Issue ticket negro",
+      "changes": [
+        "El botón Issue ticket de la barra pasa de azul a negro, con el icono, el texto y las marcas de esquina como antes."
+      ]
+    },
     {
       "version": "200.73.0",
       "channel": "stable",
@@ -473,15 +482,6 @@
         "Hay un security.txt provisional y TRACE responde 405.",
         "El acceso de administrador ya no describe la red ni la clave.",
         "El plazo Premium+ firmado vuelve a contar, y las dependencias de skill-chat quedan parcheadas."
-      ]
-    },
-    {
-      "version": "200.50.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-06T17:09:08Z",
-      "title": "Documentos legales en el visor",
-      "changes": [
-        "ONAPI, Registro Mercantil y RNC se consultan en Documents con el PDF, y se pueden abrir o descargar."
       ]
     }
   ]

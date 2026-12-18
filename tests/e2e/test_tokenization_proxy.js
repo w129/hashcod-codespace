@@ -13,14 +13,14 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
   else if(action==='tokenization.list'){assert.equal(body.adminTicket,adminTicket);res.end('{"ok":true,"requests":[],"hasMore":false}');}
   else if(action==='tokenization.update'){assert.equal(body.adminTicket,adminTicket);assert.equal(body.id,'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');assert.equal(body.status,'completed');assert.equal(body.expectedStatus,'pending');assert(!('phone' in body));res.end(JSON.stringify({ok:true,request:{id:body.id,status:body.status}}));}
   else if(action==='tokenization.link'){assert.equal(body.adminTicket,adminTicket);linkBodies.push(body);res.end(JSON.stringify({ok:true,request:{id:body.id,constanciaNumber:body.constancia}}));}
-  else if(action==='tokenization.submit'){assert.equal(body.code,'chosen-code');assert.equal('privateKey' in body,false);submitBodies.push(body);res.end('{"ok":true,"request":{"id":"fixture","status":"pending"}}');}
+  else if(action==='tokenization.submit'){assert.equal(body.code,'chosen-code');assert.equal('privateKey' in body,false);submitBodies.push(body);res.end('{"ok":true,"request":{"id":"fixture","status":"pending","createdAt":"2026-12-18T03:00:00Z","file":{"name":"obra.png","mime":"image/png","size":2048}}}');}
   else {res.statusCode=400;res.end('{"ok":false}');}
  });await new Promise(r=>upstream.listen(0,'127.0.0.1',r));
  const reservation=http.createServer();await new Promise(r=>reservation.listen(0,'127.0.0.1',r));const port=reservation.address().port;await new Promise(r=>reservation.close(r));
  const fixtureUid='12345678-1234-4234-8234-123456789abc';
  const env={...process.env,APP_ENV:'test',L8_ACCESS_GATE_COOKIE_SECRET:'only-a-test-cookie-secret-'.repeat(3),HASHCOD_TOKENIZATION_ALLOW_TEST_HTTP:'1',HASHCOD_TOKENIZATION_FIXTURE_UID:fixtureUid,RENDER:'true',L8_AUTH_PEPPER:'p'.repeat(40),HASHCOD_TOKENIZATION_AREA_KEY:'test-admin-key',HASHCOD_SHARED_CLOUD_URL:`http://127.0.0.1:${upstream.address().port}/functions/v1/hashcod-shared-cloud`};
  // A private constancia register for the link action: one vigente and one revoked constancia.
- const sealDb=path.join(require('node:os').tmpdir(),`tok-link-${process.pid}.sqlite`);env.HASHCOD_SEAL_DB=sealDb;
+ const sealDb=path.join(require('node:os').tmpdir(),`tok-link-${process.pid}.sqlite`);env.HASHCOD_SEAL_DB=sealDb;env.HASHCOD_ISSUE_TICKETS_DB=path.join(require('node:os').tmpdir(),`tok-tickets-${process.pid}.sqlite`);
  const row=(n,status)=>`$p->prepare('INSERT INTO constancias (number,year,seq,credential_id,holder_type,holder_name,asset_name,asset_type,version,ai_use,visibility,digest,credential_json,fingerprint,tsa_reply,tsa_gen_time,anchors_json,seal_seed,template_version,ledger_hash,cod,status,created_at) VALUES (?,2026,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')->execute(['${n}',${n.slice(-2)*1},'urn:x','persona_fisica','Ana','a.pdf','output','1','generated','public','00','{}','00','x','2026-11-05T00:00:00Z','[]','00','t','00','x','${status}',time()]);`;
  execFileSync(phpBin,['-r','require "constancia-lib.php";$p=constanciaDb();'+row('HC-2026-000042','vigente')+row('HC-2026-000043','revocada')],{cwd:root,env});
  const base=`http://127.0.0.1:${port}`;
@@ -42,7 +42,9 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
   assert.equal((await post({action:'update',id:'fixture',status:'completed',adminTicket:'spoofed'})).status,403);assert.equal(calls.length,0);
   const anonymous=await post({action:'submit',token:'spoofed',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test'});assert.equal(anonymous.status,401);assert.equal(calls.length,0,'a submit without an account never reaches the worker');
   const signedIn={Cookie:accountCookie};
-  const submit=await post({action:'submit',token:'spoofed',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test',privateKey:'tokenization-fixture-key'},signedIn);assert.equal(submit.status,200);assert((await submit.json()).ok);
+  const submit=await post({action:'submit',token:'spoofed',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test',privateKey:'tokenization-fixture-key'},signedIn);assert.equal(submit.status,200);const submitted=await submit.json();assert(submitted.ok);
+  // The server issues the sealed Issue ticket in the same request (issue-ticket-submit.php), from the ledger's file data.
+  assert.match(submitted.ticket?.number||'',/^TK-[0-9A-F]{5}-[0-9A-F]{5}$/,'submit issues an Issue ticket');
   const withAi=await post({action:'submit',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test',privateKey:'tokenization-fixture-key',aiProvenance:{aiUse:'generated',generator:'Modelo X',promptSha512:'a'.repeat(128),extra:'dropped'}},signedIn);assert.equal(withAi.status,200);
   assert.deepEqual(submitBodies.at(-1).aiProvenance,{aiUse:'generated',generator:'Modelo X',promptSha512:'a'.repeat(128)},'only the known provenance keys are forwarded');
   await post({action:'submit',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test',privateKey:'tokenization-fixture-key',aiProvenance:{aiUse:'generated',generator:'x'.repeat(3000)}},signedIn);

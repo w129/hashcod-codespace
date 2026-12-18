@@ -162,9 +162,11 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
         const data = await request({ action: 'submit', id: selected.id, privateKey, code, aiProvenance: provenancePayload(ai) });
         if (!alive.current) return;
         setSubmitted(current => new Set([...current, selected.id])); setCode(''); setDniFile(null); setAi(NO_AI); setIssuedCert(null);
-        setNotice(data.canIssue
+        // El servidor emite y sella el ticket de este envío (herramienta Issue ticket); aquí solo se muestra su número.
+        const ticketNote = data.ticket && typeof data.ticket.number === 'string' && /^TK-[0-9A-F]{5}-[0-9A-F]{5}$/.test(data.ticket.number) ? ` Ticket ${data.ticket.number} en Issue ticket.` : '';
+        setNotice((data.canIssue
           ? `Solicitud guardada: ${sentName}. Completa tus datos en la ventana para emitir tu certificado.`
-          : `Solicitud guardada: ${sentName}. Pendiente de revisión (${data.request.id.slice(0, 8)}).`);
+          : `Solicitud guardada: ${sentName}. Pendiente de revisión (${data.request.id.slice(0, 8)}).`) + ticketNote);
         setView('files');
         if (data.canIssue) {
           setEmitModal({ rental: data.rental || null, assetName: sentName.replace(/\.[^.]+$/, ''), aiUse: sentAi });

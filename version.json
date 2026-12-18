@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.71.2",
+  "version": "200.72.0",
   "channel": "stable",
-  "publishedAt": "2026-12-18T02:18:11Z",
+  "publishedAt": "2026-12-18T03:25:15Z",
   "history": [
+    {
+      "version": "200.72.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-18T03:25:15Z",
+      "title": "Issue ticket",
+      "changes": [
+        "El rectángulo de la barra es el botón Issue ticket: cada archivo enviado a tokenizar deja un ticket sellado por el servidor con sus datos y cada paso del proceso"
+      ]
+    },
     {
       "version": "200.71.2",
       "channel": "stable",
@@ -477,19 +486,6 @@
         "El panel descifra los datos y los archivos en el navegador del administrador, avisa si la llave cargada no es la del envío y comprueba la huella de cada archivo",
         "Ocho caras Notionists para elegir en la ventana: Original, Mujer, Rizos, Gafas, Barba, Coleta, Canas y Gorra",
         "Prueba del panel al día con Premium+"
-      ]
-    },
-    {
-      "version": "200.48.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-05T18:13:30Z",
-      "title": "Entrega firmada con Dilithium-5 desde el inicio de sesión",
-      "changes": [
-        "Nuevo botón en «Inicia sesión» que abre una ventana con los logos de Hashcod y OpencriptG para enviar archivos al administrador",
-        "Datos personales y de empresa (nombre, teléfono, cédula, razón social, RNC) y archivos cifrados con ML-KEM-1024 + AES-256-GCM y firmados con Dilithium-5 (ML-DSA-87) al llegar",
-        "Recibo firmado verificable por cualquiera y elección de cara Notionists",
-        "«Continuar (Crear desde 0)» vuelve al inicio de sesión",
-        "Admin: Negocio › Entregas firmadas (D5) con verificación, datos descifrados, descarga y borrado"
       ]
     }
   ]

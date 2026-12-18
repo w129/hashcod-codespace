@@ -8,7 +8,7 @@ import EmptyState from "./EmptyState";
 import "./entry.css";
 import FilesExplorer from "./FilesExplorer";
 import CodeToFilesButton from "./CodeToFilesButton";
-import FilePreview from "./FilePreview";
+const FilePreview = lazyTool(() => import("./FilePreview"));
 import PlatformPeriod from "./PlatformPeriod";
 import { useSubscriptionAccess } from "./subscription-state";
 import { useAddons } from "./addons-state";
@@ -23,57 +23,58 @@ import PolicyConsent from "./PolicyConsent";
 import RaasDebtGate from "./RaasDebtGate";
 import { LandingRoot } from "./Landing";
 import TokenizationTool, { TokenizationIcon } from "./TokenizationTool";
-import LocationTool from "./location/LocationTool";
-import NodesTool from "./nodes/NodesTool";
+const LocationTool = lazyTool(() => import("./location/LocationTool"));
+const NodesTool = lazyTool(() => import("./nodes/NodesTool"));
 import AlephIcon from "./location/AlephIcon";
 import PdfExtractTool, { PdfExtractIcon } from './PdfExtractTool';
-import HinFactoryTool from './HinFactoryTool';
+const HinFactoryTool = lazyTool(() => import('./HinFactoryTool'));
 import HinFactoryIcon from './HinFactoryIcon';
-import AnalysisLibrary from './AnalysisLibrary';
+const AnalysisLibrary = lazyTool(() => import('./AnalysisLibrary'));
 import AnalysisIcon from './AnalysisIcon';
 import ToolIconPager from './ToolIconPager';
-import MarkdownLibrary from './MarkdownLibrary';
+const MarkdownLibrary = lazyTool(() => import('./MarkdownLibrary'));
 import WebMCPStatus from './WebMCPStatus';
 import SessionAlert from './SessionAlert';
-import HashcodCloudTool from './HashcodCloudTool';
-import CloudServicesTool from './CloudServicesTool';
-import NotebookTool from './NotebookTool';
-import FormsTool from './FormsTool';
+const HashcodCloudTool = lazyTool(() => import('./HashcodCloudTool'));
+const CloudServicesTool = lazyTool(() => import('./CloudServicesTool'));
+const NotebookTool = lazyTool(() => import('./NotebookTool'));
+const FormsTool = lazyTool(() => import('./FormsTool'));
 import FormsIcon from './FormsIcon';
-import ManualTool from './ManualTool';
+const ManualTool = lazyTool(() => import('./ManualTool'));
 import ManualIcon from './ManualIcon';
-import CloudroomTool from './CloudroomTool';
-import UbuntuTool from './UbuntuTool';
-import JupyterTool from './JupyterTool';
+const CloudroomTool = lazyTool(() => import('./CloudroomTool'));
+const UbuntuTool = lazyTool(() => import('./UbuntuTool'));
+const JupyterTool = lazyTool(() => import('./JupyterTool'));
 import JupyterIcon from './JupyterIcon';
-import MailflareTool from './MailflareTool';
-import SherlockTool from './SherlockTool';
+const MailflareTool = lazyTool(() => import('./MailflareTool'));
+const SherlockTool = lazyTool(() => import('./SherlockTool'));
 import InboxTool, { inboxCall } from './InboxTool';
-import IssueTicketTool from './IssueTicketTool.jsx';
+const IssueTicketTool = lazyTool(() => import('./IssueTicketTool.jsx'));
 import IssueTicketIcon from './IssueTicketIcon.jsx';
 import InboxIcon from './InboxIcon';
-import SealTool from './SealTool';
-import DiagramTool from './DiagramTool';
-import AnatomyTool from './AnatomyTool';
-import OpenCodeTool from './OpenCodeTool';
-import OpenDesignTool from './OpenDesignTool';
-import TwinDeskTool from './TwinDeskTool';
-import AppInstallerTool from './AppInstallerTool';
-import DesignSystemTool from './DesignSystemTool';
-import OpenFilmTool from './OpenFilmTool';
-import HashcodSendTool, { SEND_LINK_PARAM } from './HashcodSendTool';
-import BackendTool from './BackendTool';
-import DrawdbTool from './DrawdbTool';
-import PackTool from './PackTool';
-import PiTool from './PiTool';
+const SealTool = lazyTool(() => import('./SealTool'));
+const DiagramTool = lazyTool(() => import('./DiagramTool'));
+const AnatomyTool = lazyTool(() => import('./AnatomyTool'));
+const OpenCodeTool = lazyTool(() => import('./OpenCodeTool'));
+const OpenDesignTool = lazyTool(() => import('./OpenDesignTool'));
+const TwinDeskTool = lazyTool(() => import('./TwinDeskTool'));
+const AppInstallerTool = lazyTool(() => import('./AppInstallerTool'));
+const DesignSystemTool = lazyTool(() => import('./DesignSystemTool'));
+const OpenFilmTool = lazyTool(() => import('./OpenFilmTool'));
+import { SEND_LINK_PARAM } from './hashcod-send/link-param.js';
+const HashcodSendTool = lazyTool(() => import('./HashcodSendTool'));
+const BackendTool = lazyTool(() => import('./BackendTool'));
+const DrawdbTool = lazyTool(() => import('./DrawdbTool'));
+const PackTool = lazyTool(() => import('./PackTool'));
+const PiTool = lazyTool(() => import('./PiTool'));
 import BashTool from './BashTool';
-import BuilderTool from './BuilderTool';
-import OcrTool from './OcrTool';
+const BuilderTool = lazyTool(() => import('./BuilderTool'));
+const OcrTool = lazyTool(() => import('./OcrTool'));
 import WordcraftTool, { warmWordcraft } from './WordcraftTool';
-import PdfcraftTool from './PdfcraftTool';
+const PdfcraftTool = lazyTool(() => import('./PdfcraftTool'));
 import StorageQuota from './StorageQuota';
 import SealIcon from './SealIcon';
-import SkillChat from './SkillChat';
+const SkillChat = lazyTool(() => import('./SkillChat'));
 import SkillEditorIcon from './skill-chat/SkillEditorIcon';
 import { CodeBlockCommand } from './CodeBlockCommand';
 import { convertNpmCommand } from './lib/convert-npm-command';
@@ -92,6 +93,21 @@ import { buildRunCommand } from './hatch-run-command';
 import EXTRA_LANGUAGE_TABLETS from './hatch-extra-languages-data';
 import { Separator } from './animate-ui/separator-radix';
 import { ComponentIcon } from 'lucide-react';
+
+// Each tool below loads in its own file the first time it is opened, instead of inside the start-screen bundle
+// (docs/PERFORMANCE.md). Nothing changes on screen: the tool renders exactly as before once its file arrives.
+function lazyTool(load) {
+  const Lazy = React.lazy(load);
+  function LazyTool(props) {
+    return (
+      <React.Suspense fallback={null}>
+        <Lazy {...props} />
+      </React.Suspense>
+    );
+  }
+  return LazyTool;
+}
+
 
 const HATCH_STORAGE_KEY = "hashcod:hatch-code:v1";
 const JAVA_HATCH_STORAGE_KEY = "hashcod:hatch-java-code:v1";

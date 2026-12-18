@@ -18,7 +18,7 @@ async function main() {
       const name = path.basename(url.pathname);
       if (!['hashcod-webmcp.js', 'center-empty-state.bundle.js', 'center-empty-state.bundle.css'].includes(name)) { response.writeHead(404).end(); return; }
       response.setHeader('Content-Type', name.endsWith('.css') ? 'text/css' : 'application/javascript');
-      response.end(fs.readFileSync(path.join(root, 'components', name))); return;
+      response.end(fs.readFileSync(name === 'center-empty-state.bundle.js' ? path.join(root, 'center-empty-state-build/dist/center-empty-state.iife.js') : path.join(root, 'components', name))); return;
     }
     if (url.pathname.startsWith('/api/')) {
       if (url.pathname === '/api/policy-consent' && request.method === 'POST') consentPosts++;

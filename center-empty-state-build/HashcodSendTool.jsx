@@ -27,7 +27,9 @@ const CODE_LEN = 6;
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 const PREVIEW_IMAGE_LIMIT = 60;
 const RECENT_KEY = 'hashcod-send-recent-v1';
-export const SEND_LINK_PARAM = 'hashcod-send';
+// Lives in its own tiny module so the start screen can read #hashcod-send links without loading this tool.
+import { SEND_LINK_PARAM } from './hashcod-send/link-param.js';
+export { SEND_LINK_PARAM };
 
 function formatBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes < 1024) return `${Math.max(0, bytes | 0)} B`;

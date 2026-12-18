@@ -54,7 +54,7 @@ async function scenario(origin, shared = false) {
     await until(() => w.HashcodFileVaultTotp);
     assert.equal(typeof w.HashcodFileVaultTotp.preview, 'function', 'preview must authorize before exposing bytes');
     const meta = await w.HashcodFileVaultTotp.saveLocal(new File(['<script>window.PWNED=true</script>'], 'example.html', { type: 'text/html' }), 'fv_local_preview_12345', 'my-code');
-    evaluate('center-empty-state.bundle.js');
+    w.eval(fs.readFileSync(path.join(root, 'center-empty-state-build/dist/center-empty-state.iife.js'), 'utf8')); // whole island in one script (build-entry-split.cjs)
     await until(() => w.document.querySelectorAll('#d5FilesExplorer [data-hfv-preview-id]').length === 2);
     assert.doesNotMatch(w.document.querySelector(`[data-hfv-preview-id="${cloud.id}"]`).textContent, /USD/, 'a stored USD value is never shown in Files');
     assert.equal(w.document.querySelectorAll('#d5FilesExplorer .hfv-file-value').length, 0, 'no value badges in Files');

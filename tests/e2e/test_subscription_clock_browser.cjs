@@ -12,7 +12,7 @@ async function main() {
     const url = new URL(request.url, 'http://localhost');
     if (url.pathname === '/components/center-empty-state.bundle.js') {
       response.setHeader('Content-Type', 'application/javascript; charset=utf-8');
-      return response.end(fs.readFileSync(process.env.CLOCK_TEST_BUNDLE || path.join(root, url.pathname)));
+      return response.end(fs.readFileSync(process.env.CLOCK_TEST_BUNDLE || path.join(root, 'center-empty-state-build/dist/center-empty-state.iife.js')));
     }
     if (url.pathname.startsWith('/api/')) {
       if (request.method !== 'GET') mutations++;

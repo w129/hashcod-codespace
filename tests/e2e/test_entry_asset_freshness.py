@@ -20,12 +20,18 @@ class Assets(HTMLParser):
             self.urls.append(value)
 
 
-def get(url, headers=None):
+def get(url, headers=None, fingerprinted=False):
     # Local CI servers must not be sent through a developer's HTTP proxy.
     opener = build_opener(ProxyHandler({})).open if urlsplit(url).hostname in {"127.0.0.1", "localhost"} else urlopen
     with opener(Request(url, headers=headers or {}), timeout=45) as response:
         assert response.status == 200, f"{url}: expected 200"
-        assert "no-store" in response.headers.get("Cache-Control", ""), f"{url}: missing no-store"
+        cache = response.headers.get("Cache-Control", "")
+        if fingerprinted:
+            # A URL with ?hash=<sha256 of the bytes> names one version (checked below), so the browser may keep it; any
+            # other response must not be cached.
+            assert "no-store" in cache or "immutable" in cache, f"{url}: neither no-store nor immutable"
+        else:
+            assert "no-store" in cache, f"{url}: missing no-store"
         return response.read()
 
 
@@ -59,10 +65,10 @@ def main():
             digest = parse_qs(parsed.query).get("hash", [""])[0]
             assert re.fullmatch(r"[a-f0-9]{64}", digest), f"{path}: missing content fingerprint"
             if url not in checked:
-                body = get(url)
+                body = get(url, fingerprinted=True)
                 assert hashlib.sha256(body).hexdigest() == digest, f"{path}: stale or mismatched asset"
                 # Mutable entry assets must not return a stale 304 for old clients.
-                conditional = get(url, {"If-None-Match": "*", "If-Modified-Since": "Wed, 01 Jan 2031 00:00:00 GMT"})
+                conditional = get(url, {"If-None-Match": "*", "If-Modified-Since": "Wed, 01 Jan 2031 00:00:00 GMT"}, fingerprinted=True)
                 assert body == conditional, f"{path}: conditional request differs"
                 checked.add(url)
         assert found == critical, f"{route}: missing assets {critical - found}"
@@ -74,7 +80,7 @@ def main():
                 raise AssertionError(f"{private}: private file returned {response.status}")
         except HTTPError as error:
             assert error.code in {403, 404}, f"{private}: unexpected status {error.code}"
-    print(f"OK: {len(routes)} entry routes; {len(checked)} content fingerprints; no-store, conditional refresh and private file denial")
+    print(f"OK: {len(routes)} entry routes; {len(checked)} content fingerprints; no-store or immutable by fingerprint, conditional refresh and private file denial")
 
 
 if __name__ == "__main__":

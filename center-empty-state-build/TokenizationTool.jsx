@@ -6,6 +6,7 @@ import { sha512Text } from './seal-hash';
 import { offerSealPrefill } from './seal-prefill';
 import RentalSealModal from './RentalSealModal';
 import QslBadge from './QslBadge';
+import TokenizationRequestList, { REQUEST_STATES } from './TokenizationRequestList';
 import './tokenization.css';
 import './seal-tool.css';
 
@@ -23,7 +24,6 @@ function provenancePayload(ai) {
   const prompt = ai.prompt.replace(/\r\n?/g, '\n');
   return { aiUse: ai.aiUse, generator: ai.generator.trim(), humanContribution: ai.human.trim(), promptSha512: prompt ? sha512Text(prompt) : '' };
 }
-const REQUEST_STATES = { pending: 'Pendiente', in_progress: 'En curso', delayed: 'Retrasada', awaiting_payment: 'Falta de pago', completed: 'Completada', under_review: 'En revisión', certified: 'Certificada', rejected: 'Rechazada' };
 function bytes(size) { return size < 1048576 ? `${(size / 1024).toFixed(1)} KB` : `${(size / 1048576).toFixed(1)} MB`; }
 
 // Two modes. Accounts (default): pick a cloud file and send a tokenization request — nothing else; the private
@@ -37,7 +37,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
   const [dniFile, setDniFile] = useState(null);
   const [code, setCode] = useState(preselected ? initialCode : ''), [key, setKey] = useState('');
   useEffect(()=>{if(preselected && initialCode)onInitialCodeUsed?.();},[]);
-  const [rows, setRows] = useState([]), [offset, setOffset] = useState(0), [more, setMore] = useState(false), [search, setSearch] = useState('');
+  const [rows, setRows] = useState([]), [offset, setOffset] = useState(0), [more, setMore] = useState(false);
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [submitted, setSubmitted] = useState(new Set());
   const [emitModal, setEmitModal] = useState(null);
@@ -118,7 +118,12 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
       if(!alive.current)return;setRevokeId('');setRevokeReason('');setRows(current=>current.map(r=>r.id===row.id?{...r,certificateId:null}:r));setNotice('Certificado revocado.');
     });
   }
-  const visible = rows.filter(row => [row.name, row.email, row.phone].some(value => value.toLowerCase().includes(search.toLowerCase())));
+  // «Emitir constancia» hands the request (and its AI provenance) to Negocio > Constancias, already filled in.
+  function sealFrom(row) {
+    offerSealPrefill({ requestId: row.id, assetName: row.name, ownerEmail: row.email,
+      aiUse: row.aiProvenance?.aiUse, generator: row.aiProvenance?.generator, humanContribution: row.aiProvenance?.humanContribution, promptSha512: row.aiProvenance?.promptDigest?.value });
+    window.location.hash = 'constancias';
+  }
   const shell = <motion.section ref={dialog} id="d5TokenizationTool" className={`htk-shell ${view === 'requests' ? 'htk-shell--wide' : ''} ${admin ? 'htk-shell--inline' : ''}`} {...(admin ? { 'aria-labelledby': 'htk-title' } : { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'htk-title' })}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}
       onKeyDown={event => {
@@ -197,16 +202,10 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
       }); }}><div className="htk-form-body"><span className="htk-pill">Solo administrador</span><p className="htk-muted">Mientras Railway no tenga la clave del área, puedes escribirla aquí para ver el correo, el teléfono y el estado de cada solicitud.</p>
           <label htmlFor="htk-admin-key">Clave del área de solicitudes</label><input data-autofocus id="htk-admin-key" type="password" autoComplete="off" maxLength={8192} required value={key} disabled={busy} onChange={event => setKey(event.target.value)} /></div>
           <footer className="htk-footer"><button className="htk-button" type="button" disabled={busy} onClick={() => { reset(); setView('closed'); }}>Volver</button><button className="htk-button htk-button--primary" type="submit" disabled={busy}>{busy ? 'Verificando…' : 'Ver solicitudes'}</button></footer></form>}
-      {admin && view === 'requests' && <><div className="htk-card-bar"><input className="htk-search" aria-label="Buscar en esta página" placeholder="Buscar archivo, correo o teléfono…" value={search} onChange={e => setSearch(e.target.value)} />
-        <button type="button" className="htk-button" disabled={busy} onClick={() => run(() => page(offset))}>Actualizar</button></div>
-        <div className="htk-scroll htk-records-scroll"><table className="htk-records-table"><thead><tr>{['Archivo', 'Correo', 'Teléfono', 'Fecha', 'Estado'].map(label => <th key={label}>{label}</th>)}</tr></thead><tbody data-sound-silent>
-          {visible.map((row, i) => <tr key={row.id} data-htk-request-id={row.id}><td data-label="Archivo"><span className="htk-record-name"><span className="htk-rownum">{offset + i + 1}</span><span className="htk-file-mark">{row.name.slice(0, 1).toUpperCase()}</span><span>{row.name}</span></span><small>{bytes(row.size)} · {row.mime}{!row.fileAvailable && ' · Archivo eliminado'}</small><small title={row.id}>ID: {row.id.slice(0, 8)}</small>{row.aiProvenance && <small className="htk-ai-line" title={row.aiProvenance.promptDigest ? `Prompt SHA-512 ${row.aiProvenance.promptDigest.value}` : undefined}>IA: {AI_USE[row.aiProvenance.aiUse] || row.aiProvenance.aiUse}{row.aiProvenance.generator ? ` · ${row.aiProvenance.generator}` : ''}{row.aiProvenance.humanContribution ? ` · aporte: ${row.aiProvenance.humanContribution}` : ''}{row.aiProvenance.promptDigest ? ` · prompt ${row.aiProvenance.promptDigest.value.slice(0, 12)}…` : ''}</small>}</td>
-            <td data-label="Correo">{row.email}</td><td data-label="Teléfono">{row.phone}</td><td data-label="Fecha">{new Date(row.createdAt).toLocaleString('es-DO')}</td><td data-label="Estado"><select className={`htk-status-select htk-status-select--${row.status || 'pending'}`} aria-label={`Estado de solicitud ${row.id.slice(0, 8)}: ${row.name}`} disabled={busy} value={row.status || 'pending'} onChange={event => changeStatus(row, event.target.value)}>{Object.entries(REQUEST_STATES).map(([value, label]) => <option key={value} value={value} disabled={['under_review','certified','rejected'].includes(value)}>{label}</option>)}</select><button type="button" className="htk-seal-link" disabled={busy} onClick={() => { offerSealPrefill({ requestId: row.id, assetName: row.name, ownerEmail: row.email,
-              aiUse: row.aiProvenance?.aiUse, generator: row.aiProvenance?.generator, humanContribution: row.aiProvenance?.humanContribution, promptSha512: row.aiProvenance?.promptDigest?.value });
-              window.location.hash = 'constancias'; }}>{row.constanciaNumber ? 'Emitir otra constancia' : 'Emitir constancia'}</button>{row.constanciaNumber && <a className="htk-seal-done" href={`/verify/${row.constanciaNumber}`} target="_blank" rel="noopener noreferrer">Constancia {row.constanciaNumber} · Verificar</a>}{row.certificateId&&<a href={'/api/hashcod-review/verify?id='+encodeURIComponent(row.certificateId)} target="_blank" rel="noopener noreferrer">Ver certificado</a>}{row.certificateId&&<button type="button" disabled={busy} onClick={()=>{setRevokeId(row.id);setRevokeReason('');}}>Revocar certificado</button>}{revokeId===row.id&&row.certificateId&&<div><input aria-label="Motivo de revocación" value={revokeReason} maxLength={500} onChange={e=>setRevokeReason(e.target.value)}/><button type="button" disabled={busy||!revokeReason.trim()} onClick={()=>revokeCertificate(row)}>Guardar revocación</button></div>}</td></tr>)}
-        </tbody></table>{!visible.length && <p className="htk-empty">{rows.length ? 'No hay coincidencias en esta página.' : 'Todavía no hay solicitudes.'}</p>}</div>
-        <footer className="htk-footer"><span className="htk-muted">{rows.length} registros · página {offset / 50 + 1}</span><span className="htk-footer-actions"><button className="htk-button" type="button" disabled={busy || !offset} onClick={() => run(() => page(offset - 50))}>Anterior</button><button className="htk-button" type="button" disabled={busy || !more} onClick={() => run(() => page(offset + 50))}>Siguiente</button>
-</span></footer></>}
+      {admin && view === 'requests' && <TokenizationRequestList rows={rows} offset={offset} more={more} busy={busy}
+        onRefresh={() => run(() => page(offset))} onPage={next => run(() => page(next))} onStatus={changeStatus} onSeal={sealFrom}
+        revokeId={revokeId} revokeReason={revokeReason} onRevokeStart={row => { setRevokeId(row.id); setRevokeReason(''); }} onRevokeReason={setRevokeReason}
+        onRevokeCancel={() => { setRevokeId(''); setRevokeReason(''); }} onRevoke={revokeCertificate} />}
     </motion.section>;
   if (admin) return shell;
   return createPortal(

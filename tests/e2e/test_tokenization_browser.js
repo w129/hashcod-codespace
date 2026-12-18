@@ -60,7 +60,7 @@ const { chromium } = require('playwright');
    await page.addStyleTag({path:path.resolve(__dirname,'../../components/admin-dashboard.bundle.css')});
    await page.addScriptTag({path:path.resolve(__dirname,'../../components/admin-dashboard.bundle.js')});
    // Not locked: the requests open by themselves (server-side area key) and the uploaded files are listed.
-   await page.locator('.htk-records-table').waitFor();await page.locator('.hadm-tok-docs').getByText('datos.json').waitFor();
+   await page.locator('.htk-req-list').waitFor();await page.locator('.hadm-tok-docs').getByText('datos.json').waitFor();
    assert.equal(await page.locator('#htk-admin-key').count(),0,'no key screen');
    // Who uploaded each file (asked in the upload dialog) reaches only this admin list.
    await page.locator('.hadm-tok-docs .hadm-doc-who').getByText('ana@example.com').waitFor();
@@ -76,8 +76,8 @@ const { chromium } = require('playwright');
    await page.getByRole('button',{name:'Actualizar',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('.htk-status-select').disabled);
    assert.equal(await state.evaluate(n=>n.value),'completed');
    if(out)await page.screenshot({path:path.join(out,`tokenization-requests-${width}.png`)});
-   assert.equal(await page.locator('.htk-records-table td').first().evaluate(n=>getComputedStyle(n).fontSize),'13px');
-   assert(await page.locator('.htk-records-table').textContent().then(s=>s.includes('fixture@example.test')));
+   assert.equal(await page.locator('.htk-req').first().evaluate(n=>getComputedStyle(n).fontSize),'13px');
+   assert(await page.locator('.htk-req-list').textContent().then(s=>s.includes('fixture@example.test')));
    await page.locator('.htk-ai-line').filter({hasText:'IA: Generado con IA · Modelo de prueba · prompt '+PROMPT_HASH.slice(0,12)}).waitFor();
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Page overflows horizontally');
    assert(await page.locator('.htk-scroll').evaluate(n=>n.scrollWidth<=n.clientWidth),'Records overflow horizontally');
@@ -105,7 +105,7 @@ const { chromium } = require('playwright');
    assert.deepEqual([linkBody.id,linkBody.constancia],['aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','HC-2026-000042'],'the constancia is linked to its request');
    if(out)await page.screenshot({path:path.join(out,`tokenization-linked-${width}.png`),fullPage:true});
    // the hand-off is used once: coming back to the view starts with an empty form
-   await page.evaluate(()=>{location.hash='solicitudes-tokenizacion';});await page.locator('.htk-records-table').waitFor();
+   await page.evaluate(()=>{location.hash='solicitudes-tokenizacion';});await page.locator('.htk-req-list').waitFor();
    await page.evaluate(()=>{location.hash='constancias';});await page.locator('.hst-field:has-text("Nombre del activo") input').waitFor();
    assert.equal(await page.locator('.hst-field:has-text("Nombre del activo") input').inputValue(),'');
    assert.equal(await page.locator('.hst-prefill').count(),0);

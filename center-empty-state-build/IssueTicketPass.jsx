@@ -39,7 +39,7 @@ export function ticketSize(n) {
 const two = n => String(n).padStart(2, '0');
 export const ticketDay = ms => new Date(ms).toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 export const ticketTime = ms => { const d = new Date(ms); return `${two(d.getHours())}:${two(d.getMinutes())}`; };
-const extension = name => { const m = /\.([a-z0-9]{1,5})$/i.exec(String(name)); return (m ? m[1] : 'FILE').toUpperCase().slice(0, 4); };
+export const extension = name => { const m = /\.([a-z0-9]{1,5})$/i.exec(String(name)); return (m ? m[1] : 'FILE').toUpperCase().slice(0, 4); };
 const shortMime = mime => (String(mime).split('/').pop() || '—').split(/[;+]/)[0].slice(0, 12).toUpperCase();
 
 /** Recuerda el valor anterior al último cambio, para dejarlo tachado debajo del nuevo. */

@@ -5,6 +5,12 @@ cuatro esquinas, y el contenido alineado a la izquierda: el icono de ticket con 
 Icons por 480 Design, CC BY 4.0, elegido en [Icônes](https://github.com/made-in-common/icones)) y después el texto. Abre la lista de
 tickets de la cuenta.
 
+La ventana sigue la guía de diseño de [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT). En pantallas anchas la lista va a
+la izquierda y el ticket abierto a la derecha, con el más reciente abierto al entrar; en el teléfono se pasa de la lista al ticket y se
+vuelve con «Tickets» o Escape. Cada fila es un talón del pase: el tipo de archivo y la hora, una perforación con muescas, el nombre, el
+día, el tamaño, el estado (punto y palabra) y el número. La fila abierta lleva un borde negro, como el botón. Las flechas arriba y abajo
+pasan de un ticket a otro. Los pasos del registro van en tinta, el último relleno y uno alterado en rojo.
+
 Cada vez que una cuenta **envía un archivo a tokenizar** (`/api/tokenization`, acción `submit`), el **servidor** emite y sella un
 ticket para esa solicitud. El navegador no crea nada: solo lo lee. El ticket se ve con el estilo del «Boarding Pass» de
 [Kokonut UI](https://kokonutui.com) (MIT, @dorianbaffier), adaptado en `center-empty-state-build/IssueTicketPass.jsx`.

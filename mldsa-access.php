@@ -332,15 +332,18 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     $agentCursorCss=entryAssetUrl($base,'components/hashcod-agent-cursor.css');
     $agentCursorJs=entryAssetUrl($base,'components/hashcod-agent-cursor.js');
     $webmcpJs=entryAssetUrl($base,'components/hashcod-webmcp.js?v=20261019-webmcp1');
-    $mobileCss=htmlspecialchars($base.'components/first-screen-mobile.css?v=20261006-no-horizontal-scroll1',ENT_QUOTES,'UTF-8');
+    $mobileCss=htmlspecialchars($base.'components/first-screen-mobile.css?v=20261218-policy-bar1',ENT_QUOTES,'UTF-8');
     $entryBootstrapJs=entryAssetUrl($base,'components/mldsa-access-gate-loader.js?v=20261007-security1');
     // The retired numeric credential modal is never part of public entry.
     // Paid features remain authorized by the server-confirmed subscription.
     $bodyAttr=$entryIntro
       ? ' data-hashcod-entry-intro="1" data-hashcod-shared-workspace="1" data-hashcod-code-access-required="0" data-hashcod-code-access-authorized="1"'
       : '';
+    $policyAccepted=false;
     if ($entryIntro) {
-      if (policyConsentValid()) $bodyAttr .= ' data-hashcod-policy-consent="1"';
+      policyConsentSyncAccount();
+      $policyAccepted=policyConsentValid();
+      if ($policyAccepted) $bodyAttr .= ' data-hashcod-policy-consent="1"';
       $bodyAttr .= ' data-hashcod-policy-version="'.htmlspecialchars(POLICY_CONSENT_VERSION,ENT_QUOTES,'UTF-8').'"';
       $period = platformPeriodData();
       if (platformPeriodExpired()) $bodyAttr .= ' data-hashcod-period-expired="1"';
@@ -556,7 +559,7 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
       .'</div>'
       .'</div>'
       .'</section>'
-      .($entryIntro?'<footer id="d5PreviewPolicyFooter" class="preview-policy-footer" aria-label="Aceptación de las Políticas de uso y privacidad"><div id="d5PolicyConsentMount" class="policy-consent-mount" data-hashcod-component="PolicyConsent"></div></footer>':'')
+      .($entryIntro&&!$policyAccepted?'<footer id="d5PreviewPolicyFooter" class="preview-policy-footer" aria-label="Aceptación de las Políticas de uso y privacidad"><div id="d5PolicyConsentMount" class="policy-consent-mount" data-hashcod-component="PolicyConsent"></div></footer>':'')
       .'<script src="'.$agentCursorJs.'" defer data-hashcod-agent-cursor="true"></script><script src="'.$webmcpJs.'" defer data-hashcod-webmcp="true"></script><script src="'.$uiSoundsJs.'" defer data-hashcod-ui-sounds="true"></script><script src="'.$pqcJs.'" defer></script><script src="'.$mascotJs.'" defer></script><script src="'.$walkerJs.'" defer></script><script src="'.$keyMouseJs.'" defer></script><script src="'.$js.'" defer></script><script src="'.$promptStudioJs.'" defer></script>'.($entryIntro?'<script src="'.$branchedMenuJs.'" defer></script><script src="'.$centerEmptyStateJs.'" defer></script><script src="'.$entryBootstrapJs.'" defer data-hashcod-entry-bootstrap="true"></script><script src="'.$aiOrbitJs.'" defer data-hashcod-ai-orbit="true"></script>':'').'</body></html>';
 }
 

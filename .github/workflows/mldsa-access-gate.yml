@@ -58,6 +58,8 @@ on:
       - center-empty-state-build/raas-debt.css
       - center-empty-state-build/raas-download-guard.js
       - tests/test_platform_policies.php
+      - tests/test_policy_consent_account.php
+      - tests/fixtures/gotrue-admin-stub.php
       - tests/test_raas_debt.php
       - tests/e2e/test_raas_debt_browser.js
       - tests/e2e/test_policy_consent_browser.js
@@ -287,6 +289,7 @@ jobs:
         run: |
           php tests/security/test-policy-consent.php
           php tests/test_platform_policies.php
+          php tests/test_policy_consent_account.php
           php tests/test_raas_debt.php
           php tests/test_admin_raas_spend.php
           php tests/test_raas_prices.php

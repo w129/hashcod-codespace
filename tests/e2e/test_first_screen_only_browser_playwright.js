@@ -53,8 +53,6 @@ async function waitFor(page,predicate,arg,options){
     await page.waitForSelector('#d5FirstBranchedMenuStage',{state:'visible',timeout:10000});
     await waitFor(page,()=>document.getElementById('d5FirstBranchedMenuMount')?.dataset.reactMounted==='true',{timeout:15000});
     await page.waitForSelector('.branched-menu',{state:'visible',timeout:5000});
-    await waitFor(page,()=>document.getElementById('d5PolicyConsentMount')?.dataset.reactMounted==='true',{timeout:5000});
-    await page.waitForSelector('#hpc-consent',{state:'attached',timeout:5000});
     await waitFor(page,()=>window.HashcodCodeAccess?.mode==='open-entry',{timeout:15000});
     await waitFor(page,()=>document.getElementById('d5CenterEmptyStateMount')?.dataset.reactMounted==='true',{timeout:15000});
     await page.waitForSelector('#d5CenterEmptyStateAction',{state:'visible',timeout:5000});
@@ -191,17 +189,8 @@ async function waitFor(page,predicate,arg,options){
         },
         previewPolicy:{
           exists:Boolean(document.getElementById('d5PreviewPolicyFooter')),
-          afterMain:Boolean(document.querySelector('main')?.compareDocumentPosition(document.getElementById('d5PreviewPolicyFooter')) & Node.DOCUMENT_POSITION_FOLLOWING),
-          text:document.getElementById('d5PreviewPolicyFooter')?.innerText?.replace(/\s+/g,' ').trim()||'',
-          href:document.querySelector('#d5PreviewPolicyFooter a')?.getAttribute('href')||'',
-          target:document.querySelector('#d5PreviewPolicyFooter a')?.getAttribute('target')||'',
-          component:document.getElementById('d5PolicyConsentMount')?.getAttribute('data-hashcod-component')||'',
-          checked:document.getElementById('hpc-consent')?.getAttribute('aria-checked')||'',
-          mounted:document.getElementById('d5PolicyConsentMount')?.dataset.reactMounted==='true',
-          position:getComputedStyle(document.getElementById('d5PreviewPolicyFooter')).position,
-          centerX:(()=>{const r=document.getElementById('d5PreviewPolicyFooter').getBoundingClientRect();return r.left+r.width/2;})(),
-          viewportCenterX:window.innerWidth/2,
-          bottomGap:window.innerHeight-document.getElementById('d5PreviewPolicyFooter').getBoundingClientRect().bottom
+          consent:document.body.dataset.hashcodPolicyConsent||'',
+          checkbox:Boolean(document.getElementById('hpc-consent'))
         },
         calendar:{
           exists:Boolean(document.getElementById('d5FirstScreenCalendar')),
@@ -248,17 +237,9 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(state.codeAccess.mode,'open-entry','disabled gate must report open entry');
     assert.equal(state.codeAccess.bound,false,'open entry must not claim a credential binding');
     assert.equal(state.codeAccess.gateCount,0,'retired numeric gate must never appear');
-    assert.equal(state.previewPolicy.exists,true,'Preview Link Card footer must exist at the end of the platform');
-    assert.equal(state.previewPolicy.afterMain,true,'Preview Link Card footer must follow the main platform content');
-    assert.equal(state.previewPolicy.text,'Acepto las Políticas de uso y privacidad, incluida la Política RaaS','Policy consent footer must hold only the checkbox label');
-    assert.equal(state.previewPolicy.checked,'true','A valid consent cookie must render the checkbox as accepted');
-    assert.equal(state.previewPolicy.href,'/privacy','Use and Privacy Policy must link to the existing privacy route');
-    assert.equal(state.previewPolicy.target,'_blank','Use and Privacy Policy must open without leaving the platform');
-    assert.equal(state.previewPolicy.component,'PolicyConsent','Policy consent component marker changed');
-    assert.equal(state.previewPolicy.mounted,true,'Policy consent React island must mount');
-    assert.equal(state.previewPolicy.position,'fixed','Preview Link Card must remain fixed at the final viewport edge');
-    assert(Math.abs(state.previewPolicy.centerX-state.previewPolicy.viewportCenterX)<=2,'Preview Link Card must be horizontally centered');
-    assert(state.previewPolicy.bottomGap>=9&&state.previewPolicy.bottomGap<=30,'Preview Link Card must stay at the bottom edge');
+    assert.equal(state.previewPolicy.consent,'1','A valid consent cookie marks the page as accepted');
+    assert.equal(state.previewPolicy.exists,false,'Accepted: the consent bar is not rendered at all');
+    assert.equal(state.previewPolicy.checkbox,false,'Accepted: no consent checkbox is left on the page');
     assert.equal(state.item.display,'flex','child row source layout changed');
     assert.equal(state.item.height,'36px','rowHeight=36 must remain exact');
     assert.equal(state.item.borderTopWidth,'0px','browser-default button border must not leak through');

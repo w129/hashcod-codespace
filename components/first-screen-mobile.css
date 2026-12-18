@@ -3,6 +3,12 @@ html:has(> body[data-hashcod-entry-intro="1"]) {
   overflow-x: clip;
 }
 
+/* Policy bar: once the policies are accepted (policy-consent.js sets this attribute; the server sets it on reload for the
+   browser and the account, policy-consent-lib.php) the bar has nothing left to ask and leaves the page. */
+body[data-hashcod-policy-consent="1"] #d5PreviewPolicyFooter {
+  display: none !important;
+}
+
 body[data-hashcod-entry-intro="1"] {
   max-width: 100%;
   /* Clip decorative overflow on this axis only. The page still scrolls down

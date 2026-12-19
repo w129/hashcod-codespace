@@ -1008,7 +1008,7 @@ fn json_reply(ctx: &Ctx, status: u16, extra: &[(&str, String)], body: &Value, fl
 }
 
 /// `hashcodDesktopBridgeValid()` (desktop-runtime.php).
-fn desktop_bridge_valid(ctx: &Ctx) -> bool {
+pub fn desktop_bridge_valid(ctx: &Ctx) -> bool {
     let enabled = getenv("HASHCOD_DESKTOP").is_some_and(|v| ["1", "true", "yes", "on"].contains(&php_trim(&v).to_ascii_lowercase().as_str()));
     let remote = remote_addr(ctx);
     if !enabled || !(remote == "127.0.0.1" || remote == "::1") {

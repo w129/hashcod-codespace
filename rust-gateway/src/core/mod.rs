@@ -43,6 +43,8 @@ pub mod pqa_permit;
 pub mod state_files;
 pub mod inbox;
 pub mod neural;
+pub mod filter_email;
+pub mod ai_access;
 #[cfg(test)]
 pub mod r5_harness;
 

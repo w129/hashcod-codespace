@@ -11,7 +11,7 @@ hyper = { version = "1", features = ["server", "client", "http1"] }
 hyper-util = { version = "0.1", features = ["tokio", "client-legacy", "http1"] }
 http-body-util = "0.1"
 futures-core = "0.3"
-serde_json = { version = "1", features = ["preserve_order"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 hmac = "0.12"
 sha2 = "0.10"
 base64 = "0.22"
@@ -19,6 +19,10 @@ getrandom = "0.2"
 aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
 chrono = { version = "0.4", default-features = false, features = ["alloc"] }
 chrono-tz = "0.10"
+# HTTPS client for the Supabase edge function (core/hcs.rs): pure-Rust TLS (rustls + ring), Mozilla roots built in.
+hyper-rustls = { version = "0.27", default-features = false, features = ["http1", "tls12", "ring", "webpki-tokio"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tower-service = "0.3"
 
 [profile.release]
 opt-level = 3

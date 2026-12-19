@@ -1677,7 +1677,8 @@ mod tests {
         set_env(&[]);
         let app = Scratch::new();
         std::fs::create_dir_all(app.0.join("data_storage/security")).unwrap();
-        std::fs::write(app.0.join("data_storage/security/vault.enc"), "l8v1:x").unwrap();
+        // A well-formed blob with no master key anywhere: PHP would create a key file, so Rust cannot know the secrets.
+        std::fs::write(app.0.join("data_storage/security/vault.enc"), "l8v1:AAAAAAAAAAAAAAAA:AAAAAAAAAAAAAAAAAAAAAA==:YWJj").unwrap();
         let mut c = ctx_at(&app.0, "GET", "/api/x", &[], "127.0.0.1");
         assert!(matches!(apply_headers(&mut c), Step::Php));
         assert!(matches!(apply_cors(&mut c), Step::Php));

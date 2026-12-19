@@ -2,7 +2,7 @@
 // papelera y «Nueva página». En pantallas chicas es un cajón que se cierra al elegir.
 import React, { useMemo, useState } from 'react';
 import { tree, type TreeNode } from './blocks';
-import { ChevronIcon, GalleryIcon, KeyIcon, LockIcon, PageIcon, PlusIcon, SearchIcon, SidebarIcon, StarIcon, TrashIcon } from './icons';
+import { ChevronIcon, GalleryIcon, KeyIcon, LockIcon, PageIcon, PencilMarkIcon, PlusIcon, SearchIcon, SidebarIcon, StarIcon, TrashIcon } from './icons';
 import type { Summary } from './types';
 import { Glyph } from './glyph';
 
@@ -45,7 +45,7 @@ export function Sidebar({ pages, trashCount, view, open, onClose, onOpen, onHome
       <div className={`hnt-side-scrim ${open ? 'is-open' : ''}`} onClick={onClose} aria-hidden="true" />
       <nav className={`hnt-side ${open ? 'is-open' : ''}`} aria-label="Notas">
         <div className="hnt-side-head">
-          <span className="hnt-side-space"><span className="hnt-side-avatar" aria-hidden="true">N</span><span>Mis notas</span></span>
+          <span className="hnt-side-space"><span className="hnt-side-avatar" aria-hidden="true"><PencilMarkIcon /></span><span>Mis notas</span></span>
           <button type="button" className="hnt-icon-btn" onClick={onClose} aria-label="Cerrar la barra lateral" title="Cerrar barra lateral"><SidebarIcon /></button>
         </div>
         <div className="hnt-side-private"><LockIcon /> Solo tu cuenta puede verlas</div>

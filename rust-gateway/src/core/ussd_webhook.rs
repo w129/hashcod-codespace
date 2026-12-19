@@ -181,11 +181,13 @@ pub fn respond(app: &Path, access_key: &[u8; 32], phone: &str, text: &str, now: 
     let Some(ok) = pin_ok(access_key, steps[0], &cfg.pin, write) else { return Step::Php };
     if !write {
         // Everything after the PIN check (the month, an edit) is checked as if the PIN were right.
-        let ds = app.join("data_storage");
-        if steps.len() == 2 && ds.join("platform-raas").is_dir() {
-            step!(raas::budget_get(app, &raas::account_bucket(&uid)));
-            if ds.join("platform-journal").is_dir() {
+        // Reading the journal creates its directory (`pjFile`), which PHP would not have done yet: without it there
+        // is no journal to read, and only «Tu límite» is checked.
+        if steps.len() == 2 {
+            if app.join("data_storage/platform-journal").is_dir() {
                 step!(month(app, access_key, &uid));
+            } else {
+                step!(raas::budget_get(app, &raas::account_bucket(&uid)));
             }
         }
         return Step::Go(Ok(String::new()));
@@ -339,6 +341,18 @@ pub fn sms_first_time(app: &Path, id: &str, now: i64) -> Step<Result<bool, Unava
     Step::Go(Ok(true))
 }
 
+/// Whether `smsFirstTime` could read the «seen» list here (the dry run: nothing is created or written).
+pub fn sms_seen_readable(app: &Path) -> Step<()> {
+    let file = app.join("data_storage/platform-ussd/sms-seen.json");
+    if file.is_file() {
+        let raw = std::fs::read(&file).unwrap_or_default();
+        if !raw.is_empty() {
+            step!(php::decode(&raw));
+        }
+    }
+    Step::Go(())
+}
+
 /// What `smsSend` posts: `None` when the gateway is not configured (no call is made), else `(url, user, password, body)`.
 pub fn sms_request(to: &str, text: &str) -> Option<(String, String, String, Vec<u8>)> {
     let trimmed = trim(&php::getenv("SMS_GATEWAY_URL")).to_string();
@@ -384,6 +398,39 @@ mod tests {
         assert_eq!(sms_to_ussd("4826 33"), None);
         assert_eq!(sms_to_ussd("hola"), None);
         assert!(query_unusual("a[]=1") && query_unusual(" x=1") && !query_unusual("phoneNumber=1&text="));
+    }
+
+    #[test]
+    fn dry_run_creates_nothing_and_finds_what_only_php_reads() {
+        let dir = tempfile::tempdir().unwrap();
+        let app = dir.path();
+        let key = [7u8; 32];
+        let uid = "11111111-2222-3333-4444-555555555555";
+        // No store yet: nothing is created.
+        assert!(matches!(respond(app, &key, "+18095551234", "4826*1", 0, false), Step::Go(Ok(_))));
+        assert!(!app.join("data_storage").exists());
+        let hash = ussd::pin_hash(&key, "4826").unwrap();
+        let doc = json!({"users": {uid: {"phone": "+18095551234", "pin": hash, "enabled": true, "fails": 0, "at": 1, "usedAt": null}},
+                         "phones": {"+18095551234": uid}});
+        std::fs::create_dir_all(app.join("data_storage/platform-ussd")).unwrap();
+        std::fs::write(app.join("data_storage/platform-ussd/ussd.json"), php::encode(&doc, php::DEFAULT)).unwrap();
+        let before = std::fs::read(app.join("data_storage/platform-ussd/ussd.json")).unwrap();
+        for text in ["", "4826", "4826*1", "1111*2", "4826*1*2"] {
+            assert!(matches!(respond(app, &key, "+18095551234", text, 0, false), Step::Go(Ok(_))), "{text}");
+        }
+        assert!(!app.join("data_storage/platform-journal").exists(), "the journal's directory is not created by the dry run");
+        assert_eq!(std::fs::read(app.join("data_storage/platform-ussd/ussd.json")).unwrap(), before);
+        // A journal line PHP's json_decode reads differently: the dry run hands the request to PHP.
+        let jdir = app.join("data_storage/platform-journal");
+        std::fs::create_dir_all(&jdir).unwrap();
+        std::fs::write(jdir.join(format!("{}.jsonl", php::sha256_hex(format!("u:{uid}").as_bytes()))), "{\"kind\":\"raas\",\"t\":1e999}\n").unwrap();
+        assert!(matches!(respond(app, &key, "+18095551234", "4826*2", 0, false), Step::Php));
+        assert!(matches!(respond(app, &key, "+18095551234", "4826", 0, false), Step::Go(Ok(_))), "no journal read for the menu");
+        // The «seen» list of the SMS: read, never created, by the dry run.
+        assert!(matches!(sms_seen_readable(app), Step::Go(())));
+        assert!(!app.join("data_storage/platform-ussd/sms-seen.json").exists());
+        std::fs::write(app.join("data_storage/platform-ussd/sms-seen.json"), "{\"m:x\":1e999}").unwrap();
+        assert!(matches!(sms_seen_readable(app), Step::Php));
     }
 
     #[test]

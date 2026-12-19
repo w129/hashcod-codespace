@@ -252,6 +252,7 @@ pub(crate) async fn sms(ctx: &mut Ctx, now: i64) -> Step<Reply> {
     let access = match &input {
         SmsInput::Message { phone, msg, .. } => {
             let access = step!(php::access_key(&ctx.env));
+            step!(uw::sms_seen_readable(&app));
             let _ = step!(uw::sms_respond(&app, &access, phone, msg, now, false));
             Some(access)
         }

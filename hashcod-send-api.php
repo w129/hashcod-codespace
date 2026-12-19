@@ -73,7 +73,10 @@ if ($action === 'finish') {
     $meta = hsendOwnedOrFail($code, $input('ownerToken'));
     $done = hsendFinish($code, $meta);
     if (!$done['ok']) hcsJson($done, 400);
-    hcsJson(['ok' => true, 'package' => hsendPublicView($code, $done['meta'])]);
+    // Con sesión de cuenta, el código queda guardado en Notas › Códigos (privado de la cuenta). notes-lib.php
+    require_once __DIR__ . '/notes-lib.php';
+    $savedToNotes = notesRecordSendCode(hsendFormatCode($code), $done['meta']);
+    hcsJson(['ok' => true, 'package' => hsendPublicView($code, $done['meta']), 'savedToNotes' => $savedToNotes]);
 }
 
 if ($action === 'note') {

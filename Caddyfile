@@ -434,6 +434,42 @@ http://:{$PORT:8000} {
 		}
 	}
 
+	# Notas (notes-engine/, docs/NOTES.md). Antes de cada petición, forward_auth le pregunta a PHP (/api/notes-gate) por la sesión;
+	# si hay cuenta, PHP devuelve su id opaco y su clave y Caddy los copia a la petición. Al motor en Go se llega solo por https con
+	# TLS mutuo (scripts/notes-tls.sh crea los certificados en cada arranque). «route» fija el orden: primero se borran las cabeceras
+	# X-Notes-* que mande el navegador, luego la puerta, luego el motor.
+	handle /api/notes/* {
+		header Cache-Control "no-store, private"
+		header X-Robots-Tag "noindex, nofollow"
+		route {
+			request_header -X-Notes-Acct
+			request_header -X-Notes-Key
+			forward_auth 127.0.0.1:8001 {
+				uri /api/notes-gate
+				copy_headers X-Notes-Acct X-Notes-Key
+				header_up X-L8-Railway-Proto {http.request.header.X-Forwarded-Proto}
+				header_up X-L8-Railway-Real-Ip {http.request.header.X-Real-IP}
+				transport http {
+					dial_timeout 2s
+					response_header_timeout 10s
+				}
+			}
+			reverse_proxy 127.0.0.1:8096 {
+				header_up -Cookie
+				header_up -X-Real-IP
+				header_up -X-Forwarded-For
+				transport http {
+					tls
+					tls_server_name hashcod-notes.internal
+					tls_trust_pool file {$HASHCOD_NOTES_TLS_DIR:/var/www/html/data_storage/security/notes-tls}/ca.pem
+					tls_client_auth {$HASHCOD_NOTES_TLS_DIR:/var/www/html/data_storage/security/notes-tls}/caddy.pem {$HASHCOD_NOTES_TLS_DIR:/var/www/html/data_storage/security/notes-tls}/caddy.key
+					dial_timeout 3s
+					response_header_timeout 90s
+				}
+			}
+		}
+	}
+
 	handle /api/ai-chat/* {
 		header Cache-Control "no-store, private"
 		header X-Robots-Tag "noindex, nofollow"

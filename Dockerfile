@@ -75,6 +75,36 @@ RUN cargo test --release --locked \
     && cargo build --release --locked \
     && mkdir -p /out && cp target/release/hashcod-gateway /out/hashcod-gateway && test -s /out/hashcod-gateway
 
+# Notas (docs/NOTES.md): cinco programas, cada uno con sus pruebas antes de construirse.
+#  - notes-engine: motor en Go con el formato de registros en C (cgo); binario estático con musl.
+FROM mirror.gcr.io/library/golang:1.24-alpine AS notes-engine-builder
+ENV GOTOOLCHAIN=local CGO_ENABLED=1
+RUN apk add --no-cache gcc musl-dev
+WORKDIR /src
+COPY notes-engine/ ./
+RUN cc -O2 -Wall -Wextra -Werror -o /tmp/hnseg-test codec/hnseg.c ctest/hnseg_test.c && /tmp/hnseg-test \
+    && go vet ./... && go test ./... \
+    && go build -trimpath -tags netgo,osusergo -ldflags='-s -w -linkmode external -extldflags "-static"' -o /out/hashcod-notes-engine . \
+    && test -s /out/hashcod-notes-engine
+#  - notes-index (Rust): búsqueda BM25, diferencias entre versiones, Markdown → bloques.
+FROM mirror.gcr.io/library/rust:1-alpine AS notes-index-builder
+RUN apk add --no-cache musl-dev
+WORKDIR /src
+COPY notes-index/ ./
+RUN cargo test --release --locked && cargo build --release --locked \
+    && mkdir -p /out && cp target/release/hashcod-notes-index /out/ && test -s /out/hashcod-notes-index
+#  - NotesAudit (Java): verifica la cadena de hashes; corre con el JRE de la imagen final.
+FROM mirror.gcr.io/library/eclipse-temurin:17-jdk-alpine AS notes-audit-builder
+WORKDIR /src
+COPY notes-audit/NotesAudit.java ./
+RUN mkdir -p /out && javac --release 17 -Xlint:all -Werror -d /out NotesAudit.java && test -s /out/NotesAudit.class && test -s '/out/NotesAudit$Manifest.class'
+#  - notes-export (C#, NativeAOT): páginas → .zip con Markdown y HTML, sin runtime de .NET en la imagen final.
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS notes-export-builder
+RUN apt-get update && apt-get install -y --no-install-recommends clang zlib1g-dev && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY notes-export/ ./
+RUN dotnet publish -c Release -r linux-x64 -o /out && test -x /out/hashcod-notes-export && rm -f /out/*.dbg
+
 FROM mirror.gcr.io/library/golang:1.26-alpine AS opencriptg-builder
 ENV GOTOOLCHAIN=local CGO_ENABLED=0
 WORKDIR /src
@@ -171,6 +201,16 @@ RUN chmod +x /usr/local/bin/caddy
 COPY --from=opencriptg-builder /out/opencriptg-server /usr/local/bin/opencriptg-server
 COPY --from=ai-relay-builder /out/hashcod-ai-relay /usr/local/bin/hashcod-ai-relay
 COPY --from=rust-gateway-builder /out/hashcod-gateway /usr/local/bin/hashcod-gateway
+# Notas (docs/NOTES.md): motor, índice, auditor y exportador. yt-dlp (solo datos de videos, nunca descarga) va en /opt/l8-py.
+COPY --from=notes-engine-builder /out/hashcod-notes-engine /usr/local/bin/hashcod-notes-engine
+COPY --from=notes-index-builder /out/hashcod-notes-index /usr/local/bin/hashcod-notes-index
+COPY --from=notes-audit-builder /out/ /usr/local/lib/hashcod-notes/
+COPY --from=notes-export-builder /out/hashcod-notes-export /usr/local/bin/hashcod-notes-export
+RUN chmod 0755 /usr/local/bin/hashcod-notes-engine /usr/local/bin/hashcod-notes-index /usr/local/bin/hashcod-notes-export \
+    && /opt/l8-py/bin/pip install --no-cache-dir "yt-dlp==2026.11.23" \
+    && ln -sf /opt/l8-py/bin/yt-dlp /usr/local/bin/yt-dlp \
+    && echo '{"query":"a","docs":[]}' | /usr/local/bin/hashcod-notes-index search | grep -qx '\[\]' \
+    && /usr/local/bin/hashcod-notes-export < /dev/null > /dev/null 2>&1; test -x /usr/local/bin/yt-dlp && /usr/local/bin/yt-dlp --version
 COPY --from=ccs-botica-rust-builder /out-botica-core /usr/local/bin/ccs-botica-core
 COPY --from=ccs-botica-go-builder /out/ccs-botica-server /usr/local/bin/ccs-botica-server
 # «hashcod ver» de Hashcod Command: el conversor a Markdown de OpencriptG como programa aparte (hashcod-file-text.php).

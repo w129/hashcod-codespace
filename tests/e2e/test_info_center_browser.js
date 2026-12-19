@@ -103,13 +103,15 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(await start.locator('[data-slot="stepper-item"]').evaluateAll(nodes => nodes.map(n => n.dataset.status)), ['completed', 'completed', 'completed', 'default', 'default']);
     if (shots) await page.waitForTimeout(500), await page.screenshot({ path: path.join(shots, 'inicio-rapido.png') });
 
-    // 7) Herramientas: búsqueda y una acción real (abre Hashcod Command y cierra el centro).
+    // 7) Herramientas: búsqueda y una acción real (abre Hashcod Command por su evento y cierra el centro).
     await start.getByRole('button', { name: 'Herramientas' }).click();
     const tools = page.getByRole('dialog', { name: 'Todas las herramientas' });
     assert.equal(await tools.locator('.ic-tools--grid .ic-tool').count(), 21);
     if (shots) await page.waitForTimeout(500), await page.screenshot({ path: path.join(shots, 'herramientas.png') });
-    await tools.getByRole('searchbox', { name: 'Buscar una herramienta' }).fill('sherlock');
+    await tools.getByRole('searchbox', { name: 'Buscar una herramienta' }).fill('anatomy');   // Sherlock se retiró en «Quitar herramientas y código que ya no se usan»
     assert.equal(await tools.locator('.ic-tool').count(), 1);
+    await tools.getByRole('searchbox', { name: 'Buscar una herramienta' }).fill('notas');
+    assert.equal(await tools.getByRole('button', { name: 'Abrir Notas' }).count(), 1, 'Notas está en la pantalla principal');
     await tools.getByRole('searchbox', { name: 'Buscar una herramienta' }).fill('hashcod command');
     await tools.getByRole('button', { name: 'Abrir Hashcod Command' }).click();
     await page.getByRole('dialog', { name: 'Todas las herramientas' }).waitFor({ state: 'detached' });

@@ -53,6 +53,13 @@ body[data-hashcod-entry-intro="1"] .entry-empty-state-mount {
   fill: #0a0a0a;
 }
 
+.hashcod-empty-state-action-icon--line {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+}
+
 .hashcod-empty-state-action:hover {
   background: #f0f0f0;
 }

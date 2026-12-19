@@ -122,6 +122,29 @@ if [ -x /usr/local/bin/hashcod-ai-relay ]; then
   echo "[l8] ai-relay on 127.0.0.1:8095 (/api/ai-chat/)"
 fi
 
+# Notas (notes-engine/, docs/NOTES.md): motor en Go solo en 127.0.0.1:8096 y solo por https con TLS mutuo (Caddy presenta su
+# certificado de cliente). Los certificados se crean en cada arranque y la clave de la CA se borra. Las notas van a PostgreSQL
+# (HASHCOD_STATE_DATABASE_URL) o, sin base de datos, a data_storage/notes.
+if [ -x /usr/local/bin/hashcod-notes-engine ]; then
+  ntls=/var/www/html/data_storage/security/notes-tls
+  if sh /var/www/html/scripts/notes-tls.sh "$ntls"; then
+    if [ "$(id -u)" = "0" ]; then chown -R l8user:l8group "$ntls"; notes_run="gosu l8user"; else notes_run=""; fi
+    mkdir -p /var/www/html/data_storage/notes
+    if [ "$(id -u)" = "0" ]; then chown l8user:l8group /var/www/html/data_storage/notes; chmod 700 /var/www/html/data_storage/notes; fi
+    (
+      while true; do
+        $notes_run /usr/local/bin/hashcod-notes-engine -addr 127.0.0.1:8096 \
+          -tls-cert "$ntls/server.pem" -tls-key "$ntls/server.key" -client-ca "$ntls/ca.pem"
+        echo "[l8] notes-engine exited ($?); restarting in 3s"
+        sleep 3
+      done
+    ) >/tmp/l8-notes-engine.log 2>&1 &
+    echo "[l8] notes-engine on https://127.0.0.1:8096 (/api/notes/, TLS mutuo)"
+  else
+    echo "[l8] AVISO: no se pudieron crear los certificados de Notas; Notas queda apagado." >&2
+  fi
+fi
+
 # OpencriptG (opencriptg-web/, docs/OPENCRIPTG_ADMIN.md): el programa de escritorio en modo web, solo en 127.0.0.1:8090.
 # Caddy lo sirve en /admin/opencriptg/ únicamente a administradores (forward_auth → /api/admin/opencriptg-gate).
 # Sus datos viven en data_storage/opencriptg. Sin Railway Volume, scripts/opencriptg-backup.php los restaura al arrancar desde el

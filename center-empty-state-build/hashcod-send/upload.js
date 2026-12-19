@@ -109,7 +109,8 @@ export async function uploadPackage({ items, note, device, onProgress, controlle
     onProgress({ sent: confirmed, total, index, retrying: false });
   }
   const finished = await postJson({ action: 'finish', code: created.code, ownerToken: created.ownerToken });
-  return { code: created.code, ownerToken: created.ownerToken, expiresAt: created.expiresAt, package: finished.package };
+  // savedToNotes: el servidor dejó el código en Notas › Códigos (solo con sesión de cuenta; ver notes-lib.php).
+  return { code: created.code, ownerToken: created.ownerToken, expiresAt: created.expiresAt, package: finished.package, savedToNotes: finished.savedToNotes === true };
 }
 
 export function deletePackage(code, ownerToken) {

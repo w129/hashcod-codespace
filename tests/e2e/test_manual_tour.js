@@ -93,7 +93,7 @@ const shots = process.env.MANUAL_SHOT_DIR || os.tmpdir();
         if (info.title === '¡Ya conoces la plataforma!') break;
         await page.keyboard.press('ArrowRight');
       }
-      for (const t of ['Bienvenido a Hashcod Codespace', 'Hashcod Command', 'Este manual', 'Formularios PSOT', 'Constancias de autoría', 'El Gitbook', 'Mis servidores', '¡Ya conoces la plataforma!'])
+      for (const t of ['Bienvenido a Hashcod Codespace', 'Notas', 'Este manual', 'Formularios PSOT', 'Constancias de autoría', 'El Gitbook', 'Mis servidores', '¡Ya conoces la plataforma!'])
         assert(seen.includes(t), `the tour shows «${t}» (${width}px): ${seen.join(' · ')}`);
       assert.equal(new Set(seen).size, seen.length, 'no step repeats');
       await page.keyboard.press('ArrowLeft');

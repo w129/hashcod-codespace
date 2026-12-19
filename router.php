@@ -202,6 +202,12 @@ if ($bootstrapSyncPath === '/api/speedtest') {
     require __DIR__ . '/speedtest-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/notes-gate') {
+    // Notas (notes-engine/, en Go): Caddy pregunta aquí (forward_auth) por la sesión antes de pasarle /api/notes/* al motor.
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/notes-gate.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/ai-chat-gate') {
     // Chat de IA de la barra de la página de comienzo: el relevo (ai-relay/, en Go) pregunta aquí si la visita tiene sesión.
     $_SERVER['REQUEST_URI'] = '/api/admin-device/status';

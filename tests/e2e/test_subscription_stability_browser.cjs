@@ -64,7 +64,7 @@ async function main() {
     await (await firstResponse).finished();
     const settle=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))); await settle();
     assert.equal(gets,1,'Four concurrent visibility events must coalesce with startup verification');
-    await page.locator('#d5CenterEmptyStateAction').click();
+    await page.evaluate(()=>window.dispatchEvent(new CustomEvent('hashcod:open-command',{cancelable:true})));
     await page.locator('.hcc-input-wrap textarea').fill('const keepMyDraft = true;');
     await page.evaluate(()=>window.__editor=document.querySelector('.hcc-input-wrap textarea'));
     async function refresh(next) {

@@ -25,17 +25,38 @@ Caddy :PORT ──► hashcod-gateway 127.0.0.1:8002 (Rust) ──► php -S 127
   con cuerpo y `HEAD` (salvo los valores que PHP genera en cada petición: nonce de la CSP e identificador de petición).
 - Costo: unos 0,6 ms por petición en el p50 y unos 4 MB de memoria.
 
+## La base común (`src/core/`)
+
+Cada archivo copia un archivo de PHP y se prueba contra él (las pruebas arrancan `php -S router.php` sobre una copia de la app
+y comparan estado, cabeceras, cuerpo y los archivos que quedan en `data_storage/`):
+
+| Rust | PHP |
+|---|---|
+| `env.rs` | `envValue`, `secretGet` y la bóveda cifrada (`secrets.php`) |
+| `security.rs` | `security.php`: cabeceras y CSP, CORS, IP del cliente, bloqueos, límites de tasa, `securityBootstrap` |
+| `auth.rs` | `mldsa-access.php` (origen, cookies), la cookie de visitante, `hashcodAuthSession`, la cookie del plazo |
+| `hcs.rs` | `hashcod-shared-cloud.php`: la llamada a la edge function de Supabase (`hcsCall`), `hcsBody`, `hcsForwardResponse` |
+| `gates.rs` | lo que hace `router.php` antes de cada ruta (TRACE, puerta VPN, deuda RaaS, orígenes hermanos, la guarda del plazo, el permiso PQC, `securityBootstrap('web')`) |
+
+Cuando un paso no se puede reproducir igual (Redis o PostgreSQL compartidos, una consulta externa, un secreto que solo PHP
+puede leer o generar), devuelve `Step::Php` antes de escribir nada, y la petición entera va a PHP sin cambios. Por eso una
+ruta portada nunca responde distinto de PHP: o responde igual, o la responde PHP.
+
+`HASHCOD_RUST_ROUTES_OFF` apaga rutas sin tocar el código: `all`, o una lista de rutas separadas por comas.
+
 ## Migrar una ruta
 
-1. Escribir la respuesta en `src/routes.rs`.
-2. Añadir una prueba que compare su respuesta con la de PHP para las mismas peticiones (estado, cabeceras y cuerpo).
-3. `cargo test --release` (también corre al construir la imagen).
+1. Escribir el manejador en `src/routes/<nombre>.rs` y registrarlo en `route_for` de `src/routes.rs`.
+2. Añadir pruebas que comparen su respuesta con la de PHP para las mismas peticiones (estado, cabeceras, cuerpo y archivos).
+3. `cargo test --release` (también corre al construir la imagen; ahí no hay PHP y las pruebas de paridad se saltan).
 
 ## Rutas ya en Rust
 
 | Ruta | Antes | Ahora |
 |---|---|---|
 | `/api/speedtest` (velocidad de internet) | Cada bajada (hasta 25 MB) o subida (hasta 16 MB) ocupaba el único proceso de PHP mientras duraba. Medido en local: la página de inicio tardó 2,7 s en responder durante una medición de 20 MB. | Los bytes van por Rust; PHP solo responde antes una comprobación (`?ping=1` con la misma petición: origen, cabeceras, bloqueos y el límite de 40 por minuto). Misma medición: la página de inicio responde en 6 ms. |
+
+| Lote 1 (33 rutas): `/api/platform-visits`, `/api/platform-journal`, `/api/platform-peak`, `/api/platform-habit`, `/api/platform-raas`, `/api/raas-debt`, `/api/ussd/config`, `/api/ussd/vincular`, `/api/platform-period`, `/api/policy-consent`, `/api/platform-requests`, `/api/platform-auth?action=session`, `/api/ai-chat-gate`, `/api/account-qr`, `/api/platform-invite`, `/api/hashcod-shared-state`, `/api/hashcod-shared-files`, `/api/hashcod-shared-text-editor`, `/api/hashcod-shared-storage`, `/api/hashcod-builder`, `/api/hashcod-builder-review`, `/api/hashcod-coupon`, `/api/entry-product-editor`, `/health/live`, `/api/tokens/*`, `/api/inbox`, `/api/device-usage`, `/api/hashcod-text-editor`, `/api/neural/*`, `/api/vpn-gate` | Todas pasaban por el único proceso de PHP; `/api/platform-period` y las de la nube compartida esperaban a Supabase con ese proceso ocupado, así que una respuesta lenta de Supabase frenaba las páginas de todos. | Rust las atiende a la vez, sin pasar por PHP. Las llamadas a Supabase ya no bloquean a nadie. |
 
 `speedtest-api.php` sigue siendo quien decide quién puede medir, y sigue atendiendo `?ping=1`, los tamaños no válidos y la
 versión local sin gateway.

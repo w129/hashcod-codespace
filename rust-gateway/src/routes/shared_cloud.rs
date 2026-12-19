@@ -78,6 +78,15 @@ fn period_token(ctx: &Ctx) -> Step<String> {
 
 async fn serve(state: &State, ctx: &mut Ctx) -> Step<Reply> {
     let route = ctx.path.clone();
+    facade(state, ctx, &route, true).await
+}
+
+/// `hashcodSharedCloudHandle()` for `route` (`$_SERVER['HASHCOD_SHARED_ROUTE']`). `from_router`: router.php dispatched
+/// the facade itself (its period guard, then `REQUEST_URI` rewritten to the status path); otherwise another controller
+/// loaded the file without `HCS_LIBRARY_ONLY` after router.php's generic guard, with `REQUEST_URI` left as it was
+/// (routes/markdown_tools.rs).
+pub(super) async fn facade(state: &State, ctx: &mut Ctx, route: &str, from_router: bool) -> Step<Reply> {
+    let route = route.to_string();
     let method = ctx.method.as_str().to_ascii_uppercase();
     let review = route == REVIEW;
 
@@ -117,10 +126,12 @@ async fn serve(state: &State, ctx: &mut Ctx) -> Step<Reply> {
 
     // ---- router.php: the period guard, the REQUEST_URI rewrite; then the facade's own guard and bootstrap.
     let require_pro = !matches!(route.as_str(), BUILDER | STORAGE);
-    if !review {
-        step!(crate::core::router_steps::period_guard(state, ctx, require_pro, true).await);
+    if from_router {
+        if !review {
+            step!(crate::core::router_steps::period_guard(state, ctx, require_pro, true).await);
+        }
+        ctx.path = "/api/admin-device/status".to_string();
     }
-    ctx.path = "/api/admin-device/status".to_string();
     if !review {
         step!(crate::core::router_steps::period_guard(state, ctx, require_pro, true).await);
     }

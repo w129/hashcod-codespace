@@ -27,6 +27,8 @@ tower-service = "0.3"
 argon2 = { version = "0.5", default-features = false, features = ["alloc", "password-hash"] }
 # gzip/deflate of the api.php responses that PHP compresses with ob_gzhandler (core/api_php.rs): pure-Rust backend.
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+# statvfs(2) for /health/ready's free-space check (PHP's disk_free_space); already in the tree through tokio.
+libc = "0.2"
 
 [profile.release]
 opt-level = 3

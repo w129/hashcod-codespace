@@ -25,6 +25,10 @@ mod files_cli;
 mod toolbook;
 mod gitdock;
 mod twindesk;
+mod ai_access;
+mod admin_device_status;
+mod markdown_tools;
+mod turnstile_config;
 mod platform_activity;
 mod raas;
 mod ussd;
@@ -42,6 +46,8 @@ mod tokens;
 mod coupon;
 #[cfg(test)]
 mod parity_r4;
+#[cfg(test)]
+mod b4_parity;
 mod device_usage;
 mod text_editor;
 mod inbox;
@@ -107,6 +113,10 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = api_platform_state::route_for(path) { return Some(r); }
     if let Some(r) = api_file_get::route_for(path) { return Some(r); }
     if let Some(r) = api_repo::route_for(path) { return Some(r); }
+    if let Some(r) = ai_access::route_for(path) { return Some(r); }
+    if let Some(r) = admin_device_status::route_for(path) { return Some(r); }
+    if let Some(r) = markdown_tools::route_for(path) { return Some(r); }
+    if let Some(r) = turnstile_config::route_for(path) { return Some(r); }
     None
 }
 
@@ -114,7 +124,7 @@ fn route_for(path: &str) -> Option<Route> {
 /// bootstrap), each verified against PHP; for these the pipeline runs only `gates::router_prelude_gates_only`.
 const GATES_ONLY: &[&str] = &[
     "/api/hashcod-shared-state", "/api/hashcod-shared-files", "/api/hashcod-shared-text-editor", "/api/hashcod-shared-storage",
-    "/api/hashcod-builder", "/api/hashcod-builder-review", "/api/hashcod-coupon", "/api/entry-product-editor", "/health/live",
+    "/api/hashcod-builder", "/api/hashcod-builder-review", "/api/hashcod-coupon", "/api/entry-product-editor", "/health/live", "/health/ready", "/health/startup",
     "/api/tokens/status", "/api/tokens/consume", "/api/tokens/unlock", "/api/device-usage", "/api/hashcod-text-editor",
     "/api/neural/estado", "/api/neural/sesion", "/api/neural/webhook",
 ];

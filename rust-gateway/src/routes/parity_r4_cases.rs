@@ -411,7 +411,7 @@ fn parity_health_live() {
         let (p, r) = both(&php, &st, method, "/health/live", &h, b"");
         assert_same(method, &p, &r);
     }
-    assert!(crate::routes::route_for("/health/ready").is_none() && crate::routes::route_for("/health/startup").is_none());
+    assert!(crate::routes::route_for("/health/ready").is_some() && crate::routes::route_for("/health/startup").is_some()); // ported in routes/health.rs (b4_parity)
 }
 
 #[test]

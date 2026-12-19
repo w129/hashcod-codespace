@@ -52,6 +52,8 @@ pub mod toolbook;
 pub mod twindesk;
 pub mod api_php;
 pub mod php_text;
+pub mod filter_email;
+pub mod ai_access;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

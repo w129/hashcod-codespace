@@ -17,6 +17,9 @@ use crate::core::{self, Ctx, Reply, Step};
 use crate::{Body, Peer, State};
 
 mod speedtest;
+mod hashcod_review;
+mod hashcod_tokenization;
+mod hashcod_nodes;
 mod constancia;
 mod constancia_public;
 mod public_paths;
@@ -50,6 +53,8 @@ mod health;
 mod tokens;
 mod coupon;
 #[cfg(test)]
+mod e2_harness;
+#[cfg(test)]
 mod parity_r4;
 #[cfg(test)]
 mod b4_parity;
@@ -81,6 +86,9 @@ pub struct Route {
 /// The table of ported routes, by exact path. Route modules register themselves here.
 fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = public_paths::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_review::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_tokenization::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_nodes::route_for(path) { return Some(r); }
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
     if let Some(r) = constancia::route_for(path) { return Some(r); }
     if let Some(r) = constancia_public::route_for(path) { return Some(r); }

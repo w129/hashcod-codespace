@@ -33,6 +33,10 @@ libc = "0.2"
 rusqlite = { version = "0.37", features = ["bundled"] }
 # Ed25519 for the constancia credentials (eddsa-jcs-2022): already in the tree through rustls.
 ring = "0.17"
+# ML-DSA-87 (NIST FIPS 204) for the post-quantum routes (core/mldsa.rs): RustCrypto's pure-Rust implementation, the same
+# engine the platform's Python verifier (pqcrypto 1.x, scripts/mldsa87_access.py) is built on; HMAC-SHA3-256 for the HIN gate.
+ml-dsa = "0.1"
+sha3 = "0.10"
 
 [profile.release]
 opt-level = 3

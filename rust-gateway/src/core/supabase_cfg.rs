@@ -6,7 +6,7 @@ use super::env::{shared_kv_enabled, Env};
 use super::Step;
 
 /// `loadEnvFile()` would read one of these and `putenv` what it holds, which Rust does not reproduce: `Php`.
-fn env_files_present(env: &Env) -> bool {
+pub fn env_files_present(env: &Env) -> bool {
     let mut paths = vec![env.app_dir.join(".env")];
     for name in [".env", "env", ".env.local", "dotenv"] {
         paths.push(env.secrets_dir.join(name));

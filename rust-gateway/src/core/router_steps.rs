@@ -195,6 +195,17 @@ pub fn with_default_content_type(mut reply: Reply) -> Reply {
     reply
 }
 
+/// A HEAD request's answer as PHP's built-in server sends it: the same status and headers, no body.
+pub fn head_without_body(is_head: bool, step: Step<Reply>) -> Step<Reply> {
+    match step {
+        Step::Go(mut r) | Step::Halt(mut r) if is_head => {
+            r.body.clear();
+            Step::Go(r)
+        }
+        other => other,
+    }
+}
+
 /// A JSON reply on top of the headers sent so far (`http_response_code` + `echo`), body already encoded.
 pub fn reply_with(base: &Reply, status: u16, body: Vec<u8>) -> Reply {
     let mut reply = base.clone();

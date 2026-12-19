@@ -18,6 +18,18 @@ use crate::{Body, Peer, State};
 
 mod speedtest;
 mod pdf_extract;
+mod platform_subscription;
+mod hfm_qr;
+mod file_code;
+mod hatch_share;
+mod files_cli;
+mod toolbook;
+mod gitdock;
+mod twindesk;
+mod ai_access;
+mod admin_device_status;
+mod markdown_tools;
+mod turnstile_config;
 mod platform_activity;
 mod raas;
 mod ussd;
@@ -35,11 +47,24 @@ mod tokens;
 mod coupon;
 #[cfg(test)]
 mod parity_r4;
+#[cfg(test)]
+mod b4_parity;
 mod device_usage;
 mod text_editor;
 mod inbox;
 mod neural;
 mod vpn_gate;
+mod api_agents;
+mod forms_library;
+mod drawdb_share;
+mod hashcod_craft;
+mod api_prs;
+mod backend_runtime;
+mod api_platform_state;
+mod api_file_get;
+mod api_repo;
+#[cfg(test)]
+mod api_php_parity;
 
 pub type Fut<'a> = Pin<Box<dyn Future<Output = Step<Reply>> + Send + 'a>>;
 
@@ -71,6 +96,28 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = inbox::route_for(path) { return Some(r); }
     if let Some(r) = neural::route_for(path) { return Some(r); }
     if let Some(r) = vpn_gate::route_for(path) { return Some(r); }
+    if let Some(r) = platform_subscription::route_for(path) { return Some(r); }
+    if let Some(r) = hfm_qr::route_for(path) { return Some(r); }
+    if let Some(r) = file_code::route_for(path) { return Some(r); }
+    if let Some(r) = hatch_share::route_for(path) { return Some(r); }
+    if let Some(r) = files_cli::route_for(path) { return Some(r); }
+    if let Some(r) = toolbook::route_for(path) { return Some(r); }
+    if let Some(r) = gitdock::route_for(path) { return Some(r); }
+    if let Some(r) = gitdock::protocol_route_for(path) { return Some(r); }
+    if let Some(r) = twindesk::route_for(path) { return Some(r); }
+    if let Some(r) = api_agents::route_for(path) { return Some(r); }
+    if let Some(r) = forms_library::route_for(path) { return Some(r); }
+    if let Some(r) = drawdb_share::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_craft::route_for(path) { return Some(r); }
+    if let Some(r) = api_prs::route_for(path) { return Some(r); }
+    if let Some(r) = backend_runtime::route_for(path) { return Some(r); }
+    if let Some(r) = api_platform_state::route_for(path) { return Some(r); }
+    if let Some(r) = api_file_get::route_for(path) { return Some(r); }
+    if let Some(r) = api_repo::route_for(path) { return Some(r); }
+    if let Some(r) = ai_access::route_for(path) { return Some(r); }
+    if let Some(r) = admin_device_status::route_for(path) { return Some(r); }
+    if let Some(r) = markdown_tools::route_for(path) { return Some(r); }
+    if let Some(r) = turnstile_config::route_for(path) { return Some(r); }
     None
 }
 
@@ -78,9 +125,9 @@ fn route_for(path: &str) -> Option<Route> {
 /// bootstrap), each verified against PHP; for these the pipeline runs only `gates::router_prelude_gates_only`.
 const GATES_ONLY: &[&str] = &[
     "/api/hashcod-shared-state", "/api/hashcod-shared-files", "/api/hashcod-shared-text-editor", "/api/hashcod-shared-storage",
-    "/api/hashcod-builder", "/api/hashcod-builder-review", "/api/hashcod-coupon", "/api/entry-product-editor", "/health/live",
+    "/api/hashcod-builder", "/api/hashcod-builder-review", "/api/hashcod-coupon", "/api/entry-product-editor", "/health/live", "/health/ready", "/health/startup",
     "/api/tokens/status", "/api/tokens/consume", "/api/tokens/unlock", "/api/device-usage", "/api/hashcod-text-editor",
-    "/api/neural/estado", "/api/neural/sesion", "/api/neural/webhook",
+    "/api/neural/estado", "/api/neural/sesion", "/api/neural/webhook", "/npm/hashcod-files.tgz", "/npm/hashcod-files-1.0.0.tgz",
 ];
 
 fn route_off(path: &str) -> bool {
@@ -131,7 +178,11 @@ pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Bo
         out: Reply::new(),
         env: state.env.clone(),
     };
-    let prelude = if GATES_ONLY.contains(&path.as_str()) {
+    // GitDock's desktop protocol (/gitdock/*) is answered by router.php right after TRACE and the project hosts, before
+    // every gate: its handler runs those first steps itself.
+    let prelude = if core::gates::sync_path(&path).starts_with("/gitdock/") {
+        Step::Go(())
+    } else if GATES_ONLY.contains(&path.as_str()) || core::api_php::runs_router_steps(&path) {
         core::gates::router_prelude_gates_only(state, &mut ctx).await
     } else {
         core::gates::router_prelude(state, &mut ctx).await

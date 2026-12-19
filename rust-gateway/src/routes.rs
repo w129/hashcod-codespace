@@ -18,6 +18,7 @@ use crate::{Body, Peer, State};
 
 mod speedtest;
 mod constancia;
+mod constancia_public;
 mod platform_subscription;
 mod hfm_qr;
 mod file_code;
@@ -78,6 +79,7 @@ pub struct Route {
 fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
     if let Some(r) = constancia::route_for(path) { return Some(r); }
+    if let Some(r) = constancia_public::route_for(path) { return Some(r); }
     if let Some(r) = raas::route_for(path) { return Some(r); }
     if let Some(r) = ussd::route_for(path) { return Some(r); }
     if let Some(r) = platform_period::route_for(path) { return Some(r); }
@@ -135,7 +137,7 @@ const GATES_ONLY: &[&str] = &[
 /// with the core::gates / core::security functions, because neither prelude stops at the right place for them.
 /// Each route module adds its own test here, one line each.
 fn self_prelude(path: &str) -> bool {
-    let _ = path;
+    if constancia_public::self_prelude(path) { return true; }
     false
 }
 

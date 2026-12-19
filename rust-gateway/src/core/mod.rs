@@ -56,6 +56,8 @@ pub mod filter_email;
 pub mod ai_access;
 pub mod constancia;
 pub mod constancia_db;
+pub mod constancia_lib;
+pub mod constancia_public_db;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

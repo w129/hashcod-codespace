@@ -33,6 +33,10 @@ libc = "0.2"
 rusqlite = { version = "0.37", features = ["bundled"] }
 # Ed25519 for the constancia credentials (eddsa-jcs-2022): already in the tree through rustls.
 ring = "0.17"
+# The constancia ledger (data_storage/constancia/constancias.sqlite, core/constancia_db.rs): SQLite compiled in, so the
+# static musl binary needs no system library.
+# Ed25519 public key of the issuer seed (core/constancia_lib.rs): already in the tree through rustls.
+ring = { version = "0.17", default-features = false, features = ["alloc"] }
 
 [profile.release]
 opt-level = 3

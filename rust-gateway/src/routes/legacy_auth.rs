@@ -96,7 +96,7 @@ enum Plan {
     Status(bool),
     Session401,
     LogoutEmpty,
-    Validate { bucket: &'static str, raw: String, store: Store },
+    Validate { bucket: &'static str, raw: String, store: Box<Store> },
     Register(Box<Entry>),
     Login(Box<Entry>),
     Recover(Box<Entry>),
@@ -209,7 +209,7 @@ fn plan(ctx: &Ctx, get: &std::collections::HashMap<String, Vec<u8>>) -> Step<Pla
                     },
                 }
             };
-            let store = step!(Store::read(ctx));
+            let store = Box::new(step!(Store::read(ctx)));
             let bucket = if preview { "auth_preview" } else { "auth_validate_key" };
             Step::Go(Plan::Validate { bucket, raw, store })
         }

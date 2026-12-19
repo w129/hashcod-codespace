@@ -167,3 +167,30 @@ fn parity_agents() {
     assert!(t.is_php("GET", "/api/agents/get?file[]=x", &[], b""));
 }
 
+
+// ---------------------------------------------------------------------------------------------------------------------
+// /api/forms-library/*
+
+#[test]
+fn parity_forms_library() {
+    need_php!();
+    let _g = guard();
+    let app = App::new();
+    link(&app, "assets");
+    let mut t = Pair::new(&app, &[]);
+    for target in [
+        "/api/forms-library/A01", "/api/forms-library/A01?download=1", "/api/forms-library/A01?download=yes", "/api/forms-library/U01",
+        "/api/forms-library/Z01", "/api/forms-library/A1", "/api/forms-library/A0001", "/api/forms-library/", "/api/forms-library/a01",
+        "/api/forms-library/H100", "/api/forms-library/A01/x",
+    ] {
+        let p = t.same(target, "GET", target, &[("Accept-Encoding", "gzip")], b"");
+        if target == "/api/forms-library/A01" {
+            assert_eq!((p.status, p.header("content-type")), (200, Some("application/pdf")));
+        }
+    }
+    for method in ["POST", "DELETE", "OPTIONS"] {
+        t.same(method, method, "/api/forms-library/A01", &[("Accept-Encoding", "deflate")], b"");
+    }
+    t.same("plain", "GET", "/api/forms-library/Q99", &[], b"");
+    assert!(t.is_php("GET", "/api/forms-library/A01?download[]=1", &[], b""));
+}

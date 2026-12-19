@@ -13,7 +13,7 @@ export default function PlatformPeriod() {
   const accepted = usePolicyAccepted();
   const access = useSubscriptionAccess();
   const initial = document.body.dataset;
-  const [period, setPeriod] = useState(() => initial.hashcodPeriodExpiresAt && initial.hashcodPeriodExpired !== '1'
+  const [period, setPeriod] = useState<Record<string, any>>(() => initial.hashcodPeriodExpiresAt && initial.hashcodPeriodExpired !== '1'
     ? { state: 'active', days: Number(initial.hashcodPeriodDays), expiresAt: Number(initial.hashcodPeriodExpiresAt), serverNow: Number(initial.hashcodPeriodNow) }
     : { state: 'loading' });
   const [open, setOpen] = useState(() => !initial.hashcodPeriodExpiresAt || initial.hashcodPeriodExpired === '1');
@@ -23,7 +23,7 @@ export default function PlatformPeriod() {
   const current = useRef(period), entered = useRef(period.state === 'active'), refreshFailed = useRef(false);
   const clock = useRef({ now: period.serverNow || 0, at: performance.now() });
 
-  const request = useCallback(body => {
+  const request = useCallback((body?: Record<string, any>) => {
     const task = queue.current.then(async () => {
       if (!mounted.current) return;
       controller.current = new AbortController();
@@ -106,7 +106,7 @@ export default function PlatformPeriod() {
   }
 
   // Hashcod accounts: with HASHCOD_REQUIRE_LOGIN the server closes everything for visitors without one, and this is what they see first.
-  const [auth, setAuth] = useState({ loaded: false, need: false, required: false, email: '', providers: null, available: true, recovery: false, turnstile: null });
+  const [auth, setAuth] = useState<{ loaded: boolean; need: boolean; required: boolean; email: string; guest?: boolean; guestUntil?: number; serverNow?: number; providers: any; available: boolean; recovery: boolean; turnstile: any }>({ loaded: false, need: false, required: false, email: '', providers: null, available: true, recovery: false, turnstile: null });
   useEffect(() => {
     let live = true;
     fetch('/api/platform-auth?action=session', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => {

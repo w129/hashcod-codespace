@@ -2,7 +2,7 @@
 import React from 'react';
 import { HelpIcon } from '../components/ui';
 
-export function SettingsRow({ title, description, detail, children }) {
+export function SettingsRow({ title, description, detail, children }: { title?: any; description?: any; detail?: any; children?: any }) {
   return (
     <div className="settings-row">
       <div className="settings-row-copy">
@@ -14,7 +14,7 @@ export function SettingsRow({ title, description, detail, children }) {
   );
 }
 
-export function SettingsCard({ title, description, children }) {
+export function SettingsCard({ title, description, children }: { title?: any; description?: any; children?: any }) {
   return (
     <section className="settings-card-block">
       {title ? (

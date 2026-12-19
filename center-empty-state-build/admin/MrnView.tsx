@@ -63,7 +63,7 @@ function Detail({ id, accounts, onAssigned }) {
   if (error) return <section className="hadm-card"><p className="hmrn-msg" data-tone="bad"><AlertCircle size={15}/>{error}</p></section>;
   if (!data) return <section className="hadm-card"><p className="hadm-note"><LoaderCircle size={15} className="hmrn-spin"/> Cargando MRN…</p></section>;
   const meta = data.metadata || {};
-  const roles = Object.values(meta.roles_map || {});
+  const roles = Object.values(meta.roles_map || {}) as string[];
   const skills = Object.keys(meta.skills_map || {});
   const bytes = Uint8Array.from(atob(data.model_base64), c => c.charCodeAt(0));
   const base = `mrn-${data.version.slice(0, 10)}`;
@@ -96,7 +96,7 @@ export default function MrnView() {
   useEffect(() => {
     fetch('/api/admin/accounts', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => setAccounts(d.ok ? d.accounts : [])).catch(() => setAccounts([]));
   }, []);
-  async function load(before) {
+  async function load(before?: string) {
     setLoading(true); setError('');
     try {
       const params = new URLSearchParams(); if (owner) params.set('owner', owner); if (before) params.set('before', before);

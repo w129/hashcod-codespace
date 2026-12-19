@@ -73,12 +73,12 @@ async function extractText(file, blob) {
   return { text: text.slice(0, MAX_SOURCE_CHARS), truncated: text.length > MAX_SOURCE_CHARS };
 }
 
-async function api(path, options = {}) {
+async function api(path, options: Record<string, any> = {}): Promise<any> {
   const response = await fetch('/api/notebook-ai/' + path, {
     credentials: 'same-origin', cache: 'no-store', ...options,
     headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', ...(options.body ? { 'Content-Type': 'application/json' } : {}) },
   });
-  let data = {};
+  let data: any = {};
   try { data = await response.json(); } catch { data = {}; }
   if (!response.ok || !data.ok) throw Object.assign(new Error(data.error || 'No se pudo completar la solicitud.'), { code: data.code, status: response.status });
   return data;
@@ -87,7 +87,7 @@ async function api(path, options = {}) {
 export default function NotebookTool({ files, loading, onRefresh, onPublish, onClose }) {
   const [status, setStatus] = useState(null);
   const [open, setOpen] = useState(['ai']);
-  const [sources, setSources] = useState({});
+  const [sources, setSources] = useState<Record<string, any>>({});
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);

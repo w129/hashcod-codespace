@@ -38,7 +38,7 @@ function useWidth(ref, fallback = 640) {
   return width;
 }
 
-function Columns({ id, title, data, labelEvery = 1, describe, csv }) {
+function Columns({ id, title, data, labelEvery = 1, describe, csv }: { id: string; title: React.ReactNode; data: any[]; labelEvery?: number; describe?: any; csv?: any }) {
   const [active, setActive] = useState(null), [table, setTable] = useState(false);
   const box = useRef(null), W = useWidth(box), H = 220, pad = { l: 36, r: 8, t: 12, b: 28 };
   const every = Math.max(labelEvery, Math.ceil(data.length / Math.max(1, Math.floor((W - 44) / 46))));
@@ -86,7 +86,7 @@ function Bars({ title, rows, note }) {
   </figure>;
 }
 
-function Tile({ label, value, sub, tone }) {
+function Tile({ label, value, sub, tone }: { label: React.ReactNode; value: React.ReactNode; sub?: React.ReactNode; tone?: string }) {
   return <div className={`hss-tile${tone ? ` hss-tile--${tone}` : ''}`}><span>{label}</span><b>{value}</b>{sub && <small>{sub}</small>}</div>;
 }
 
@@ -120,7 +120,7 @@ export default function SealSummary() {
   const kinds = data?.verifications.kinds || {};
   const statusRows = useMemo(() => {
     if (!requests) return [];
-    const counts = {};
+    const counts: Record<string, number> = {};
     requests.rows.forEach(r => { counts[r.status || 'pending'] = (counts[r.status || 'pending'] || 0) + 1; });
     return Object.entries(counts).map(([key, value]) => ({ key, value, label: STATUS[key] || key })).sort((a, b) => b.value - a.value);
   }, [requests]);

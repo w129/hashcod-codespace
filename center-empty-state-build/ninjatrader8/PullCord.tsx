@@ -23,7 +23,7 @@ export function PullCord({
   className,
   style,
   ...props
-}) {
+}: { [key: string]: any }) {
   const root = React.useRef(null);
   const btn = React.useRef(null);
   const onChange = React.useRef(onCheckedChange);

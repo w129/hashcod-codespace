@@ -16,7 +16,7 @@ import Connect from './Connect';
 import './gitdock.css';
 
 const I = d => <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
-const TABS = [
+const TABS: [string, string, React.ReactNode][] = [
   ['vault', 'Bóveda', I(<><path d="M4 5h16v14H4z" /><path d="M4 9h16M9 13h6" /></>)],
   ['search', 'Buscar', I(<><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>)],
   ['new', 'Nuevo', I(<path d="M12 5v14M5 12h14" />)],
@@ -38,7 +38,7 @@ function useOnline() {
 
 // ---- lector: el recurso con su compuerta, metadatos, Markdown pintado (saneado) y el sello que se abre aquí
 function Reader({ id, mode, asOf, renderMarkdown, onBack, onEdit, onOpen, onToast, onDeleted, version, act, busy }) {
-  const [s, setS] = React.useState({ status: 'loading' });
+  const [s, setS] = React.useState<any>({ status: 'loading' });
   const [view, setView] = React.useState('read');           // read | raw
   const [html, setHtml] = React.useState('');
   const [pass, setPass] = React.useState('');
@@ -120,7 +120,7 @@ function Vault({ data, selected, setSelected, renderMarkdown, onEdit, onNew, onO
   const [asOf, setAsOf] = React.useState('');
   const [cat, setCat] = React.useState('');
   const [text, setText] = React.useState('');
-  const [recall, setRecall] = React.useState({ status: 'idle' });
+  const [recall, setRecall] = React.useState<any>({ status: 'idle' });
   const [showOut, setShowOut] = React.useState(false);
   React.useEffect(() => {
     if (!mode) { setRecall({ status: 'idle' }); return undefined; }
@@ -206,7 +206,7 @@ function Outbox({ items, onFlush, onForce, onDiscard, online, busy }) {
 
 export default function GitDockWindow({ dark, getCurrent, onOpen: openFile, onToast, renderMarkdown, onClose }) {
   const [tab, setTab] = React.useState('vault');
-  const [state, setState] = React.useState({ status: 'loading' });
+  const [state, setState] = React.useState<any>({ status: 'loading' });
   const [busy, setBusy] = React.useState('');
   const [note, setNote] = React.useState('');
   const [selected, setSelected] = React.useState('');

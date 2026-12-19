@@ -23,7 +23,7 @@ export function draftFrom(fm, body, extra = {}) {
     author: fm.metadata?.author || '', version: fm.metadata?.version || '', body, autoId: false, seal: false, edit: true, base: fm.sha256, ...extra };
 }
 
-function Field({ label, hint, children, wide, htmlFor }) {
+function Field({ label, hint, children, wide, htmlFor }: { label: string; hint?: string; children?: React.ReactNode; wide?: boolean; htmlFor?: string }) {
   return <div className={`hgdw-field${wide ? ' is-wide' : ''}`}>
     <label htmlFor={htmlFor}>{label}</label>
     {children}

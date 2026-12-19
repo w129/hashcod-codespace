@@ -23,7 +23,7 @@ import './habit-planner.css';
  */
 
 const API = '/api/platform-habit';
-const GLIDE = { type: 'spring', duration: 0.5, bounce: 0.15 };
+const GLIDE = { type: 'spring' as const, duration: 0.5, bounce: 0.15 };
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 const EDGE_REACH = 13;
 const COAST = 0.14;
@@ -37,7 +37,7 @@ const STATUS = {
   hot: 'Tu hora fuerte', warm: 'Sueles venir', quiet: 'Fuera de tu costumbre',
 };
 
-async function call(method, body) {
+async function call(method: string, body?: any) {
   const r = await fetch(API, { method, credentials: 'same-origin', cache: 'no-store',
     headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined });
@@ -88,7 +88,7 @@ function HourMarks() {
   })}</g>;
 }
 
-function Hand({ minutes, now }) {
+function Hand({ minutes, now }: { minutes: number; now?: boolean }) {
   const [x0, y0] = polar(now ? WEDGE_IN - 2 : WEDGE_IN, minutes);
   const [x1, y1] = polar(now ? R_OUT + 14 : WEDGE_OUT, minutes);
   return <g className={now ? 'htp-now' : 'htp-hover'}>
@@ -198,11 +198,11 @@ function HabitPlannerCard() {
     setDraft(d => ({ ...d, start: best, fresh: false }));
   }, [best, draft?.fresh, start]);
 
-  const wedge = useTransform([start, duration], ([s, d]) => slice(WEDGE_IN, WEDGE_OUT, s, s + d));
+  const wedge = useTransform([start, duration], ([s, d]: number[]) => slice(WEDGE_IN, WEDGE_OUT, s, s + d));
   const startX = useTransform(start, s => polar(WEDGE_OUT, s)[0]);
   const startY = useTransform(start, s => polar(WEDGE_OUT, s)[1]);
-  const endX = useTransform([start, duration], ([s, d]) => polar(WEDGE_OUT, s + d)[0]);
-  const endY = useTransform([start, duration], ([s, d]) => polar(WEDGE_OUT, s + d)[1]);
+  const endX = useTransform([start, duration], ([s, d]: number[]) => polar(WEDGE_OUT, s + d)[0]);
+  const endY = useTransform([start, duration], ([s, d]: number[]) => polar(WEDGE_OUT, s + d)[1]);
 
   const sync = useCallback(() => {
     const s = mod(snap(start.get()), DAY), d = duration.get();
@@ -542,7 +542,7 @@ function HabitPlannerCard() {
   </motion.section>;
 }
 
-function Header({ titleId, label, count, children }) {
+function Header({ titleId, label, count, children }: { titleId: string; label: string; count: number; children?: React.ReactNode }) {
   return <header className="htp-header">
     <div className="htp-brand">
       <img src="/favicon.svg" width="36" height="36" alt="" />
@@ -557,7 +557,7 @@ function Header({ titleId, label, count, children }) {
 }
 
 /** Si algo falla dentro de la tarjeta, se queda en la tarjeta: el resto de la pantalla sigue funcionando. */
-class HabitBoundary extends React.Component {
+class HabitBoundary extends React.Component<{ children?: React.ReactNode }, { failed: boolean }> {
   constructor(props) { super(props); this.state = { failed: false }; }
   static getDerivedStateFromError() { return { failed: true }; }
   componentDidCatch(error) { console.error('[tu-hora]', error); }

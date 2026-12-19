@@ -46,7 +46,7 @@ function NewPlatform({ account, buildTypes, appsDomain, onDone, onCancel }) {
       <label className="hadm-field hdok-wide"><span>Dirección del repositorio</span><input type="url" inputMode="url" value={url} onChange={e => setUrl(e.target.value)} maxLength={300} autoComplete="off" spellCheck="false" placeholder="https://github.com/usuario/proyecto.git" required /></label>
       <label className="hadm-field"><span>Rama</span><input value={branch} onChange={e => setBranch(e.target.value)} maxLength={100} autoComplete="off" spellCheck="false" /></label>
       <label className="hadm-field"><span>Carpeta</span><input value={path} onChange={e => setPath(e.target.value)} maxLength={150} autoComplete="off" spellCheck="false" /></label>
-      <label className="hadm-field"><span>Cómo se construye</span><select value={build} onChange={e => setBuild(e.target.value)}>{Object.entries(buildTypes || {}).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+      <label className="hadm-field"><span>Cómo se construye</span><select value={build} onChange={e => setBuild(e.target.value)}>{Object.entries<any>(buildTypes || {}).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       <label className="hadm-field"><span>Puerto de la aplicación</span><input type="number" min="1" max="65535" value={port} onChange={e => setPort(e.target.value)} placeholder="3000" /></label>
     </div> : <div className="hdok-grid">
       <label className="hadm-field hdok-wide"><span>Imagen</span><input value={image} onChange={e => setImage(e.target.value)} maxLength={200} autoComplete="off" spellCheck="false" placeholder="nginx:1.27" required /></label>

@@ -54,7 +54,7 @@ function layout(chars) {
   return glyphs;
 }
 
-async function call(body) {
+async function call(body?: any) {
   const response = await fetch(API, {
     method: body ? 'POST' : 'GET', credentials: 'same-origin', cache: 'no-store',
     headers: { 'X-Requested-With': 'XMLHttpRequest', ...(body ? { 'Content-Type': 'application/json' } : {}) },
@@ -190,7 +190,7 @@ export default function AmountPad() {
 
         <div className="v-pad__frame" ref={frameRef}>
           <output className="v-pad__sr" aria-live="polite">{money(value)}</output>
-          <div className="v-pad__amount" data-shake={shake ? (shake % 2 ? 'a' : 'b') : undefined} ref={amountRef} aria-hidden="true" style={{ '--fit': fit }} data-testid="pad-amount">
+          <div className="v-pad__amount" data-shake={shake ? (shake % 2 ? 'a' : 'b') : undefined} ref={amountRef} aria-hidden="true" style={{ '--fit': fit } as React.CSSProperties} data-testid="pad-amount">
             <span className="v-pad__currency" data-empty={empty ? 'true' : undefined}>US$</span>
             {empty && <span className="v-pad__ghost">0</span>}
             {glyphs.map(g => <span key={g.key} className="v-pad__glyph" data-kind={g.kind}>{g.char}</span>)}

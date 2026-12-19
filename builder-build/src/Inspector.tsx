@@ -9,7 +9,7 @@ import { embedFrom, osmUrl, parseOsm } from './library.js';
 export const TEXT_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'a', 'button', 'li', 'blockquote', 'figcaption', 'strong', 'em', 'summary']);
 const opts = (...v) => v.map(x => (Array.isArray(x) ? x : [x, x]));
 const SIDES = opts(['', '—'], 'flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly');
-export const GROUPS = [
+export const GROUPS: [string, any[]][] = [
   ['Disposición', [
     { k: 'display', l: 'Mostrar', o: opts(['', '—'], 'block', 'flex', 'grid', 'inline-block', 'inline-flex', 'none') },
     { k: 'flexDirection', l: 'Dirección', o: opts(['', '—'], ['row', 'Fila'], ['column', 'Columna']) },

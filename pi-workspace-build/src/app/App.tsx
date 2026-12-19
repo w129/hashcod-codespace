@@ -29,7 +29,7 @@ export default function App() {
   }, []);
   const toggleLabel = panelOpen ? t('workPanel.hide', { defaultValue: 'Hide work panel' }) : t('workPanel.show', { defaultValue: 'Show work panel' });
   return (
-    <div className={cx('app-shell', !ready && 'app-shell-boot', page === 'settings' && ready && 'settings-mode', collapsed && 'sidebar-collapsed')} style={{ '--ds-sidebar-width': '288px' }}>
+    <div className={cx('app-shell', !ready && 'app-shell-boot', page === 'settings' && ready && 'settings-mode', collapsed && 'sidebar-collapsed')} style={{ '--ds-sidebar-width': '288px' } as React.CSSProperties}>
       <div className="app-scenic-backdrop" aria-hidden />
       {ready ? <>
         <PortalVisibilityProvider visible={page !== 'settings'}>

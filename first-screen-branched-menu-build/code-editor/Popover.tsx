@@ -5,7 +5,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 
-export default function Popover({ anchor, onClose, dark, width = 288, className = '', role = 'menu', label, children, onKeyDown, keepTab=false, placement = 'bottom', focusFirst = '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemcheckbox"], [role="menuitemradio"][aria-checked="true"], [role="gridcell"]' }) {
+export default function Popover({ anchor, onClose, dark, width = 288, className = '', role = 'menu', label, children, onKeyDown, keepTab=false, placement = 'bottom', focusFirst = '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemcheckbox"], [role="menuitemradio"][aria-checked="true"], [role="gridcell"]' }: { anchor?: any; onClose: (refocus?: any) => void; dark?: boolean; width?: number; className?: string; role?: string; label?: string; children?: any; onKeyDown?: (e: any) => void; [key: string]: any }) {
   const panel = React.useRef(null);
   const [pos, setPos] = React.useState(null);
   const place = React.useCallback(() => {

@@ -3,7 +3,7 @@ import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CopyButton } from './ChatTranscriptParts';
 
-export const MessageRow = memo(function MessageRow({ id, text }) {
+export const MessageRow = memo(function MessageRow({ id, text }: { id: string; text: string }) {
   const { t } = useTranslation();
   return (
     <div className="message-row user" data-minimap-id={id} data-message-id={id} data-row-role="user" role="article" aria-label={t('chat.userMessage')}>

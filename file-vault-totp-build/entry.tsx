@@ -49,7 +49,7 @@ async function saveUploaderContact(code, contact) {
     body: JSON.stringify({ action: "contact", code, name: contact.name.trim(), email: contact.email.trim(), phone: contact.phone.trim() }),
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data.ok) { const failure = new Error(data.error || "Could not save your details. Try again."); failure.field = data.code === "contact_invalid" ? "contact" : ""; throw failure; }
+  if (!response.ok || !data.ok) { const failure = new Error(data.error || "Could not save your details. Try again."); (failure as Error & { field?: string }).field = data.code === "contact_invalid" ? "contact" : ""; throw failure; }
   try { sessionStorage.setItem(CONTACT_KEY, JSON.stringify({ name: contact.name.trim(), email: contact.email.trim(), phone: contact.phone.trim() })); } catch {}
 }
 
@@ -73,8 +73,8 @@ function CopyCodeIcon() {
   );
 }
 
-function requestTotpDialog(options) {
-  return new Promise((resolve) => {
+function requestTotpDialog(options: Record<string, any>) {
+  return new Promise<{ code: string; priceUsdCents?: number | null } | null>((resolve) => {
     const entry = { options, resolve };
     if (requestHandler) requestHandler(entry);
     else pendingRequests.push(entry);
@@ -151,7 +151,7 @@ function TotpDialogHost() {
 
   useEffect(() => {
     if (!request) return;
-    const previousFocus = document.activeElement;
+    const previousFocus = document.activeElement as HTMLElement | null;
     const timer = window.setTimeout(() => (codeRef.current || (nameRef.current && !nameRef.current.value ? nameRef.current : null) || dialogRef.current)?.focus(), 90);
     const onKey = (event) => {
       if (event.key === "Escape") {
@@ -159,7 +159,7 @@ function TotpDialogHost() {
         event.stopImmediatePropagation();
         finish(null);
       } else if (event.key === "Tab") {
-        const elements = Array.from(dialogRef.current?.querySelectorAll('input:not([disabled]), button:not([disabled])') || []);
+        const elements = Array.from<HTMLElement>(dialogRef.current?.querySelectorAll('input:not([disabled]), button:not([disabled])') || []);
         const first = elements[0], last = elements.at(-1);
         if (!first) return;
         if (!dialogRef.current?.contains(document.activeElement) || (!event.shiftKey && document.activeElement === last) || (event.shiftKey && document.activeElement === first)) {
@@ -168,7 +168,7 @@ function TotpDialogHost() {
         }
       }
     };
-    const siblings = Array.from(document.body.children).filter((node) => node.id !== 'd5FileVaultTotpMount');
+    const siblings = Array.from(document.body.children as HTMLCollectionOf<HTMLElement>).filter((node) => node.id !== 'd5FileVaultTotpMount');
     const originalInert = siblings.map((node) => node.inert);
     siblings.forEach((node) => { node.inert = true; });
     document.addEventListener('keydown', onKey, true);
@@ -286,11 +286,11 @@ function TotpDialogHost() {
 
             {setup ? <fieldset className="hfv-contact" disabled={saving} aria-describedby="hfvContactNote">
               <legend>Your contact details</legend>
-              {[
+              {([
                 ["name", "Name", "text", "name", "Your full name", 80, nameRef],
                 ["email", "Email", "email", "email", "you@email.com", 254, null],
                 ["phone", "Phone", "tel", "tel", "+1 809 555 1234", 32, null],
-              ].map(([field, label, type, auto, placeholder, max, ref]) => (
+              ] as [string, string, string, string, string, number, React.Ref<HTMLInputElement> | null][]).map(([field, label, type, auto, placeholder, max, ref]) => (
                 <label key={field} className="hfv-contact-field" htmlFor={`hfvContact-${field}`} data-invalid={badField === field || badField === "contact" ? "true" : "false"}>
                   <span>{label}</span>
                   <input id={`hfvContact-${field}`} ref={ref} type={type} autoComplete={auto} inputMode={field === "phone" ? "tel" : undefined}
@@ -389,7 +389,7 @@ function matchCloudFile(row) {
 }
 
 function decorateRows() {
-  const rows = Array.from(document.querySelectorAll("#d5FileVaultList .hfv-file-row"));
+  const rows = Array.from(document.querySelectorAll<HTMLElement>("#d5FileVaultList .hfv-file-row"));
   const unused = cloudFiles.slice();
   rows.forEach((row) => {
     let index = -1;
@@ -443,7 +443,7 @@ function installUploadPatch() {
     }
 
     const xhr = this;
-    const file = body.get("file");
+    const file = body.get("file") as File | null;
     requestTotpDialog({ mode: "setup", fileName: file?.name || "file" })
       .then((result) => {
         if (!result) {
@@ -597,7 +597,7 @@ function installActionGuard() {
   document.addEventListener(
     "click",
     async (event) => {
-      const button = event.target?.closest?.("#d5FileVaultList .hfv-file-actions button");
+      const button = (event.target as Element)?.closest?.<HTMLElement>("#d5FileVaultList .hfv-file-actions button");
       if (!button) return;
       const title = String(button.getAttribute("title") || "").toLowerCase();
       // The current shell waits for the verified API before local cleanup.
@@ -606,7 +606,7 @@ function installActionGuard() {
 
       if (title !== "download" && title !== "delete") return;
 
-      const row = button.closest(".hfv-file-row");
+      const row = button.closest<HTMLElement>(".hfv-file-row");
       if (!row) return;
 
       event.preventDefault();
@@ -621,7 +621,7 @@ function installActionGuard() {
         return;
       }
       if (await deleteSelectedFile(file)) {
-        document.querySelector("#d5FileVault .hfv-list-head button")?.click();
+        document.querySelector<HTMLElement>("#d5FileVault .hfv-list-head button")?.click();
         scheduleDecorate();
       }
     },

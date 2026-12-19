@@ -90,7 +90,7 @@ export function CssIcon() {
         fontFamily="none"
         fontWeight="none"
         fontSize="none"
-        textAnchor="none"
+        textAnchor={"none" as any}
         style={{ mixBlendMode: "normal" }}
       >
         <g transform="scale(10.66667,10.66667)">

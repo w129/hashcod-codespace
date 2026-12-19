@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Highlight } from 'prism-react-renderer';
+import type { PrismTheme } from 'prism-react-renderer';
 import { MarkdownPrism } from '../markdown-highlight-prism.js';
 import ViewerShell from './ViewerShell.tsx';
 import './viewers.css';
@@ -21,7 +22,7 @@ const LANGUAGES = {
 };
 const NAMES = { dockerfile: 'bash', makefile: 'bash', procfile: 'bash', '.env': 'bash' };
 const LABELS = { json: 'JSON', javascript: 'JavaScript', jsx: 'JSX', typescript: 'TypeScript', tsx: 'TSX', python: 'Python', ruby: 'Ruby', go: 'Go', rust: 'Rust', java: 'Java', kotlin: 'Kotlin', swift: 'Swift', c: 'C', cpp: 'C++', clike: 'Código', bash: 'Shell', sql: 'SQL', graphql: 'GraphQL', yaml: 'YAML', markdown: 'Markdown', markup: 'HTML / XML', css: 'CSS', coffeescript: 'CoffeeScript', plain: 'Texto' };
-const theme = { plain: { color: '#24292f', backgroundColor: 'transparent' }, styles: [
+const theme: PrismTheme = { plain: { color: '#24292f', backgroundColor: 'transparent' }, styles: [
   { types: ['comment', 'prolog', 'doctype', 'cdata'], style: { color: '#57606a', fontStyle: 'italic' } },
   { types: ['keyword', 'atrule', 'tag', 'deleted', 'important'], style: { color: '#b42338' } },
   { types: ['string', 'char', 'attr-value', 'inserted', 'url'], style: { color: '#116329' } },

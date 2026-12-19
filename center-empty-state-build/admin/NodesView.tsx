@@ -20,7 +20,7 @@ const RefreshIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="
 export default function NodesView() {
   const reduce = useReducedMotion();
   const searchId = useId();
-  const [state, setState] = useState({ status: 'loading', servers: [], totals: null, error: '' });
+  const [state, setState] = useState<{ status: string; servers: any[]; totals: any; error: string; defaultQuotaGb?: any; plans?: any }>({ status: 'loading', servers: [], totals: null, error: '' });
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [pending, setPending] = useState({ id: '', action: '', reason: '', gb: '' });

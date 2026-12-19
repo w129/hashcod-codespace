@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bold, CheckCheck, ChevronDown, Code, Download, FileUp, Heading2, Highlighter, Italic, Link, List, ListOrdered, Presentation, Quote, Redo2, Table, Undo2, Wand2 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import './MarkdownEditingTools.css';
 
 const MAX_TEXT = 1024 * 1024;
 const MAX_UPLOAD = 8 * MAX_TEXT;
 const size = value => new TextEncoder().encode(value).length;
-const FORMATS = [['bold', 'Negrita', Bold], ['italic', 'Cursiva', Italic], ['mark', 'Resaltar texto', Highlighter], ['heading', 'Encabezado', Heading2], ['list', 'Lista', List], ['ordered', 'Lista numerada', ListOrdered], ['quote', 'Cita', Quote], ['link', 'Enlace', Link], ['code', 'Código', Code], ['table', 'Tabla', Table]];
+const FORMATS: [string, string, LucideIcon][] = [['bold', 'Negrita', Bold], ['italic', 'Cursiva', Italic], ['mark', 'Resaltar texto', Highlighter], ['heading', 'Encabezado', Heading2], ['list', 'Lista', List], ['ordered', 'Lista numerada', ListOrdered], ['quote', 'Cita', Quote], ['link', 'Enlace', Link], ['code', 'Código', Code], ['table', 'Tabla', Table]];
 const TEMPLATE = '# Mi presentación\n\nUna idea para compartir.\n\n---\n\n# Segunda diapositiva\n\n- Un punto importante\n- Un siguiente paso\n';
 
 function formatted(content, start, end, command) {
@@ -31,7 +32,7 @@ function download(html, name) {
 }
 function presentationFrame(html) {
   // The child inherits the platform CSP: reuse its nonce only for the trusted engine output.
-  const nonce = document.querySelector('script[nonce]')?.nonce || document.querySelector('style[nonce]')?.nonce || '';
+  const nonce = document.querySelector<HTMLElement>('script[nonce]')?.nonce || document.querySelector<HTMLElement>('style[nonce]')?.nonce || '';
   const validNonce = /^[A-Za-z0-9+/_-]{16,256}$/.test(nonce) ? nonce : '';
   const deck = new DOMParser().parseFromString(html, 'text/html');
   deck.querySelectorAll('script[src],base').forEach(node => node.remove());

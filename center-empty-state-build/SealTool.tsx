@@ -46,17 +46,17 @@ const MISSING = {
   storage: 'las extensiones PHP pdo_sqlite y zip', crypto: 'la extensión PHP sodium', openssl: 'el comando openssl (sello de tiempo RFC 3161)', render: 'Python con reportlab, pypdf y Pillow (generación del PDF)',
 };
 
-async function api(path, options) {
+async function api(path: string, options?: Record<string, any>) {
   const response = await fetch(API + path, { credentials: 'same-origin', ...options, headers: { ...(options?.json ? { 'Content-Type': 'application/json' } : {}), ...options?.headers }, body: options?.json ? JSON.stringify(options.json) : options?.body });
   const data = await response.json().catch(() => ({}));
   return { status: response.status, data };
 }
 
-function Field({ label, error, children, hint, wide }) {
+function Field({ label, error, children, hint, wide }: { label: React.ReactNode; error?: any; children?: React.ReactNode; hint?: React.ReactNode; wide?: boolean }) {
   return <label className={`hst-field${wide ? ' hst-field--wide' : ''}`}><span>{label}</span>{children}{hint && <small>{hint}</small>}{error && <em role="alert">{error}</em>}</label>;
 }
 
-const dateText = value => { const d = value ? new Date(String(value).replace(' ', 'T')) : null; return d && !isNaN(d) ? d.toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }) : (value || ''); };
+const dateText = value => { const d = value ? new Date(String(value).replace(' ', 'T')) : null; return d && !isNaN(d as any) ? d.toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }) : (value || ''); };
 
 /** Accounts: the approved constancias destined to the signed-in account. No signature, nothing to fabricate. */
 function MyConstancias({ onClose }) {
@@ -74,7 +74,7 @@ function MyConstancias({ onClose }) {
   const [pdf, setPdf] = useState(null);           // { number, blob }
   const [opening, setOpening] = useState('');
   const [copied, setCopied] = useState('');        // `${number}:${what}` for a short confirmation
-  const [projects, setProjects] = useState({ byNumber: {}, domain: '', limits: null });   // tokenized projects (mode A)
+  const [projects, setProjects] = useState<{ byNumber: Record<string, any>; domain: string; limits: any; ready?: boolean }>({ byNumber: {}, domain: '', limits: null });   // tokenized projects (mode A)
   const [projectOf, setProjectOf] = useState('');  // number of the constancia whose project panel is open
   const dialog = useRef(null), alive = useRef(true);
   const copy = async (key, text) => {
@@ -201,7 +201,7 @@ function MyConstancias({ onClose }) {
   </div>, document.body);
 }
 
-export default function SealTool({ onClose, admin = false }) {
+export default function SealTool({ onClose, admin = false }: { onClose?: () => void; admin?: boolean }) {
   if (!admin) return <MyConstancias onClose={onClose} />;
   return <SealAdmin />;
 }
@@ -215,12 +215,12 @@ function SealAdmin() {
   // A tokenization request can open this form with its file name, contact and AI provenance already filled in.
   const [prefill, setPrefill] = useState(takeSealPrefill);
   const [remote, setRemote] = useState(null);         // hash sent by an account's self-service request (no file here)
-  const [form, setForm] = useState(() => !prefill ? EMPTY : { ...EMPTY, ownerEmail: prefill.ownerEmail || '', assetName: prefill.assetName || '', assetType: 'output',
+  const [form, setForm] = useState<Record<string, any>>(() => !prefill ? EMPTY : { ...EMPTY, ownerEmail: prefill.ownerEmail || '', assetName: prefill.assetName || '', assetType: 'output',
     aiUse: ['assisted', 'generated'].includes(prefill.aiUse) ? prefill.aiUse : 'none', aiGenerator: prefill.generator || '', aiHuman: prefill.humanContribution || '',
     aiPromptSha512: /^[a-f0-9]{128}$/.test(prefill.promptSha512 || '') ? prefill.promptSha512 : '' });
   const [files, setFiles] = useState([]);              // [{ name, path, size, sha512 }]
   const [hashing, setHashing] = useState(null);        // { done, total } while hashing
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Record<string, any>>({});
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
@@ -257,7 +257,7 @@ function SealAdmin() {
       const added = [];
       for (const file of picked) {
         let base = done;
-        const sha = await sha512File(file, bytes => alive.current && setHashing({ done: base + bytes, total }));
+        const sha = await (sha512File as (file: File, onProgress?: (bytes: number) => void) => Promise<string>)(file, bytes => alive.current && setHashing({ done: base + bytes, total }));
         done += file.size;
         added.push({ name: file.name, path: file.webkitRelativePath || file.name, size: file.size, sha512: sha, file });
       }
@@ -272,7 +272,7 @@ function SealAdmin() {
 
   const submit = async event => {
     event.preventDefault();
-    const local = {};
+    const local: Record<string, any> = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.ownerEmail.trim())) local.ownerEmail = FIELD_ERRORS.ownerEmail;
     if (form.holderName.trim().length < 2) local.holderName = FIELD_ERRORS.holderName;
     if (!form.assetName.trim()) local.assetName = FIELD_ERRORS.assetName;
@@ -420,7 +420,7 @@ function SealAdmin() {
           <fieldset className="hst-grid" disabled={busy || !!hashing}>
             <legend>Activo</legend>
             <Field label="Nombre del activo *" error={errors.assetName}><input maxLength={200} value={form.assetName} onChange={e => set('assetName', e.target.value)} /></Field>
-            <Field label="Tipo de activo"><select value={form.assetType} onChange={e => set('assetType', e.target.value)}>{Object.entries(info.assetTypes).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
+            <Field label="Tipo de activo"><select value={form.assetType} onChange={e => set('assetType', e.target.value)}>{Object.entries<any>(info.assetTypes).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
             <Field label="Versión *" error={errors.version}><input maxLength={60} value={form.version} onChange={e => set('version', e.target.value)} /></Field>
             <Field label="Licencia (opcional)"><input maxLength={80} value={form.license} onChange={e => set('license', e.target.value)} /></Field>
             <Field label="Descripción breve (opcional, va en el anexo)" wide><textarea rows={2} maxLength={500} value={form.description} onChange={e => set('description', e.target.value)} /></Field>
@@ -451,7 +451,7 @@ function SealAdmin() {
           </fieldset>
           <fieldset className="hst-grid" disabled={busy || !!hashing}>
             <legend>Declaración</legend>
-            <Field label="Uso de IA en la creación"><select value={form.aiUse} onChange={e => set('aiUse', e.target.value)}>{Object.entries(info.aiUse).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
+            <Field label="Uso de IA en la creación"><select value={form.aiUse} onChange={e => set('aiUse', e.target.value)}>{Object.entries<any>(info.aiUse).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
             {form.aiUse !== 'none' && <div className="hst-ai hst-field--wide" role="group" aria-label="Procedencia de IA">
               <p className="hst-ai__lead"><b>Procedencia de IA (opcional)</b><small>Va firmada dentro de la constancia y se muestra en la página pública si es pública. El prompt no se envía: solo su huella SHA-512, calculada aquí.</small></p>
               <Field label="Modelo o herramienta" error={errors.aiGenerator}><input maxLength={120} placeholder="p. ej. modelo de lenguaje, generador de imágenes" value={form.aiGenerator} onChange={e => set('aiGenerator', e.target.value)} /></Field>
@@ -460,7 +460,7 @@ function SealAdmin() {
                 <button type="button" className="htk-button" onClick={() => set('aiPromptSha512', '')}>Quitar</button></p> :
               <Field label="Prompt (se guarda solo su huella)" error={errors.aiPrompt} hint={form.aiPrompt ? `SHA-512 ${sha512Text(form.aiPrompt.replace(/\r\n?/g, '\n')).slice(0, 32)}…` : 'Quien tenga el prompt podrá comprobarlo en la página de verificación.'} wide><textarea rows={3} value={form.aiPrompt} onChange={e => set('aiPrompt', e.target.value)} /></Field>}
               {files.length > 1 && <details className="hst-ai__files hst-field--wide">
-                <summary>Procedencia por archivo del lote <small>({Object.values(form.aiFiles).filter(v => v.generator || v.human || v.prompt).length} de {files.length} con datos)</small></summary>
+                <summary>Procedencia por archivo del lote <small>({Object.values<any>(form.aiFiles).filter(v => v.generator || v.human || v.prompt).length} de {files.length} con datos)</small></summary>
                 {errors.aiFiles && <em role="alert">{errors.aiFiles}</em>}
                 <ul>{files.map(f => {
                   const entry = form.aiFiles[f.path] || {};

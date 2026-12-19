@@ -4,6 +4,12 @@ import { Progress } from './animate-ui/progress-radix';
 import { sha512File } from './seal-hash';
 import SealServerLink from './SealServerLink';
 
+declare module 'react' {
+  interface InputHTMLAttributes<T> {
+    directory?: string;
+  }
+}
+
 // «Publicar proyecto» (mode A, docs/PROYECTOS-TOKENIZADOS-ALOJADOS.md step 4): the owner of a vigente constancia hosts
 // exactly the files it registers at https://<slug>.p.<domain>. Every file is hashed HERE first (SHA-512, the file is
 // compared with what the constancia registers before a single byte is sent); the server checks it again.
@@ -32,8 +38,8 @@ async function call(json) {
   }
 }
 
-function upload(number, path, file, onProgress) {
-  return new Promise(resolve => {
+function upload(number: any, path: string, file: File, onProgress: (progress: number) => void) {
+  return new Promise<{ status: number; data: any; retryAfter?: number }>(resolve => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API}/file?number=${encodeURIComponent(number)}&path=${encodeURIComponent(path)}`);
     xhr.withCredentials = true;
@@ -120,7 +126,7 @@ export default function SealProject({ item, project, domain, limits, ready = tru
       if (uploaded.get(path)) { patch(row.key, { state: 'done', path, progress: 1, error: '' }); continue; }
       patch(row.key, { state: 'uploading', path });
       // a big folder can hit the platform's per-visitor request limit (429): wait as told and go on by itself
-      let status = 0, data = {};
+      let status = 0, data: any = {};
       for (let attempt = 0; attempt < 6; attempt++) {
         const res = await upload(item.number, path, file, p => patch(row.key, { progress: p }));
         ({ status, data } = res);

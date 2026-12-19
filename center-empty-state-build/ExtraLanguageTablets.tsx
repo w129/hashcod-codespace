@@ -205,7 +205,7 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, r
   );
 }
 
-export default function ExtraLanguageTablets({ tablets, drafts, epochs, isVisible = () => true, onFilesAccepted }) {
+export default function ExtraLanguageTablets({ tablets, drafts, epochs, isVisible = () => true, onFilesAccepted }: { tablets: any[]; drafts?: any; epochs?: Record<string, any>; isVisible?: (id: string) => boolean; onFilesAccepted?: (...args: any[]) => void }) {
   // Keep legacy drafts above filtered children: hiding a pane must not reset its source.
   const [legacy, setLegacy] = useState(() => Object.fromEntries(tablets.filter(item => !item.docs).map(item => [item.id, item.code])));
   const legacySetters = useMemo(() => Object.fromEntries(tablets.filter(item => !item.docs).map(item => [item.id, code => setLegacy(current => ({ ...current, [item.id]: code }))])), [tablets]);

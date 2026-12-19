@@ -61,7 +61,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
   const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false);
   const [raas, setRaas] = useState(null);
   // Verificación de la cédula dominicana en el servidor (dígito verificador + registro de la DGII, /api/pro/cedula).
-  const [check, setCheck] = useState({ state: 'idle' });
+  const [check, setCheck] = useState<{ state: string; cedula?: string; result?: any; error?: string }>({ state: 'idle' });
   const root = useRef(null), back = useRef(null), identity = useRef(null);
   useEffect(() => {
     let live = true;
@@ -100,8 +100,8 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
     : null;
   const promo = order.promo;
   useLayoutEffect(() => {
-    const oldFocus = document.activeElement;
-    const targets = [...document.querySelectorAll('body > main, body > footer, .code-access-root')];
+    const oldFocus = document.activeElement as HTMLElement;
+    const targets = [...document.querySelectorAll<HTMLElement>('body > main, body > footer, .code-access-root')];
     const prior = targets.map(n => n.inert);
     targets.forEach(n => { n.inert = true; });
     document.body.classList.add('hco-open'); back.current?.focus();

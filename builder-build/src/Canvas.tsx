@@ -18,8 +18,8 @@ function useSize(ref) {
   return size;
 }
 
-export default function Canvas({ site, page, selId, device, zoom = 'fit', testing = false, onSelect, onDropItem, onEditText, onScale }) {
-  const frame = useRef(null), stage = useRef(null), live = useRef({});
+export default function Canvas({ site, page, selId, device, zoom = 'fit', testing = false, onSelect, onDropItem, onEditText, onScale }: { site: any; page: any; selId: any; device: string; zoom?: string; testing?: boolean; onSelect: (id: any) => void; onDropItem: (item: any, targetId: any, mode: string) => void; onEditText: (id?: any) => void; onScale?: (width: number, scale: number) => void }) {
+  const frame = useRef(null), stage = useRef(null), live = useRef<any>({});
   const size = useSize(stage), width = WIDTHS[device], fit = Math.min(1, size.w / width), scale = zoom === 'fit' ? fit : Number(zoom);
   const [box, setBox] = useState(null);
   useEffect(() => { onScale?.(width, scale); }, [width, scale]);   // eslint-disable-line

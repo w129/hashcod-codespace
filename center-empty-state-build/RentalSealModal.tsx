@@ -42,7 +42,7 @@ export default function RentalSealModal({ rental, onClose, onIssued, initialAsse
   const [files, setFiles] = useState([]);
   const [hashing, setHashing] = useState(null);
   const [dragging, setDragging] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Record<string, any>>({});
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const alive = useRef(true);
@@ -70,13 +70,13 @@ export default function RentalSealModal({ rental, onClose, onIssued, initialAsse
   };
 
   const addFiles = async list => {
-    const picked = Array.from(list || []).slice(0, Math.max(0, MAX_FILES - files.length));
+    const picked = Array.from<File>(list || []).slice(0, Math.max(0, MAX_FILES - files.length));
     if (!picked.length) return;
     const total = picked.reduce((a, f) => a + f.size, 0);
     let base = 0;
     const added = [];
     for (const file of picked) {
-      const sha = await sha512File(file, bytes => alive.current && setHashing({ done: base + bytes, total }));
+      const sha = await sha512File(file, (bytes?: number) => alive.current && setHashing({ done: base + bytes, total }));
       base += file.size;
       added.push({ path: file.webkitRelativePath || file.name, size: file.size, sha512: sha, file });
     }
@@ -94,7 +94,7 @@ export default function RentalSealModal({ rental, onClose, onIssued, initialAsse
   const submit = async event => {
     event.preventDefault();
     if (busy || hashing) return;
-    const local = {};
+    const local: Record<string, string> = {};
     if (form.holderName.trim().length < 2) local.holderName = FIELD_TEXT.holderName;
     if (!form.assetName.trim()) local.assetName = FIELD_TEXT.assetName;
     if (!form.version.trim()) local.version = FIELD_TEXT.version;

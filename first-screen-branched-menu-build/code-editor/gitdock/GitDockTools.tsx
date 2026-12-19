@@ -7,7 +7,7 @@ import { call } from './api.mjs';
 import { MODES, catLabel, modeLabel, privacyLabel, reasonText, gateLabel, ago, kb, num, CopyButton, download, GateChip, Lock, Marked } from './shared';
 
 function useQuery(fn, deps) {
-  const [s, setS] = React.useState({ status: 'idle' });
+  const [s, setS] = React.useState<any>({ status: 'idle' });
   React.useEffect(() => {
     let live = true;
     const t = setTimeout(async () => {
@@ -36,8 +36,8 @@ export function SearchTab({ onPick, version }) {
       <label className="hgdw-toggle"><input type="checkbox" checked={strict} onChange={e => setStrict(e.target.checked)} />Solo vigente</label>
     </div>
     {res && <div className="hgdw-facets" aria-label="Filtrar resultados">
-      {[['category', 'categories', catLabel], ['language', 'languages', x => x], ['source_repo', 'source_repos', x => x]].map(([k, fk, lab]) =>
-        Object.entries(res.facets[fk] || {}).map(([v, n]) => <button key={k + v} type="button" className={`hgdw-facet${f[k] === v ? ' is-on' : ''}`} aria-pressed={f[k] === v} onClick={() => toggle(k, v)}>{lab(v)} <b>{n}</b></button>))}
+      {([['category', 'categories', catLabel], ['language', 'languages', x => x], ['source_repo', 'source_repos', x => x]] as [string, string, (v: string) => string][]).map(([k, fk, lab]) =>
+        Object.entries((res.facets[fk] || {}) as Record<string, number>).map(([v, n]) => <button key={k + v} type="button" className={`hgdw-facet${f[k] === v ? ' is-on' : ''}`} aria-pressed={f[k] === v} onClick={() => toggle(k, v)}>{lab(v)} <b>{n}</b></button>))}
     </div>}
     {s.status === 'idle' && <div className="hgdw-empty"><b>Busca en toda tu bóveda</b><p>Ranking BM25 como el de gitdock: cuenta el título doble, las etiquetas y el contenido. Lo sellado se busca solo por su parte pública.</p></div>}
     {s.status === 'loading' && !res && <Loading label="Buscando…" />}
@@ -90,7 +90,7 @@ export function SkillsTab({ onOpen, onToast, version }) {
 export function ContextTab({ onOpen, onToast, version }) {
   const [q, setQ] = React.useState('');
   const [mode, setMode] = React.useState('strict');
-  const [max, setMax] = React.useState(2000);
+  const [max, setMax] = React.useState<number | string>(2000);
   const s = useQuery(() => call({ action: 'context', q, mode, max_tokens: Number(max) }).then(d => d.context), [q, mode, max, version]);
   const c = s.data;
   return <div className="hgdw-pane">
@@ -117,7 +117,7 @@ export function ContextTab({ onOpen, onToast, version }) {
 
 const ACTIONS = { create: 'Creado', update: 'Actualizado', delete: 'Borrado', 'token.create': 'Token creado', 'token.revoke': 'Token revocado' };
 const via = v => (v === 'web' ? 'MCSI (este sitio)' : v === 'web:biblioteca-inicial' ? 'biblioteca inicial' : v.startsWith('gitdock:') ? `gitdock.exe · ${v.slice(8)}…` : v);
-function Bars({ title, data, label = x => x }) {
+function Bars({ title, data, label = x => x }: { title: string; data?: Record<string, number>; label?: (k: string) => string }) {
   const entries = Object.entries(data || {}); const max = Math.max(1, ...entries.map(e => e[1]));
   return <div className="hgdw-bars"><h4>{title}</h4>{entries.length === 0 ? <p className="hgdw-muted">—</p> : entries.slice(0, 6).map(([k, n]) => <div key={k} className="hgdw-bar"><span>{label(k)}</span><i style={{ width: `${(n / max) * 100}%` }} /><b>{n}</b></div>)}</div>;
 }

@@ -33,11 +33,11 @@ const LONG_PRESS = 350;
 const DECELERATION = 0.998;
 const PROJECTION = DECELERATION / (1 - DECELERATION);
 const VELOCITY_WINDOW = 100;
-const EASE_OUT = [0.23, 1, 0.32, 1];
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 const INSTANT = { duration: 0 };
 const PLATE_SPRING = { type: 'spring', bounce: 0, duration: 0.25 };
 const REFLOW_SPRING = { type: 'spring', bounce: 0, duration: 0.4 };
-const DOCK_SPRING = { type: 'spring', stiffness: 380, damping: 32 };
+const DOCK_SPRING = { type: 'spring' as const, stiffness: 380, damping: 32 };
 const DOCK_TWEEN = { duration: 0.2, ease: EASE_OUT };
 const NEXT_EDGE = { bottom: 'left', left: 'top', top: 'right', right: 'bottom', free: 'bottom' };
 const EDGE_NAMES = { bottom: 'abajo', left: 'a la izquierda', top: 'arriba', right: 'a la derecha', free: 'suelta en el lienzo' };
@@ -131,7 +131,7 @@ function DotGrid() {
 /** Tooltips en grupo: el primero espera, los siguientes salen al instante mientras el grupo sigue «caliente». */
 function useTooltipGroup(dockRef, edgeRef, blocked) {
   const [tip, setTip] = useState(null);
-  const timer = useRef();
+  const timer = (useRef as () => React.MutableRefObject<number>)();
   const open = useRef(false);
   const warmUntil = useRef(0);
   const hide = useCallback(() => {
@@ -140,7 +140,7 @@ function useTooltipGroup(dockRef, edgeRef, blocked) {
     open.current = false;
     setTip(null);
   }, []);
-  const show = useCallback((el, label, shortcut) => {
+  const show = useCallback((el: HTMLElement, label: string, shortcut?: string) => {
     if (blocked.current) return;
     clearTimeout(timer.current);
     const reveal = animated => {
@@ -168,7 +168,10 @@ function TipBubble({ tip, edge, reduced }) {
 }
 
 /** Un botón fijo de la dock (Herramientas, + repositorio, bloque de código) con la placa compartida cuando está activo. */
-function DockButton({ id, label, shortcut, Icon, active, tabbable, plateId, plateTransition, reflow, vertical, hint, onPress, testId, expanded, disabled }) {
+function DockButton({ id, label, shortcut, Icon, active, tabbable, plateId, plateTransition, reflow, vertical, hint, onPress, testId, expanded, disabled }: {
+  id: string; label: string; shortcut: string; Icon: React.ComponentType<any>; active: boolean; tabbable: boolean; plateId: string; plateTransition: any; reflow: any;
+  vertical: boolean; hint: any; onPress: () => void; testId: string; expanded?: boolean; disabled?: boolean;
+}) {
   return (
     <motion.div className="tdk-slot" layout layoutDependency={vertical} transition={reflow}>
       {active ? <motion.span className="tdk-plate" aria-hidden="true" layoutId={plateId} layoutDependency={vertical} transition={plateTransition} /> : null}
@@ -217,7 +220,7 @@ function BoardTile({ item, active, fresh, reduced, onOpen, onMoveBy, onDragOver,
       <button type="button" className="tdk-tile" data-active={active || undefined} data-gone={repo?.gone || undefined}
         aria-label={`Abrir ${label}${repo?.gone ? ' (ya no está en GitHub)' : ''}`} aria-describedby="tdk-reorder-help"
         onPointerDown={down} onPointerMove={move} onPointerUp={cancel} onPointerCancel={cancel} onPointerLeave={cancel}
-        onContextMenu={e => { if (e.pointerType !== 'mouse') e.preventDefault(); }}
+        onContextMenu={e => { if ((e as React.PointerEvent<HTMLButtonElement>).pointerType !== 'mouse') e.preventDefault(); }}
         onClick={() => { if (dragged.current) { dragged.current = false; return; } onOpen(item); }}
         onKeyDown={e => {
           if (!e.altKey || !/^Arrow/.test(e.key)) return;
@@ -505,7 +508,7 @@ export default function ToolDock({ tools, onTool }) {
   };
 
   // ---- foco itinerante
-  const dockItems = () => Array.from(toolbarRef.current?.querySelectorAll('[data-dock-item]:not(:disabled)') || []);
+  const dockItems = () => Array.from<HTMLElement>(toolbarRef.current?.querySelectorAll('[data-dock-item]:not(:disabled)') || []);
   const onToolbarKeyDown = e => {
     if (e.altKey) return;
     const list = dockItems(), i = list.indexOf(e.target);

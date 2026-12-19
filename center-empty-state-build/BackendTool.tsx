@@ -9,7 +9,7 @@ const API = '/api/backend-runtime/';
 const STATUS = { ok: ['Operativo', 'ok'], degraded: ['Degradado', 'warn'], unavailable: ['No disponible', 'bad'] };
 const CHECKS = { storage: 'Almacenamiento', disk: 'Espacio en disco', 'constancia-db': 'Base de constancias', crypto: 'Criptografía', supabase: 'Supabase (copias)' };
 
-async function call(path, options = {}) {
+async function call(path: string, options: Record<string, any> = {}) {
   const response = await fetch(API + path, {
     credentials: 'same-origin', ...options,
     headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', ...(options.body ? { 'Content-Type': 'application/json' } : {}) },
@@ -18,7 +18,7 @@ async function call(path, options = {}) {
 }
 
 export default function BackendTool({ onClose }) {
-  const [info, setInfo] = useState(null);
+  const [info, setInfo] = useState<any>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
   const [runs, setRuns] = useState({});            // task -> { ok, text }
@@ -73,7 +73,7 @@ export default function BackendTool({ onClose }) {
             <label className="hbk-auto"><input type="checkbox" checked={auto} onChange={event => setAuto(event.target.checked)} /> Actualizar cada 15 s</label>
             <button type="button" className="htk-button" onClick={load}>Actualizar</button></div>
           <ul className="hbk-checks" aria-label="Comprobaciones de dependencias">
-            {info && Object.entries(info.checks).map(([name, check]) => <li key={name} data-status={check.status}>
+            {info && Object.entries(info.checks as Record<string, any>).map(([name, check]) => <li key={name} data-status={check.status}>
               <span className="hbk-dot" aria-hidden="true" /><b>{CHECKS[name] || name}</b><span>{STATUS[check.status]?.[0] || check.status}</span><small>{check.ms} ms</small></li>)}
           </ul>
           {info && <p className="htk-muted">Comprobado {info.checkedAt.replace('T', ' ').replace('Z', ' UTC')}. Las obligatorias (almacenamiento, disco, criptografía) ponen el servidor «no disponible»; las opcionales lo dejan «degradado».</p>}

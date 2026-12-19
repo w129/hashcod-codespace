@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 // from Watermelon UI's form blocks, on the .htk-shell / .hst tokens.
 const API = '/api/constancia/mine/servers';
 
-async function call(options) {
+async function call(options?: RequestInit) {
   const response = await fetch(API, { credentials: 'same-origin', ...options }).catch(() => null);
   const data = response ? await response.json().catch(() => ({})) : {};
   return { status: response ? response.status : 0, data };

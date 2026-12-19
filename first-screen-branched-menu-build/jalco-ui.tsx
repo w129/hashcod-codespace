@@ -28,10 +28,10 @@ export function Kbd({ children, size = 'md', className = '', ...props }) {
 export function Stepper({ children, className = '', ...props }) {
   const items = React.Children.toArray(children).filter(Boolean);
   return <div data-slot="stepper" className={`jui-stepper ${className}`} {...props}>
-    {items.map((child, index) => React.cloneElement(child, { step: child.props.step ?? index + 1, last: index === items.length - 1 }))}
+    {items.map((child, index) => React.cloneElement(child as any, { step: (child as any).props.step ?? index + 1, last: index === items.length - 1 }))}
   </div>;
 }
-export function StepperItem({ title, description, step = 1, status = 'default', icon, children, last = false, className = '', ...props }) {
+export function StepperItem({ title, description, step = 1, status = 'default', icon, children, last = false, className = '', ...props }: { title: React.ReactNode; description?: React.ReactNode; step?: number; status?: string; icon?: React.ReactNode; children?: React.ReactNode; last?: boolean; className?: string; [key: string]: any }) {
   return <div data-slot="stepper-item" data-status={status} className={`jui-step${last ? ' is-last' : ''} ${className}`} {...props}>
     <div className="jui-step-rail" aria-hidden="true">
       <span className="jui-step-circle">{status === 'completed'

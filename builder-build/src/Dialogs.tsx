@@ -6,10 +6,10 @@ import { Thread, threadsOf, when as whenShort } from './Threads.tsx';
 export const mib = bytes => (bytes / 1048576).toLocaleString('es', { maximumFractionDigits: 2 }) + ' MiB';
 const when = iso => { try { return new Date(iso).toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }); } catch { return ''; } };
 
-export function Modal({ title, onClose, children, wide }) {
+export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children?: React.ReactNode; wide?: boolean }) {
   const ref = useRef(null);
   useEffect(() => {
-    const prev = document.activeElement; ref.current?.focus();
+    const prev = document.activeElement as HTMLElement | null; ref.current?.focus();
     const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
     window.addEventListener('keydown', onKey, true);
     return () => { window.removeEventListener('keydown', onKey, true); prev?.focus?.(); };
@@ -123,7 +123,7 @@ export function HelpDialog({ onClose }) {
 /** Owner's review panel: threaded comments on elements, and the links that let people without an account read the draft and comment. */
 export function CommentsDialog({ comments, shares, selectedLabel, canComment, whereOf, onAdd, onDone, onDelete, onGo, onShareCreate, onShareRevoke, onClose, busy }) {
   const [tab, setTab] = useState('comments'), [text, setText] = useState(''), [filter, setFilter] = useState('open');
-  const [label, setLabel] = useState(''), [days, setDays] = useState(14), [allow, setAllow] = useState(true), [fresh, setFresh] = useState(null), [copied, setCopied] = useState(false);
+  const [label, setLabel] = useState(''), [days, setDays] = useState<number | string>(14), [allow, setAllow] = useState(true), [fresh, setFresh] = useState(null), [copied, setCopied] = useState(false);
   const threads = threadsOf(comments).filter(t => filter === 'all' || (filter === 'open' ? !t.done : t.done)).reverse();
   const create = async e => { e.preventDefault(); const out = await onShareCreate({ label, days: Number(days), canComment: allow }); if (out) { setFresh(`${location.origin}/builder-review/#${out.token}`); setLabel(''); setCopied(false); } };
   const copy = async () => { try { await navigator.clipboard.writeText(fresh); setCopied(true); } catch { setCopied(false); } };

@@ -31,7 +31,7 @@ export const isInfoSection = value => INFO_SECTIONS.some(section => section.valu
 const Icon = ({ icon, size = 16 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.7} aria-hidden="true" />;
 
 // ——— acciones sobre la página (los botones reales de la plataforma; si no están, se dice) ———
-const visible = node => node instanceof HTMLElement && !node.disabled && node.getClientRects().length > 0;
+const visible = (node: any) => node instanceof HTMLElement && !(node as HTMLButtonElement).disabled && node.getClientRects().length > 0;
 function clickTarget(find) {
   const node = typeof find === 'string' ? document.querySelector(find) : find();
   if (!visible(node)) return false;
@@ -56,7 +56,7 @@ async function getJson(url) {
   return { ok: response.ok && data?.ok !== false, status: response.status, data };
 }
 function useAccount(open) {
-  const [state, setState] = React.useState({ loading: true });
+  const [state, setState] = React.useState<any>({ loading: true });
   React.useEffect(() => {
     if (!open) return undefined;
     let live = true;
@@ -104,7 +104,7 @@ function maskEmail(email) {
 const PLAN = { pro: ['Premium+', 'subscription'], trial: ['Mes de prueba', 'trial'], guest: ['Invitado', 'guest'], free: ['Gratis', 'free'] };
 
 function Notice({ children }) { return <p className="ic-notice" role="status">{children}</p>; }
-function ActionButton({ onAction, children, primary = false, label }) {
+function ActionButton({ onAction, children, primary = false, label }: { onAction: () => any; children?: React.ReactNode; primary?: boolean; label?: string }) {
   const [failed, setFailed] = React.useState(false);
   return <span className="ic-action-wrap">
     <button type="button" className={`ic-button${primary ? ' ic-button--primary' : ''}`} aria-label={label} onClick={() => setFailed(onAction() === false)}>{children}</button>
@@ -190,7 +190,7 @@ function StatusSection({ open }) {
     window.addEventListener('online', on); window.addEventListener('offline', off);
     return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); };
   }, []);
-  const values = Object.values(results), down = values.filter(item => ['major-outage', 'partial-outage'].includes(item.status)).length;
+  const values = Object.values<any>(results), down = values.filter(item => ['major-outage', 'partial-outage'].includes(item.status)).length;
   const overall = !online ? 'major-outage' : busy || values.length < CHECKS.length ? 'unknown' : down ? (down === values.length ? 'major-outage' : 'partial-outage') : values.some(item => item.status === 'degraded') ? 'degraded' : 'operational';
   const overallLabel = { operational: 'Todo funciona', degraded: 'Funciona, pero lento', 'partial-outage': 'Algún servicio falla', 'major-outage': online ? 'Sin servicio' : 'Sin conexión a internet', unknown: 'Comprobando…' }[overall];
   return <>
@@ -286,7 +286,7 @@ const SHORTCUTS = [
   [['←', '→'], 'Tour guiado: paso anterior o siguiente.', '/'],
 ];
 function KeysSection() {
-  return <ul className="ic-keys">{SHORTCUTS.map(([keys, text, joiner = '+']) => <li key={text}><span className="ic-keys-combo">{keys.map((key, i) => <React.Fragment key={key}>{i > 0 && <span aria-hidden="true">{joiner}</span>}<Kbd>{key}</Kbd></React.Fragment>)}</span><span>{text}</span></li>)}</ul>;
+  return <ul className="ic-keys">{(SHORTCUTS as any[]).map(([keys, text, joiner = '+']) => <li key={text}><span className="ic-keys-combo">{keys.map((key, i) => <React.Fragment key={key}>{i > 0 && <span aria-hidden="true">{joiner}</span>}<Kbd>{key}</Kbd></React.Fragment>)}</span><span>{text}</span></li>)}</ul>;
 }
 
 function SecuritySection() {

@@ -85,9 +85,9 @@ export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, onTr
 
   // Los botones no le quitan el foco al editor (la selección sigue ahí para aplicarle el formato).
   const keep = e => e.preventDefault();
-  const btn = (id, icon, label, o = {}) => <button key={id} type="button" className={`hce-md-btn${o.cls ? ` ${o.cls}` : ''}`} data-md={id} aria-label={label}
+  const btn = (id, icon, label, o: any = {}) => <button key={id} type="button" className={`hce-md-btn${o.cls ? ` ${o.cls}` : ''}`} data-md={id} aria-label={label}
     title={`${label}${o.keys ? ` (${o.keys})` : ''}`} aria-pressed={o.pressed === undefined ? undefined : Boolean(o.pressed)} onMouseDown={keep} onClick={() => onCmd(id, o.arg)}>{icon}</button>;
-  const menuBtn = (id, content, label, o = {}) => <button ref={refs[id]} type="button" className={`hce-md-btn hce-md-btn--menu${o.cls ? ` ${o.cls}` : ''}`} data-md={id} aria-label={label} title={label}
+  const menuBtn = (id, content, label, o: any = {}) => <button ref={refs[id]} type="button" className={`hce-md-btn hce-md-btn--menu${o.cls ? ` ${o.cls}` : ''}`} data-md={id} aria-label={label} title={label}
     aria-haspopup={o.popup || 'menu'} aria-expanded={open === id} onMouseDown={keep} onClick={() => setOpen(v => (v === id ? null : id))}>{content}<Caret /></button>;
   const sep = k => <span key={k} className="hce-tool-sep" aria-hidden="true" />;
   const headingLabel = f.heading ? `Título ${f.heading}` : 'Párrafo';

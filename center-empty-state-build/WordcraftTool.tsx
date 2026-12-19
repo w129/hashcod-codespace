@@ -18,7 +18,7 @@ export function warmWordcraft() {
 
 // onOpened: called once, only when the server lets the account open Hashcod Craft (the pager's RaaS charge, entry.jsx). The Toolbook
 // circle charges on its own click (ToolbookPanel.jsx), so it does not pass this. A refusal («viene con Hashcod Pro») never calls it.
-export default function WordcraftTool({ onClose, onOpened }) {
+export default function WordcraftTool({ onClose, onOpened }: { onClose: () => void; onOpened?: () => void }) {
   const [state, setState] = useState('loading');            // loading | ready | refused | blocked
   const [refusal, setRefusal] = useState('');
   useEffect(() => {

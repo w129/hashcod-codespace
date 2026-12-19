@@ -240,7 +240,7 @@ export function NinjaTraderApp({
   }, [form]);
 
   const fetchQuote = useCallback(
-    async (symbolOverride) => {
+    async (symbolOverride?: string) => {
       const symbol = (symbolOverride ?? form.symbol).trim();
       if (!symbol || quoteLoading) return;
       if (symbolOverride !== undefined) {

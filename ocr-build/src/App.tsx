@@ -27,7 +27,7 @@ export default function App() {
 
   useEffect(() => () => pagesRef.current.forEach(p => URL.revokeObjectURL(p.url)), []);
 
-  const addFiles = useCallback(async list => {
+  const addFiles = useCallback(async (list: ArrayLike<File> | null) => {
     setError(''); setNote('');
     const msg = []; let skipped = 0, big = 0;
     const room = () => LIMITS.pages - pagesRef.current.length;
@@ -49,7 +49,7 @@ export default function App() {
         if (room() - entries.length <= 0) { dropped++; continue; }
         try {
           setReading({ name: file.name, done: 0, total: 0 });
-          const { files, total } = await pdfToImages(file, { limit: room() - entries.length, onPage: (done, count) => setReading({ name: file.name, done, total: count }) });
+          const { files, total } = await pdfToImages(file, { limit: room() - entries.length, onPage: (done, count) => setReading({ name: file.name, done, total: count }) } as any);
           for (const f of files) await push(f);
           if (total > files.length) msg.push(`«${file.name}» tiene ${total} páginas: se añadieron las ${files.length} primeras (máximo ${LIMITS.pages}).`);
         } catch (e) { msg.push(e?.message || `«${file.name}» no se pudo leer.`); } finally { setReading(null); }
@@ -82,12 +82,12 @@ export default function App() {
         const page = await preparePage(snapshot[i].blob, { rotation: snapshot[i].rotation, enhance, quality });
         prepared[i] = { jpeg: page.jpeg, width: page.width, height: page.height };
         return page.png;
-      }, { langs, signal: ctl.signal, onProgress: setProgress });
+      }, { langs, signal: ctl.signal, onProgress: setProgress } as any);
       setProgress({ fraction: 1, status: 'Creando el PDF', page: snapshot.length, pages: snapshot.length });
       const bytes = await buildPdf(prepared.map((p, i) => ({ ...p, words: results[i].words })), { size: pdfSize, title: 'Documento escaneado' });
       const text = results.map(r => r.text).join('\n\n');
       const avg = Math.round(results.reduce((n, r) => n + r.confidence, 0) / results.length);
-      setResult({ pdf: new Blob([bytes], { type: 'application/pdf' }), name: `escaneo-${stamp()}`, text, pages: results.map(r => ({ text: r.text, confidence: r.confidence })), confidence: avg });
+      setResult({ pdf: new Blob([bytes as BlobPart], { type: 'application/pdf' }), name: `escaneo-${stamp()}`, text, pages: results.map(r => ({ text: r.text, confidence: r.confidence })), confidence: avg });
       setPhase('done'); setTab('text');
     } catch (e) {
       setPhase('idle');

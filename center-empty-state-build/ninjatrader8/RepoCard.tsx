@@ -13,7 +13,7 @@ import {
 import { CopyButton } from './AnimateUi.tsx';
 import { PadlockIcon, SHADOW_WHATSAPP_URL, WhatsAppIcon } from './UnlockDialog.tsx';
 
-const EASE_OUT = [0.23, 1, 0.32, 1];
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 const codeCache = new Map();
 
 /**

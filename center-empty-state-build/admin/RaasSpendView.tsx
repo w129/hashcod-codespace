@@ -38,7 +38,7 @@ function useSpend() {
   useEffect(() => { load(); }, [load]);
   // tras registrar un pago: el saldo nuevo de esa cuenta (el resto se ve al actualizar)
   const patch = useCallback((id, debt) => setState(s => (s.data && debt ? { ...s, data: { ...s.data, accounts: s.data.accounts.map(a => a.id === id ? { ...a, debt: { ...a.debt, ...debt, payments: a.debt.payments } } : a) } } : s)), []);
-  return [state, load, patch];
+  return [state, load, patch] as const;
 }
 
 /** Todo, una fila por cuenta, mes y herramienta (para la contabilidad). */
@@ -208,7 +208,7 @@ export default function RaasSpendView() {
           <ol className="hrs-bars" aria-label="Gasto de la plataforma por mes">
             {[...data.months].reverse().map(m => <li key={m.month} title={`${monthName(m.month)}: ${money(m.usd)} · ${uses(m.uses)} · ${m.accounts} ${m.accounts === 1 ? 'cuenta' : 'cuentas'}`}>
               <span className="hrs-bar-val">{money(m.usd)}</span>
-              <span className="hrs-bar" data-current={m.month === data.month ? 'true' : undefined}><span style={{ '--h': `${Math.max(3, (m.usd / top) * 100)}%` }} /></span>
+              <span className="hrs-bar" data-current={m.month === data.month ? 'true' : undefined}><span style={{ '--h': `${Math.max(3, (m.usd / top) * 100)}%` } as React.CSSProperties} /></span>
               <span className="hrs-bar-label">{shortMonth(m.month)}</span>
             </li>)}
           </ol>

@@ -9,7 +9,7 @@ import { IconCheck, IconChevronLeft, IconChevronRight, IconFileText, IconFolder,
 
 export const L = (es, en) => (i18n.language?.startsWith('en') ? en : es);
 
-export function WorkTabEmpty({ icon: Icon, title, body, children }) {
+export function WorkTabEmpty({ icon: Icon, title, body, children }: { icon: React.ElementType; title: React.ReactNode; body?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <div className="work-tab-empty">
       <span className="work-tab-empty-icon" aria-hidden><Icon size={18} /></span>

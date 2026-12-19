@@ -3,6 +3,9 @@ import { Dialog } from 'radix-ui';
 import './stirling-ring.css';
 import PdfLaunchPanel from './PdfLaunchPanel';
 
+declare module 'react' {
+  interface IframeHTMLAttributes<T> { credentialless?: string }
+}
 const EDITOR_ORIGIN = 'https://apps.p.hashcodcodespace.dev';
 const EDITOR_URL = EDITOR_ORIGIN + '/';
 const ICON = '/assets/stirling-pdf/icon.png';

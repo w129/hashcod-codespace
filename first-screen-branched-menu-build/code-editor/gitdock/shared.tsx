@@ -24,7 +24,7 @@ const GATE = {
 };
 export const gateLabel = l => GATE[l] || l;
 const day = iso => { const t = Date.parse(iso); return t ? new Date(t).toLocaleDateString('es-DO', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : iso; };
-const REASONS = [
+const REASONS: [RegExp, (m: RegExpExecArray) => string][] = [
   [/^confidence>=0\.7$/, () => 'confianza de 0,7 o más'], [/^not-superseded$/, () => 'no está reemplazado'], [/^grounding-satisfied$/, () => 'tiene la fuente que pide'],
   [/^within-validity-window$/, () => 'dentro de sus fechas'], [/^valid-at-as-of$/, () => 'valía en esa fecha'], [/^associative-recall$/, () => 'recuerdo asociativo'],
   [/^includes-superseded$/, () => 'aunque está reemplazado'], [/^includes-low-confidence$/, () => 'aunque tiene poca confianza'], [/^includes-expired$/, () => 'aunque ya venció'],

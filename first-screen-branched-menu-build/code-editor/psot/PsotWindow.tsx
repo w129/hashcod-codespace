@@ -35,7 +35,7 @@ const ICONS = {
 };
 const bytes = n => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1).replace('.', ',')} KB` : `${(n / 1048576).toFixed(1).replace('.', ',')} MB`);
 
-async function call(path, body) {
+async function call(path: string, body?: any) {
   const r = await fetch(API + path, { method: body ? 'POST' : 'GET', credentials: 'same-origin', cache: 'no-store', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
   return { status: r.status, data: await r.json().catch(() => ({})) };
 }
@@ -99,26 +99,26 @@ function CatalogPicker({ state, onGenerate, onClose, busy }) {
   </div>;
 }
 
-function Field({ label, hint, error, wide, children }) {
+function Field({ label, hint, error, wide, children }: { label: React.ReactNode; hint?: string; error?: string; wide?: boolean; children?: React.ReactNode }) {
   return <label className={`hps-field${wide ? ' is-wide' : ''}`}><span>{label}</span>{children}
     {error ? <em role="alert">{error}</em> : hint ? <small>{hint}</small> : null}</label>;
 }
 
 export default function PsotWindow({ dark, getCurrent, onToast, loadCatalog, onClose }) {
   const dialog = React.useRef(null), live = React.useRef(true), seq = React.useRef(1);
-  const [info, setInfo] = React.useState({ status: 'loading' });         // loading | ready | denied | error
+  const [info, setInfo] = React.useState<any>({ status: 'loading' });         // loading | ready | denied | error
   const [accounts, setAccounts] = React.useState([]);
   const [tab, setTab] = React.useState('form');
-  const [asset, setAsset] = React.useState(null);                        // { name, size, digest } del documento
+  const [asset, setAsset] = React.useState<any>(null);                        // { name, size, digest } del documento
   const [f, setF] = React.useState(PSOT_EMPTY);
   const [codes, setCodes] = React.useState([]);
-  const [fe, setFe] = React.useState({});
+  const [fe, setFe] = React.useState<any>({});
   const [err, setErr] = React.useState('');
   const [issuing, setIssuing] = React.useState(false);
   const [result, setResult] = React.useState(null);
   const [issued, setIssued] = React.useState(null);
   const [pick, setPick] = React.useState(0);                             // código con el catálogo abierto
-  const [cat, setCat] = React.useState({ status: 'idle' });              // el catálogo de OpencriptG (trozo aparte del núcleo)
+  const [cat, setCat] = React.useState<any>({ status: 'idle' });              // el catálogo de OpencriptG (trozo aparte del núcleo)
   const [genBusy, setGenBusy] = React.useState('');
 
   const readDoc = React.useCallback(async (first) => {
@@ -222,10 +222,10 @@ export default function PsotWindow({ dark, getCurrent, onToast, loadCatalog, onC
   const inf = info.data;
   const missing = inf ? Object.entries(inf.configured || {}).filter(([, ok]) => !ok).map(([k]) => k) : [];
   const ready = info.status === 'ready';
-  const inp = (k, label, o = {}) => <Field label={label} hint={o.hint} error={fe[k]} wide={o.wide}>
+  const inp = (k, label: string, o: any = {}) => <Field label={label} hint={o.hint} error={fe[k]} wide={o.wide}>
     <input className="hps-input" value={f[k]} maxLength={o.max} placeholder={o.ph} type={o.type || 'text'} list={o.list} aria-invalid={Boolean(fe[k])} data-autofocus={o.autofocus || undefined}
       autoComplete="off" spellCheck={false} onChange={e => set(k, e.target.value)} /></Field>;
-  const sel = (k, label, opts) => <Field label={label}><select className="hps-input" value={f[k]} onChange={e => set(k, e.target.value)}>
+  const sel = (k, label: string, opts: Record<string, string>) => <Field label={label}><select className="hps-input" value={f[k]} onChange={e => set(k, e.target.value)}>
     {Object.entries(opts).map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></Field>;
   const step = (n, title, sub, body) => <section className="hps-step" aria-labelledby={`hps-step-${n}`}>
     <h4 id={`hps-step-${n}`}><span className="hps-num" aria-hidden="true">{n}</span>{title}{sub && <small>{sub}</small>}</h4>{body}</section>;

@@ -31,7 +31,7 @@ function useGateCode() {
     }
   }, []);
   useEffect(() => { load(); }, [load]);
-  return [state, load];
+  return [state, load] as const;
 }
 
 function CopyButton({ text }) {

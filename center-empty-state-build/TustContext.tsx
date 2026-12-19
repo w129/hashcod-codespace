@@ -12,7 +12,7 @@ export function TustProvider({ children }) {
   const busyRef = useRef(false);
   const opening = useRef(null), lifetime = useRef(null), locked = useRef(false);
   const setBusy = useCallback(value => { busyRef.current = value; setBusyState(value); }, []);
-  const ensureFreshOwner = useCallback(async ({ signal } = {}) => {
+  const ensureFreshOwner = useCallback(async ({ signal }: { signal?: AbortSignal } = {}) => {
     const initial = await opening.current;
     if (!initial || locked.current) throw new Error('No se pudo verificar la cuenta de apertura. Reabre Hashcod Command con tu sesión actual.');
     let current;

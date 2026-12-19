@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 
-const SPRING_HOVER = { type: 'spring', stiffness: 450, damping: 28 };
+const SPRING_HOVER = { type: 'spring' as const, stiffness: 450, damping: 28 };
 
 function NinjaTraderIcon() {
   return (

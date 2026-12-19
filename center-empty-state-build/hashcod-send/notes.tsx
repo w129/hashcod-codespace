@@ -72,7 +72,7 @@ export function NotePreview({ note, updatedAt, onOpen }) {
   </button>;
 }
 
-function NoteSheet({ label, onClose, children, guard }) {
+function NoteSheet({ label, onClose, children, guard }: { label: string; onClose: () => void; children?: React.ReactNode; guard?: () => boolean }) {
   const reduce = useReducedMotion();
   const closeRef = useRef(null);
   // Latest callbacks in refs: the mount effect must not re-run (and steal focus) while the user types.

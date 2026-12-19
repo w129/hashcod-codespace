@@ -79,7 +79,7 @@ function formatDate(date) {
   return date.toLocaleDateString('es', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-export function ActivityGraph({ data, colorScale = DEFAULT_COLOR_SCALE, blockSize: fixedBlockSize, blockRadius = 2, weeks: weekCount = 52, className = '', ...props }) {
+export function ActivityGraph({ data, colorScale = DEFAULT_COLOR_SCALE, blockSize: fixedBlockSize, blockRadius = 2, weeks: weekCount = 52, className = '', ...props }: { data: any; colorScale?: any; blockSize?: number; blockRadius?: number; weeks?: number; className?: string; [key: string]: any }) {
   const containerRef = useRef(null);
   const [autoSize, setAutoSize] = useState(null);
 

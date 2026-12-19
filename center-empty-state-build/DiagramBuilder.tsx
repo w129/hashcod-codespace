@@ -30,7 +30,7 @@ function Cell({ col, row, refs, onChange }) {
   return <input {...common} type={col.type === 'number' ? 'number' : 'text'} value={value} placeholder={col.label} maxLength={col.max || 60} min={col.type === 'number' ? 0 : undefined} step="any" onChange={event => onChange(col.key, col.type === 'number' ? (event.target.value === '' ? '' : Number(event.target.value)) : event.target.value)} />;
 }
 
-function Rows({ title, hint, list, cols, max, blank, refs = {}, onChange, remove = true }) {
+function Rows({ title, hint, list, cols, max, blank, refs = {}, onChange, remove = true }: { title: string; hint?: string; list: any[]; cols: any[]; max: number; blank: (list?: any) => any; refs?: Record<string, any>; onChange: (list: any) => void; remove?: boolean }) {
   const set = (index, key, value) => onChange(list.map((row, i) => (i === index ? { ...row, [key]: value } : row)));
   const full = list.length >= max;
   return <fieldset className="hdg-rows">
@@ -134,7 +134,7 @@ const SPECS = {
   </>,
 };
 
-export default function DiagramBuilder({ kind, model, meta, variant, disabled, onKind, onModel, onMeta, onVariant, onSample, onClear }) {
+export default function DiagramBuilder({ kind, model, meta, variant, disabled, onKind, onModel, onMeta, onVariant, onSample, onClear }: { kind: any; model: any; meta: any; variant: any; disabled?: boolean; onKind: any; onModel: any; onMeta: any; onVariant: any; onSample: any; onClear: any }) {
   const api = { model, set: patch => onModel({ ...model, ...patch }) };
   const text = (key, label, max) => <label className="hdg-field"><span>{label}</span><input maxLength={max} value={model[key] || ''} onChange={event => onModel({ ...model, [key]: event.target.value })} /></label>;
   const cards = meta.cards || [];

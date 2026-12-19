@@ -8,8 +8,8 @@ const mib = bytes => `${(Number(bytes || 0) / 1048576).toLocaleString('es', { ma
 
 export default function StorageUnlockAdmin({ reference, onReference }) {
   const [grant, setGrant] = useState(25), [confirmed, setConfirmed] = useState(false), [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState(''), [status, setStatus] = useState(null), [issued, setIssued] = useState(null), [copied, setCopied] = useState(false), [note, setNote] = useState('');
-  const latest = useRef({}); latest.current = { reference: reference.trim(), grant, confirmed, issued };
+  const [message, setMessage] = useState(''), [status, setStatus] = useState(null), [issued, setIssued] = useState<any>(null), [copied, setCopied] = useState(false), [note, setNote] = useState('');
+  const latest = useRef<Record<string, any>>({}); latest.current = { reference: reference.trim(), grant, confirmed, issued };
 
   async function call(action, extra = {}) {
     const response = await fetch('/api/platform-subscription', { method: 'POST', credentials: 'same-origin', cache: 'no-store',

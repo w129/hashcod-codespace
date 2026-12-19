@@ -138,6 +138,17 @@ impl Edge {
     }
 }
 
+#[cfg(test)]
+impl Edge {
+    /// An edge client for route tests, pointed at a fake edge without touching the process environment.
+    pub(crate) fn with_url(url: &str) -> Edge {
+        let mut edge = Edge::new();
+        edge.url = Some(url.to_string());
+        edge.secret = Some(String::new());
+        edge
+    }
+}
+
 /// Bounds DNS, TCP and TLS together, like `CURLOPT_CONNECTTIMEOUT`.
 #[derive(Clone)]
 struct Timed<C> {
@@ -389,6 +400,27 @@ fn php_hcs_json(base: Reply, payload: &Value, status: u16) -> Reply {
     let mut reply = base.hcs_json(&Value::Null, status);
     reply.body = php_encode(payload).unwrap_or_default();
     reply
+}
+
+/// `json_decode($raw, true)` as routes read it: `Go(Some(v))` for a PHP array (object or list, numbers as PHP holds them),
+/// `Go(None)` where PHP gets a scalar or `null`, `Php` where serde_json cannot say what PHP decodes.
+pub fn php_json_decode(raw: &[u8]) -> Step<Option<Value>> {
+    match php_decode(raw) {
+        Decoded::Array(v) => Step::Go(Some(v)),
+        Decoded::NotArray | Decoded::Invalid => Step::Go(None),
+        Decoded::Unsure => Step::Php,
+    }
+}
+
+/// `json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)` of the PHP array `v` stands for (objects with
+/// keys 0..n-1 are lists, floats as PHP writes them); `None` where PHP returns `false`.
+pub fn php_json_encode(v: &Value) -> Option<Vec<u8>> {
+    php_encode(v)
+}
+
+/// `hcsJson($payload, $status)` for a payload holding PHP arrays and floats (see `php_hcs_json`).
+pub fn hcs_json_php(base: Reply, payload: &Value, status: u16) -> Reply {
+    php_hcs_json(base, payload, status)
 }
 
 // ---- PHP's json_decode($raw, true) / json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ----

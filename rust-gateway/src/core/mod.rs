@@ -19,6 +19,8 @@ pub mod security;
 pub mod gates;
 pub mod auth;
 pub mod hcs;
+pub mod router_steps;
+pub mod php_session;
 
 pub use reply::Reply;
 

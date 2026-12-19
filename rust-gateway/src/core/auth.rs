@@ -124,6 +124,12 @@ fn origin_allowed_with(ctx: &Ctx, https: bool) -> bool {
     expected == actual
 }
 
+/// PHP's `parse_url($s)` reduced to `[scheme, host, port]` (the parts same-origin checks read); `None` where `parse_url`
+/// returns false.
+pub fn parse_url_scheme_host_port(s: &[u8]) -> Option<(Option<Vec<u8>>, Option<Vec<u8>>, Option<u16>)> {
+    php_parse_url(s).map(|u| (u.scheme, u.host, u.port))
+}
+
 /// The parts of PHP's `parse_url()` that `mldsaOriginAllowed` reads. `None` where `parse_url` returns false.
 #[derive(Debug, Default, PartialEq)]
 struct PhpUrl {

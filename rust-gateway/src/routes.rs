@@ -17,6 +17,13 @@ use crate::core::{self, Ctx, Reply, Step};
 use crate::{Body, Peer, State};
 
 mod speedtest;
+mod shared_cloud;
+mod entry_product_editor;
+mod health;
+mod tokens;
+mod coupon;
+#[cfg(test)]
+mod parity_r4;
 
 pub type Fut<'a> = Pin<Box<dyn Future<Output = Step<Reply>> + Send + 'a>>;
 
@@ -27,7 +34,12 @@ pub struct Route {
 }
 
 /// The table of ported routes, by exact path. Route modules register themselves here.
-fn route_for(_path: &str) -> Option<Route> {
+fn route_for(path: &str) -> Option<Route> {
+    if let Some(r) = shared_cloud::route_for(path) { return Some(r); }
+    if let Some(r) = entry_product_editor::route_for(path) { return Some(r); }
+    if let Some(r) = health::route_for(path) { return Some(r); }
+    if let Some(r) = tokens::route_for(path) { return Some(r); }
+    if let Some(r) = coupon::route_for(path) { return Some(r); }
     None
 }
 

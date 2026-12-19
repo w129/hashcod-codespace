@@ -129,6 +129,14 @@ const GATES_ONLY: &[&str] = &[
     "/api/neural/estado", "/api/neural/sesion", "/api/neural/webhook", "/npm/hashcod-files.tgz", "/npm/hashcod-files-1.0.0.tgz",
 ];
 
+/// Routes (mostly pages outside /api/) whose handlers run every router.php step before their dispatch point themselves,
+/// with the core::gates / core::security functions, because neither prelude stops at the right place for them.
+/// Each route module adds its own test here, one line each.
+fn self_prelude(path: &str) -> bool {
+    let _ = path;
+    false
+}
+
 fn route_off(path: &str) -> bool {
     let off = std::env::var("HASHCOD_RUST_ROUTES_OFF").unwrap_or_default();
     off.split(',').map(str::trim).any(|p| p.eq_ignore_ascii_case("all") || p == path)
@@ -176,7 +184,7 @@ pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Bo
     };
     // GitDock's desktop protocol (/gitdock/*) is answered by router.php right after TRACE and the project hosts, before
     // every gate: its handler runs those first steps itself.
-    let prelude = if core::gates::sync_path(&path).starts_with("/gitdock/") {
+    let prelude = if core::gates::sync_path(&path).starts_with("/gitdock/") || self_prelude(&path) {
         Step::Go(())
     } else if GATES_ONLY.contains(&path.as_str()) || core::api_php::runs_router_steps(&path) {
         core::gates::router_prelude_gates_only(state, &mut ctx).await

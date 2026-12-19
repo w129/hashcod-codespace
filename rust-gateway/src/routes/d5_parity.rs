@@ -526,53 +526,5 @@ fn mp(parts: &[(&str, Option<&str>, &[u8])]) -> Vec<u8> {
     b
 }
 
-#[test]
-fn parity_pdf_extract() {
-    need_php!();
-    let _g = guard();
-    let app = app();
-    // The extractor's programs: a jar file and a "java" that exits with 0 (process environment, read by both sides).
-    let jar = app.app.join("odl.jar");
-    std::fs::write(&jar, b"jar").unwrap();
-    let jar_s = jar.display().to_string();
-    for (java, want) in [("/bin/true", true), ("/bin/false", false), ("/nonexistent/java", false)] {
-        std::env::set_var("OPENDATALOADER_JAR", &jar_s);
-        std::env::set_var("JAVA_BIN", java);
-        let mut t = Pair::new(&app, &[("OPENDATALOADER_JAR", &jar_s), ("JAVA_BIN", java)]);
-        let (p, _) = same_with(&mut t, java, "GET", "/api/pdf-extract/status", &[], b"", &|s: &str| s.to_string());
-        assert_eq!(p.json()["available"], serde_json::json!(want));
-    }
-    std::env::set_var("OPENDATALOADER_JAR", "/nonexistent.jar");
-    let mut t = Pair::new(&app, &[("OPENDATALOADER_JAR", "/nonexistent.jar"), ("JAVA_BIN", "/bin/true")]);
-    let m = |s: &str| s.to_string();
-    same_with(&mut t, "no jar", "GET", "/api/pdf-extract/status", &[("Accept-Encoding", "gzip")], b"", &m);
-    for (label, method, target) in [("POST status", "POST", "/api/pdf-extract/status"), ("GET root", "GET", "/api/pdf-extract"), ("other", "GET", "/api/pdf-extract/x")] {
-        same_with(&mut t, label, method, target, &[], b"", &m);
-    }
-    let ct: &[(&str, &str)] = &[("Content-Type", "multipart/form-data; boundary=BnD")];
-    let pdf: &[u8] = b"%PDF-1.7 tiny";
-    let cases: Vec<(&str, &[(&str, &str)], Vec<u8>)> = vec![
-        ("no body", &[], Vec::new()),
-        ("json", &[("Content-Type", "application/json")], b"{\"file\":1}".to_vec()),
-        ("form", &[("Content-Type", "application/x-www-form-urlencoded")], b"file=x&pages=1".to_vec()),
-        ("no file part", ct, mp(&[("pages", None, b"1")])),
-        ("file as field", ct, mp(&[("file", None, pdf)])),
-        ("empty filename", ct, mp(&[("file", Some(""), pdf)])),
-        ("not a pdf", ct, mp(&[("file", Some("a.pdf"), b"PK\x03\x04zip")])),
-        ("bad pages", ct, mp(&[("file", Some("a.pdf"), pdf), ("pages", None, b"1,,2")])),
-        ("too many pages", ct, mp(&[("file", Some("a.pdf"), pdf), ("pages", None, "1,".repeat(20).trim_end_matches(',').to_string().add(",9").as_bytes())])),
-        ("pages last wins", ct, mp(&[("pages", None, b"1"), ("file", Some("a.pdf"), pdf), ("pages", None, b" 123456 ")])),
-    ];
-    for (label, h, body) in &cases {
-        same_with(&mut t, label, "POST", "/api/pdf-extract", h, body, &m);
-    }
-    // Valid uploads (rate limit in APCu, then the extractor) and bodies read only by PHP's parser.
-    assert!(t.is_php("POST", "/api/pdf-extract", ct, &mp(&[("file", Some("a.pdf"), pdf), ("pages", None, b"1-3,5")])));
-    same_with(&mut t, "empty file", "POST", "/api/pdf-extract", ct, &mp(&[("file", Some("a.pdf"), b"")]), &m);
-    assert!(t.is_php("POST", "/api/pdf-extract", ct, &mp(&[("file[]", Some("a.pdf"), pdf)])));
-    assert!(t.is_php("POST", "/api/pdf-extract", &[("Content-Type", "Multipart/Form-Data; boundary=BnD")], &mp(&[("file", Some("a.pdf"), b"x")])));
-    std::env::remove_var("OPENDATALOADER_JAR");
-    std::env::remove_var("JAVA_BIN");
-}
+    // parity_pdf_extract removed: /api/pdf-extract stays with the Java extractor merged on main (routes/pdf_extract.rs).
 
-use std::ops::Add;

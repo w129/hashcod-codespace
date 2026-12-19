@@ -26,7 +26,7 @@ use crate::core::file_vault::{self as fv, MAX_UPLOAD_BYTES};
 use crate::core::gates::{php_intval, php_str};
 use crate::core::phpjson;
 use crate::core::router_steps::{php_empty, php_index, php_isset, php_lower, php_trim, server_var};
-use crate::core::supabase_rest::{self as sb, Supa};
+use crate::core::supabase_rest_vault::{self as sb, Supa};
 use crate::core::{api_php, auth, gates, security, Ctx, Reply, Step};
 use crate::{step, State};
 

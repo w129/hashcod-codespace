@@ -33,6 +33,7 @@ mod pro_cedula;
 mod nodes_install;
 mod consigna;
 mod issue_tickets;
+#[cfg(test)]
 mod d4_parity;
 mod opencrypt;
 mod cloudflare;
@@ -121,7 +122,6 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = durable_objects::route_for(path) { return Some(r); }
     if let Some(r) = gateway::route_for(path) { return Some(r); }
     if let Some(r) = upload::route_for(path) { return Some(r); }
-    if let Some(r) = pdf_extract::route_for(path) { return Some(r); }
     if let Some(r) = admin_dashboard::route_for(path) { return Some(r); }
     if let Some(r) = admin_ops::route_for(path) { return Some(r); }
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
@@ -209,7 +209,6 @@ fn self_prelude(path: &str) -> bool {
     if durable_objects::self_prelude(path) { return true; }
     if gateway::self_prelude(path) { return true; }
     if upload::self_prelude(path) { return true; }
-    if pdf_extract::self_prelude(path) { return true; }
     if admin_dashboard::self_prelude(path) { return true; }
     if admin_ops::self_prelude(path) { return true; }
     false

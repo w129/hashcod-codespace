@@ -643,8 +643,14 @@ pub async fn router_prelude(state: &State, ctx: &mut Ctx) -> Step<()> {
     if path == "/api/admin-device/status" {
         return Step::Go(());
     }
-    if path.starts_with("/api/admin-device/") || admin_protected_path(&path) {
+    if path.starts_with("/api/admin-device/") {
         return Step::Php;
+    }
+    // The administrator's routes: only those registered in Rust reach this point, and each runs PHP's `adminRequire()`
+    // (or the OpencriptG gate's credential check) itself with core::admin_session, handing to PHP whatever needs the
+    // PHP session. adminDeviceApi() returns at once for these paths, so nothing else runs between here and there.
+    if admin_protected_path(&path) {
+        return Step::Go(());
     }
     if api { Step::Go(()) } else { Step::Php }
 }

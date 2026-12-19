@@ -184,6 +184,9 @@ fn check_ip(ctx: &Ctx, ip: &str, bypass: bool) -> Result<Option<Value>, ()> {
 }
 
 async fn serve(state: &State, ctx: &mut Ctx) -> Step<Reply> {
+    if ctx.method == hyper::Method::HEAD {
+        return Step::Php; // PHP's built-in server answers HEAD itself (headers, no body)
+    }
     step!(gates::router_prelude_gates_only(state, ctx).await);
     if api_php::needs_php(ctx) {
         return Step::Php;

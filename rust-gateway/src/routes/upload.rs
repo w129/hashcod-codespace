@@ -52,6 +52,9 @@ pub async fn refuse_unsigned(state: &State, ctx: &mut Ctx, bucket: &str, limit: 
 }
 
 async fn serve(state: &State, ctx: &mut Ctx) -> Step<Reply> {
+    if ctx.method == hyper::Method::HEAD {
+        return Step::Php; // PHP's built-in server answers HEAD itself (headers, no body)
+    }
     if ctx.method != hyper::Method::POST {
         return Step::Php;
     }

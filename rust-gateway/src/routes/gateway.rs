@@ -271,6 +271,9 @@ fn plan_download(ctx: &Ctx) -> R<Download> {
 }
 
 async fn serve(state: &State, ctx: &mut Ctx) -> Step<Reply> {
+    if ctx.method == hyper::Method::HEAD {
+        return Step::Php; // PHP's built-in server answers HEAD itself (headers, no body)
+    }
     let path = ctx.path.clone();
     let method = ctx.method.clone();
     if path == "/api/gateway/send" || path == "/api/gateway/share" {

@@ -61,6 +61,7 @@ pub mod constancia_public_db;
 pub mod file_body;
 pub mod app_files;
 pub mod supabase_local;
+pub mod multipart;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

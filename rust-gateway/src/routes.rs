@@ -126,7 +126,7 @@ const GATES_ONLY: &[&str] = &[
     "/api/hashcod-shared-state", "/api/hashcod-shared-files", "/api/hashcod-shared-text-editor", "/api/hashcod-shared-storage",
     "/api/hashcod-builder", "/api/hashcod-builder-review", "/api/hashcod-coupon", "/api/entry-product-editor", "/health/live", "/health/ready", "/health/startup",
     "/api/tokens/status", "/api/tokens/consume", "/api/tokens/unlock", "/api/device-usage", "/api/hashcod-text-editor",
-    "/api/neural/estado", "/api/neural/sesion", "/api/neural/webhook",
+    "/api/neural/estado", "/api/neural/sesion", "/api/neural/webhook", "/npm/hashcod-files.tgz", "/npm/hashcod-files-1.0.0.tgz",
 ];
 
 fn route_off(path: &str) -> bool {
@@ -174,7 +174,11 @@ pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Bo
         out: Reply::new(),
         env: state.env.clone(),
     };
-    let prelude = if GATES_ONLY.contains(&path.as_str()) || core::api_php::runs_router_steps(&path) {
+    // GitDock's desktop protocol (/gitdock/*) is answered by router.php right after TRACE and the project hosts, before
+    // every gate: its handler runs those first steps itself.
+    let prelude = if core::gates::sync_path(&path).starts_with("/gitdock/") {
+        Step::Go(())
+    } else if GATES_ONLY.contains(&path.as_str()) || core::api_php::runs_router_steps(&path) {
         core::gates::router_prelude_gates_only(state, &mut ctx).await
     } else {
         core::gates::router_prelude(state, &mut ctx).await

@@ -1475,8 +1475,12 @@ echo 'unknown op';
         }
     }
 
+    /// The two account-Pro tests read and write the same process variable: run them one at a time.
+    static ACCOUNT_ENV: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
     #[tokio::test]
     async fn account_pro_needs_the_account() {
+        let _env = ACCOUNT_ENV.lock().unwrap_or_else(|e| e.into_inner());
         let edge = fake_edge(ok_json("{}")).await;
         let e = edge_for(&edge.url, None);
         let c = ctx(&[], b"");
@@ -1495,6 +1499,7 @@ echo 'unknown op';
 
     #[tokio::test]
     async fn account_pro_signature_like_php() {
+        let _env = ACCOUNT_ENV.lock().unwrap_or_else(|e| e.into_inner());
         // The only test that sets this name.
         std::env::set_var("HASHCOD_AUTH_SUPABASE_SERVICE_KEY", " service-key ");
         let edge = fake_edge(ok_json("{}")).await;

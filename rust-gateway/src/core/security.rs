@@ -420,9 +420,14 @@ pub fn filter_ip(ip: &str, public_only: bool) -> bool {
 
 /// `filter_var($ip, FILTER_VALIDATE_IP[, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE]) !== false`, for other modules.
 pub fn filter_valid_ip(ip: &str, public_only: bool) -> bool {
+    php_valid_ip(ip, public_only)
+}
+
 /// `$_SERVER['HTTP_…']` as PHP's built-in server builds it (see `server_var`), for other modules.
 pub fn php_server_var(ctx: &Ctx, var: &str) -> Option<String> {
     server_var(ctx, var)
+}
+
 /// `securityIpInCidr($ip, $cidr)`.
 fn ip_in_cidr(ip: &str, cidr: &str) -> bool {
     let (ip, cidr) = (php_trim(ip), php_trim(cidr));

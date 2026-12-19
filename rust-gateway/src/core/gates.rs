@@ -554,6 +554,36 @@ fn admin_protected_path(path: &str) -> bool {
 }
 
 /// Everything router.php runs before dispatching an `/api/` route (and the background controllers), in its order.
+/// The gates every request passes before router.php dispatches it (VPN, RaaS debt, Jupyter workspace, sibling
+/// origin), after the host and TRACE checks. Routes whose handler runs router.php's later steps itself (period guard,
+/// permit check, web bootstrap) use only this part: see `routes::GATES_ONLY`. `path` is the `/l8`-stripped path.
+pub async fn router_gates(state: &State, ctx: &mut Ctx, path: &str) -> Step<()> {
+    let path = path.to_string();
+    step!(vpn_gate(ctx, &path));
+    if path == "/api/raas-debt" {
+        return Step::Go(());
+    }
+    step!(raas_debt_gate(ctx, &path));
+    step!(jupyter_workspace_guard(state, ctx, &path).await);
+    if path.starts_with("/api/") {
+        step!(sibling_origin(ctx));
+    }
+    Step::Go(())
+}
+
+/// Host checks, TRACE and `router_gates` only (see `router_gates`).
+pub async fn router_prelude_gates_only(state: &State, ctx: &mut Ctx) -> Step<()> {
+    step!(project_hosts(ctx));
+    if ctx.path.starts_with("//") {
+        return Step::Php;
+    }
+    if let Some(reply) = trace(ctx) {
+        return Step::Halt(reply);
+    }
+    let path = sync_path(&ctx.path);
+    router_gates(state, ctx, &path).await
+}
+
 pub async fn router_prelude(state: &State, ctx: &mut Ctx) -> Step<()> {
     step!(project_hosts(ctx));
     if ctx.path.starts_with("//") {
@@ -571,14 +601,9 @@ pub async fn router_prelude(state: &State, ctx: &mut Ctx) -> Step<()> {
     if path == "/api/vpn-gate" {
         return Step::Go(());
     }
-    step!(vpn_gate(ctx, &path));
+    step!(router_gates(state, ctx, &path).await);
     if path == "/api/raas-debt" {
-        return Step::Go(());
-    }
-    step!(raas_debt_gate(ctx, &path));
-    step!(jupyter_workspace_guard(state, ctx, &path).await);
-    if api {
-        step!(sibling_origin(ctx));
+        return Step::Go(()); // answered right after the VPN gate (router_gates stops there for it)
     }
     if EARLY_ROUTES.contains(&path.as_str()) {
         return Step::Go(());

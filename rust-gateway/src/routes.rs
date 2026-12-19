@@ -73,6 +73,15 @@ fn route_for(path: &str) -> Option<Route> {
     None
 }
 
+/// Routes whose handlers run router.php's steps after the gates themselves (period guard, permit check, web
+/// bootstrap), each verified against PHP; for these the pipeline runs only `gates::router_prelude_gates_only`.
+const GATES_ONLY: &[&str] = &[
+    "/api/hashcod-shared-state", "/api/hashcod-shared-files", "/api/hashcod-shared-text-editor", "/api/hashcod-shared-storage",
+    "/api/hashcod-builder", "/api/hashcod-builder-review", "/api/hashcod-coupon", "/api/entry-product-editor", "/health/live",
+    "/api/tokens/status", "/api/tokens/consume", "/api/tokens/unlock", "/api/device-usage", "/api/hashcod-text-editor",
+    "/api/neural/estado", "/api/neural/sesion", "/api/neural/webhook",
+];
+
 fn route_off(path: &str) -> bool {
     let off = std::env::var("HASHCOD_RUST_ROUTES_OFF").unwrap_or_default();
     off.split(',').map(str::trim).any(|p| p.eq_ignore_ascii_case("all") || p == path)
@@ -118,7 +127,12 @@ pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Bo
         out: Reply::new(),
         env: state.env.clone(),
     };
-    let outcome = match core::gates::router_prelude(state, &mut ctx).await {
+    let prelude = if GATES_ONLY.contains(&path.as_str()) {
+        core::gates::router_prelude_gates_only(state, &mut ctx).await
+    } else {
+        core::gates::router_prelude(state, &mut ctx).await
+    };
+    let outcome = match prelude {
         Step::Go(()) => (route.handler)(state, &mut ctx).await,
         Step::Halt(reply) => Step::Halt(reply),
         Step::Php => Step::Php,

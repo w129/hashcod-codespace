@@ -1,6 +1,6 @@
 # Barra lateral de la página de comienzo
 
-`first-screen-branched-menu-build/SideNav.jsx` (estilos en `side-nav.css`, iconos en `solar-icons.js`) reúne en una sola barra todo
+`first-screen-branched-menu-build/SideNav.tsx` (estilos en `side-nav.css`, iconos en `solar-icons.js`) reúne en una sola barra todo
 lo que antes iba suelto en la columna izquierda y la barra de IA que flotaba a su lado. Pedidos del dueño (2026-12-18): un riel de
 iconos con un panel al lado, **sin bordes redondeados**, iconos vectoriales elegidos en [Icônes](https://github.com/made-in-common/icones)
 y el logotipo en cursiva arriba.

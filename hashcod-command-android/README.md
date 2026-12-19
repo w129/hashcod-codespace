@@ -41,7 +41,7 @@ tokens copied from `center-empty-state-build/entry.css` and `code-block-command.
 ## Architecture
 
 - **Data**: `HatchPanes.kt` and `LangSyntax.kt` are generated from the web platform's own source
-  (`center-empty-state-build/entry.jsx`'s `DEFAULT_*_HATCH_CODE` constants,
+  (`center-empty-state-build/entry.tsx`'s `DEFAULT_*_HATCH_CODE` constants,
   `hatch-extra-languages-data.js`, `hatch-language-syntax.js`) — same 38 panes, same starting
   code, same filenames, same per-language comment/string/keyword/type rules.
 - **Highlighting** (`SyntaxHighlighter.kt`): the web's own regexes for the 6 core panes, and one

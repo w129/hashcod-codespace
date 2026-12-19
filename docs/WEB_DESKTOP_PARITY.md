@@ -34,13 +34,13 @@
 
 ### Parity note: WebMCP and the visual MCP companion
 
-- `components/hashcod-webmcp.js`, the shared `mldsa-access.php` entry and `center-empty-state-build/WebMCPStatus.jsx` run from the same source in hosted and loopback editions. Feature detection reports native support honestly; the visual companion works without native WebMCP.
+- `components/hashcod-webmcp.js`, the shared `mldsa-access.php` entry and `center-empty-state-build/WebMCPStatus.tsx` run from the same source in hosted and loopback editions. Feature detection reports native support honestly; the visual companion works without native WebMCP.
 - `mcp/hashcod-agent` is an optional external client, not a platform backend service or a bundled Chromium installation. It can target the desktop runtime's exact loopback origin through `HASHCOD_PLATFORM_ORIGIN`. It uses the existing account/period/API paths and the same UI controls, without a privileged bypass. Its source is denied by both Caddy and PHP static serving.
 - The bridge and companion are tested with real Chromium over loopback. The packaged Windows/Electron installer and a real signed-in production AI account remain separate smoke tests. See `WEBMCP.md` and `mcp/hashcod-agent/README.md` for setup and limits.
 
 ### Parity note: analysis library (first stage)
 
-- `center-empty-state-build/AnalysisLibrary.jsx`, `AnalysisIcon.jsx`, `analysis-store.js`, `analysis-library.css` and the shared `components/center-empty-state.bundle.js|css` provide the same interface in hosted and local editions. No external service or new route is required.
+- `center-empty-state-build/AnalysisLibrary.tsx`, `AnalysisIcon.jsx`, `analysis-store.js`, `analysis-library.css` and the shared `components/center-empty-state.bundle.js|css` provide the same interface in hosted and local editions. No external service or new route is required.
 - Cards persist in the current browser/origin's IndexedDB. The UI explicitly labels device-local storage. Web and desktop origins have separate collections; cloud/account synchronization and the analysis engine are outside this first stage. See `ANALYSIS_LIBRARY.md`.
 - `tests/test_analysis_store.cjs` checks validation and transaction completion; `tests/e2e/test_analysis_library_browser.cjs` exercises the real bundle and IndexedDB over `127.0.0.1`, including mobile and keyboard dialogs. A Windows/Electron installer smoke test is still pending. Existing desktop CI continues to package the canonical tracked runtime sources and bundles.
 
@@ -140,7 +140,7 @@ A change that affects product behavior is considered complete only when one of t
 The objective is simple: **a user downloading the latest Hashcod Codespace desktop installer should receive the current product behavior from `main`, not an older local edition.**
 
 ### Parity note: PSOT forms library
-- `center-empty-state-build/{FormsTool,FormsIcon}.jsx`, `forms-data.js` (catalog), `forms-tool.css`, `forms-library.php` (`GET /api/forms-library/{ID}[?download=1]`, whitelisted by code, Pro period enforced by the `/api/` guard) and the 100 PDFs in `assets/forms/` are ordinary tracked runtime files, so the desktop edition gets them from the same source; no cloud-only dependency (the PDFs are static and need no external service).
+- `center-empty-state-build/{FormsTool,FormsIcon}.tsx`, `forms-data.js` (catalog), `forms-tool.css`, `forms-library.php` (`GET /api/forms-library/{ID}[?download=1]`, whitelisted by code, Pro period enforced by the `/api/` guard) and the 100 PDFs in `assets/forms/` are ordinary tracked runtime files, so the desktop edition gets them from the same source; no cloud-only dependency (the PDFs are static and need no external service).
 - Tests: `php tests/test_forms_library.php`, `node tests/e2e/test_forms_tool_browser.js`. Adding a form = drop `<CODE>_<Name>.pdf` in `assets/forms/`, add its row in `forms-data.js`, bump the bundle `?v=`.
 
 ### Parity note: asset constancias (see `CONSTANCIA.md`)

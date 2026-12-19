@@ -10,7 +10,7 @@
 > Pruebas: `php tests/test_admin_files.php`.
 >
 > **Solo administrador (2026-10-31).** La revisión ya no es un botón en cada cuenta: vive en el panel de
-> administración, **Negocio › Revisar solicitudes** (`center-empty-state-build/admin/ReviewRequestsView.jsx`),
+> administración, **Negocio › Revisar solicitudes** (`center-empty-state-build/admin/ReviewRequestsView.tsx`),
 > que abre el mismo chat. `/api/hashcod-review` exige además una sesión de administrador autorizada
 > (`adminCredentialAuthorized()`, la misma del panel) para listar, iniciar, conversar, dictaminar y revocar;
 > una cuenta normal recibe 403 `admin_required`. Los endpoints públicos `verify` y `revoked` no cambian.

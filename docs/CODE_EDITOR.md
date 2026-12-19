@@ -134,7 +134,7 @@ Las herramientas pesadas (Prettier, marked, DOMPurify) viven en el núcleo difer
 
 | Parte | Archivo |
 | --- | --- |
-| Tarjeta, pestañas, acciones, vista amplia, guardado | `first-screen-branched-menu-build/CodeEditor.jsx`, `code-editor.css` |
+| Tarjeta, pestañas, acciones, vista amplia, guardado | `first-screen-branched-menu-build/CodeEditor.tsx`, `code-editor.css` |
 | Núcleo (CodeMirror, tema, idioma, líneas resaltadas) | `first-screen-branched-menu-build/code-editor/editor-core.js` |
 | Explorador (árbol) y menú (+) Crear con sus plantillas | `code-editor/FileTree.jsx`, `code-editor/CreateMenu.jsx` |
 
@@ -259,7 +259,7 @@ Cada diagrama editable del preview incluye una barra de iconos vectoriales para 
 
 ## En su propia página y en Jupyter MFA
 
-El editor vive en **`/skills-editor`** (`skills-editor-page.php`, entrada `first-screen-branched-menu-build/skills-editor-entry.jsx`
+El editor vive en **`/skills-editor`** (`skills-editor-page.php`, entrada `first-screen-branched-menu-build/skills-editor-entry.tsx`
 → `components/skills-editor.bundle.js` y `.css`), a todo el ancho y con el código llenando la ventana. Usa los **mismos archivos** que antes tenía la
 pantalla principal (la misma clave de `localStorage`, `hashcodCodeEditor`) y el mismo cobro RaaS (US$1.00 una vez por pestaña, en el primer
 cambio real). Pide un periodo activo de la plataforma y solo la propia plataforma puede enmarcarla (`frame-ancestors 'self'`). Es una

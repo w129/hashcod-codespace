@@ -79,7 +79,7 @@ sin eventos. Hasta 4 conexiones en vivo por token, 8 por IP y 128 en total.
 - `gitdock-engine.php`: lo que gitdock calcula, portado a PHP: compuertas de LongMemory (Kotlin), BM25 y fragmentos (Rust), contexto
   para agentes y skills (puente TS). La API de la cuenta lo expone como acciones de solo lectura: `get`, `recall`, `search`, `skills`,
   `export-skill`, `context`, `audit`; y de escritura: `save` (con `base_sha256`), `import-seed`.
-- Interfaz: `first-screen-branched-menu-build/code-editor/MarkdownGitDockButton.jsx` (el botón) y `MarkdownGitDockIcon.jsx` (la
+- Interfaz: `first-screen-branched-menu-build/code-editor/MarkdownGitDockButton.tsx` (el botón) y `MarkdownGitDockIcon.jsx` (la
   computadora retro redibujada lineal, 24×24, a partir del SVG que nos pasaron); la ventana grande en `code-editor/gitdock/`
   (`GitDockWindow.jsx`, `GitDockTools.jsx`, `GitDockForm.jsx`, `Connect.jsx`, `seal.mjs`, `api.mjs` con la bandeja, `gitdock.css`).
 

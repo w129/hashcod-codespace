@@ -133,7 +133,7 @@ The Docker image installs the OpenDataLoader PDF CLI from npm (`@opendataloader/
 
 ## Open Notebook (ideas for the Cuaderno de IA)
 
-The Toolbook "Cuaderno de IA" adapts the product ideas of Open Notebook: chat grounded on chosen sources with citations, one-click transformations (summary, key points, study guide, glossary), notes saved as files, and a user-chosen model/provider. No source code was copied; it is a new implementation (`notebook-ai.php`, `center-empty-state-build/NotebookTool.jsx`).
+The Toolbook "Cuaderno de IA" adapts the product ideas of Open Notebook: chat grounded on chosen sources with citations, one-click transformations (summary, key points, study guide, glossary), notes saved as files, and a user-chosen model/provider. No source code was copied; it is a new implementation (`notebook-ai.php`, `center-empty-state-build/NotebookTool.tsx`).
 
 - Source: https://github.com/lfnovo/open-notebook
 - License: MIT, Copyright (c) 2024 Luis Novo
@@ -349,23 +349,23 @@ THE SOFTWARE.
 ## superfile (Hashcod Command › visor de `hashcod ver`: solo diseño)
 
 - Source: https://github.com/yorukot/superfile. License: MIT, Copyright (c) 2024 - Yorukot.
-- No code is copied: `center-empty-state-build/FileTextViewer.jsx` and `file-command.css` take the layout of its preview and
+- No code is copied: `center-empty-state-build/FileTextViewer.tsx` and `file-command.css` take the layout of its preview and
   metadata panels (rounded borders with the title set into the border, dimmed line numbers, a key/value metadata list).
 
 ## jalco-ui (menú «Inicio» › Centro de información; Hashcod Command)
 
 - Source: https://ui.justinlevine.me (jalco-ui, by Justin Levine). License: MIT.
-- Ported to plain React + CSS (no Tailwind): `first-screen-branched-menu-build/jalco-ui.jsx` (StatusIndicator, Kbd, Stepper; styles
-  in `info-center.css`) and `center-empty-state-build/CodeBlockCommand.jsx` (CodeBlockCommand, used by the file command cards).
+- Ported to plain React + CSS (no Tailwind): `first-screen-branched-menu-build/jalco-ui.tsx` (StatusIndicator, Kbd, Stepper; styles
+  in `info-center.css`) and `center-empty-state-build/CodeBlockCommand.tsx` (CodeBlockCommand, used by the file command cards).
   Same anatomy, states and sizes as the originals; Spanish labels; reduced motion respected.
-- The account QR card (`first-screen-branched-menu-build/AccountQrCard.jsx`) follows its TipJarQR / TipJarCompact layout.
-- The Files terminal pill (`center-empty-state-build/FilesTerminal.jsx`) follows its NpmBadge row and card layouts (npm icon path included).
-- The internet speed next to «Inicio» (`first-screen-branched-menu-build/InternetSpeed.jsx`, `internet-speed.css`) ports its
+- The account QR card (`first-screen-branched-menu-build/AccountQrCard.tsx`) follows its TipJarQR / TipJarCompact layout.
+- The Files terminal pill (`center-empty-state-build/FilesTerminal.tsx`) follows its NpmBadge row and card layouts (npm icon path included).
+- The internet speed next to «Inicio» (`first-screen-branched-menu-build/InternetSpeed.tsx`, `internet-speed.css`) ports its
   DownloadSparkline (line/area/bar geometry, endpoint dot, dashed average baseline, emerald/red trend arrow) to plain React + CSS,
   fed with real speed measurements instead of npm downloads.
 - The version badge on the start page (`components/platform-intro.js`, `platform-intro.css`) ports its ReleaseBadge (inline «outline»
   variant and «card» layout, tag and calendar icon paths, relative date) to plain JavaScript, with the version history instead of a GitHub link.
-- The code editor's file explorer (`first-screen-branched-menu-build/code-editor/FileTree.jsx`) ports its FileTree («colored» icon style:
+- The code editor's file explorer (`first-screen-branched-menu-build/code-editor/FileTree.tsx`) ports its FileTree («colored» icon style:
   13 px rows, 20 px indent per level, rotating chevron, #54aeff folder, per-extension color badges, tree keyboard handling) to plain
   React + CSS, with open-on-click, the current file highlighted and per-folder create/delete actions.
 
@@ -380,7 +380,7 @@ THE SOFTWARE.
   `first-screen-branched-menu-build/package.json`). License: MIT, Copyright (C) 2018-2021 by Marijn Haverbeke and others.
   Bundled into `components/code-editor/` (built by the Dockerfile).
 - **shadcn/ui CodeBlock** — https://ui.shadcn.com. License: MIT, Copyright (c) 2023 shadcn. No code is copied:
-  `first-screen-branched-menu-build/CodeEditor.jsx` follows its anatomy (header with file icon and title, ghost icon actions for wrap,
+  `first-screen-branched-menu-build/CodeEditor.tsx` follows its anatomy (header with file icon and title, ghost icon actions for wrap,
   download and copy, line numbers and highlighted lines) and its sample file.
 
 ## Kibo UI Ticker (página de comienzo)

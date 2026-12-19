@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const root = path.resolve(__dirname, '../..');
-const source = fs.readFileSync(path.join(root, 'file-vault-totp-build/entry.jsx'), 'utf8');
+const source = fs.readFileSync(path.join(root, 'file-vault-totp-build/entry.tsx'), 'utf8');
 
 function functions(from, to) { return source.slice(source.indexOf(from), source.indexOf(to)); }
 
@@ -77,7 +77,7 @@ async function downloadScenario(statuses, answers) {
   await clickHandler({ target: { closest: () => button }, preventDefault() {}, stopPropagation() {}, stopImmediatePropagation() {} });
   assert.strictEqual(intercepted[0].id, 'fv_second123', 'download interception must use the ID even with a legacy bypass marker');
 
-  const core = fs.readFileSync(path.join(root, 'center-empty-state-build/entry.jsx'), 'utf8');
+  const core = fs.readFileSync(path.join(root, 'center-empty-state-build/entry.tsx'), 'utf8');
   const coreDownload = core.slice(core.indexOf('  const downloadFile = async'), core.indexOf('  const deleteFile = async')).replace('const downloadFile =', 'globalThis.downloadFile =');
   const notices = [], delegated = [];
   const coreContext = vm.createContext({ window: {}, setNotice: (text) => notices.push(text), fileVaultGetLocalBlob: () => { throw new Error('Unverified local read'); } });

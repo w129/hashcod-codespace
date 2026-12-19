@@ -6,7 +6,7 @@ description = "Servidor HTTP en Rust delante de la plataforma: atiende las rutas
 publish = false
 
 [dependencies]
-tokio = { version = "1", features = ["rt-multi-thread", "net", "macros", "time", "io-util", "sync"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros", "time", "io-util", "sync", "process"] }
 hyper = { version = "1", features = ["server", "client", "http1"] }
 hyper-util = { version = "0.1", features = ["tokio", "client-legacy", "http1"] }
 http-body-util = "0.1"

@@ -1,0 +1,85 @@
+name: Trabajos en C# (hashcod-jobs)
+# The C# background jobs (hashcod-jobs/, docs/HASHCOD_JOBS.md) are compared with the PHP they replace: the same OpenTimestamps
+# bytes on hundreds of random proofs, and end to end on PostgreSQL against local HTTPS calendars. Runs only when they, or the
+# PHP they mirror, change.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'hashcod-jobs/**'
+      - 'constancia-ots.php'
+      - 'constancia-db.php'
+      - 'constancia-lib.php'
+      - 'constancia-maintenance.php'
+      - 'rust-gateway/src/jobs.rs'
+      - 'tests/test_hashcod_jobs_*.php'
+      - '.github/workflows/hashcod-jobs.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'hashcod-jobs/**'
+      - 'constancia-ots.php'
+      - 'constancia-db.php'
+      - 'constancia-lib.php'
+      - 'constancia-maintenance.php'
+      - 'rust-gateway/src/jobs.rs'
+      - 'tests/test_hashcod_jobs_*.php'
+      - '.github/workflows/hashcod-jobs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hashcod-jobs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hashcod-jobs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build the native binary (NativeAOT, as in the Dockerfile) and run its self-test
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+          DOTNET_NOLOGO: '1'
+        run: |
+          command -v clang >/dev/null || sudo apt-get install -y --no-install-recommends clang zlib1g-dev
+          dotnet publish hashcod-jobs/HashcodJobs.csproj -c Release -r linux-x64 -o hashcod-jobs/out
+          ls -la hashcod-jobs/out/hashcod-jobs
+          hashcod-jobs/out/hashcod-jobs selftest
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: curl, mbstring, pdo_sqlite, pdo_pgsql, sodium, zip
+
+      - name: php-cgi (the local HTTPS calendars run PHP through CGI)
+        run: command -v php-cgi >/dev/null || sudo apt-get install -y --no-install-recommends php8.3-cgi >/dev/null
+
+      - name: Same results as PHP (OpenTimestamps, .cod, database URL)
+        env:
+          HASHCOD_JOBS_BIN: hashcod-jobs/out/hashcod-jobs
+        run: php tests/test_hashcod_jobs_parity.php
+
+      - name: End to end on PostgreSQL with local calendars
+        env:
+          HASHCOD_JOBS_BIN: ${{ github.workspace }}/hashcod-jobs/out/hashcod-jobs
+          CONSTANCIA_TEST_PG: postgres://postgres:postgres@127.0.0.1:5432/postgres
+        run: php tests/test_hashcod_jobs_postgres.php

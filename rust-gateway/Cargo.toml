@@ -16,6 +16,9 @@ hmac = "0.12"
 sha2 = "0.10"
 base64 = "0.22"
 getrandom = "0.2"
+aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
+chrono = { version = "0.4", default-features = false, features = ["alloc"] }
+chrono-tz = "0.10"
 
 [profile.release]
 opt-level = 3
@@ -23,3 +26,6 @@ lto = "thin"
 codegen-units = 1
 strip = true
 panic = "abort"
+
+[dev-dependencies]
+tempfile = "3"

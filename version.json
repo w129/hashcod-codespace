@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.87.0",
+  "version": "200.88.0",
   "channel": "stable",
-  "publishedAt": "2026-12-19T07:50:08Z",
+  "publishedAt": "2026-12-19T13:47:27Z",
   "history": [
+    {
+      "version": "200.88.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T13:47:27Z",
+      "title": "Notas",
+      "changes": [
+        "Nuevo botón Notas en el centro de la página de inicio: galería de notas privadas al estilo Notion, con texto tipado sin HTML",
+        "Cada código de Hashcod Send se copia solo y se guarda en la nota privada Códigos de tu cuenta",
+        "La puerta de Notas y el guardado de códigos corren en el servidor en Rust; el motor solo habla https con TLS mutuo"
+      ]
+    },
     {
       "version": "200.87.0",
       "channel": "stable",
@@ -479,16 +490,6 @@
       "changes": [
         "Creado el indicador completo PropGuardShield.cs para NinjaTrader 8 (compilado C# 7.3 con 0 errores) en 9 barras: licencia HWID + HMAC-SHA256, panel WPF flotante inmune al tema oscuro con edición directa en PreviewKeyDown, botones -/+ y desplegables ▾, Trailing Drawdown Live/EOD, límite diario y racha anti-revenge con Cooldown, regla de consistencia Prop Firm, ventana horaria + filtro de noticias económicas CSV, auto-cancel/auto-flatten, persistencia INI por instrumento y exportación de auditoría CSV.",
         "Integrado PropGuardShield en el catálogo Serde (205 scripts) con el mismo bloqueo en servidor (candado Charm Icons + WhatsApp oficial 18294721257 + cookie firmada HttpOnly) y selector de 9 barras entre ShadowRiskControl y PropGuardShield en modo claro y oscuro."
-      ]
-    },
-    {
-      "version": "200.65.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-15T02:24:00Z",
-      "title": "Interruptor colgante PullCord y modo oscuro completo en /ninjatrader8",
-      "changes": [
-        "Añadido el interruptor físico colgante PullCord (cuerda trenzada con física Verlet, arrastre, toque, balanceo al pasar el cursor, soporte teclado Enter/Space y clic sintetizado con Web Audio) en el lateral izquierdo de /ninjatrader8.",
-        "Implementada adaptación completa de modo claro ↔ modo oscuro (fondo de puntos, cabecera, logos de plataformas, tarjetas RepoCard, calculadora, acordeón de 9 barras, candado, modales de manual/desbloqueo y bloque legal) con persistencia en localStorage."
       ]
     }
   ]

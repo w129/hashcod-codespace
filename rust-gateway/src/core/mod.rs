@@ -32,6 +32,8 @@ pub mod raas_ledger;
 pub mod ussd;
 pub mod platform_access;
 pub mod account_qr;
+pub mod router_steps;
+pub mod php_session;
 
 pub use reply::Reply;
 

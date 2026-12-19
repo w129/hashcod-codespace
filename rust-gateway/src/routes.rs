@@ -27,6 +27,13 @@ mod platform_auth;
 mod ai_chat_gate;
 mod account_qr;
 mod platform_invite;
+mod shared_cloud;
+mod entry_product_editor;
+mod health;
+mod tokens;
+mod coupon;
+#[cfg(test)]
+mod parity_r4;
 
 pub type Fut<'a> = Pin<Box<dyn Future<Output = Step<Reply>> + Send + 'a>>;
 
@@ -48,6 +55,11 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = ai_chat_gate::route_for(path) { return Some(r); }
     if let Some(r) = account_qr::route_for(path) { return Some(r); }
     if let Some(r) = platform_invite::route_for(path) { return Some(r); }
+    if let Some(r) = shared_cloud::route_for(path) { return Some(r); }
+    if let Some(r) = entry_product_editor::route_for(path) { return Some(r); }
+    if let Some(r) = health::route_for(path) { return Some(r); }
+    if let Some(r) = tokens::route_for(path) { return Some(r); }
+    if let Some(r) = coupon::route_for(path) { return Some(r); }
     None
 }
 

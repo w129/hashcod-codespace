@@ -308,3 +308,124 @@ fn parity_threat_intel() {
     assert!(t.is_php("POST", "/api/threat/check-ip", json, br#"{"ip":["8.8.8.8"]}"#));
     assert!(super::route_for("/api/honeypot/debug").is_none());
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// /api/do/*
+
+/// Runs the same requests on one side from the same starting files; returns the masked answers and what was left in
+/// `dirs` (contents sorted, since some names are random).
+pub fn run_side(t: &mut Pair, rust_side: bool, steps: &[(&str, &str, &[(&str, &str)], &[u8])], app: &App, dirs: &[&str], f: &dyn Fn(&str) -> String) -> (Vec<(u16, Vec<String>, String)>, Vec<Vec<String>>) {
+    for d in dirs {
+        reset(&app.app.join(d));
+    }
+    let mut answers = Vec::new();
+    for (method, target, extra, body) in steps {
+        let ip = t.ip();
+        let h = Pair::headers(&ip, extra);
+        let mut resp = if rust_side {
+            match rust(&t.st, method, target, &h, body) {
+                Out::Reply(r) => r,
+                Out::Php => panic!("{method} {target}: Rust handed the request to PHP"),
+            }
+        } else {
+            t.php.send(method, target, &h, body)
+        };
+        resp.body = crate::core::api_php::decoded(&resp.headers, &resp.body);
+        let heads = normalized(&resp).into_iter().filter(|l| !l.starts_with("content-length:")).map(|l| f(&l)).collect();
+        answers.push((resp.status, heads, f(&String::from_utf8_lossy(&resp.body))));
+    }
+    let files = dirs.iter().map(|d| {
+        let mut v: Vec<String> = files_under(&app.app.join(d)).into_iter().map(|(n, b)| format!("{}\n{}", f(&n), f(&String::from_utf8_lossy(&b)))).collect();
+        v.sort();
+        v
+    }).collect();
+    (answers, files)
+}
+
+pub fn compare_sides(t: &mut Pair, steps: &[(&str, &str, &[(&str, &str)], &[u8])], app: &App, dirs: &[&str], f: &dyn Fn(&str) -> String) {
+    let (pa, pf) = run_side(t, false, steps, app, dirs, f);
+    let (ra, rf) = run_side(t, true, steps, app, dirs, f);
+    for (i, (p, r)) in pa.iter().zip(ra.iter()).enumerate() {
+        let (m, target, ..) = steps[i];
+        assert_eq!(r.0, p.0, "{m} {target}: status (PHP {})", p.2);
+        assert_eq!(r.1, p.1, "{m} {target}: headers");
+        assert_eq!(r.2, p.2, "{m} {target}: body");
+    }
+    eprintln!("compared {} answers, files {:?}", pa.len(), pf.iter().map(Vec::len).collect::<Vec<_>>());
+    for (i, (p, r)) in pf.iter().zip(rf.iter()).enumerate() {
+        assert_eq!(r, p, "files under {}", dirs[i]);
+    }
+}
+
+#[test]
+fn parity_durable_objects() {
+    need_php!();
+    let _g = guard();
+    let app = app();
+    let mut t = Pair::new(&app, &[]);
+    let m = |s: &str| {
+        let s = mask_hex_after(&mask_hex_after(&mask(s), "act_", 16), "mut_<U>_", 12);
+        mask_hex_after(&s, "\"id\": \"", 64)
+    };
+    let j: &[(&str, &str)] = &[("Content-Type", "application/json")];
+    let jk: &[(&str, &str)] = &[("Content-Type", "application/json"), ("X-Account-Key", "team_alpha")];
+    let room = r#"{"namespace":"room","name":"lobby","path":"/storage/put","key":"title","value":{"a":[1,2.5,"ñ/"],"b":{}}}"#;
+    let steps: Vec<(&str, &str, &[(&str, &str)], &[u8])> = vec![
+        ("GET", "/api/do/namespaces", &[], b""),
+        ("POST", "/api/do/classes", jk, b""),
+        ("POST", "/api/do/id-from-name", j, br#"{"namespace":"counter","name":"hits"}"#),
+        ("POST", "/api/do/id-from-name", jk, b"5"),
+        ("GET", "/api/do/id-from-name", j, b""),
+        ("POST", "/api/do/fetch", j, br#"{"namespace":"room"}"#),
+        ("POST", "/api/do/fetch", j, room.as_bytes()),
+        ("POST", "/api/do/fetch", j, br#"{"namespace":"room","name":"lobby","path":"/storage/put","key":7,"value":"seven"}"#),
+        ("POST", "/api/do/fetch", j, br#"{"namespace":"room","name":"lobby","path":"/storage/put","key":"","value":1}"#),
+        ("POST", "/api/do/fetch", j, br#"{"namespace":"room","name":"lobby","path":"/storage/get","key":"title"}"#),
+        ("GET", "/api/do/fetch?key=7", j, br#"{"namespace":"room","name":"lobby","path":"/storage"}"#),
+        ("POST", "/api/do/fetch?prefix=ti", j, br#"{"namespace":"room","name":"lobby","path":"/storage/get"}"#),
+        ("POST", "/api/do/fetch", j, br#"{"namespace":"room","name":"lobby","path":"/state"}"#),
+        ("POST", "/api/do/fetch", j, br#"{"namespace":"room","name":"lobby","path":"/storage/delete","key":"missing"}"#),
+        ("DELETE", "/api/do/fetch?key=7", j, br#"{"namespace":"room","name":"lobby","path":"/storage"}"#),
+        ("POST", "/api/do/rpc", j, br#"{"namespace":"counter","id":"ABCDEF0123","method":"nope"}"#),
+        ("PUT", "/api/do/rpc", j, br#"{"namespace":"counter","id":"ABCDEF0123","method":"increment"}"#),
+        ("POST", "/api/do/fetch", j, br#"{"namespace":"weird ns!","id":"zz-not-hex","path":"/x"}"#),
+        ("GET", "/api/do/inspect?namespace=room&name=lobby", &[], b""),
+        ("GET", "/api/do/state?id=0011", &[("Accept-Encoding", "gzip")], b""),
+        ("GET", "/api/do/state?name=0", &[], b""),
+        ("GET", "/api/do/list", &[], b""),
+        ("POST", "/api/do/alarm/dispatch", &[], b""),
+        ("GET", "/api/do", &[], b""),
+        ("GET", "/api/do/nothing", &[("Accept-Encoding", "deflate")], b""),
+    ];
+    compare_sides(&mut t, &steps, &app, &["data_storage/durable_objects", "data_storage/activity_logs", "data_storage/sync_queue"], &m);
+    // Alarms due: records written directly, one whose id names another file.
+    let seed = |app: &App| {
+        let d = app.app.join("data_storage/durable_objects/counter");
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("aa.json"), r#"{"id":"aa","namespace":"counter","storage":{"count":3},"alarm_at":1000,"version":4,"account_key":"owner_1"}"#).unwrap();
+        std::fs::write(d.join("bb.json"), r#"{"id":"cc","storage":[],"alarm_at":99999999999999}"#).unwrap();
+        std::fs::write(d.join("dd.json"), r#"{"storage":[1,2],"alarm_at":"5"}"#).unwrap();
+        std::fs::write(d.join(".hidden.json"), r#"{"alarm_at":1}"#).unwrap();
+    };
+    let steps: Vec<(&str, &str, &[(&str, &str)], &[u8])> = vec![("GET", "/api/do/list", &[], b""), ("GET", "/api/do/alarm/dispatch", &[], b""), ("GET", "/api/do/list", &[], b"")];
+    let dirs = ["data_storage/activity_logs", "data_storage/sync_queue"];
+    let ddir = app.app.join("data_storage/durable_objects");
+    reset(&ddir);
+    seed(&app);
+    let (pa, pf) = run_side(&mut t, false, &steps, &app, &dirs, &m);
+    let pfiles = tree(&ddir, &m);
+    reset(&ddir);
+    seed(&app);
+    let (ra, rf) = run_side(&mut t, true, &steps, &app, &dirs, &m);
+    assert_eq!(ra, pa);
+    assert_eq!(rf, pf);
+    assert_eq!(tree(&ddir, &m), pfiles);
+    // PHP's cases.
+    assert!(t.is_php("POST", "/api/do/rpc", j, br#"{"namespace":"counter","id":"ab","method":"Increment","params":[2]}"#));
+    assert!(t.is_php("POST", "/api/do/fetch", j, br#"{"namespace":["x"],"id":"ab"}"#));
+    assert!(t.is_php("POST", "/api/do/fetch", j, br#"{"id":"ab","path":"/storage/put","key":1.5}"#));
+    assert!(t.is_php("POST", "/api/do/fetch", &[("Content-Type", "application/x-www-form-urlencoded")], b"id=ab"));
+    assert!(t.is_php("GET", "/api/do/list", &[("Authorization", "Bearer 0123456789abcdef0123")], b""));
+    assert!(t.is_php("GET", "/api/do/state?id[]=1", &[], b""));
+    assert!(super::route_for("/api/download").is_none());
+}

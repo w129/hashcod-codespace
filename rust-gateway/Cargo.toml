@@ -33,6 +33,8 @@ libc = "0.2"
 rusqlite = { version = "0.37", features = ["bundled"] }
 # Ed25519 for the constancia credentials (eddsa-jcs-2022): already in the tree through rustls.
 ring = "0.17"
+# SHA3-512 for the atomic-time deployment certificates (core/quantum.rs): PHP's hash('sha3-512'), RustCrypto like sha2.
+sha3 = "0.10"
 
 [profile.release]
 opt-level = 3

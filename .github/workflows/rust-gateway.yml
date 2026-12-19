@@ -29,8 +29,8 @@ jobs:
       # The parity tests reset their data between cases; APCu would carry PHP's rate counters and caches over from one
       # case to the next inside the same php -S process. Production PHP has APCu, and Rust keeps the same per-process
       # counters in memory, so this only makes the comparison deterministic.
-      - name: PHP without APCu for the parity tests
-        run: sudo phpdismod -s ALL apcu || true
+      - name: PHP without APCu and Xdebug (production has neither Xdebug nor shared counters between cases)
+        run: sudo phpdismod -s ALL apcu xdebug || true
       - name: PHP and Rust versions
         run: |
           php -v && php -m | tr '\n' ' ' && cargo --version

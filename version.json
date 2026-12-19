@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.84.0",
+  "version": "200.85.0",
   "channel": "stable",
-  "publishedAt": "2026-12-19T04:41:51Z",
+  "publishedAt": "2026-12-19T04:43:33Z",
   "history": [
+    {
+      "version": "200.85.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T04:43:33Z",
+      "title": "Lote 3 del servidor en Rust",
+      "changes": [
+        "Unas 60 rutas más pasan de PHP a Rust: la API pública de constancias, sus páginas públicas, las páginas y descargas públicas, las apps del navegador y Jupyter."
+      ]
+    },
     {
       "version": "200.84.0",
       "channel": "stable",
@@ -482,16 +491,6 @@
       "changes": [
         "Corregida la escritura directa de números dentro del panel WPF en NinjaTrader 8 manejando dígitos (fila superior y NumPad), decimales, ':' en hora de reinicio, borrado y cursor en PreviewKeyDown con recálculo inmediato en TextChanged, sin disparar el buscador de instrumentos ('Press esc to cancel').",
         "Añadidas listas desplegables (▾) con valores rápidos clicables inmunes al tema oscuro junto a los 15 campos numéricos de ShadowRiskControl."
-      ]
-    },
-    {
-      "version": "200.61.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T22:55:00Z",
-      "title": "Anulación real del tema oscuro WPF de NinjaTrader 8 en los 204 scripts",
-      "changes": [
-        "Añadidos ControlTemplate propios (Button, TextBox con PART_ContentHost blanco y foco negro, CheckBox) y secciones Border colapsables sin Expander en ShadowRiskControl para anular por completo el Dark Skin de NinjaTrader 8.",
-        "Reemplazados todos los cuadros planos Draw.TextFixed en los 203 scripts RCC por tarjetas WPF redondeadas blancas con letra negra pura (colapsables en 1 clic, con lectura en vivo integrada en los 29 HUD) y trazos de 2px."
       ]
     }
   ]

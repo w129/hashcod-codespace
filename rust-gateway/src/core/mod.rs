@@ -22,6 +22,10 @@ pub mod hcs;
 pub mod vpn_gate;
 pub mod raas_debt;
 pub mod peak;
+pub mod journal;
+pub mod visits;
+pub mod peak_report;
+pub mod habit;
 
 pub use reply::Reply;
 

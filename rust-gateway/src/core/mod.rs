@@ -19,6 +19,10 @@ pub mod security;
 pub mod gates;
 pub mod auth;
 pub mod hcs;
+pub mod raas_php;
+pub mod raas;
+pub mod raas_ledger;
+pub mod ussd;
 
 pub use reply::Reply;
 

@@ -66,6 +66,10 @@ pub mod policy_text;
 pub mod pqa_crypto;
 pub mod supabase_rest;
 pub mod file_vault;
+pub mod multipart;
+pub mod fifo_body;
+pub mod hashcod_send;
+pub mod hashcod_cloud;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

@@ -17,6 +17,7 @@ use crate::core::{self, Ctx, Reply, Step};
 use crate::{Body, Peer, State};
 
 mod speedtest;
+mod pdf_extract;
 mod platform_activity;
 mod raas;
 mod ussd;
@@ -91,6 +92,9 @@ fn route_off(path: &str) -> bool {
 pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Body>, Request<Body>> {
     if req.uri().path() == "/api/speedtest" {
         return speedtest::answer(state, req).await;
+    }
+    if matches!(req.uri().path(), "/api/pdf-extract" | "/api/pdf-extract/status") && !route_off(req.uri().path()) {
+        return pdf_extract::answer(state, req).await;
     }
     let path = req.uri().path().to_string();
     let Some(route) = route_for(&path).filter(|_| !route_off(&path)) else { return Err(req.map(|b| b.boxed())) };

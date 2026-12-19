@@ -33,7 +33,10 @@ const series = Array(9865).fill('1 2 3 4 5 6 7 8').join('\n');
     SUPABASE_SECRET_KEY: 'isolated-test-key', SUPABASE_ANON_KEY: 'isolated-test-key', SUPABASE_SERVICE_ROLE_KEY: 'isolated-test-key',
     L8_NUMERIC_SERIES_SHA256: crypto.createHash('sha256').update(series).digest('hex'),
     L8_COUPON_SIGNING_KEY: crypto.randomBytes(48).toString('hex'),
-    L8_ACCESS_GATE_COOKIE_SECRET: crypto.randomBytes(48).toString('hex') };
+    L8_ACCESS_GATE_COOKIE_SECRET: crypto.randomBytes(48).toString('hex'),
+    // The tools pause in the platform's peak half hour (platform-peak-lib.php); this suite is not about that pause, so it
+    // must not fail when CI happens to run between 20:00 and 20:30 in Santo Domingo.
+    HASHCOD_PEAK_OFF: '1' };
   const seal = payload => execFileSync(phpBin, ['-r', `$_SERVER['HTTP_HOST']='127.0.0.1:${port}'; require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));`, JSON.stringify(payload)], { cwd: runtime, env, encoding: 'utf8' }).trim();
   const period = seal({ kind: 'platform-period-v1', host: `127.0.0.1:${port}`, state: 'active', days: 10, expiresAt: Math.floor(Date.now()/1000)+86400, proExpiresAt:Math.floor(Date.now()/1000)+86400, token: 'server-test-period' });
   const consent = seal({ kind: 'policy-consent-v1', host: `127.0.0.1:${port}`, version: '2026.12.03-1', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now()/1000) });

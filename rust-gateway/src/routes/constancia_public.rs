@@ -22,7 +22,7 @@
 use serde_json::{json, Map, Value};
 
 use super::{Fut, Route};
-use crate::core::constancia_db::{self, Db};
+use crate::core::constancia_public_db::{self, Db};
 use crate::core::constancia_lib::{self as lib, h};
 use crate::core::env::Env;
 use crate::core::router_steps::{head_without_body, with_default_content_type};
@@ -159,7 +159,7 @@ async fn prepare(ctx: &Ctx, page: Page) -> Step<Prepared> {
         }
         Page::Badge(number) => {
             blocking(move || {
-                let db = step!(constancia_db::open(&env));
+                let db = step!(constancia_public_db::open(&env));
                 match db.status(&number) {
                     Ok(Some(Some(status))) => Step::Go(Prepared::Badge { number, status: Some(status), domain }),
                     Ok(None) => Step::Go(Prepared::Badge { number, status: None, domain }),
@@ -170,7 +170,7 @@ async fn prepare(ctx: &Ctx, page: Page) -> Step<Prepared> {
         }
         Page::Verify(number) => {
             blocking(move || {
-                let db = step!(constancia_db::open(&env));
+                let db = step!(constancia_public_db::open(&env));
                 match db.status(&number) {
                     Ok(None) => Step::Go(Prepared::NotFound(not_found_page(&domain))),
                     _ => Step::Php, // an existing constancia: its verification stays in PHP
@@ -181,12 +181,12 @@ async fn prepare(ctx: &Ctx, page: Page) -> Step<Prepared> {
         Page::Lote | Page::Manifiesto => {
             let (tpl, kind) = if page == Page::Lote { (TPL_LOTE, "batch_page") } else { (TPL_MANIFIESTO, "manifest_page") };
             let html = tpl.replace(DOMAIN_MARK, &domain);
-            blocking(move || Step::Go(Prepared::Counted { html, kind, db: step!(constancia_db::open(&env)) })).await
+            blocking(move || Step::Go(Prepared::Counted { html, kind, db: step!(constancia_public_db::open(&env)) })).await
         }
         Page::Constancias => {
             blocking(move || {
-                let db = step!(constancia_db::open(&env));
-                let counts = (|| -> constancia_db::Res<Option<[i64; 4]>> {
+                let db = step!(constancia_public_db::open(&env));
+                let counts = (|| -> constancia_public_db::Res<Option<[i64; 4]>> {
                     // constanciaOtsSchema() would create the table or add its column: only when both exist is it a read.
                     if !db.table_exists("ots_proofs")? || !db.column_exists("ots_proofs", "bitcoin_height")? {
                         return Ok(None);
@@ -365,8 +365,8 @@ fn vocab(domain: &str) -> String {
 
 /// `constanciaTransparencyData()` and `constanciaTransparencyPage()` while the ledger has no anchor yet.
 fn transparency(env: &Env, domain: &str) -> Step<Prepared> {
-    let db = step!(constancia_db::open(env));
-    let data = (|| -> constancia_db::Res<Option<String>> {
+    let db = step!(constancia_public_db::open(env));
+    let data = (|| -> constancia_public_db::Res<Option<String>> {
         // constanciaAnchorSchema() and constanciaOtsSchema() must find everything they create already there (reads only).
         for (kind, name) in [("table", "ledger_anchors"), ("trigger", "ledger_anchors_no_update"), ("trigger", "ledger_anchors_no_delete"), ("index", "ledger_anchors_position"), ("table", "ots_proofs")] {
             if !db.object_exists(kind, name)? {

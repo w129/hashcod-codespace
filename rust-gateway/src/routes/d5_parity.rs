@@ -78,7 +78,10 @@ pub fn same_with(t: &mut Pair, label: &str, method: &str, target: &str, extra: &
     let ip = t.ip();
     let h = Pair::headers(&ip, extra);
     let mut p = t.php.send(method, target, &h, body);
-    let mut r = rust(&t.st, method, target, &h, body).reply();
+    let mut r = match rust(&t.st, method, target, &h, body) {
+        Out::Reply(r) => r,
+        Out::Php => panic!("{label}: Rust handed the request to PHP"),
+    };
     assert_eq!(r.header("content-encoding"), p.header("content-encoding"), "{label}: content-encoding");
     p.body = crate::core::api_php::decoded(&p.headers, &p.body);
     r.body = crate::core::api_php::decoded(&r.headers, &r.body);
@@ -185,4 +188,73 @@ fn parity_opencrypt() {
     let cut = format!(r#"{{"codes":[{{"code":"zz","label":"{}ñ"}}]}}"#, "a".repeat(199));
     assert!(t.is_php("POST", "/api/opencrypt/claim", json, cut.as_bytes()));
     assert!(t.is_php("POST", "/api/opencrypt/claim", &[("Content-Type", "application/json"), ("Authorization", "Bearer 0123456789abcdef0123")], br#"{"codes":[{"code":"new-one"}]}"#));
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// /api/cloudflare*
+
+/// Masks the random clearance token (cookie and body).
+fn mask_clearance(s: &str) -> String {
+    let mut out = mask(s);
+    for key in ["cf_clearance=", "\"clearance_token\": \""] {
+        if let Some(i) = out.find(key) {
+            let start = i + key.len();
+            let end = start + out[start..].find([';', '"']).unwrap_or(out.len() - start);
+            out.replace_range(start..end, "<C>");
+        }
+    }
+    out
+}
+
+#[test]
+fn parity_cloudflare() {
+    need_php!();
+    let _g = guard();
+    for keys in [false, true] {
+        let mut app = app();
+        if keys {
+            app.set("CF_TURNSTILE_SITE_KEY", "0x4AAAAAAA/site");
+            app.set("CF_TURNSTILE_SECRET_KEY", "\"0x4AAAAAAAsecret\"");
+        }
+        let mut t = Pair::new(&app, &[]);
+        let m = |s: &str| mask_clearance(s);
+        let json: &[(&str, &str)] = &[("Content-Type", "application/json")];
+        same_with(&mut t, "config", "GET", "/api/cloudflare/config", &[], b"", &m);
+        same_with(&mut t, "config gzip", "GET", "/api/cloudflare/config", &[("Accept-Encoding", "gzip")], b"", &m);
+        let dobj = app.app.join("data_storage/durable_objects");
+        assert!(!dobj.exists());
+        same_with(&mut t, "status", "GET", "/api/cloudflare/status", &[], b"", &m);
+        assert!(dobj.is_dir());
+        same_with(&mut t, "root", "POST", "/api/cloudflare", &[("Accept-Encoding", "deflate")], b"", &m);
+        t.same("OPTIONS", "OPTIONS", "/api/cloudflare/config", &[], b"");
+        for (label, body) in [
+            ("no body", &b""[..]), ("empty token", br#"{"token":"  "}"#), ("pass", br#"{"token":"1x00000000000000000000AA"}"#),
+            ("pass alt key", br#"{"cf-turnstile-response":"cf_test_pass_token"}"#), ("fail", br#"{"cf_turnstile_response":"2x00000000000000000000AB"}"#),
+            ("timeout", br#"{"token":"3x00000000000000000000FF"}"#), ("list", b"[1]"), ("false", br#"{"token":false}"#),
+        ] {
+            if keys || label == "no body" || label == "pass" {
+                let (p, r) = same_with(&mut t, label, "POST", "/api/cloudflare/turnstile/verify", json, body, &m);
+                if let Some(c) = r.header("set-cookie") {
+                    // The token is signed with the master pepper and names the client address.
+                    let tok = &c["cf_clearance=".len()..c.find(';').unwrap()];
+                    let (enc, sig) = tok.split_once('.').unwrap();
+                    let pepper = crate::core::supabase_local::sha256_hex(b"l8_auth_master_pepper_pqc_HASHCOD_PQC_MASTER_PEPPER_V1_2026_STABLE_SUPABASE_PERSISTENCE");
+                    assert_eq!(sig, crate::core::supabase_local::hmac_sha256_hex(pepper.as_bytes(), enc.as_bytes()));
+                    use base64::Engine;
+                    let payload: serde_json::Value = serde_json::from_slice(&base64::engine::general_purpose::URL_SAFE_NO_PAD.decode(enc).unwrap()).unwrap();
+                    let ptok = p.header("set-cookie").unwrap();
+                    let penc = &ptok["cf_clearance=".len()..ptok.find('.').unwrap()];
+                    let pp: serde_json::Value = serde_json::from_slice(&base64::engine::general_purpose::URL_SAFE_NO_PAD.decode(penc).unwrap()).unwrap();
+                    assert_eq!(payload["ip"], pp["ip"]);
+                }
+            }
+        }
+        // Cloudflare's own check, odd tokens, and paths api.php hands to later handlers stay in PHP.
+        if keys {
+            assert!(t.is_php("POST", "/api/cloudflare/turnstile/verify", json, br#"{"token":"real-token"}"#));
+            assert!(t.is_php("POST", "/api/cloudflare/turnstile/verify", json, br#"{"token":["x"]}"#));
+        }
+        assert!(t.is_php("GET", "/api/cloudflare/turnstile/verify", &[], b""));
+        assert!(super::route_for("/api/cloudflare/other").is_none());
+    }
 }

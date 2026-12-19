@@ -439,8 +439,9 @@ http://:{$PORT:8000} {
 	# TLS mutuo (scripts/notes-tls.sh crea los certificados en cada arranque). «route» fija el orden: primero se borran las cabeceras
 	# X-Notes-* que mande el navegador, luego la puerta, luego el motor.
 	handle /api/notes/* {
-		header Cache-Control "no-store, private"
-		header X-Robots-Tag "noindex, nofollow"
+		# «>» = se aplica al final y reemplaza: el motor también manda Cache-Control y no debe quedar repetido.
+		header >Cache-Control "no-store, private"
+		header >X-Robots-Tag "noindex, nofollow"
 		route {
 			request_header -X-Notes-Acct
 			request_header -X-Notes-Key

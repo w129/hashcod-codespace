@@ -449,9 +449,16 @@ fn parity_tokens() {
     let (p, r) = both(&php2, &st2, "GET", "/api/tokens/status", &cors, b"");
     assert_same("CORS origin (two Vary headers)", &p, &r);
     // What only PHP answers.
-    let mut gz = h.clone();
-    gz.push(("Accept-Encoding", "gzip, br"));
-    assert!(matches!(rust(&st, "GET", "/api/tokens/status", &gz, b""), Out::Php));
+    // Compressed by ob_gzhandler: the same coding and headers, and a body that decompresses to the same bytes.
+    for coding in ["gzip, br", "br, deflate"] {
+        let mut gz = h.clone();
+        gz.push(("Accept-Encoding", coding));
+        let (mut p, mut r) = both(&php, &st, "GET", "/api/tokens/status", &gz, b"");
+        assert_eq!(p.header("content-encoding"), r.header("content-encoding"));
+        p.body = crate::core::api_php::decoded(&p.headers, &p.body);
+        r.body = crate::core::api_php::decoded(&r.headers, &r.body);
+        assert_same(coding, &p, &r);
+    }
     std::fs::write(app.app.join(".env"), "X=1\n").unwrap();
     assert!(matches!(rust(&st, "GET", "/api/tokens/status", &h, b""), Out::Php));
 }

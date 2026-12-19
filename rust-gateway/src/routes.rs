@@ -47,6 +47,17 @@ mod text_editor;
 mod inbox;
 mod neural;
 mod vpn_gate;
+mod api_agents;
+mod forms_library;
+mod drawdb_share;
+mod hashcod_craft;
+mod api_prs;
+mod backend_runtime;
+mod api_platform_state;
+mod api_file_get;
+mod api_repo;
+#[cfg(test)]
+mod api_php_parity;
 
 pub type Fut<'a> = Pin<Box<dyn Future<Output = Step<Reply>> + Send + 'a>>;
 
@@ -87,6 +98,15 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = gitdock::route_for(path) { return Some(r); }
     if let Some(r) = gitdock::protocol_route_for(path) { return Some(r); }
     if let Some(r) = twindesk::route_for(path) { return Some(r); }
+    if let Some(r) = api_agents::route_for(path) { return Some(r); }
+    if let Some(r) = forms_library::route_for(path) { return Some(r); }
+    if let Some(r) = drawdb_share::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_craft::route_for(path) { return Some(r); }
+    if let Some(r) = api_prs::route_for(path) { return Some(r); }
+    if let Some(r) = backend_runtime::route_for(path) { return Some(r); }
+    if let Some(r) = api_platform_state::route_for(path) { return Some(r); }
+    if let Some(r) = api_file_get::route_for(path) { return Some(r); }
+    if let Some(r) = api_repo::route_for(path) { return Some(r); }
     None
 }
 
@@ -144,7 +164,7 @@ pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Bo
         out: Reply::new(),
         env: state.env.clone(),
     };
-    let prelude = if GATES_ONLY.contains(&path.as_str()) {
+    let prelude = if GATES_ONLY.contains(&path.as_str()) || core::api_php::runs_router_steps(&path) {
         core::gates::router_prelude_gates_only(state, &mut ctx).await
     } else {
         core::gates::router_prelude(state, &mut ctx).await

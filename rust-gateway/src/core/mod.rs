@@ -50,6 +50,8 @@ pub mod zlib_gzip;
 pub mod gitdock;
 pub mod toolbook;
 pub mod twindesk;
+pub mod api_php;
+pub mod php_text;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

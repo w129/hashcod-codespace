@@ -19,6 +19,7 @@ use crate::{Body, Peer, State};
 mod speedtest;
 mod opencrypt;
 mod cloudflare;
+mod threat_intel;
 mod constancia;
 mod constancia_public;
 mod public_paths;
@@ -87,6 +88,7 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = public_paths::route_for(path) { return Some(r); }
     if let Some(r) = opencrypt::route_for(path) { return Some(r); }
     if let Some(r) = cloudflare::route_for(path) { return Some(r); }
+    if let Some(r) = threat_intel::route_for(path) { return Some(r); }
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
     if let Some(r) = constancia::route_for(path) { return Some(r); }
     if let Some(r) = constancia_public::route_for(path) { return Some(r); }
@@ -156,6 +158,7 @@ fn self_prelude(path: &str) -> bool {
     if jupyter::self_prelude(path) { return true; }
     if opencrypt::self_prelude(path) { return true; }
     if cloudflare::self_prelude(path) { return true; }
+    if threat_intel::self_prelude(path) { return true; }
     false
 }
 

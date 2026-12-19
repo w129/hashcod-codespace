@@ -26,6 +26,10 @@ pub mod journal;
 pub mod visits;
 pub mod peak_report;
 pub mod habit;
+pub mod raas_php;
+pub mod raas;
+pub mod raas_ledger;
+pub mod ussd;
 
 pub use reply::Reply;
 

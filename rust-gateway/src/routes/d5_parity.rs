@@ -262,52 +262,8 @@ fn parity_cloudflare() {
 // ---------------------------------------------------------------------------------------------------------------------
 // threat-intel.php routes
 
-#[test]
-fn parity_threat_intel() {
-    need_php!();
-    let _g = guard();
-    let app = app();
-    let mut t = Pair::new(&app, &[]);
-    let m = |s: &str| mask(s);
-    let json: &[(&str, &str)] = &[("Content-Type", "application/json")];
-    let dir = app.app.join("data_storage/security/telemetry");
-    for target in ["/api/security/threat-telemetry", "/api/threat/telemetry", "/api/security/threat-intel", "/api/threat/status"] {
-        same_with(&mut t, target, "GET", target, &[("Accept-Encoding", "gzip")], b"", &m);
-    }
-    assert!(dir.is_dir());
-    // Files written by PHP's checks, plus edge values.
-    let events: Vec<String> = (0..60).map(|i| format!(r#"{{"id":"e{i}","score":{i},"ip":"203.0.113.{i}","ratio":0.5,"ua":"ñ/x"}}"#)).collect();
-    std::fs::write(dir.join("threat_events.json"), format!("[{}]", events.join(","))).unwrap();
-    std::fs::write(dir.join("threat_stats.json"), r#"{"total_checks":9,"cache_hits":2,"cache_misses":1,"blocked":3,"extra":{"a":1.25}}"#).unwrap();
-    std::fs::write(dir.join("honeypot_bans.json"), r#"{"1.2.3.4":{"ip":"1.2.3.4","ban_expires":1}}"#).unwrap();
-    for target in ["/api/threat/telemetry", "/api/threat/status"] {
-        same_with(&mut t, target, "POST", target, &[], b"", &m);
-    }
-    std::fs::write(dir.join("threat_stats.json"), r#"{"cache_hits":0,"cache_misses":0}"#).unwrap();
-    std::fs::write(dir.join("threat_events.json"), "[]").unwrap();
-    std::fs::write(dir.join("honeypot_bans.json"), "0").unwrap();
-    same_with(&mut t, "zero stats", "GET", "/api/threat/telemetry", &[], b"", &m);
-    std::fs::write(dir.join("threat_stats.json"), "[]").unwrap();
-    same_with(&mut t, "list stats", "GET", "/api/threat/telemetry", &[], b"", &m);
-    // Merges and casts PHP does its own way.
-    for (file, raw) in [("threat_stats.json", r#"{"cache_hits":"2","cache_misses":1}"#), ("threat_stats.json", r#"[1]"#), ("threat_events.json", r#"{"a":1}"#)] {
-        std::fs::write(dir.join(file), raw).unwrap();
-        assert!(t.is_php("GET", "/api/threat/telemetry", &[], b""), "{raw}");
-        std::fs::write(dir.join(file), "[]").unwrap();
-    }
-    // The reputation check.
-    same_with(&mut t, "GET check", "GET", "/api/threat/check-ip", &[], b"", &m);
-    for (label, body) in [("private", &br#"{"ip":"10.1.2.3"}"#[..]), ("loopback", br#"{"ip":" ::1 "}"#), ("invalid", br#"{"ip":"not-an-ip"}"#), ("doc range", br#"{"ip":"203.0.113.9","force_refresh":true}"#), ("number", br#"{"ip":5}"#)] {
-        same_with(&mut t, label, "POST", "/api/security/reputation-check", json, body, &m);
-    }
-    // The client's own address, whose record PHP's entry check stored on first sight.
-    same_with(&mut t, "own address", "POST", "/api/threat/check-ip", json, b"{}", &m);
-    same_with(&mut t, "own address (bad JSON)", "POST", "/api/threat/check-ip", json, b"{", &m);
-    assert!(t.is_php("POST", "/api/threat/check-ip", json, br#"{"bypass_cache":1}"#));
-    assert!(t.is_php("POST", "/api/threat/check-ip", json, br#"{"ip":"8.8.8.8"}"#));
-    assert!(t.is_php("POST", "/api/threat/check-ip", json, br#"{"ip":["8.8.8.8"]}"#));
-    assert!(super::route_for("/api/honeypot/debug").is_none());
-}
+// The threat-intel routes (/api/threat/*, /api/security/threat-*, /api/honeypot/*) were withdrawn from this batch and stay in PHP
+// for now; their port and parity test live on branch rust/l4-d5 to be finished later.
 
 // ---------------------------------------------------------------------------------------------------------------------
 // /api/do/*

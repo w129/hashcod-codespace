@@ -37,7 +37,6 @@ mod issue_tickets;
 mod d4_parity;
 mod opencrypt;
 mod cloudflare;
-mod threat_intel;
 mod durable_objects;
 mod gateway;
 mod upload;
@@ -118,7 +117,6 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = issue_tickets::route_for(path) { return Some(r); }
     if let Some(r) = opencrypt::route_for(path) { return Some(r); }
     if let Some(r) = cloudflare::route_for(path) { return Some(r); }
-    if let Some(r) = threat_intel::route_for(path) { return Some(r); }
     if let Some(r) = durable_objects::route_for(path) { return Some(r); }
     if let Some(r) = gateway::route_for(path) { return Some(r); }
     if let Some(r) = upload::route_for(path) { return Some(r); }
@@ -205,7 +203,6 @@ fn self_prelude(path: &str) -> bool {
     if consigna::self_prelude(path) { return true; }
     if opencrypt::self_prelude(path) { return true; }
     if cloudflare::self_prelude(path) { return true; }
-    if threat_intel::self_prelude(path) { return true; }
     if durable_objects::self_prelude(path) { return true; }
     if gateway::self_prelude(path) { return true; }
     if upload::self_prelude(path) { return true; }

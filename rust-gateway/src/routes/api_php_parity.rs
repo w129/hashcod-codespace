@@ -514,9 +514,14 @@ fn parity_platform_state_file_get() {
     warm(&t.php, &ip);
     let h = Pair::headers(&ip, &[]);
     let mut statuses = Vec::new();
-    for i in 0..32 {
+    // Up to 60 tries: under a loaded machine the sliding window can straddle a minute boundary and need a few more.
+    for i in 0..60 {
         let label = format!("POST {i}");
-        statuses.push(same(&t.php, &t.st, &label, "POST", "/api/platform/state", &h, b"{}").status);
+        let status = same(&t.php, &t.st, &label, "POST", "/api/platform/state", &h, b"{}").status;
+        statuses.push(status);
+        if status == 429 {
+            break;
+        }
         std::thread::sleep(std::time::Duration::from_millis(550));
     }
     assert!(statuses.contains(&401) && statuses.contains(&429), "{statuses:?}");

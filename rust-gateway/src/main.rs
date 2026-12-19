@@ -30,7 +30,14 @@ mod seal;
 pub struct State {
     pub upstream: String,
     pub client: Client<HttpConnector, Body>,
+    /// Reusable HTTPS client for the Supabase edge function (core/hcs.rs).
+    pub edge: core::hcs::Edge,
+    pub env: Arc<core::env::Env>,
 }
+
+/// TCP peer of the connection a request came on (Caddy), PHP's `REMOTE_ADDR`; set as a request extension.
+#[derive(Clone, Copy)]
+pub struct Peer(pub std::net::IpAddr);
 
 fn env_or(name: &str, default: &str) -> String {
     std::env::var(name).ok().filter(|v| !v.trim().is_empty()).unwrap_or_else(|| default.to_string())
@@ -70,7 +77,7 @@ pub fn strip_hop_by_hop(headers: &mut HeaderMap) {
     headers.remove("keep-alive");
 }
 
-async fn proxy(state: &State, req: Request<Incoming>) -> Response<Body> {
+pub async fn proxy(state: &State, req: Request<Body>) -> Response<Body> {
     let (mut parts, body) = req.into_parts();
     let path_and_query = parts.uri.path_and_query().map(|p| p.as_str()).unwrap_or("/");
     let uri: Uri = match format!("http://{}{}", state.upstream, path_and_query).parse() {
@@ -79,7 +86,7 @@ async fn proxy(state: &State, req: Request<Incoming>) -> Response<Body> {
     };
     parts.uri = uri;
     strip_hop_by_hop(&mut parts.headers);
-    match state.client.request(Request::from_parts(parts, body.boxed())).await {
+    match state.client.request(Request::from_parts(parts, body)).await {
         Ok(response) => {
             let (mut parts, body) = response.into_parts();
             strip_hop_by_hop(&mut parts.headers);
@@ -92,7 +99,8 @@ async fn proxy(state: &State, req: Request<Incoming>) -> Response<Body> {
     }
 }
 
-async fn handle(state: Arc<State>, req: Request<Incoming>) -> Result<Response<Body>, Infallible> {
+async fn handle(state: Arc<State>, peer: std::net::IpAddr, mut req: Request<Incoming>) -> Result<Response<Body>, Infallible> {
+    req.extensions_mut().insert(Peer(peer));
     match routes::answer(&state, req).await {
         Ok(response) => Ok(response),
         Err(req) => Ok(proxy(&state, req).await),
@@ -106,10 +114,10 @@ async fn serve(listener: TcpListener, upstream: String) {
     let client = Client::builder(TokioExecutor::new())
         .pool_idle_timeout(Duration::from_secs(30))
         .build(connector);
-    let state = Arc::new(State { upstream, client });
+    let state = Arc::new(State { upstream, client, edge: core::hcs::Edge::new(), env: Arc::new(core::env::Env::from_process()) });
 
     loop {
-        let (stream, _) = match listener.accept().await {
+        let (stream, peer) = match listener.accept().await {
             Ok(pair) => pair,
             Err(error) => {
                 eprintln!("[gateway] accept error: {error}");
@@ -120,7 +128,8 @@ async fn serve(listener: TcpListener, upstream: String) {
         let _ = stream.set_nodelay(true);
         let state = state.clone();
         tokio::spawn(async move {
-            let service = service_fn(move |req| handle(state.clone(), req));
+            let peer_ip = peer.ip();
+            let service = service_fn(move |req| handle(state.clone(), peer_ip, req));
             if let Err(error) = http1::Builder::new()
                 .keep_alive(true)
                 .serve_connection(TokioIo::new(stream), service)

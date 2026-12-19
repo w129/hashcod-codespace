@@ -165,9 +165,9 @@ async fn upload(accepted: &Response<Incoming>, mut body: Incoming) -> Response<B
     json(accepted, StatusCode::OK, format!(r#"{{"ok":true,"bytes":{bytes}}}"#))
 }
 
-pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Body>, Request<Incoming>> {
+pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Body>, Request<Body>> {
     if req.method() == Method::GET {
-        let Some(size) = download_size(req.uri().query()) else { return Err(req) };
+        let Some(size) = download_size(req.uri().query()) else { return Err(req.map(|b| b.boxed())) };
         return Ok(match gate(state, &req).await {
             Ok(accepted) => download(&accepted, size),
             Err(refusal) => refusal,
@@ -180,7 +180,7 @@ pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Bo
         };
         return Ok(upload(&accepted, req.into_body()).await);
     }
-    Err(req) // other methods: PHP answers 405
+    Err(req.map(|b| b.boxed())) // other methods: PHP answers 405
 }
 
 /// A tiny stream adapter: calls `next` until it returns `None`.

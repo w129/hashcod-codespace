@@ -31,4 +31,11 @@ Caddy :PORT ──► hashcod-gateway 127.0.0.1:8002 (Rust) ──► php -S 127
 2. Añadir una prueba que compare su respuesta con la de PHP para las mismas peticiones (estado, cabeceras y cuerpo).
 3. `cargo test --release` (también corre al construir la imagen).
 
-Primer paso (este): el gateway delante de PHP, sin rutas propias todavía.
+## Rutas ya en Rust
+
+| Ruta | Antes | Ahora |
+|---|---|---|
+| `/api/speedtest` (velocidad de internet) | Cada bajada (hasta 25 MB) o subida (hasta 16 MB) ocupaba el único proceso de PHP mientras duraba. Medido en local: la página de inicio tardó 2,7 s en responder durante una medición de 20 MB. | Los bytes van por Rust; PHP solo responde antes una comprobación (`?ping=1` con la misma petición: origen, cabeceras, bloqueos y el límite de 40 por minuto). Misma medición: la página de inicio responde en 6 ms. |
+
+`speedtest-api.php` sigue siendo quien decide quién puede medir, y sigue atendiendo `?ping=1`, los tamaños no válidos y la
+versión local sin gateway.

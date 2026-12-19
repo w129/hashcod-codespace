@@ -24,9 +24,9 @@ type Body = BoxBody<Bytes, hyper::Error>;
 
 mod routes;
 
-struct State {
-    upstream: String,
-    client: Client<HttpConnector, Incoming>,
+pub struct State {
+    pub upstream: String,
+    pub client: Client<HttpConnector, Body>,
 }
 
 fn env_or(name: &str, default: &str) -> String {
@@ -42,7 +42,7 @@ pub fn full(status: StatusCode, content_type: &'static str, body: impl Into<Byte
 }
 
 /// Hop-by-hop headers (RFC 9110 §7.6.1) belong to one connection and are not forwarded.
-fn strip_hop_by_hop(headers: &mut HeaderMap) {
+pub fn strip_hop_by_hop(headers: &mut HeaderMap) {
     let named: Vec<HeaderName> = headers
         .get_all(header::CONNECTION)
         .iter()
@@ -76,7 +76,7 @@ async fn proxy(state: &State, req: Request<Incoming>) -> Response<Body> {
     };
     parts.uri = uri;
     strip_hop_by_hop(&mut parts.headers);
-    match state.client.request(Request::from_parts(parts, body)).await {
+    match state.client.request(Request::from_parts(parts, body.boxed())).await {
         Ok(response) => {
             let (mut parts, body) = response.into_parts();
             strip_hop_by_hop(&mut parts.headers);
@@ -90,10 +90,10 @@ async fn proxy(state: &State, req: Request<Incoming>) -> Response<Body> {
 }
 
 async fn handle(state: Arc<State>, req: Request<Incoming>) -> Result<Response<Body>, Infallible> {
-    if let Some(response) = routes::answer(&req, &state.upstream).await {
-        return Ok(response);
+    match routes::answer(&state, req).await {
+        Ok(response) => Ok(response),
+        Err(req) => Ok(proxy(&state, req).await),
     }
-    Ok(proxy(&state, req).await)
 }
 
 async fn serve(listener: TcpListener, upstream: String) {

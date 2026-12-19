@@ -43,6 +43,7 @@ pub fn runs_router_steps(path: &str) -> bool {
         || path.starts_with("/api/backend-runtime/")
         || path.starts_with("/api/drawdb-share/gists")
         || path.starts_with("/api/constancia/")
+        || super::ai_relay::runs_router_steps(path)
 }
 
 /// What only PHP can answer exactly (see the module notes).

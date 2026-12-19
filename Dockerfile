@@ -219,6 +219,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends default-jre-hea
     && test -s /opt/opendataloader/opendataloader-pdf-cli.jar \
     && rm -rf /tmp/odl-pkg /root/.npm /var/lib/apt/lists/*
 ENV OPENDATALOADER_JAR=/opt/opendataloader/opendataloader-pdf-cli.jar
+# Class-data sharing for that jar (rust-gateway/src/routes/pdf_extract.rs runs the engine with OPENDATALOADER_JVM_OPTS): one
+# extraction at build time records the classes it loads, and every later run maps them instead of loading them again, about a
+# third faster per PDF. With this JDK or archive missing, -Xshare:auto just runs without it.
+COPY assets/forms/C35_Declaracion_de_originalidad.pdf /tmp/odl-train/input.pdf
+RUN mkdir -p /tmp/odl-train/out \
+    && (java -Xmx512m -XX:+UseSerialGC -XX:ArchiveClassesAtExit=/opt/opendataloader/odl.jsa -jar /opt/opendataloader/opendataloader-pdf-cli.jar \
+          --format pdf,json,markdown,html,text --output-dir /tmp/odl-train/out --image-output off --quiet /tmp/odl-train/input.pdf \
+        && test -s /tmp/odl-train/out/input.json && test -s /opt/opendataloader/odl.jsa && chmod 644 /opt/opendataloader/odl.jsa \
+        || echo "[odl] class-data sharing archive not created; the engine runs without it") \
+    && rm -rf /tmp/odl-train
+ENV OPENDATALOADER_JVM_OPTS="-XX:SharedArchiveFile=/opt/opendataloader/odl.jsa -Xshare:auto -XX:+UseSerialGC"
 
 # Configurar SSH con validación estricta y host key de GitHub fijada.
 RUN mkdir -p /root/.ssh /home/l8user/.ssh && \

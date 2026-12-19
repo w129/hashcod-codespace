@@ -25,6 +25,8 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 tower-service = "0.3"
 # Argon2id for the USSD PIN (core/ussd.rs): the same PHC string PHP's password_hash(PASSWORD_ARGON2ID) writes.
 argon2 = { version = "0.5", default-features = false, features = ["alloc", "password-hash"] }
+# gzip/deflate of the api.php responses that PHP compresses with ob_gzhandler (core/api_php.rs): pure-Rust backend.
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 
 [profile.release]
 opt-level = 3

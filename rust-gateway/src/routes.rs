@@ -127,7 +127,7 @@ pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Bo
         out: Reply::new(),
         env: state.env.clone(),
     };
-    let prelude = if GATES_ONLY.contains(&path.as_str()) {
+    let prelude = if GATES_ONLY.contains(&path.as_str()) || core::api_php::runs_router_steps(&path) {
         core::gates::router_prelude_gates_only(state, &mut ctx).await
     } else {
         core::gates::router_prelude(state, &mut ctx).await

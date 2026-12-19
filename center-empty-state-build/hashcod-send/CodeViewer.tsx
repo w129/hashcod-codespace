@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Highlight } from 'prism-react-renderer';
 import { MarkdownPrism } from '../markdown-highlight-prism.js';
-import ViewerShell from './ViewerShell.jsx';
+import ViewerShell from './ViewerShell.tsx';
 import './viewers.css';
-import { CodeViewIcon } from './icons.jsx';
+import { CodeViewIcon } from './icons.tsx';
 
 // Code viewer for received source/data files (JSON, JS, Python, YAML…). Highlighting is the platform's
 // Control UI Markdown setup (prism-react-renderer + the vendored Prism grammars in

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Calculator, ChevronDown, ChevronLeft, ChevronRight, Sigma } from 'lucide-react';
-import { MathFormula } from './MarkdownMath.jsx';
+import { MathFormula } from './MarkdownMath.tsx';
 import { importMathML, exportMathML } from './wiris-mathml.js';
 import { evaluateFormula, FORMULA_FUNCTIONS } from './formula-client.js';
 import symbols from './math-symbols.json';

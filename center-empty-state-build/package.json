@@ -1,8 +1,9 @@
 {
   "private": true,
   "scripts": {
-    "build:ninjatrader8": "esbuild ninjatrader8/entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../ninjatrader8/panel.bundle.js --define:process.env.NODE_ENV='\"production\"'",
-    "build": "node ../scripts/build-markdown-fonts.cjs && node build-typography.cjs && node ../scripts/build-math-symbols.cjs && node build-math-assets.cjs && node build-entry-split.cjs && esbuild admin-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/admin-dashboard.bundle.js --define:process.env.NODE_ENV='\"production\"' --external:/assets/* --external:/components/markdown/* && esbuild ninjatrader8/entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../ninjatrader8/panel.bundle.js --define:process.env.NODE_ENV='\"production\"' && esbuild location/map-engine.js --bundle --minify --format=iife --target=es2020 --outfile=../components/hashcod-location-map.bundle.js --define:process.env.NODE_ENV='\"production\"' && node build-map-worker.cjs && esbuild pdf-engine.js --bundle --minify --format=iife --target=es2022 --outfile=../components/file-vault-pdf.bundle.js && node build-pdf-assets.cjs && node build-markdown-assets.cjs && node build-highlighting.cjs && node build-formula-worker.cjs"
+    "typecheck": "node typecheck-budget.cjs",
+    "build:ninjatrader8": "esbuild ninjatrader8/entry.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../ninjatrader8/panel.bundle.js --define:process.env.NODE_ENV='\"production\"'",
+    "build": "node ../scripts/build-markdown-fonts.cjs && node build-typography.cjs && node ../scripts/build-math-symbols.cjs && node build-math-assets.cjs && node build-entry-split.cjs && esbuild admin-entry.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/admin-dashboard.bundle.js --define:process.env.NODE_ENV='\"production\"' --external:/assets/* --external:/components/markdown/* && esbuild ninjatrader8/entry.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../ninjatrader8/panel.bundle.js --define:process.env.NODE_ENV='\"production\"' && esbuild location/map-engine.js --bundle --minify --format=iife --target=es2020 --outfile=../components/hashcod-location-map.bundle.js --define:process.env.NODE_ENV='\"production\"' && node build-map-worker.cjs && esbuild pdf-engine.js --bundle --minify --format=iife --target=es2022 --outfile=../components/file-vault-pdf.bundle.js && node build-pdf-assets.cjs && node build-markdown-assets.cjs && node build-highlighting.cjs && node build-formula-worker.cjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.5.11",
@@ -36,8 +37,11 @@
   },
   "devDependencies": {
     "@tailwindcss/typography": "0.5.20",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "esbuild": "^0.25.0",
-    "tailwindcss": "3.4.19"
+    "tailwindcss": "3.4.19",
+    "typescript": "^5.9.3"
   },
   "overrides": {
     "micromark-extension-math": {

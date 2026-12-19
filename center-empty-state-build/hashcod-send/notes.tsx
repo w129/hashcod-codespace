@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Highlight } from '../animate-ui/highlight';
-import { Markdown } from '../control-ui/markdown.jsx';
-import { NoteIcon } from './icons.jsx';
+import { Markdown } from '../control-ui/markdown.tsx';
+import { NoteIcon } from './icons.tsx';
 import { API } from './upload.js';
 import './notes.css';
 

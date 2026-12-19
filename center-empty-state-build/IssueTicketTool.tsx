@@ -5,8 +5,8 @@ import { Dialog, DialogContent } from './arc/dialog/dialog';
 import { Button } from './arc/button/button';
 import { EmptyState } from './arc/empty-state/empty-state';
 import { Tooltip } from './arc/tooltip/tooltip';
-import IssueTicketIcon from './IssueTicketIcon.jsx';
-import IssueTicketPass, { TICKET_STATUS, extension, ticketDay, ticketSize, ticketTime } from './IssueTicketPass.jsx';
+import IssueTicketIcon from './IssueTicketIcon.tsx';
+import IssueTicketPass, { TICKET_STATUS, extension, ticketDay, ticketSize, ticketTime } from './IssueTicketPass.tsx';
 import './arc/foundation.css';
 import './issue-ticket-tool.css';
 

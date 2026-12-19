@@ -19,7 +19,7 @@ const path = require('node:path');
     { src: `${src}#javascript:x` }, { src: `/apps/open-design/?origin=${encodeURIComponent('https://other.example.com')}` },
   ]) assert.throws(() => openDesignSession({ ...valid, ...patch }, 'https://hashcod.example.com'), /sesión segura/);
   assert.throws(() => openDesignSession(null, 'https://hashcod.example.com'), /sesión segura/);
-  const panel = fs.readFileSync(path.resolve(__dirname, '../../center-empty-state-build/ToolbookPanel.jsx'), 'utf8');
+  const panel = fs.readFileSync(path.resolve(__dirname, '../../center-empty-state-build/ToolbookPanel.tsx'), 'utf8');
   const entries = [...panel.matchAll(/^  '([1-4]-[1-4])': \{ label:/gm)].map(match => match[1]);
   assert.equal(entries.length, 13);
   assert.equal(entries[12], '4-1');

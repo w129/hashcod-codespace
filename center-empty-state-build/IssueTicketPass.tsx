@@ -17,7 +17,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ShieldAlert, ShieldCheck } from 'lucide-react';
-import IssueTicketIcon from './IssueTicketIcon.jsx';
+import IssueTicketIcon from './IssueTicketIcon.tsx';
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
 /** Radio de las muescas a cada lado de la línea de corte, en px. */

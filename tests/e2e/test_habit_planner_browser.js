@@ -1,5 +1,5 @@
 'use strict';
-// «Tu hora en Hashcod» (center-empty-state-build/habit/HabitPlanner.jsx), real de punta a punta: router.php por HTTPS (php-cgi, con su
+// «Tu hora en Hashcod» (center-empty-state-build/habit/HabitPlanner.tsx), real de punta a punta: router.php por HTTPS (php-cgi, con su
 // CSP), platform-habit-lib.php con su almacén de archivos, Horas pico real y Chromium con una cuenta con sesión en Santo Domingo.
 //  - está donde estaba el Mercado (y el Mercado ya no está en la pantalla);
 //  - el dial: anillos de tu reloj y de la plataforma, «Buscar la mejor hora» (nunca en una pausa TBU), teclado y puntero;

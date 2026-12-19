@@ -10,8 +10,8 @@ import {
   Loader2,
   X,
 } from 'lucide-react';
-import { CopyButton } from './AnimateUi.jsx';
-import { PadlockIcon, SHADOW_WHATSAPP_URL, WhatsAppIcon } from './UnlockDialog.jsx';
+import { CopyButton } from './AnimateUi.tsx';
+import { PadlockIcon, SHADOW_WHATSAPP_URL, WhatsAppIcon } from './UnlockDialog.tsx';
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
 const codeCache = new Map();

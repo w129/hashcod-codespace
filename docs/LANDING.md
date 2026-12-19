@@ -4,7 +4,7 @@ Pantalla de bienvenida para visitantes sin sesión, antes del flujo de autentica
 
 ## Diseño
 
-- Archivo principal: center-empty-state-build/Landing.jsx; WebGL2 DitherField en DitherField.tsx; CSS en landing.css.
+- Archivo principal: center-empty-state-build/Landing.tsx; WebGL2 DitherField en DitherField.tsx; CSS en landing.css.
 - Fondo blanco, patrón horizon de Magic UI, tramado Bayer negro y gris, respuesta al puntero.
 - Ocupa la pantalla completa. Sustituye toda la portada anterior: sin navegación, mascota, métricas, secciones o pie.
 - Título en inglés: Ready for a shift toward ensuring quality and tokenization in what you create with AI?

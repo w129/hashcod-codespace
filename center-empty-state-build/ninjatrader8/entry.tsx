@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { NinjaTraderApp } from './NinjaTraderApp.jsx';
+import { NinjaTraderApp } from './NinjaTraderApp.tsx';
 
 function readInitialData(root) {
   let scripts = [];

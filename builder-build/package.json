@@ -4,6 +4,6 @@
   "type": "module",
   "description": "Constructor visual de páginas (Toolbook, círculo 8): se sirve como app estática en /apps/builder/.",
   "scripts": { "build": "node build.mjs" },
-  "dependencies": { "react": "19.1.0", "react-dom": "19.1.0" },
-  "devDependencies": { "esbuild": "0.25.5" }
+  "dependencies": { "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": { "esbuild": "0.28.2" }
 }

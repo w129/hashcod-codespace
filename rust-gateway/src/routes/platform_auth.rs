@@ -10,18 +10,25 @@
 //!   daily limit, GoTrue's admin API, the pass cookie), the session cookie and the policy acceptance written into the
 //!   account (`policyConsentOnLogin`);
 //! - `POST confirm-recovery`: the pending cookie, the recovery record written into the account, the session, the
-//!   sign-in history and the last-login marker.
+//!   sign-in history and the last-login marker;
+//! - `POST login` with a service key: as above, then either a new recovery signature (ML-DSA-87, signed by PHP's own
+//!   Python helper `scripts/mldsa87_access.py`, run the same way through `core::pqa_crypto`) shown once with the pending
+//!   cookie, or the session, the policy acceptance written into the account and the sign-in history;
+//! - `POST recover`: the consent refusal, the limit, the service check, the password, the code, the per-account limit,
+//!   the account's record and the signature (verified by the helper), the new password and epoch, a new code and the
+//!   pending cookie.
 //!
-//! `Step::Php` (decided before anything is counted): `recover` (it verifies and signs ML-DSA-87 recovery signatures
-//! through PHP's Python helper), `pq-invite`, `pq-signup` and `pq-login` (key-file accounts: ML-DSA-87 + Ed448 keys
-//! minted and checked by PHP's Python helpers, stored in Supabase Storage); a login with a service key configured (it
-//! may have to mint a recovery signature, and `hashcodRecoveryReady()` may generate the platform's key pair); a login,
-//! guest entry or confirmation that would call GoTrue or start a session while the shared Redis state is configured
-//! (PHP's cache and last-login marker live there); a guest entry that would reach the account service when the
-//! policies file cannot be read as PHP reads it (its SHA-256 goes into the account); an array `action` in the query; a
-//! body serde_json cannot read as PHP does; for `session`: accounts required and nobody signed in (PHP then reads
-//! GoTrue's settings and the Turnstile configuration), the shared Redis state configured (the last-login marker may
-//! live there), and a last-login file PHP's `is_numeric` / `(int)` would read in a way not reproduced here.
+//! `Step::Php` (decided before anything is counted): `pq-invite`, `pq-signup` and `pq-login` (key-file accounts: ML-DSA-87
+//! + Ed448 keys minted and checked by PHP's Python helpers, stored in Supabase Storage, rental codes); a login or
+//! recovery with a service key whose platform key pair is not configured, or is kept only in the local vault while the
+//! shared store is on (PHP then generates it under a lock file, or promotes it to the shared store); a login with a
+//! service key when the policies file cannot be read as PHP reads it; a login, guest entry or confirmation that would
+//! call GoTrue or start a session while the shared Redis state is configured (PHP's cache and last-login marker live
+//! there); a guest entry that would reach the account service when the policies file cannot be read as PHP reads it
+//! (its SHA-256 goes into the account); an array `action` in the query; a body serde_json cannot read as PHP does; for
+//! `session`: accounts required and nobody signed in (PHP then reads GoTrue's settings and the Turnstile
+//! configuration), the shared Redis state configured (the last-login marker may live there), and a last-login file PHP's
+//! `is_numeric` / `(int)` would read in a way not reproduced here.
 //!
 //! Not reproduced: the per-process cache entries PHP writes after a sign-in (see `core::gotrue`).
 
@@ -31,6 +38,7 @@ use serde_json::{json, Value};
 
 use crate::core::platform_access::{self as pa, Visitor};
 use crate::core::gotrue::{self, Gotrue};
+use crate::core::pqa_crypto::{self, ActionKeys};
 use crate::core::turnstile::Turnstile;
 use crate::core::{auth, hcs, security, Ctx, Reply, Step};
 use crate::{step, State};
@@ -117,6 +125,8 @@ enum Post {
     Guest(Box<GuestPlan>),
     /// `confirm-recovery` past the limit.
     Confirm(Box<ConfirmPlan>),
+    /// `recover` past the limit, the service check, the password and the code's shape.
+    Recover(Box<RecoverPlan>),
 }
 
 /// What the account actions read, read before anything is counted.
@@ -134,6 +144,20 @@ struct LoginPlan {
     password: String,
     /// `(string)($body['turnstileToken'] ?? $body['cf_turnstile_response'] ?? '')`.
     token: String,
+    /// With a service key: the platform's signing pair (`hashcodRecoveryReady()`) and the policies' SHA-256 (what
+    /// `policyConsentOnLogin` may write into the account).
+    recovery: Option<(ActionKeys, String)>,
+}
+
+/// `recover` once the code parsed: `hashcodRecoveryParse()`'s uid and signature.
+struct RecoverPlan {
+    shared: Shared,
+    gotrue: Gotrue,
+    keys: ActionKeys,
+    uid: String,
+    sig: String,
+    raw: Vec<u8>,
+    password: String,
 }
 
 /// How `guestAccountEnter()` goes, decided from the cookies alone.
@@ -285,9 +309,27 @@ fn plan_post(ctx: &Ctx, body: &Value, now: i64) -> Step<Post> {
     };
     let field = |k: &str| crate::core::phpjson::get(body, k);
     match action {
-        // The recovery signature is ML-DSA-87, signed and verified by PHP's Python helper; the key-file accounts
-        // (pq-*) are minted, stored and checked the same way.
-        "recover" | "pq-invite" | "pq-signup" | "pq-login" => Step::Php,
+        // The key-file accounts (pq-*) are minted (ML-DSA-87 + Ed448), stored in Supabase Storage and checked by PHP.
+        "pq-invite" | "pq-signup" | "pq-login" => Step::Php,
+        "recover" => {
+            let shared = step!(shared(ctx));
+            let consent_ok = shared.consent.is_some();
+            let gotrue = step!(Gotrue::read(ctx));
+            // hashcodRecoveryReady(): the service key and the platform's key pair.
+            let keys = if gotrue.admin_key.is_empty() { None } else { Some(step!(pqa_crypto::action_keypair(ctx))) };
+            let then = match keys {
+                None => Post::Answer(json!({"ok": false, "error": "La recuperación no está disponible ahora."}), 503),
+                Some(_) if !password_ok(field("password")) => Post::Answer(json!({"ok": false, "error": "La contraseña nueva debe tener entre 8 y 72 caracteres."}), 400),
+                Some(keys) => match recovery_parse(field("code")) {
+                    None => Post::Answer(json!({"ok": false, "error": RECOVER_INVALID}), 400),
+                    Some((uid, sig, raw)) => {
+                        let password = field("password").and_then(Value::as_str).unwrap_or_default().to_string();
+                        Post::Recover(Box::new(RecoverPlan { shared, gotrue, keys, uid, sig, raw, password }))
+                    }
+                },
+            };
+            Step::Go(Post::Limited { consent_ok, bucket: "auth-recover", limit: 6, then: Box::new(then) })
+        }
         "logout" => {
             let visitor = step!(Visitor::read(ctx));
             Step::Go(Post::Logout { guest: visitor.session.as_ref().is_some_and(|s| s.guest_until > 0) })
@@ -300,11 +342,15 @@ fn plan_post(ctx: &Ctx, body: &Value, now: i64) -> Step<Post> {
                 Some(_) if !password_ok(field("password")) => Post::Answer(json!({"ok": false, "error": "La contraseña debe tener entre 8 y 72 caracteres."}), 400),
                 Some(_) if !consent_ok => Post::Answer(Value::Null, 0), // never reached: the consent refusal comes first
                 Some(email) => {
-                    // With a service key a login may have to mint a recovery signature (ML-DSA-87, PHP's helper) and
-                    // records itself in the account: PHP.
-                    if shared.visitor.has_admin_key {
-                        return Step::Php;
-                    }
+                    // With a service key a login may have to mint a recovery signature (ML-DSA-87, PHP's helper, run
+                    // here the same way), and it records itself and the policy acceptance in the account.
+                    let recovery = if shared.visitor.has_admin_key {
+                        let keys = step!(pqa_crypto::action_keypair(ctx));
+                        let Some(sha) = crate::core::policy_text::policies_sha256(&ctx.env.app_dir) else { return Step::Php };
+                        Some((keys, sha))
+                    } else {
+                        None
+                    };
                     let turnstile = step!(Turnstile::read(ctx));
                     let token = match field("turnstileToken").or_else(|| field("cf_turnstile_response")) {
                         None => String::new(),
@@ -315,7 +361,7 @@ fn plan_post(ctx: &Ctx, body: &Value, now: i64) -> Step<Post> {
                     };
                     let password = field("password").and_then(Value::as_str).unwrap_or_default().to_string();
                     let gotrue = step!(service(ctx));
-                    Post::Login(Box::new(LoginPlan { shared, gotrue, turnstile, email, password, token }))
+                    Post::Login(Box::new(LoginPlan { shared, gotrue, turnstile, email, password, token, recovery }))
                 }
             };
             Step::Go(Post::Limited { consent_ok, bucket: "auth-login", limit: 15, then: Box::new(then) })
@@ -467,6 +513,7 @@ async fn act(ctx: &mut Ctx, plan: Post, now: i64) -> Step<Reply> {
         Post::Login(plan) => login(ctx, *plan, now).await,
         Post::Guest(plan) => guest(ctx, *plan, now).await,
         Post::Confirm(plan) => confirm_recovery(ctx, *plan, now).await,
+        Post::Recover(plan) => recover(ctx, *plan, now).await,
     }
 }
 
@@ -494,7 +541,7 @@ fn auth_error(r: &gotrue::Answer) -> (u16, &'static str) {
 /// A login without a service key (so with no recovery signature and no sign-in history): Turnstile, GoTrue's password
 /// grant, the session cookie, the last-login marker.
 async fn login(ctx: &mut Ctx, plan: LoginPlan, now: i64) -> Step<Reply> {
-    let LoginPlan { shared, gotrue, turnstile, email, password, token } = plan;
+    let LoginPlan { shared, gotrue, turnstile, email, password, token, recovery } = plan;
     if turnstile.enabled {
         if token.is_empty() {
             return refuse(ctx, "Completa la verificación de Cloudflare antes de continuar.", 403);
@@ -521,9 +568,19 @@ async fn login(ctx: &mut Ctx, plan: LoginPlan, now: i64) -> Step<Reply> {
         return refuse(ctx, "El servicio de cuentas no respondió como se esperaba. Intenta de nuevo.", 503);
     };
     let f = gotrue::fields(&user);
+    if let Some((keys, _)) = recovery.as_ref().filter(|_| needs_recovery(&user)) {
+        let Some((code, record)) = recovery_prepare(ctx, keys, &uid, now).await else {
+            return refuse(ctx, "No se pudo generar tu firma de recuperación. Intenta de nuevo.", 503);
+        };
+        step!(pending_set(ctx, &shared, "session", &uid, &email, f.ca, f.ep, record, now));
+        return pa::halt(ctx, json!({"ok": true, "signedIn": false, "pending": true, "recoveryCode": code}), 200);
+    }
     step!(gotrue::start_raw(ctx, &shared.visitor.secret, &shared.visitor.host, &uid, &email, &f, now));
-    // policyConsentOnLogin and hashcodAuthRecordLogin write to the account only with a service key, which this path
-    // does not have.
+    // policyConsentOnLogin and hashcodAuthRecordLogin write to the account only with a service key.
+    if let (Some((_, sha)), Some(here)) = (&recovery, &shared.consent) {
+        gotrue::consent_on_login(&gotrue, &uid, &user, &shared.version, here, Some(sha)).await;
+    }
+    gotrue.record_login(&uid, "e", now).await;
     gotrue::session_alert_note(ctx, &uid, now);
     pa::halt(ctx, json!({"ok": true, "signedIn": true, "email": email}), 200)
 }
@@ -612,6 +669,126 @@ async fn confirm_recovery(ctx: &mut Ctx, plan: ConfirmPlan, now: i64) -> Step<Re
     gotrue.record_login(&p.uid, "e", now).await;
     gotrue::session_alert_note(ctx, &p.uid, now);
     pa::halt(ctx, json!({"ok": true, "signedIn": true, "email": p.email_raw}), 200)
+}
+
+const RECOVER_INVALID: &str = "La firma de recuperación no es válida o ya se usó. Si la perdiste, escribe al soporte.";
+
+/// `hashcodRecoveryParse($code)`: `HC-REC1.<uid>.<signature>`, whitespace removed; the uid, the signature as sent and
+/// its 4627 bytes.
+fn recovery_parse(code: Option<&Value>) -> Option<(String, String, Vec<u8>)> {
+    let Some(Value::String(code)) = code else { return None };
+    let code: String = code.chars().filter(|c| !matches!(c, ' ' | '\t' | '\n' | '\x0B' | '\x0C' | '\r')).collect();
+    let rest = code.strip_prefix("HC-REC1.").filter(|_| code.len() <= 6400)?;
+    let (uid, sig) = rest.split_once('.')?;
+    if !gotrue::is_uuid_lower(uid) {
+        return None;
+    }
+    let raw = crate::core::env::php_base64_decode_strict(sig.as_bytes()).filter(|r| r.len() == 4627)?;
+    Some((uid.to_string(), sig.to_string(), raw))
+}
+
+/// `isset($v[$k])`: present and not null.
+fn isset<'v>(v: Option<&'v Value>, k: &str) -> Option<&'v Value> {
+    v.and_then(|v| crate::core::phpjson::get(v, k)).filter(|x| !x.is_null())
+}
+
+/// `hashcodAuthNeedsRecovery($user)`: a password account without a recovery signature.
+fn needs_recovery(user: &Value) -> bool {
+    let meta = isset(Some(user), "app_metadata");
+    if isset(meta, "hashcod_guest").is_some() {
+        return false;
+    }
+    if let Some(Value::String(e)) = crate::core::phpjson::get(user, "email") {
+        if e.to_ascii_lowercase().ends_with("@accounts.hashcod.internal") {
+            return false;
+        }
+    }
+    let providers = meta.and_then(|m| crate::core::phpjson::get(m, "providers")).filter(|p| crate::core::phpjson::is_array(p));
+    let email = providers.is_some_and(|p| crate::core::phpjson::values(p).iter().any(|v| v.as_str() == Some("email")));
+    email && isset(meta, "hashcod_recovery").is_none()
+}
+
+/// `hashcodAuthB64u(random_bytes($n))`.
+fn random_b64u(n: usize) -> String {
+    use base64::Engine;
+    let mut b = vec![0u8; n];
+    getrandom::getrandom(&mut b).expect("the OS random source is available");
+    base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(b)
+}
+
+/// `hashcodRecoveryPrepare($uid)` (recovery is ready): the code shown once and the record the account keeps once it is
+/// confirmed.
+async fn recovery_prepare(ctx: &Ctx, keys: &ActionKeys, uid: &str, now: i64) -> Option<(String, Value)> {
+    let nonce = random_b64u(24);
+    let sig = pqa_crypto::sign_message(&ctx.env.app_dir, keys, &format!("hashcod|account-recovery|v1|{uid}|{nonce}|{now}")).await?;
+    let raw = crate::core::env::php_base64_decode_strict(sig.as_bytes())?;
+    let sha: String = <sha2::Sha256 as sha2::Digest>::digest(&raw).iter().map(|b| format!("{b:02x}")).collect();
+    Some((format!("HC-REC1.{uid}.{sig}"), json!({"v": 1, "nonce": nonce, "issued": now, "sig_sha256": sha})))
+}
+
+/// `hashcodAuthPendingSet($mode, $uid, $email, $fields, $record)`: the signed cookie, 15 minutes, this path only.
+#[allow(clippy::too_many_arguments)]
+fn pending_set(ctx: &mut Ctx, shared: &Shared, mode: &str, uid: &str, email: &str, ca: i64, ep: i64, record: Value, now: i64) -> Step<()> {
+    let exp = now + 900;
+    let sealed = step!(pa::seal_php(
+        &shared.visitor.secret,
+        &json!({"kind": "auth-pending-v1", "host": shared.visitor.host, "mode": mode, "uid": uid, "email": email, "ca": ca, "ep": ep, "record": record, "exp": exp})
+    ));
+    if let Some(cookie) = auth::setcookie_header("hashcod_auth_pending_v1", &sealed, exp, PATH, auth::is_https(ctx), true, "Strict", now) {
+        ctx.out.add_header("Set-Cookie", cookie);
+    }
+    Step::Go(())
+}
+
+/// `recover` past its first limit: the per-account limit, the code checked against the account and the platform key,
+/// the new password and epoch, and a new code waiting to be confirmed.
+async fn recover(ctx: &mut Ctx, plan: RecoverPlan, now: i64) -> Step<Reply> {
+    let RecoverPlan { shared, gotrue, keys, uid, sig, raw, password } = plan;
+    let digest = |b: &[u8]| -> String { <sha2::Sha256 as sha2::Digest>::digest(b).iter().map(|x| format!("{x:02x}")).collect() };
+    let key = format!("acct-{}", &digest(uid.as_bytes())[..24]);
+    let r = step!(security::rate_allow_sliding(ctx, "auth-recover-account", 5, 3600, Some(&key)));
+    if !r.allowed {
+        ctx.out.header("Retry-After", r.retry_after.to_string());
+        return refuse(ctx, "Demasiados intentos. Espera unos minutos e intenta de nuevo.", 429);
+    }
+    // hashcodRecoveryCheck
+    let path = format!("/users/{}", auth::raw_url_encode(&uid));
+    let r = gotrue.admin("GET", &path, None, 5).await;
+    let rec = r.data.as_ref().and_then(|u| isset(isset(Some(u), "app_metadata"), "hashcod_recovery")).filter(|r| crate::core::phpjson::is_array(r));
+    let get = |k: &str| rec.and_then(|r| crate::core::phpjson::get(r, k));
+    let shape = r.status == 200
+        && get("v").is_some_and(|v| v.as_i64() == Some(1) && (v.is_i64() || v.is_u64()))
+        && matches!(get("nonce"), Some(Value::String(_)))
+        && get("issued").is_some_and(|v| v.is_i64() || v.is_u64())
+        && matches!(get("sig_sha256"), Some(Value::String(_)));
+    if !shape || get("sig_sha256").and_then(Value::as_str) != Some(digest(&raw).as_str()) {
+        return refuse(ctx, RECOVER_INVALID, 400);
+    }
+    let (nonce, issued) = (get("nonce").and_then(Value::as_str).unwrap_or_default(), get("issued").and_then(Value::as_i64).unwrap_or_default());
+    if !pqa_crypto::verify(&ctx.env.app_dir, &keys, &format!("hashcod|account-recovery|v1|{uid}|{nonce}|{issued}"), &sig).await {
+        return refuse(ctx, RECOVER_INVALID, 400);
+    }
+    // hashcodRecoveryRedeem: hashcodAuthPatchMeta($uid, ['hashcod_epoch' => time()], ['password' => $password])
+    let cur = gotrue.admin("GET", &path, None, 5).await;
+    let Some(data) = cur.data.as_ref().filter(|_| cur.status == 200) else {
+        return refuse(ctx, "No se pudo actualizar la contraseña. Intenta de nuevo.", 503);
+    };
+    let mut patch = serde_json::Map::new();
+    patch.insert("hashcod_epoch".into(), json!(now));
+    let merged = gotrue::array_merge(&gotrue::php_array(crate::core::phpjson::get(data, "app_metadata")), &patch);
+    let put = gotrue.admin("PUT", &path, Some(&json!({"app_metadata": Value::Object(merged), "password": password})), 5).await;
+    if put.status != 200 {
+        return refuse(ctx, "No se pudo actualizar la contraseña. Intenta de nuevo.", 503);
+    }
+    let Some((code, record)) = recovery_prepare(ctx, &keys, &uid, now).await else {
+        return refuse(ctx, "No se pudo actualizar la contraseña. Intenta de nuevo.", 503);
+    };
+    step!(pending_set(ctx, &shared, "rotate", &uid, "", 0, 0, record, now));
+    pa::halt(
+        ctx,
+        json!({"ok": true, "recoveryCode": code, "pending": true, "message": "Contraseña actualizada. Guarda tu nueva firma de recuperación: cuando confirmes que la guardaste, la anterior deja de funcionar."}),
+        200,
+    )
 }
 
 fn random_hex(n: usize) -> String {

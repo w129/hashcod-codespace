@@ -63,6 +63,7 @@ pub mod app_files;
 pub mod gotrue;
 pub mod turnstile;
 pub mod policy_text;
+pub mod pqa_crypto;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

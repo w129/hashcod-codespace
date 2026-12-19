@@ -115,7 +115,8 @@ async fn parity_other_actions() {
     pair.both(handle, "login, no account service configured", "POST", PATH, &refs(&post("10.33.1.7", Some(consent.clone()))), br#"{"action":"login","email":"ana@example.com","password":"12345678"}"#, &mut out).await;
     pair.both(handle, "confirm-recovery, no pending step", "POST", PATH, &refs(&post("10.33.1.7", Some(consent.clone()))), br#"{"action":"confirm-recovery"}"#, &mut out).await;
     pair.both(handle, "confirm-recovery, no consent", "POST", PATH, &refs(&post("10.33.1.7", None)), br#"{"action":"confirm-recovery"}"#, &mut out).await;
-    for action in ["recover", "pq-invite", "pq-signup", "pq-login"] {
+    pair.both(handle, "recover, no service key", "POST", PATH, &refs(&post("10.33.1.8", Some(consent.clone()))), br#"{"action":"recover"}"#, &mut out).await;
+    for action in ["pq-invite", "pq-signup", "pq-login"] {
         let body = format!(r#"{{"action":"{action}"}}"#);
         assert!(pair.rust(handle, "POST", PATH, &refs(&post("10.33.1.8", Some(consent.clone()))), body.as_bytes()).await.is_none(), "{action}");
     }
@@ -163,3 +164,4 @@ async fn parity_guest_with_service_key() {
 }
 
 mod service;
+mod recovery;

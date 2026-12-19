@@ -18,6 +18,11 @@ use crate::{Body, Peer, State};
 
 mod speedtest;
 mod pdf_extract;
+mod constancia;
+mod constancia_public;
+mod public_paths;
+mod browser_apps;
+mod jupyter;
 mod platform_subscription;
 mod hfm_qr;
 mod file_code;
@@ -76,7 +81,12 @@ pub struct Route {
 
 /// The table of ported routes, by exact path. Route modules register themselves here.
 fn route_for(path: &str) -> Option<Route> {
+    if let Some(r) = public_paths::route_for(path) { return Some(r); }
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
+    if let Some(r) = constancia::route_for(path) { return Some(r); }
+    if let Some(r) = constancia_public::route_for(path) { return Some(r); }
+    if let Some(r) = browser_apps::route_for(path) { return Some(r); }
+    if let Some(r) = jupyter::route_for(path) { return Some(r); }
     if let Some(r) = raas::route_for(path) { return Some(r); }
     if let Some(r) = ussd::route_for(path) { return Some(r); }
     if let Some(r) = platform_period::route_for(path) { return Some(r); }
@@ -130,6 +140,18 @@ const GATES_ONLY: &[&str] = &[
     "/api/neural/estado", "/api/neural/sesion", "/api/neural/webhook", "/npm/hashcod-files.tgz", "/npm/hashcod-files-1.0.0.tgz",
 ];
 
+/// Routes (mostly pages outside /api/) whose handlers run every router.php step before their dispatch point themselves,
+/// with the core::gates / core::security functions, because neither prelude stops at the right place for them.
+/// Each route module adds its own test here, one line each.
+fn self_prelude(path: &str) -> bool {
+    if constancia_public::self_prelude(path) { return true; }
+    if public_paths::self_prelude(path) { return true; }
+    let _ = path;
+    if browser_apps::self_prelude(path) { return true; }
+    if jupyter::self_prelude(path) { return true; }
+    false
+}
+
 fn route_off(path: &str) -> bool {
     let off = std::env::var("HASHCOD_RUST_ROUTES_OFF").unwrap_or_default();
     off.split(',').map(str::trim).any(|p| p.eq_ignore_ascii_case("all") || p == path)
@@ -180,7 +202,7 @@ pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Bo
     };
     // GitDock's desktop protocol (/gitdock/*) is answered by router.php right after TRACE and the project hosts, before
     // every gate: its handler runs those first steps itself.
-    let prelude = if core::gates::sync_path(&path).starts_with("/gitdock/") {
+    let prelude = if core::gates::sync_path(&path).starts_with("/gitdock/") || self_prelude(&path) {
         Step::Go(())
     } else if GATES_ONLY.contains(&path.as_str()) || core::api_php::runs_router_steps(&path) {
         core::gates::router_prelude_gates_only(state, &mut ctx).await

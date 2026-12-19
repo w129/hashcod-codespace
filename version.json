@@ -1,16 +1,25 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.85.0",
+  "version": "200.86.0",
   "channel": "stable",
-  "publishedAt": "2026-12-19T04:54:36Z",
+  "publishedAt": "2026-12-19T04:58:30Z",
   "history": [
     {
-      "version": "200.85.0",
+      "version": "200.86.0",
       "channel": "stable",
-      "publishedAt": "2026-12-19T04:54:36Z",
+      "publishedAt": "2026-12-19T04:58:30Z",
       "title": "Extractor de PDF más rápido",
       "changes": [
         "El motor Java del extractor de PDF corre fuera del proceso de PHP y arranca con clases precargadas: cada análisis tarda un tercio menos y nadie espera detrás."
+      ]
+    },
+    {
+      "version": "200.85.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T04:43:33Z",
+      "title": "Lote 3 del servidor en Rust",
+      "changes": [
+        "Unas 60 rutas más pasan de PHP a Rust: la API pública de constancias, sus páginas públicas, las páginas y descargas públicas, las apps del navegador y Jupyter."
       ]
     },
     {
@@ -481,16 +490,6 @@
       "changes": [
         "Añadido botón de candado (Charm Icons) en la esquina derecha de la fila de 9 barras de ShadowRiskControl con icono oficial de WhatsApp a su izquierda enlazado al número de la plataforma (18294721257).",
         "Protegida en servidor la descarga (.cs), copia (/ninjatrader8/script) y vista de las 9 barras de RiskControlCash.cs mediante verificación con hash SHA-256 salado, rate-limit, validación same-origin y cookie firmada HttpOnly (POST /ninjatrader8/unlock y /ninjatrader8/lock)."
-      ]
-    },
-    {
-      "version": "200.62.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T23:50:00Z",
-      "title": "Edición directa de números y listas desplegables en ShadowRiskControl (NT8)",
-      "changes": [
-        "Corregida la escritura directa de números dentro del panel WPF en NinjaTrader 8 manejando dígitos (fila superior y NumPad), decimales, ':' en hora de reinicio, borrado y cursor en PreviewKeyDown con recálculo inmediato en TextChanged, sin disparar el buscador de instrumentos ('Press esc to cancel').",
-        "Añadidas listas desplegables (▾) con valores rápidos clicables inmunes al tema oscuro junto a los 15 campos numéricos de ShadowRiskControl."
       ]
     }
   ]

@@ -49,8 +49,13 @@ impl Reply {
         self
     }
 
-    pub fn into_response(self) -> Response<Body> {
-        let mut response = Response::new(Full::new(Bytes::from(self.body)).map_err(|never| match never {}).boxed());
+    pub fn into_response(mut self) -> Response<Body> {
+        // A file named by `file_body::stream` is sent from disk as it is read (the marker header is never sent).
+        let body = match super::file_body::take(&mut self) {
+            Some(path) => super::file_body::body(path),
+            None => Full::new(Bytes::from(self.body)).map_err(|never| match never {}).boxed(),
+        };
+        let mut response = Response::new(body);
         *response.status_mut() = StatusCode::from_u16(self.status).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR);
         let headers = response.headers_mut();
         for (name, value) in self.headers {

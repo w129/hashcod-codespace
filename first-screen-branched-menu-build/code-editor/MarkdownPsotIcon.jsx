@@ -1,5 +1,5 @@
 import React from 'react';
-// «Constancia PSOT»: insignia Markdown (M↓) y el icono de Formularios PSOT de la plataforma (center-empty-state-build/FormsIcon.jsx)
+// «Constancia PSOT»: insignia Markdown (M↓) y el icono de Formularios PSOT de la plataforma (center-empty-state-build/FormsIcon.tsx)
 // simplificado para 15 px: documento con esquina doblada y sello (punto), y el timbre de goma montado sobre su esquina inferior derecha.
 // Las líneas de texto y el doble anillo del original (trazos de 12/512) se quitan: a esta escala miden menos de medio píxel.
 // Insignia: marca oficial de Markdown (Dustin Curtis, CC0) con una muesca que sigue el contorno izquierdo del documento a 25 de

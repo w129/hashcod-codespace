@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { pdfEngine } from '../FilePreview.jsx';
-import ViewerShell from './ViewerShell.jsx';
+import { pdfEngine } from '../FilePreview.tsx';
+import ViewerShell from './ViewerShell.tsx';
 import './viewers.css';
-import { PdfViewIcon } from './icons.jsx';
+import { PdfViewIcon } from './icons.tsx';
 
 // PDF viewer for received PDFs, on the platform's own PDF.js engine (pdfjs-dist, the File Vault's
 // file-vault-pdf bundle: eval disabled, no XFA). One page at a time on a canvas, sized to the sheet's

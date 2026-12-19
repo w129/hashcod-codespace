@@ -5,11 +5,11 @@ import QRCode from 'qrcode';
 import HashcodSendIcon from './HashcodSendIcon';
 import { Progress } from './animate-ui/progress-radix';
 import { API, MAX_FILES, MAX_FILE, MAX_TOTAL, UploadAborted, uploadPackage, deletePackage, filesFromDrop, filesFromInput } from './hashcod-send/upload.js';
-import CodeViewer from './hashcod-send/CodeViewer.jsx';
-import MarkdownViewer, { MARKDOWN_VIEW_MAX } from './hashcod-send/MarkdownViewer.jsx';
-import PdfViewer from './hashcod-send/PdfViewer.jsx';
-import { CodeViewIcon, PdfViewIcon } from './hashcod-send/icons.jsx';
-import { NoteButton, NotePreview, NoteEditor, NoteReader, noteSeen } from './hashcod-send/notes.jsx';
+import CodeViewer from './hashcod-send/CodeViewer.tsx';
+import MarkdownViewer, { MARKDOWN_VIEW_MAX } from './hashcod-send/MarkdownViewer.tsx';
+import PdfViewer from './hashcod-send/PdfViewer.tsx';
+import { CodeViewIcon, PdfViewIcon } from './hashcod-send/icons.tsx';
+import { NoteButton, NotePreview, NoteEditor, NoteReader, noteSeen } from './hashcod-send/notes.tsx';
 import './tokenization.css';
 import './hashcod-send-tool.css';
 

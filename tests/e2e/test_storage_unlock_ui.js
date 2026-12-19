@@ -11,7 +11,7 @@ async function until(check, what = 'condition') { for (let i = 0; i < 600; i++) 
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'storage-ui-'));
   fs.writeFileSync(path.join(dir, 'entry.jsx'), `import React from 'react'; import { createRoot } from 'react-dom/client'; import { flushSync } from 'react-dom';
-    import StorageQuota from ${JSON.stringify(path.join(build, 'StorageQuota.jsx'))}; import StorageUnlockAdmin from ${JSON.stringify(path.join(build, 'StorageUnlockAdmin.jsx'))};
+    import StorageQuota from ${JSON.stringify(path.join(build, 'StorageQuota.tsx'))}; import StorageUnlockAdmin from ${JSON.stringify(path.join(build, 'StorageUnlockAdmin.tsx'))};
     function Admin() { const [ref, setRef] = React.useState(''); return <StorageUnlockAdmin reference={ref} onReference={setRef} />; }
     window.mountQuota = el => createRoot(el).render(<StorageQuota active={true} />); window.mountAdmin = el => createRoot(el).render(<Admin />);`);
   esbuild.buildSync({ entryPoints: [path.join(dir, 'entry.jsx')], bundle: true, format: 'iife', outfile: path.join(dir, 'out.js'), loader: { '.css': 'empty' }, nodePaths: [path.join(build, 'node_modules')],

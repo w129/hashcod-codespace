@@ -1,6 +1,6 @@
 import React, { useEffect, useCallback, useRef, useState } from 'react';
-import ViewerShell from './ViewerShell.jsx';
-import { CodeViewIcon } from './icons.jsx';
+import ViewerShell from './ViewerShell.tsx';
+import { CodeViewIcon } from './icons.tsx';
 import './viewers.css';
 
 export const MARKDOWN_VIEW_MAX=5*1024*1024;

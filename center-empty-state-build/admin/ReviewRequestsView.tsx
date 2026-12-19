@@ -2,10 +2,10 @@ import React, { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import ReviewChat from '../ReviewChat';
 import { ReviewIcon } from '../ReviewIcons';
-import CodeViewer from '../hashcod-send/CodeViewer.jsx';
-import PdfViewer from '../hashcod-send/PdfViewer.jsx';
-import ViewerShell from '../hashcod-send/ViewerShell.jsx';
-import { CodeViewIcon, PdfViewIcon } from '../hashcod-send/icons.jsx';
+import CodeViewer from '../hashcod-send/CodeViewer.tsx';
+import PdfViewer from '../hashcod-send/PdfViewer.tsx';
+import ViewerShell from '../hashcod-send/ViewerShell.tsx';
+import { CodeViewIcon, PdfViewIcon } from '../hashcod-send/icons.tsx';
 
 // Negocio > Revisar solicitudes: the requests ARE the documents users upload to Files. The administrator — and only
 // the administrator — opens them here without the file code (GET /api/admin/uploaded-files, /api/admin/uploaded-file;

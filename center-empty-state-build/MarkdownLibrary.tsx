@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, Download, FileText, HardDrive, Plus, Save, Search, ShieldCheck, Trash2, Upload, X } from 'lucide-react';
-import { Markdown } from './control-ui/markdown.jsx';
+import { Markdown } from './control-ui/markdown.tsx';
 import { openMarkdownStore } from './markdown-store.js';
 import MarkdownEditingTools from './MarkdownEditingTools';
 import YuqueImport from './YuqueImport';

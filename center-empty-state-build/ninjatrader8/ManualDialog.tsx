@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { AlertTriangle, CheckCircle2, FolderOpen, Terminal, Wrench, X } from 'lucide-react';
-import { AnimatedSegmentedControl, CopyButton } from './AnimateUi.jsx';
+import { AnimatedSegmentedControl, CopyButton } from './AnimateUi.tsx';
 
 const NT8_INDICATORS_PATH = 'Documentos\\NinjaTrader 8\\bin\\Custom\\Indicators\\';
 

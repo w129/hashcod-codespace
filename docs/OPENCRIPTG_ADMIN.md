@@ -13,7 +13,7 @@ buscador de la base de datos, etc.
 | Compilación | `Dockerfile`, etapa `opencriptg-builder` (Go 1.26) | Compila `opencriptg-web/cmd/desktop` a `/usr/local/bin/opencriptg-server`. El código no se copia a la web (`rm -rf /var/www/html/opencriptg-web`). |
 | Proceso | `docker-entrypoint.sh` | Restaura la copia cifrada (ver «Datos») y arranca el servidor como `l8user` en `127.0.0.1:8090` (no es accesible desde fuera) con `OCG_WEB_BASE=/admin/opencriptg` y `OCG_WEB_ORIGIN=https://hashcodcodespace.dev`. Si se cae, se reinicia. Registro en `/tmp/l8-opencriptg.log`. |
 | Puerta | `Caddyfile` (`handle /admin/opencriptg/*`) + `router.php` (`/api/admin/opencriptg-gate`) | Antes de **cada** petición, Caddy pregunta a PHP con `forward_auth`. PHP aplica `adminCredentialAuthorized()`, la misma comprobación que la página del panel (red autorizada + sesión o ticket de administrador). Sin permiso: 302 a `/` para páginas, 403 para el resto. Caddy quita las cookies de la plataforma antes de pasar la petición a OpencriptG. |
-| Panel | `center-empty-state-build/admin/OpencriptgView.jsx` | Vista «OpencriptG» del menú: muestra el programa en un iframe del mismo origen (`admin-dashboard.php` añade `frame-src 'self'` a su CSP), con «Recargar» y «Abrir en pestaña nueva». |
+| Panel | `center-empty-state-build/admin/OpencriptgView.tsx` | Vista «OpencriptG» del menú: muestra el programa en un iframe del mismo origen (`admin-dashboard.php` añade `frame-src 'self'` a su CSP), con «Recargar» y «Abrir en pestaña nueva». |
 | Code de acceso | OpencriptG | Además de la puerta del administrador, OpencriptG pide su archivo de acceso, como en el escritorio. |
 
 ## Modo web de OpencriptG (`opencriptg-web/cmd/desktop/web.go`)

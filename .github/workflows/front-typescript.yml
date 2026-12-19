@@ -1,0 +1,41 @@
+name: Front TypeScript
+
+# The React views of the start screen (center-empty-state-build) are TypeScript (docs/TYPESCRIPT.md).
+# The type check keeps a per-file error budget that can only go down, and the build must still produce the bundles.
+on:
+  pull_request:
+    paths:
+      - 'center-empty-state-build/**'
+      - '.github/workflows/front-typescript.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'center-empty-state-build/**'
+      - '.github/workflows/front-typescript.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: center-empty-state-build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        run: npm ci --no-fund --no-audit
+      - name: Type check (error budget)
+        run: npm run typecheck
+      - name: Build
+        run: |
+          npm run build
+          test -s ../components/center-empty-state.bundle.js
+          test -s ../components/center-empty-state.bundle.css
+          test -s ../components/admin-dashboard.bundle.js
+          node --check ../components/center-empty-state.bundle.js

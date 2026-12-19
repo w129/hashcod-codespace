@@ -90,11 +90,11 @@ los bytes. El nombre y el formato declarado de la copia no influyen. La copia so
 | `scripts/mlkem1024_access.py` | ML-KEM-1024 (pqcrypto) en el servidor, solo para pasar los envíos v1 |
 | `scripts/mldsa87_access.py` | ML-DSA-87: firma y verificación |
 | `router.php` | `/api/intake` antes del candado de cuenta; `/api/admin/intake*` después de `adminRequire()` |
-| `center-empty-state-build/IntakeWindow.jsx`, `intake-window.css` | La ventana (claro, oscuro, móvil, movimiento reducido, colores forzados) |
-| `center-empty-state-build/IntakeIcon.jsx` | El icono: documento que sube con un sello de visto bueno, keyline V-Rect 16×20, radio 2 / 1, trazo 1,8 |
+| `center-empty-state-build/IntakeWindow.tsx`, `intake-window.css` | La ventana (claro, oscuro, móvil, movimiento reducido, colores forzados) |
+| `center-empty-state-build/IntakeIcon.tsx` | El icono: documento que sube con un sello de visto bueno, keyline V-Rect 16×20, radio 2 / 1, trazo 1,8 |
 | `center-empty-state-build/notionist-face.js` | Las 8 caras sin `style=""` (CSP estricto) y con máscaras propias por instancia |
 | `first-screen-branched-menu-build/lib/notionists-faces.js` | El arte de las caras (Notionists, CC0): las dos de «Tu límite» y seis más, armadas con su misma plantilla |
-| `center-empty-state-build/admin/IntakeView.jsx`, `intake-admin.css` | Negocio › Entregas firmadas (D5): llave, lista, detalle, descifrar y bajar |
+| `center-empty-state-build/admin/IntakeView.tsx`, `intake-admin.css` | Negocio › Entregas firmadas (D5): llave, lista, detalle, descifrar y bajar |
 | `tests/test_signed_intake.php` | Prueba real con un cliente Python (pqcrypto + cryptography) que cifra como el navegador |
 | `tests/e2e/test_signed_intake_browser.js` | Router por HTTPS + Chromium: buzón cerrado, llave creada en el panel, envío cifrado, nada en claro por la red ni en disco, firma aparte, descifrado en Python y en el panel, llave ajena, borrar |
 

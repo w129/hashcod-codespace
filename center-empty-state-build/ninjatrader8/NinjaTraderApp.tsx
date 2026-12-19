@@ -21,17 +21,17 @@ import {
   AnimatedCodeAccordion,
   AnimatedSegmentedControl,
   AnimatedValue,
-} from './AnimateUi.jsx';
-import { ManualDialog, ManualIcon } from './ManualDialog.jsx';
-import { ProfilePicker } from './ProfilePicker.jsx';
+} from './AnimateUi.tsx';
+import { ManualDialog, ManualIcon } from './ManualDialog.tsx';
+import { ProfilePicker } from './ProfilePicker.tsx';
 import {
   getQuickCandleCountdown,
   MarketClockIcon,
   MarketHoursDialog,
-} from './MarketHoursDialog.jsx';
-import { PlatformLogos } from './PlatformLogos.jsx';
-import { PullCord } from './PullCord.jsx';
-import { RepoCard } from './RepoCard.jsx';
+} from './MarketHoursDialog.tsx';
+import { PlatformLogos } from './PlatformLogos.tsx';
+import { PullCord } from './PullCord.tsx';
+import { RepoCard } from './RepoCard.tsx';
 import {
   PadlockIcon,
   PROPGUARD_WHATSAPP_URL,
@@ -39,7 +39,7 @@ import {
   SHADOW_WHATSAPP_URL,
   UnlockDialog,
   WhatsAppIcon,
-} from './UnlockDialog.jsx';
+} from './UnlockDialog.tsx';
 
 const PAGE_SIZE = 12;
 

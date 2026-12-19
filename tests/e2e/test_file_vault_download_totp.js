@@ -77,7 +77,7 @@ async function downloadScenario(statuses, answers) {
   await clickHandler({ target: { closest: () => button }, preventDefault() {}, stopPropagation() {}, stopImmediatePropagation() {} });
   assert.strictEqual(intercepted[0].id, 'fv_second123', 'download interception must use the ID even with a legacy bypass marker');
 
-  const core = fs.readFileSync(path.join(root, 'center-empty-state-build/entry.jsx'), 'utf8');
+  const core = fs.readFileSync(path.join(root, 'center-empty-state-build/entry.tsx'), 'utf8');
   const coreDownload = core.slice(core.indexOf('  const downloadFile = async'), core.indexOf('  const deleteFile = async')).replace('const downloadFile =', 'globalThis.downloadFile =');
   const notices = [], delegated = [];
   const coreContext = vm.createContext({ window: {}, setNotice: (text) => notices.push(text), fileVaultGetLocalBlob: () => { throw new Error('Unverified local read'); } });

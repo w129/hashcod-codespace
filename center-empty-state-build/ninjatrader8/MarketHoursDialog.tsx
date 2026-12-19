@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Globe, X } from 'lucide-react';
-import { AnimatedSegmentedControl } from './AnimateUi.jsx';
+import { AnimatedSegmentedControl } from './AnimateUi.tsx';
 
 const CATEGORY_OPTIONS = [
   { value: 'all', label: 'Todos' },

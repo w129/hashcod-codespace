@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path'), fs = require('node:fs'), vm = require('node:vm');
 const build = path.resolve(__dirname, '../center-empty-state-build');
 const esbuild = require(path.join(build, 'node_modules/esbuild'));
-const out = esbuild.buildSync({ entryPoints: [path.join(build, 'SealSummary.jsx')], bundle: true, format: 'cjs', platform: 'node', jsx: 'automatic', write: false, absWorkingDir: build, logLevel: 'silent' });
+const out = esbuild.buildSync({ entryPoints: [path.join(build, 'SealSummary.tsx')], bundle: true, format: 'cjs', platform: 'node', jsx: 'automatic', write: false, absWorkingDir: build, logLevel: 'silent' });
 const mod = { exports: {} };
 new Function('module', 'exports', 'require', out.outputFiles[0].text)(mod, mod.exports, id => require(require.resolve(id, { paths: [build] })));
 const { toCsv } = mod.exports;

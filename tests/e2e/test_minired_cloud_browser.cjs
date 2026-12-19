@@ -12,7 +12,7 @@ const YAML = require(path.join(root, 'center-empty-state-build/node_modules/yaml
 async function main() {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'hashcod-minired-ui-'));
   const source = path.join(root, 'center-empty-state-build');
-  await esbuild.build({ stdin: { contents: `import React from 'react'; import {createRoot} from 'react-dom/client'; import Factory from './HinFactoryTool.jsx'; function Fixture(){const[open,setOpen]=React.useState(true);return open?<Factory onClose={()=>setOpen(false)}/>:<p>Ventana cerrada</p>} createRoot(document.getElementById('root')).render(<Fixture/>);`, resolveDir: source, loader: 'jsx' }, bundle: true, minify: false, format: 'iife', outfile: path.join(temporary, 'fixture.js'), define: { 'process.env.NODE_ENV': '"production"' } });
+  await esbuild.build({ stdin: { contents: `import React from 'react'; import {createRoot} from 'react-dom/client'; import Factory from './HinFactoryTool.tsx'; function Fixture(){const[open,setOpen]=React.useState(true);return open?<Factory onClose={()=>setOpen(false)}/>:<p>Ventana cerrada</p>} createRoot(document.getElementById('root')).render(<Fixture/>);`, resolveDir: source, loader: 'jsx' }, bundle: true, minify: false, format: 'iife', outfile: path.join(temporary, 'fixture.js'), define: { 'process.env.NODE_ENV': '"production"' } });
   let failPackage = false, failStatus = false, badCursor = false;
   let descriptor = { ok: true, active: true, version: 'version-1', skills_count: 2, roles_count: 2, roles: ['Arquitecto Cloud', 'Analista'], updated_at: '2026-10-21T00:00:00Z' };
   const requests = [];

@@ -1,4 +1,4 @@
-// Iconos de lenguaje copiados tal cual de los bloques de Hashcod Command (center-empty-state-build/entry.jsx), para que el selector
+// Iconos de lenguaje copiados tal cual de los bloques de Hashcod Command (center-empty-state-build/entry.tsx), para que el selector
 // de lenguaje del editor muestre los mismos. Los demás lenguajes usan los mismos PNG de Icons8 o la insignia de dos letras.
 import React from 'react';
 

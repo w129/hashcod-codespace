@@ -5,11 +5,11 @@
  */
 import React from 'react';
 import { Streamdown, defaultRemarkPlugins, defaultRehypePlugins } from 'streamdown';
-import MarkdownCodeHighlight, { MarkdownHighlightBudget } from '../MarkdownCodeHighlight.jsx';
+import MarkdownCodeHighlight, { MarkdownHighlightBudget } from '../MarkdownCodeHighlight.tsx';
 import remarkMark from '../remark-mark.js';
 import remarkMath from 'remark-math';
 import { remarkBoundedMath } from '../math-safe.js';
-import { MathFormula, MathLiteral } from '../MarkdownMath.jsx';
+import { MathFormula, MathLiteral } from '../MarkdownMath.tsx';
 
 function safeHref(value) {
   if (typeof value !== 'string') return undefined;

@@ -1,0 +1,188 @@
+//! Parity tests of the api.php routes of batch 4 (opencrypt, cloudflare, threat intelligence, durable objects, gateway,
+//! uploads, PDF extraction) against the real PHP, with the harness of `parity_r4` / `api_php_parity`: the same request
+//! goes to `php -S … router.php` in a scratch app and to the Rust handler, and status, headers, body and the files left
+//! behind are compared (times and random identifiers masked).
+
+use std::path::Path;
+
+use super::api_php_parity::{files_under, Pair};
+use super::parity_r4::*;
+
+macro_rules! need_php {
+    () => {
+        if !php_available() {
+            eprintln!("php not on PATH: parity test skipped");
+            return;
+        }
+    };
+}
+
+/// Masks `date('c')` times (`2026-12-19T10:11:12+00:00`), Unix times near now and the given random tokens.
+pub fn mask(s: &str) -> String {
+    let b = s.as_bytes();
+    let is_d = |c: u8| c.is_ascii_digit();
+    let mut res = Vec::with_capacity(s.len());
+    let mut i = 0;
+    while i < b.len() {
+        if i + 25 <= b.len() && {
+            let w = &b[i..i + 25];
+            w.iter().enumerate().all(|(k, &c)| match k {
+                4 | 7 => c == b'-',
+                10 => c == b'T',
+                13 | 16 | 22 => c == b':',
+                19 => c == b'+' || c == b'-',
+                _ => is_d(c),
+            })
+        } {
+            res.extend_from_slice(b"<T>");
+            i += 25;
+            continue;
+        }
+        if i + 10 <= b.len() && b[i] == b'1' && (b[i + 1] == b'7' || b[i + 1] == b'8') && b[i..i + 10].iter().all(|&c| is_d(c)) {
+            let before = i > 0 && b[i - 1].is_ascii_alphanumeric();
+            let after = i + 10 < b.len() && b[i + 10].is_ascii_alphanumeric();
+            if !before && !after {
+                res.extend_from_slice(b"<U>");
+                i += 10;
+                continue;
+            }
+        }
+        res.push(b[i]);
+        i += 1;
+    }
+    String::from_utf8_lossy(&res).into_owned()
+}
+
+/// Masks every run of `len` lowercase hex digits that follows `prefix`.
+pub fn mask_hex_after(s: &str, prefix: &str, len: usize) -> String {
+    let mut out = String::new();
+    let mut rest = s;
+    while let Some(i) = rest.find(prefix) {
+        let start = i + prefix.len();
+        out.push_str(&rest[..start]);
+        let tail = &rest[start..];
+        let n = tail.bytes().take_while(|c| c.is_ascii_hexdigit()).count();
+        if n >= len {
+            out.push_str("<H>");
+            rest = &tail[len..];
+        } else {
+            rest = tail;
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
+/// Both answers, decompressed, compared after `f` masks their bodies and headers.
+pub fn same_with(t: &mut Pair, label: &str, method: &str, target: &str, extra: &[(&str, &str)], body: &[u8], f: &dyn Fn(&str) -> String) -> (Resp, Resp) {
+    let ip = t.ip();
+    let h = Pair::headers(&ip, extra);
+    let mut p = t.php.send(method, target, &h, body);
+    let mut r = rust(&t.st, method, target, &h, body).reply();
+    assert_eq!(r.header("content-encoding"), p.header("content-encoding"), "{label}: content-encoding");
+    p.body = crate::core::api_php::decoded(&p.headers, &p.body);
+    r.body = crate::core::api_php::decoded(&r.headers, &r.body);
+    assert_eq!(r.status, p.status, "{label}: status (PHP body {})", String::from_utf8_lossy(&p.body));
+    let hm = |x: &Resp| normalized(x).into_iter().filter(|l| !l.starts_with("content-length:")).map(|l| f(&l)).collect::<Vec<_>>();
+    assert_eq!(hm(&r), hm(&p), "{label}: headers");
+    assert_eq!(f(&String::from_utf8_lossy(&r.body)), f(&String::from_utf8_lossy(&p.body)), "{label}: body");
+    (p, r)
+}
+
+/// The files under `dir`, as text with `f` applied (for comparing what each side left behind).
+pub fn tree(dir: &Path, f: &dyn Fn(&str) -> String) -> Vec<(String, String)> {
+    files_under(dir).into_iter().map(|(n, b)| (f(&n), f(&String::from_utf8_lossy(&b)))).collect()
+}
+
+/// A scratch app with the VPN gate off (its verdicts come from the network; `vpn_gate` tests it).
+pub fn app() -> App {
+    let mut app = App::new();
+    app.set("HASHCOD_VPN_GATE", "off");
+    app
+}
+
+/// The contents of files whose names are random, sorted.
+pub fn contents(files: &[(String, String)]) -> Vec<String> {
+    let mut v: Vec<String> = files.iter().map(|x| x.1.clone()).collect();
+    v.sort();
+    v
+}
+
+fn reset(dir: &Path) {
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// /api/opencrypt*
+
+#[test]
+fn parity_opencrypt() {
+    need_php!();
+    let _g = guard();
+    let app = app();
+    let mut t = Pair::new(&app, &[]);
+    let dir = app.app.join("data_storage/opencrypt");
+    let logs = app.app.join("data_storage/activity_logs");
+    let queue = app.app.join("data_storage/sync_queue");
+    let m = |s: &str| mask_hex_after(&mask_hex_after(&mask(s), "act_", 16), "mut_<U>_", 12);
+    let json: &[(&str, &str)] = &[("Content-Type", "application/json")];
+
+    // Status with no ledger (the directory is made), then the other routes' errors.
+    same_with(&mut t, "status empty", "GET", "/api/opencrypt", &[], b"", &m);
+    assert!(dir.is_dir());
+    reset(&dir);
+    same_with(&mut t, "status path", "GET", "/api/opencrypt/status", &[("Accept-Encoding", "gzip")], b"", &m);
+    for (label, target, method) in [("POST status", "/api/opencrypt/status", "POST"), ("GET claim", "/api/opencrypt/claim", "GET"), ("other", "/api/opencryptx", "GET"), ("deep", "/api/opencrypt/a/b", "DELETE")] {
+        reset(&dir);
+        same_with(&mut t, label, method, target, json, b"", &m);
+        assert_eq!(dir.exists(), false, "{label}: nothing made");
+    }
+    t.same("OPTIONS", "OPTIONS", "/api/opencrypt", &[], b"");
+    // Empty and oversized lists: refused before the ledger is read.
+    for (label, body) in [("empty body", &b""[..]), ("invalid", b"{"), ("zero", b"0"), ("scalar", b"\"abc\""), ("empty list", br#"{"codes":[]}"#), ("not list", br#"{"codes":"x"}"#)] {
+        same_with(&mut t, label, "POST", "/api/opencrypt/claim", json, body, &m);
+        assert!(!dir.exists(), "{label}");
+    }
+    let many: Vec<String> = (0..41).map(|i| format!(r#"{{"code":"c{i}"}}"#)).collect();
+    let body = format!(r#"{{"items":[{}]}}"#, many.join(","));
+    same_with(&mut t, "41 codes", "POST", "/api/opencrypt/register", json, body.as_bytes(), &m);
+
+    // A claim on each side from the same starting ledger, then the files compared.
+    let seed = r#"{"version":1,"count":1,"hashes":{"5bfb9e8f0c7bfb4dd0d6ff1b9ef3b40d63e6e52c0c27a2a3e8c09ff0a6d32e32":{"type_id":"x"}},"updated_at":"2026-01-01T00:00:00+00:00","extra":[1,2.5,"ñ"]}"#.as_bytes();
+    let claim = r#"{"codes":[{"type_id":"aes/256 ñ","code":"ABC-1","label":"Clave ñ"},{"code":"ABC-1"},{"code":""},{"type_id":7},"x",{"code":"  low  ","label":true},{"code":12345}]}"#;
+    let mut runs = Vec::new();
+    for side in ["php", "rust"] {
+        reset(&dir);
+        reset(&logs);
+        reset(&queue);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("unique_codes.json"), seed).unwrap();
+        let ip = t.ip();
+        let h = Pair::headers(&ip, json);
+        let resp = if side == "php" { t.php.send("POST", "/api/opencrypt/claim", &h, claim.as_bytes()) } else { rust(&t.st, "POST", "/api/opencrypt/claim", &h, claim.as_bytes()).reply() };
+        runs.push((resp.status, normalized(&resp).iter().map(|l| m(l)).collect::<Vec<_>>(), m(&String::from_utf8_lossy(&resp.body)), tree(&dir, &m), tree(&logs, &m), tree(&queue, &m)));
+    }
+    assert_eq!(runs[0].0, runs[1].0);
+    assert_eq!(runs[0].1, runs[1].1);
+    assert_eq!(runs[0].2, runs[1].2);
+    assert_eq!(runs[0].3, runs[1].3, "ledger");
+    assert_eq!(runs[0].4, runs[1].4, "activity log");
+    assert_eq!(runs[0].5.len(), runs[1].5.len(), "sync queue");
+    assert_eq!(contents(&runs[0].5), contents(&runs[1].5), "sync queue");
+    assert!(runs[0].4.len() == 1 && runs[0].5.len() == 3);
+    // Now both read the same ledger: status and a duplicate claim (nothing accepted: no log).
+    same_with(&mut t, "status after", "GET", "/api/opencrypt", &[], b"", &m);
+    same_with(&mut t, "all duplicates", "POST", "/api/opencrypt/claim", json, br#"{"codes":[{"code":"ABC-1"}]}"#, &m);
+    // Ledgers PHP reads in its own way.
+    for (label, ledger) in [("not json", &b"nope"[..]), ("list hashes", br#"{"hashes":["a"],"count":"3"}"#), ("count array", br#"{"count":[0],"hashes":{}}"#)] {
+        std::fs::write(dir.join("unique_codes.json"), ledger).unwrap();
+        same_with(&mut t, label, "GET", "/api/opencrypt/status", &[], b"", &m);
+    }
+    // PHP's cases.
+    assert!(t.is_php("POST", "/api/opencrypt/claim", &[("Content-Type", "application/x-www-form-urlencoded")], b"codes=1"));
+    assert!(t.is_php("POST", "/api/opencrypt/claim", json, br#"{"codes":[{"code":["a"]}]}"#));
+    assert!(t.is_php("POST", "/api/opencrypt/claim", json, br#"{"codes":[{"code":1.5}]}"#));
+    let cut = format!(r#"{{"codes":[{{"code":"zz","label":"{}ñ"}}]}}"#, "a".repeat(199));
+    assert!(t.is_php("POST", "/api/opencrypt/claim", json, cut.as_bytes()));
+    assert!(t.is_php("POST", "/api/opencrypt/claim", &[("Content-Type", "application/json"), ("Authorization", "Bearer 0123456789abcdef0123")], br#"{"codes":[{"code":"new-one"}]}"#));
+}

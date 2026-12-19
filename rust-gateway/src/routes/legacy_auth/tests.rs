@@ -180,8 +180,7 @@ fn parity_register_login_recover() {
         t.same(label, "POST", "/api/auth/register", &[JSON], body.as_bytes());
     }
     assert!(app.app.join("data_storage/auth").is_dir());
-    assert!(t.is_php("POST", "/api/auth/register", &[JSON], format!(r#"{{{ok_boxes},"dilithium5":" gate-key "}}"#).as_bytes()), "a key that verifies: PHP");
-    assert!(t.is_php("POST", "/api/auth/register", &[JSON], format!(r#"{{{ok_boxes},"dilithium_5":"DILITHIUM5_ADMIN_SIGNATURE=gate-key"}}"#).as_bytes()));
+    // A key that verifies creates an account: see accounts_parity.
     t.same("verifying key, no privacy", "POST", "/api/auth/register", &[JSON], br#"{"checkout_accepted":true,"dilithium5":"gate-key"}"#);
     // The active key and the consumed list (written by PHP's generator).
     let dir = app.app.join("data_storage/auth");
@@ -189,7 +188,6 @@ fn parity_register_login_recover() {
     std::fs::write(dir.join("active_dilithium5_epoch.json"), serde_json::to_vec(&json!({"active_key_exact": " live-key ", "epoch": 1})).unwrap()).unwrap();
     t.same("consumed key", "POST", "/api/auth/register", &[JSON], format!(r#"{{{ok_boxes},"dilithium5":"old-key"}}"#).as_bytes());
     t.same("revoked env key", "POST", "/api/auth/register", &[JSON], format!(r#"{{{ok_boxes},"dilithium5":"gate-key"}}"#).as_bytes());
-    assert!(t.is_php("POST", "/api/auth/register", &[JSON], format!(r#"{{{ok_boxes},"dilithium5":"live-key"}}"#).as_bytes()));
     // Login refusals that need no account.
     for (label, body) in [
         ("login, nothing", r#"{}"#),
@@ -201,12 +199,12 @@ fn parity_register_login_recover() {
     ] {
         t.same(label, "POST", "/api/auth/login", &[JSON], body.as_bytes());
     }
-    assert!(t.is_php("POST", "/api/auth/login", &[JSON], br#"{"aes256":"L8REC-abc"}"#), "recovery: PHP");
-    assert!(t.is_php("POST", "/api/auth/login", &[JSON], br#"{"aes256":"AAA","identity":"L8ID-x"}"#), "keys: PHP");
+    t.same("login, recovery key, no store", "POST", "/api/auth/login", &[JSON], br#"{"aes256":"L8REC-abc"}"#);
+    t.same("login, keys, no store", "POST", "/api/auth/login", &[JSON], br#"{"aes256":"AAA","identity":"L8ID-x"}"#);
     for (label, body) in [("recover, nothing", r#"{}"#), ("recover, blank", r#"{"code":"  "}"#), ("recover, bad json", "[")] {
         t.same(label, "POST", "/api/auth/recover", &[JSON], body.as_bytes());
     }
-    assert!(t.is_php("POST", "/api/auth/recover", &[JSON], br#"{"backup_code":"ABCD-0123-EF45"}"#));
+    t.same("recover, unknown code", "POST", "/api/auth/recover", &[JSON], br#"{"backup_code":"ABCD-0123-EF45"}"#);
     assert!(t.is_php("POST", "/api/auth/recover", &[("Content-Type", "application/x-www-form-urlencoded")], b"code="));
     assert!(t.is_php("POST", "/api/auth/register", &[("Content-Type", "multipart/form-data; boundary=x")], b""));
     t.same("register by GET", "GET", "/api/auth/register", &[], b"");
@@ -243,3 +241,5 @@ fn parity_turnstile_refusals() {
     }
 }
 
+
+mod accounts_parity;

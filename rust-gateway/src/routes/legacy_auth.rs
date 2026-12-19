@@ -9,29 +9,39 @@
 //!
 //! Answered here:
 //! - `GET /api/auth/status`: whether the registration gate key is configured;
-//! - `GET /api/auth/session` without a session token, or with one shorter than 16 bytes (its limit, then 401);
+//! - `GET /api/auth/session` without a session token, or with one shorter than 16 bytes (its limit, then 401), or with
+//!   a session the account store holds and PHP's caches cannot overrule (in the store, not idle past its limit, not
+//!   expired, its account present): `{"ok":true,"authenticated":true,"account_id":…}`;
 //! - `POST /api/auth/logout` without a session token (`{"ok":true}`, the session cookie cleared);
-//! - `GET|POST /api/auth/validate-key`, `/api/auth/check-key`, `/api/auth/preview` (`authValidateKey`) when the
-//!   account store is this instance's file (`data_storage/auth/users.json`, Supabase not configured);
-//! - `POST /api/auth/register`, `/api/auth/login`, `/api/auth/recover` up to the point where an account would be read
-//!   or created: the limit, the body, the privacy and checkout boxes, Cloudflare Turnstile, and the refusals that need
-//!   no account (a registration key that does not verify, missing or identical login keys, no recovery material), with
-//!   the strike against the address;
+//! - `GET|POST /api/auth/validate-key`, `/api/auth/check-key`, `/api/auth/preview` (`authValidateKey`);
+//! - `POST /api/auth/register`, `/api/auth/login`, `/api/auth/recover`: the limit, the body, the privacy and checkout
+//!   boxes, Cloudflare Turnstile, then the account step itself (`accounts`): a new account with its keys, recovery kit and
+//!   session; a login by AES-256 + L8ID or AES-256 + account id (with the move of old hashes to the master pepper); a
+//!   recovery by L8REC key or backup code (directly or through the login form); every refusal with its strike against
+//!   the address; the session cookie, the activity log and its sync-queue file, the consumed registration key;
 //! - a method a path does not take, and `/api/auth` itself: `404 {"ok":false,"error":"Not found"}`;
-//! - `/api/hashcod/keys[/…]` without a session token, or with one shorter than 16 bytes: 401.
+//! - `/api/hashcod/keys[/…]` without a session token, or with one shorter than 16 bytes: 401; with a session the store
+//!   holds (as above): the keys of that account (`keys`).
 //!
-//! `Step::Php` (decided before anything is counted): the admin-only paths (not registered here); a session token of 16
-//! bytes or more anywhere it would be validated (session, logout, the keys): PHP keeps validated sessions in its
-//! per-process cache (APCu in production), whose answers can outlive the account store's (an idle session refreshed
-//! there stays valid), so only PHP can say; a registration whose key verifies, a login whose keys need the account
-//! store, recovery material to look up (these create sessions and keys with PHP's quantum entropy, which reads two
-//! external services with certificate checks off, and Argon2id hashes); Supabase configured (the store, the pepper
-//! and the key lookups then live there); a form body (`$_POST`); a query PHP parses differently; an account store or
-//! body that PHP would read in a way not reproduced here (integer keys, non-string account references, numbers serde
-//! cannot hold); an env file `loadEnvFile()` would load; secrets in a store only PHP reads.
+//! All of the account steps, the store-held sessions and the keys need the store in this instance's file
+//! (`data_storage/auth/users.json`): Supabase not configured, the shared state off.
 //!
-//! Not reproduced: PHP caches the candidate peppers (`auth_candidate_peppers`, ten minutes); Rust computes them from
-//! the same settings every time, which gives the same list unless a setting changed within those ten minutes.
+//! `Step::Php` (decided before anything is counted): the admin-only paths (not registered here); `logout` with a session
+//! token, and a session or keys request whose token the store does not hold as valid: PHP keeps validated sessions in
+//! its per-process cache (APCu in production), whose answers can outlive the store's (a session revoked by a recovery,
+//! or idle in the store but refreshed in the cache, stays valid there), and its logout clears that cache; Supabase or
+//! the shared state configured, or the Supabase circuit breaker in PHP's cache (the store, the pepper and the key
+//! lookups then live elsewhere); a form body (`$_POST`); a query PHP parses differently; an account store or body that
+//! PHP would read in a way not reproduced here (integer keys, accounts that are not arrays or whose `id` is not their
+//! key, key fields that are not strings, recovery entries without a string account, numbers serde cannot hold, a
+//! consumed-keys file that is a JSON object); a user agent PHP would cut inside a character; keys requests with the
+//! shared user-state store on, a data key only PHP can read or make, a value PHP would cut inside a UTF-8 character or a
+//! decrypted value that is not UTF-8 (PHP's encoder would refuse the answer); an env file `loadEnvFile()` would load;
+//! secrets in a store only PHP reads.
+//!
+//! Not reproduced: PHP caches the candidate peppers (`auth_candidate_peppers`, ten minutes) and validated sessions in its
+//! per-process cache; Rust computes from the same settings and the store every time and writes nothing to PHP's cache.
+//! PHP mixes two external random sources into new keys, tokens and codes (see `accounts`).
 
 use hmac::{Hmac, Mac};
 use serde_json::{json, Map, Value};
@@ -101,6 +111,9 @@ enum Plan {
     Login(Box<Entry>),
     Recover(Box<Entry>),
     Keys401,
+    /// A session the account store holds (`authValidateSession` answered from the store).
+    SessionOk(String),
+    Keys(Box<keys::KeysPlan>),
 }
 
 /// A register, login or recover request whose answer needs no account.
@@ -116,6 +129,15 @@ struct Entry {
     refusal: Option<String>,
     /// Register: the key check reads `data_storage/auth/`, which `authStorageDir()` makes (0700) on the way.
     touch_dir: bool,
+    /// The account step, when the request gets that far (a registration key that verifies, login keys or recovery
+    /// material to look up).
+    account: Option<(Account, accounts::Ctx2)>,
+}
+
+enum Account {
+    Register(String),
+    Login(String, String),
+    Recover(String),
 }
 
 fn php<T>(r: Result<T, phpjson::NeedsPhp>) -> Step<T> {
@@ -163,10 +185,18 @@ fn plan(ctx: &Ctx, get: &std::collections::HashMap<String, Vec<u8>>) -> Step<Pla
     let (multipart, urlencoded) = form_body(ctx);
     if is_keys(path) {
         // hashcodKeysResolveAccount: no token (or a short one) is refused before any lookup.
-        if api_php::session_lookup_needed(&api_php::session_token(ctx, get)) {
-            return Step::Php;
+        let token = api_php::session_token(ctx, get);
+        if !api_php::session_lookup_needed(&token) {
+            return Step::Go(Plan::Keys401);
         }
-        return Step::Go(Plan::Keys401);
+        let c = step!(accounts::prepare(ctx));
+        let Some(uid) = accounts::store_session(&c, &token, auth::now()) else { return Step::Php };
+        let account_id: String = uid.bytes().filter(|b| b.is_ascii_alphanumeric() || *b == b'_' || *b == b'-').map(|b| b as char).collect();
+        if account_id.is_empty() {
+            return Step::Go(Plan::Keys401);
+        }
+        let account_key = if account_id.starts_with("acct_") { account_id } else { format!("acct_{account_id}") };
+        return Step::Go(Plan::Keys(Box::new(step!(keys::plan(ctx, c, account_key, get)))));
     }
     match (path, method) {
         ("/api/auth/status", "GET") => {
@@ -174,8 +204,13 @@ fn plan(ctx: &Ctx, get: &std::collections::HashMap<String, Vec<u8>>) -> Step<Pla
             Step::Go(Plan::Status(configured))
         }
         ("/api/auth/session", "GET") => {
-            if api_php::session_lookup_needed(&api_php::session_token(ctx, get)) {
-                return Step::Php;
+            let token = api_php::session_token(ctx, get);
+            if api_php::session_lookup_needed(&token) {
+                let c = step!(accounts::prepare(ctx));
+                return match accounts::store_session(&c, &token, auth::now()) {
+                    Some(uid) => Step::Go(Plan::SessionOk(uid)),
+                    None => Step::Php,
+                };
             }
             Step::Go(Plan::Session401)
         }
@@ -231,6 +266,7 @@ fn plan(ctx: &Ctx, get: &std::collections::HashMap<String, Vec<u8>>) -> Step<Pla
             };
             let mut boxes = None;
             let mut touch_dir = false;
+            let mut account = None;
             let refusal = match path {
                 "/api/auth/register" => {
                     let ticked = |k: &[&str]| k.iter().any(|k| !phpjson::empty(phpjson::get(&input, k)));
@@ -242,8 +278,12 @@ fn plan(ctx: &Ctx, get: &std::collections::HashMap<String, Vec<u8>>) -> Step<Pla
                     let dil = step!(strval_or_empty(first(&input, &["dilithium5", "dilithium_5", "d5"])));
                     touch_dir = !crate::core::env::php_trim(&dil).is_empty();
                     match step!(verify_dilithium(ctx, &dil)) {
-                        // A key that verifies creates the account: PHP, unless the request stops before.
-                        None if body.is_ok() && boxes.is_none() => return Step::Php,
+                        // A key that verifies creates the account.
+                        None if body.is_ok() && boxes.is_none() => {
+                            step!(accounts::consumed_list(ctx));
+                            account = Some((Account::Register(dil.clone()), step!(accounts::prepare(ctx))));
+                            None
+                        }
                         None => None,
                         Some(e) => Some(e),
                     }
@@ -253,7 +293,10 @@ fn plan(ctx: &Ctx, get: &std::collections::HashMap<String, Vec<u8>>) -> Step<Pla
                     let identity = step!(strval_or_empty(first(&input, &["identity", "identity_key", "key_identity"])));
                     match login_refusal(&aes, &identity) {
                         Some(e) => Some(e.to_string()),
-                        None if body.is_ok() => return Step::Php,
+                        None if body.is_ok() => {
+                            account = Some((Account::Login(aes.clone(), identity.clone()), step!(accounts::prepare(ctx))));
+                            None
+                        }
                         None => None,
                     }
                 }
@@ -262,13 +305,14 @@ fn plan(ctx: &Ctx, get: &std::collections::HashMap<String, Vec<u8>>) -> Step<Pla
                     if crate::core::php_text::trim(material.as_bytes()).is_empty() {
                         Some("Introduce tu clave L8REC o un código de respaldo".to_string())
                     } else if body.is_ok() {
-                        return Step::Php;
+                        account = Some((Account::Recover(material.clone()), step!(accounts::prepare(ctx))));
+                        None
                     } else {
                         None
                     }
                 }
             };
-            let entry = Box::new(Entry { turnstile, body, token, boxes, refusal, touch_dir });
+            let entry = Box::new(Entry { turnstile, body, token, boxes, refusal, touch_dir, account });
             Step::Go(match path {
                 "/api/auth/register" => Plan::Register(entry),
                 "/api/auth/login" => Plan::Login(entry),
@@ -315,6 +359,11 @@ async fn run(ctx: &mut Ctx, plan: Plan) -> Step<Reply> {
         Plan::Register(e) => entry(ctx, *e, ("auth_register", 20, 3600), ("auth_register_fail", 12, 3600, 3600), "Registration failed").await,
         Plan::Login(e) => entry(ctx, *e, ("auth_login", 15, 60), ("auth_login_fail", 15, 600, 1800), "Invalid credentials").await,
         Plan::Recover(e) => entry(ctx, *e, ("auth_recover", 15, 600), ("auth_recover_fail", 12, 600, 1800), "Recovery failed").await,
+        Plan::SessionOk(uid) => {
+            step!(limit(ctx, "auth_session", 60, 60, 30));
+            Step::Go(json(ctx, 200, &json!({"ok": true, "authenticated": true, "account_id": uid})))
+        }
+        Plan::Keys(p) => Step::Go(keys::run(ctx, *p)),
         Plan::Keys401 => Step::Go(json(ctx, 401, &json!({"ok": false, "error": "Debes iniciar sesión para guardar claves en tu cuenta.", "code": "not_authenticated"}))),
     }
 }
@@ -378,7 +427,29 @@ async fn entry(ctx: &mut Ctx, e: Entry, rate: (&str, u32, u64), fail: (&str, u32
     if e.touch_dir {
         touch_auth_dir(ctx);
     }
-    let error = e.refusal.unwrap_or_else(|| default_error.to_string());
+    let error = match e.account {
+        None => e.refusal.unwrap_or_else(|| default_error.to_string()),
+        Some((account, c)) => {
+            let now = auth::now();
+            let outcome = match account {
+                Account::Register(dil) => accounts::register(ctx, &c, &dil, now),
+                Account::Login(aes, identity) => accounts::login(ctx, &c, &aes, &identity, now),
+                Account::Recover(material) => accounts::recover(ctx, &c, &material, now),
+            };
+            match outcome {
+                Err(error) => error,
+                Ok(res) => {
+                    let mut reply = json(ctx, 200, &res);
+                    if let Some(token) = res.get("session_token").and_then(Value::as_str).filter(|t| !t.is_empty() && *t != "0") {
+                        if let Some(cookie) = auth::setcookie_header("l8_auth_session", token, now + 86400, "/", auth::is_https(ctx), true, "Strict", now) {
+                            reply.add_header("Set-Cookie", cookie);
+                        }
+                    }
+                    return Step::Go(reply);
+                }
+            }
+        }
+    };
     step!(strike(ctx, fail.0, fail.1, fail.2, fail.3));
     Step::Go(json(ctx, 401, &json!({"ok": false, "error": error})))
 }
@@ -718,6 +789,9 @@ fn validate_key(ctx: &Ctx, key: &str, store: &Store) -> Value {
         "message": "Cuenta localizada y validada con éxito en Supabase.",
     })
 }
+
+mod accounts;
+mod keys;
 
 #[cfg(test)]
 mod tests;

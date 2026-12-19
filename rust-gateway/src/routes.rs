@@ -22,6 +22,9 @@ mod hfm_qr;
 mod file_code;
 mod hatch_share;
 mod files_cli;
+mod toolbook;
+mod gitdock;
+mod twindesk;
 mod platform_activity;
 mod raas;
 mod ussd;
@@ -80,6 +83,10 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = file_code::route_for(path) { return Some(r); }
     if let Some(r) = hatch_share::route_for(path) { return Some(r); }
     if let Some(r) = files_cli::route_for(path) { return Some(r); }
+    if let Some(r) = toolbook::route_for(path) { return Some(r); }
+    if let Some(r) = gitdock::route_for(path) { return Some(r); }
+    if let Some(r) = gitdock::protocol_route_for(path) { return Some(r); }
+    if let Some(r) = twindesk::route_for(path) { return Some(r); }
     None
 }
 

@@ -47,8 +47,13 @@ pub mod file_code;
 pub mod hatch_share;
 pub mod files_cli;
 pub mod zlib_gzip;
+pub mod gitdock;
+pub mod toolbook;
+pub mod twindesk;
 #[cfg(test)]
 pub mod r5_harness;
+#[cfg(test)]
+pub mod b2_harness;
 
 pub use reply::Reply;
 

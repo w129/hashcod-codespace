@@ -218,6 +218,11 @@ fn all(ctx: &Ctx, make_dir: bool) -> Step<Vec<Value>> {
     }
 }
 
+/// `aiAccessAll()` for the administrator's routes (with `aiAccessFile()`'s `mkdir`).
+pub fn all_rows(ctx: &Ctx) -> Step<Vec<Value>> {
+    all(ctx, true)
+}
+
 fn hex_of_len(s: &str, n: usize) -> bool {
     s.len() == n && s.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }

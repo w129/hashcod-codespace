@@ -76,6 +76,11 @@ pub mod cedula;
 pub mod issue_ticket;
 pub mod consigna;
 pub mod supabase_local;
+pub mod admin_session;
+pub mod admin_accounts;
+pub mod admin_files;
+pub mod rental_codes;
+pub mod hin_factory_gate;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

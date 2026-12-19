@@ -70,6 +70,11 @@ pub mod multipart;
 pub mod fifo_body;
 pub mod hashcod_send;
 pub mod hashcod_cloud;
+pub mod ussd_webhook;
+pub mod http_out;
+pub mod cedula;
+pub mod issue_ticket;
+pub mod consigna;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

@@ -264,6 +264,46 @@ pub fn url_decode_bytes(s: &str) -> Vec<u8> {
     out
 }
 
+/// The value PHP sends for `header('Content-Type: ' . $v)` (`sapi_apply_default_charset`): a `text/…` type without
+/// `charset=` gets `;charset=UTF-8` (`default_charset`).
+pub fn php_content_type(v: &str) -> String {
+    let v = v.trim_start_matches(' ');
+    if v.starts_with("text/") && !v.contains("charset=") { format!("{v};charset=UTF-8") } else { v.to_string() }
+}
+
+/// `authSessionTokenFromRequest()` (auth.php): a `Bearer` token of the Authorization header (`/Bearer\s+(\S+)/i`
+/// anywhere in it), else the `l8_auth_session` cookie when not empty, else `$_GET['token']` when not empty.
+pub fn session_token(ctx: &Ctx, get: &std::collections::HashMap<String, Vec<u8>>) -> Vec<u8> {
+    if let Some(h) = server_var(ctx, "HTTP_AUTHORIZATION") {
+        let b = h.as_bytes();
+        let ws = |c: u8| matches!(c, b' ' | b'\t' | b'\n' | b'\x0B' | b'\x0C' | b'\r');
+        for i in 0..b.len() {
+            if b.len() - i >= 6 && b[i..i + 6].eq_ignore_ascii_case(b"bearer") {
+                let spaces = b[i + 6..].iter().take_while(|&&c| ws(c)).count();
+                let start = i + 6 + spaces;
+                let len = b[start..].iter().take_while(|&&c| !ws(c)).count();
+                if spaces > 0 && len > 0 {
+                    return b[start..start + len].to_vec();
+                }
+            }
+        }
+    }
+    let not_empty = |v: &[u8]| !v.is_empty() && v != b"0";
+    if let Some(c) = ctx.cookie("l8_auth_session").filter(|c| not_empty(c.as_bytes())) {
+        return c.as_bytes().to_vec();
+    }
+    match get.get("token") {
+        Some(t) if not_empty(t) => t.clone(),
+        _ => Vec::new(),
+    }
+}
+
+/// Whether `authValidateSession($token)` would look the token up (accounts, caches, Supabase: PHP's). A token that is
+/// empty or shorter than 16 bytes after `trim` is refused right away, without any lookup.
+pub fn session_lookup_needed(token: &[u8]) -> bool {
+    super::php_text::trim(token).len() >= 16
+}
+
 /// Test support: the body as the client reads it after undoing `Content-Encoding`.
 #[cfg(test)]
 pub fn decoded(headers: &[(String, String)], body: &[u8]) -> Vec<u8> {

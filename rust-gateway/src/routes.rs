@@ -43,6 +43,10 @@ mod api_agents;
 mod forms_library;
 mod drawdb_share;
 mod hashcod_craft;
+mod api_prs;
+mod backend_runtime;
+mod api_platform_state;
+mod api_file_get;
 #[cfg(test)]
 mod api_php_parity;
 
@@ -80,6 +84,10 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = forms_library::route_for(path) { return Some(r); }
     if let Some(r) = drawdb_share::route_for(path) { return Some(r); }
     if let Some(r) = hashcod_craft::route_for(path) { return Some(r); }
+    if let Some(r) = api_prs::route_for(path) { return Some(r); }
+    if let Some(r) = backend_runtime::route_for(path) { return Some(r); }
+    if let Some(r) = api_platform_state::route_for(path) { return Some(r); }
+    if let Some(r) = api_file_get::route_for(path) { return Some(r); }
     None
 }
 

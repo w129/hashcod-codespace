@@ -453,3 +453,94 @@ fn parity_hashcod_craft() {
     std::fs::write(root.join(&ka).join("index.json"), br#"{"docs":{"0123456789abcdef":{"name":5}}}"#).unwrap();
     assert!(t.is_php("GET", "/api/hashcod-craft", &[("Cookie", &ca)], b""));
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// /api/prs/*, /api/backend-runtime/*, /api/platform/state, /api/file/get/*
+
+#[test]
+fn parity_prs_backend_runtime() {
+    need_php!();
+    let _g = guard();
+    let app = App::new();
+    let mut t = Pair::new(&app, &[]);
+    for (method, target) in [("POST", "/api/prs/session"), ("POST", "/api/prs/share"), ("GET", "/api/prs/paste/PRS-AAAA-BBBB"), ("GET", "/api/prs/session"), ("POST", "/api/prs/lint?token=short")] {
+        t.same(target, method, target, &[("Accept-Encoding", "gzip")], b"{}");
+    }
+    t.same("short bearer", "POST", "/api/prs/analyze", &[("Authorization", "Bearer abc"), ("Cookie", "l8_auth_session=0")], b"{}");
+    assert!(t.is_php("POST", "/api/prs/session", &[("Authorization", "Bearer 0123456789abcdef0123")], b"{}"));
+    assert!(t.is_php("POST", "/api/prs/session", &[("Authorization", "Basic x, bearer\t0123456789abcdef0123")], b"{}"));
+    assert!(t.is_php("POST", "/api/prs/session", &[("Cookie", "l8_auth_session=0123456789abcdef0123")], b"{}"));
+    assert!(t.is_php("GET", "/api/prs/paste/x?token=0123456789abcdef0123", &[], b""));
+    // backend-runtime
+    let xhr: &[(&str, &str)] = &[("Origin", "http://app.test"), ("X-Requested-With", "xmlhttprequest")];
+    for (label, method, target, extra, body) in [
+        ("other path", "GET", "/api/backend-runtime/nope", &[][..], &b""[..]),
+        ("status by POST", "POST", "/api/backend-runtime/status", &[][..], &b"{}"[..]),
+        ("run by GET", "GET", "/api/backend-runtime/run", &[][..], &b""[..]),
+        ("run without XHR", "POST", "/api/backend-runtime/run", &[("Origin", "http://app.test")][..], &br#"{"task":"diagram-cleanup"}"#[..]),
+        ("run cross-site", "POST", "/api/backend-runtime/run", &[("Origin", "https://evil.test"), ("X-Requested-With", "XMLHttpRequest")][..], &b"{}"[..]),
+        ("unknown task", "POST", "/api/backend-runtime/run", xhr, &br#"{"task":"rm -rf"}"#[..]),
+        ("no task", "POST", "/api/backend-runtime/run", xhr, &b"[1]"[..]),
+        ("bad JSON", "POST", "/api/backend-runtime/run", xhr, &b"{"[..]),
+    ] {
+        t.same(label, method, target, extra, body);
+        let mut gz = extra.to_vec();
+        gz.push(("Accept-Encoding", "gzip, deflate"));
+        t.same(label, method, target, &gz, body);
+    }
+    assert!(t.is_php("GET", "/api/backend-runtime/status", &[], b""));
+    assert!(t.is_php("POST", "/api/backend-runtime/run", xhr, br#"{"task":"diagram-cleanup"}"#));
+}
+
+#[test]
+fn parity_platform_state_file_get() {
+    need_php!();
+    let _g = guard();
+    let app = App::new();
+    let mut t = Pair::new(&app, &[]);
+    for (label, method, target, extra) in [
+        ("anonymous", "GET", "/api/platform/state", &[][..]),
+        ("account key", "GET", "/api/session/state?account_key=team_01", &[][..]),
+        ("bad account key", "GET", "/api/platform/state?account_key=a", &[("X-L8-Account", " acct-9 ")][..]),
+        ("header key", "GET", "/api/platform/state", &[("X-Account-Key", "abc"), ("Accept-Encoding", "gzip")][..]),
+        ("short token", "GET", "/api/platform/state", &[("Authorization", "Bearer short")][..]),
+        ("POST", "POST", "/api/platform/state", &[("Content-Type", "application/json")][..]),
+        ("PUT", "PUT", "/api/platform/state", &[][..]),
+    ] {
+        t.same(label, method, target, extra, br#"{"data":{"last_command":"ls"}}"#);
+    }
+    // The write rate limit (30 a minute, counted per process like PHP's APCu), then the session check; spaced to stay
+    // within the API burst budget (40 per 10 s).
+    let ip = fresh_ip();
+    warm(&t.php, &ip);
+    let h = Pair::headers(&ip, &[]);
+    let mut statuses = Vec::new();
+    for i in 0..32 {
+        let label = format!("POST {i}");
+        statuses.push(same(&t.php, &t.st, &label, "POST", "/api/platform/state", &h, b"{}").status);
+        std::thread::sleep(std::time::Duration::from_millis(550));
+    }
+    assert!(statuses.contains(&401) && statuses.contains(&429), "{statuses:?}");
+    assert!(t.is_php("GET", "/api/platform/state", &[("Cookie", "l8_auth_session=0123456789abcdef0123")], b""));
+    assert!(t.is_php("POST", "/api/platform/state", &[("Content-Type", "application/x-www-form-urlencoded")], b"account_key=abc"));
+    // /api/file/get/*
+    let stored = app.app.join("data_storage/f1.bin");
+    std::fs::write(&stored, b"hello file").unwrap();
+    let index = serde_json::json!({
+        "f1": {"id": "f1", "filename": "uno.txt", "mime_type": "text/plain", "size_bytes": 10, "storage_path": stored.display().to_string()},
+        "f2": {"id": "f2", "filename": "dos.txt", "mime_type": "text/plain", "size_bytes": 3, "storage_path": app.app.join("data_storage/missing.bin").display().to_string()}
+    });
+    for target in ["/api/file/get/f1", "/api/file/get/f2", "/api/file/get/nope", "/api/file/get/x/f1", "/api/file/get/"] {
+        t.same(&format!("{target} (no index)"), "GET", target, &[], b"");
+    }
+    std::fs::write(app.app.join("data_storage/global_database_index.json"), index.to_string()).unwrap();
+    for target in ["/api/file/get/f1", "/api/file/get/f2", "/api/file/get/nope", "/api/file/get/x/f1"] {
+        for coding in ["", "gzip"] {
+            let extra: Vec<(&str, &str)> = if coding.is_empty() { vec![] } else { vec![("Accept-Encoding", coding)] };
+            t.same(target, "GET", target, &extra, b"");
+        }
+    }
+    t.same("POST", "POST", "/api/file/get/f1", &[], b"");
+    std::fs::write(app.app.join("data_storage/global_database_index.json"), r#"{"f3":{"id":"f3","filename":"ñ.txt","mime_type":"text/plain","storage_path":"/etc/hostname"}}"#).unwrap();
+    assert!(t.is_php("GET", "/api/file/get/f3", &[], b""));
+}

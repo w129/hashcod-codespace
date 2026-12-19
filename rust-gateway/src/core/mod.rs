@@ -60,6 +60,9 @@ pub mod constancia_lib;
 pub mod constancia_public_db;
 pub mod file_body;
 pub mod app_files;
+pub mod gotrue;
+pub mod turnstile;
+pub mod policy_text;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

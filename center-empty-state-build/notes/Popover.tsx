@@ -47,20 +47,3 @@ export function Popover({ anchor, onClose, children, className = '', label, plac
   );
   return container ? createPortal(node, container) : node;
 }
-
-const EMOJIS = ['📄', '📝', '📌', '📎', '🔑', '🔒', '💡', '⭐', '✅', '⚠️', '❗', 'ℹ️', '🔥', '🚀', '🎯', '🧠', '📚', '📊', '📈', '🗂️',
-  '🗓️', '⏰', '🧩', '🛠️', '⚙️', '💻', '🖥️', '📱', '🌐', '🔗', '✉️', '💬', '🎨', '🎬', '🎵', '📷', '🏠', '🏢', '🌱', '🌙',
-  '☀️', '🌈', '❤️', '💰', '🧾', '🛒', '✈️', '🍀', '🐛', '🧪', '📦', '🏁'];
-
-export function EmojiPicker({ value, onPick, onRemove }: { value?: string; onPick: (e: string) => void; onRemove?: () => void }) {
-  return (
-    <div className="hnt-emoji">
-      <div className="hnt-pop-head"><span>Icono</span>{onRemove ? <button type="button" className="hnt-link-btn" onClick={onRemove}>Quitar</button> : null}</div>
-      <div className="hnt-emoji-grid" role="listbox" aria-label="Elige un icono">
-        {EMOJIS.map(e => (
-          <button key={e} type="button" role="option" aria-selected={e === value} className={e === value ? 'is-on' : ''} onClick={() => onPick(e)}>{e}</button>
-        ))}
-      </div>
-    </div>
-  );
-}

@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.89.0",
+  "version": "200.90.0",
   "channel": "stable",
-  "publishedAt": "2026-12-19T14:43:31Z",
+  "publishedAt": "2026-12-19T19:03:57Z",
   "history": [
+    {
+      "version": "200.90.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T19:03:57Z",
+      "title": "Selector de iconos como Notion",
+      "changes": [
+        "Icono de página y de destacado con las tres pestañas de Notion: Emoji (todos, por grupos, búsqueda en español e inglés, tono de piel, recientes y aleatorio), Iconos (el set completo de Lucide en 10 colores) y Subir (imagen propia reducida a WebP)",
+        "Los tres formatos se guardan validados en el motor y se pintan en página, barra lateral, galería, búsqueda y rutas; los conjuntos se cargan aparte",
+        "La exportación HTML muestra la imagen subida; el icono de página ya no se sale de su botón"
+      ]
+    },
     {
       "version": "200.89.0",
       "channel": "stable",
@@ -483,15 +494,6 @@
       "changes": [
         "Corregidos en ShadowRiskControl (RiskControlCash.cs) los botones «A entrada», «Anular espera» y «Cerrar todo»: cuenta por defecto inteligente (Chart Trader / cuenta activa / Sim101 en vez de Playback101), resolución automática de cuenta activa, cancelación de todas las órdenes en espera del instrumento (panel, Chart Trader y DOM), cierre atómico con account.Flatten(), soporte BuyToCover/SellShort y validación Bid/Ask para stops, reporte de rechazos vía OrderUpdate y transferencia limpia de liderazgo en ClaimManager al cambiar temporalidad.",
         "Añadido en /ninjatrader8 el botón «Mercados» con el icono reloj Majesticons y modal en vivo de horarios de todos los mercados (CME Globex/NT8, NYSE/NASDAQ, Londres LSE, Frankfurt XETRA, Tokio TSE, Sídney ASX, Forex + solapamiento Londres–NY y Cripto 24/7) con cuenta regresiva por apertura de vela sincronizada a la sesión de cada mercado (1m, 3m, 5m, 15m, 30m, 1H, 4H, 1D), conversión automática a la zona horaria local y adaptación completa a modo claro y oscuro."
-      ]
-    },
-    {
-      "version": "200.66.2",
-      "channel": "stable",
-      "publishedAt": "2026-12-15T14:29:00Z",
-      "title": "ShadowRiskControl: persistencia de cuentas seleccionadas al cambiar temporalidad",
-      "changes": [
-        "Guardadas las cuentas marcadas en memoria por instrumento (SavedAccountsByInstrument) y en settings_<INSTRUMENTO>.ini (selectedAccounts / hasSavedAccounts) junto con la posición del panel (panelLeft / panelTop) para que cambiar de temporalidad o recargar el gráfico en NinjaTrader 8 nunca reinicie ni quite las cuentas seleccionadas."
       ]
     }
   ]

@@ -8,6 +8,7 @@ import { Skeleton } from './motion';
 import { Strategies } from './Strategies';
 import type { Summary, ToolStatus } from './types';
 import { sortPages, type SortKey } from './workspace';
+import { Glyph } from './glyph';
 
 const SORT_LABEL: Record<SortKey, string> = { updated: 'Editadas hace poco', created: 'Creadas hace poco', title: 'Por título' };
 
@@ -83,7 +84,7 @@ export function Home({ pages, loading, tools, onOpen, onNew, onImport }: {
             <li key={p.id}>
               <button type="button" className="hnt-card" onClick={() => onOpen(p.id)}>
                 <span className={`hnt-card-cover ${coverClass(p.cover || defaultCover(p.id))}`} aria-hidden="true" />
-                <span className="hnt-card-icon" aria-hidden="true">{p.icon || <PageIcon />}</span>
+                <span className="hnt-card-icon" aria-hidden="true"><Glyph icon={p.icon} fallback={<PageIcon />} /></span>
                 <span className="hnt-card-body">
                   <strong>{p.title || 'Sin título'}{p.favorite ? <StarIcon filled className="hnt-card-star" /> : null}</strong>
                   <span className="hnt-card-preview">{p.preview || 'Página vacía'}</span>
@@ -98,7 +99,7 @@ export function Home({ pages, loading, tools, onOpen, onNew, onImport }: {
           {list.map(p => (
             <li key={p.id}>
               <button type="button" onClick={() => onOpen(p.id)}>
-                <span className="hnt-rows-icon" aria-hidden="true">{p.icon || <PageIcon />}</span>
+                <span className="hnt-rows-icon" aria-hidden="true"><Glyph icon={p.icon} fallback={<PageIcon />} /></span>
                 <span className="hnt-rows-title">{p.title || 'Sin título'}</span>
                 <span className="hnt-rows-preview">{p.preview}</span>
                 <span className="hnt-rows-when">{relTime(p.updated)}</span>

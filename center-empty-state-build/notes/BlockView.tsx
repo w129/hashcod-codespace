@@ -12,6 +12,7 @@ import { equal, fromDom, length, renderInto, safeUrl, type Span } from './rich';
 import { parseVideo } from './blocks';
 import { notesApi } from './api';
 import type { Block, Summary } from './types';
+import { Glyph } from './glyph';
 
 export type Patch = (id: string, patch: Partial<Block>) => void;
 
@@ -361,7 +362,7 @@ export function PageLinkBlock({ block, pages, onOpen }: { block: Block; pages: r
   }
   return (
     <button type="button" className="hnt-pagelink" onClick={() => onOpen(page.id)}>
-      <span className="hnt-pagelink-icon" aria-hidden="true">{page.icon || <PageIcon />}</span>
+      <span className="hnt-pagelink-icon" aria-hidden="true"><Glyph icon={page.icon} fallback={<PageIcon />} /></span>
       <span className="hnt-pagelink-title">{page.title || 'Sin título'}</span>
     </button>
   );

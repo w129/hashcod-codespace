@@ -99,3 +99,17 @@ func TestNormalizeNotionBlocks(t *testing.T) {
 		t.Fatal("tipo de letra desconocido")
 	}
 }
+
+func TestCleanIcon(t *testing.T) {
+	img := "data:image/webp;base64,UklGRg=="
+	for in, want := range map[string]string{
+		"🚀": "🚀", "👋🏽": "👋🏽", "icon:rocket:blue": "icon:rocket:blue", "icon:arrow-big-down:default": "icon:arrow-big-down:default",
+		"icon:rocket:teal": "", "icon:Rocket:blue": "", "icon:../x:red": "", "icon:rocket": "", img: img,
+		"data:image/svg+xml;base64,PHN2Zz4=": "", "data:image/png;base64," + strings.Repeat("A", maxIconData): "",
+		"<b>": "", "abcdefghijklmnopqrstuvwxyz": "abcdefghijklmnop",
+	} {
+		if got := cleanIcon(in); got != want {
+			t.Errorf("cleanIcon(%.40q) = %.40q, quería %.40q", in, got, want)
+		}
+	}
+}

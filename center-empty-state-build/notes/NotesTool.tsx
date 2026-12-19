@@ -18,6 +18,7 @@ import { Sidebar, type View } from './Sidebar';
 import type { Page, Summary, ToolStatus } from './types';
 import { descendants, split, summaryOf, titleFromFile, upsert } from './workspace';
 import './notes.css';
+import { Glyph } from './glyph';
 
 type Status = 'loading' | 'ready' | 'signin' | 'error';
 type Save = { state: 'saved' | 'dirty' | 'saving' | 'error'; message?: string; at?: number };
@@ -318,7 +319,7 @@ export default function NotesTool({ onClose }: { onClose: () => void }) {
           <ul className="hnt-trash-list">
             {parts.trash.map(p => (
               <li key={p.id}>
-                <span className="hnt-trash-icon" aria-hidden="true">{p.icon || <PageIcon />}</span>
+                <span className="hnt-trash-icon" aria-hidden="true"><Glyph icon={p.icon} fallback={<PageIcon />} /></span>
                 <span className="hnt-trash-title">{p.title || 'Sin título'}<small>Movida {relTime(p.updated)}</small></span>
                 <button type="button" className="hnt-btn" onClick={() => void restoreFromTrash(p.id)}><RestoreIcon /> Restaurar</button>
                 <FilePill name={p.title || 'Sin título'} deleteLabel="Eliminar para siempre" onDelete={() => purge(p.id)} onGone={() => {}} />
@@ -354,8 +355,8 @@ export default function NotesTool({ onClose }: { onClose: () => void }) {
             {crumbs.map((c, i) => (
               <React.Fragment key={c.id}>
                 <span aria-hidden="true">/</span>
-                {i === crumbs.length - 1 ? <span aria-current="page" className="hnt-crumbs-current">{c.icon ? `${c.icon} ` : ''}{c.title || 'Sin título'}</span>
-                  : <button type="button" onClick={() => void openPage(c.id)}>{c.icon ? `${c.icon} ` : ''}{c.title || 'Sin título'}</button>}
+                {i === crumbs.length - 1 ? <span aria-current="page" className="hnt-crumbs-current">{c.icon ? <><Glyph icon={c.icon} />{' '}</> : null}{c.title || 'Sin título'}</span>
+                  : <button type="button" onClick={() => void openPage(c.id)}>{c.icon ? <><Glyph icon={c.icon} />{' '}</> : null}{c.title || 'Sin título'}</button>}
               </React.Fragment>
             ))}
           </nav>

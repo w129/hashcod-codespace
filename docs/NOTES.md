@@ -57,6 +57,19 @@ Opciones de página (menú «⋯»): tipo de letra (predeterminada, serif o mono
 Iconos: Lucide (ISC) y el logo de Notion de Simple Icons (CC0), sacados de los datos de Iconify que muestra Icônes. Se guardan
 como árboles tipados en `notes/iconData.ts` (sin HTML), generados con `scripts/notes-icons.py`. «Notion» es marca de Notion Labs.
 
+Icono de página y de destacado, en los tres formatos del selector de Notion (`notes/IconPicker.tsx`):
+- **Emoji:** los 1870 de Unicode ≤ 15.0 por grupos, con nombres y búsqueda en español e inglés (CLDR, de emojibase-data),
+  tono de piel, recientes, «Aleatorio» e Intro para elegir el primero. Se guarda el emoji.
+- **Iconos:** el set completo de Lucide (2293) en 10 colores, buscable en inglés o en español (casa → house). Se guarda
+  `icon:<nombre>:<color>`.
+- **Subir:** una imagen propia (PNG, JPG, WebP o GIF), recortada en cuadrado y reducida a WebP de 160 px como mucho. Se guarda
+  como `data:image/…;base64,…` (16000 caracteres como mucho; nunca SVG).
+
+El motor (`cleanIcon` en `notes-engine/model.go`) acepta solo esos tres formatos. La interfaz los pinta con `Glyph`
+(`notes/glyph.tsx`) en la página, la barra lateral, la galería, la búsqueda, las rutas y los enlaces. Los conjuntos completos
+(`notes/iconSets/`, generados con `scripts/notes-icon-sets.py`) se cargan aparte, solo al abrir su pestaña o al pintar un icono
+de Lucide. La exportación pone el emoji en Markdown y la imagen en HTML. Un icono de Lucide sale como su nombre.
+
 **Aún no:** bases de datos (tablas con propiedades, tablero, calendario), columnas, menciones dentro del texto, bloques
 sincronizados, comentarios, IA e insertar páginas de otros sitios (el CSP no permite marcos de cualquier origen).
 

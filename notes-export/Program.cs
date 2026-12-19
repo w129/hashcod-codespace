@@ -131,6 +131,19 @@ public static class Exporter
                 case "h1": sb.Append("## ").Append(t).Append("\n\n"); break;
                 case "h2": sb.Append("### ").Append(t).Append("\n\n"); break;
                 case "h3": sb.Append("#### ").Append(t).Append("\n\n"); break;
+                case "th1": sb.Append("## ▸ ").Append(t).Append("\n\n"); break;
+                case "th2": sb.Append("### ▸ ").Append(t).Append("\n\n"); break;
+                case "th3": sb.Append("#### ▸ ").Append(t).Append("\n\n"); break;
+                case "table": AppendMdTable(sb, b); break;
+                case "toc":
+                    foreach (var h in p.Blocks.Where(x => x.Type is "h1" or "h2" or "h3" or "th1" or "th2" or "th3"))
+                        sb.Append(new string(' ', (h.Type[^1] - '1') * 2)).Append("- ").Append(Inline.EscapeMd(Inline.Plain(h.Rich))).Append('\n');
+                    sb.Append('\n');
+                    break;
+                case "breadcrumb": break; // la ruta depende de dónde se abra; en el .zip ya está en las carpetas
+                case "audio":
+                    sb.Append("🔊 ").Append(Inline.EscapeMd(string.IsNullOrEmpty(b.Title) ? "Audio" : b.Title)).Append(" (dentro de la nota)\n\n");
+                    break;
                 case "bullet": sb.Append(pad).Append("- ").Append(t).Append('\n'); break;
                 case "number": sb.Append(pad).Append(n).Append(". ").Append(t).Append('\n'); break;
                 case "todo": sb.Append(pad).Append(b.Checked ? "- [x] " : "- [ ] ").Append(t).Append('\n'); break;
@@ -145,11 +158,14 @@ public static class Exporter
                     break;
                 case "equation": sb.Append("$$\n").Append(b.Text ?? "").Append("\n$$\n\n"); break;
                 case "image": if (Inline.SafeHref(b.Url ?? "")) sb.Append("![").Append(Inline.EscapeMd(b.Caption ?? "")).Append("](").Append(b.Url).Append(")\n\n"); break;
+                case "file" when !Inline.SafeHref(b.Url ?? ""):
+                    sb.Append("📎 ").Append(Inline.EscapeMd(string.IsNullOrEmpty(b.Title) ? "Archivo" : b.Title)).Append(" (dentro de la nota)\n\n");
+                    break;
                 case "bookmark" or "video" or "file":
                     if (Inline.SafeHref(b.Url ?? "")) sb.Append('[').Append(string.IsNullOrEmpty(b.Title) ? b.Url : b.Title).Append("](").Append(b.Url).Append(")\n\n");
                     break;
-                case "page":
-                    if (b.PageRef != null && names.TryGetValue(b.PageRef, out var nm)) sb.Append("📄 [").Append(string.IsNullOrEmpty(b.Title) ? "Subpágina" : b.Title).Append("](").Append(nm).Append(".md)\n\n");
+                case "page" or "link":
+                    if (b.PageRef != null && names.TryGetValue(b.PageRef, out var nm)) sb.Append(b.Type == "link" ? "↗ [" : "📄 [").Append(string.IsNullOrEmpty(b.Title) ? (b.Type == "link" ? "Página enlazada" : "Subpágina") : b.Title).Append("](").Append(nm).Append(".md)\n\n");
                     break;
                 default: sb.Append(t).Append("\n\n"); break;
             }
@@ -162,6 +178,35 @@ public static class Exporter
                   .Append(Size(c.Bytes)).Append(" | ").Append(Date(c.Created)).Append(" |\n");
         }
         return sb.ToString();
+    }
+
+    static string Cell(string c) => c.Replace("\\", "\\\\").Replace("|", "\\|").Replace("\n", "<br>");
+
+    static void AppendMdTable(StringBuilder sb, Block b)
+    {
+        var rows = b.Rows ?? new();
+        if (rows.Count == 0) return;
+        var cols = rows.Max(r => r.Count);
+        var head = b.Header ? rows[0] : Enumerable.Repeat("", cols).ToList();
+        sb.Append("| ").Append(string.Join(" | ", Enumerable.Range(0, cols).Select(i => Cell(i < head.Count ? head[i] : "")))).Append(" |\n");
+        sb.Append('|').Append(string.Concat(Enumerable.Repeat("---|", cols))).Append('\n');
+        foreach (var r in rows.Skip(b.Header ? 1 : 0))
+            sb.Append("| ").Append(string.Join(" | ", Enumerable.Range(0, cols).Select(i => Cell(i < r.Count ? r[i] : "")))).Append(" |\n");
+        sb.Append('\n');
+    }
+
+    static void AppendHtmlTable(StringBuilder body, Block b)
+    {
+        var rows = b.Rows ?? new();
+        body.Append("<table>");
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var th = b.Header && i == 0;
+            body.Append("<tr>");
+            foreach (var c in rows[i]) body.Append(th ? "<th>" : "<td>").Append(WebUtility.HtmlEncode(c).Replace("\n", "<br>")).Append(th ? "</th>" : "</td>");
+            body.Append("</tr>");
+        }
+        body.Append("</table>");
     }
 
     public static string ToHtml(Page p, Dictionary<string, string> names)
@@ -184,6 +229,21 @@ public static class Exporter
                 case "h1": body.Append("<h2>").Append(t).Append("</h2>"); break;
                 case "h2": body.Append("<h3>").Append(t).Append("</h3>"); break;
                 case "h3": body.Append("<h4>").Append(t).Append("</h4>"); break;
+                case "th1" or "th2" or "th3":
+                    var hx = "h" + (b.Type[^1] - '0' + 1);
+                    body.Append("<details").Append(b.Open ? " open" : "").Append("><summary><").Append(hx).Append('>').Append(t).Append("</").Append(hx).Append("></summary></details>");
+                    break;
+                case "table": AppendHtmlTable(body, b); break;
+                case "toc":
+                    body.Append("<nav class=\"toc\"><ul>");
+                    foreach (var h in p.Blocks.Where(x => x.Type is "h1" or "h2" or "h3" or "th1" or "th2" or "th3"))
+                        body.Append("<li style=\"margin-left:").Append((h.Type[^1] - '1') * 16).Append("px\">").Append(WebUtility.HtmlEncode(Inline.Plain(h.Rich))).Append("</li>");
+                    body.Append("</ul></nav>");
+                    break;
+                case "breadcrumb": break;
+                case "audio":
+                    body.Append("<p class=\"bookmark\">🔊 ").Append(WebUtility.HtmlEncode(string.IsNullOrEmpty(b.Title) ? "Audio" : b.Title)).Append(" (dentro de la nota)</p>");
+                    break;
                 case "bullet" or "number": body.Append("<li").Append(style).Append('>').Append(t).Append("</li>"); break;
                 case "toggle": body.Append("<li class=\"toggle\"").Append(style).Append("><details><summary>").Append(t).Append("</summary></details></li>"); break;
                 case "todo": body.Append("<li class=\"todo\"").Append(style).Append("><input type=\"checkbox\" disabled").Append(b.Checked ? " checked" : "").Append("> <span").Append(b.Checked ? " class=\"done\"" : "").Append('>').Append(t).Append("</span></li>"); break;
@@ -195,11 +255,14 @@ public static class Exporter
                 case "image":
                     if (Inline.SafeHref(b.Url ?? "")) body.Append("<figure><img src=\"").Append(WebUtility.HtmlEncode(b.Url)).Append("\" alt=\"\" loading=\"lazy\"><figcaption>").Append(WebUtility.HtmlEncode(b.Caption ?? "")).Append("</figcaption></figure>");
                     break;
+                case "file" when !Inline.SafeHref(b.Url ?? ""):
+                    body.Append("<p class=\"bookmark\">📎 ").Append(WebUtility.HtmlEncode(string.IsNullOrEmpty(b.Title) ? "Archivo" : b.Title)).Append(" (dentro de la nota)</p>");
+                    break;
                 case "bookmark" or "video" or "file":
                     if (Inline.SafeHref(b.Url ?? "")) body.Append("<p class=\"bookmark\"><a href=\"").Append(WebUtility.HtmlEncode(b.Url)).Append("\" rel=\"noopener noreferrer\">").Append(WebUtility.HtmlEncode(string.IsNullOrEmpty(b.Title) ? b.Url! : b.Title)).Append("</a></p>");
                     break;
-                case "page":
-                    if (b.PageRef != null && names.TryGetValue(b.PageRef, out var nm)) body.Append("<p class=\"subpage\">📄 <a href=\"").Append(nm).Append(".html\">").Append(WebUtility.HtmlEncode(string.IsNullOrEmpty(b.Title) ? "Subpágina" : b.Title)).Append("</a></p>");
+                case "page" or "link":
+                    if (b.PageRef != null && names.TryGetValue(b.PageRef, out var nm)) body.Append("<p class=\"subpage\">").Append(b.Type == "link" ? "↗" : "📄").Append(" <a href=\"").Append(nm).Append(".html\">").Append(WebUtility.HtmlEncode(string.IsNullOrEmpty(b.Title) ? (b.Type == "link" ? "Página enlazada" : "Subpágina") : b.Title)).Append("</a></p>");
                     break;
                 default: body.Append("<p>").Append(t.Length == 0 ? "&nbsp;" : t).Append("</p>"); break;
             }

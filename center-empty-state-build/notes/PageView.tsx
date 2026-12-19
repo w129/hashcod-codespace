@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { block, COVERS, coverClass } from './blocks';
 import { Codes } from './Codes';
 import { Editor } from './Editor';
-import { ImageIcon, StarIcon } from './icons';
+import { ImageIcon, LockIcon, SmileIcon, StarIcon, UnlockIcon } from './icons';
 import { anchorOf, EmojiPicker, Popover, type Anchor } from './Popover';
 import type { Page, Summary } from './types';
 
@@ -21,6 +21,7 @@ export function PageView({ page, pages, videoTool, container, onChange, onOpenPa
   const [pick, setPick] = useState<{ what: 'icon' | 'cover'; anchor: Anchor } | null>(null);
   const title = useRef<HTMLTextAreaElement>(null);
   const isCodes = page.kind === 'codes';
+  const locked = !!page.locked && !isCodes;
 
   // El título crece con el texto (textarea de una línea que se estira).
   useLayoutEffect(() => {
@@ -46,10 +47,11 @@ export function PageView({ page, pages, videoTool, container, onChange, onOpenPa
   };
 
   return (
-    <article className={`hnt-page ${page.fullWidth ? 'is-wide' : ''}`} aria-label={page.title || 'Sin título'}>
+    <article className={`hnt-page ${page.fullWidth ? 'is-wide' : ''} ${page.font ? `is-font-${page.font}` : ''} ${page.small ? 'is-small' : ''} ${locked ? 'is-locked' : ''}`}
+      aria-label={page.title || 'Sin título'}>
       {page.cover ? (
         <div className={`hnt-cover ${coverClass(page.cover)}`}>
-          {!isCodes ? (
+          {!isCodes && !locked ? (
             <div className="hnt-cover-tools">
               <button type="button" onClick={e => { const a = anchorOf(e.currentTarget); if (a) setPick({ what: 'cover', anchor: a }); }}>Cambiar portada</button>
               <button type="button" onClick={() => set({ cover: '' })}>Quitar</button>
@@ -59,14 +61,20 @@ export function PageView({ page, pages, videoTool, container, onChange, onOpenPa
       ) : null}
       <div className={`hnt-page-inner ${page.cover ? 'has-cover' : ''}`}>
         {page.icon ? (
-          <button type="button" className="hnt-page-icon" aria-label="Cambiar icono" disabled={isCodes}
+          <button type="button" className="hnt-page-icon" aria-label="Cambiar icono" disabled={isCodes || locked}
             onClick={e => { const a = anchorOf(e.currentTarget); if (a) setPick({ what: 'icon', anchor: a }); }}>{page.icon}</button>
         ) : null}
-        {!isCodes ? (
+        {locked ? (
+          <div className="hnt-locked" role="status">
+            <LockIcon /> <span>Página bloqueada: se puede leer, pero no editar.</span>
+            <button type="button" className="hnt-btn" onClick={() => set({ locked: false })}><UnlockIcon /> <span>Desbloquear</span></button>
+          </div>
+        ) : null}
+        {!isCodes && !locked ? (
           <div className="hnt-page-add">
-            {!page.icon ? <button type="button" onClick={e => { const a = anchorOf(e.currentTarget); if (a) setPick({ what: 'icon', anchor: a }); }}><span aria-hidden="true">☺</span> Añadir icono</button> : null}
-            {!page.cover ? <button type="button" onClick={e => { const a = anchorOf(e.currentTarget); if (a) setPick({ what: 'cover', anchor: a }); }}><ImageIcon /> Añadir portada</button> : null}
-            <button type="button" aria-pressed={!!page.favorite} onClick={() => set({ favorite: !page.favorite })}><StarIcon filled={!!page.favorite} /> {page.favorite ? 'En favoritos' : 'Añadir a favoritos'}</button>
+            {!page.icon ? <button type="button" onClick={e => { const a = anchorOf(e.currentTarget); if (a) setPick({ what: 'icon', anchor: a }); }}><SmileIcon /> <span>Añadir icono</span></button> : null}
+            {!page.cover ? <button type="button" onClick={e => { const a = anchorOf(e.currentTarget); if (a) setPick({ what: 'cover', anchor: a }); }}><ImageIcon /> <span>Añadir portada</span></button> : null}
+            <button type="button" aria-pressed={!!page.favorite} onClick={() => set({ favorite: !page.favorite })}><StarIcon filled={!!page.favorite} /> <span>{page.favorite ? 'En favoritos' : 'Añadir a favoritos'}</span></button>
           </div>
         ) : null}
         <textarea
@@ -77,12 +85,12 @@ export function PageView({ page, pages, videoTool, container, onChange, onOpenPa
           placeholder="Sin título"
           aria-label="Título de la página"
           maxLength={300}
-          readOnly={isCodes}
+          readOnly={isCodes || locked}
           onChange={e => set({ title: e.target.value.replace(/\n/g, ' ') })}
           onKeyDown={e => { if (e.key === 'Enter' || (e.key === 'ArrowDown' && e.currentTarget.selectionStart === e.currentTarget.value.length)) { e.preventDefault(); focusFirstBlock(); } }}
         />
         {isCodes ? <Codes codes={page.codes ?? []} onRemove={onRemoveCode} /> : null}
-        <Editor blocks={page.blocks} onChange={blocks => set({ blocks })} pages={pages} onOpenPage={onOpenPage} onCreateSubpage={onCreateSubpage}
+        <Editor blocks={page.blocks} onChange={blocks => set({ blocks })} pageId={page.id} readOnly={locked} pages={pages} onOpenPage={onOpenPage} onCreateSubpage={onCreateSubpage}
           videoTool={videoTool} container={container} onNotice={onNotice} />
       </div>
       {pick ? (

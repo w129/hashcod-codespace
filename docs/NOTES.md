@@ -39,6 +39,27 @@ La interfaz pinta cada trozo creando elementos desde esos datos. Lo que el usuar
 como texto. El motor vuelve a validar al guardar: quita enlaces que no sean `https:`, `mailto:` o `#ancla` y colores fuera de la lista, y une
 trozos con el mismo formato. Go, Rust y C# usan la misma forma.
 
+## Bloques y opciones de página
+
+Los mismos que el menú «/» de Notion, en sus tres grupos:
+
+- **Básicos:** texto, página, lista de tareas, títulos 1–3, tabla (celdas de texto plano, hasta 100 × 20, con fila de
+  encabezado), listas con viñetas y numerada, lista desplegable, cita, separador, enlace a una página y destacado.
+- **Multimedia:** imagen, vídeo (YouTube/Vimeo al pulsar), audio, código, archivo y marcador web. Imagen, archivo y audio van
+  dentro de la nota, cifrados, como data URL: imagen hasta 1,5 MB, archivo y audio hasta 4 000 000 caracteres (~3 MB), y la
+  página entera hasta 8 MB. El archivo se descarga siempre como binario; el audio suena desde un `blob:` (el CSP permite
+  `media-src 'self' blob:`).
+- **Avanzados:** tabla de contenido, ecuación, títulos desplegables 1–3 y ruta de navegación.
+
+Opciones de página (menú «⋯»): tipo de letra (predeterminada, serif o mono), texto pequeño, ancho completo, bloquear página
+(solo lectura hasta desbloquearla), duplicar (las subpáginas quedan como enlaces a las originales) y nueva subpágina.
+
+Iconos: Lucide (ISC) y el logo de Notion de Simple Icons (CC0), sacados de los datos de Iconify que muestra Icônes. Se guardan
+como árboles tipados en `notes/iconData.ts` (sin HTML), generados con `scripts/notes-icons.py`. «Notion» es marca de Notion Labs.
+
+**Aún no:** bases de datos (tablas con propiedades, tablero, calendario), columnas, menciones dentro del texto, bloques
+sincronizados, comentarios, IA e insertar páginas de otros sitios (el CSP no permite marcos de cualquier origen).
+
 ## Seguridad
 
 - Solo https. El motor no escucha http; sin certificado de cliente de la CA local, la conexión TLS no se completa.
@@ -78,7 +99,7 @@ trozos con el mismo formato. Go, Rust y C# usan la misma forma.
 - La puerta en Rust no aplica las listas de IP bloqueadas que mantiene PHP; sí el origen, la sesión, Supabase y el límite por cuenta.
 - Con clave de administrador de Supabase se asume, como en PHP, que la firma de recuperación está activa.
 - El enlace con Supabase usa TLS clásico (rustls con *ring*); el salto al motor es local, TLS 1.3 mutuo.
-- La exportación deja las imágenes como enlaces https (no copia los archivos dentro del .zip).
+- La exportación deja las imágenes como enlaces https y no copia archivos ni audios dentro del .zip: los nombra «(dentro de la nota)».
 - yt-dlp solo lee los datos del video para el bloque; nunca descarga el video.
 - Obscura (navegador sin interfaz para automatizar páginas) y TailRemote (escritorio remoto) no se integraron: no resuelven nada
   de Notas y añadirían superficie de ataque.

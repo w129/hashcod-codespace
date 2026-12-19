@@ -90,13 +90,20 @@ func blockPlain(bl Block) string {
 	if bl.Type == "code" || bl.Type == "equation" {
 		return bl.Text
 	}
+	if bl.Type == "table" {
+		lines := make([]string, 0, len(bl.Rows))
+		for _, r := range bl.Rows {
+			lines = append(lines, strings.Join(r, " · "))
+		}
+		return strings.Join(lines, "\n")
+	}
 	return richPlain(bl.Rich)
 }
 
 // richTypes son los bloques que llevan texto con formato.
 var richTypes = map[string]bool{
 	"text": true, "h1": true, "h2": true, "h3": true, "bullet": true, "number": true, "todo": true, "toggle": true,
-	"quote": true, "callout": true,
+	"quote": true, "callout": true, "th1": true, "th2": true, "th3": true,
 }
 
 // plain construye un texto sin formato (para bloques que crea el servidor).

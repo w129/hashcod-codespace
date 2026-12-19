@@ -426,3 +426,14 @@ in the browser (WebAssembly in a Web Worker). The engine files and the `esen` mo
 - Copyright: Mozilla Foundation and the Bergamot project contributors
 - License: Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/); source code available at the links above
 
+## Lucide icons and the Simple Icons Notion logo (Notas)
+
+The Notas tool (`center-empty-state-build/notes/`) draws its icons from Iconify's JSON data — the same data the Icônes explorer
+(https://github.com/made-in-common/icones, MIT) shows. `scripts/notes-icons.py` turns the selected icons into typed element trees in
+`notes/iconData.ts` (no HTML); nothing from the packages is executed.
+
+- Lucide, via `@iconify-json/lucide` 1.2.168, https://github.com/lucide-icons/lucide — License: ISC. Copyright (c) for portions of
+  Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT); all other copyright (c) for Lucide are held by Lucide Contributors 2022.
+- Notion logo, via `@iconify-json/simple-icons` 1.2.107 (Simple Icons 16.41.0), https://github.com/simple-icons/simple-icons — License: CC0 1.0.
+  "Notion" and its logo are trademarks of Notion Labs, Inc.; it is used only to identify the Notes tool's Notion-style design.
+

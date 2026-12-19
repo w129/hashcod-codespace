@@ -63,9 +63,12 @@
   }
 }
 .hnt-root *, .hnt-root *::before, .hnt-root *::after { box-sizing: border-box; }
-.hnt-root button, .hnt-root input, .hnt-root select, .hnt-root textarea { font: inherit; color: inherit; }
-.hnt-root button { cursor: pointer; background: none; border: 0; padding: 0; }
-.hnt-root button:disabled { cursor: default; opacity: .45; }
+/* Reinicio de botones y campos con la etiqueta dentro de :where(): pesa lo mismo que una clase (0,1,0), así le gana a los
+   estilos globales de la plataforma pero cada componente, que va después en este archivo, le gana a él. Antes
+   «.hnt-root button { padding: 0 }» (0,1,1) pesaba más que «.hnt-btn» y dejaba el texto pegado al borde del botón. */
+.hnt-root :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.hnt-root :where(button) { cursor: pointer; background: none; border: 0; padding: 0; }
+.hnt-root :where(button:disabled) { cursor: default; opacity: .45; }
 .hnt-root :focus-visible { outline: 2px solid var(--hnt-accent); outline-offset: 1px; border-radius: 4px; }
 .hnt-root kbd { font: 500 11px/1 var(--hnt-font); padding: 2px 5px; border-radius: 4px; border: 1px solid var(--hnt-line-2); color: var(--hnt-muted); background: var(--hnt-bg); }
 .hnt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -622,4 +625,118 @@
 }
 @media (max-width: 380px) {
   .hnt-gallery { grid-template-columns: 1fr; }
+}
+
+/* ---------- herramientas de Notion: títulos desplegables, tabla, contenido, ruta, enlace, archivo, audio ----------
+   Medidas del editor de Notion (celdas de 32 px mínimos, bordes de 1 px con la línea del tema, encabezado con fondo suave);
+   tarjetas de archivo y audio con el patrón de bloques multimedia de Beautiful UI / Watermelon UI adaptado a los tokens hnt. */
+.hnt-toggle--th1 { margin-top: 1.4em; } .hnt-toggle--th2 { margin-top: 1.1em; } .hnt-toggle--th3 { margin-top: .8em; }
+.hnt-toggle--th1 .hnt-h1, .hnt-toggle--th2 .hnt-h2, .hnt-toggle--th3 .hnt-h3 { margin-top: 0; }
+.hnt-toggle--th1 > .hnt-toggle-btn { margin-top: 10px; } .hnt-toggle--th2 > .hnt-toggle-btn { margin-top: 6px; } .hnt-toggle--th3 > .hnt-toggle-btn { margin-top: 4px; }
+.hnt-toggle--th1 > .hnt-toggle-btn .hnt-ico { width: 18px; height: 18px; }
+
+.hnt-dtable-wrap { margin: 6px 0; }
+.hnt-dtable-scroll { overflow-x: auto; padding-bottom: 2px; }
+.hnt-dtable { border-collapse: collapse; min-width: 100%; font-size: 14px; }
+.hnt-dtable td, .hnt-dtable th { min-width: 120px; max-width: 360px; padding: 0; border: 1px solid var(--hnt-line-2); vertical-align: top; text-align: left; font-weight: 400; }
+.hnt-dtable.has-header tr:first-child > th { background: var(--hnt-side); font-weight: 600; }
+.hnt-dtable .is-active { box-shadow: inset 0 0 0 2px var(--hnt-accent-soft); }
+.hnt-dtable textarea { display: block; width: 100%; min-height: 32px; padding: 6px 8px; border: 0; outline: 0; resize: none; background: transparent; font: inherit; line-height: 1.45; field-sizing: content; overflow-wrap: anywhere; }
+.hnt-dtable-text { display: block; min-height: 32px; padding: 6px 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hnt-dtable-tools { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; opacity: 0; transition: opacity 140ms; }
+.hnt-dtable-wrap:hover .hnt-dtable-tools, .hnt-dtable-wrap:focus-within .hnt-dtable-tools { opacity: 1; }
+
+/* Chip de acción pequeño (tabla y similares): altura fija, texto que nunca toca el borde. */
+.hnt-chip { display: inline-flex; align-items: center; gap: 5px; height: 26px; max-width: 100%; padding: 0 9px; border-radius: 5px; color: var(--hnt-muted); font-size: 12.5px; font-weight: 500; white-space: nowrap; transition: background-color 100ms, color 100ms; }
+.hnt-chip > span { overflow: hidden; text-overflow: ellipsis; }
+.hnt-chip .hnt-ico { width: 14px; height: 14px; }
+.hnt-chip:hover:not(:disabled), .hnt-chip[aria-pressed="true"] { background: var(--hnt-hover); color: var(--hnt-fg); }
+.hnt-chip[aria-pressed="true"] { color: var(--hnt-accent); }
+.hnt-chip.is-danger:hover:not(:disabled) { color: var(--hnt-danger); }
+
+.hnt-toc { margin: 4px 0; padding: 2px 0; }
+.hnt-toc ul { list-style: none; margin: 0; padding: 0; }
+.hnt-toc li.is-l2 { padding-left: 24px; } .hnt-toc li.is-l3 { padding-left: 48px; }
+.hnt-toc button { display: block; max-width: 100%; padding: 3px 2px; border-radius: 4px; color: var(--hnt-muted); font-size: 14px; text-align: left; text-decoration: underline; text-decoration-color: var(--hnt-line-2); text-underline-offset: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hnt-toc button:hover { background: var(--hnt-hover); color: var(--hnt-fg); }
+.hnt-toc.is-empty, .hnt-crumbblock.is-empty { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: var(--hnt-hover); color: var(--hnt-faint); font-size: 14px; }
+
+.hnt-crumbblock { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 3px 0; color: var(--hnt-muted); font-size: 14px; }
+.hnt-crumbblock-item { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+.hnt-crumbblock-item button, .hnt-crumbblock-item [aria-current] { max-width: 220px; padding: 2px 6px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hnt-crumbblock-item button:hover { background: var(--hnt-hover); color: var(--hnt-fg); }
+.hnt-crumbblock-item [aria-current] { color: var(--hnt-fg); }
+.hnt-crumbblock-sep { color: var(--hnt-faint); }
+
+.hnt-pagelink.is-link .hnt-pagelink-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hnt-pagelink-arrow { width: 15px !important; height: 15px !important; margin-left: 2px; color: var(--hnt-faint); }
+.hnt-pagelink.is-missing { display: flex; align-items: center; gap: 8px; }
+
+.hnt-linkpick { margin: 4px 0; padding: 6px; border-radius: 8px; background: var(--hnt-pop); box-shadow: var(--hnt-card-shadow); max-width: 420px; }
+.hnt-linkpick-search { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 6px; background: var(--hnt-hover); color: var(--hnt-muted); }
+.hnt-linkpick-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 14px; color: var(--hnt-fg); }
+.hnt-linkpick ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 1px; }
+.hnt-linkpick li button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 0 8px; border-radius: 4px; text-align: left; font-size: 14px; }
+.hnt-linkpick li button:hover, .hnt-linkpick li button:focus-visible { background: var(--hnt-hover); }
+.hnt-linkpick-icon { display: grid; place-items: center; flex: none; width: 20px; font-size: 16px; color: var(--hnt-muted); }
+.hnt-linkpick-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hnt-linkpick-empty { margin: 8px; color: var(--hnt-faint); font-size: 13px; }
+
+.hnt-file { display: flex; align-items: center; gap: 12px; margin: 4px 0; padding: 10px 12px; border: 1px solid var(--hnt-line-2); border-radius: 8px; }
+.hnt-file-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 8px; background: var(--hnt-hover); color: var(--hnt-fg-2); }
+.hnt-file-text { flex: 1; display: grid; min-width: 0; }
+.hnt-file-text strong { font-weight: 500; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hnt-file-text small { color: var(--hnt-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hnt-file .hnt-btn { flex: none; text-decoration: none; color: inherit; }
+
+.hnt-audio { margin: 4px 0; padding: 10px 12px; border: 1px solid var(--hnt-line-2); border-radius: 8px; }
+.hnt-audio figcaption { display: flex; align-items: center; gap: 8px; min-width: 0; margin-bottom: 8px; color: var(--hnt-fg-2); font-size: 14px; }
+.hnt-audio figcaption strong { min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hnt-audio figcaption small { margin-left: auto; flex: none; color: var(--hnt-muted); font-size: 12px; }
+.hnt-audio audio { display: block; width: 100%; height: 40px; }
+
+/* Menú «/»: iconos de Lucide en su ficha y el atajo de Markdown a la derecha, como en Notion. */
+.hnt-slash-glyph .hnt-ico { width: 22px; height: 22px; color: var(--hnt-fg-2); }
+.hnt-slash-glyph.is-small .hnt-ico { width: 14px; height: 14px; }
+.hnt-slash-item .hnt-slash-text { flex: 1; }
+.hnt-slash-badge { flex: none; margin-left: 6px; font-family: var(--hnt-mono) !important; }
+
+/* Etiquetas de menú con recorte: el texto nunca empuja el icono final ni se sale del menú. */
+.hnt-menu > button { min-width: 0; }
+.hnt-menu-label-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hnt-fonts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px 6px 6px; }
+.hnt-fonts button { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 8px 4px 6px; border-radius: 6px; color: var(--hnt-muted); font-size: 11.5px; }
+.hnt-fonts button > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hnt-fonts button:hover { background: var(--hnt-hover); color: var(--hnt-fg); }
+.hnt-fonts button[aria-checked="true"] { color: var(--hnt-accent); background: var(--hnt-accent-soft); }
+.hnt-fonts-ag { font-size: 22px; line-height: 1.1; color: var(--hnt-fg); }
+.hnt-fonts .is-serif .hnt-fonts-ag { font-family: "Lyon-Text", Georgia, "Times New Roman", serif; }
+.hnt-fonts .is-mono .hnt-fonts-ag { font-family: var(--hnt-mono); font-size: 20px; }
+
+/* Opciones de página: tipo de letra, texto pequeño y bloqueo. */
+.hnt-page.is-font-serif .hnt-editor, .hnt-page.is-font-serif .hnt-title { font-family: "Lyon-Text", Georgia, "Times New Roman", serif !important; }
+.hnt-page.is-font-mono .hnt-editor, .hnt-page.is-font-mono .hnt-title { font-family: var(--hnt-mono) !important; }
+.hnt-page.is-small .hnt-editor { font-size: 14px; }
+.hnt-page.is-small .hnt-h1 { font-size: 26px; } .hnt-page.is-small .hnt-h2 { font-size: 21px; } .hnt-page.is-small .hnt-h3 { font-size: 17px; }
+.hnt-locked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 10px; border-radius: 8px; background: var(--hnt-b-yellow); color: var(--hnt-fg-2); font-size: 14px; }
+.hnt-locked > span { flex: 1; min-width: 12em; }
+.hnt-locked .hnt-ico { color: var(--hnt-c-yellow); }
+
+/* Logo de Notion en la ruta de la cabecera. */
+.hnt-brand-logo { width: 18px; height: 18px; color: var(--hnt-fg); }
+
+/* Botones: el texto nunca toca el borde ni se sale. Un botón que no cabe se recorta con «…» y no empuja a sus vecinos. */
+.hnt-btn { min-width: 0; max-width: 100%; flex-shrink: 0; }
+.hnt-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hnt-home-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hnt-side-item, .hnt-side-new { min-width: 0; overflow: hidden; white-space: nowrap; }
+.hnt-page-add button { white-space: nowrap; }
+.hnt-cover-tools button { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .hnt-dtable-tools { opacity: 1; }
+  .hnt-dtable td, .hnt-dtable th { min-width: 96px; }
+  .hnt-file { flex-wrap: wrap; }
+  .hnt-file .hnt-btn { margin-left: 48px; }
+  .hnt-home-actions .hnt-btn { flex: 1 1 auto; justify-content: center; }
 }

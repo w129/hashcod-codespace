@@ -1,27 +1,46 @@
-// Menú «/» y «Convertir en»: los tipos de bloque con su nombre en español y sus alias (también en inglés, como en Notion).
+// Menú «/» y «Convertir en»: los tipos de bloque con su nombre en español, su icono (Lucide, vía Iconify) y sus alias (también en
+// inglés, como en Notion). Los grupos y el orden siguen los del menú «/» de Notion.
+import type React from 'react';
+import {
+  AudioIcon, BookmarkIcon, BreadcrumbIcon, BulletIcon, CalloutIcon, CodeIcon, DividerIcon, EquationIcon, FileIcon, H1Icon, H2Icon, H3Icon,
+  ImageIcon, NumberIcon, PageIcon, PageLinkIcon, QuoteIcon, TableIcon, TextIcon, TocIcon, TodoIcon, ToggleIcon, VideoIcon,
+} from './icons';
 import type { BlockType, Color } from './types';
 
-export interface Command { type: BlockType; label: string; hint: string; glyph: string; keys: string; group: 'basic' | 'media' | 'advanced' }
+type Icon = (p: { className?: string }) => React.ReactElement;
+export interface Command { type: BlockType; label: string; hint: string; icon: Icon; keys: string; group: 'basic' | 'media' | 'advanced'; badge?: string }
 
 export const COMMANDS: readonly Command[] = [
-  { type: 'text', label: 'Texto', hint: 'Escribe sin formato.', glyph: 'Aa', keys: 'texto parrafo text paragraph', group: 'basic' },
-  { type: 'h1', label: 'Título 1', hint: 'Título de sección grande.', glyph: 'H1', keys: 'titulo encabezado heading h1 #', group: 'basic' },
-  { type: 'h2', label: 'Título 2', hint: 'Título de sección mediano.', glyph: 'H2', keys: 'titulo encabezado heading h2 ##', group: 'basic' },
-  { type: 'h3', label: 'Título 3', hint: 'Título de sección pequeño.', glyph: 'H3', keys: 'titulo encabezado heading h3 ###', group: 'basic' },
-  { type: 'bullet', label: 'Lista con viñetas', hint: 'Una lista simple.', glyph: '•', keys: 'lista vinetas bullet list ul -', group: 'basic' },
-  { type: 'number', label: 'Lista numerada', hint: 'Una lista con números.', glyph: '1.', keys: 'lista numerada numbered ordered ol 1.', group: 'basic' },
-  { type: 'todo', label: 'Lista de tareas', hint: 'Marca lo que ya hiciste.', glyph: '☐', keys: 'tareas pendientes todo checkbox check []', group: 'basic' },
-  { type: 'toggle', label: 'Desplegable', hint: 'Oculta contenido dentro.', glyph: '▸', keys: 'desplegable toggle plegable >', group: 'basic' },
-  { type: 'quote', label: 'Cita', hint: 'Destaca una cita.', glyph: '❝', keys: 'cita quote blockquote "', group: 'basic' },
-  { type: 'callout', label: 'Destacado', hint: 'Un recuadro para resaltar.', glyph: '💡', keys: 'destacado aviso callout nota !', group: 'basic' },
-  { type: 'divider', label: 'Separador', hint: 'Divide secciones.', glyph: '—', keys: 'separador divider linea hr ---', group: 'basic' },
-  { type: 'page', label: 'Página', hint: 'Una subpágina dentro de esta.', glyph: '▤', keys: 'pagina subpagina page', group: 'basic' },
-  { type: 'image', label: 'Imagen', hint: 'Sube una imagen (se cifra con la nota).', glyph: '▣', keys: 'imagen foto image picture', group: 'media' },
-  { type: 'video', label: 'Vídeo', hint: 'YouTube o Vimeo, se carga al pulsar.', glyph: '▶', keys: 'video youtube vimeo embed', group: 'media' },
-  { type: 'bookmark', label: 'Marcador web', hint: 'Un enlace como tarjeta.', glyph: '↗', keys: 'marcador enlace link bookmark url web', group: 'media' },
-  { type: 'code', label: 'Código', hint: 'Código con resaltado.', glyph: '</>', keys: 'codigo code snippet ```', group: 'advanced' },
-  { type: 'equation', label: 'Ecuación', hint: 'Fórmula en TeX.', glyph: 'Σ', keys: 'ecuacion formula math latex tex equation', group: 'advanced' },
+  { type: 'text', label: 'Texto', hint: 'Escribe sin formato.', icon: TextIcon, keys: 'texto parrafo text paragraph', group: 'basic' },
+  { type: 'page', label: 'Página', hint: 'Una subpágina dentro de esta.', icon: PageIcon, keys: 'pagina subpagina page', group: 'basic' },
+  { type: 'todo', label: 'Lista de tareas', hint: 'Marca lo que ya hiciste.', icon: TodoIcon, keys: 'tareas pendientes todo checkbox check []', group: 'basic', badge: '[]' },
+  { type: 'h1', label: 'Título 1', hint: 'Título de sección grande.', icon: H1Icon, keys: 'titulo encabezado heading h1 #', group: 'basic', badge: '#' },
+  { type: 'h2', label: 'Título 2', hint: 'Título de sección mediano.', icon: H2Icon, keys: 'titulo encabezado heading h2 ##', group: 'basic', badge: '##' },
+  { type: 'h3', label: 'Título 3', hint: 'Título de sección pequeño.', icon: H3Icon, keys: 'titulo encabezado heading h3 ###', group: 'basic', badge: '###' },
+  { type: 'table', label: 'Tabla', hint: 'Filas y columnas de texto.', icon: TableIcon, keys: 'tabla table grid celdas', group: 'basic' },
+  { type: 'bullet', label: 'Lista con viñetas', hint: 'Una lista simple.', icon: BulletIcon, keys: 'lista vinetas bullet list ul -', group: 'basic', badge: '-' },
+  { type: 'number', label: 'Lista numerada', hint: 'Una lista con números.', icon: NumberIcon, keys: 'lista numerada numbered ordered ol 1.', group: 'basic', badge: '1.' },
+  { type: 'toggle', label: 'Lista desplegable', hint: 'Oculta contenido dentro.', icon: ToggleIcon, keys: 'desplegable toggle plegable >', group: 'basic', badge: '>' },
+  { type: 'quote', label: 'Cita', hint: 'Destaca una cita.', icon: QuoteIcon, keys: 'cita quote blockquote "', group: 'basic', badge: '"' },
+  { type: 'divider', label: 'Separador', hint: 'Divide secciones.', icon: DividerIcon, keys: 'separador divider linea hr ---', group: 'basic', badge: '---' },
+  { type: 'link', label: 'Enlace a una página', hint: 'Apunta a otra de tus páginas.', icon: PageLinkIcon, keys: 'enlace pagina link page mencion', group: 'basic' },
+  { type: 'callout', label: 'Destacado', hint: 'Un recuadro para resaltar.', icon: CalloutIcon, keys: 'destacado aviso callout nota !', group: 'basic' },
+  { type: 'image', label: 'Imagen', hint: 'Sube una imagen (se cifra con la nota).', icon: ImageIcon, keys: 'imagen foto image picture', group: 'media' },
+  { type: 'video', label: 'Vídeo', hint: 'YouTube o Vimeo, se carga al pulsar.', icon: VideoIcon, keys: 'video youtube vimeo embed', group: 'media' },
+  { type: 'audio', label: 'Audio', hint: 'Sube un audio (se cifra con la nota).', icon: AudioIcon, keys: 'audio sonido musica mp3 voz', group: 'media' },
+  { type: 'code', label: 'Código', hint: 'Código con resaltado.', icon: CodeIcon, keys: 'codigo code snippet ```', group: 'media', badge: '```' },
+  { type: 'file', label: 'Archivo', hint: 'Adjunta un archivo de hasta 3 MB.', icon: FileIcon, keys: 'archivo adjunto file attachment pdf', group: 'media' },
+  { type: 'bookmark', label: 'Marcador web', hint: 'Un enlace como tarjeta.', icon: BookmarkIcon, keys: 'marcador enlace link bookmark url web', group: 'media' },
+  { type: 'toc', label: 'Tabla de contenido', hint: 'Los títulos de esta página.', icon: TocIcon, keys: 'tabla contenido indice toc table of contents', group: 'advanced' },
+  { type: 'equation', label: 'Ecuación', hint: 'Fórmula en TeX.', icon: EquationIcon, keys: 'ecuacion formula math latex tex equation', group: 'advanced' },
+  { type: 'th1', label: 'Título desplegable 1', hint: 'Título grande que oculta lo de dentro.', icon: H1Icon, keys: 'titulo desplegable toggle heading 1', group: 'advanced' },
+  { type: 'th2', label: 'Título desplegable 2', hint: 'Título mediano que oculta lo de dentro.', icon: H2Icon, keys: 'titulo desplegable toggle heading 2', group: 'advanced' },
+  { type: 'th3', label: 'Título desplegable 3', hint: 'Título pequeño que oculta lo de dentro.', icon: H3Icon, keys: 'titulo desplegable toggle heading 3', group: 'advanced' },
+  { type: 'breadcrumb', label: 'Ruta de navegación', hint: 'Dónde está esta página.', icon: BreadcrumbIcon, keys: 'ruta navegacion breadcrumb migas', group: 'advanced' },
 ];
+
+/** Tipos a los que se puede convertir un bloque desde su menú (los que no piden datos nuevos al convertirse). */
+export const TURN_INTO: ReadonlySet<BlockType> = new Set(['text', 'h1', 'h2', 'h3', 'th1', 'th2', 'th3', 'bullet', 'number', 'todo', 'toggle', 'quote', 'callout', 'code', 'equation']);
 
 export const GROUP_LABEL: Record<Command['group'], string> = { basic: 'Bloques básicos', media: 'Multimedia', advanced: 'Avanzado' };
 
@@ -59,6 +78,7 @@ export const CODE_LANGS: ReadonlyArray<{ id: string; label: string; prism: strin
 ];
 
 export const PLACEHOLDER: Partial<Record<BlockType, string>> = {
-  text: 'Escribe «/» para ver los comandos…', h1: 'Título 1', h2: 'Título 2', h3: 'Título 3', bullet: 'Lista', number: 'Lista',
+  text: 'Escribe «/» para ver los comandos…', h1: 'Título 1', h2: 'Título 2', h3: 'Título 3',
+  th1: 'Título desplegable 1', th2: 'Título desplegable 2', th3: 'Título desplegable 3', bullet: 'Lista', number: 'Lista',
   todo: 'Tarea', toggle: 'Desplegable', quote: 'Cita', callout: 'Escribe algo…',
 };

@@ -34,6 +34,10 @@ public sealed class Block
     [JsonPropertyName("caption")] public string? Caption { get; set; }
     [JsonPropertyName("title")] public string? Title { get; set; }
     [JsonPropertyName("page")] public string? PageRef { get; set; }
+    [JsonPropertyName("open")] public bool Open { get; set; }
+    /// Tabla simple: celdas de texto plano, fila por fila.
+    [JsonPropertyName("rows")] public List<List<string>>? Rows { get; set; }
+    [JsonPropertyName("header")] public bool Header { get; set; }
 }
 
 /// Trozo de texto con formato (los mismos campos que Span en notes-engine/rich.go).

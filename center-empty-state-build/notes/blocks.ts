@@ -11,7 +11,16 @@ export function newId(prefix = 'b'): string {
 }
 
 export const LIST_TYPES: ReadonlySet<BlockType> = new Set(['bullet', 'number', 'todo', 'toggle']);
-export const TEXT_TYPES: ReadonlySet<BlockType> = new Set(['text', 'h1', 'h2', 'h3', 'bullet', 'number', 'todo', 'toggle', 'quote', 'callout']);
+export const TEXT_TYPES: ReadonlySet<BlockType> = new Set(['text', 'h1', 'h2', 'h3', 'th1', 'th2', 'th3', 'bullet', 'number', 'todo', 'toggle', 'quote', 'callout']);
+/** Bloques que se pliegan: el desplegable y los títulos desplegables. Sus hijos son los bloques con más sangría debajo. */
+export const FOLD_TYPES: ReadonlySet<BlockType> = new Set(['toggle', 'th1', 'th2', 'th3']);
+/** Títulos (normales y desplegables), en orden de nivel: los usa la tabla de contenido. */
+export const HEADING_LEVEL: Partial<Record<BlockType, 1 | 2 | 3>> = { h1: 1, h2: 2, h3: 3, th1: 1, th2: 2, th3: 3 };
+
+/** Tabla nueva: 3 columnas × 3 filas, con la primera como encabezado. */
+export const emptyTable = (): string[][] => [['', '', ''], ['', '', ''], ['', '', '']];
+export const MAX_TABLE_ROWS = 100;
+export const MAX_TABLE_COLS = 20;
 
 const PLAIN_TYPES: ReadonlySet<BlockType> = new Set(['code', 'equation']);
 
@@ -19,6 +28,8 @@ export function block(type: BlockType = 'text', extra: Partial<Block> = {}): Blo
   const base: Block = { id: newId(), type };
   if (TEXT_TYPES.has(type)) base.rich = [];
   if (PLAIN_TYPES.has(type)) base.text = '';
+  if (FOLD_TYPES.has(type)) base.open = true;
+  if (type === 'table') { base.rows = emptyTable(); base.header = true; }
   return { ...base, ...extra };
 }
 
@@ -80,7 +91,7 @@ export function visible(blocks: readonly Block[]): Block[] {
   const out: Block[] = [];
   for (let i = 0; i < blocks.length; i++) {
     out.push(blocks[i]);
-    if (blocks[i].type === 'toggle' && !blocks[i].open) i = childrenRange(blocks, i)[1] - 1;
+    if (FOLD_TYPES.has(blocks[i].type) && !blocks[i].open) i = childrenRange(blocks, i)[1] - 1;
   }
   return out;
 }
@@ -129,7 +140,9 @@ export function turnInto(blocks: readonly Block[], id: string, type: BlockType):
     const nb: Block = { ...b, type };
     if (type !== 'todo') delete nb.checked;
     if (type === 'callout' && !nb.icon) nb.icon = '💡';
-    if (type === 'toggle' && nb.open === undefined) nb.open = true;
+    if (FOLD_TYPES.has(type) && nb.open === undefined) nb.open = true;
+    if (type === 'table' && !nb.rows) { nb.rows = emptyTable(); nb.header = true; }
+    if (type !== 'table') { delete nb.rows; delete nb.header; }
     // El texto cambia de forma: con formato (rich) ↔ plano (código, ecuación). Otros tipos (separador, imagen…) no llevan texto.
     const text = PLAIN_TYPES.has(b.type) ? b.text ?? '' : plain(b.rich);
     delete nb.rich;
@@ -323,3 +336,55 @@ export function defaultCover(id: string): string {
   return COVERS[h % 6];
 }
 export const coverClass = (cover: string): string => 'hnt-cover--' + cover.replace(':', '-');
+
+// ---------------------------------------------------------------- tabla simple (operaciones puras)
+
+/** Cambia una celda. */
+export function setCell(rows: readonly string[][], r: number, c: number, value: string): string[][] {
+  return rows.map((row, i) => (i === r ? row.map((v, j) => (j === c ? value : v)) : row.slice()));
+}
+
+/** Agrega una fila vacía después de `after` (−1 = arriba del todo). */
+export function addRow(rows: readonly string[][], after: number): string[][] {
+  if (rows.length >= MAX_TABLE_ROWS) return rows.map(r => r.slice());
+  const cols = Math.max(1, ...rows.map(r => r.length));
+  const out = rows.map(r => r.slice());
+  out.splice(after + 1, 0, Array.from({ length: cols }, () => ''));
+  return out;
+}
+
+/** Agrega una columna vacía después de `after`. */
+export function addCol(rows: readonly string[][], after: number): string[][] {
+  if (Math.max(0, ...rows.map(r => r.length)) >= MAX_TABLE_COLS) return rows.map(r => r.slice());
+  return rows.map(r => { const n = r.slice(); n.splice(after + 1, 0, ''); return n; });
+}
+
+/** Quita una fila (siempre queda al menos una). */
+export function removeRow(rows: readonly string[][], r: number): string[][] {
+  return rows.length <= 1 ? rows.map(x => x.slice()) : rows.filter((_, i) => i !== r).map(x => x.slice());
+}
+
+/** Quita una columna (siempre queda al menos una). */
+export function removeCol(rows: readonly string[][], c: number): string[][] {
+  return Math.max(0, ...rows.map(r => r.length)) <= 1 ? rows.map(x => x.slice()) : rows.map(r => r.filter((_, j) => j !== c));
+}
+
+/** Entradas de la tabla de contenido: los títulos de la página, en orden. */
+export function tocEntries(blocks: readonly Block[]): Array<{ id: string; level: 1 | 2 | 3; text: string }> {
+  const out: Array<{ id: string; level: 1 | 2 | 3; text: string }> = [];
+  for (const b of blocks) {
+    const level = HEADING_LEVEL[b.type];
+    if (level) out.push({ id: b.id, level, text: plain(b.rich) });
+  }
+  return out;
+}
+
+/** Copia de una página con ids nuevos. Las subpáginas no se copian: en la copia quedan como enlaces a la página original. */
+export function duplicatePage(p: Page): Page {
+  const now = Date.now();
+  return {
+    ...p, id: newId('p'), title: p.title ? `${p.title} (copia)` : '', favorite: false, trashed: false, locked: false,
+    order: now, created: now, updated: now, codes: undefined, kind: 'page',
+    blocks: p.blocks.map(b => ({ ...b, id: newId(), ...(b.type === 'page' ? { type: 'link' as const } : {}) })),
+  };
+}

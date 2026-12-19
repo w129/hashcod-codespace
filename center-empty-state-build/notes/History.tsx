@@ -80,7 +80,7 @@ export function History({ page, pages, container, onClose, onRestored, onRolledB
                 {tab === 'preview' ? (snap ? (
                   <div className="hnt-history-preview">
                     <h3>{snap.icon ? `${snap.icon} ` : ''}{snap.title || 'Sin título'}</h3>
-                    <Editor blocks={snap.blocks} onChange={() => {}} readOnly pages={pages} onOpenPage={() => {}} onCreateSubpage={async () => null} videoTool={false} container={container} onNotice={() => {}} />
+                    <Editor blocks={snap.blocks} onChange={() => {}} readOnly pageId={snap.id} pages={pages} onOpenPage={() => {}} onCreateSubpage={async () => null} videoTool={false} container={container} onNotice={() => {}} />
                   </div>
                 ) : <Skeleton lines={6} />) : (diff ? (
                   diff.length === 0 || changed === 0 ? <p className="hnt-muted">Sin cambios de texto respecto a la versión actual.</p> : (

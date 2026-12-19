@@ -45,6 +45,93 @@ function notesBlock(phpPort, enginePort) {
   return block.replace('forward_auth 127.0.0.1:8001', `forward_auth 127.0.0.1:${phpPort}`).replace('reverse_proxy 127.0.0.1:8096', `reverse_proxy 127.0.0.1:${enginePort}`);
 }
 
+/** La interfaz de Notas en Chromium con la sesión de Alice: lo que se escribe se guarda como Span[] y se comprueba por la API. */
+async function uiPhase({ base, cookies, alice }) {
+  const { chromium } = require('playwright');
+  const shots = (process.env.NOTES_SHOTS || '').trim();
+  if (shots) fs.mkdirSync(shots, { recursive: true });
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  const now = Math.floor(Date.now() / 1000), exp = now + 86400;
+  const open = async (viewport, colorScheme = 'light', mobile = false) => {
+    const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport, colorScheme, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: shots ? 2 : 1 });
+    await ctx.addCookies(cookies.split('; ').map(c => { const i = c.indexOf('='); return { name: c.slice(0, i), value: c.slice(i + 1), url: base, httpOnly: true, sameSite: 'Strict' }; }));
+    const page = await ctx.newPage(), errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    // el plan Premium+ que el resto de pruebas de pantalla también fija (la API real del plan llama a Supabase)
+    await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp }, days: 10, expiresAt: exp, serverNow: now } }));
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    const btn = page.locator('#d5CenterEmptyStateAction');
+    await btn.waitFor({ timeout: 30000 });
+    assert.equal((await btn.textContent()).trim(), 'Notas', 'el botón del centro es Notas');
+    await btn.click();
+    const tool = page.locator('#d5NotesTool');
+    await tool.waitFor({ timeout: 15000 });
+    return { ctx, page, tool, errors };
+  };
+  try {
+    const { ctx, page, tool, errors } = await open({ width: 1440, height: 900 });
+    assert.equal(await page.locator('#d5CenterEmptyStateAction').getAttribute('aria-expanded'), 'true');
+    // Galería: la página creada por la API (su título se ve como texto) y la tarjeta de Códigos con el código de Send.
+    await tool.locator('.hnt-card', { hasText: 'Plan <b>Q1</b>' }).waitFor({ timeout: 15000 });
+    await tool.locator('.hnt-codes-card').waitFor();
+    if (shots) await page.screenshot({ path: path.join(shots, 'notas-inicio.png') });
+
+    // Página nueva: título, texto con negrita (atajo Ctrl+B sobre la selección), «<i>x</i>» escrito a mano y un bloque de código por «/».
+    await tool.locator('.hnt-home').getByRole('button', { name: 'Nueva página' }).click();
+    const title = tool.getByRole('textbox', { name: 'Título de la página' });
+    await title.waitFor();
+    await title.fill('Diario');
+    await title.press('Enter');
+    await page.waitForFunction(() => document.activeElement?.classList.contains('hnt-editable'), null, { timeout: 5000 });
+    // (como en Notion, lo que se escribe justo después de una negrita la continúa: por eso se marca «mundo» en medio del texto)
+    await page.keyboard.type('Hola mundo <i>x</i>');
+    await page.keyboard.press('Home');
+    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+    for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowRight');
+    await page.keyboard.press('Control+b');
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('/cód');
+    await tool.locator('.hnt-slash').waitFor();
+    assert.match(await tool.locator('.hnt-slash [role="option"]').first().textContent(), /Código/);
+    await page.keyboard.press('Enter');
+    await tool.locator('.hnt-code-input').waitFor();
+    await tool.locator('.hnt-code-input').click();
+    await page.keyboard.type('print(1)');
+    await page.waitForFunction(() => /^Guardado/.test(document.querySelector('#d5NotesTool .hnt-save')?.textContent || ''), null, { timeout: 15000 });
+
+    // Lo guardado en el motor: datos tipados, nada de HTML.
+    const ws = await (await fetch(base + '/api/notes/workspace', { headers: alice })).json();
+    const sum = ws.pages.find(p => p.title === 'Diario');
+    assert(sum, 'la página nueva está en el motor');
+    const saved = (await (await fetch(base + '/api/notes/page?id=' + encodeURIComponent(sum.id), { headers: alice })).json()).page;
+    assert.deepEqual(saved.blocks[0].rich, [{ t: 'Hola ' }, { t: 'mundo', b: true }, { t: ' <i>x</i>' }], 'texto tipado: ' + JSON.stringify(saved.blocks));
+    assert.equal(saved.blocks[1].type, 'code');
+    assert.equal(saved.blocks[1].text, 'print(1)');
+    // En pantalla: la negrita es un elemento creado desde los datos; «<i>» es solo texto.
+    const editable = tool.locator('.hnt-editable').first();
+    assert.equal(await editable.locator('i, em').count(), 0, '«<i>x</i>» no se convierte en cursiva');
+    assert.equal(await editable.locator('b, strong').count(), 1);
+    if (shots) await page.screenshot({ path: path.join(shots, 'notas-pagina.png') });
+    assert.deepEqual(errors, [], 'sin errores en la página');
+    await ctx.close();
+
+    // Oscuro y móvil: abre, se ve la galería y no hay desborde horizontal.
+    for (const [name, viewport, scheme, mobile] of [['oscuro', { width: 1280, height: 800 }, 'dark', false], ['movil', { width: 390, height: 844 }, 'light', true]]) {
+      const v = await open(viewport, scheme, mobile);
+      await v.tool.locator('.hnt-card', { hasText: 'Diario' }).waitFor({ timeout: 15000 }).catch(async e => {
+        if (shots) await v.page.screenshot({ path: path.join(shots, `fallo-${name}.png`) });
+        throw e;
+      });
+      const overflow = await v.page.evaluate(() => { const r = document.querySelector('#d5NotesTool'); return r.scrollWidth - r.clientWidth; });
+      assert(overflow <= 1, `${name}: sin desborde horizontal (${overflow}px)`);
+      if (shots) await v.page.screenshot({ path: path.join(shots, `notas-${name}.png`) });
+      assert.deepEqual(v.errors, [], `${name}: sin errores en la página`);
+      await v.ctx.close();
+    }
+  } finally { await browser.close(); }
+}
+
 (async () => {
   const caddy = process.env.CADDY_BIN || which('caddy');
   assert(caddy && fs.existsSync(caddy), 'falta Caddy: instala caddy o pasa CADDY_BIN (la prueba no simula el proxy)');
@@ -117,7 +204,8 @@ function notesBlock(phpPort, enginePort) {
       // periodo de la plataforma con Premium+, como lo sella platform-period-api.php (Hashcod Send lo exige)
       `hashcod_platform_period_v1=${seal({ kind: 'platform-period-v1', host, token: 'notes-e2e-' + uid, state: 'active', days: 10, expiresAt: now + 86400, proExpiresAt: now + 864000, trialEndsAt: 0 })}`,
     ].join('; ');
-    const alice = { ...xhr, Cookie: cookieFor(crypto.randomUUID()) }, bob = { ...xhr, Cookie: cookieFor(crypto.randomUUID()) };
+    const aliceUid = crypto.randomUUID();
+    const alice = { ...xhr, Cookie: cookieFor(aliceUid) }, bob = { ...xhr, Cookie: cookieFor(crypto.randomUUID()) };
     r = await fetch(base + '/api/notes/workspace', { headers: alice });
     const ws0 = await r.json();
     assert.equal(r.status, 200, 'con sesión entra: ' + JSON.stringify(ws0));
@@ -171,16 +259,20 @@ function notesBlock(phpPort, enginePort) {
     const anonHeaders = { ...xhr, Cookie: cookieFor('anon').split('; ').filter(c => !c.startsWith('hashcod_auth_v1=')).join('; ') };
     const anon = body => fetch(base + '/api/hashcod-send', { method: 'POST', headers: { ...anonHeaders, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const c2 = await (await anon({ action: 'create', note: '', device: 'e2e', files: [{ name: 'a.txt', size: 1, type: 'text/plain', path: '' }] })).json();
+    assert.equal(c2.ok, true, 'Send create sin sesión: ' + JSON.stringify(c2));
     const f2 = new FormData();
     for (const [k, v] of Object.entries({ action: 'chunk', code: c2.code, ownerToken: c2.ownerToken, index: '0', offset: '0' })) f2.append(k, v);
     f2.append('chunk', new Blob([Buffer.from('x')]), 'chunk');
     assert.equal((await fetch(base + '/api/hashcod-send', { method: 'POST', headers: anonHeaders, body: f2 })).status, 200);
     const fin2 = await (await anon({ action: 'finish', code: c2.code, ownerToken: c2.ownerToken })).json();
-    assert.equal(fin2.ok, true); assert.equal(fin2.savedToNotes, false, 'sin sesión no se guarda en Notas');
+    assert.equal(fin2.ok, true, 'Send finish sin sesión: ' + JSON.stringify(fin2)); assert.equal(fin2.savedToNotes, false, 'sin sesión no se guarda en Notas');
 
     // Hashcod Send guarda en data_storage/hashcod-send: se borran los dos paquetes de prueba.
     for (const c of [created, c2]) assert.equal((await sendPost({ action: 'delete', code: c.code, ownerToken: c.ownerToken })).status, 200);
-    console.log(`Notas e2e (${pg ? 'PostgreSQL' : 'carpeta'}): Caddy real con el bloque de producción, puerta PHP, motor por https con TLS mutuo; 401 sin sesión, cabeceras falsas borradas, texto tipado sin HTML, Hashcod Send → Notas › Códigos una vez, cuentas aisladas, motor inaccesible sin certificado o por http.`);
+    // 8) La interfaz real en Chromium, contra esta misma pila (NOTES_E2E_UI=0 la salta; NOTES_SHOTS=<carpeta> guarda capturas).
+    const ui = process.env.NOTES_E2E_UI !== '0';
+    if (ui) await uiPhase({ base, cookies: cookieFor(aliceUid), alice });
+    console.log(`Notas e2e (${pg ? 'PostgreSQL' : 'carpeta'}): Caddy real con el bloque de producción, puerta PHP, motor por https con TLS mutuo; 401 sin sesión, cabeceras falsas borradas, texto tipado sin HTML, Hashcod Send → Notas › Códigos una vez, cuentas aisladas, motor inaccesible sin certificado o por http${ui ? '; interfaz en Chromium (botón Notas, galería, editor tipado, menú «/», guardado; claro, oscuro y móvil)' : ''}.`);
     if (engine.exitCode !== null || php.exitCode !== null) throw new Error('un proceso terminó antes de tiempo');
   } catch (e) {
     console.error(e);

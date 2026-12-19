@@ -33,13 +33,16 @@ export function PageView({ page, pages, videoTool, container, onChange, onOpenPa
   useEffect(() => { if (!page.title && page.blocks.length <= 1 && !isCodes) title.current?.focus(); }, [page.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (p: Partial<Page>) => onChange({ ...page, ...p });
+  // Enter en el título: al primer bloque si se puede escribir en él; si no (imagen, separador…), un párrafo nuevo arriba.
+  // Se busca el elemento y no el campo «rich»: el servidor omite «rich» cuando está vacío.
+  const blockEl = (id: string) => container?.querySelector<HTMLElement>(`.hnt-page [data-block-id="${CSS.escape(id)}"]`) ?? null;
   const focusFirstBlock = () => {
     const first = page.blocks[0];
-    if (first && (first.rich !== undefined || first.type === 'code')) {
-      container?.querySelector<HTMLElement>(`.hnt-page [data-block-id="${CSS.escape(first.id)}"]`)?.focus();
-    } else {
-      set({ blocks: [block('text'), ...page.blocks] });
-    }
+    const el = first ? blockEl(first.id) : null;
+    if (el) { el.focus(); return; }
+    const nb = block('text');
+    set({ blocks: [nb, ...page.blocks] });
+    requestAnimationFrame(() => blockEl(nb.id)?.focus());
   };
 
   return (

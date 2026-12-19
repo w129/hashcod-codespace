@@ -71,21 +71,28 @@ fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
 /// `json_encode($v, JSON_UNESCAPED_SLASHES)`: keys in order, non-ASCII as `\uXXXX`, `/` left as is.
 pub fn php_json(value: &Value) -> Vec<u8> {
     let mut out = String::new();
-    write_json(value, &mut out);
+    write_json(value, &mut out, false);
     out.into_bytes()
 }
 
-fn write_json(value: &Value, out: &mut String) {
+/// `json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)`, the flags of `hcsJson`.
+pub fn php_json_unicode(value: &Value) -> Vec<u8> {
+    let mut out = String::new();
+    write_json(value, &mut out, true);
+    out.into_bytes()
+}
+
+fn write_json(value: &Value, out: &mut String, unicode: bool) {
     match value {
         Value::Null => out.push_str("null"),
         Value::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
         Value::Number(n) => out.push_str(&n.to_string()),
-        Value::String(s) => write_str(s, out),
+        Value::String(s) => write_str(s, out, unicode),
         Value::Array(items) => {
             out.push('[');
             for (i, item) in items.iter().enumerate() {
                 if i > 0 { out.push(','); }
-                write_json(item, out);
+                write_json(item, out, unicode);
             }
             out.push(']');
         }
@@ -93,16 +100,16 @@ fn write_json(value: &Value, out: &mut String) {
             out.push('{');
             for (i, (key, item)) in map.iter().enumerate() {
                 if i > 0 { out.push(','); }
-                write_str(key, out);
+                write_str(key, out, unicode);
                 out.push(':');
-                write_json(item, out);
+                write_json(item, out, unicode);
             }
             out.push('}');
         }
     }
 }
 
-fn write_str(s: &str, out: &mut String) {
+fn write_str(s: &str, out: &mut String, unicode: bool) {
     out.push('"');
     for c in s.chars() {
         match c {
@@ -113,7 +120,7 @@ fn write_str(s: &str, out: &mut String) {
             '\n' => out.push_str("\\n"),
             '\r' => out.push_str("\\r"),
             '\t' => out.push_str("\\t"),
-            c if (c as u32) < 0x20 || (c as u32) > 0x7e => {
+            c if (c as u32) < 0x20 || (!unicode && (c as u32) > 0x7f) || c == '\u{2028}' || c == '\u{2029}' => {
                 let mut buf = [0u16; 2];
                 for unit in c.encode_utf16(&mut buf) {
                     out.push_str(&format!("\\u{:04x}", unit));

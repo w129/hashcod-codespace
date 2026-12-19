@@ -22,6 +22,7 @@ use tokio::net::TcpListener;
 
 type Body = BoxBody<Bytes, hyper::Error>;
 
+mod core;
 mod routes;
 #[allow(dead_code)] // used by the routes that read the platform's signed cookies (next steps)
 mod seal;

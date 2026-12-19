@@ -1,7 +1,7 @@
 # Entrada de administrador con doble prueba
 
 Extiende `docs/ADMIN_KEY.md`. Código: `admin-passkey-lib.php`, `admin-device.php`, `components/admin-device.js`,
-`center-empty-state-build/admin/{adminPasskey.js,SecurityView.jsx}`, `tools/hashcod-admin-signer/hashcod_admin_shamir.py`.
+`center-empty-state-build/admin/{adminPasskey.js,SecurityView.tsx}`, `tools/hashcod-admin-signer/hashcod_admin_shamir.py`.
 
 ## Qué cambia
 | | Antes | Ahora |

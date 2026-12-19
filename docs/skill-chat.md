@@ -4,7 +4,7 @@ El tercer botón abre un editor por comandos con árbol de archivos, conversaci�
 
 ## Datos y acceso
 
-`center-empty-state-build/SkillChat.jsx` llama exclusivamente a `/api/skill-chat/*`. `hashcod-skill-chat.php` valida el período firmado, el origen y la protección CSRF; mantiene los JWT y tokens de renovación en cookies HttpOnly, SameSite Strict, ligadas al período y al host. Los clientes no reciben las credenciales de infraestructura.
+`center-empty-state-build/SkillChat.tsx` llama exclusivamente a `/api/skill-chat/*`. `hashcod-skill-chat.php` valida el período firmado, el origen y la protección CSRF; mantiene los JWT y tokens de renovación en cookies HttpOnly, SameSite Strict, ligadas al período y al host. Los clientes no reciben las credenciales de infraestructura.
 
 La API Fastify, en `skill-chat/apps/api`, verifica el período con la función Supabase `editor.identity`, mediante una prueba Ed25519 separada de las firmas del chat de revisión. Las pruebas tienen fecha, nonce de un solo uso y firma del backend. La función consulta el registro de períodos vigente; nunca acepta un propietario enviado por el navegador. El JWT dura hasta 15 minutos, la renovación hasta 7 días y siempre queda limitada por el vencimiento del período. Se revalida el período durante el uso. Los proyectos pertenecen al identificador del período de acceso: no representan una cuenta personal verificada y no se transfieren automáticamente al seleccionar otro período.
 

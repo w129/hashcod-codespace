@@ -17,7 +17,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   assert.equal(target({event:'hashcod:bash-open',detail:{slot:'4-1'}}),null);assert.equal(target(null),null);
   assert.ok(complete('hashcod pre').some(x=>x.value===COMMAND_EXAMPLES[3]));assert.equal(complete('hashcod abrir "fabric')[0].value,'hashcod abrir "fabrica"');
   assert.deepEqual(complete('eval(document.cookie)'),[]);assert.deepEqual(complete('hashcod\nayuda'),[]);
-  const tools=fs.readFileSync(path.resolve(__dirname,'../../center-empty-state-build/ToolbookPanel.jsx'),'utf8');
+  const tools=fs.readFileSync(path.resolve(__dirname,'../../center-empty-state-build/ToolbookPanel.tsx'),'utf8');
   for(const tool of TOOL_TARGETS.filter(x=>x.slot))assert.ok(tools.includes(`'${tool.slot}':`)&&tools.includes(`event: '${tool.event}'`),'current Toolbook target '+tool.id);
   console.log('Hashcod grammar passed: bounds, JSON, Unicode controls, immutable AST, Toolbook targets and completion.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

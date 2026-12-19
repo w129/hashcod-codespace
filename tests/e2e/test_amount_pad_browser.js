@@ -1,5 +1,5 @@
 'use strict';
-// «Tu límite» (el teclado bajo Horas pico, first-screen-branched-menu-build/AmountPad.jsx), real de punta a punta: router.php por HTTPS
+// «Tu límite» (el teclado bajo Horas pico, first-screen-branched-menu-build/AmountPad.tsx), real de punta a punta: router.php por HTTPS
 // (php-cgi, con su CSP), la librería RaaS real con su almacén de archivos y Chromium con una cuenta con sesión.
 //  - va justo debajo de Horas pico; sin límite dice cuánto lleva el mes;
 //  - la cara cambia con un toque (la original o una de mujer del mismo estilo), es local (nada a api.dicebear.com) y queda guardada;
@@ -52,7 +52,7 @@ const shots = process.env.PAD_SHOTS;
       page.on('request', r => { if (/dicebear/i.test(r.url())) outside.push(r.url()); });
       await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp, trial: { active: true } }, days: 10, expiresAt: exp, serverNow: now } }));
       await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-      // «Tu límite» vive en la pestaña «Cuenta» de la barra lateral (SideNav.jsx), en su propio desplegable
+      // «Tu límite» vive en la pestaña «Cuenta» de la barra lateral (SideNav.tsx), en su propio desplegable
       await page.locator('#hcs-tab-cuenta').click();
       const fold = page.locator('[data-fold="budget"] .hcs-fold__toggle');
       if (await fold.getAttribute('aria-expanded') !== 'true') await fold.click();

@@ -7,18 +7,18 @@ const gate=fs.readFileSync('mldsa-access.php','utf8');
 const api=fs.readFileSync('mldsa-access-api.php','utf8');
 const css=fs.readFileSync('components/mldsa-access-gate.css','utf8');
 const js=fs.readFileSync('components/mldsa-access-gate.js','utf8');
-const component=fs.readFileSync('first-screen-branched-menu-build/BranchedMenu.jsx','utf8');
+const component=fs.readFileSync('first-screen-branched-menu-build/BranchedMenu.tsx','utf8');
 const componentCss=fs.readFileSync('first-screen-branched-menu-build/BranchedMenu.css','utf8');
-const entry=fs.readFileSync('first-screen-branched-menu-build/entry.jsx','utf8');
+const entry=fs.readFileSync('first-screen-branched-menu-build/entry.tsx','utf8');
 const pkg=JSON.parse(fs.readFileSync('first-screen-branched-menu-build/package.json','utf8'));
-const centerEmptyState=fs.readFileSync('center-empty-state-build/EmptyState.jsx','utf8');
-const centerEmptyStateEntry=fs.readFileSync('center-empty-state-build/entry.jsx','utf8');
+const centerEmptyState=fs.readFileSync('center-empty-state-build/EmptyState.tsx','utf8');
+const centerEmptyStateEntry=fs.readFileSync('center-empty-state-build/entry.tsx','utf8');
 const centerEmptyStateCss=fs.readFileSync('center-empty-state-build/empty-state.css','utf8');
 const centerEmptyStateEntryCss=fs.readFileSync('center-empty-state-build/entry.css','utf8');
 const centerEmptyStatePkg=JSON.parse(fs.readFileSync('center-empty-state-build/package.json','utf8'));
 const codeAccessLib=fs.readFileSync('code-access-lib.php','utf8');
 const codeAccessApi=fs.readFileSync('code-access-api.php','utf8');
-const codeAccessEntry=fs.readFileSync('code-access-build/entry.jsx','utf8');
+const codeAccessEntry=fs.readFileSync('code-access-build/entry.tsx','utf8');
 const codeAccessCss=fs.readFileSync('code-access-build/entry.css','utf8');
 const codeAccessPkg=JSON.parse(fs.readFileSync('code-access-build/package.json','utf8'));
 const brandCss=fs.readFileSync('components/entry-brand-hero.css','utf8');
@@ -269,10 +269,10 @@ assert.equal((wordmark.match(/<path /g)||[]).length,10,'wordmark keeps its ten l
 const solar=fs.readFileSync('first-screen-branched-menu-build/solar-icons.js','utf8');
 assert(solar.includes('https://github.com/made-in-common/icones'),'icon source must be credited');
 assert(!/<script|\son[a-z]+=|href=/i.test(solar),'icon bodies must be plain drawing');
-assert(!fs.readFileSync('first-screen-branched-menu-build/SideNav.jsx','utf8').includes('@hugeicons'),'the sidebar uses only the Solar icons');
+assert(!fs.readFileSync('first-screen-branched-menu-build/SideNav.tsx','utf8').includes('@hugeicons'),'the sidebar uses only the Solar icons');
 assert(fs.readFileSync('first-screen-branched-menu-build/side-nav.css','utf8').includes('.hcs *::after { border-radius: 0 !important; }'),'the sidebar has square corners');
-// La columna izquierda es la barra lateral (SideNav.jsx): pestañas, desplegables y todos los destinos del menú anterior.
-const sideNav=fs.readFileSync('first-screen-branched-menu-build/SideNav.jsx','utf8');
+// La columna izquierda es la barra lateral (SideNav.tsx): pestañas, desplegables y todos los destinos del menú anterior.
+const sideNav=fs.readFileSync('first-screen-branched-menu-build/SideNav.tsx','utf8');
 assert(entry.includes("import SideNav from './SideNav'"),'entry must use the sidebar');
 assert(entry.includes('<SideNav panels={panels}'),'entry must hand the panels to the sidebar');
 for(const token of [
@@ -348,11 +348,11 @@ assert(js.includes('textCardDemo.hidden=true'),'Text Card close must restore nat
 assert(js.includes("textCardBackdrop.addEventListener('click',closeTextCardModal)"),'Text Card backdrop close behavior missing');
 
 assert(!entry.includes("label: 'Installation'"),'Installation label must be removed');
-// «Inicio» abre el Centro de información (InfoCenter.jsx); los diálogos antiguos (FAQ, Card, Workspace, Text Card, Documents)
+// «Inicio» abre el Centro de información (InfoCenter.tsx); los diálogos antiguos (FAQ, Card, Workspace, Text Card, Documents)
 // ya no están en el menú, aunque siguen respondiendo a su evento.
 for(const label of ["label: 'FAQ'","label: 'Card'","label: 'Workspace'","label: 'Text Card'"]) assert(!entry.includes(label),`old menu item still in Inicio: ${label}`);
 assert(sideNav.includes("label=\"Documents\""),'Documents sidebar row missing');
-const infoCenter=fs.readFileSync('first-screen-branched-menu-build/InfoCenter.jsx','utf8');
+const infoCenter=fs.readFileSync('first-screen-branched-menu-build/InfoCenter.tsx','utf8');
 assert(!infoCenter.includes("label: 'Documents'"),'Documents stays out of the Centro de información');
 for(const label of ['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Comandos','Atajos','Seguridad','Ayuda']) assert(infoCenter.includes(`label: '${label}'`),`Centro de información section missing: ${label}`);
 assert.equal(pkg.dependencies['@hugeicons/react'],'1.1.9','@hugeicons/react dependency changed');

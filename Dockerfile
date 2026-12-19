@@ -79,6 +79,19 @@ COPY rust-gateway/ ./
 RUN touch src/main.rs && cargo build --release --locked \
     && mkdir -p /out && cp target/release/hashcod-gateway /out/hashcod-gateway && test -s /out/hashcod-gateway
 
+# Trabajos en segundo plano en C# (hashcod-jobs/, docs/HASHCOD_JOBS.md): un binario nativo (NativeAOT, ~11 MB, sin runtime .NET en la
+# imagen) que el servidor en Rust lanza cuando hay tráfico. El SDK viene del archivo de Ubuntu (dotnet-sdk-8.0); su autoprueba debe pasar.
+FROM mirror.gcr.io/library/ubuntu:24.04 AS hashcod-jobs-builder
+ENV DEBIAN_FRONTEND=noninteractive DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+RUN apt-get update && apt-get install -y --no-install-recommends dotnet-sdk-8.0 clang binutils zlib1g-dev ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY hashcod-jobs/HashcodJobs.csproj ./
+RUN dotnet restore -r linux-x64
+COPY hashcod-jobs/src ./src
+RUN dotnet publish -c Release -r linux-x64 --no-restore -o /out \
+    && /out/hashcod-jobs selftest && test -s /out/hashcod-jobs
+
 FROM mirror.gcr.io/library/golang:1.26-alpine AS opencriptg-builder
 ENV GOTOOLCHAIN=local CGO_ENABLED=0
 WORKDIR /src
@@ -175,6 +188,7 @@ RUN chmod +x /usr/local/bin/caddy
 COPY --from=opencriptg-builder /out/opencriptg-server /usr/local/bin/opencriptg-server
 COPY --from=ai-relay-builder /out/hashcod-ai-relay /usr/local/bin/hashcod-ai-relay
 COPY --from=rust-gateway-builder /out/hashcod-gateway /usr/local/bin/hashcod-gateway
+COPY --from=hashcod-jobs-builder /out/hashcod-jobs /usr/local/bin/hashcod-jobs
 COPY --from=ccs-botica-rust-builder /out-botica-core /usr/local/bin/ccs-botica-core
 COPY --from=ccs-botica-go-builder /out/ccs-botica-server /usr/local/bin/ccs-botica-server
 # «hashcod ver» de Hashcod Command: el conversor a Markdown de OpencriptG como programa aparte (hashcod-file-text.php).

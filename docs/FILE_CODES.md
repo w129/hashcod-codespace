@@ -15,7 +15,7 @@ types one. Every code is different, forever.
   `file_code_taken`, a typed code gets `file_code_not_issued`.
 - **Issue endpoint**: `POST /api/hashcod-file-code {action:"issue"}` → `{code}`; same access as Files
   uploads, rate-limited.
-- **Dialog** (`file-vault-totp-build/entry.jsx`): the setup step shows the generated code, a copy button
+- **Dialog** (`file-vault-totp-build/entry.tsx`): the setup step shows the generated code, a copy button
   with the owner-supplied `dupdo` icon (copy → check), and retries generation if it failed. Upload is
   enabled once a code exists. Older files keep their hand-chosen codes; opening them is unchanged.
 

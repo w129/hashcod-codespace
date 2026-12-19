@@ -17,6 +17,11 @@ use crate::core::{self, Ctx, Reply, Step};
 use crate::{Body, Peer, State};
 
 mod speedtest;
+mod platform_subscription;
+mod hfm_qr;
+mod file_code;
+mod hatch_share;
+mod files_cli;
 mod platform_activity;
 mod raas;
 mod ussd;
@@ -70,6 +75,11 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = inbox::route_for(path) { return Some(r); }
     if let Some(r) = neural::route_for(path) { return Some(r); }
     if let Some(r) = vpn_gate::route_for(path) { return Some(r); }
+    if let Some(r) = platform_subscription::route_for(path) { return Some(r); }
+    if let Some(r) = hfm_qr::route_for(path) { return Some(r); }
+    if let Some(r) = file_code::route_for(path) { return Some(r); }
+    if let Some(r) = hatch_share::route_for(path) { return Some(r); }
+    if let Some(r) = files_cli::route_for(path) { return Some(r); }
     None
 }
 

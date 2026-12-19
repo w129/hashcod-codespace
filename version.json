@@ -2,15 +2,35 @@
   "product": "Hashcod Codespace",
   "version": "200.80.0",
   "channel": "stable",
-  "publishedAt": "2026-12-19T02:02:52Z",
+  "publishedAt": "2026-12-19T02:40:37Z",
   "history": [
     {
       "version": "200.80.0",
       "channel": "stable",
-      "publishedAt": "2026-12-19T02:02:52Z",
+      "publishedAt": "2026-12-19T02:40:37Z",
       "title": "Lote 1 del servidor en Rust",
       "changes": [
         "33 rutas de la página de inicio, del plazo, de la nube compartida y de la bandeja pasan de PHP a Rust, con la base común (seguridad, sesión, Supabase y las puertas del router) probada contra PHP."
+      ]
+    },
+    {
+      "version": "200.79.4",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T02:24:00Z",
+      "title": "Limpieza de la plataforma antigua",
+      "changes": [
+        "Se quitó del código la plataforma antigua (index.php, index.html, 404.html) y unos 150 archivos que solo ella usaba.",
+        "La pantalla de inicio no cambia."
+      ]
+    },
+    {
+      "version": "200.79.3",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T01:50:59Z",
+      "title": "Limpieza de herramientas sin uso",
+      "changes": [
+        "Se quitaron del código Cloudroom, Ubuntu, Mailflare, Sherlock, Cloud Services y Magpie, que ya no tenían botón.",
+        "Se quitaron partes retiradas (Career4, NabyScape, ventana del Mercado) y páginas PHP viejas; la plataforma se ve igual."
       ]
     },
     {
@@ -471,24 +491,6 @@
       "title": "Renombrado el indicador principal a shadowristcontrol",
       "changes": [
         "La tarjeta principal de /ninjatrader8 y el nombre mostrado del indicador pasan a llamarse shadowristcontrol."
-      ]
-    },
-    {
-      "version": "200.58.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T15:30:00Z",
-      "title": "+200 scripts de trading en /ninjatrader8 con catálogo Serde",
-      "changes": [
-        "Añadidos 200 indicadores C# funcionales para NinjaTrader 8 en 10 categorías (204 en total), validados y serializados con Rust + serde-rs/serde, con buscador, categorías, paginación y vista previa en tarjetas RepoCard."
-      ]
-    },
-    {
-      "version": "200.57.2",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T15:06:00Z",
-      "title": "Logos de plataformas en /ninjatrader8",
-      "changes": [
-        "La cabecera de /ninjatrader8 muestra los logos de NinjaTrader 8 + TradingView + MetaTrader 5 + Forex en lugar de los botones duplicados."
       ]
     }
   ]

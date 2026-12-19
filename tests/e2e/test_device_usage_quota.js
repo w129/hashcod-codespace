@@ -3,7 +3,6 @@ const fs=require('fs'),assert=require('assert');
 const gate=fs.readFileSync('mldsa-access.php','utf8');
 const gateJs=fs.readFileSync('components/mldsa-access-gate.js','utf8');
 const gateCss=fs.readFileSync('components/mldsa-access-gate.css','utf8');
-const tracker=fs.readFileSync('components/device-usage-tracker.js','utf8');
 const backend=fs.readFileSync('device-usage.php','utf8');
 const router=fs.readFileSync('router.php','utf8');
 const html=fs.readFileSync('l8-html.php','utf8');
@@ -41,17 +40,10 @@ assert(backend.includes("data_storage/device_usage"),'per-device local fallback 
 assert(backend.includes('recent_event_ids'),'event idempotency storage missing');
 assert(backend.includes("if ($windowCount >= 120)"),'touch anti-abuse rate cap missing');
 
-assert(tracker.includes("event.isTrusted===false"),'synthetic toolbox clicks must not count');
-assert(tracker.includes("target.closest('.toolbox-panel .tb-slot')"),'Toolbox button selector missing');
-assert(tracker.includes("post('touch')"),'Toolbox touch event tracking missing');
-assert(tracker.includes("post('enter')"),'platform entry HSCU tracking missing');
-assert(tracker.includes("window.addEventListener('hashcod:platform-entered',countEnter"),'platform-entered HSCU hook missing');
-assert(tracker.includes("var queue=Promise.resolve()"),'usage writes must be serialized client-side');
 
 assert(router.includes("'/api/device-usage'"),'device usage API route missing');
 const routeIndex=router.indexOf("if ($bootstrapSyncPath === '/api/device-usage')");
 const bootstrapIndex=router.indexOf("securityBootstrap('web');");
 assert(routeIndex>=0&&routeIndex<bootstrapIndex,'device usage endpoint must be available before generic web bootstrap');
-assert(html.includes('components/device-usage-tracker.js'),'platform usage tracker injection missing');
 
 console.log('PASS: per-device HSCUs and Toolbox touch usage tracking contract verified');

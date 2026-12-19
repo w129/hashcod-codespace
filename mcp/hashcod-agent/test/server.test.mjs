@@ -43,7 +43,7 @@ test('tool boundaries reject arbitrary URLs, selectors, code and invalid inputs'
   assert.deepEqual(validateArgs('hashcod_command_inspect', { language: 'zig', offset: 0, limit: 12000 }), { language: 'zig', offset: 0, limit: 12000 });
   assert.equal(validateArgs('hashcod_command_prepare', { source: 'x'.repeat(70000) }).source.length, 70000);
   assert.equal(validateArgs('hashcod_open_tool', { tool: 'command' }).tool, 'command');
-  assert.equal(validateArgs('hashcod_open_tool', { tool: 'magpie' }).tool, 'magpie');
+  assert.equal(validateArgs('hashcod_open_tool', { tool: 'forms' }).tool, 'forms');
   assert.deepEqual(validateArgs('hashcod_scroll', { direction: 'down', amount: 2000, ref: 'hc-child' }), { direction: 'down', amount: 2000, ref: 'hc-child' });
   for (const [name, args] of [
     ['hashcod_get_view', { url: 'https://example.test' }],

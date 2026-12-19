@@ -160,8 +160,8 @@ http://:{$PORT:8000} {
 	}
 
 	# Capability URLs, including .js/.css assets, must always reach PHP.
-	@magpie path /api/floci-console /cloud-services /cloud-services/* /api/magpie /apps/magpie/* /l8/apps/magpie/* /l8-codespace/apps/magpie/* /api/open-design /apps/open-design /apps/open-design/* /l8/api/open-design /l8/apps/open-design/* /l8-codespace/api/open-design /l8-codespace/apps/open-design/*
-	handle @magpie {
+	@openDesign path /api/open-design /apps/open-design /apps/open-design/* /l8/api/open-design /l8/apps/open-design/* /l8-codespace/api/open-design /l8-codespace/apps/open-design/*
+	handle @openDesign {
 		reverse_proxy 127.0.0.1:8001 {
 			header_up X-L8-Railway-Proto {http.request.header.X-Forwarded-Proto}
 			header_up X-L8-Railway-Real-Ip {http.request.header.X-Real-IP}
@@ -342,62 +342,12 @@ http://:{$PORT:8000} {
 		header -Last-Modified
 		file_server
 	}
-	handle /components/smith-credential-chart.js {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
-		header -Last-Modified
-		file_server
-	}
-	handle /components/smith-credential-chart.css {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
-		header -Last-Modified
-		file_server
-	}
 	handle /components/mldsa-access-gate.css {
 		root * /var/www/html
 		encode zstd gzip
 		header Cache-Control "no-store, max-age=0, must-revalidate"
 		header -ETag
 		header -Last-Modified
-		file_server
-	}
-
-	# Loader que debe actualizarse sin quedar congelado.
-	handle /components/platform-entry-capability-footer-fix.js {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
-		file_server
-	}
-
-	# Loader principal de entrada y hotfix de registro: nunca congelar.
-	handle /components/admin-hello-button.js {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
-		file_server
-	}
-	handle /components/entry-registration-force.js {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
-		file_server
-	}
-
-	# Monitor de seguridad saneado.
-	handle /components/codespace-security-monitor.js {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
 		file_server
 	}
 

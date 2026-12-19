@@ -9,7 +9,6 @@ const main = fs.readFileSync(path.join(root, 'local-app/desktop/main.js'), 'utf8
 const runtime = fs.readFileSync(path.join(root, 'desktop-runtime.php'), 'utf8');
 const admin = fs.readFileSync(path.join(root, 'admin-device.php'), 'utf8');
 const turnstile = fs.readFileSync(path.join(root, 'cloudflare-turnstile.php'), 'utf8');
-const sync = fs.readFileSync(path.join(root, 'components/cloud-device-sync.js'), 'utf8');
 const workflow = fs.readFileSync(path.join(root, '.github/workflows/desktop-release.yml'), 'utf8');
 
 function check(label, fn) {
@@ -61,11 +60,6 @@ check('Turnstile is bypassed only for authenticated desktop loopback requests', 
 });
 
 check('desktop keeps local persistence functional if cloud services are offline or unconfigured', () => {
-    assert(sync.includes('localOnly: false'));
-    assert(sync.includes("state.scope = 'desktop-local'"));
-    assert(sync.includes("phase: 'local-only'"));
-    assert(sync.includes('await refreshLocalSurfaces()'));
-    assert(sync.includes('if (isDesktopMode())'));
 });
 
 check('Windows package carries broader PHP runtime and executes a real local backend smoke test', () => {

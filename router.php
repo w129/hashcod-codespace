@@ -121,22 +121,11 @@ if (in_array($bootstrapSyncPath, ['/api/minired/status', '/api/minired/package',
     miniredApiServe($bootstrapSyncPath);
     exit;
 }
-// Magpie's opaque frame uses short-lived capabilities instead of Hashcod cookies.
 // The original OpenDesign runs on each user's separate instance origin.
 if ($bootstrapSyncPath === '/api/open-design' || $bootstrapSyncPath === '/apps/open-design/' || $bootstrapSyncPath === '/apps/open-design') {
     require_once __DIR__ . '/open-design-app.php';
     if ($bootstrapSyncPath === '/api/open-design') openDesignApiServe();
     else openDesignAppServe();
-    exit;
-}
-// Its controller applies its own sandbox/CORS headers; the issuer uses normal Pro/account guards.
-if ($bootstrapSyncPath === '/api/magpie' || strpos($bootstrapSyncPath, '/apps/magpie/') === 0) {
-    require_once __DIR__ . '/magpie-app.php';
-    if ($bootstrapSyncPath === '/api/magpie') magpieApiServe();
-    else {
-        $magpieQuery = parse_url($bootstrapRequestUri, PHP_URL_QUERY);
-        magpieAppServe($bootstrapSyncPath . (is_string($magpieQuery) && $magpieQuery !== '' ? '?' . $magpieQuery : ''));
-    }
     exit;
 }
 // Only certificate verification/revocation listing are public read-only routes.
@@ -288,10 +277,6 @@ if ($bootstrapSyncPath === '/api/pdf-launch') {
     require __DIR__ . '/pdf-launch-api.php';
     exit;
 }
-if ($bootstrapSyncPath === '/api/floci-console' || $bootstrapSyncPath === '/cloud-services' || str_starts_with($bootstrapSyncPath, '/cloud-services/')) {
-    require __DIR__ . '/floci-console-api.php';
-    exit;
-}
 if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     // Hashcod Cloud: browsing/opening the tool is free (reachable before any period exists); only
     // ?action=upload requires real Hashcod Pro, checked inside via platformPaidGuard().
@@ -363,15 +348,6 @@ if (str_starts_with($bootstrapSyncPath, '/api/skill-chat/')) {
 } elseif ($bootstrapSyncPath === '/api/inbox') {
     // Buzón: solo el de la cuenta con sesión iniciada (inbox-api.php, docs/INBOX.md).
     $bootstrapController = __DIR__ . '/inbox-api.php';
-} elseif ($bootstrapSyncPath === '/api/sherlock') {
-    // Sherlock: usernames across social networks, the original CLI in a background job (sherlock-lib.php).
-    $bootstrapController = __DIR__ . '/sherlock-api.php';
-} elseif ($bootstrapSyncPath === '/api/mailflare') {
-    // Mailflare: the platform's mail (the unmodified upstream app runs as its own service; mailflare-lib.php).
-    $bootstrapController = __DIR__ . '/mailflare-api.php';
-} elseif ($bootstrapSyncPath === '/api/cloudroom') {
-    // Cloudroom: the account's own Cloudroom core, relayed safely (cloudroom-lib.php).
-    $bootstrapController = __DIR__ . '/cloudroom-api.php';
 } elseif (in_array($bootstrapSyncPath, ['/hashcod-sync.php', '/api/hashcod-sync'], true)) {
     $bootstrapController = __DIR__ . '/hashcod-sync.php';
 } elseif (in_array($bootstrapSyncPath, ['/toolbox-secure.php', '/api/toolbox-secure'], true)) {
@@ -556,12 +532,6 @@ if ($uri === '/json/opencriptg') {
 if ($uri === '/jupyter' || strpos($uri, '/jupyter/') === 0) {
     require_once __DIR__ . '/jupyter-app.php';
     if (jupyterAppServe($uri)) exit;
-}
-
-// Hashcod · Ubuntu (real Ubuntu Server VM on the user's own computer via Multipass + the local agent) app files (see ubuntu-app.php).
-if ($uri === '/apps/ubuntu' || strpos($uri, '/apps/ubuntu/') === 0) {
-    require_once __DIR__ . '/ubuntu-app.php';
-    if (ubuntuAppServe($uri)) exit;
 }
 
 // PdfCraft (PDF reader/editor with signing, compiled to WebAssembly), behind any active platform period (see pdfcraft-app.php).
@@ -1246,7 +1216,7 @@ if ($uri === '/hashcod-admin' || $uri === '/hashcod-admin/') {
 // Live figures of the first page (Landing.jsx): public aggregates only, before signing in (public-overview-lib.php).
 if ($uri === '/api/public/overview') { require_once __DIR__ . '/public-overview-lib.php'; publicOverviewApi(); exit; }
 
-// Raíz / app principal — HTML completo en view-source (index.php)
+// Raíz: la pantalla de acceso (l8_require_html_page('index.php') la genera; ya no hay archivo index.php)
 if ($uri === '/' || $uri === '/index.php' || $uri === '/index.html' || $uri === '/404.html') {
     l8_require_html_page('index.php', true);
 }
@@ -1272,44 +1242,6 @@ $routedPages = [
     '/admin-device-setup.php' => 'admin-device-setup.php',
     '/gateway' => 'gateway.php',
     '/gateway.php' => 'gateway.php',
-    '/ubuntu' => 'ubuntu-cli.php',
-    '/ubuntu-cli' => 'ubuntu-cli.php',
-    '/ubuntu-cli.php' => 'ubuntu-cli.php',
-    '/claude' => 'claude-cli.php',
-    '/claude-cli' => 'claude-cli.php',
-    '/claude-code' => 'claude-cli.php',
-    '/claude-cli.php' => 'claude-cli.php',
-    '/zylon' => 'zylon-cli.php',
-    '/zylon-cli' => 'zylon-cli.php',
-    '/private-gpt' => 'zylon-cli.php',
-    '/zylon-cli.php' => 'zylon-cli.php',
-    '/prs-code' => 'prs-code.php',
-    '/prs_code' => 'prs-code.php',
-    '/prs' => 'prs-code.php',
-    '/prs-code.php' => 'prs-code.php',
-    '/macos' => 'macos-cli.php',
-    '/macos-cli' => 'macos-cli.php',
-    '/macos_inside' => 'macos-cli.php',
-    '/macOS_inside' => 'macos-cli.php',
-    '/macos-cli.php' => 'macos-cli.php',
-    '/chromeos' => 'chromeos-cli.php',
-    '/chromeos-cli' => 'chromeos-cli.php',
-    '/chromeos_play' => 'chromeos-cli.php',
-    '/chromeOS_play' => 'chromeos-cli.php',
-    '/chromeos-cli.php' => 'chromeos-cli.php',
-    '/libreoffice' => 'libreoffice-cli.php',
-    '/libreoffice-cli' => 'libreoffice-cli.php',
-    '/libreoffice-cli.php' => 'libreoffice-cli.php',
-    '/tiptap' => 'tiptap-editor.php',
-    '/tiptap-editor' => 'tiptap-editor.php',
-    '/tiptap-editor.php' => 'tiptap-editor.php',
-    '/word' => 'tiptap-editor.php',
-    '/documento' => 'tiptap-editor.php',
-    '/openclaw' => 'openclaw-ui.php',
-    '/openclaw.php' => 'openclaw-ui.php',
-    '/openclaw-ui' => 'openclaw-ui.php',
-    '/claw' => 'openclaw-ui.php',
-    '/claw-ui' => 'openclaw-ui.php',
     '/privacy' => 'privacy.php',
 ];
 // Public documentation (static HTML built by scripts/build-docs.mjs into docs-site/). No platform period needed: it is public on purpose.

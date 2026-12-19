@@ -7,7 +7,6 @@ updates:
       - "/"
       - "/center-empty-state-build"
       - "/local-agent"
-      - "/platform-src"
       - "/first-screen-branched-menu-build"
       - "/tiptap_editor/frontend"
       - "/third_party/drawdb"

@@ -36,7 +36,6 @@ on:
       - components/workspace-media-bootstrap.js
       - components/mldsa-access-gate-loader.js
       - components/mldsa-access-gate.js
-      - components/file-vault-fast-upload-v4.js
       - components/file-vault-fast-upload-v5.js
       - components/file-vault-commit-recovery.js
       - components/file-vault-totp.css
@@ -61,7 +60,6 @@ on:
       - tests/e2e/test_file_vault_loading.js
       - tools/file-vault-totp/**
       - Dockerfile
-      - tests/e2e/test_cloud_device_sync.js
       - tests/e2e/test_open_platform_entry.js
       - tests/e2e/test_file_vault_totp.js
       - tests/e2e/test_file_vault_setup_dialog.js
@@ -108,7 +106,6 @@ on:
       - components/workspace-media-bootstrap.js
       - components/mldsa-access-gate-loader.js
       - components/mldsa-access-gate.js
-      - components/file-vault-fast-upload-v4.js
       - components/file-vault-fast-upload-v5.js
       - components/file-vault-commit-recovery.js
       - components/file-vault-totp.css
@@ -133,7 +130,6 @@ on:
       - tests/e2e/test_file_vault_loading.js
       - tools/file-vault-totp/**
       - Dockerfile
-      - tests/e2e/test_cloud_device_sync.js
       - tests/e2e/test_open_platform_entry.js
       - tests/e2e/test_file_vault_totp.js
       - tests/e2e/test_file_vault_setup_dialog.js
@@ -212,7 +208,6 @@ jobs:
           node --check components/workspace-image-vault-sync.js
           node --check components/workspace-media-bootstrap.js
           node --check components/mldsa-access-gate-loader.js
-          node --check components/file-vault-fast-upload-v4.js
           node --check components/file-vault-fast-upload-v5.js
           node --check components/file-vault-commit-recovery.js
           node --check tests/e2e/test_open_platform_entry.js
@@ -318,7 +313,6 @@ jobs:
           node tests/e2e/test_ocr_browser.js
           node tests/e2e/test_wordcraft_browser.js
           node tests/e2e/test_craft_cloud_browser.js
-          node tests/e2e/test_platform_ts_tools.js
           npm ci --prefix local-agent --no-audit --no-fund
           npm ci --prefix bash-vm-build --no-audit --no-fund --ignore-scripts   # the client test bundles bash-vm-build/src/local-agent.js with its esbuild
           node tests/e2e/test_local_agent_client.js
@@ -361,9 +355,6 @@ jobs:
 
       - name: File Vault commit recovery contract
         run: node tests/e2e/test_file_vault_commit_recovery.js
-
-      - name: Cross-device contract
-        run: node tests/e2e/test_cloud_device_sync.js
 
       - name: Upload tokenization visual evidence
         if: always()

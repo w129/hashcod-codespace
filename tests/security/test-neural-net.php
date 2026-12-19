@@ -93,8 +93,6 @@ check(neuralLoadState()['steps'] === $before, 'prev desconocido para el servidor
 // status
 [$c, $p] = neuralHandle(['method' => 'GET', 'route' => 'estado', 'headers' => []], $allow);
 check($c === 200 && count($p['pesos_nodos']) === 9 && count($p['evaluacion_actual']['desglose_secuencia_grupos']) === 8 && isset($p['evaluacion_actual']['prediccion_global'], $p['pasos_entrenados']), 'estado: pesos de 9 nodos, 8 integrales y prediccion global');
-$viewer = file_get_contents($root . '/components/neural-topology-viewer.js'); preg_match_all("/\['(I\d_[A-Za-z_]+)'/", $viewer, $mm);
-check($mm[1] === array_keys($p['evaluacion_actual']['desglose_secuencia_grupos']), 'las 8 claves del visor coinciden con las del backend');
 check(strpos(json_encode($p), $sid) === false, 'el estado no expone ids de sesion');
 putenv('L8_NEURAL=off'); [$c] = neuralHandle($base + ['body' => $body([])], $allow); putenv('L8_NEURAL'); check($c === 404, 'L8_NEURAL=off desactiva todo');
 
@@ -140,8 +138,6 @@ if (is_string($pg) && $pg !== '' && extension_loaded('pdo_pgsql')) {
 $router = file_get_contents($root . '/router.php');
 check(strpos($router, "'/api/neural/webhook'") !== false && strpos($router, "'/api/neural/sesion', '/api/neural/estado'") !== false && strpos($router, 'hashcod-neural.php') !== false, 'router: ruta, webhook sin periodo (firmado) y sesion/estado sin exigir Pro');
 foreach (['abuse-gate.php', 'abuse-gate-nn.php', 'security.php', 'threat-intel.php'] as $f) check(stripos(file_get_contents($root . '/' . $f), 'neural-net.php') === false && strpos(file_get_contents($root . '/' . $f), 'neuralForward') === false, "aislamiento: $f no lee la mini red (datos del navegador no deciden seguridad)");
-$trk = file_get_contents($root . '/components/neural-auto-tracker.js');
-check(strpos($trk, 'doNotTrack') !== false && strpos($trk, 'hashcod_neural_optout') !== false && strpos($trk, 'temporary_session_expiry') === false, 'tracker: respeta Do Not Track y opt-out; no lee claves de sessionStorage inexistentes');
 $yml = file_get_contents($root . '/.github/workflows/neural-railway-sync.yml');
 check(strpos($yml, 'X-Neural-Signature') !== false && strpos($yml, 'openssl dgst -sha256 -hmac') !== false && strpos($yml, '-z "$NEURAL_WEBHOOK_SECRET"') !== false, 'workflow: firma HMAC y no envia nada sin secreto');
 

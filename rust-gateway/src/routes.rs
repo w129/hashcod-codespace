@@ -17,6 +17,13 @@ use crate::core::{self, Ctx, Reply, Step};
 use crate::{Body, Peer, State};
 
 mod speedtest;
+mod hashcod_send;
+mod pdf_launch;
+mod hashcod_cloud;
+mod hashcod_sync;
+mod hashcod_comments;
+#[cfg(test)]
+mod d3_parity;
 mod constancia;
 mod constancia_public;
 mod public_paths;
@@ -127,6 +134,11 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = admin_device_status::route_for(path) { return Some(r); }
     if let Some(r) = markdown_tools::route_for(path) { return Some(r); }
     if let Some(r) = turnstile_config::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_send::route_for(path) { return Some(r); }
+    if let Some(r) = pdf_launch::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_cloud::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_sync::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_comments::route_for(path) { return Some(r); }
     None
 }
 

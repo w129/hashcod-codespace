@@ -60,6 +60,11 @@ pub mod constancia_lib;
 pub mod constancia_public_db;
 pub mod file_body;
 pub mod app_files;
+pub mod supabase_rest;
+pub mod multipart;
+pub mod fifo_body;
+pub mod hashcod_send;
+pub mod hashcod_cloud;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

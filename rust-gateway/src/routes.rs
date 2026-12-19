@@ -20,6 +20,8 @@ mod speedtest;
 mod constancia;
 mod constancia_public;
 mod public_paths;
+mod browser_apps;
+mod jupyter;
 mod platform_subscription;
 mod hfm_qr;
 mod file_code;
@@ -82,6 +84,8 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
     if let Some(r) = constancia::route_for(path) { return Some(r); }
     if let Some(r) = constancia_public::route_for(path) { return Some(r); }
+    if let Some(r) = browser_apps::route_for(path) { return Some(r); }
+    if let Some(r) = jupyter::route_for(path) { return Some(r); }
     if let Some(r) = raas::route_for(path) { return Some(r); }
     if let Some(r) = ussd::route_for(path) { return Some(r); }
     if let Some(r) = platform_period::route_for(path) { return Some(r); }
@@ -142,6 +146,8 @@ fn self_prelude(path: &str) -> bool {
     if constancia_public::self_prelude(path) { return true; }
     if public_paths::self_prelude(path) { return true; }
     let _ = path;
+    if browser_apps::self_prelude(path) { return true; }
+    if jupyter::self_prelude(path) { return true; }
     false
 }
 

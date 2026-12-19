@@ -693,6 +693,44 @@ fn php_int(s: &str) -> i64 {
     text.parse::<f64>().map(|f| f as i64).unwrap_or(0)
 }
 
+// ---- Public helpers for routes that read the edge's answers themselves (additive) ----
+
+/// `json_decode($raw, true)`: `Go(Some(v))` for a PHP array (object or list, numbers as PHP holds them), `Go(None)` where
+/// PHP gets a scalar or `null`, `Php` where serde_json cannot say what PHP would hold (deep nesting, huge numbers).
+pub fn decode_php(raw: &[u8]) -> Step<Option<Value>> {
+    match php_decode(raw) {
+        Decoded::Array(v) => Step::Go(Some(v)),
+        Decoded::NotArray | Decoded::Invalid => Step::Go(None),
+        Decoded::Unsure => Step::Php,
+    }
+}
+
+/// `json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)` of a decoded PHP array (see `php_encode`).
+pub fn encode_php(v: &Value) -> Option<Vec<u8>> {
+    php_encode(v)
+}
+
+/// `hcsJson($payload, $status)` for a payload decoded with `decode_php` (PHP floats and arrays kept as PHP writes them).
+pub fn json_reply(base: Reply, payload: &Value, status: u16) -> Reply {
+    php_hcs_json(base, payload, status)
+}
+
+/// `(int)$string` (PHP 8): the leading numeric part, saturating.
+pub fn int_of_str(s: &str) -> i64 {
+    php_int(s)
+}
+
+#[cfg(test)]
+impl Edge {
+    /// An edge client pointed at `url` (tests: a fake edge), whatever the process environment says.
+    pub(crate) fn for_tests(url: &str) -> Edge {
+        let mut edge = Edge::new();
+        edge.url = Some(url.to_string());
+        edge.secret = Some(String::new());
+        edge
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -30,6 +30,8 @@ pub mod raas_php;
 pub mod raas;
 pub mod raas_ledger;
 pub mod ussd;
+pub mod platform_access;
+pub mod account_qr;
 
 pub use reply::Reply;
 

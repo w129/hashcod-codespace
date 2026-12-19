@@ -58,6 +58,18 @@ impl Secret {
         format!("{body}.{mac}")
     }
 
+    /// `mldsaSeal` over JSON PHP already encoded (for payloads `php_json` cannot write exactly, like PHP floats).
+    pub fn seal_json(&self, json: &[u8]) -> String {
+        let body = URL_SAFE_NO_PAD.encode(json);
+        let mac = URL_SAFE_NO_PAD.encode(self.mac(body.as_bytes()));
+        format!("{body}.{mac}")
+    }
+
+    /// The raw 32-byte key (`mldsaAccessSecret()`), for other derivations PHP makes from it (HMAC, HKDF).
+    pub fn key_bytes(&self) -> &[u8; 32] {
+        &self.0
+    }
+
     pub fn open(&self, token: &str) -> Option<Value> {
         let (body, mac) = token.trim().split_once('.')?;
         let mac = decode_b64u(mac)?;

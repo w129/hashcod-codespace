@@ -20,6 +20,13 @@ mod speedtest;
 mod platform_activity;
 mod raas;
 mod ussd;
+mod platform_period;
+mod policy_consent;
+mod platform_requests;
+mod platform_auth;
+mod ai_chat_gate;
+mod account_qr;
+mod platform_invite;
 
 pub type Fut<'a> = Pin<Box<dyn Future<Output = Step<Reply>> + Send + 'a>>;
 
@@ -34,6 +41,13 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
     if let Some(r) = raas::route_for(path) { return Some(r); }
     if let Some(r) = ussd::route_for(path) { return Some(r); }
+    if let Some(r) = platform_period::route_for(path) { return Some(r); }
+    if let Some(r) = policy_consent::route_for(path) { return Some(r); }
+    if let Some(r) = platform_requests::route_for(path) { return Some(r); }
+    if let Some(r) = platform_auth::route_for(path) { return Some(r); }
+    if let Some(r) = ai_chat_gate::route_for(path) { return Some(r); }
+    if let Some(r) = account_qr::route_for(path) { return Some(r); }
+    if let Some(r) = platform_invite::route_for(path) { return Some(r); }
     None
 }
 

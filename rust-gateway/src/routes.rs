@@ -1,12 +1,17 @@
-//! Routes answered in Rust. Each route migrated from PHP is added here, with a test in `tests/` that compares its
-//! response with the one PHP gave for the same request (docs/RUST_GATEWAY.md). Anything not matched here goes to PHP.
+//! Routes answered in Rust. Each route migrated from PHP is added here, with tests that compare its responses with the
+//! ones PHP gave for the same requests (docs/RUST_GATEWAY.md). Anything not matched here goes to PHP unchanged.
 
 use hyper::body::Incoming;
 use hyper::{Request, Response};
 
-use crate::Body;
+use crate::{Body, State};
 
-pub async fn answer(_req: &Request<Incoming>, _php_upstream: &str) -> Option<Response<Body>> {
-    // No route has moved yet: this first step only puts the gateway in front of PHP.
-    None
+mod speedtest;
+
+/// `Ok` when Rust answered the request; `Err` hands the untouched request back, to be passed to PHP.
+pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Body>, Request<Incoming>> {
+    if req.uri().path() == "/api/speedtest" {
+        return speedtest::answer(state, req).await;
+    }
+    Err(req)
 }

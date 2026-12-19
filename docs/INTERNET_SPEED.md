@@ -14,7 +14,7 @@ Contra el servidor de la plataforma, como fast.com con los servidores de Netflix
 3. **Subida:** bytes aleatorios proporcionales a la bajada (1–8 MB).
 
 `speedtest-api.php` entrega bytes de `random_bytes` sin caché ni compresión (`Content-Encoding: identity`, así Caddy no los
-comprime) y descarta la subida; no guarda nada. Límite: 40 peticiones por minuto (una medición usa ~10).
+comprime) y descarta la subida; no guarda nada. En Railway, las bajadas y subidas las sirve el servidor en Rust (`rust-gateway/src/routes/speedtest.rs`) después de que `speedtest-api.php` acepte la petición, para no ocupar PHP mientras viajan los bytes (docs/RUST_GATEWAY.md). Límite: 40 peticiones por minuto (una medición usa ~10).
 
 Mide sola al entrar si no hay una medición de la última media hora; si no, muestra la última sin gastar datos. El historial
 (últimas 30) queda solo en el navegador (`localStorage`). Sin red, dice «Sin conexión».

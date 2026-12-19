@@ -19,6 +19,8 @@ pub mod security;
 pub mod gates;
 pub mod auth;
 pub mod hcs;
+pub mod platform_access;
+pub mod account_qr;
 
 pub use reply::Reply;
 

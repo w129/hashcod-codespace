@@ -17,6 +17,7 @@ use crate::core::{self, Ctx, Reply, Step};
 use crate::{Body, Peer, State};
 
 mod speedtest;
+mod constancia;
 mod platform_subscription;
 mod hfm_qr;
 mod file_code;
@@ -76,6 +77,7 @@ pub struct Route {
 /// The table of ported routes, by exact path. Route modules register themselves here.
 fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
+    if let Some(r) = constancia::route_for(path) { return Some(r); }
     if let Some(r) = raas::route_for(path) { return Some(r); }
     if let Some(r) = ussd::route_for(path) { return Some(r); }
     if let Some(r) = platform_period::route_for(path) { return Some(r); }

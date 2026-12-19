@@ -54,6 +54,8 @@ pub mod api_php;
 pub mod php_text;
 pub mod filter_email;
 pub mod ai_access;
+pub mod constancia;
+pub mod constancia_db;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

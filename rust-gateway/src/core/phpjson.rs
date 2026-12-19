@@ -281,11 +281,6 @@ pub fn float_to_int(f: f64) -> i64 {
     }
 }
 
-/// `is_int($v) || is_float($v)`.
-pub fn is_number(v: Option<&Value>) -> bool {
-    matches!(v, Some(Value::Number(_)))
-}
-
 /// `(int)"..."` for a request header value: leading whitespace, then the longest numeric prefix (an integer, or a float
 /// with a fraction or exponent, which is truncated); 0 when there is none. `Err` for integer prefixes that overflow.
 pub fn intval_str(s: &str) -> Result<i64, NeedsPhp> {
@@ -461,4 +456,39 @@ mod tests {
         assert_eq!(round(0.12345, 4), 0.1235);
         assert_eq!(round(1.00005, 4), 1.0001);
     }
+
+    /// `round()` and `json_encode` of floats against PHP itself, on a few thousand values of every magnitude.
+    #[test]
+    #[ignore]
+    fn r5parity_round_and_floats() {
+        if !crate::core::r5_harness::in_child() {
+            return;
+        }
+        let mut seed: u64 = 0x2545_f491_4f6c_dd1d;
+        let mut next = || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        let mut values = vec![0.285, 1.955, 5.055, 0.49999999999999994, -2.5, 1e-5, 123456.789, 0.00015, 2.675, 1.0000000000000002];
+        for _ in 0..3000 {
+            let mantissa = (next() % 2_000_000_000) as f64 / 1_000_000.0 - 1000.0;
+            let exp = (next() % 24) as i32 - 12;
+            values.push(mantissa * 10f64.powi(exp));
+            values.push(f64::from_bits(0x3f00_0000_0000_0000 | (next() & 0x000f_ffff_ffff_ffff)) * if next() % 2 == 0 { 1.0 } else { -1.0 });
+        }
+        let input: String = values.iter().map(|v| format!("{v:e}\n")).collect();
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join("in.txt"), &input).unwrap();
+        let script = r#"$o=[]; foreach (file($argv[1], FILE_IGNORE_NEW_LINES) as $l) { $v=(float)$l; $o[]=json_encode([$v, round($v,1), round($v,2), round($v,4), round($v,0), round($v,-2)]); } echo implode("\n", $o);"#;
+        let out = std::process::Command::new("php").args(["-r", script, dir.path().join("in.txt").to_str().unwrap()]).output().unwrap();
+        let text = String::from_utf8(out.stdout).unwrap();
+        for (v, line) in values.iter().zip(text.lines()) {
+            let ours = format!("[{}]", [*v, round(*v, 1), round(*v, 2), round(*v, 4), round(*v, 0), round(*v, -2)].iter().map(|f| float_json(*f)).collect::<Vec<_>>().join(","));
+            assert_eq!(ours, line, "value {v:e}");
+        }
+        assert_eq!(text.lines().count(), values.len());
+    }
 }
+

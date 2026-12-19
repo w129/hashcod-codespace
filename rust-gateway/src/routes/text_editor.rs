@@ -204,4 +204,84 @@ mod tests {
         assert_eq!(client_id("abcdefghijklmnop!"), "");
         assert_eq!(gmdate_c(1797642058), "2026-12-19T01:00:58+00:00");
     }
+
+    // ---- Parity with hashcod-text-editor.php (run by core::r5_harness::parity_r5_routes) ----
+
+    use crate::core::r5_harness::{assert_same, in_child, mask_digits, App, Php};
+
+    const HOST: &str = "example.test";
+
+    fn both(app: &App, php: &Php, label: &str, method: &str, target: &str, headers: &[(&str, &str)], body: &[u8]) {
+        app.snapshot("text_editor", "before", false);
+        let p = php.req(method, target, headers, body);
+        let php_files = app.files("text_editor");
+        app.snapshot("text_editor", "before", true);
+        let r = app.rust(method, target, headers, body, |c| serve(c, auth::now())).unwrap_or_else(|| panic!("{label}: Rust handed it to PHP"));
+        assert_same(label, &p, &r, mask_digits);
+        let norm = |f: Vec<(String, Vec<u8>)>| f.into_iter().map(|(n, c)| (n, mask_digits(&String::from_utf8_lossy(&c)))).collect::<Vec<_>>();
+        assert_eq!(norm(php_files), norm(app.files("text_editor")), "{label}: files");
+    }
+
+    #[test]
+    #[ignore]
+    fn r5parity_text_editor() {
+        if !in_child() {
+            return;
+        }
+        for (pepper, ip) in [(None, "203.0.113.7"), (Some("a-pepper-for-the-owner-keys"), "203.0.113.8")] {
+            let mut app = App::new();
+            if let Some(p) = pepper {
+                app.set("L8_AUTH_PEPPER", p);
+            }
+            let php = app.serve("__r5.php");
+            let id = "client_abcdefghijklmnop";
+            let get = format!("/api/hashcod-text-editor?client_id={id}");
+            let base = [("Host", HOST), ("X-Forwarded-For", ip)];
+            let xhr = [("Host", HOST), ("X-Forwarded-For", ip), ("X-Requested-With", "XMLHttpRequest")];
+            both(&app, &php, "DELETE", "DELETE", &get, &base, b"");
+            both(&app, &php, "foreign origin", "GET", &get, &[("Host", HOST), ("Origin", "http://other.test")], b"");
+            both(&app, &php, "fetch none", "GET", &get, &[("Host", HOST), ("Sec-Fetch-Site", "none")], b"");
+            both(&app, &php, "empty", "GET", &get, &base, b"");
+            both(&app, &php, "bad id", "GET", "/api/hashcod-text-editor?client_id=short", &base, b"");
+            both(&app, &php, "no id", "GET", "/api/hashcod-text-editor", &base, b"");
+            both(&app, &php, "no xhr", "POST", &get, &base, b"{}");
+            both(&app, &php, "bad json", "POST", &get, &xhr, b"{nope");
+            both(&app, &php, "blank body", "POST", &get, &xhr, b"  \n");
+            let big = format!(r#"{{"client_id":"{id}","content":"{}"}}"#, "x".repeat(70000));
+            both(&app, &php, "too large", "POST", &get, &xhr, big.as_bytes());
+            let over = format!(r#"{{"client_id":"{id}","content":"{}"}}"#, "y".repeat(65537));
+            both(&app, &php, "over 64 KB", "POST", "/api/hashcod-text-editor", &xhr, over.as_bytes());
+            let save = format!(r#"{{"client_id":"{id}","content":"\ufeffHola\r\nmundo\r\u0007 ñ / \u2028 <b>"}}"#);
+            both(&app, &php, "save", "POST", "/api/hashcod-text-editor", &xhr, save.as_bytes());
+            both(&app, &php, "load", "GET", &get, &[("Host", HOST), ("Origin", "http://example.test")], b"");
+            both(&app, &php, "id from query", "POST", &get, &xhr, br#"{"content":12}"#);
+            both(&app, &php, "load number", "GET", &get, &base, b"");
+            both(&app, &php, "numeric id", "POST", "/api/hashcod-text-editor", &xhr, br#"{"client_id":12345678901234567,"content":"n"}"#);
+            both(&app, &php, "array content", "POST", "/api/hashcod-text-editor", &xhr, format!(r#"{{"client_id":"{id}","content":[1]}}"#).as_bytes());
+            let files = app.files("text_editor");
+            let (name, _) = files.iter().find(|(n, _)| n.ends_with(".json")).cloned().unwrap();
+            std::fs::write(app.app.join("data_storage/text_editor").join(&name), b"not json").unwrap();
+            both(&app, &php, "broken file", "GET", &get, &base, b"");
+            std::fs::write(app.app.join("data_storage/text_editor").join(&name), br#"{"content":["x"],"updated_at":7}"#).unwrap();
+            both(&app, &php, "odd file", "GET", &get, &base, b"");
+            let mut limited = false;
+            for n in 0..92 {
+                let r = php.req("POST", &get, &xhr, br#"{"content":"r"}"#);
+                let rr = app.rust("POST", &get, &xhr, br#"{"content":"r"}"#, |c| serve(c, auth::now())).unwrap();
+                assert_eq!(r.status, rr.status, "rate limit, request {n}: {}", r.text());
+                if r.status == 429 {
+                    assert_same("rate limited", &r, &rr, mask_digits);
+                    limited = true;
+                    break;
+                }
+            }
+            assert!(limited, "the save limit (90 a minute) was never reached");
+            assert!(app.rust("GET", "/api/hashcod-text-editor?client_id[]=x", &base, b"", |c| serve(c, auth::now())).is_none());
+        }
+        let mut app = App::new();
+        app.set("SUPABASE_URL", "https://x.supabase.co");
+        app.set("SUPABASE_SECRET_KEY", "sb_secret_x");
+        assert!(app.rust("GET", "/api/hashcod-text-editor?client_id=client_abcdefghijklmnop", &[("Host", HOST)], b"", |c| serve(c, auth::now())).is_none());
+    }
 }
+

@@ -111,7 +111,7 @@ impl App {
     pub fn serve(&self, router: &str) -> Php {
         let port = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
         let child = Command::new("php")
-            .args(["-d", "display_errors=stderr", "-d", "expose_php=0", "-S", &format!("127.0.0.1:{port}"), "-t"])
+            .args(["-d", "display_errors=0", "-d", "expose_php=0", "-S", &format!("127.0.0.1:{port}"), "-t"])
             .arg(&self.app)
             .arg(self.app.join(router))
             .current_dir(&self.app)

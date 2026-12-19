@@ -325,3 +325,158 @@ fn handle_route(ctx: &Ctx, route: &str, method: &str, body: &[u8], input: Option
         _ => Ok(Some(err(404, "route"))),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::core::r5_harness::{assert_same, in_child, mask_digits, App, Php, Resp};
+    use crate::seal::Secret;
+
+    const HOST: &str = "example.test";
+    const ACCESS: &str = "an-access-gate-cookie-secret-of-at-least-32-bytes";
+    const HOOK: &str = "webhook-secret";
+
+    /// Masks the times in a neural document or answer, but not the numbers the network computes.
+    fn mask(s: &str) -> String {
+        let mut out = s.to_string();
+        for key in ["\"updated_at\":", "\"actualizado\":", "\"first\":", "\"last\":", "\"at\":", "\"last_push\":"] {
+            let mut from = 0;
+            while let Some(i) = out[from..].find(key) {
+                let start = from + i + key.len();
+                let end = out[start..].find([',', '}']).map(|e| start + e).unwrap_or(out.len());
+                out.replace_range(start..end, "<T>");
+                from = start;
+            }
+        }
+        if let Some(i) = out.find("\"pushes\":[") {
+            let start = i + 10;
+            let end = out[start..].find(']').map(|e| start + e).unwrap_or(out.len());
+            out.replace_range(start..end, &mask_digits(&out[start..end].to_string()));
+        }
+        out
+    }
+
+    fn files(app: &App) -> Vec<(String, String)> {
+        app.files("neural").into_iter().map(|(n, c)| (n, mask(&String::from_utf8_lossy(&c)))).collect()
+    }
+
+    fn both(app: &App, php: &Php, label: &str, method: &str, target: &str, headers: &[(&str, &str)], body: &[u8]) -> Resp {
+        app.snapshot("neural", "before", false);
+        let p = php.req(method, target, headers, body);
+        let php_files = files(app);
+        app.snapshot("neural", "before", true);
+        let r = app.rust(method, target, headers, body, |c| serve(c, auth::now())).unwrap_or_else(|| panic!("{label}: Rust handed it to PHP ({})", p.text()));
+        assert_same(label, &p, &r, mask);
+        assert_eq!(php_files, files(app), "{label}: files");
+        p
+    }
+
+    fn signed(body: &str, ts: i64) -> String {
+        use hmac::{Hmac, Mac};
+        let mut mac = <Hmac<sha2::Sha256> as Mac>::new_from_slice(HOOK.as_bytes()).unwrap();
+        mac.update(format!("{ts}.{body}").as_bytes());
+        format!("sha256={}", mac.finalize().into_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>())
+    }
+
+    #[test]
+    #[ignore]
+    fn r5parity_neural() {
+        if !in_child() {
+            return;
+        }
+        let mut app = App::new();
+        app.set("L8_ACCESS_GATE_COOKIE_SECRET", ACCESS);
+        app.set("HASHCOD_NEURAL_WEBHOOK_SECRET", HOOK);
+        let period = Secret::from_value(ACCESS).seal(&json!({"kind": "platform-period-v1", "host": HOST, "state": "active", "days": 30, "expiresAt": auth::now() + 86400, "token": "t"}));
+        let cookie = format!("hashcod_platform_period_v1={period}");
+        for router in ["__r5.php", "router.php"] {
+            let php = app.serve(router);
+            app.clear("neural");
+            let ip = if router == "router.php" { "10.2.0.2" } else { "10.2.0.1" };
+            let l = |s: &str| format!("{router}: {s}");
+            let base = [("Host", HOST), ("X-Forwarded-For", ip)];
+            let pulse = [("Host", HOST), ("X-Forwarded-For", ip), ("Cookie", cookie.as_str()), ("Origin", "http://example.test")];
+            if router == "__r5.php" {
+                both(&app, &php, &l("estado, untrained"), "GET", "/api/neural/estado", &base, b"");
+                both(&app, &php, &l("estado POST"), "POST", "/api/neural/estado", &base, b"{}");
+                both(&app, &php, &l("sesion GET"), "GET", "/api/neural/sesion", &base, b"");
+                both(&app, &php, &l("sesion foreign origin"), "POST", "/api/neural/sesion", &[("Host", HOST), ("X-Forwarded-For", ip), ("Origin", "http://evil.test")], b"{}");
+                both(&app, &php, &l("sesion cross-site"), "POST", "/api/neural/sesion", &[("Host", HOST), ("X-Forwarded-For", ip), ("Sec-Fetch-Site", "cross-site")], b"{}");
+                both(&app, &php, &l("sesion too large"), "POST", "/api/neural/sesion", &pulse, "x".repeat(4097).as_bytes());
+                both(&app, &php, &l("sesion bad json"), "POST", "/api/neural/sesion", &pulse, b"nope");
+                both(&app, &php, &l("sesion bad sid"), "POST", "/api/neural/sesion", &pulse, br#"{"sid":"XYZ","tipo":"hb"}"#);
+                both(&app, &php, &l("sesion bad kind"), "POST", "/api/neural/sesion", &pulse, br#"{"sid":"0123456789abcdef","tipo":"ping"}"#);
+                both(&app, &php, &l("hb"), "POST", "/api/neural/sesion", &pulse, br#"{"sid":"0123456789abcdef","tipo":"hb","acciones":120,"ejecuciones":3,"errores":1,"latencia_ms":340,"periodo_activo":false,"periodo_dias":5}"#);
+                both(&app, &php, &l("hb without period"), "POST", "/api/neural/sesion", &base, br#"{"sid":"aaaaaaaaaaaaaaaa1","tipo":"hb","acciones":1e9,"ejecuciones":-4,"errores":2.7,"latencia_ms":99999}"#);
+                both(&app, &php, &l("bye"), "POST", "/api/neural/sesion", &pulse, br#"{"sid":"0123456789abcdef","tipo":"bye","acciones":150,"ejecuciones":4,"errores":0,"latencia_ms":300}"#);
+                both(&app, &php, &l("bye again"), "POST", "/api/neural/sesion", &pulse, br#"{"sid":"0123456789abcdef","tipo":"bye"}"#);
+                both(&app, &php, &l("prev dropped"), "POST", "/api/neural/sesion", &pulse, br#"{"sid":"bbbbbbbbbbbbbbbb","tipo":"hb","prev":"aaaaaaaaaaaaaaaa1","acciones":7}"#);
+                both(&app, &php, &l("sid with newline"), "POST", "/api/neural/sesion", &pulse, b"{\"sid\":\"cccccccccccccccc\\n\",\"tipo\":\"bye\",\"acciones\":9}");
+                for n in 0..6 {
+                    let sid = format!("d{n:015x}");
+                    let body = format!(r#"{{"sid":"{sid}","tipo":"hb","acciones":{},"latencia_ms":{}}}"#, n * 37, 100 + n * 911);
+                    both(&app, &php, &l("training hb"), "POST", "/api/neural/sesion", &pulse, body.as_bytes());
+                    let body = format!(r#"{{"sid":"{sid}","tipo":"bye","errores":{n}}}"#);
+                    both(&app, &php, &l("training bye"), "POST", "/api/neural/sesion", &pulse, body.as_bytes());
+                }
+                let trained = both(&app, &php, &l("estado, trained"), "GET", "/api/neural/estado", &base, b"");
+                assert!(trained.text().contains("\"pasos_entrenados\":") && !trained.text().contains("\"pasos_entrenados\":0,"), "{}", trained.text());
+                assert!(trained.text().contains("\"caidas\":1"), "the dropped session trained once: {}", trained.text());
+                assert!(app.rust("POST", "/api/neural/sesion", &pulse, br#"{"sid":"eeeeeeeeeeeeeeee","tipo":"hb","acciones":"12"}"#, |c| serve(c, auth::now())).is_none(), "string counters stay in PHP");
+            }
+            // The webhook (router.php dispatches it without the period guard).
+            let now = auth::now();
+            let push = r#"{"event":"push","ref":"refs/heads/main"}"#;
+            let ts = now.to_string();
+            let sig = signed(push, now);
+            let hook = |delivery: &'static str| vec![("Host", HOST), ("X-Forwarded-For", ip), ("X-Neural-Timestamp", ts.as_str()), ("X-Neural-Signature", sig.as_str()), ("X-Neural-Delivery", delivery)];
+            both(&app, &php, &l("webhook GET"), "GET", "/api/neural/webhook", &base, b"");
+            both(&app, &php, &l("webhook unsigned"), "POST", "/api/neural/webhook", &base, push.as_bytes());
+            both(&app, &php, &l("webhook stale"), "POST", "/api/neural/webhook", &[("Host", HOST), ("X-Forwarded-For", ip), ("X-Neural-Timestamp", &(now - 700).to_string()), ("X-Neural-Signature", &signed(push, now - 700)), ("X-Neural-Delivery", "d1")], push.as_bytes());
+            both(&app, &php, &l("webhook no delivery"), "POST", "/api/neural/webhook", &hook("!!"), push.as_bytes());
+            both(&app, &php, &l("webhook push"), "POST", "/api/neural/webhook", &hook("abc-123/x"), push.as_bytes());
+            both(&app, &php, &l("webhook replay"), "POST", "/api/neural/webhook", &hook("abc-123x"), push.as_bytes());
+            let pr = r#"{"event":"pull_request","merged":true}"#;
+            let pr_sig = signed(pr, now);
+            both(&app, &php, &l("webhook merged PR"), "POST", "/api/neural/webhook", &[("Host", HOST), ("X-Forwarded-For", ip), ("X-Neural-Timestamp", &format!(" {now}xyz")), ("X-Neural-Signature", pr_sig.as_str()), ("X-Neural-Delivery", "pr-1")], pr.as_bytes());
+            let other = r#"{"event":"push","ref":"refs/heads/dev"}"#;
+            both(&app, &php, &l("webhook other branch"), "POST", "/api/neural/webhook", &[("Host", HOST), ("X-Forwarded-For", ip), ("X-Neural-Timestamp", &ts), ("X-Neural-Signature", &signed(other, now)), ("X-Neural-Delivery", "dev-1")], other.as_bytes());
+            if router == "__r5.php" {
+                // Status with a recent deploy (minutes since the push depend on the second each side runs at: retry once).
+                let p = php.req("GET", "/api/neural/estado", &base, b"");
+                let r = app.rust("GET", "/api/neural/estado", &base, b"", |c| serve(c, auth::now())).unwrap();
+                if p.body != r.body {
+                    both(&app, &php, &l("estado after a push"), "GET", "/api/neural/estado", &base, b"");
+                }
+            }
+            drop(php);
+        }
+
+        // Banned IP, rate limit, missing secret.
+        let php = app.serve("__r5.php");
+        let ban = app.app.join("data_storage/security").join(format!("ban_{}.json", &{
+            use sha2::Digest;
+            sha2::Sha256::digest(b"10.2.0.9").iter().map(|b| format!("{b:02x}")).collect::<String>()
+        }[..24]));
+        std::fs::create_dir_all(ban.parent().unwrap()).unwrap();
+        std::fs::write(&ban, format!(r#"{{"until":{}}}"#, auth::now() + 600)).unwrap();
+        both(&app, &php, "banned", "GET", "/api/neural/estado", &[("Host", HOST), ("X-Forwarded-For", "10.2.0.9")], b"");
+        let base = [("Host", HOST), ("X-Forwarded-For", "10.2.0.10")];
+        let mut limited = false;
+        for n in 0..62 {
+            let p = php.req("GET", "/api/neural/estado", &base, b"");
+            let r = app.rust("GET", "/api/neural/estado", &base, b"", |c| serve(c, auth::now())).unwrap();
+            assert_eq!(p.status, r.status, "request {n}");
+            if p.status == 429 {
+                assert_same("estado rate limited", &p, &r, mask);
+                limited = true;
+                break;
+            }
+        }
+        assert!(limited);
+        drop(php);
+        let app2 = App::new();
+        let php2 = app2.serve("__r5.php");
+        both(&app2, &php2, "webhook without a secret", "POST", "/api/neural/webhook", &[("Host", HOST)], b"{}");
+    }
+}

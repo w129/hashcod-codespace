@@ -151,3 +151,153 @@ pub(crate) fn serve(ctx: &mut Ctx, now: i64) -> Step<Reply> {
         Err(NeedsPhp) => Step::Php,
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::core::r5_harness::{assert_same, in_child, mask_digits, App, Php, Resp};
+    use crate::seal::Secret;
+
+    const HOST: &str = "example.test";
+    const ACCESS: &str = "an-access-gate-cookie-secret-of-at-least-32-bytes";
+    const KEY_HEX: &str = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff";
+    const UID: &str = "0123abcd-0123-4567-89ab-0123456789ab";
+
+    fn key() -> [u8; 32] {
+        let mut k = [0u8; 32];
+        for (i, c) in KEY_HEX.as_bytes().chunks(2).enumerate() {
+            k[i] = u8::from_str_radix(std::str::from_utf8(c).unwrap(), 16).unwrap();
+        }
+        k
+    }
+
+    fn session(uid: &str) -> String {
+        let token = Secret::from_value(ACCESS).seal(&json!({"kind": "auth-v1", "host": HOST, "uid": uid, "email": "a@b.c", "exp": auth::now() + 3600}));
+        format!("hashcod_auth_v1={token}")
+    }
+
+    fn seed(app: &App, uid: &str, items: &Value) {
+        let dir = app.app.join("data_storage/inbox");
+        std::fs::create_dir_all(&dir).unwrap();
+        let blob = secrets_data::encrypt(&key(), &phpjson::encode(&json!({"v": 2, "items": items}), phpjson::UNICODE_SLASHES));
+        std::fs::write(dir.join(format!("{uid}.json")), blob).unwrap();
+    }
+
+    /// The inbox files with the index decrypted (encryption uses a fresh IV each time).
+    fn files(app: &App) -> Vec<(String, String)> {
+        app.files("inbox")
+            .into_iter()
+            .map(|(n, c)| {
+                let c = if n.ends_with(".json") && c.starts_with(b"l8e1:") { secrets_data::decrypt(&key(), &c).unwrap() } else { c };
+                (n, mask_digits(&String::from_utf8_lossy(&c)))
+            })
+            .collect()
+    }
+
+    fn both(app: &App, php: &Php, label: &str, method: &str, target: &str, headers: &[(&str, &str)], body: &[u8]) -> Resp {
+        app.snapshot("inbox", "before", false);
+        let p = php.req(method, target, headers, body);
+        let php_files = files(app);
+        app.snapshot("inbox", "before", true);
+        let r = app.rust(method, target, headers, body, |c| serve(c, auth::now())).unwrap_or_else(|| panic!("{label}: Rust handed it to PHP ({})", p.text()));
+        assert_same(label, &p, &r, mask_digits);
+        assert_eq!(php_files, files(app), "{label}: files");
+        p
+    }
+
+    fn app() -> App {
+        let mut app = App::new();
+        app.set("L8_ACCESS_GATE_COOKIE_SECRET", ACCESS);
+        app.set("L8_DATA_ENCRYPTION_KEY", KEY_HEX);
+        app
+    }
+
+    #[test]
+    #[ignore]
+    fn r5parity_inbox() {
+        if !in_child() {
+            return;
+        }
+        let app = app();
+        for router in ["__r5.php", "router.php"] {
+            let php = app.serve(router);
+            let ip = if router == "router.php" { "10.1.0.2" } else { "10.1.0.1" };
+            let cookie = session(UID);
+            let anon = [("Host", HOST), ("X-Forwarded-For", ip)];
+            let get = [("Host", HOST), ("X-Forwarded-For", ip), ("Cookie", cookie.as_str())];
+            let post = [("Host", HOST), ("X-Forwarded-For", ip), ("Cookie", cookie.as_str()), ("Origin", "http://example.test"), ("X-Requested-With", "XMLHttpRequest")];
+            app.clear("inbox");
+            let label = |l: &str| format!("{router}: {l}");
+            both(&app, &php, &label("signed out"), "GET", "/api/inbox", &anon, b"");
+            both(&app, &php, &label("forged session"), "GET", "/api/inbox", &[("Host", HOST), ("X-Forwarded-For", ip), ("Cookie", "hashcod_auth_v1=x.y")], b"");
+            both(&app, &php, &label("empty"), "GET", "/api/inbox?x=1", &get, b"");
+            seed(&app, UID, &json!([
+                {"id": "ibx_0123456789abcdef0001", "kind": "file", "tool": "OpencriptG", "title": "Informe ñ/€", "note": "", "ref": "", "name": "a.pdf", "mime": "application/pdf", "preview": "none", "size": 10, "chunks": 2, "store": "kv", "sentAt": 1797600000, "readAt": 0},
+                {"id": "ibx_0123456789abcdef0002", "title": 5, "size": "7", "sentAt": 1797500000, "readAt": 1797550000, "extra": {"k": [1, 2.5]}},
+                {"id": "lbx_0123456789abcdef0003", "kind": "label", "name": "e.svg", "mime": "image/svg+xml", "preview": "image", "size": 3, "sentAt": 1797400000},
+                "not an item",
+                {"id": "ibx_0123456789abcdef0004", "store": "supabase", "chunks": 1, "size": 1, "sentAt": 1},
+            ]));
+            let chunk_dir = app.app.join("data_storage/inbox").join(UID).join("ibx_0123456789abcdef0001");
+            std::fs::create_dir_all(&chunk_dir).unwrap();
+            std::fs::write(chunk_dir.join("0.bin"), "x").unwrap();
+            std::fs::write(chunk_dir.join("1.bin"), "y").unwrap();
+            let l = both(&app, &php, &label("list"), "GET", "/api/inbox", &get, b"");
+            assert!(l.status == 200 && l.text().contains("Informe ñ/€") && l.text().ends_with("\"unread\":3}"), "{}", l.text());
+            assert!(l.header("Content-Security-Policy").is_some(), "securityBootstrap headers");
+            assert!(app.rust("GET", "/api/inbox?file=ibx_0123456789abcdef0001", &get, b"", |c| serve(c, auth::now())).is_none(), "downloads stay in PHP");
+            both(&app, &php, &label("PUT"), "PUT", "/api/inbox", &get, b"");
+            both(&app, &php, &label("no xhr"), "POST", "/api/inbox", &get, br#"{"action":"read-all"}"#);
+            both(&app, &php, &label("foreign origin"), "POST", "/api/inbox", &[("Host", HOST), ("X-Forwarded-For", ip), ("Cookie", cookie.as_str()), ("Origin", "http://evil.test"), ("X-Requested-With", "XMLHttpRequest")], br#"{"action":"read-all"}"#);
+            both(&app, &php, &label("bad json"), "POST", "/api/inbox", &post, b"[");
+            let long = format!(r#"{{"action":"read-all","pad":"{}"}}"#, "p".repeat(4100));
+            both(&app, &php, &label("too long"), "POST", "/api/inbox", &post, long.as_bytes());
+            both(&app, &php, &label("bad id"), "POST", "/api/inbox", &post, br#"{"action":"read","id":"ibx_nope"}"#);
+            both(&app, &php, &label("bad action"), "POST", "/api/inbox", &post, br#"{"action":"archive","id":"ibx_0123456789abcdef0001"}"#);
+            both(&app, &php, &label("read missing"), "POST", "/api/inbox", &post, br#"{"action":"read","id":"ibx_ffffffffffffffffffff"}"#);
+            both(&app, &php, &label("read"), "POST", "/api/inbox", &post, br#"{"action":"read","id":"ibx_0123456789abcdef0001"}"#);
+            both(&app, &php, &label("read-all"), "POST", "/api/inbox", &post, br#"{"action":"read-all"}"#);
+            both(&app, &php, &label("delete"), "POST", "/api/inbox", &post, br#"{"action":"delete","id":"ibx_0123456789abcdef0001"}"#);
+            assert!(!chunk_dir.exists(), "the deleted item's chunks are gone");
+            both(&app, &php, &label("delete legacy-style"), "POST", "/api/inbox", &post, br#"{"action":"delete","id":"lbx_0123456789abcdef0003"}"#);
+            assert!(app.rust("POST", "/api/inbox", &post, br#"{"action":"delete","id":"ibx_0123456789abcdef0004"}"#, |c| serve(c, auth::now())).is_none(), "Supabase files stay in PHP");
+            both(&app, &php, &label("delete missing"), "POST", "/api/inbox", &post, br#"{"action":"delete","id":"ibx_eeeeeeeeeeeeeeeeeeee"}"#);
+            seed(&app, UID, &json!([{"id": "ibx_0123456789abcdef0009", "chunks": 0}]));
+            both(&app, &php, &label("delete the last one"), "POST", "/api/inbox", &post, br#"{"action":"delete","id":"ibx_0123456789abcdef0009"}"#);
+            both(&app, &php, &label("after the last one"), "GET", "/api/inbox", &get, b"");
+            std::fs::write(app.app.join("data_storage/inbox").join(format!("{UID}.json")), "l8e1:garbage").unwrap();
+            both(&app, &php, &label("unreadable index"), "GET", "/api/inbox", &get, b"");
+            drop(php);
+        }
+
+        // Rate limit (120 actions a minute per account) and an IP ban, on fresh keys.
+        let php = app.serve("__r5.php");
+        let uid2 = "0123abcd-0123-4567-89ab-0123456789ac";
+        let cookie = session(uid2);
+        let post = [("Host", HOST), ("X-Forwarded-For", "10.1.0.3"), ("Cookie", cookie.as_str()), ("Origin", "http://example.test"), ("X-Requested-With", "XMLHttpRequest")];
+        let mut limited = false;
+        for n in 0..125 {
+            let p = php.req("POST", "/api/inbox", &post, br#"{"action":"read-all"}"#);
+            let r = app.rust("POST", "/api/inbox", &post, br#"{"action":"read-all"}"#, |c| serve(c, auth::now())).unwrap();
+            assert_eq!(p.status, r.status, "request {n}: {}", p.text());
+            if p.status == 429 {
+                assert_same("rate limited", &p, &r, mask_digits);
+                limited = true;
+                break;
+            }
+        }
+        assert!(limited);
+        let ban = app.app.join("data_storage/security").join(format!("ban_{}.json", &{
+            use sha2::Digest;
+            sha2::Sha256::digest(b"10.1.0.4").iter().map(|b| format!("{b:02x}")).collect::<String>()
+        }[..24]));
+        std::fs::write(&ban, format!(r#"{{"until":{},"reason":"test"}}"#, auth::now() + 600)).unwrap();
+        let banned = [("Host", HOST), ("X-Forwarded-For", "10.1.0.4"), ("Cookie", cookie.as_str())];
+        both(&app, &php, "banned", "GET", "/api/inbox", &banned, b"");
+
+        // A legacy label inbox is migrated by PHP.
+        std::fs::create_dir_all(app.app.join("data_storage/label_inbox")).unwrap();
+        std::fs::write(app.app.join("data_storage/label_inbox").join(format!("{uid2}.json")), "x").unwrap();
+        assert!(app.rust("GET", "/api/inbox", &post, b"", |c| serve(c, auth::now())).is_none());
+    }
+}

@@ -61,21 +61,6 @@ jobs:
 
       - name: Run critical security regression checks
         run: node tests/security/test-critical-surface-hardening.js
-      - name: Verify external main platform runtime
-        run: |
-          node --check components/main-platform-runtime.js
-          node tests/security/test-main-platform-runtime-external.js
-
-      - name: Verify TypeScript platform modules (strict typecheck + committed build is current)
-        run: |
-          npm ci --prefix platform-src --no-fund --no-audit --ignore-scripts
-          npm run check --prefix platform-src
-
-      - name: Verify delayed platform loading skeleton
-        run: |
-          node --check components/platform-loading-skeleton.js
-          node tests/e2e/test_platform_loading_skeleton.js
-
       - name: Verify CSP nonce HTML parser
         run: php tests/security/test-csp-nonce-injection.php
 

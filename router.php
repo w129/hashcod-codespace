@@ -1216,7 +1216,7 @@ if ($uri === '/hashcod-admin' || $uri === '/hashcod-admin/') {
 // Live figures of the first page (Landing.jsx): public aggregates only, before signing in (public-overview-lib.php).
 if ($uri === '/api/public/overview') { require_once __DIR__ . '/public-overview-lib.php'; publicOverviewApi(); exit; }
 
-// Raíz / app principal — HTML completo en view-source (index.php)
+// Raíz: la pantalla de acceso (l8_require_html_page('index.php') la genera; ya no hay archivo index.php)
 if ($uri === '/' || $uri === '/index.php' || $uri === '/index.html' || $uri === '/404.html') {
     l8_require_html_page('index.php', true);
 }
@@ -1242,44 +1242,6 @@ $routedPages = [
     '/admin-device-setup.php' => 'admin-device-setup.php',
     '/gateway' => 'gateway.php',
     '/gateway.php' => 'gateway.php',
-    '/ubuntu' => 'ubuntu-cli.php',
-    '/ubuntu-cli' => 'ubuntu-cli.php',
-    '/ubuntu-cli.php' => 'ubuntu-cli.php',
-    '/claude' => 'claude-cli.php',
-    '/claude-cli' => 'claude-cli.php',
-    '/claude-code' => 'claude-cli.php',
-    '/claude-cli.php' => 'claude-cli.php',
-    '/zylon' => 'zylon-cli.php',
-    '/zylon-cli' => 'zylon-cli.php',
-    '/private-gpt' => 'zylon-cli.php',
-    '/zylon-cli.php' => 'zylon-cli.php',
-    '/prs-code' => 'prs-code.php',
-    '/prs_code' => 'prs-code.php',
-    '/prs' => 'prs-code.php',
-    '/prs-code.php' => 'prs-code.php',
-    '/macos' => 'macos-cli.php',
-    '/macos-cli' => 'macos-cli.php',
-    '/macos_inside' => 'macos-cli.php',
-    '/macOS_inside' => 'macos-cli.php',
-    '/macos-cli.php' => 'macos-cli.php',
-    '/chromeos' => 'chromeos-cli.php',
-    '/chromeos-cli' => 'chromeos-cli.php',
-    '/chromeos_play' => 'chromeos-cli.php',
-    '/chromeOS_play' => 'chromeos-cli.php',
-    '/chromeos-cli.php' => 'chromeos-cli.php',
-    '/libreoffice' => 'libreoffice-cli.php',
-    '/libreoffice-cli' => 'libreoffice-cli.php',
-    '/libreoffice-cli.php' => 'libreoffice-cli.php',
-    '/tiptap' => 'tiptap-editor.php',
-    '/tiptap-editor' => 'tiptap-editor.php',
-    '/tiptap-editor.php' => 'tiptap-editor.php',
-    '/word' => 'tiptap-editor.php',
-    '/documento' => 'tiptap-editor.php',
-    '/openclaw' => 'openclaw-ui.php',
-    '/openclaw.php' => 'openclaw-ui.php',
-    '/openclaw-ui' => 'openclaw-ui.php',
-    '/claw' => 'openclaw-ui.php',
-    '/claw-ui' => 'openclaw-ui.php',
     '/privacy' => 'privacy.php',
 ];
 // Public documentation (static HTML built by scripts/build-docs.mjs into docs-site/). No platform period needed: it is public on purpose.

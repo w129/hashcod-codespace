@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Prueba de carga sin dependencias (Node >= 18). Mide RPS, latencias p50/p95/p99 y errores por ruta.
-//   node tests/load/load-test.mjs --base http://127.0.0.1:8099 --paths / /components/platform-tools.js --concurrency 20 --duration 10
+//   node tests/load/load-test.mjs --base http://127.0.0.1:8099 --paths / /components/platform-intro.js --concurrency 20 --duration 10
 // Solo contra entornos propios. En producción usa --concurrency bajos y avisa antes: es tráfico real.
 import { performance } from 'node:perf_hooks';
 

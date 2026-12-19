@@ -342,62 +342,12 @@ http://:{$PORT:8000} {
 		header -Last-Modified
 		file_server
 	}
-	handle /components/smith-credential-chart.js {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
-		header -Last-Modified
-		file_server
-	}
-	handle /components/smith-credential-chart.css {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
-		header -Last-Modified
-		file_server
-	}
 	handle /components/mldsa-access-gate.css {
 		root * /var/www/html
 		encode zstd gzip
 		header Cache-Control "no-store, max-age=0, must-revalidate"
 		header -ETag
 		header -Last-Modified
-		file_server
-	}
-
-	# Loader que debe actualizarse sin quedar congelado.
-	handle /components/platform-entry-capability-footer-fix.js {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
-		file_server
-	}
-
-	# Loader principal de entrada y hotfix de registro: nunca congelar.
-	handle /components/admin-hello-button.js {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
-		file_server
-	}
-	handle /components/entry-registration-force.js {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
-		file_server
-	}
-
-	# Monitor de seguridad saneado.
-	handle /components/codespace-security-monitor.js {
-		root * /var/www/html
-		encode zstd gzip
-		header Cache-Control "no-store, max-age=0, must-revalidate"
-		header -ETag
 		file_server
 	}
 

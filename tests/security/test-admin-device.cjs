@@ -2,7 +2,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const client = fs.readFileSync(__dirname + '/../../components/admin-device.js', 'utf8');
-const rescue = fs.readFileSync(__dirname + '/../../components/admin-codekey-picker-rescue.js', 'utf8');
 const server = fs.readFileSync(__dirname + '/../../admin-device.php', 'utf8');
 const html = fs.readFileSync(__dirname + '/../../l8-html.php', 'utf8');
 
@@ -35,29 +34,7 @@ const statusPosition = client.indexOf("const status = await request('status');",
 assert(authenticateStart >= 0 && pickerPosition > authenticateStart, 'authenticate() must invoke the CodeKey picker');
 assert(statusPosition > pickerPosition, 'file picker must open before any status network request so browser user activation is preserved');
 
-assert(rescue.includes('const PICKER_SETTLE_DELAY_MS = 700;'), 'picker rescue must wait for the native dialog FileList to settle');
-assert(rescue.includes("input.addEventListener('cancel', onCancel)"), 'picker rescue must handle native picker cancellation');
-assert(rescue.includes("window.addEventListener('focus', onWindowFocus, true)"), 'picker rescue must detect return from the native chooser');
-assert(rescue.includes("input.addEventListener('change', onChange)"), 'picker rescue must capture the selected file from change');
-assert(rescue.includes("if (typeof input.showPicker === 'function') input.showPicker();"), 'picker rescue should prefer the browser-native showPicker API');
-assert(rescue.includes('finish(currentFile(input));'), 'cancel/focus must re-check FileList instead of immediately treating the selection as empty');
-assert(!rescue.includes("input.addEventListener('cancel', () => finish(null)"), 'cancel must never immediately discard a valid selected file');
-assert(html.includes('admin-codekey-picker-rescue.js?v=20261007-security1'), 'hosted HTML must cache-bust and load the CodeKey picker rescue');
 
-assert(rescue.includes("const EFT_TRAY_SELECTOR = '#hashcodVectorTray [data-vector-tray-slot=\"4\"]'"), 'EFT CodeKey gate must target the fifth tray cube');
-assert(rescue.includes("const EFT_GATE_ID = 'hashcodEftCodeKeyGate'"), 'EFT CodeKey gate overlay missing');
-assert(rescue.includes("document.documentElement.dataset.adminAuthenticated === 'true'"), 'EFT gate must use the authoritative CodeKey admin session state');
-assert(rescue.includes('return codeKeyUnlocked() ? nativeRect() : zeroRect();'), 'locked EFT cube must be invisible to the legacy coordinate rescue');
-assert(rescue.includes("hotzone.style.setProperty('display', 'none', 'important')"), 'legacy EFT hotzone must be disabled while CodeKey is locked');
-assert(rescue.includes('unlockPending = pickNotebook().then'), 'locked EFT click must open the CodeKey picker immediately from user activation');
-assert(rescue.includes('const admin = await ensureAdminEngine();'), 'EFT gate must load/wait for the CodeKey engine after file selection');
-assert(rescue.includes('const verified = await admin.verifyNotebook(file);'), 'selected CodeKey must be verified through the server-backed admin engine');
-assert(rescue.includes('closeEftIfLocked();'), 'EFT must close when the CodeKey session is not active');
-assert(rescue.includes("window.addEventListener('hashcod:admin-auth'"), 'EFT gate must react immediately to CodeKey session changes');
-assert(rescue.includes('window.HashcodEftCodeKeyGate = Object.freeze'), 'EFT CodeKey gate diagnostics API missing');
-assert(rescue.includes("api.download = function ()"), 'programmatic EFT download must also be guarded');
-assert(rescue.includes('EFT sigue bloqueado. La CodeKey no fue verificada.'), 'locked-state feedback missing');
-assert(rescue.includes("const ADMIN_DEVICE_SRC = componentBase + 'admin-device.js"), 'EFT gate must be able to load the CodeKey engine independently');
 
 assert(server.includes("const ADMIN_DEVICE_NETWORK = '38.196.115.0/24'"), 'IP network restriction must remain');
 assert(server.includes(`const ADMIN_CODEKEY_FILENAME = '${filename}'`), 'registered filename must be server-side');

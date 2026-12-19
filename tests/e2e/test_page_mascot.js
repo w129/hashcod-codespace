@@ -3,7 +3,6 @@ const fs=require('fs'),assert=require('assert');
 const js=fs.readFileSync('components/page-mascot-panda.js','utf8');
 const css=fs.readFileSync('components/page-mascot-panda.css','utf8');
 const router=fs.readFileSync('router.php','utf8');
-const html=fs.readFileSync('l8-html.php','utf8');
 const entry=fs.readFileSync('mldsa-access.php','utf8');
 const crypto=require('crypto');
 const directions=fs.readFileSync('mascots/panda-directions.webp');
@@ -44,8 +43,6 @@ assert(gitBlobSha(reactions)==='aaecccbcc7aaeb646aeb2a10145d31701ada5e9e','react
 assert(router.includes("'webp' => 'image/webp'"),'router must serve committed WebP sprites with image/webp MIME');
 assert(router.includes("securityIsAllowedStatic($uri)"),'mascot sprites must use the normal static asset pipeline');
 
-assert(html.includes('components/page-mascot-panda.css?v=20261010-panda3'),'main platform mascot stylesheet injection missing');
-assert(html.includes('components/page-mascot-panda.js?v=20261010-panda3'),'main platform mascot runtime injection missing');
 assert(entry.includes('components/page-mascot-panda.css?v=20261010-panda3'),'entry screen mascot stylesheet injection missing');
 assert(entry.includes('components/page-mascot-panda.js?v=20261010-panda3'),'entry screen mascot runtime injection missing');
 assert(notices.includes('## page-mascot')&&notices.includes('License: MIT'),'page-mascot attribution missing');

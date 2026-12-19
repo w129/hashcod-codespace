@@ -70,6 +70,8 @@ fn classify(sp: &str) -> Option<Page> {
         "/admin-device-setup" | "/admin-device-setup.php" => Page::AdminDeviceSetup,
         "/gateway" | "/gateway.php" => Page::Gateway,
         _ if PRIVACY_ALIASES.contains(&sp) => Page::PrivacyAlias,
+        // api.php's own (router.php sends them there): api_leftovers.rs.
+        "/json" | "/cmd" => return None,
         _ => Page::Share(slug_of(sp)?),
     })
 }

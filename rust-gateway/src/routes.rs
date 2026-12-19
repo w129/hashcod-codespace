@@ -18,6 +18,7 @@ use crate::{Body, Peer, State};
 
 mod speedtest;
 mod entry_pages;
+mod api_leftovers;
 mod constancia;
 mod constancia_public;
 mod public_paths;
@@ -129,6 +130,7 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = markdown_tools::route_for(path) { return Some(r); }
     if let Some(r) = turnstile_config::route_for(path) { return Some(r); }
     if let Some(r) = entry_pages::route_for(path) { return Some(r); }
+    if let Some(r) = api_leftovers::route_for(path) { return Some(r); }
     None
 }
 
@@ -151,6 +153,7 @@ fn self_prelude(path: &str) -> bool {
     if browser_apps::self_prelude(path) { return true; }
     if jupyter::self_prelude(path) { return true; }
     if entry_pages::self_prelude(path) { return true; }
+    if api_leftovers::self_prelude(path) { return true; }
     false
 }
 

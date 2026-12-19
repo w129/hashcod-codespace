@@ -655,7 +655,8 @@ fn routes_and_router_steps_agree() {
         "/api/forms-library", "/api/backend-runtime", "/api/drawdb-share/x", "/api/hashcod-craft/x", "/api/grid/x", "/api/command", "/l8/api/agents",
     ];
     for p in left {
-        assert!(super::route_for(p).is_none(), "{p} stays with PHP");
+        // api_leftovers.rs takes every other /api/ path and hands to PHP those any PHP code names (its own tests).
+        assert!(super::route_for(p).is_none() || super::api_leftovers::self_prelude(p), "{p} stays with PHP");
         assert!(!runs_router_steps(p), "{p}");
     }
 }

@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { COLOR_KEYS, DEFAULT_TOKENS, FONTS, LIMITS, emptyPage, renderDocument, sanitizeSite } from '../../supabase/functions/hashcod-shared-cloud/builder-model.ts';
 import { api, storageStatus } from './api.js';
-import Canvas, { drag } from './Canvas.jsx';
-import Inspector from './Inspector.jsx';
+import Canvas, { drag } from './Canvas.tsx';
+import Inspector from './Inspector.tsx';
 import { ELEMENTS, SECTIONS, starterChildren } from './library.js';
-import { CommentsDialog, HelpDialog, PagesDialog, PreviewDialog, SitesDialog, UnlockDialog, VersionsDialog, mib } from './Dialogs.jsx';
+import { CommentsDialog, HelpDialog, PagesDialog, PreviewDialog, SitesDialog, UnlockDialog, VersionsDialog, mib } from './Dialogs.tsx';
 import { duplicate, find, insert, insertionPoint, label, sectionPoint, move, parentOf, reid, remove, shift, update } from './tree.js';
 import { zip } from './zip.js';
-import Icon from './Icons.jsx';
+import Icon from './Icons.tsx';
 
 const HISTORY = 100, SAVE_DELAY = 1200, LAST = 'hashcod-builder:last';
 const store = {

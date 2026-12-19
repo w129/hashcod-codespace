@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { SketchAlert, SketchButton, SketchCard, SketchSelect } from './Sketch.jsx';
+import { SketchAlert, SketchButton, SketchCard, SketchSelect } from './Sketch.tsx';
 
 // Live camera (webcam or phone camera): preview, capture as many pages as needed. The video never leaves the browser; each capture becomes a page.
 const MESSAGES = {

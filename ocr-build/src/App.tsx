@@ -2,12 +2,12 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, Reorder, motion } from 'motion/react';
 import { Accordion, AccordionContent, AccordionHeader, AccordionItem, AccordionTrigger } from './animate-ui/accordion';
 import { Progress, ProgressIndicator } from './animate-ui/progress';
-import Camera from './Camera.jsx';
+import Camera from './Camera.tsx';
 import { ACCEPT, LIMITS, preparePage } from './image.js';
 import { isPdf, pdfToImages } from './pdfinput.js';
 import { LANGS, recognize } from './ocr.js';
 import { buildPdf } from './pdf.js';
-import { Sketch, SketchAlert, SketchBadge, SketchButton, SketchCard, SketchCheckbox, SketchDivider, SketchKbd, SketchSelect, SketchSteps, SketchUnderline } from './Sketch.jsx';
+import { Sketch, SketchAlert, SketchBadge, SketchButton, SketchCard, SketchCheckbox, SketchDivider, SketchKbd, SketchSelect, SketchSteps, SketchUnderline } from './Sketch.tsx';
 
 const mb = bytes => (bytes / 1048576).toLocaleString('es', { maximumFractionDigits: 1 }) + ' MB';
 const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; };

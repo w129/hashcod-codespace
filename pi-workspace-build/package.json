@@ -5,6 +5,7 @@
   "description": "Espacio de agentes: PI-Desktop's renderer look (LGPL-3.0 stylesheets vendored unmodified) running on the platform's own agent engine",
   "type": "module",
   "scripts": {
+    "typecheck": "node ../scripts/typecheck-budget.cjs",
     "build": "node build.mjs"
   },
   "dependencies": {
@@ -19,7 +20,10 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "esbuild": "^0.25.0",
-    "tailwindcss": "^4.1.0"
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.3"
   }
 }

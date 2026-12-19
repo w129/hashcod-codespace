@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const root = path.resolve(__dirname, '../..');
-const source = fs.readFileSync(path.join(root, 'file-vault-totp-build/entry.jsx'), 'utf8');
+const source = fs.readFileSync(path.join(root, 'file-vault-totp-build/entry.tsx'), 'utf8');
 
 function functions(from, to) { return source.slice(source.indexOf(from), source.indexOf(to)); }
 

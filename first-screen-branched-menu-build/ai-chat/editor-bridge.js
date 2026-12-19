@@ -2,12 +2,12 @@
 // - Con el editor montado en esta página (/skills-editor), el editor se registra y el agente trabaja sobre él, con su estado, su
 //   deshacer y su guardado.
 // - Sin él (la pantalla principal desde 2026-12-03, donde ahora está la tarjeta «Horas pico»), el agente lee y escribe los mismos archivos
-//   guardados en este navegador (localStorage «hashcodCodeEditor», el formato de CodeEditor.jsx): al abrir el editor salen los cambios.
+//   guardados en este navegador (localStorage «hashcodCodeEditor», el formato de CodeEditor.tsx): al abrir el editor salen los cambios.
 let api = null;
 export function registerEditor(next) { api = next; return () => { if (api === next) api = null; }; }
 
 const STORE_KEY = 'hashcodCodeEditor';
-const MAX_FILES = 12, MAX_FILE = 512 * 1024;   // los límites de CodeEditor.jsx
+const MAX_FILES = 12, MAX_FILE = 512 * 1024;   // los límites de CodeEditor.tsx
 const cleanName = name => String(name).replace(/[\\:*?"<>|\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120);
 const cleanPath = value => String(value).replace(/\\/g, '/').split('/').map(cleanName).filter(p => p && p !== '.' && p !== '..').join('/').slice(0, 200);
 const uid = () => Math.random().toString(36).slice(2, 10);

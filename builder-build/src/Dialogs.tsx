@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { renderDocument } from '../../supabase/functions/hashcod-shared-cloud/builder-model.ts';
 import { unlockStorage } from './api.js';
-import { Thread, threadsOf, when as whenShort } from './Threads.jsx';
+import { Thread, threadsOf, when as whenShort } from './Threads.tsx';
 
 export const mib = bytes => (bytes / 1048576).toLocaleString('es', { maximumFractionDigits: 2 }) + ' MiB';
 const when = iso => { try { return new Date(iso).toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }); } catch { return ''; } };

@@ -24,7 +24,7 @@ on:
       - platform-raas-lib.php
       - platform-raas-api.php
       - jupyter-app.php
-      - first-screen-branched-menu-build/AmountPad.jsx
+      - first-screen-branched-menu-build/AmountPad.tsx
       - first-screen-branched-menu-build/amount-pad.css
       - first-screen-branched-menu-build/lib/budget-gate.js
       - first-screen-branched-menu-build/lib/notionists-faces.js
@@ -38,7 +38,7 @@ on:
       - tests/test_platform_habit.php
       - platform-ussd-lib.php
       - platform-ussd-api.php
-      - first-screen-branched-menu-build/UssdAccess.jsx
+      - first-screen-branched-menu-build/UssdAccess.tsx
       - first-screen-branched-menu-build/ussd-access.css
       - tests/test_platform_ussd.php
       - platform-sms-lib.php

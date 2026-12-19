@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Builds the start-screen React island (entry.jsx) in three pieces (docs/PERFORMANCE.md):
+// Builds the start-screen React island (entry.tsx) in three pieces (docs/PERFORMANCE.md):
 //
 //   1. components/center-empty-state/  entry-<hash>.js plus chunk-<hash>.js files (ES modules, code splitting). Each tool
-//      that entry.jsx loads with lazyTool() lands in its own chunk and is downloaded the first time it is opened, so the
+//      that entry.tsx loads with lazyTool() lands in its own chunk and is downloaded the first time it is opened, so the
 //      first screen no longer carries every tool (5.5 MB before, about 1.4 MB now). Names carry a content hash, so Caddy
 //      lets browsers keep them (Cache-Control immutable).
 //   2. components/center-empty-state.bundle.js  a tiny classic script that imports (1). The page keeps loading this same
@@ -25,7 +25,7 @@ const distDir = path.join(here, 'dist');
 
 const shared = {
   absWorkingDir: here,
-  entryPoints: ['entry.jsx'],
+  entryPoints: ['entry.tsx'],
   bundle: true,
   minify: true,
   target: 'es2020',
@@ -41,9 +41,9 @@ const shared = {
 const restoreStaticImports = {
   name: 'restore-static-imports',
   setup(build) {
-    build.onLoad({ filter: /[\\/](entry\.jsx|hashcod-command\.js)$/ }, async args => {
+    build.onLoad({ filter: /[\\/](entry\.tsx|hashcod-command\.js)$/ }, async args => {
       let source = await fs.promises.readFile(args.path, 'utf8');
-      if (args.path.endsWith('entry.jsx')) {
+      if (args.path.endsWith('entry.tsx')) {
         source = source.replace(/^const (\w+) = lazyTool\(\(\) => import\((['"])([^'"]+)\2\)\);/gm, 'import $1 from $2$3$2;');
       } else {
         source = source.replace(
@@ -54,7 +54,7 @@ const restoreStaticImports = {
         const firstLineEnd = source.indexOf('\n') + 1;
         source = source.slice(0, firstLineEnd) + "import { openMarkdownStore } from './markdown-store.js';\n" + source.slice(firstLineEnd);
       }
-      return { contents: source, loader: args.path.endsWith('.jsx') ? 'jsx' : 'js', resolveDir: path.dirname(args.path) };
+      return { contents: source, loader: args.path.endsWith('.tsx') ? 'tsx' : 'js', resolveDir: path.dirname(args.path) };
     });
   },
 };
@@ -83,7 +83,7 @@ async function main() {
       fs.rmSync(absolute, { force: true });
       continue;
     }
-    if (output.entryPoint === 'entry.jsx' && absolute.endsWith('.js')) entryFile = path.basename(absolute);
+    if (output.entryPoint === 'entry.tsx' && absolute.endsWith('.js')) entryFile = path.basename(absolute);
   }
   if (!/^entry-[A-Z0-9]+\.js$/.test(entryFile)) throw new Error('split build produced no entry module');
 

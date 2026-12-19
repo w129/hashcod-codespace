@@ -1,7 +1,7 @@
 # Manual de la plataforma (PDF)
 
 El botón **Manual** de la pantalla principal (`#d5ManualTrigger`, a la izquierda de Formularios) abre
-`center-empty-state-build/ManualTool.jsx`, que ofrece:
+`center-empty-state-build/ManualTool.tsx`, que ofrece:
 - el resumen por capítulos;
 - el **tour guiado** por las áreas reales de la página;
 - el PDF completo en **`/manual.pdf`**, servido por `router.php` desde `assets/manual/manual-hashcod-codespace.pdf`.

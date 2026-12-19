@@ -11,7 +11,7 @@ licensed and used as-is:
 - `examples/*.css`, `*.svg`, `*.js` — the CSS, static SVG markup and live
   interaction script extracted from 7 of the repository's prebuilt, committed
   example pages (`examples/<name>/<name>-light.html` upstream). The Toolbook's
-  "Anatomy" tool (`center-empty-state-build/AnatomyTool.jsx`) loads these at
+  "Anatomy" tool (`center-empty-state-build/AnatomyTool.tsx`) loads these at
   runtime for its gallery tab. The script files are loaded via a same-origin
   `<script type="module" src="...">` tag rather than inlined, so they run
   under this platform's strict Content-Security-Policy (no inline scripts,

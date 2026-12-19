@@ -40,8 +40,8 @@ async function bundle({ entry, dir, publicBase, title }) {
   fs.copyFileSync(path.join(here, 'NOTICES.txt'), path.join(dir, 'NOTICES.txt'));
 }
 
-await bundle({ entry: 'src/main.jsx', dir: out, publicBase: base, title: 'Constructor visual' });
-await bundle({ entry: 'src/review.jsx', dir: reviewOut, publicBase: reviewBase, title: 'Revisión de sitio' });
+await bundle({ entry: 'src/main.tsx', dir: out, publicBase: base, title: 'Constructor visual' });
+await bundle({ entry: 'src/review.tsx', dir: reviewOut, publicBase: reviewBase, title: 'Revisión de sitio' });
 
 // CSP hash of the fixed site runtime (RUNTIME_JS in the shared document model): builder-app.php lets sandboxed test frames run exactly this inline script.
 {

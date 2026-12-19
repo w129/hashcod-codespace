@@ -1,6 +1,6 @@
 # Recommendation card beneath Files
 
-`center-empty-state-build/RecommendationCard.jsx` renders the supplied Beautiful UI example beneath the uploaded Files tree, independently of file loading or an empty vault. Its scoped atoms and styles are bundled into the existing center workspace assets; no remote stylesheet or new dependency is required.
+`center-empty-state-build/RecommendationCard.tsx` renders the supplied Beautiful UI example beneath the uploaded Files tree, independently of file loading or an empty vault. Its scoped atoms and styles are bundled into the existing center workspace assets; no remote stylesheet or new dependency is required.
 
 - Alternatives expands a separate animated drawer. Choosing a row promotes that option and clears the accepted state.
 - The primary action marks the current option Accepted. Repeated acceptance is disabled until another option is selected.

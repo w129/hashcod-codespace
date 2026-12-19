@@ -110,7 +110,7 @@ ADMIN_SEARCH_PYTHON=/opt/rag-py/bin/python ADMIN_SEARCH_MODELS=/opt/rag-models p
   sola cuando los modelos están listos (unos 5 s). Se cierra tras 2 minutos sin búsquedas y libera la memoria (Railway cobra la memoria por minuto).
 - Tabla `admin_search_vectors` (base de datos de constancias, compartida por las réplicas): un vector por solicitud; solo se vuelve a
   calcular cuando cambia su texto.
-- `center-empty-state-build/admin/SearchView.jsx` — la vista.
+- `center-empty-state-build/admin/SearchView.tsx` — la vista.
 - `Dockerfile` — venv `/opt/rag-py` y modelos en `/opt/rag-models` (se descargan al construir la imagen, no al ejecutar).
 
 ## Costos y ajustes

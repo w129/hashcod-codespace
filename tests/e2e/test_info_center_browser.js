@@ -1,4 +1,4 @@
-// Menú «Inicio» → Centro de información (first-screen-branched-menu-build/InfoCenter.jsx) en la página de inicio real
+// Menú «Inicio» → Centro de información (first-screen-branched-menu-build/InfoCenter.tsx) en la página de inicio real
 // (mldsaGateHtml) con APIs simuladas: las opciones antiguas (FAQ, Card, Workspace, Text Card, Documents) ya no están; cada
 // sección muestra datos reales de la sesión y sus acciones funcionan. Escritorio y móvil, teclado y movimiento reducido.
 //   node tests/e2e/test_info_center_browser.js        (INFO_CENTER_SHOTS=<carpeta> guarda capturas)

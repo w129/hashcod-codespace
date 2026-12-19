@@ -6,6 +6,11 @@
 //! - From the platform (the account's session, same page): `GET ?action=status`, `POST {action:'token.create', label}`,
 //!   `POST {action:'token.revoke', id}`.
 //!
+//! - `/npm/hashcod-files.tgz` and `/npm/hashcod-files-1.0.0.tgz`: the command's npm package (`hfcliServeTarball`), the
+//!   same gzip bytes as PHP's `gzencode($tar, 9)` (`core::zlib_gzip`). router.php serves it after its gates (VPN, RaaS
+//!   debt) and before anything else; the pipeline reaches this handler only once these paths are in
+//!   `routes::GATES_ONLY` (until then `router_prelude` hands them to PHP, as it does every non-API path).
+//!
 //! router.php rewrites `REQUEST_URI` to `/api/admin-device/status` first, so `securityBootstrap('api')` runs with that
 //! path. The answers are `hfcJson`'s (`Cache-Control: no-store, private`); transport failures of the edge become its 503.
 //!
@@ -27,8 +32,33 @@ use crate::{step, State};
 pub const PATH: &str = "/api/files-cli";
 const MAX: usize = 4096;
 
+/// The npm package of the command (`hfcliServeTarball`), served at both names.
+pub const NPM_PATHS: [&str; 2] = ["/npm/hashcod-files.tgz", "/npm/hashcod-files-1.0.0.tgz"];
+
 pub fn route_for(path: &str) -> Option<super::Route> {
+    if NPM_PATHS.contains(&path) {
+        return Some(super::Route { handler: handle_npm, max_body: 65536 });
+    }
     (path == PATH).then_some(super::Route { handler: handle, max_body: MAX })
+}
+
+fn handle_npm<'a>(_state: &'a State, ctx: &'a mut Ctx) -> super::Fut<'a> {
+    Box::pin(async move { serve_tarball(ctx) })
+}
+
+/// `hfcliServeTarball()`: any method, no security layer (router.php calls it right after its gates). `Php` where the
+/// archive is too large for the gzip port.
+fn serve_tarball(ctx: &mut Ctx) -> Step<Reply> {
+    let Some(body) = fc::tarball(&ctx.env.app_dir, &fc::origin(ctx)) else { return Step::Php };
+    let mut r = std::mem::take(&mut ctx.out);
+    r.status = 200;
+    r.header("Content-Type", "application/gzip");
+    r.header("Content-Disposition", format!("attachment; filename=\"{}-{}.tgz\"", fc::PACKAGE, fc::VERSION));
+    r.header("Cache-Control", "public, max-age=600");
+    r.header("X-Content-Type-Options", "nosniff");
+    r.header("Content-Length", body.len().to_string());
+    r.body = body;
+    Step::Go(r)
 }
 
 fn handle<'a>(state: &'a State, ctx: &'a mut Ctx) -> super::Fut<'a> {

@@ -31,6 +31,8 @@ pub fn key(secret: &[u8; 32], code: &str) -> String {
 }
 
 /// `hfcNormalize($raw)`: the canonical `HC-XXXXX-XXXXX-XXXXX`, or `''`.
+/// (Used by the upload routes' `hfcConsume`, which stay in PHP for now.)
+#[allow(dead_code)]
 pub fn normalize(raw: &str) -> String {
     let chars: String = raw.bytes().filter(u8::is_ascii_alphanumeric).map(|b| b.to_ascii_uppercase() as char).collect();
     let Some(body) = chars.strip_prefix("HC") else { return String::new() };

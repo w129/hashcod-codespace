@@ -426,6 +426,47 @@ fn host_valid(host: &str) -> bool {
     host_port_valid(host, false)
 }
 
+/// `constanciaSdkTarHeader($name, $size, $mode)` (constancia-sdk.php): a ustar header with npm's fixed mtime.
+pub fn tar_header(name: &str, size: usize, mode: u32) -> Vec<u8> {
+    let mut h = name.as_bytes().to_vec();
+    while h.len() < 100 {
+        h.push(0);
+    }
+    h.extend_from_slice(format!("{mode:07o}\0{:07o}\0{:07o}\0{size:011o}\0{:011o}\0", 0, 0, 499_162_500).as_bytes());
+    h.extend_from_slice(b"        0");
+    h.extend_from_slice(&[0u8; 100]);
+    h.extend_from_slice(b"ustar\x0000");
+    h.extend_from_slice(&[0u8; 32 + 32 + 8 + 8 + 155]);
+    while h.len() < 512 {
+        h.push(0);
+    }
+    let sum: u64 = h.iter().map(|&b| b as u64).sum();
+    let check = format!("{sum:06o}\0 ");
+    h.splice(148..156, check.into_bytes());
+    h
+}
+
+/// `hfcliTarball($origin)`: the package's files under `package/`, plus `origin.json`, gzip-compressed as PHP's
+/// `gzencode($tar, 9)`. `None` where the archive is too large for `zlib_gzip`.
+pub fn tarball(app_dir: &std::path::Path, origin: &str) -> Option<Vec<u8>> {
+    let mut files: Vec<(String, Vec<u8>)> = PACKAGE_FILES
+        .iter()
+        .map(|f| (f.to_string(), std::fs::read(app_dir.join("cli/hashcod-files").join(f)).unwrap_or_default()))
+        .collect();
+    let mut origin_json = crate::seal::php_json(&json!({"origin": origin}));
+    origin_json.push(b'\n');
+    files.push(("origin.json".into(), origin_json));
+    let mut tar = Vec::new();
+    for (name, data) in &files {
+        let mode = if name.starts_with("bin/") { 0o755 } else { 0o644 };
+        tar.extend_from_slice(&tar_header(&format!("package/{name}"), data.len(), mode));
+        tar.extend_from_slice(data);
+        tar.extend(std::iter::repeat_n(0u8, (512 - data.len() % 512) % 512));
+    }
+    tar.extend_from_slice(&[0u8; 1024]);
+    super::zlib_gzip::gzencode9(&tar)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

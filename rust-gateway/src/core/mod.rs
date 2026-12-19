@@ -46,6 +46,7 @@ pub mod neural;
 pub mod file_code;
 pub mod hatch_share;
 pub mod files_cli;
+pub mod zlib_gzip;
 #[cfg(test)]
 pub mod r5_harness;
 

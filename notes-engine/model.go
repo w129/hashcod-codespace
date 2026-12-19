@@ -22,6 +22,9 @@ type Page struct {
 	Favorite bool      `json:"favorite,omitempty"`
 	Trashed  bool      `json:"trashed,omitempty"`
 	Full     bool      `json:"fullWidth,omitempty"`
+	Font     string    `json:"font,omitempty"`   // "", "serif" o "mono"
+	Small    bool      `json:"small,omitempty"`  // texto pequeño
+	Locked   bool      `json:"locked,omitempty"` // bloqueada: el editor no deja cambiarla
 	Order    float64   `json:"order"`
 	Created  int64     `json:"created"`
 	Updated  int64     `json:"updated"`
@@ -44,7 +47,10 @@ type Block struct {
 	Icon    string `json:"icon,omitempty"`
 	Caption string `json:"caption,omitempty"` // texto plano
 	Title   string `json:"title,omitempty"`
-	Page    string `json:"page,omitempty"` // bloque «página»: id de la subpágina
+	Page    string `json:"page,omitempty"` // bloque «página»: id de la subpágina; «link»: id de la página enlazada
+	// Tabla simple: celdas de texto plano, fila por fila; todas con el mismo número de columnas.
+	Rows   [][]string `json:"rows,omitempty"`
+	Header bool       `json:"header,omitempty"` // la primera fila de la tabla es encabezado
 }
 
 // CodeRow es un código de Hashcod Send guardado en la página de Códigos.
@@ -103,6 +109,7 @@ var (
 		"text": true, "h1": true, "h2": true, "h3": true, "bullet": true, "number": true, "todo": true, "toggle": true,
 		"quote": true, "callout": true, "divider": true, "code": true, "image": true, "bookmark": true, "video": true,
 		"page": true, "file": true, "equation": true,
+		"th1": true, "th2": true, "th3": true, "table": true, "toc": true, "breadcrumb": true, "link": true, "audio": true,
 	}
 	errInvalid = errors.New("invalid")
 )
@@ -128,6 +135,62 @@ var imageDataRe = regexp.MustCompile(`^data:image/(png|jpeg|webp|gif);base64,[A-
 const maxImageData = 1_500_000
 
 func safeImageData(v string) bool { return len(v) <= maxImageData && imageDataRe.MatchString(v) }
+
+// Archivos y audio adjuntos: también van dentro de la nota, cifrados. El navegador descarga el archivo como binario (nunca lo
+// abre) y reproduce el audio desde un blob:, que es lo que el CSP permite en media-src.
+var (
+	fileDataRe  = regexp.MustCompile(`^data:[a-z0-9][a-z0-9.+-]{0,40}/[a-z0-9][a-z0-9.+-]{0,80};base64,[A-Za-z0-9+/]+={0,2}$`)
+	audioDataRe = regexp.MustCompile(`^data:audio/(mpeg|mp4|ogg|wav|x-wav|webm|aac|x-m4a|flac);base64,[A-Za-z0-9+/]+={0,2}$`)
+)
+
+const (
+	maxAttachData = 4_000_000 // ~3 MB de archivo; la página entera sigue limitada a maxPageBytes
+	maxTableRows  = 100
+	maxTableCols  = 20
+	maxCellRunes  = 2000
+)
+
+func safeBlockData(typ, v string) bool {
+	switch typ {
+	case "image":
+		return safeImageData(v)
+	case "file":
+		return len(v) <= maxAttachData && fileDataRe.MatchString(v)
+	case "audio":
+		return len(v) <= maxAttachData && audioDataRe.MatchString(v)
+	}
+	return false
+}
+
+// normalizeTable deja la tabla rectangular, con texto limpio y dentro de los límites.
+func normalizeTable(rows [][]string) ([][]string, error) {
+	if len(rows) > maxTableRows {
+		return nil, invalid("la tabla tiene demasiadas filas (máximo %d)", maxTableRows)
+	}
+	cols := 1
+	for _, r := range rows {
+		if len(r) > cols {
+			cols = len(r)
+		}
+	}
+	if cols > maxTableCols {
+		return nil, invalid("la tabla tiene demasiadas columnas (máximo %d)", maxTableCols)
+	}
+	if len(rows) == 0 {
+		return [][]string{{""}}, nil
+	}
+	out := make([][]string, len(rows))
+	for i, r := range rows {
+		row := make([]string, cols)
+		for j := range row {
+			if j < len(r) {
+				row[j] = cleanText(clipRunes(r[j], maxCellRunes))
+			}
+		}
+		out[i] = row
+	}
+	return out, nil
+}
 
 func clipRunes(s string, n int) string {
 	if utf8.RuneCountInString(s) <= n {
@@ -158,6 +221,9 @@ func normalizePage(p *Page, prev *Page, now int64) error {
 	}
 	if p.Cover != "" && !coverRe.MatchString(p.Cover) {
 		p.Cover = ""
+	}
+	if p.Font != "serif" && p.Font != "mono" {
+		p.Font = ""
 	}
 	if p.Blocks == nil {
 		p.Blocks = []Block{} // siempre una lista en JSON, nunca null
@@ -202,8 +268,17 @@ func normalizePage(p *Page, prev *Page, now int64) error {
 		if !langRe.MatchString(bl.Lang) {
 			bl.Lang = ""
 		}
-		if bl.URL != "" && !(safeURL(bl.URL) || bl.Type == "image" && safeImageData(bl.URL)) {
+		if bl.URL != "" && !(safeURL(bl.URL) && bl.Type != "audio" || safeBlockData(bl.Type, bl.URL)) {
 			bl.URL = ""
+		}
+		if bl.Type == "table" {
+			rows, err := normalizeTable(bl.Rows)
+			if err != nil {
+				return err
+			}
+			bl.Rows = rows
+		} else {
+			bl.Rows, bl.Header = nil, false
 		}
 		bl.Icon = clipRunes(bl.Icon, 16)
 		if strings.ContainsAny(bl.Icon, "<>\"'&") {

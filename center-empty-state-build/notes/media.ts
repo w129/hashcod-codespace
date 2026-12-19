@@ -47,3 +47,60 @@ export async function compressImage(file: File): Promise<string> {
   }
   throw new ImageError('La imagen no cabe ni comprimida. Prueba con una más pequeña.');
 }
+
+// ---------------------------------------------------------------- archivos y audio adjuntos
+
+/** Archivos y audio también viajan dentro de la nota como data URL; el motor acepta hasta 4 000 000 caracteres (~3 MB). */
+export const MAX_ATTACH_DATA = 4_000_000;
+export const MAX_ATTACH_BYTES = Math.floor((MAX_ATTACH_DATA - 120) / 4) * 3;
+
+const AUDIO_TYPES: Readonly<Record<string, string>> = {
+  'audio/mpeg': 'audio/mpeg', 'audio/mp3': 'audio/mpeg', 'audio/mp4': 'audio/mp4', 'audio/x-m4a': 'audio/x-m4a', 'audio/m4a': 'audio/x-m4a',
+  'audio/aac': 'audio/aac', 'audio/ogg': 'audio/ogg', 'audio/wav': 'audio/wav', 'audio/x-wav': 'audio/x-wav', 'audio/wave': 'audio/wav',
+  'audio/webm': 'audio/webm', 'audio/flac': 'audio/flac',
+};
+
+/** Tipo MIME que el motor acepta para un archivo: sin parámetros y con caracteres seguros; si no, binario genérico. */
+export function attachmentType(type: string): string {
+  const t = type.split(';')[0].trim().toLowerCase();
+  return /^[a-z0-9][a-z0-9.+-]{0,40}\/[a-z0-9][a-z0-9.+-]{0,80}$/.test(t) ? t : 'application/octet-stream';
+}
+
+/** Lee un archivo (o un audio) como data URL aceptable para el motor, o lanza ImageError con un mensaje para la persona. */
+export async function readAttachment(file: File, kind: 'file' | 'audio'): Promise<string> {
+  const type = kind === 'audio' ? AUDIO_TYPES[file.type.toLowerCase()] : attachmentType(file.type);
+  if (!type) throw new ImageError('Formato de audio no admitido: usa MP3, M4A, AAC, OGG, WAV, WebM o FLAC.');
+  if (file.size > MAX_ATTACH_BYTES) throw new ImageError(`El ${kind === 'audio' ? 'audio' : 'archivo'} pesa más de 3 MB, el máximo dentro de una nota.`);
+  const data = `data:${type};base64,${toBase64(new Uint8Array(await file.arrayBuffer()))}`;
+  if (data.length > MAX_ATTACH_DATA) throw new ImageError('No se pudo preparar el archivo.');
+  return data;
+}
+
+/** Base64 por trozos (sin FileReader): el mismo resultado en el navegador y en `bun test`. */
+function toBase64(bytes: Uint8Array): string {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+/** Convierte un data URL en Blob (para descargarlo o reproducirlo desde blob:, lo que permite el CSP). */
+export function dataUrlToBlob(url: string, forceType?: string): Blob | null {
+  const m = /^data:([^;,]+);base64,(.*)$/.exec(url);
+  if (!m) return null;
+  try {
+    const bin = atob(m[2]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: forceType ?? m[1] });
+  } catch {
+    return null;
+  }
+}
+
+/** Bytes que ocupa el contenido de un data URL en base64. */
+export function dataUrlBytes(url: string): number {
+  const i = url.indexOf(',');
+  if (i < 0) return 0;
+  const b64 = url.length - i - 1;
+  return Math.max(0, Math.floor(b64 / 4) * 3 - (url.endsWith('==') ? 2 : url.endsWith('=') ? 1 : 0));
+}

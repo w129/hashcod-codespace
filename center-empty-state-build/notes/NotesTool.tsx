@@ -6,10 +6,10 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { notesApi, NotesError } from './api';
-import { breadcrumbs, newId, newPage, relTime } from './blocks';
+import { breadcrumbs, duplicatePage, newId, newPage, relTime } from './blocks';
 import { History } from './History';
 import { Home } from './Home';
-import { ClockIcon, CloseIcon, DownloadIcon, ExpandIcon, LockIcon, MenuIcon, MoreIcon, NotesIcon, PageIcon, RestoreIcon, SearchIcon, StarIcon, TrashIcon, UploadIcon } from './icons';
+import { ClockIcon, CloseIcon, DownloadIcon, DuplicateIcon, ExpandIcon, LockIcon, MenuIcon, MoreIcon, NotionLogo, PageIcon, RestoreIcon, SearchIcon, SmallTextIcon, StarIcon, TrashIcon, UnlockIcon, UploadIcon } from './icons';
 import { FilePill, Skeleton, StepsPill, type Step } from './motion';
 import { PageView } from './PageView';
 import { anchorOf, Popover, type Anchor } from './Popover';
@@ -182,6 +182,21 @@ export default function NotesTool({ onClose }: { onClose: () => void }) {
 
   const createAndOpen = useCallback(async (parent?: string) => { const id = await create(parent); if (id) await openPage(id); }, [create, openPage]);
 
+  // Duplicar: copia con ids nuevos junto a la original (mismo padre); sus subpáginas quedan como enlaces a las originales.
+  const duplicateCurrent = useCallback(async () => {
+    if (!current || current.kind === 'codes') return;
+    const base = pending.current?.id === current.id ? pending.current : current;
+    const copy = duplicatePage(base);
+    try {
+      const r = await notesApi.save(copy);
+      setPages(list => (list ? upsert(list, summaryOf(r.page)) : list));
+      toast('Página duplicada.');
+      await openPage(r.page.id);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : 'No se pudo duplicar la página.');
+    }
+  }, [current, openPage, toast]);
+
   // ------------------------------------------------------------ papelera, favoritos, exportar, importar
 
   const withPage = async (id: string, change: (p: Page) => Page): Promise<Page> => {
@@ -334,7 +349,7 @@ export default function NotesTool({ onClose }: { onClose: () => void }) {
         <header className="hnt-top">
           {!sideOpen && status === 'ready' ? <button type="button" className="hnt-icon-btn" onClick={() => setSideOpen(true)} aria-label="Abrir la barra lateral" title="Barra lateral (Ctrl+\)"><MenuIcon /></button> : null}
           <nav className="hnt-crumbs" aria-label="Ruta">
-            <span className="hnt-crumbs-brand"><NotesIcon /> Notas</span>
+            <span className="hnt-crumbs-brand"><NotionLogo className="hnt-brand-logo" /> <span>Notas</span></span>
             {view.kind === 'trash' ? <><span aria-hidden="true">/</span><span>Papelera</span></> : null}
             {crumbs.map((c, i) => (
               <React.Fragment key={c.id}>
@@ -378,16 +393,30 @@ export default function NotesTool({ onClose }: { onClose: () => void }) {
           <div className="hnt-menu" role="menu">
             {view.kind === 'page' && current && current.kind !== 'codes' ? (
               <>
-                <button type="button" role="menuitemcheckbox" aria-checked={!!current.fullWidth} onClick={() => { edit({ ...current, fullWidth: !current.fullWidth }); setMore(null); }}><ExpandIcon /> Ancho completo</button>
-                <button type="button" role="menuitem" onClick={() => { setMore(null); void createAndOpen(current.id); }}><PageIcon /> Nueva subpágina</button>
+                <div className="hnt-menu-label">Tipo de letra</div>
+                <div className="hnt-fonts" role="radiogroup" aria-label="Tipo de letra">
+                  {([['', 'Predeterminada', 'is-default'], ['serif', 'Serif', 'is-serif'], ['mono', 'Mono', 'is-mono']] as const).map(([f, label, cls]) => (
+                    <button key={f || 'default'} type="button" role="radio" aria-checked={(current.font ?? '') === f} className={cls}
+                      onClick={() => edit({ ...current, font: f })}><span className="hnt-fonts-ag" aria-hidden="true">Ag</span><span>{label}</span></button>
+                  ))}
+                </div>
+                <div className="hnt-menu-sep" role="separator" />
+                <button type="button" role="menuitemcheckbox" aria-checked={!!current.small} onClick={() => edit({ ...current, small: !current.small })}><SmallTextIcon /> <span className="hnt-menu-label-text">Texto pequeño</span></button>
+                <button type="button" role="menuitemcheckbox" aria-checked={!!current.fullWidth} onClick={() => edit({ ...current, fullWidth: !current.fullWidth })}><ExpandIcon /> <span className="hnt-menu-label-text">Ancho completo</span></button>
+                <button type="button" role="menuitemcheckbox" aria-checked={!!current.locked} onClick={() => { edit({ ...current, locked: !current.locked }); setMore(null); }}>
+                  {current.locked ? <UnlockIcon /> : <LockIcon />} <span className="hnt-menu-label-text">{current.locked ? 'Desbloquear página' : 'Bloquear página'}</span>
+                </button>
+                <div className="hnt-menu-sep" role="separator" />
+                <button type="button" role="menuitem" onClick={() => { setMore(null); void duplicateCurrent(); }}><DuplicateIcon /> <span className="hnt-menu-label-text">Duplicar página</span></button>
+                <button type="button" role="menuitem" onClick={() => { setMore(null); void createAndOpen(current.id); }}><PageIcon /> <span className="hnt-menu-label-text">Nueva subpágina</span></button>
               </>
             ) : null}
-            <button type="button" role="menuitem" onClick={() => { setMore(null); importInput.current?.click(); }}><UploadIcon /> Importar Markdown</button>
-            <button type="button" role="menuitem" onClick={() => void exportAll()} disabled={!tools?.export}><DownloadIcon /> Exportar todo (.zip)</button>
+            <button type="button" role="menuitem" onClick={() => { setMore(null); importInput.current?.click(); }}><UploadIcon /> <span className="hnt-menu-label-text">Importar Markdown</span></button>
+            <button type="button" role="menuitem" onClick={() => void exportAll()} disabled={!tools?.export}><DownloadIcon /> <span className="hnt-menu-label-text">Exportar todo (.zip)</span></button>
             {view.kind === 'page' && current && current.kind !== 'codes' ? (
               <>
                 <div className="hnt-menu-sep" role="separator" />
-                <button type="button" role="menuitem" className="is-danger" onClick={() => { setMore(null); void trash(current.id); }}><TrashIcon /> Mover a la papelera</button>
+                <button type="button" role="menuitem" className="is-danger" onClick={() => { setMore(null); void trash(current.id); }}><TrashIcon /> <span className="hnt-menu-label-text">Mover a la papelera</span></button>
               </>
             ) : null}
           </div>

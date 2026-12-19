@@ -49,6 +49,34 @@ function caddyBlock(opening) {
   return block;
 }
 
+/** WAV real y diminuto (PCM 8 kHz, 8 bits, 0,05 s de silencio) para probar el bloque de audio. */
+function tinyWav() {
+  const samples = 400, buf = Buffer.alloc(44 + samples, 0x80);
+  buf.write('RIFF', 0); buf.writeUInt32LE(36 + samples, 4); buf.write('WAVE', 8); buf.write('fmt ', 12);
+  buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(1, 22); buf.writeUInt32LE(8000, 24); buf.writeUInt32LE(8000, 28);
+  buf.writeUInt16LE(1, 32); buf.writeUInt16LE(8, 34); buf.write('data', 36); buf.writeUInt32LE(samples, 40);
+  return buf;
+}
+
+/** Ningún botón visible de Notas recorta su texto ni lo pega al borde (los .hnt-btn conservan su relleno). */
+async function checkButtons(page, where) {
+  const bad = await page.evaluate(() => {
+    const out = [];
+    for (const el of document.querySelectorAll('#d5NotesTool button, #d5NotesTool a.hnt-btn, #d5CenterEmptyStateAction')) {
+      const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      if (!r.width || !r.height || cs.visibility === 'hidden' || Number(cs.opacity) === 0 || el.closest('[hidden]')) continue;
+      let o = el; let hidden = false;
+      while ((o = o.parentElement)) if (Number(getComputedStyle(o).opacity) === 0) { hidden = true; break; }
+      if (hidden) continue;
+      const label = (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 40);
+      if (el.scrollWidth > el.clientWidth + 1) out.push(`${label}: el texto se sale (${el.scrollWidth} > ${el.clientWidth})`);
+      if (el.classList.contains('hnt-btn') && parseFloat(cs.paddingLeft) < 8) out.push(`${label}: sin relleno (${cs.paddingLeft})`);
+    }
+    return out;
+  });
+  assert.deepEqual(bad, [], `${where}: botones sin desborde ni texto pegado al borde`);
+}
+
 /** La interfaz de Notas en Chromium con la sesión de Alice: lo que se escribe se guarda como Span[] y se comprueba por la API. */
 async function uiPhase({ base, cookies, alice }) {
   const { chromium } = require('playwright');
@@ -67,9 +95,12 @@ async function uiPhase({ base, cookies, alice }) {
     const btn = page.locator('#d5CenterEmptyStateAction');
     await btn.waitFor({ timeout: 30000 });
     assert.equal((await btn.textContent()).trim(), 'Notas', 'el botón del centro es Notas');
+    assert.match(await btn.locator('svg path').first().getAttribute('d'), /^M4\.459 4\.208/, 'el botón Notas lleva el logo de Notion (Simple Icons)');
     await btn.click();
     const tool = page.locator('#d5NotesTool');
     await tool.waitFor({ timeout: 15000 });
+    // la entrada es un fundido de 180 ms: las capturas y medidas esperan a que termine
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('#d5NotesTool')).opacity === '1', null, { timeout: 5000 });
     return { ctx, page, tool, errors };
   };
   try {
@@ -78,6 +109,10 @@ async function uiPhase({ base, cookies, alice }) {
     // Galería: la página creada por la API (su título se ve como texto) y la tarjeta de Códigos con el código de Send.
     await tool.locator('.hnt-card', { hasText: 'Plan <b>Q1</b>' }).waitFor({ timeout: 15000 });
     await tool.locator('.hnt-codes-card').waitFor();
+    assert.equal(await tool.locator('.hnt-crumbs-brand svg path').count(), 1, 'logo de Notion en la cabecera');
+    const newBtn = tool.locator('.hnt-home').getByRole('button', { name: 'Nueva página' });
+    assert.equal(await newBtn.evaluate(el => getComputedStyle(el).paddingLeft), '12px', '«Nueva página» conserva su relleno');
+    await checkButtons(page, 'inicio');
     if (shots) await page.screenshot({ path: path.join(shots, 'notas-inicio.png') });
 
     // Página nueva: título, texto con negrita (atajo Ctrl+B sobre la selección), «<i>x</i>» escrito a mano y un bloque de código por «/».
@@ -98,6 +133,8 @@ async function uiPhase({ base, cookies, alice }) {
     await page.keyboard.type('/cód');
     await tool.locator('.hnt-slash').waitFor();
     assert.match(await tool.locator('.hnt-slash [role="option"]').first().textContent(), /Código/);
+    const opts = await tool.locator('.hnt-slash [role="option"]').count();
+    assert.equal(await tool.locator('.hnt-slash [role="option"] .hnt-slash-glyph svg').count(), opts, 'cada bloque del menú «/» tiene su icono');
     await page.keyboard.press('Enter');
     await tool.locator('.hnt-code-input').waitFor();
     await tool.locator('.hnt-code-input').click();
@@ -117,18 +154,77 @@ async function uiPhase({ base, cookies, alice }) {
     assert.equal(await editable.locator('i, em').count(), 0, '«<i>x</i>» no se convierte en cursiva');
     assert.equal(await editable.locator('b, strong').count(), 1);
     if (shots) await page.screenshot({ path: path.join(shots, 'notas-pagina.png') });
+
+    // Herramientas de Notion: tabla, título desplegable, tabla de contenido, archivo y audio, por el menú «/».
+    const slash = async (q, label) => {
+      await tool.locator('.hnt-editor-end').click();
+      await page.keyboard.type('/' + q);
+      await tool.locator('.hnt-slash [role="option"]').first().waitFor();
+      assert.match(await tool.locator('.hnt-slash [role="option"]').first().textContent(), label);
+      await page.keyboard.press('Enter');
+    };
+    await slash('tabla', /^Tabla/);
+    await tool.locator('.hnt-dtable [data-cell="0:0"]').click();
+    await page.keyboard.type('Nombre');
+    await page.keyboard.press('Tab');
+    await page.keyboard.type('Valor');
+    await page.keyboard.press('Enter'); // baja a la fila de abajo
+    await page.keyboard.type('Tipado');
+    await slash('título desplegable 2', /Título desplegable 2/);
+    await page.keyboard.type('Sección');
+    await slash('tabla de contenido', /Tabla de contenido/);
+    await tool.locator('.hnt-toc button', { hasText: 'Sección' }).waitFor();
+    await slash('archivo', /Archivo/);
+    await tool.locator('.hnt-media-empty input[type="file"]').setInputFiles({ name: 'informe.txt', mimeType: 'text/plain', buffer: Buffer.from('hola notas') });
+    await tool.locator('.hnt-file', { hasText: 'informe.txt' }).waitFor();
+    await slash('audio', /Audio/);
+    await tool.locator('.hnt-media-empty input[type="file"]').setInputFiles({ name: 'voz.wav', mimeType: 'audio/wav', buffer: tinyWav() });
+    await tool.locator('.hnt-audio audio[src^="blob:"]').waitFor();
+    await page.waitForFunction(() => /^Guardado/.test(document.querySelector('#d5NotesTool .hnt-save')?.textContent || ''), null, { timeout: 15000 });
+    const full = (await (await fetch(base + '/api/notes/page?id=' + encodeURIComponent(sum.id), { headers: alice })).json()).page;
+    const byType = t => full.blocks.find(x => x.type === t);
+    assert.deepEqual(byType('table')?.rows, [['Nombre', 'Valor', ''], ['', 'Tipado', ''], ['', '', '']], 'celdas de la tabla: ' + JSON.stringify(byType('table')));
+    assert.equal(byType('table').header, true);
+    assert.deepEqual(byType('th2')?.rich, [{ t: 'Sección' }]);
+    assert(byType('toc'), 'bloque de tabla de contenido');
+    assert.equal(byType('file')?.url, 'data:text/plain;base64,' + Buffer.from('hola notas').toString('base64'));
+    assert.equal(byType('file').title, 'informe.txt');
+    assert.equal(byType('audio')?.url, 'data:audio/wav;base64,' + tinyWav().toString('base64'));
+    await checkButtons(page, 'página con bloques nuevos');
+    if (shots) await page.screenshot({ path: path.join(shots, 'notas-bloques.png'), fullPage: true });
+
+    // Opciones de página: tipo de letra serif y bloqueo (el editor pasa a solo lectura), y duplicar.
+    const more = async () => { await tool.getByRole('button', { name: 'Más opciones' }).click(); await tool.locator('.hnt-fonts').waitFor(); };
+    await more();
+    await checkButtons(page, 'menú Más opciones');
+    await tool.getByRole('radio', { name: 'Serif' }).click();
+    await tool.getByRole('menuitemcheckbox', { name: 'Bloquear página' }).click();
+    await tool.locator('.hnt-locked').waitFor();
+    assert.equal(await tool.locator('.hnt-editable').first().getAttribute('contenteditable'), 'false', 'página bloqueada: sin edición');
+    assert.equal(await tool.locator('article.hnt-page').evaluate(el => el.classList.contains('is-font-serif')), true);
+    await page.waitForFunction(() => /^Guardado/.test(document.querySelector('#d5NotesTool .hnt-save')?.textContent || ''), null, { timeout: 15000 });
+    const opts2 = (await (await fetch(base + '/api/notes/page?id=' + encodeURIComponent(sum.id), { headers: alice })).json()).page;
+    assert.equal(opts2.font, 'serif');
+    assert.equal(opts2.locked, true);
+    await tool.locator('.hnt-locked').getByRole('button', { name: 'Desbloquear' }).click();
+    await tool.locator('.hnt-locked').waitFor({ state: 'detached' });
+    await more();
+    await tool.getByRole('menuitem', { name: 'Duplicar página' }).click();
+    await page.waitForFunction(() => document.querySelector('#d5NotesTool .hnt-title')?.value === 'Diario (copia)', null, { timeout: 15000 });
+    assert.equal(await tool.locator('.hnt-dtable').count(), 1, 'la copia trae la tabla');
     assert.deepEqual(errors, [], 'sin errores en la página');
     await ctx.close();
 
     // Oscuro y móvil: abre, se ve la galería y no hay desborde horizontal.
     for (const [name, viewport, scheme, mobile] of [['oscuro', { width: 1280, height: 800 }, 'dark', false], ['movil', { width: 390, height: 844 }, 'light', true]]) {
       const v = await open(viewport, scheme, mobile);
-      await v.tool.locator('.hnt-card', { hasText: 'Diario' }).waitFor({ timeout: 15000 }).catch(async e => {
+      await v.tool.locator('.hnt-card', { hasText: 'Diario' }).first().waitFor({ timeout: 15000 }).catch(async e => {
         if (shots) await v.page.screenshot({ path: path.join(shots, `fallo-${name}.png`) });
         throw e;
       });
       const overflow = await v.page.evaluate(() => { const r = document.querySelector('#d5NotesTool'); return r.scrollWidth - r.clientWidth; });
       assert(overflow <= 1, `${name}: sin desborde horizontal (${overflow}px)`);
+      await checkButtons(v.page, name);
       if (shots) await v.page.screenshot({ path: path.join(shots, `notas-${name}.png`) });
       assert.deepEqual(v.errors, [], `${name}: sin errores en la página`);
       await v.ctx.close();

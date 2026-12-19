@@ -1,8 +1,8 @@
 // Menús del editor: «/» (insertar o convertir bloque), menú del bloque (⋮⋮) y barra de formato sobre la selección. Patrón de
 // menú de comandos de Watermelon UI (lista agrupada, vista previa del atajo, navegación con flechas) adaptado a los tokens hnt.
 import React, { useEffect, useRef, useState } from 'react';
-import { COLORS, COMMANDS, GROUP_LABEL, type Command } from './commands';
-import { ChevronIcon, CodeIcon, CopyIcon, LinkIcon, TrashIcon } from './icons';
+import { COLORS, COMMANDS, GROUP_LABEL, TURN_INTO, type Command } from './commands';
+import { ArrowDownIcon, ArrowUpIcon, BoldIcon, ChevronIcon, CodeIcon, CopyIcon, DuplicateIcon, ItalicIcon, LinkIcon, PaletteIcon, StrikeIcon, TrashIcon, TurnIcon, UnderlineIcon } from './icons';
 import { Popover, type Anchor } from './Popover';
 import { safeHref, type Mark } from './rich';
 import type { Block, BlockType, Color } from './types';
@@ -26,8 +26,9 @@ export function SlashMenu({ items, index, anchor, container, onHover, onPick, on
               <button type="button" role="option" aria-selected={i === index} id={`hnt-slash-${c.type}`}
                 className={`hnt-slash-item ${i === index ? 'is-active' : ''}`}
                 onMouseDown={e => e.preventDefault()} onMouseEnter={() => onHover(i)} onClick={() => onPick(c)}>
-                <span className="hnt-slash-glyph" aria-hidden="true">{c.glyph}</span>
+                <span className="hnt-slash-glyph" aria-hidden="true"><c.icon /></span>
                 <span className="hnt-slash-text"><strong>{c.label}</strong><small>{c.hint}</small></span>
+                {c.badge ? <kbd className="hnt-slash-badge" aria-hidden="true">{c.badge}</kbd> : null}
               </button>
             </React.Fragment>
           );
@@ -47,29 +48,30 @@ export function BlockMenu({ block, anchor, container, onAction, onClose }: {
   const [sub, setSub] = useState<'' | 'turn' | 'color'>('');
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => { box.current?.querySelector<HTMLButtonElement>('button')?.focus(); }, [sub]);
-  const textual = !['divider', 'image', 'video', 'bookmark', 'page', 'code', 'equation'].includes(block.type);
+  const turnable = TURN_INTO.has(block.type);
+  const textual = turnable && block.type !== 'code' && block.type !== 'equation';
   return (
     <Popover anchor={anchor} onClose={onClose} label="Acciones del bloque" className="hnt-blockmenu" container={container}>
       <div ref={box}>
       {sub === '' ? (
         <div className="hnt-menu" role="menu">
-          {textual || block.type === 'code' || block.type === 'equation' ? (
-            <button type="button" role="menuitem" onClick={() => setSub('turn')}>Convertir en <ChevronIcon className="hnt-menu-end" /></button>
+          {turnable ? (
+            <button type="button" role="menuitem" onClick={() => setSub('turn')}><TurnIcon /> <span className="hnt-menu-label-text">Convertir en</span> <ChevronIcon className="hnt-menu-end" /></button>
           ) : null}
-          {textual ? <button type="button" role="menuitem" onClick={() => setSub('color')}>Color <ChevronIcon className="hnt-menu-end" /></button> : null}
-          <button type="button" role="menuitem" onClick={() => onAction({ kind: 'duplicate' })}><CopyIcon /> Duplicar</button>
-          {block.type === 'code' ? <button type="button" role="menuitem" onClick={() => onAction({ kind: 'copy' })}><CodeIcon /> Copiar código</button> : null}
-          <button type="button" role="menuitem" onClick={() => onAction({ kind: 'up' })}>Mover arriba</button>
-          <button type="button" role="menuitem" onClick={() => onAction({ kind: 'down' })}>Mover abajo</button>
+          {textual ? <button type="button" role="menuitem" onClick={() => setSub('color')}><PaletteIcon /> <span className="hnt-menu-label-text">Color</span> <ChevronIcon className="hnt-menu-end" /></button> : null}
+          <button type="button" role="menuitem" onClick={() => onAction({ kind: 'duplicate' })}><DuplicateIcon /> Duplicar</button>
+          {block.type === 'code' ? <button type="button" role="menuitem" onClick={() => onAction({ kind: 'copy' })}><CopyIcon /> Copiar código</button> : null}
+          <button type="button" role="menuitem" onClick={() => onAction({ kind: 'up' })}><ArrowUpIcon /> Mover arriba</button>
+          <button type="button" role="menuitem" onClick={() => onAction({ kind: 'down' })}><ArrowDownIcon /> Mover abajo</button>
           <div className="hnt-menu-sep" role="separator" />
           <button type="button" role="menuitem" className="is-danger" onClick={() => onAction({ kind: 'delete' })}><TrashIcon /> Eliminar</button>
         </div>
       ) : sub === 'turn' ? (
         <div className="hnt-menu" role="menu" aria-label="Convertir en">
           <button type="button" className="hnt-menu-back" onClick={() => setSub('')}>‹ Convertir en</button>
-          {COMMANDS.filter(c => !['divider', 'image', 'video', 'bookmark', 'page'].includes(c.type)).map(c => (
+          {COMMANDS.filter(c => TURN_INTO.has(c.type)).map(c => (
             <button key={c.type} type="button" role="menuitemradio" aria-checked={c.type === block.type} onClick={() => onAction({ kind: 'turn', type: c.type })}>
-              <span className="hnt-slash-glyph is-small" aria-hidden="true">{c.glyph}</span> {c.label}
+              <span className="hnt-slash-glyph is-small" aria-hidden="true"><c.icon /></span> <span className="hnt-menu-label-text">{c.label}</span>
             </button>
           ))}
         </div>
@@ -96,10 +98,10 @@ export function BlockMenu({ block, anchor, container, onAction, onClose }: {
 }
 
 const MARK_BUTTONS: ReadonlyArray<{ mark: Mark; label: string; glyph: React.ReactNode; keys: string }> = [
-  { mark: 'b', label: 'Negrita', glyph: <b>B</b>, keys: 'Ctrl+B' },
-  { mark: 'i', label: 'Cursiva', glyph: <i>i</i>, keys: 'Ctrl+I' },
-  { mark: 'u', label: 'Subrayado', glyph: <u>U</u>, keys: 'Ctrl+U' },
-  { mark: 's', label: 'Tachado', glyph: <s>S</s>, keys: 'Ctrl+Mayús+S' },
+  { mark: 'b', label: 'Negrita', glyph: <BoldIcon />, keys: 'Ctrl+B' },
+  { mark: 'i', label: 'Cursiva', glyph: <ItalicIcon />, keys: 'Ctrl+I' },
+  { mark: 'u', label: 'Subrayado', glyph: <UnderlineIcon />, keys: 'Ctrl+U' },
+  { mark: 's', label: 'Tachado', glyph: <StrikeIcon />, keys: 'Ctrl+Mayús+S' },
   { mark: 'code', label: 'Código', glyph: <CodeIcon />, keys: 'Ctrl+E' },
 ];
 

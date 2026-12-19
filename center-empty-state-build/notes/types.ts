@@ -2,7 +2,9 @@
 import type { Span } from './rich';
 export type BlockType =
   | 'text' | 'h1' | 'h2' | 'h3' | 'bullet' | 'number' | 'todo' | 'toggle' | 'quote' | 'callout'
-  | 'divider' | 'code' | 'image' | 'bookmark' | 'video' | 'page' | 'equation';
+  | 'divider' | 'code' | 'image' | 'bookmark' | 'video' | 'page' | 'equation'
+  // Títulos desplegables, tabla simple, tabla de contenido, ruta de navegación, enlace a una página, archivo y audio.
+  | 'th1' | 'th2' | 'th3' | 'table' | 'toc' | 'breadcrumb' | 'link' | 'file' | 'audio';
 
 export type Color =
   | 'default' | 'gray' | 'brown' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'pink' | 'red'
@@ -26,7 +28,13 @@ export interface Block {
   caption?: string;
   title?: string;
   page?: string;
+  /** Tabla simple: celdas de texto plano, fila por fila (todas las filas con el mismo número de columnas). */
+  rows?: string[][];
+  /** Tabla simple: la primera fila es encabezado. */
+  header?: boolean;
 }
+
+export type PageFont = '' | 'serif' | 'mono';
 
 export interface CodeRow {
   code: string;
@@ -47,6 +55,12 @@ export interface Page {
   favorite?: boolean;
   trashed?: boolean;
   fullWidth?: boolean;
+  /** Tipo de letra de la página, como en Notion: predeterminada, serif o monoespaciada. */
+  font?: PageFont;
+  /** Texto pequeño. */
+  small?: boolean;
+  /** Página bloqueada: se lee pero no se edita hasta desbloquearla. */
+  locked?: boolean;
   order: number;
   created: number;
   updated: number;

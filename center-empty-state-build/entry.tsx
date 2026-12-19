@@ -89,7 +89,7 @@ import { buildRunCommand } from './hatch-run-command';
 import EXTRA_LANGUAGE_TABLETS from './hatch-extra-languages-data';
 import { Separator } from './animate-ui/separator-radix';
 import { ComponentIcon } from 'lucide-react';
-import { NotesIcon } from './notes/icons';
+import { NotionLogo } from './notes/icons';
 
 // Each tool below loads in its own file the first time it is opened, instead of inside the start-screen bundle
 // (docs/PERFORMANCE.md). Nothing changes on screen: the tool renders exactly as before once its file arrives.
@@ -2653,7 +2653,7 @@ function CenterWorkspaceEmptyState() {
               aria-expanded={notesOpen ? "true" : "false"}
               onClick={() => requirePaid(() => setNotesOpen(true))}
             >
-              <NotesIcon className="hashcod-empty-state-action-icon hashcod-empty-state-action-icon--line" />
+              <NotionLogo className="hashcod-empty-state-action-icon" />
               Notas
             </button>
 

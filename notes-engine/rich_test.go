@@ -46,3 +46,56 @@ func TestNormalizePageRichPerType(t *testing.T) {
 		t.Fatalf("%+v", b)
 	}
 }
+
+func TestNormalizeNotionBlocks(t *testing.T) {
+	b64 := "QUJD" // «ABC»
+	p := &Page{ID: "p1", Title: "Bloques", Font: "serif", Small: true, Locked: true, Blocks: []Block{
+		{ID: "a", Type: "th1", Rich: []Span{{T: "Título desplegable"}}, Open: true},
+		{ID: "b", Type: "table", Header: true, Rows: [][]string{{"Nombre", "Valor", "Extra"}, {"uno"}, {"dos", "2\x00"}}},
+		{ID: "c", Type: "toc"},
+		{ID: "d", Type: "breadcrumb"},
+		{ID: "e", Type: "link", Page: "p2"},
+		{ID: "f", Type: "file", URL: "data:application/pdf;base64," + b64, Title: "informe.pdf"},
+		{ID: "g", Type: "audio", URL: "data:audio/mpeg;base64," + b64, Title: "nota.mp3"},
+		{ID: "h", Type: "audio", URL: "https://example.com/a.mp3"},
+		{ID: "i", Type: "file", URL: "data:text/html,<script>"},
+		{ID: "j", Type: "text", Rows: [][]string{{"x"}}, Header: true},
+	}}
+	if err := normalizePage(p, nil, 1); err != nil {
+		t.Fatal(err)
+	}
+	if p.Font != "serif" || !p.Small || !p.Locked {
+		t.Fatalf("opciones de página: %+v", p)
+	}
+	if got := richPlain(p.Blocks[0].Rich); got != "Título desplegable" || !p.Blocks[0].Open {
+		t.Fatalf("título desplegable: %q", got)
+	}
+	tb := p.Blocks[1]
+	if len(tb.Rows) != 3 || len(tb.Rows[1]) != 3 || len(tb.Rows[2]) != 3 || tb.Rows[2][1] != "2" || !tb.Header {
+		t.Fatalf("tabla rectangular y limpia: %#v", tb.Rows)
+	}
+	if p.Blocks[4].Page != "p2" {
+		t.Fatal("enlace a página")
+	}
+	if p.Blocks[5].URL == "" || p.Blocks[6].URL == "" {
+		t.Fatal("archivo y audio en data URL se conservan")
+	}
+	if p.Blocks[7].URL != "" || p.Blocks[8].URL != "" {
+		t.Fatal("audio por https (lo bloquea el CSP) y data URL sin base64 se quitan")
+	}
+	if p.Blocks[9].Rows != nil || p.Blocks[9].Header {
+		t.Fatal("solo la tabla guarda celdas")
+	}
+	if blockPlain(tb) == "" {
+		t.Fatal("la tabla entra en la búsqueda")
+	}
+
+	big := &Page{ID: "p3", Blocks: []Block{{ID: "t", Type: "table", Rows: make([][]string, maxTableRows+1)}}}
+	if err := normalizePage(big, nil, 1); err == nil {
+		t.Fatal("tabla con demasiadas filas")
+	}
+	font := &Page{ID: "p4", Font: "comic"}
+	if _ = normalizePage(font, nil, 1); font.Font != "" {
+		t.Fatal("tipo de letra desconocido")
+	}
+}

@@ -1,6 +1,6 @@
 // bun test notes/   (desde center-empty-state-build)
 import { describe, expect, test } from 'bun:test';
-import { block, blocksFromPlainText, breadcrumbs, childrenRange, codesPerDay, coverClass, defaultCover, parseVideo, duplicate, indent, marker, move, numbering, relTime, remove, shortcutFor, tree, turnInto, visible } from './blocks';
+import { addCol, addRow, block, blocksFromPlainText, breadcrumbs, childrenRange, codesPerDay, coverClass, defaultCover, duplicatePage, parseVideo, duplicate, indent, marker, move, numbering, relTime, remove, removeCol, removeRow, setCell, shortcutFor, tocEntries, tree, turnInto, visible, MAX_TABLE_COLS } from './blocks';
 import { plain } from './rich';
 import type { Block } from './types';
 
@@ -118,5 +118,62 @@ describe('portadas', () => {
     expect(defaultCover('p1')).toBe(defaultCover('p1'));
     expect(/^(gradient|pattern|color):[a-z0-9-]+$/.test(defaultCover('abc'))).toBe(true);
     expect(coverClass('pattern:dots')).toBe('hnt-cover--pattern-dots');
+  });
+});
+
+describe('herramientas de Notion', () => {
+  test('un título desplegable cerrado oculta a sus hijos, como el desplegable', () => {
+    const list = [b('t', 'th2', 0, { open: false }), b('hijo', 'text', 1), b('fuera')];
+    expect(ids(visible(list))).toBe('t fuera');
+    expect(ids(visible([{ ...list[0], open: true }, list[1], list[2]]))).toBe('t hijo:1 fuera');
+  });
+
+  test('bloques nuevos nacen con sus datos', () => {
+    const t = block('table');
+    expect(t.rows).toEqual([['', '', ''], ['', '', ''], ['', '', '']]);
+    expect(t.header).toBe(true);
+    expect(block('th1').open).toBe(true);
+    expect(block('th1').rich).toEqual([]);
+  });
+
+  test('convertir en tabla y volver quita las celdas', () => {
+    const toTable = turnInto([b('a')], 'a', 'table');
+    expect(toTable[0].rows?.length).toBe(3);
+    const back = turnInto(toTable, 'a', 'text');
+    expect(back[0].rows).toBeUndefined();
+    expect(back[0].header).toBeUndefined();
+    expect(turnInto([b('h', 'h1')], 'h', 'th1')[0]).toMatchObject({ type: 'th1', open: true, rich: [{ t: 'h' }] });
+  });
+
+  test('tabla: celdas, filas y columnas', () => {
+    let rows = [['a', 'b'], ['c', 'd']];
+    rows = setCell(rows, 1, 0, 'x');
+    expect(rows).toEqual([['a', 'b'], ['x', 'd']]);
+    expect(addRow(rows, 0)).toEqual([['a', 'b'], ['', ''], ['x', 'd']]);
+    expect(addCol(rows, -1)).toEqual([['', 'a', 'b'], ['', 'x', 'd']]);
+    expect(removeRow(rows, 0)).toEqual([['x', 'd']]);
+    expect(removeCol(rows, 1)).toEqual([['a'], ['x']]);
+    expect(removeRow([['solo']], 0)).toEqual([['solo']]);
+    expect(removeCol([['solo']], 0)).toEqual([['solo']]);
+    const wide = [Array.from({ length: MAX_TABLE_COLS }, () => '')];
+    expect(addCol(wide, 0)[0].length).toBe(MAX_TABLE_COLS);
+  });
+
+  test('tabla de contenido: títulos normales y desplegables, en orden', () => {
+    const list = [b('uno', 'h1'), b('p'), b('dos', 'th2'), b('tres', 'h3')];
+    expect(tocEntries(list)).toEqual([{ id: 'uno', level: 1, text: 'uno' }, { id: 'dos', level: 2, text: 'dos' }, { id: 'tres', level: 3, text: 'tres' }]);
+  });
+
+  test('duplicar una página: ids nuevos y las subpáginas pasan a ser enlaces', () => {
+    const page = { id: 'p1', kind: 'page' as const, title: 'Plan', favorite: true, locked: true, order: 1, created: 1, updated: 1,
+      blocks: [b('a'), { id: 's', type: 'page' as const, page: 'hija' }] };
+    const copy = duplicatePage(page);
+    expect(copy.id).not.toBe('p1');
+    expect(copy.title).toBe('Plan (copia)');
+    expect(copy.favorite).toBe(false);
+    expect(copy.locked).toBe(false);
+    expect(copy.blocks[0].id).not.toBe('a');
+    expect(copy.blocks[1]).toMatchObject({ type: 'link', page: 'hija' });
+    expect(page.blocks[1].type).toBe('page');
   });
 });

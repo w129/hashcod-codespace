@@ -3,13 +3,14 @@
 // el DOM solo se lee (fromDom) y se pinta (renderInto). Nunca se guarda ni se pinta HTML.
 import React, { memo, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import {
-  block as newBlock, childrenRange, duplicate, indent as indentBlock, indexOf, insertAfter, LIST_TYPES, marker, move, numbering,
-  parseVideo, remove, shortcutFor, splitType, TEXT_TYPES, turnInto, update, visible, blocksFromPlainText,
+  block as newBlock, childrenRange, duplicate, FOLD_TYPES, indent as indentBlock, indexOf, insertAfter, LIST_TYPES, marker, move, numbering,
+  parseVideo, remove, shortcutFor, splitType, TEXT_TYPES, tocEntries, turnInto, update, visible, blocksFromPlainText,
 } from './blocks';
 import { BookmarkBlock, CodeBlock, Editable, EquationBlock, ImageBlock, PageLinkBlock, VideoBlock, type EditableEvents } from './BlockView';
 import { filterCommands, PLACEHOLDER, type Command } from './commands';
 import { caretOnEdgeLine, selectionOffsets, selectionRect, setSelection } from './dom';
 import { ChevronIcon, GripIcon, PlusIcon } from './icons';
+import { AudioBlock, BreadcrumbBlock, FileBlock, LinkToPageBlock, TableBlock, TocBlock } from './NotionBlocks';
 import { compressImage, ImageError } from './media';
 import { BlockMenu, InlineToolbar, SlashMenu, type BlockAction, type ToolbarState } from './Menus';
 import { anchorOf, EmojiPicker, Popover, type Anchor } from './Popover';
@@ -20,6 +21,8 @@ export interface EditorProps {
   blocks: Block[];
   onChange: (next: Block[]) => void;
   readOnly?: boolean;
+  /** Id de la página que se edita (para la ruta de navegación y para no enlazarse a sí misma). */
+  pageId: string;
   pages: readonly Summary[];
   onOpenPage: (id: string) => void;
   onCreateSubpage: () => Promise<string | null>;
@@ -31,10 +34,11 @@ export interface EditorProps {
 type Focus = { id: string; start: number | 'start' | 'end'; end?: number };
 interface Slash { id: string; start: number; query: string; index: number; anchor: Anchor }
 
+const NO_TOC: ReturnType<typeof tocEntries> = [];
 const isText = (b: Block | undefined): boolean => !!b && TEXT_TYPES.has(b.type);
 const mod = (e: React.KeyboardEvent) => e.metaKey || e.ctrlKey;
 
-export function Editor({ blocks, onChange, readOnly = false, pages, onOpenPage, onCreateSubpage, videoTool, container, onNotice }: EditorProps) {
+export function Editor({ blocks, onChange, readOnly = false, pageId, pages, onOpenPage, onCreateSubpage, videoTool, container, onNotice }: EditorProps) {
   const root = useRef<HTMLDivElement>(null);
   const blocksRef = useRef(blocks);
   blocksRef.current = blocks;
@@ -121,7 +125,7 @@ export function Editor({ blocks, onChange, readOnly = false, pages, onOpenPage, 
       return;
     }
     const type: BlockType = splitType(b);
-    const childIndent = b.type === 'toggle' && b.open ? (b.indent ?? 0) + 1 : b.indent ?? 0;
+    const childIndent = FOLD_TYPES.has(b.type) && b.open ? (b.indent ?? 0) + 1 : b.indent ?? 0;
     if (at === 0 && length(rich) > 0) {
       // Cursor al principio: se abre una línea vacía encima y el cursor se queda en el bloque.
       const nb = newBlock(type, { indent: b.indent ?? 0 });
@@ -361,8 +365,9 @@ export function Editor({ blocks, onChange, readOnly = false, pages, onOpenPage, 
     }
     if (c.type === 'callout') next = update(next, target, { icon: '💡' });
     if (c.type === 'toggle') next = update(next, target, { open: true });
-    if (c.type === 'divider') {
-      const after = newBlock('text');
+    if (c.type === 'divider' || c.type === 'table' || c.type === 'toc' || c.type === 'breadcrumb') {
+      // Bloques sin texto propio: se deja un párrafo debajo para seguir escribiendo, como en Notion.
+      const after = newBlock('text', { indent: blocksRef.current.find(x => x.id === target)?.indent ?? 0 });
       next = insertAfter(next, target, after);
       commit(next, { id: after.id, start: 0 });
       return;
@@ -492,6 +497,15 @@ export function Editor({ blocks, onChange, readOnly = false, pages, onOpenPage, 
     });
   };
 
+  // Sin bloque de tabla de contenido se pasa siempre la misma lista vacía, para que las filas (memo) no se vuelvan a pintar.
+  const toc = useMemo(() => (blocks.some(b => b.type === 'toc') ? tocEntries(blocks) : NO_TOC), [blocks]);
+  const jump = useCallback((id: string) => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    root.current?.querySelector<HTMLElement>(`[data-row="${CSS.escape(id)}"]`)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    focusReq.current = { id, start: 'end' };
+    force();
+  }, []);
+
   const slashItems = slash ? filterCommands(slash.query) : [];
   const menuBlock = menu ? blocks.find(b => b.id === menu.id) : undefined;
   const emojiBlock = emoji ? blocks.find(b => b.id === emoji.id) : undefined;
@@ -507,8 +521,11 @@ export function Editor({ blocks, onChange, readOnly = false, pages, onOpenPage, 
           events={events}
           pages={pages}
           videoTool={videoTool}
+          pageId={pageId}
+          toc={toc}
+          onJump={jump}
           dropPos={drag && drag.over === b.id && drag.id !== b.id ? drag.pos : null}
-          hasChildren={b.type === 'toggle' ? childrenRange(blocks, indexOf(blocks, b.id))[1] > indexOf(blocks, b.id) + 1 : false}
+          hasChildren={FOLD_TYPES.has(b.type) ? childrenRange(blocks, indexOf(blocks, b.id))[1] > indexOf(blocks, b.id) + 1 : false}
           onPatch={patch}
           onOpenPage={onOpenPage}
           onMenu={(id, el) => { const a = anchorOf(el); if (a) setMenu({ id, anchor: a }); }}
@@ -554,6 +571,7 @@ export function Editor({ blocks, onChange, readOnly = false, pages, onOpenPage, 
 
 interface RowProps {
   block: Block; number: number; readOnly: boolean; events: EditableEvents; pages: readonly Summary[]; videoTool: boolean;
+  pageId: string; toc: ReadonlyArray<{ id: string; level: 1 | 2 | 3; text: string }>; onJump: (id: string) => void;
   dropPos: 'before' | 'after' | null; hasChildren: boolean;
   onPatch: (id: string, p: Partial<Block>) => void; onOpenPage: (id: string) => void;
   onMenu: (id: string, el: HTMLElement) => void; onEmoji: (id: string, el: HTMLElement) => void;
@@ -564,6 +582,7 @@ interface RowProps {
 const LABEL: Partial<Record<BlockType, string>> = {
   text: 'Texto', h1: 'Título 1', h2: 'Título 2', h3: 'Título 3', bullet: 'Elemento de lista', number: 'Elemento numerado',
   todo: 'Tarea', toggle: 'Desplegable', quote: 'Cita', callout: 'Destacado',
+  th1: 'Título desplegable 1', th2: 'Título desplegable 2', th3: 'Título desplegable 3',
 };
 
 const BlockRow = memo(function BlockRow(p: RowProps) {
@@ -589,12 +608,15 @@ const BlockRow = memo(function BlockRow(p: RowProps) {
       );
       break;
     case 'toggle':
+    case 'th1':
+    case 'th2':
+    case 'th3':
       body = (
-        <div className="hnt-toggle">
+        <div className={`hnt-toggle ${b.type === 'toggle' ? '' : `hnt-toggle--${b.type}`}`}>
           <button type="button" className={`hnt-toggle-btn ${b.open ? 'is-open' : ''}`} aria-expanded={!!b.open} aria-label={b.open ? 'Cerrar desplegable' : 'Abrir desplegable'}
             disabled={readOnly} onClick={() => p.onPatch(b.id, { open: !b.open })}><ChevronIcon /></button>
           <div className="hnt-toggle-main">
-            {editable()}
+            {editable(b.type === 'toggle' ? '' : `hnt-h${b.type[2]}`)}
             {b.open && !p.hasChildren && !readOnly ? <button type="button" className="hnt-toggle-empty" onClick={() => p.onAddChild(b.id)}>Desplegable vacío. Pulsa para añadir un bloque dentro.</button> : null}
           </div>
         </div>
@@ -616,6 +638,12 @@ const BlockRow = memo(function BlockRow(p: RowProps) {
     case 'bookmark': body = <BookmarkBlock block={b} readOnly={readOnly} onPatch={p.onPatch} />; break;
     case 'video': body = <VideoBlock block={b} readOnly={readOnly} videoTool={p.videoTool} onPatch={p.onPatch} />; break;
     case 'page': body = <PageLinkBlock block={b} pages={p.pages} onOpen={p.onOpenPage} />; break;
+    case 'link': body = <LinkToPageBlock block={b} pageId={p.pageId} pages={p.pages} readOnly={readOnly} onPatch={p.onPatch} onOpen={p.onOpenPage} />; break;
+    case 'table': body = <TableBlock block={b} readOnly={readOnly} onPatch={p.onPatch} />; break;
+    case 'toc': body = <TocBlock entries={p.toc} onJump={p.onJump} />; break;
+    case 'breadcrumb': body = <BreadcrumbBlock pageId={p.pageId} pages={p.pages} onOpen={p.onOpenPage} />; break;
+    case 'file': body = <FileBlock block={b} readOnly={readOnly} onPatch={p.onPatch} />; break;
+    case 'audio': body = <AudioBlock block={b} readOnly={readOnly} onPatch={p.onPatch} />; break;
     default: body = editable(b.type === 'text' ? '' : `hnt-${b.type}`);
   }
   return (

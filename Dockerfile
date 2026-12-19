@@ -277,14 +277,6 @@ RUN python3 -m venv /opt/l8-apprise-py \
     && /opt/l8-apprise-py/bin/python -c "import apprise; assert apprise.__version__ == '2.3.0'" \
     && chown -R l8user:l8group /opt/l8-apprise-py
 
-# Sherlock (github.com/sherlock-project/sherlock, MIT): the original CLI, pinned, in its own venv. The Sherlock tool runs it in a
-# background job with its bundled site list (sherlock-lib.php, /api/sherlock); the build fails if it does not start.
-RUN python3 -m venv /opt/sherlock-py \
-    && /opt/sherlock-py/bin/pip install --no-cache-dir sherlock-project==0.16.2 \
-    && /opt/sherlock-py/bin/sherlock --version \
-    && chown -R l8user:l8group /opt/sherlock-py
-ENV SHERLOCK_BIN=/opt/sherlock-py/bin/sherlock
-
 # Administrator request search (admin-search-lib.php, docs/ADMIN_SEARCH.md): local models, nothing leaves the server.
 # fastembed (Apache-2.0, ONNX Runtime on CPU) in its own venv, and the two models downloaded into the image so nothing is fetched
 # at run time: intfloat/multilingual-e5-small (MIT) for meaning and BAAI/bge-reranker-v2-m3 int8 (Apache-2.0) for the final reading.

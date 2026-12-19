@@ -36,18 +36,13 @@ const MarkdownLibrary = lazyTool(() => import('./MarkdownLibrary'));
 import WebMCPStatus from './WebMCPStatus';
 import SessionAlert from './SessionAlert';
 const HashcodCloudTool = lazyTool(() => import('./HashcodCloudTool'));
-const CloudServicesTool = lazyTool(() => import('./CloudServicesTool'));
 const NotebookTool = lazyTool(() => import('./NotebookTool'));
 const FormsTool = lazyTool(() => import('./FormsTool'));
 import FormsIcon from './FormsIcon';
 const ManualTool = lazyTool(() => import('./ManualTool'));
 import ManualIcon from './ManualIcon';
-const CloudroomTool = lazyTool(() => import('./CloudroomTool'));
-const UbuntuTool = lazyTool(() => import('./UbuntuTool'));
 const JupyterTool = lazyTool(() => import('./JupyterTool'));
 import JupyterIcon from './JupyterIcon';
-const MailflareTool = lazyTool(() => import('./MailflareTool'));
-const SherlockTool = lazyTool(() => import('./SherlockTool'));
 import InboxTool, { inboxCall } from './InboxTool';
 const IssueTicketTool = lazyTool(() => import('./IssueTicketTool.jsx'));
 import IssueTicketIcon from './IssueTicketIcon.jsx';
@@ -1805,12 +1800,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [pdfToolOpen, setPdfToolOpen] = useState(false);
   const [formsOpen, setFormsOpen] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
-  const [cloudroomOpen, setCloudroomOpen] = useState(false);   // several agents in one room (Cloudroom), output to Files   // the platform manual and its guided tour
   const addons = useAddons();   // tools this account has: Jupyter MFA (every account, RaaS per entry), Hashcod Craft (Premium+ or assigned)
   const [jupyterOpen, setJupyterOpen] = useState(false);   // JupyterLab in the user's browser (JupyterLite + Pyodide) at /jupyter/
-  const [ubuntuOpen, setUbuntuOpen] = useState(false);   // a real Ubuntu Server VM on the user's own computer (Multipass + local agent)
-  const [mailflareOpen, setMailflareOpen] = useState(false);   // the platform's mail, <usuario>@hashcodcodespace.dev (Mailflare)
-  const [sherlockOpen, setSherlockOpen] = useState(false);   // Sherlock: a username across 400+ social networks
   const [sealOpen, setSealOpen] = useState(false);
   // «Novedades» dot on the seal button: only for signed-in accounts (one tiny request, privately cached 60 s);
   // «Mis constancias» keeps it in sync (hashcod:seal-unseen) when the account reads or marks its updates.
@@ -1874,7 +1865,6 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [builderOpen, setBuilderOpen] = useState(false);
   const [ocrOpen, setOcrOpen] = useState(false);
   const [wcOpen, setWcOpen] = useState(false);
-  const [cloudServicesOpen, setCloudServicesOpen] = useState(false);
   const [hinFactoryOpen, setHinFactoryOpen] = useState(false);
   const [analysisLibraryOpen, setAnalysisLibraryOpen] = useState(false);
   const [markdownOpen, setMarkdownOpen] = useState(false);
@@ -2496,14 +2486,9 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {backendOpen && <BackendTool onClose={() => setBackendOpen(false)} />}
       {formsOpen && <FormsTool onClose={() => setFormsOpen(false)} />}
       {manualOpen && <ManualTool onClose={() => setManualOpen(false)} />}
-      {cloudroomOpen && <CloudroomTool onPublish={file => saveFiles([file])} onClose={() => setCloudroomOpen(false)} />}
       {jupyterOpen && addons.includes("jupyter") && <JupyterTool onClose={() => setJupyterOpen(false)} />}
-      {ubuntuOpen && <UbuntuTool onClose={() => setUbuntuOpen(false)} />}
-      {mailflareOpen && <MailflareTool onClose={() => setMailflareOpen(false)} />}
       {inboxOpen && <InboxTool onUnread={setInboxUnread} onClose={() => setInboxOpen(false)} />}
       {issueTicketOpen && <IssueTicketTool onClose={() => setIssueTicketOpen(false)} />}
-      {sherlockOpen && <SherlockTool onPublish={file => saveFiles([file])} onClose={() => setSherlockOpen(false)} />}
-      {cloudServicesOpen && <CloudServicesTool onClose={() => setCloudServicesOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}
       {pdfToolOpen && <PdfExtractTool onPublish={file => saveFiles([file])} onClose={() => setPdfToolOpen(false)} />}
       {hinFactoryOpen && <HinFactoryTool onClose={() => setHinFactoryOpen(false)} />}

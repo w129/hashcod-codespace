@@ -617,6 +617,13 @@ fn csp_connect_sources(providers: &[String]) -> String {
     unique(sources).join(" ")
 }
 
+/// `securityCspConnectSources()` for this request (the provider origins read from its settings), for routes that print
+/// their own Content-Security-Policy with it. `Php` only when a setting it reads may be in PHP's vault.
+pub fn csp_connect(ctx: &Ctx) -> Step<String> {
+    let providers = step!(csp_provider_origins(ctx));
+    Step::Go(csp_connect_sources(&providers))
+}
+
 /// `securityDeskcommFrameSource()`.
 fn deskcomm_frame_source(ctx: &Ctx) -> Step<String> {
     let raw = step!(secret(ctx, "DESKCOMM_CRM_URL", ""));

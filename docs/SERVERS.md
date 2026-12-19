@@ -32,7 +32,7 @@ servidor y su presencia.
 ## Datos
 PostgreSQL compartido (`HASHCOD_STATE_DATABASE_URL`, espacio `hnodes`) o, sin él, `data_storage/nodes/`.
 Código: `hashcod-nodes-lib.php`, `hashcod-nodes-api.php`, `local-agent/node-link.js`, `center-empty-state-build/nodes/`,
-`center-empty-state-build/admin/NodesView.jsx`. Prueba: `node tests/e2e/test_nodes.cjs` (agente real + ambas interfaces).
+`center-empty-state-build/admin/NodesView.tsx`. Prueba: `node tests/e2e/test_nodes.cjs` (agente real + ambas interfaces).
 
 ## Fase 2 — publicación en https://s<número>.hashcodcodespace.dev (Cloudflare Tunnel, gratis)
 

@@ -31,7 +31,7 @@ API. Sin un Dokploy conectado, la sección muestra los pasos para conectarlo y n
 
 ## Cómo funciona
 
-`admin-dokploy-lib.php` · ruta `/api/admin/dokploy` (detrás de `adminRequire()`) · vista `center-empty-state-build/admin/DokployView.jsx`.
+`admin-dokploy-lib.php` · ruta `/api/admin/dokploy` (detrás de `adminRequire()`) · vista `center-empty-state-build/admin/DokployView.tsx`.
 
 Llamadas a Dokploy (nombres y campos tomados del `openapi.json` de su repositorio; cabecera `x-api-key`):
 

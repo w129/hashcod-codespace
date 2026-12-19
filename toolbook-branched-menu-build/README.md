@@ -4,9 +4,9 @@ This directory is the active React integration for the Toolbook BranchedMenu.
 
 ## Source of truth
 
-- `BranchedMenu.jsx` — the supplied React component source.
+- `BranchedMenu.tsx` — the supplied React component source.
 - `BranchedMenu.css` — the supplied component stylesheet.
-- `entry.jsx` — renders the requested usage example and connects selection events.
+- `entry.tsx` — renders the requested usage example and connects selection events.
 - `package.json` — isolated React, Hugeicons and esbuild dependencies.
 
 ## Runtime integration
@@ -30,4 +30,4 @@ The Toolbook page always loads `components/toolbook-page-blank.css`. That styles
 
 ## Important
 
-Do not paste the JSX directly into `index.php`, `404.html`, or a plain `components/*.js` file. Edit the React component here and render it through `entry.jsx`.
+Do not paste the JSX directly into `index.php`, `404.html`, or a plain `components/*.js` file. Edit the React component here and render it through `entry.tsx`.

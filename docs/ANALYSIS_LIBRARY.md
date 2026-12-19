@@ -19,7 +19,7 @@ No se incluye todavía un motor de análisis, publicación compartida, edición 
 
 ## Implementación y comprobación
 
-`center-empty-state-build/AnalysisLibrary.jsx`, `AnalysisIcon.jsx`, `analysis-library.css` y `analysis-store.js` se integran desde `entry.jsx`. Se reutilizan React, Motion, Radix y Lucide ya instalados. No hay dependencias nuevas en el producto. El estilo adapta los patrones proporcionados por el usuario; no se incorpora código remoto de Watermelon.
+`center-empty-state-build/AnalysisLibrary.tsx`, `AnalysisIcon.jsx`, `analysis-library.css` y `analysis-store.js` se integran desde `entry.jsx`. Se reutilizan React, Motion, Radix y Lucide ya instalados. No hay dependencias nuevas en el producto. El estilo adapta los patrones proporcionados por el usuario; no se incorpora código remoto de Watermelon.
 
 Compilar con el esbuild existente de `center-empty-state-build` usando las mismas opciones de su script de build para `entry.jsx`. Publicar ambos `components/center-empty-state.bundle.js` y `.css` junto con las fuentes. `entry-assets.php` ya agrega el digest de contenido de estos dos archivos para invalidar caché.
 

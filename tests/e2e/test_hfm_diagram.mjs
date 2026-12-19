@@ -40,7 +40,7 @@ assert.throws(()=>parseDiagram('node a "A"\na -> b'));
 
 
  // Keep all paths of the original icon and route loops/returns within the canvas.
-const artwork=readFileSync(new URL('../../first-screen-branched-menu-build/code-editor/MarkdownGraphifyIcon.jsx',import.meta.url),'utf8');
+const artwork=readFileSync(new URL('../../first-screen-branched-menu-build/code-editor/MarkdownGraphifyIcon.tsx',import.meta.url),'utf8');
 assert.equal((artwork.match(/<path\b/g)||[]).length,3);
 assert.match(artwork,/<circle cx="768" cy="199" r="12"/);
 for(let count=1;count<=48;count++){

@@ -1,6 +1,6 @@
 // Builds the PI-style workspace app to ../apps/pi/ (served by pi-app.php at /apps/pi/):
 //   1. Tailwind 4 compiles vendor/pi-desktop/styles/globals.css (PI-Desktop's own stylesheet entry, unmodified) + our sources' utilities,
-//   2. esbuild bundles src/main.jsx.  Usage: PI_BASE=/apps/pi/ node build.mjs [outDir]
+//   2. esbuild bundles src/main.tsx.  Usage: PI_BASE=/apps/pi/ node build.mjs [outDir]
 import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -16,7 +16,7 @@ fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
 
 execFileSync(path.join(here, 'node_modules/.bin/tailwindcss'), ['-i', path.join(here, 'vendor/pi-desktop/styles/globals.css'), '-o', path.join(out, 'assets/app.css'), '--minify'], { cwd: here, stdio: 'inherit' });
 await build({
-  entryPoints: [path.join(here, 'src/main.jsx')], bundle: true, minify: true, format: 'iife', target: 'es2022', jsx: 'automatic', outfile: path.join(out, 'assets/app.js'),
+  entryPoints: [path.join(here, 'src/main.tsx')], bundle: true, minify: true, format: 'iife', target: 'es2022', jsx: 'automatic', outfile: path.join(out, 'assets/app.js'),
   define: { 'process.env.NODE_ENV': '"production"' }, loader: { '.png': 'file', '.gif': 'file', '.svg': 'file', '.webp': 'file' }, assetNames: '[name]-[hash]', publicPath: base + 'assets/',
   logLevel: 'warning',
 });

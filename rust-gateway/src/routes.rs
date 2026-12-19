@@ -17,6 +17,13 @@ use crate::core::{self, Ctx, Reply, Step};
 use crate::{Body, Peer, State};
 
 mod speedtest;
+mod ussd_webhook;
+mod pro_cedula;
+mod nodes_install;
+mod consigna;
+mod issue_tickets;
+#[cfg(test)]
+mod d4_parity;
 mod constancia;
 mod constancia_public;
 mod public_paths;
@@ -81,6 +88,11 @@ pub struct Route {
 /// The table of ported routes, by exact path. Route modules register themselves here.
 fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = public_paths::route_for(path) { return Some(r); }
+    if let Some(r) = ussd_webhook::route_for(path) { return Some(r); }
+    if let Some(r) = pro_cedula::route_for(path) { return Some(r); }
+    if let Some(r) = nodes_install::route_for(path) { return Some(r); }
+    if let Some(r) = consigna::route_for(path) { return Some(r); }
+    if let Some(r) = issue_tickets::route_for(path) { return Some(r); }
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
     if let Some(r) = constancia::route_for(path) { return Some(r); }
     if let Some(r) = constancia_public::route_for(path) { return Some(r); }
@@ -148,6 +160,9 @@ fn self_prelude(path: &str) -> bool {
     let _ = path;
     if browser_apps::self_prelude(path) { return true; }
     if jupyter::self_prelude(path) { return true; }
+    if ussd_webhook::self_prelude(path) { return true; }
+    if nodes_install::self_prelude(path) { return true; }
+    if consigna::self_prelude(path) { return true; }
     false
 }
 

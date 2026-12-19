@@ -80,7 +80,6 @@ pub fn pin_hash(access_key: &[u8; 32], pin: &str) -> Option<String> {
     argon2().hash_password(pre.as_bytes(), &salt).ok().map(|h| h.to_string())
 }
 
-#[allow(dead_code)] // the webhook (POST /ussd) that verifies PINs is still PHP
 /// `ussdPinOk($pin, $hash)` for Argon2id hashes (PHP's `password_verify` also reads bcrypt ones: `None` for those).
 pub fn pin_ok(access_key: &[u8; 32], pin: &str, hash: &str) -> Option<bool> {
     if !(pin.len() == 4 && pin.bytes().all(|b| b.is_ascii_digit())) || hash.is_empty() {
@@ -291,6 +290,37 @@ pub fn unlink(app: &Path, uid: &str) -> Step<Result<bool, Unavailable>> {
     }
     fh.replace(&doc.encode());
     Step::Go(Ok(true))
+}
+
+/// `ussdFindByPhone($phone)` (file store): the account linked to `phone` with USSD on, `(uid, config)`.
+pub fn find_by_phone(app: &Path, phone: &str) -> Step<Result<Option<(String, Config)>, Unavailable>> {
+    let (_fh, doc) = match step!(open(app)) {
+        Ok(v) => v,
+        Err(e) => return Step::Go(Err(e)),
+    };
+    let Some(Value::String(uid)) = doc.get("phones", phone).cloned() else { return Step::Go(Ok(None)) };
+    let cfg = step!(decode_record(doc.get("users", &uid)));
+    Step::Go(Ok(cfg.filter(|c| c.enabled && c.phone == phone).map(|c| (uid, c))))
+}
+
+/// What `ussdEdit` writes: `['fails' => n] + $c` (`used_at: None`) or `['fails' => n, 'usedAt' => t] + $c`.
+pub fn edit(app: &Path, uid: &str, fails: impl FnOnce(&Config) -> i64, used_at: Option<i64>) -> Step<Result<(), Unavailable>> {
+    let (mut fh, mut doc) = match step!(open(app)) {
+        Ok(v) => v,
+        Err(e) => return Step::Go(Err(e)),
+    };
+    let Some(cfg) = step!(decode_record(doc.get("users", uid))) else { return Step::Go(Ok(())) };
+    let mut rec = Map::new();
+    rec.insert("fails".into(), json!(fails(&cfg)));
+    if let Some(t) = used_at {
+        rec.insert("usedAt".into(), json!(t));
+    }
+    for (k, v) in [("phone", json!(cfg.phone)), ("pin", json!(cfg.pin)), ("enabled", json!(cfg.enabled)), ("fails", json!(cfg.fails)), ("at", json!(cfg.at)), ("usedAt", json!(cfg.used_at))] {
+        rec.entry(k).or_insert(v);
+    }
+    step!(doc.section_mut("users")).insert(uid.to_string(), Value::Object(rec));
+    fh.replace(&doc.encode());
+    Step::Go(Ok(()))
 }
 
 /// `ussdShortcode()`.

@@ -152,6 +152,12 @@ fn admin_certainly_not(ctx: &Ctx) -> Option<()> {
     if in_network { None } else { Some(()) }
 }
 
+/// `adminCredentialAuthorized()` is certainly false for this request (see `admin_certainly_not`); `false`: only PHP
+/// can tell.
+pub fn admin_certainly_not_authorized(ctx: &Ctx) -> bool {
+    admin_certainly_not(ctx).is_some()
+}
+
 /// `vpnGateBlocks($path)`: `Go(None)` lets the request through, `Go(Some(verdict))` blocks it.
 pub fn blocks(ctx: &Ctx, path: &str) -> Step<Option<Verdict>> {
     blocks_at(ctx, path, super::auth::now())

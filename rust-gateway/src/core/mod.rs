@@ -60,6 +60,11 @@ pub mod constancia_lib;
 pub mod constancia_public_db;
 pub mod file_body;
 pub mod app_files;
+pub mod ussd_webhook;
+pub mod http_out;
+pub mod cedula;
+pub mod issue_ticket;
+pub mod consigna;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

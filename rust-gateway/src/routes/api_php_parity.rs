@@ -24,7 +24,6 @@ macro_rules! need_php {
         }
     };
 }
-pub(crate) use need_php;
 
 pub fn repo_root() -> std::path::PathBuf {
     std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap().to_path_buf()
@@ -543,4 +542,91 @@ fn parity_platform_state_file_get() {
     t.same("POST", "POST", "/api/file/get/f1", &[], b"");
     std::fs::write(app.app.join("data_storage/global_database_index.json"), r#"{"f3":{"id":"f3","filename":"ñ.txt","mime_type":"text/plain","storage_path":"/etc/hostname"}}"#).unwrap();
     assert!(t.is_php("GET", "/api/file/get/f3", &[], b""));
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// /api/repo/tree, /api/repo/file
+
+#[test]
+fn parity_repo_tree_file() {
+    need_php!();
+    let _g = guard();
+    let app = App::new();
+    let repos = app.app.join("data_storage/repos");
+    // A plain folder.
+    let plain = repos.join("plain");
+    for (p, c) in [
+        ("README.md", &b"# hola\n"[..]), ("src/file2.rs", b"fn a() {}"), ("src/file10.rs", b"x"), ("src/File1.rs", b"y"), ("src/deep/a b.txt", b"z"),
+        ("node_modules/x.js", b"skip"), ("dist/y.js", b"skip"), ("docs/ñandú.md", "ñ".as_bytes()), ("big.bin", &[0u8; 1600][..]), ("img 007.png", b"p"),
+        ("img 7.png", b"q"), ("x0.5", b"r"), ("x0.25", b"s"),
+    ] {
+        let f = plain.join(p);
+        std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+        std::fs::write(f, c).unwrap();
+    }
+    std::os::unix::fs::symlink(plain.join("README.md"), plain.join("link.md")).unwrap();
+    std::fs::write(plain.join("large.bin"), vec![1u8; 1_600_000]).unwrap();
+    // A git repository.
+    let gitrepo = repos.join("withgit");
+    std::fs::create_dir_all(gitrepo.join("lib")).unwrap();
+    std::fs::write(gitrepo.join("lib/main.py"), b"print(1)\n").unwrap();
+    std::fs::write(gitrepo.join("App.vue"), b"<template/>").unwrap();
+    std::fs::write(gitrepo.join("untracked.txt"), b"u").unwrap();
+    let git = |args: &[&str]| {
+        let ok = std::process::Command::new("git").args(args).current_dir(&gitrepo).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null()).status();
+        ok.is_ok_and(|s| s.success())
+    };
+    let have_git = git(&["init", "-q"]) && git(&["add", "lib/main.py", "App.vue"]);
+    // A folder with a name that is not UTF-8.
+    let bad = repos.join("badname");
+    std::fs::create_dir_all(&bad).unwrap();
+    std::fs::write(bad.join(std::ffi::OsStr::from_bytes(b"x\xff.txt")), b"b").unwrap();
+    use std::os::unix::ffi::OsStrExt;
+    let mut t = Pair::new(&app, &[]);
+    let cache = app.app.join("data_storage/repo_tree_cache");
+    for repo in ["plain", "withgit", "badname"] {
+        if repo == "withgit" && !have_git {
+            continue;
+        }
+        let target = format!("/api/repo/tree?repo={repo}");
+        let _ = std::fs::remove_dir_all(&cache);
+        // PHP scans and writes the cache; Rust reads it.
+        let ip = t.ip();
+        let p = t.php.send("GET", &target, &Pair::headers(&ip, &[("Accept-Encoding", "gzip")]), b"");
+        let p = Resp { body: crate::core::api_php::decoded(&p.headers, &p.body), ..p };
+        let php_cache = files_under(&cache);
+        t.same(&format!("{repo}: cached"), "GET", &target, &[], b"");
+        // Rust scans and writes the same cache file; PHP reads it.
+        std::fs::remove_dir_all(&cache).unwrap();
+        let ip = t.ip();
+        let r = rust(&t.st, "GET", &target, &Pair::headers(&ip, &[("Accept-Encoding", "gzip")]), b"").reply();
+        let r = Resp { body: crate::core::api_php::decoded(&r.headers, &r.body), ..r };
+        assert_eq!(String::from_utf8_lossy(&r.body), String::from_utf8_lossy(&p.body), "{repo}: Rust's scan");
+        assert_eq!(files_under(&cache), php_cache, "{repo}: cache file");
+        t.same(&format!("{repo}: cached by Rust"), "GET", &target, &[], b"");
+    }
+    // The cache of "plain" exists, so both sides answer from it below.
+    let ip = t.ip();
+    let _ = t.php.send("GET", "/api/repo/tree?repo=plain", &Pair::headers(&ip, &[]), b"");
+    for target in [
+        "/api/repo/tree", "/api/repo/tree?repo=..", "/api/repo/tree?repo=.", "/api/repo/tree?repo=nope", "/api/repo/tree?repo=a/../plain", "/api/repo/tree?repo=%C3%B1o",
+        "/api/repo/tree?repo=no%FFpe", "/api/repo/file?repo=plain&path=README.md", "/api/repo/file?repo=plain&path=/src/../src/deep/a%20b.txt",
+        "/api/repo/file?repo=plain&path=..%5C..%5Capi.php", "/api/repo/file?repo=plain&path=missing", "/api/repo/file?repo=plain&path=large.bin",
+        "/api/repo/file?repo=plain&path=big.bin", "/api/repo/file?repo=plain&path=docs/%C3%B1and%C3%BA.md", "/api/repo/file?repo=x&path=y",
+        "/api/repo/file?repo=&path=plain/README.md", "/api/repo/file?repo=plain&path=link.md", "/api/repo/file?repo=plain&path=no%FF",
+    ] {
+        t.same(target, "GET", target, &[], b"");
+    }
+    t.same("POST tree", "POST", "/api/repo/tree?repo=plain", &[], b"");
+    t.same("DELETE file", "DELETE", "/api/repo/file?repo=plain&path=README.md", &[], b"");
+    // Changing the folder's mtime invalidates the cache.
+    std::thread::sleep(std::time::Duration::from_millis(1100));
+    std::fs::write(plain.join("new.txt"), b"n").unwrap();
+    let ip = t.ip();
+    let r = rust(&t.st, "GET", "/api/repo/tree?repo=plain", &Pair::headers(&ip, &[]), b"").reply();
+    assert_eq!(r.json()["cached"], serde_json::json!(false), "rescanned after the folder changed");
+    assert!(String::from_utf8_lossy(&r.body).contains("new.txt"));
+    t.same("cached again", "GET", "/api/repo/tree?repo=plain", &[], b"");
+    assert!(t.is_php("GET", "/api/repo/tree?repo=missing&clone=owner/missing", &[], b""));
+    assert!(t.is_php("GET", "/api/repo/file?repo=plain&path=a%00b", &[], b""));
 }

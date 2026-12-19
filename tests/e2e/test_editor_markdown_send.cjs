@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const read=p=>fs.readFileSync(path.resolve(__dirname,'../..',p),'utf8');
-const bar=read('first-screen-branched-menu-build/code-editor/MarkdownBar.jsx');
-const editor=read('first-screen-branched-menu-build/CodeEditor.jsx');
+const bar=read('first-screen-branched-menu-build/code-editor/MarkdownBar.tsx');
+const editor=read('first-screen-branched-menu-build/CodeEditor.tsx');
 const shell=read('center-empty-state-build/entry.tsx');
 const send=read('center-empty-state-build/HashcodSendTool.tsx');
 assert.ok(bar.indexOf('data-md="send-markdown"')>bar.indexOf('data-md="tokenize"'));

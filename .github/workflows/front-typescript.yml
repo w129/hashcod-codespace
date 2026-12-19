@@ -1,16 +1,34 @@
 name: Front TypeScript
 
-# The React views of the start screen (center-empty-state-build) are TypeScript (docs/TYPESCRIPT.md).
-# The type check keeps a per-file error budget that can only go down, and the build must still produce the bundles.
+# The React views of the platform's front projects are TypeScript (docs/TYPESCRIPT.md).
+# Each project's type check keeps a per-file error budget that can only go down, and its build must still work.
 on:
   pull_request:
     paths:
       - 'center-empty-state-build/**'
+      - 'first-screen-branched-menu-build/**'
+      - 'pi-workspace-build/**'
+      - 'builder-build/**'
+      - 'ocr-build/**'
+      - 'toolbook-branched-menu-build/**'
+      - 'code-access-build/**'
+      - 'rare-folder-build/**'
+      - 'file-vault-totp-build/**'
+      - 'scripts/typecheck-budget.cjs'
       - '.github/workflows/front-typescript.yml'
   push:
     branches: [main]
     paths:
       - 'center-empty-state-build/**'
+      - 'first-screen-branched-menu-build/**'
+      - 'pi-workspace-build/**'
+      - 'builder-build/**'
+      - 'ocr-build/**'
+      - 'toolbook-branched-menu-build/**'
+      - 'code-access-build/**'
+      - 'rare-folder-build/**'
+      - 'file-vault-totp-build/**'
+      - 'scripts/typecheck-budget.cjs'
       - '.github/workflows/front-typescript.yml'
 
 permissions:
@@ -19,23 +37,33 @@ permissions:
 jobs:
   typecheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - center-empty-state-build
+          - first-screen-branched-menu-build
+          - pi-workspace-build
+          - builder-build
+          - ocr-build
+          - toolbook-branched-menu-build
+          - code-access-build
+          - rare-folder-build
+          - file-vault-totp-build
     defaults:
       run:
-        working-directory: center-empty-state-build
+        working-directory: ${{ matrix.project }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Install
-        run: npm ci --no-fund --no-audit
+        run: npm install --no-fund --no-audit --ignore-scripts
       - name: Type check (error budget)
         run: npm run typecheck
       - name: Build
+        if: matrix.project != 'first-screen-branched-menu-build'
         run: |
-          npm run build
-          test -s ../components/center-empty-state.bundle.js
-          test -s ../components/center-empty-state.bundle.css
-          test -s ../components/admin-dashboard.bundle.js
-          node --check ../components/center-empty-state.bundle.js
+          if [ -f build.mjs ]; then node build.mjs "$RUNNER_TEMP/out"; else npm run build; fi

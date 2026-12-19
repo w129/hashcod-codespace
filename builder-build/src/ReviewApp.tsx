@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { reviewApi } from './api.js';
-import Canvas from './Canvas.jsx';
-import Icon from './Icons.jsx';
-import { Thread, threadsOf, when } from './Threads.jsx';
+import Canvas from './Canvas.tsx';
+import Icon from './Icons.tsx';
+import { Thread, threadsOf, when } from './Threads.tsx';
 import { find, label } from './tree.js';
 
 // Public review page: whoever holds the link (in the URL fragment, never sent to the server in the URL or in referrers) reads the draft and comments. No editing, no account.

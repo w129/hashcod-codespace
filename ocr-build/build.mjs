@@ -42,7 +42,7 @@ for (const lang of LANGS) {
 }
 
 await build({
-  entryPoints: [path.join(here, 'src/main.jsx')], bundle: true, minify: true, format: 'iife', target: 'es2022', jsx: 'automatic', outfile: path.join(out, 'assets/app.js'),
+  entryPoints: [path.join(here, 'src/main.tsx')], bundle: true, minify: true, format: 'iife', target: 'es2022', jsx: 'automatic', outfile: path.join(out, 'assets/app.js'),
   define: { 'process.env.NODE_ENV': '"production"', __OCR_ASSETS__: JSON.stringify(engineBase), __OCR_PDFJS__: JSON.stringify(pdfjsBase), global: 'globalThis' }, loader: { '.css': 'css' }, logLevel: 'warning',
 });
 fs.appendFileSync(path.join(out, 'assets/app.css'), '');

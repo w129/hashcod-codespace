@@ -1,7 +1,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const vm = require('vm');
-const source = fs.readFileSync('file-vault-totp-build/entry.jsx', 'utf8');
+const source = fs.readFileSync('file-vault-totp-build/entry.tsx', 'utf8');
 const core = fs.readFileSync('center-empty-state-build/entry.tsx', 'utf8');
 const section = (from, to) => source.slice(source.indexOf(from), source.indexOf(to));
 

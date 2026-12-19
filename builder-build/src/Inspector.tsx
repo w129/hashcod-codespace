@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { COLOR_KEYS, PROPS, SHADOW_KEYS } from '../../supabase/functions/hashcod-shared-cloud/builder-model.ts';
 import { NAMES } from './tree.js';
-import Icon, { iconFor } from './Icons.jsx';
+import Icon, { iconFor } from './Icons.tsx';
 import { embedFrom, osmUrl, parseOsm } from './library.js';
 
 // Right panel: content of the selected element plus its style for one state (desktop / tablet / mobile / hover). Values are checked with the very same

@@ -24,7 +24,7 @@ en RaaS este mes y lo guarda con el botón de abajo. Es un tope real, no un avis
   El dueño es la cuenta con sesión, o este navegador sin cuenta. Lo gastado es todo lo del mes (navegador y cuenta juntos).
 - `GET /api/platform-raas` trae `budget: {limit, avatar, spent, left, max}`; `POST {budget: número|null, avatar?: 'original'|'mujer'}`
   lo cambia. Si el límite no se puede leer, no frena (nunca bloquea por un fallo de lectura).
-- `first-screen-branched-menu-build/AmountPad.jsx` + `amount-pad.css`: el «Amount Pad» de Kokonut UI (MIT) adaptado a los tokens de la
+- `first-screen-branched-menu-build/AmountPad.tsx` + `amount-pad.css`: el «Amount Pad» de Kokonut UI (MIT) adaptado a los tokens de la
   pantalla principal, sin Tailwind, lucide ni motion.
 
 ## Pruebas

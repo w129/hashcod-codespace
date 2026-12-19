@@ -43,8 +43,13 @@ pub mod pqa_permit;
 pub mod state_files;
 pub mod inbox;
 pub mod neural;
+pub mod gitdock;
+pub mod toolbook;
+pub mod twindesk;
 #[cfg(test)]
 pub mod r5_harness;
+#[cfg(test)]
+pub mod b2_harness;
 
 pub use reply::Reply;
 

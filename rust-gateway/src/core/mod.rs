@@ -43,8 +43,21 @@ pub mod pqa_permit;
 pub mod state_files;
 pub mod inbox;
 pub mod neural;
+pub mod file_code;
+pub mod hatch_share;
+pub mod files_cli;
+pub mod zlib_gzip;
+pub mod gitdock;
+pub mod toolbook;
+pub mod twindesk;
+pub mod api_php;
+pub mod php_text;
+pub mod filter_email;
+pub mod ai_access;
 #[cfg(test)]
 pub mod r5_harness;
+#[cfg(test)]
+pub mod b2_harness;
 
 pub use reply::Reply;
 

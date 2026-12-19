@@ -632,12 +632,17 @@ pub async fn router_prelude(state: &State, ctx: &mut Ctx) -> Step<()> {
             r.header("Access-Control-Max-Age", "600");
         }
         r.status = 204;
-        return Step::Halt(r);
+        // PHP's built-in server adds its default Content-type to a response that set none, a 204 included.
+        return Step::Halt(super::router_steps::with_default_content_type(r));
     }
     if ["/api/ai-access", "/api/ai-access/request", "/api/ai-access/status", "/api/intake"].contains(&path.as_str()) {
         return Step::Go(());
     }
-    // adminDeviceApi($uri) and the administrator's routes: the admin session is PHP's.
+    // adminDeviceApi($uri): its status read is answered in Rust (routes/admin_device_status.rs, which hands to PHP every
+    // case that would read the admin session); the rest of it and the administrator's routes: the admin session is PHP's.
+    if path == "/api/admin-device/status" {
+        return Step::Go(());
+    }
     if path.starts_with("/api/admin-device/") || admin_protected_path(&path) {
         return Step::Php;
     }

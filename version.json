@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.90.0",
+  "version": "200.90.1",
   "channel": "stable",
-  "publishedAt": "2026-12-19T19:03:57Z",
+  "publishedAt": "2026-12-19T19:32:49Z",
   "history": [
+    {
+      "version": "200.90.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T19:32:49Z",
+      "title": "Lápiz en «Mis notas»",
+      "changes": [
+        "La insignia de «Mis notas» en la barra lateral pasa de la letra N a un lápiz vectorial propio en blanco sobre azul, legible en claro y oscuro"
+      ]
+    },
     {
       "version": "200.90.0",
       "channel": "stable",
@@ -484,16 +493,6 @@
       "title": "Fondo Silver Gelatin, liquid glass y ShadowControl renombrado a Trader Assistant (TraderAssistant.cs)",
       "changes": [
         "Aplicado el gradiente diagonal Silver Gelatin (#F4F3EE -> #BAB8B1 -> #545558 -> #0D0E10) detrás de la trama de puntos en /ninjatrader8 (modo claro y adaptación nocturna en modo oscuro con PullCord), con superficies esmeriladas en encabezados flotantes y pie de página para mantener el contraste."
-      ]
-    },
-    {
-      "version": "200.67.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-15T15:55:00Z",
-      "title": "ShadowRiskControl (A entrada, Anular espera, Cerrar todo) y Reloj de Mercados por apertura de vela",
-      "changes": [
-        "Corregidos en ShadowRiskControl (RiskControlCash.cs) los botones «A entrada», «Anular espera» y «Cerrar todo»: cuenta por defecto inteligente (Chart Trader / cuenta activa / Sim101 en vez de Playback101), resolución automática de cuenta activa, cancelación de todas las órdenes en espera del instrumento (panel, Chart Trader y DOM), cierre atómico con account.Flatten(), soporte BuyToCover/SellShort y validación Bid/Ask para stops, reporte de rechazos vía OrderUpdate y transferencia limpia de liderazgo en ClaimManager al cambiar temporalidad.",
-        "Añadido en /ninjatrader8 el botón «Mercados» con el icono reloj Majesticons y modal en vivo de horarios de todos los mercados (CME Globex/NT8, NYSE/NASDAQ, Londres LSE, Frankfurt XETRA, Tokio TSE, Sídney ASX, Forex + solapamiento Londres–NY y Cripto 24/7) con cuenta regresiva por apertura de vela sincronizada a la sesión de cada mercado (1m, 3m, 5m, 15m, 30m, 1H, 4H, 1D), conversión automática a la zona horaria local y adaptación completa a modo claro y oscuro."
       ]
     }
   ]

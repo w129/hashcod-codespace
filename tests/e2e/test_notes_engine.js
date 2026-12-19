@@ -110,6 +110,10 @@ async function uiPhase({ base, cookies, alice }) {
     await tool.locator('.hnt-card', { hasText: 'Plan <b>Q1</b>' }).waitFor({ timeout: 15000 });
     await tool.locator('.hnt-codes-card').waitFor();
     assert.equal(await tool.locator('.hnt-crumbs-brand svg path').count(), 1, 'logo de Notion en la cabecera');
+    const avatar = tool.locator('.hnt-side-avatar');
+    assert.equal((await avatar.textContent()).trim(), '', '«Mis notas» ya no lleva la letra N');
+    assert.match(await avatar.locator('svg path').first().getAttribute('d'), /^M5\.34 14\.77/, '«Mis notas» lleva el lápiz propio');
+    assert.equal(await avatar.locator('svg').evaluate(el => getComputedStyle(el).color), 'rgb(255, 255, 255)', 'lápiz blanco');
     const newBtn = tool.locator('.hnt-home').getByRole('button', { name: 'Nueva página' });
     assert.equal(await newBtn.evaluate(el => getComputedStyle(el).paddingLeft), '12px', '«Nueva página» conserva su relleno');
     await checkButtons(page, 'inicio');

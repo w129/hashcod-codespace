@@ -97,7 +97,9 @@
 .hnt-side-scrim { display: none; }
 .hnt-side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 10px 4px 14px; }
 .hnt-side-space { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; min-width: 0; }
-.hnt-side-avatar { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: var(--hnt-fg); color: var(--hnt-bg); font-size: 12px; font-weight: 700; }
+/* «Mis notas»: lápiz blanco sobre azul fijo (el azul claro del modo oscuro no da 3:1 con el blanco; este sí en los dos temas) */
+.hnt-side-avatar { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 5px; background: #2383e2; color: #fff; }
+.hnt-side-avatar .hnt-ico { width: 15px; height: 15px; stroke-width: 2; }
 .hnt-side-private { display: flex; align-items: center; gap: 6px; margin: 0 14px 6px; color: var(--hnt-muted); font-size: 12px; }
 .hnt-side-private .hnt-ico { width: 13px; height: 13px; }
 .hnt-side-nav { display: grid; gap: 1px; padding: 4px 6px; }

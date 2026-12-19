@@ -28,6 +28,16 @@ const icon = (name: LucideName) => {
 /** Logo de Notion (marca de Notion Labs, Inc.), relleno en el color del texto: se lee en blanco y negro puros y a 16 px. */
 export const NotionLogo = (p: P) => <Svg nodes={NOTION_LOGO} solid {...p} />;
 
+/** Lápiz propio de «Mis notas» (no es de Lucide): forma diagonal centrada en la zona viva 20×20 (va de 3,75 a 20,25), cuerpo
+ *  de 5,5 de grueso con el extremo redondeado a radio 2 (el radio exterior del set), virola y cono separados por una línea
+ *  cada uno, sin la mina: a 16 px se empastaría. Uniones y remates redondos como el resto. */
+const PENCIL_MARK: readonly IconNode[] = [
+  ['path', { d: 'M5.34 14.77L14.89 5.22A2 2 0 0 1 17.72 5.22L18.78 6.28A2 2 0 0 1 18.78 9.11L9.23 18.66L3.75 20.25Z' }],
+  ['path', { d: 'M13.47 6.64L17.36 10.53' }],
+  ['path', { d: 'M5.34 14.77L9.23 18.66' }],
+];
+export const PencilMarkIcon = (p: P) => <Svg nodes={PENCIL_MARK} {...p} />;
+
 // Navegación y acciones
 export const NotesIcon = icon('notebook-pen');
 export const SearchIcon = icon('search');

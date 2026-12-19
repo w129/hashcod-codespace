@@ -19,6 +19,10 @@ pub mod security;
 pub mod gates;
 pub mod auth;
 pub mod hcs;
+pub mod journal;
+pub mod visits;
+pub mod peak_report;
+pub mod habit;
 
 pub use reply::Reply;
 

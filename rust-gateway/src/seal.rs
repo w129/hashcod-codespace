@@ -36,6 +36,11 @@ impl Secret {
         Secret(hasher.finalize().into())
     }
 
+    /// The derived 32-byte key itself (what `mldsaAccessSecret()` returns), for keys PHP derives from it (`hash_hkdf`).
+    pub fn key_bytes(&self) -> &[u8; 32] {
+        &self.0
+    }
+
     fn mac(&self, data: &[u8]) -> [u8; 32] {
         let mut mac = HmacSha256::new_from_slice(&self.0).expect("any key length works");
         mac.update(data);

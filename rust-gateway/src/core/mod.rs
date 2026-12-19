@@ -59,6 +59,7 @@ pub mod constancia_db;
 pub mod constancia_lib;
 pub mod constancia_public_db;
 pub mod file_body;
+pub mod admin_guard;
 pub mod app_files;
 pub mod gotrue;
 pub mod turnstile;

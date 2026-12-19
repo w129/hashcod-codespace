@@ -41,6 +41,7 @@ mod durable_objects;
 mod gateway;
 mod upload;
 mod admin_dashboard;
+mod admin_ops;
 mod constancia;
 mod constancia_public;
 mod public_paths;
@@ -122,6 +123,7 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = upload::route_for(path) { return Some(r); }
     if let Some(r) = pdf_extract::route_for(path) { return Some(r); }
     if let Some(r) = admin_dashboard::route_for(path) { return Some(r); }
+    if let Some(r) = admin_ops::route_for(path) { return Some(r); }
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
     if let Some(r) = constancia::route_for(path) { return Some(r); }
     if let Some(r) = constancia_public::route_for(path) { return Some(r); }
@@ -209,6 +211,7 @@ fn self_prelude(path: &str) -> bool {
     if upload::self_prelude(path) { return true; }
     if pdf_extract::self_prelude(path) { return true; }
     if admin_dashboard::self_prelude(path) { return true; }
+    if admin_ops::self_prelude(path) { return true; }
     false
 }
 

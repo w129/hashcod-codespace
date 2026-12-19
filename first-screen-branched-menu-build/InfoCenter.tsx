@@ -42,8 +42,10 @@ function openTool(tool) {
   if (tool.slot) return clickTarget(`button[data-slot="${tool.slot}"]`);
   window.dispatchEvent(new CustomEvent(tool.event)); return true;
 }
+// Hashcod Command ya no tiene botón en el centro (ahí está Notas): se abre con un evento cancelable que atiende entry.jsx.
+const openCommand = () => !window.dispatchEvent(new CustomEvent('hashcod:open-command', { cancelable: true }));
 function runCommand(source) {
-  if (!clickTarget('#d5CenterEmptyStateAction')) return false;
+  if (!openCommand()) return false;
   // La consola escucha este evento al montarse (HashcodCommandPane); se espera un fotograma a que abra.
   window.setTimeout(() => window.dispatchEvent(new CustomEvent('hashcod:command-run', { detail: { source } })), 250);
   return true;
@@ -125,7 +127,7 @@ function StartSection({ account, files, onClose }) {
       {!files?.count && <ActionButton onAction={go(() => clickTarget('#d5FileVaultTrigger'))}>Abrir Files</ActionButton>}
     </StepperItem>
     <StepperItem status="default" title="Léelo con Hashcod Command" description="Cada archivo crea su comando hashcod ver: ábrelo como texto en la consola, sin descargarlo.">
-      <ActionButton onAction={go(() => clickTarget('#d5CenterEmptyStateAction'))}>Abrir Hashcod Command</ActionButton>
+      <ActionButton onAction={go(openCommand)}>Abrir Hashcod Command</ActionButton>
     </StepperItem>
     <StepperItem status={doneTour() ? 'completed' : 'default'} title="Haz el tour guiado" description="Unos 3 minutos que señalan cada área de la pantalla. También está el manual en PDF.">
       <ActionButton onAction={go(() => clickTarget('#d5ManualTrigger'))}>{doneTour() ? 'Repetir el tour' : 'Abrir el manual'}</ActionButton>
@@ -207,7 +209,8 @@ function StatusSection({ open }) {
 
 const PLATFORM_TOOLS = [
   { id: 'files', label: 'Files', text: 'El almacén de tus archivos de trabajo; cada uno se abre con su propio código de acceso.', target: '#d5FileVaultTrigger' },
-  { id: 'command', label: 'Hashcod Command', text: 'La terminal propia: abre herramientas, consulta datos y lee tus archivos con hashcod ver.', target: '#d5CenterEmptyStateAction' },
+  { id: 'notes', label: 'Notas', text: 'Tus páginas al estilo Notion, privadas de tu cuenta; los códigos de Hashcod Send se guardan solos en «Códigos».', target: '#d5CenterEmptyStateAction' },
+  { id: 'command', label: 'Hashcod Command', text: 'La terminal propia: abre herramientas, consulta datos y lee tus archivos con hashcod ver.', open: openCommand },
   { id: 'pdf', label: 'Analizar PDF', text: 'Saca el texto, las tablas y la estructura de un PDF y publícalo en Files.', target: '#d5PdfExtractTrigger' },
   { id: 'forms', label: 'Formularios PSOT', text: '100 formularios PDF rellenables por categorías.', target: '#d5FormsTrigger' },
   { id: 'seal', label: 'Constancias de autoría', text: 'Certificados firmados y con sello de tiempo de tus obras; solo se envía la huella SHA-512.', target: '#d5SealTrigger' },
@@ -226,7 +229,7 @@ function ToolsSection({ onClose }) {
     <label className="ic-search"><Icon icon={Search01Icon} size={15} /><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Buscar una herramienta" aria-label="Buscar una herramienta" maxLength={60} /></label>
     {platform.length > 0 && <><p className="ic-eyebrow">En la pantalla principal</p>
       <ul className="ic-tools">{platform.map(tool => <li key={tool.id} className="ic-tool"><div><strong>{tool.label}</strong><p>{tool.text}</p></div>
-        <ActionButton label={`Abrir ${tool.label}`} onAction={open(() => clickTarget(tool.target))}>Abrir<Icon icon={ArrowRight01Icon} size={13} /></ActionButton></li>)}</ul></>}
+        <ActionButton label={`Abrir ${tool.label}`} onAction={open(() => tool.open ? tool.open() : clickTarget(tool.target))}>Abrir<Icon icon={ArrowRight01Icon} size={13} /></ActionButton></li>)}</ul></>}
     {toolbook.length > 0 && <><p className="ic-eyebrow">Toolbook · {TOOL_TARGETS.length} herramientas</p>
       <ul className="ic-tools ic-tools--grid">{toolbook.map(tool => <li key={tool.id} className="ic-tool"><div><strong>{tool.label}</strong>
         <p>{BROWSER_ONLY.has(tool.id) ? 'Trabaja solo en tu navegador.' : tool.slot ? 'Se abre en el Toolbook con los permisos de tu plan.' : 'Se abre en su propia ventana.'}</p>
@@ -253,7 +256,7 @@ function FilesSection({ files, onClose }) {
     </ul>
     <div className="ic-actions">
       <ActionButton primary onAction={go(() => clickTarget('#d5FileVaultTrigger'))}>Abrir Files</ActionButton>
-      <ActionButton onAction={go(() => clickTarget('#d5CenterEmptyStateAction'))}>Ver fichas en Hashcod Command</ActionButton>
+      <ActionButton onAction={go(openCommand)}>Ver fichas en Hashcod Command</ActionButton>
     </div>
   </>;
 }

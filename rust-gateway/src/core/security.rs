@@ -682,14 +682,14 @@ pub fn apply_headers(ctx: &mut Ctx) -> Step<()> {
     let nonce = new_nonce();
     let csp = format!(
         "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; \
-         img-src 'self' data: blob: https://avatars.githubusercontent.com https://images.unsplash.com https://img.icons8.com https://tiles.openfreemap.org {providers}; \
+         img-src 'self' data: blob: https://avatars.githubusercontent.com https://images.unsplash.com https://img.icons8.com https://tiles.openfreemap.org https://i.ytimg.com https://i.vimeocdn.com {providers}; \
          font-src 'self' data: https://fonts.gstatic.com; \
          style-src 'self' 'nonce-{nonce}' https://fonts.googleapis.com; \
          style-src-attr 'unsafe-inline'; \
          script-src 'self' 'nonce-{nonce}' 'wasm-unsafe-eval' https://challenges.cloudflare.com {JSDELIVR_SCRIPT_SOURCES}; \
          script-src-attr 'none'; \
          connect-src {connect}; \
-         frame-src 'self' https://challenges.cloudflare.com https://apps.p.hashcodcodespace.dev{deskcomm}; \
+         frame-src 'self' https://challenges.cloudflare.com https://apps.p.hashcodcodespace.dev https://www.youtube-nocookie.com https://player.vimeo.com{deskcomm}; \
          worker-src 'self' blob:; \
          media-src 'self' blob:;",
         providers = providers.join(" "),

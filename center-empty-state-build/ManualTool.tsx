@@ -24,7 +24,7 @@ const parentOf = (selector, levels = 1) => () => { let n = document.querySelecto
 export const TOUR_STEPS = [
   { id: 'welcome', title: 'Bienvenido a Hashcod Codespace', text: 'Te enseño cada parte de la plataforma en unos 3 minutos. Usa las flechas del teclado o los botones; puedes salir cuando quieras con Esc.' },
   { id: 'island', find: q('[aria-label="Abrir Hashcod Codespace"]'), title: 'La barra Hashcod Codespace', text: 'Arriba del todo. Pulsándola se abre un panel con Música (tu banda sonora local), Enfoque, Notas, Utilidades y Ajustes.', open: true },
-  { id: 'command', find: q('#d5CenterEmptyStateAction'), title: 'Hashcod Command', text: 'La terminal propia de la plataforma: escribe comandos como «hashcod ayuda» para abrir herramientas o consultar datos, y guarda bloques de código en tu espacio de trabajo.', open: true },
+  { id: 'notes', find: q('#d5CenterEmptyStateAction'), title: 'Notas', text: 'Tus páginas al estilo Notion, privadas de tu cuenta: escribe, pulsa «/» para elegir bloques (títulos, listas, código, ecuaciones, vídeos) y cada código de Hashcod Send se guarda solo en «Códigos». Hashcod Command se abre desde «Nuevo» › «Nuevo comando» en el menú lateral.' },
   { id: 'tokenization', find: q('#d5ExpandingAction1'), title: 'Tokenización, Ubicación y Roles', text: '«Tokenización» envía uno de tus archivos para que el administrador lo tokenice. A su lado están la Ubicación en tiempo real y el Editor de roles y skills para la IA.', open: true },
   { id: 'pages', find: parentOf('[aria-label="Página 1"]'), title: 'La barra de acciones', text: 'Anterior · 1 · 2 · 3 · Siguiente: cada página muestra otro grupo de botones rápidos a la derecha.' },
   { id: 'quick', find: q('#d5FileVaultTrigger'), title: 'Tus archivos (Files)', text: 'El almacén de tus archivos de trabajo. Arrastra archivos aquí; luego aparecen en el panel Files y los usan las herramientas.', open: true },
@@ -50,7 +50,7 @@ const CHAPTERS = [
     <p>Entra en <b>https://hashcodcodespace.dev</b> con tu cuenta y acepta los términos la primera vez. Debajo de «Ver planes de Premium+» verás el estado de tu plan.</p>
     <p>La plataforma no funciona con VPN, proxy o Tor: desactívalos si ves el aviso.</p></> },
   { id: 'home', title: 'La pantalla principal', step: 'island', body: <>
-    <p>Arriba, la barra <b>Hashcod Codespace</b>. Debajo, <b>Hashcod Command</b>, la <b>barra de acciones</b> (páginas 1, 2 y 3), el panel <b>Files</b> y el <b>Gitbook</b>. A la derecha, el panda, el puntero y Hashcod Cloud; abajo, <b>Control IA</b>.</p></> },
+    <p>Arriba, la barra <b>Hashcod Codespace</b>. Debajo, <b>Notas</b>, la <b>barra de acciones</b> (páginas 1, 2 y 3), el panel <b>Files</b> y el <b>Gitbook</b>. A la derecha, el panda, el puntero y Hashcod Cloud; abajo, <b>Control IA</b>.</p></> },
   { id: 'files', title: 'Archivos', step: 'quick', body: <>
     <ul><li><b>Files</b>: tus archivos de trabajo.</li><li><b>Hashcod Cloud</b>: guardar para siempre (Premium+).</li><li><b>Enviar archivos</b>: de un dispositivo a otro con un código, durante 24 horas.</li></ul></> },
   { id: 'toolbook', title: 'El Gitbook', step: 'toolbook', body: <>

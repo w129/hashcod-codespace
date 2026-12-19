@@ -697,7 +697,7 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(centerPosition.launcherIconCount,1,'there must be only one Hatch launcher icon');
     assert.equal(centerPosition.iconViewBox,'0 0 48 48','retained launcher icon must preserve its supplied viewBox');
     assert.equal(centerPosition.iconWidth,'30px','launcher icon must keep the adapted 30px size');
-    assert.equal(centerPosition.button,'Hashcod Command','Open Hatch action label changed');
+    assert.equal(centerPosition.button,'Notas','the center action is Notas (Hashcod Command opens from the side menu event)');
     assert.equal(centerPosition.expandingGroupCount,1,'there must be exactly one ExpandingButtonGroup beside Open Hatch');
     assert.equal(centerPosition.expandingItemCount,3,'ExpandingButtonGroup exposes Tokenización, Ubicación (Aleph) and the skill editor (request review moved to the admin dashboard)');
     assert(centerPosition.expandingLeft>centerPosition.actionRight,'ExpandingButtonGroup must remain to the right of Open Hatch');
@@ -712,7 +712,7 @@ async function waitFor(page,predicate,arg,options){
     await page.locator('#d5FileVaultClose').click();
     await page.waitForSelector('#d5FileVault',{state:'detached',timeout:5000});
 
-    await page.locator('#d5CenterEmptyStateAction').click();
+    assert.equal(await page.evaluate(()=>!window.dispatchEvent(new CustomEvent('hashcod:open-command',{cancelable:true}))),true,'entry.jsx must handle hashcod:open-command');
     await page.waitForSelector('#d5HatchCodeEditor',{state:'visible',timeout:5000});
     await page.waitForSelector('#d5HatchBackdrop',{state:'visible',timeout:5000});
     // Hashcod Command opens with the console and the file cards; the code blocks show with «Mostrar bloques».
@@ -991,7 +991,7 @@ async function waitFor(page,predicate,arg,options){
     await page.waitForSelector('#d5HatchCodeEditor',{state:'detached',timeout:5000});
     assert.equal(await page.evaluate(()=>document.body.classList.contains('hashcod-hatch-open')),false,'Escape must clear Hatch modal state');
 
-    await page.locator('#d5CenterEmptyStateAction').click();
+    assert.equal(await page.evaluate(()=>!window.dispatchEvent(new CustomEvent('hashcod:open-command',{cancelable:true}))),true,'entry.jsx must handle hashcod:open-command');
     await page.waitForSelector('#d5HatchCodeEditor',{state:'visible',timeout:5000});
     assert.equal((await page.locator('#d5HatchCodeInput').inputValue()).endsWith('// hatch editable'),true,'React code must survive close and reopen');
     assert.equal((await page.locator('#d5JavaScriptHatchCodeInput').inputValue()).endsWith('// javascript hatch editable'),true,'JavaScript code must survive close and reopen in the same Hatch');

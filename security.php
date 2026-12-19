@@ -151,7 +151,7 @@ function securityApplyHeaders() {
             "frame-ancestors 'none'; " .
             "object-src 'none'; " .
             "form-action 'self'; " .
-            "img-src 'self' data: blob: https://avatars.githubusercontent.com https://images.unsplash.com https://img.icons8.com https://tiles.openfreemap.org " . implode(' ', securityCspProviderOrigins()) . "; " .
+            "img-src 'self' data: blob: https://avatars.githubusercontent.com https://images.unsplash.com https://img.icons8.com https://tiles.openfreemap.org https://i.ytimg.com https://i.vimeocdn.com " . implode(' ', securityCspProviderOrigins()) . "; " .
             "font-src 'self' data: https://fonts.gstatic.com; " .
             "style-src 'self' 'nonce-" . securityCspNonce() . "' https://fonts.googleapis.com; " .
             // Layout attributes across the shell. Removing this is the migration in SECURITY.md. script-src-attr 'none' still blocks event handlers.
@@ -159,7 +159,7 @@ function securityApplyHeaders() {
             "script-src 'self' 'nonce-" . securityCspNonce() . "' 'wasm-unsafe-eval' https://challenges.cloudflare.com " . securityCspJsdelivrScriptSources() . "; " .
             "script-src-attr 'none'; " .
             "connect-src " . securityCspConnectSources() . "; " .
-            "frame-src 'self' https://challenges.cloudflare.com https://apps.p.hashcodcodespace.dev" . (securityDeskcommFrameSource() !== '' ? ' ' . securityDeskcommFrameSource() : '') . "; " .
+            "frame-src 'self' https://challenges.cloudflare.com https://apps.p.hashcodcodespace.dev https://www.youtube-nocookie.com https://player.vimeo.com" . (securityDeskcommFrameSource() !== '' ? ' ' . securityDeskcommFrameSource() : '') . "; " .
             "worker-src 'self' blob:; " .
             "media-src 'self' blob:;"
         );

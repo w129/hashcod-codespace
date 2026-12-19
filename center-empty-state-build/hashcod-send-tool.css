@@ -118,6 +118,17 @@
 .hsd-sent-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .hsd-sent-label { margin: 0; color: var(--hsd-ink-soft); font-size: 12.5px; font-weight: 500; }
 .hsd-sent-copy { display: flex; }
+/* Pasos automáticos tras enviar (patrón de lista de estado inspirado en Watermelon UI, con los tokens de Hashcod Send). */
+.hsd-auto { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--hsd-ink); }
+.hsd-auto li { display: flex; align-items: center; gap: 8px; min-height: 24px; animation: hsd-auto-in 220ms ease-out both; }
+.hsd-auto li + li { animation-delay: 90ms; }
+.hsd-auto-dot { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--hsd-accent) 14%, transparent); }
+.hsd-auto li[data-ok="false"] .hsd-auto-dot { background: color-mix(in srgb, #b7791f 16%, transparent); color: #8a5a12; }
+.hsd-auto-dot svg { width: 12px; height: 12px; fill: none; stroke: var(--hsd-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hsd-auto li[data-ok="false"] .hsd-auto-dot svg { stroke: currentColor; }
+.hsd-auto-link { padding: 0; border: 0; background: none; color: var(--hsd-accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.hsd-auto-link:focus-visible { outline: 2px solid var(--hsd-accent); outline-offset: 2px; border-radius: 3px; }
+@keyframes hsd-auto-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 .hsd-qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .hsd-qr img, .hsd-qr-ph { width: 176px; height: 176px; border-radius: 12px; border: 1px solid var(--hsd-line); background: var(--hsd-wash); display: block; }
 .hsd-qr figcaption { color: var(--hsd-muted); font-size: 11.5px; }
@@ -233,4 +244,5 @@
 @media (prefers-reduced-motion: reduce) {
   .hsd-tile-wait { animation: none; }
   .hsd-copy-icons svg, .hsd-drop, .hsd-tab-pill { transition: none; }
+  .hsd-auto li { animation: none; }
 }

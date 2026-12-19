@@ -73,6 +73,7 @@ if ($action === 'finish') {
     $meta = hsendOwnedOrFail($code, $input('ownerToken'));
     $done = hsendFinish($code, $meta);
     if (!$done['ok']) hcsJson($done, 400);
+    // Con sesión de cuenta, el gateway de Rust guarda el código en Notas › Códigos y añade savedToNotes (rust-gateway/src/notes.rs).
     hcsJson(['ok' => true, 'package' => hsendPublicView($code, $done['meta'])]);
 }
 

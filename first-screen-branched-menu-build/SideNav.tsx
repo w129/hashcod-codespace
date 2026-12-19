@@ -352,7 +352,8 @@ export default function SideNav({ panels, section, onSection, onNavigate, compac
   </Fold>;
 
   const createItems = [
-    { id: 'command', label: 'Nuevo comando', icon: <Icon name="commands" />, run: () => { if (!clickTarget('#d5CenterEmptyStateAction')) openSection('info-commands'); } },
+    { id: 'command', label: 'Nuevo comando', icon: <Icon name="commands" />, run: () => { if (window.dispatchEvent(new CustomEvent('hashcod:open-command', { cancelable: true }))) openSection('info-commands'); } },
+    { id: 'notes', label: 'Nueva nota', icon: <Icon name="documents" />, run: () => { if (window.dispatchEvent(new CustomEvent('hashcod:open-notes', { cancelable: true }))) openSection('info-tools'); } },
     { id: 'documents', label: 'Nuevo documento', icon: <Icon name="documents" />, run: () => go('documents', null) },
     { id: 'files', label: 'Subir a Files', icon: <Icon name="upload" />, run: () => { if (!clickTarget('#d5FileVaultTrigger')) openSection('info-files'); } },
     { id: 'chat', label: 'Chat con una IA', icon: aiLogo(AIS[0]), run: () => openAi(AIS[0]) },

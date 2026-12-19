@@ -234,7 +234,12 @@ function SendPanel({ onShowCode, markdownOnly=false, initialFile=null }) {
       writeRecent([entry, ...readRecent().filter(r => r.code !== entry.code)]);
       files.forEach(f => f.previewUrl && URL.revokeObjectURL(f.previewUrl));
       setFiles([]); setNote(''); setPhase('pick');
-      onShowCode({ ...entry, package: result.package });
+      // El código se copia solo al terminar. Algunos navegadores (Firefox, Safari) piden un clic para escribir en el
+      // portapapeles; si lo rechazan, la tarjeta lo dice y queda el botón «Copiar código».
+      let copied = false;
+      try { await navigator.clipboard.writeText(result.code); copied = true; } catch { copied = false; }
+      if (result.savedToNotes) window.dispatchEvent(new CustomEvent('hashcod:notes-changed'));
+      onShowCode({ ...entry, package: result.package, copied, savedToNotes: result.savedToNotes, notesReason: result.notesReason });
     } catch (e) {
       if (controller.created) deletePackage(controller.created.code, controller.created.ownerToken).catch(() => {});
       setPhase('pick');
@@ -327,6 +332,27 @@ function noteOf(pkg) {
   return { note: pkg?.note || '', revision: pkg?.noteRevision || 0, updatedAt: pkg?.noteUpdatedAt || 0 };
 }
 
+// Qué pasó solo al terminar la subida: copia al portapapeles y guardado en Notas › Códigos. Cada paso dice la verdad:
+// si el navegador no dejó copiar o no hay sesión de cuenta, se indica en lugar de marcarlo como hecho.
+function AutoSteps({ entry }) {
+  if (entry.copied === undefined) return null;
+  const openNotes = () => window.dispatchEvent(new CustomEvent('hashcod:open-notes', { cancelable: true }));
+  return <ul className="hsd-auto" aria-label="Qué se hizo automáticamente">
+    <li data-ok={entry.copied ? 'true' : 'false'}>
+      <span className="hsd-auto-dot" aria-hidden="true">{entry.copied ? <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg> : <svg viewBox="0 0 24 24"><path d="M12 7v6m0 4v.01" /></svg>}</span>
+      {entry.copied ? 'Código copiado al portapapeles' : 'Tu navegador no dejó copiarlo solo: pulsa «Copiar código»'}
+    </li>
+    <li data-ok={entry.savedToNotes ? 'true' : 'false'}>
+      <span className="hsd-auto-dot" aria-hidden="true">{entry.savedToNotes ? <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg> : <svg viewBox="0 0 24 24"><path d="M12 7v6m0 4v.01" /></svg>}</span>
+      {entry.savedToNotes
+        ? <>Guardado en <button type="button" className="hsd-auto-link" onClick={openNotes}>Notas › Códigos</button>, solo lo ve tu cuenta</>
+        : entry.notesReason === 'signin'
+          ? 'No se guardó en Notas: inicia sesión con tu cuenta para guardar tus códigos'
+          : 'Notas no respondió y no se guardó; tu código sigue aquí, en esta tarjeta'}
+    </li>
+  </ul>;
+}
+
 function SentCard({ entry, onBack }) {
   const [qr, setQr] = useState('');
   const [status, setStatus] = useState({ downloads: 0, gone: false });
@@ -379,6 +405,7 @@ function SentCard({ entry, onBack }) {
         <p className="hsd-sent-label">Código del paquete</p>
         <CodeDisplay code={entry.code} />
         <div className="hsd-sent-copy"><CopyButton text={entry.code} label="Copiar código" /></div>
+        <AutoSteps entry={entry} />
         <p className="hsd-muted">En el otro dispositivo, abre Enviar archivos en la Toolbook, toca Recibir y escribe este código. Vence en {timeLeft(entry.expiresAt, now)}.</p>
         <div className="hsd-link"><span className="hsd-link-text">{link}</span><CopyButton text={link} label="Copiar enlace" className="hsd-copy--solid" /></div>
       </div>

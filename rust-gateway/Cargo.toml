@@ -35,6 +35,10 @@ rusqlite = { version = "0.37", features = ["bundled"] }
 ring = "0.17"
 # bcrypt for the File Vault access codes (core/file_vault.rs): the same $2y$ hashes PHP's password_hash(PASSWORD_BCRYPT) writes.
 bcrypt = { version = "0.15", default-features = false, features = ["std"] }
+# Notas (src/notes.rs, docs/NOTES.md): https con TLS mutuo hacia el motor de Notas (certificado de cliente del gateway).
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-pemfile = "2"
+webpki-roots = "1"
 
 [profile.release]
 opt-level = 3

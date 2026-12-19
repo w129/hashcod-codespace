@@ -224,14 +224,20 @@ pub async fn answer(state: &State, req: Request<Incoming>) -> Result<Response<Bo
     if matches!(req.uri().path(), "/api/pdf-extract" | "/api/pdf-extract/status") && !route_off(req.uri().path()) {
         return pdf_extract::answer(state, req).await;
     }
+    dispatch(state, req.map(|b| b.boxed())).await
+}
+
+/// The routes table for a request whose body is already a `Body` (also used by src/notes.rs, which reads Hashcod Send's
+/// JSON first). `Err` hands the request back (body intact), to be passed to PHP.
+pub async fn dispatch(state: &State, req: Request<Body>) -> Result<Response<Body>, Request<Body>> {
     let path = req.uri().path().to_string();
-    let Some(route) = route_for(&path).filter(|_| !route_off(&path)) else { return Err(req.map(|b| b.boxed())) };
+    let Some(route) = route_for(&path).filter(|_| !route_off(&path)) else { return Err(req) };
 
     // Read the body only when its size is declared and within the route's limit; otherwise PHP reads it.
     let declared = req.headers().get(CONTENT_LENGTH).and_then(|v| v.to_str().ok()).and_then(|v| v.trim().parse::<usize>().ok());
     let has_body = !matches!(*req.method(), Method::GET | Method::HEAD | Method::OPTIONS) || declared.unwrap_or(0) > 0;
     if has_body && declared.map_or(true, |n| n > route.max_body) {
-        return Err(req.map(|b| b.boxed()));
+        return Err(req);
     }
     let (parts, body) = req.into_parts();
     let bytes = if has_body {

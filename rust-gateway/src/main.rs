@@ -23,7 +23,9 @@ use tokio::net::TcpListener;
 type Body = BoxBody<Bytes, hyper::Error>;
 
 mod core;
+mod https;
 mod jobs;
+mod notes;
 mod routes;
 #[allow(dead_code)] // used by the routes that read the platform's signed cookies (next steps)
 mod seal;
@@ -103,6 +105,13 @@ pub async fn proxy(state: &State, req: Request<Body>) -> Response<Body> {
 async fn handle(state: Arc<State>, peer: std::net::IpAddr, mut req: Request<Incoming>) -> Result<Response<Body>, Infallible> {
     req.extensions_mut().insert(Peer(peer));
     jobs::tick();   // C# background jobs, at most once per slot, never in the way of this request
+    // Notas (src/notes.rs): la puerta de Caddy y el guardado de los códigos de Hashcod Send, sin PHP.
+    if req.uri().path() == "/api/notes-gate" {
+        return Ok(notes::gate(&req).await);
+    }
+    if req.uri().path() == "/api/hashcod-send" && notes::is_send_json(&req) {
+        return Ok(notes::send(&state, req).await);
+    }
     match routes::answer(&state, req).await {
         Ok(response) => Ok(response),
         Err(req) => Ok(proxy(&state, req).await),

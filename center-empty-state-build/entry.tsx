@@ -58,6 +58,7 @@ const DesignSystemTool = lazyTool(() => import('./DesignSystemTool'));
 const OpenFilmTool = lazyTool(() => import('./OpenFilmTool'));
 import { SEND_LINK_PARAM } from './hashcod-send/link-param.js';
 const HashcodSendTool = lazyTool(() => import('./HashcodSendTool'));
+const NotesTool = lazyTool(() => import('./notes/NotesTool'));
 const BackendTool = lazyTool(() => import('./BackendTool'));
 const DrawdbTool = lazyTool(() => import('./DrawdbTool'));
 const PackTool = lazyTool(() => import('./PackTool'));
@@ -88,6 +89,7 @@ import { buildRunCommand } from './hatch-run-command';
 import EXTRA_LANGUAGE_TABLETS from './hatch-extra-languages-data';
 import { Separator } from './animate-ui/separator-radix';
 import { ComponentIcon } from 'lucide-react';
+import { NotesIcon } from './notes/icons';
 
 // Each tool below loads in its own file the first time it is opened, instead of inside the start-screen bundle
 // (docs/PERFORMANCE.md). Nothing changes on screen: the tool renders exactly as before once its file arrives.
@@ -2555,10 +2557,23 @@ function CenterWorkspaceEmptyState() {
   const tools = pro || trial;
   const addons = useAddons();
   useEffect(() => {
-    if (!subscriptionPending && !pro) { setHatchOpen(false); setTokenizationOpen(false); setSkillChatOpen(false); }
+    if (!subscriptionPending && !pro) { setHatchOpen(false); setNotesOpen(false); setTokenizationOpen(false); setSkillChatOpen(false); }
   }, [pro, subscriptionPending]);
   const requirePaid = action => { if (pro) action(); else window.dispatchEvent(new CustomEvent('hashcod:pro-required')); };
+  // Hashcod Command ya no tiene botón propio en el centro (ahí está Notas): se abre con este evento desde el menú lateral, el
+  // centro de información y WebMCP. Notas también se puede abrir con un evento (p. ej. desde Hashcod Send).
+  const requirePaidRef = useRef(requirePaid);
+  requirePaidRef.current = requirePaid;
+  useEffect(() => {
+    // preventDefault avisa a quien despacha (evento cancelable) que alguien lo atendió; si nadie escucha, usa su alternativa.
+    const command = event => { event.preventDefault(); requirePaidRef.current(() => setHatchOpen(true)); };
+    const notes = event => { event.preventDefault(); requirePaidRef.current(() => setNotesOpen(true)); };
+    window.addEventListener('hashcod:open-command', command);
+    window.addEventListener('hashcod:open-notes', notes);
+    return () => { window.removeEventListener('hashcod:open-command', command); window.removeEventListener('hashcod:open-notes', notes); };
+  }, []);
   const [hatchOpen, setHatchOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false); // Notas (notes/NotesTool.tsx), en el lugar del antiguo botón «Hashcod Command»
   const [tokenizationOpen, setTokenizationOpen] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
   const [skillChatOpen, setSkillChatOpen] = useState(false);
@@ -2633,14 +2648,13 @@ function CenterWorkspaceEmptyState() {
               id="d5CenterEmptyStateAction"
               className="hashcod-empty-state-action"
               type="button"
+              data-tool="notes"
               aria-haspopup="dialog"
-              aria-expanded={hatchOpen ? "true" : "false"}
-              onClick={() => requirePaid(() => setHatchOpen(true))}
+              aria-expanded={notesOpen ? "true" : "false"}
+              onClick={() => requirePaid(() => setNotesOpen(true))}
             >
-              <svg className="hashcod-empty-state-action-icon" viewBox="0 0 134 134" aria-hidden="true" focusable="false">
-                <path d="m75.042 46.579.027-13.03c.018-8.886-3.499-17.415-9.776-23.705s-14.798-9.825-23.685-9.825c-2.858 0-5.77 0-8.622 0-18.251 0-33.135 14.626-33.455 32.874-.601 34.24-1.613 91.98-1.613 91.98-.059 3.37 1.918 6.444 5.008 7.788 3.091 1.344 6.688.694 9.112-1.647l46.316-44.718.014 13.63c.019 18.467 14.994 33.426 33.46 33.426h8.264c8.874 0 17.385-3.525 23.66-9.8s9.8-14.786 9.8-23.66c0-34.292 0-91.54 0-91.54 0-3.367-2.027-6.404-5.137-7.696-3.11-1.291-6.692-.584-9.078 1.793zm41.844-18.161v71.474c-.001 4.454-1.77 8.726-4.919 11.875-3.15 3.149-7.421 4.919-11.875 4.919h-8.264c-9.268 0-16.784-7.509-16.794-16.777 0 0-.03-29.766-.03-29.766zm-58.484 5.096-.061 29.627s-43.406 41.909-43.406 41.909 1.26-71.865 1.26-71.865c.16-9.159 7.631-16.499 16.791-16.499h8.622c4.46 0 8.737 1.774 11.888 4.931 3.15 3.157 4.915 7.437 4.906 11.897z" />
-              </svg>
-              Hashcod Command
+              <NotesIcon className="hashcod-empty-state-action-icon hashcod-empty-state-action-icon--line" />
+              Notas
             </button>
 
             <ExpandingButtonGroup
@@ -2668,6 +2682,7 @@ function CenterWorkspaceEmptyState() {
         open={hatchOpen}
         onClose={() => setHatchOpen(false)}
       />
+      {notesOpen && <NotesTool onClose={() => setNotesOpen(false)} />}
       {skillChatOpen && <SkillChat onClose={() => setSkillChatOpen(false)} />}
       {locationOpen && <LocationTool onClose={() => setLocationOpen(false)} />}
       <WebMCPStatus />

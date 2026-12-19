@@ -60,6 +60,7 @@ const AIS = ['claude', 'chatgpt', 'gemini', 'mistral', 'deepseek', 'grok', 'meta
     assert.equal(await page.evaluate(() => [...document.querySelectorAll('.hcs, .hcs *')].filter(n => parseFloat(getComputedStyle(n).borderTopLeftRadius) > 0).length), 0, 'sin bordes redondeados');
     assert.equal(await page.evaluate(() => { const i = document.querySelector('.hcs-head .hcs-wordmark'); return i.complete && i.naturalWidth > 0; }), true, 'el logotipo en cursiva carga arriba');
     assert.equal(await page.locator('.hc-ai-orbit').count(), 0, 'la barra flotante ya no se carga');
+    await page.locator('.hashcod-empty-state-actions-row').first().waitFor({ timeout: 30000 });   // la fila central monta después de la barra
     const geo = await page.evaluate(() => {
       const box = s => document.querySelector(s).getBoundingClientRect();
       const card = box('.hcs'), row = box('.hashcod-empty-state-actions-row'), foot = box('.hcs-foot');

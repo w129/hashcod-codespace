@@ -472,7 +472,129 @@ async fn d4parity_consigna() {
     both(&p, direct, "bad signature head", "HEAD", "/l8/c/ABCDE.abcdefghijklmnop", &h, b"", no_nonce, &mut out).await;
     both(&p, direct, "post", "POST", &good, &h, b"", no_nonce, &mut out).await;
     both(&p, direct, "options", "OPTIONS", &good, &h, b"", no_nonce, &mut out).await;
-    assert!(p.rust(direct, "GET", &good, &h, b"").await.is_none(), "a signed download is PHP's");
+    assert!(out.is_empty(), "PHP and Rust differ:\n{}", out.join("\n\n"));
+}
+
+/// A fake FileCodeBox over HTTPS (Python's http.server + ssl) with a certificate made as `consignaTlsEnsure` makes it.
+const FAKE_FILECODEBOX: &str = r#"
+import http.server, ssl, sys
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_GET(self):
+        code = self.path.split('code=')[-1]
+        if code == 'FILE1':
+            body = b'hola consigna\n'
+            self.send_response(200); self.send_header('Content-Type', 'text/plain; charset=utf-8')
+            self.send_header('Content-Disposition', 'attachment; filename="clave.txt"'); self.send_header('Content-Length', str(len(body)))
+            self.end_headers(); self.wfile.write(body)
+        elif code == 'BIN22':
+            self.send_response(200); self.send_header('Content-Type', 'weird type')
+            self.send_header('Content-Disposition', 'ATTACHMENT; filename="x.bin"'); self.end_headers(); self.wfile.write(bytes(range(256)) * 40)
+        elif code == 'EMPTY':
+            self.send_response(200); self.send_header('Content-Disposition', 'attachment; filename="e"'); self.send_header('Content-Length', '0'); self.end_headers()
+        elif code == 'ERR500':
+            body = b'{"detail":"boom"}'
+            self.send_response(500); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
+        else:
+            body = b'{"code":404,"message":"no existe"}'
+            self.send_response(200); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
+ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+ctx.load_cert_chain(sys.argv[2] + '/cert.pem', sys.argv[2] + '/key.pem')
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', int(sys.argv[1])), H)
+srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+srv.serve_forever()
+"#;
+
+/// `consignaTlsEnsure()`'s certificate, in `dir`.
+fn make_cert(dir: &std::path::Path) {
+    std::fs::create_dir_all(dir).unwrap();
+    let st = Command::new("openssl")
+        .args(["req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes", "-days", "3650", "-subj", "/CN=127.0.0.1"])
+        .args(["-addext", "subjectAltName=IP:127.0.0.1", "-addext", "basicConstraints=critical,CA:TRUE", "-keyout"])
+        .arg(dir.join("key.pem"))
+        .arg("-out")
+        .arg(dir.join("cert.pem"))
+        .output()
+        .unwrap();
+    assert!(st.status.success(), "{}", String::from_utf8_lossy(&st.stderr));
+}
+
+struct Server(std::process::Child);
+impl Drop for Server {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
+fn fake_filecodebox(root: &std::path::Path, certs: &std::path::Path) -> (Server, u16) {
+    let script = root.join("fake_filecodebox.py");
+    std::fs::write(&script, FAKE_FILECODEBOX).unwrap();
+    let port = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+    let child = Command::new("python3").arg("-I").arg(&script).arg(port.to_string()).arg(certs).current_dir(root).spawn().unwrap();
+    for _ in 0..200 {
+        if std::net::TcpStream::connect(("127.0.0.1", port)).is_ok() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(25));
+    }
+    (Server(child), port)
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore]
+async fn d4parity_consigna_download() {
+    if !in_child() {
+        return;
+    }
+    let root = tempfile::tempdir().unwrap();
+    let (good, other) = (root.path().join("tls"), root.path().join("other"));
+    make_cert(&good);
+    make_cert(&other);
+    let (_s1, port) = fake_filecodebox(root.path(), &good);
+    let (_s2, wrong_port) = fake_filecodebox(root.path(), &other);
+    let mut key = [0u8; 32];
+    for (i, pair) in DATA_KEY.as_bytes().chunks(2).enumerate() {
+        key[i] = u8::from_str_radix(std::str::from_utf8(pair).unwrap(), 16).unwrap();
+    }
+    let link = |code: &str| format!("/c/{code}.{}", core::consigna::sign(&key, code));
+    let h = [("Host", HOST), ("X-Forwarded-For", "10.5.0.2")];
+    let mut out = Vec::new();
+    let url = format!("https://127.0.0.1:{port}");
+    let dir = good.to_string_lossy().into_owned();
+    let p = pair(&[("HASHCOD_CONSIGNA_URL", url.as_str()), ("HASHCOD_CONSIGNA_TLS_DIR", dir.as_str())]).await;
+    let mut seen = Vec::new();
+    for code in ["FILE1", "BIN22", "EMPTY", "ERR500", "NOPE1"] {
+        for method in ["GET", "HEAD"] {
+            let r = both(&p, direct, &format!("{method} {code}"), method, &link(code), &h, b"", no_nonce, &mut out).await;
+            seen.push((r.status, r.body.len()));
+        }
+    }
+    assert_eq!(seen, vec![(200, 14), (200, 0), (200, 10240), (200, 0), (404, 692), (404, 0), (404, 692), (404, 0), (404, 692), (404, 0)], "PHP's answers");
+    drop(p);
+    // A server with another certificate: curl refuses it.
+    let url = format!("https://127.0.0.1:{wrong_port}/");
+    let p = pair(&[("HASHCOD_CONSIGNA_URL", url.as_str()), ("HASHCOD_CONSIGNA_TLS_DIR", dir.as_str())]).await;
+    let r = both(&p, direct, "other certificate", "GET", &link("FILE1"), &h, b"", no_nonce, &mut out).await;
+    assert_eq!(r.status, 503);
+    drop(p);
+    // Nobody listening.
+    let closed = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+    let url = format!("https://127.0.0.1:{closed}");
+    let p = pair(&[("HASHCOD_CONSIGNA_URL", url.as_str()), ("HASHCOD_CONSIGNA_TLS_DIR", dir.as_str())]).await;
+    both(&p, direct, "unreachable", "GET", &link("FILE1"), &h, b"", no_nonce, &mut out).await;
+    drop(p);
+    // No certificate, or an address that is not https: refused before the call.
+    let missing = root.path().join("missing").to_string_lossy().into_owned();
+    let p = pair(&[("HASHCOD_CONSIGNA_URL", "https://127.0.0.1:1"), ("HASHCOD_CONSIGNA_TLS_DIR", missing.as_str())]).await;
+    both(&p, direct, "no certificate", "GET", &link("FILE1"), &h, b"", no_nonce, &mut out).await;
+    drop(p);
+    let p = pair(&[("HASHCOD_CONSIGNA_URL", "http://127.0.0.1:1"), ("HASHCOD_CONSIGNA_TLS_DIR", dir.as_str())]).await;
+    both(&p, direct, "plain http", "GET", &link("FILE1"), &h, b"", no_nonce, &mut out).await;
+    // Another host: only curl decides.
+    std::env::set_var("HASHCOD_CONSIGNA_URL", "https://localhost:1");
+    assert!(p.rust(direct, "GET", &link("FILE1"), &h, b"").await.is_none());
+    unset(&["HASHCOD_CONSIGNA_URL", "HASHCOD_CONSIGNA_TLS_DIR"]);
     assert!(out.is_empty(), "PHP and Rust differ:\n{}", out.join("\n\n"));
 }
 

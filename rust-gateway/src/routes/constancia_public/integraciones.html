@@ -1,0 +1,100 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Integraciones · Constancias Hashcod</title><link rel="stylesheet" href="/components/constancia-verify.css?v=18"></head><body><main class="cv cvd"><p class="cv-domain">Dominio verificado: <strong>hcdomain.placeholder.test</strong> <small>(las URL de esta guía usan este dominio)</small></p><h1>Integra las constancias en tus sistemas</h1><p class="cv-lead">Verifica obras y archivos tokenizados —también los creados con IA— desde tu código: consulta por lotes, guarda la prueba firmada y recibe avisos firmados cuando una constancia se emite o se revoca. Sin claves de API para leer: todo lo público es verificable por cualquiera.</p><nav class="cvd-nav" aria-label="Contenido"><a href="#lote">API por lotes</a><a href="#jsonld">JSON-LD firmado</a><a href="#webhooks">Webhooks</a><a href="#sdk">SDK</a><a href="#cli">hcod verify</a></nav><section id="lote"><h2>1 · API de verificación por lotes</h2><p><code>POST /api/constancia/public/verify-batch</code> · hasta <b>50</b> elementos · 10 consultas por minuto e IP (o la cuota de tu clave de API) · CORS abierto, sin cookies. Cada elemento es un número o <code>{number, sha512}</code> con el SHA-512 del archivo (calcúlalo tú: el archivo nunca se envía).</p><figure class="cvd-code"><figcaption><span>Petición</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="bash"><code>curl -s https://hcdomain.placeholder.test/api/constancia/public/verify-batch \
+  -H &#039;Content-Type: application/json&#039; \
+  -d &#039;{&quot;items&quot;:[&quot;HC-2026-000001&quot;,{&quot;number&quot;:&quot;HC-2026-000002&quot;,&quot;sha512&quot;:&quot;&lt;sha512 del archivo&gt;&quot;}]}&#039;</code></pre></figure><figure class="cvd-code"><figcaption><span>Con clave de API (integradores)</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="bash"><code># Con clave de integrador (cuota propia; pídela al administrador). Nunca la pongas en código del navegador.
+curl -s https://hcdomain.placeholder.test/api/constancia/public/verify-batch \
+  -H &quot;Authorization: Bearer $HASHCOD_API_KEY&quot; \
+  -H &#039;Content-Type: application/json&#039; \
+  -d &#039;{&quot;items&quot;:[&quot;HC-2026-000001&quot;]}&#039;
+# Cabecera X-RateLimit-Limit = tu cuota por minuto; 401 si la clave no es válida o está revocada; 429 si la superas.</code></pre></figure><figure class="cvd-code"><figcaption><span>Respuesta (resumida)</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="json"><code>{
+  &quot;ok&quot;: true, &quot;count&quot;: 2,
+  &quot;results&quot;: [
+    { &quot;number&quot;: &quot;HC-2026-000001&quot;, &quot;found&quot;: true, &quot;status&quot;: &quot;vigente&quot;, &quot;valid&quot;: true,
+      &quot;checks&quot;: [{ &quot;id&quot;: &quot;signature&quot;, &quot;ok&quot;: true }, { &quot;id&quot;: &quot;jcs_hash&quot;, &quot;ok&quot;: true }, &quot;…&quot;],
+      &quot;ledgerIntact&quot;: true, &quot;genTimeUtc&quot;: &quot;2026-11-05T02:00:00Z&quot;, &quot;fingerprint&quot;: &quot;…&quot;,
+      &quot;verifyUrl&quot;: &quot;https://hcdomain.placeholder.test/verify/HC-2026-000001&quot; },
+    { &quot;number&quot;: &quot;HC-2026-000002&quot;, &quot;found&quot;: true, &quot;valid&quot;: true, &quot;fileMatch&quot;: true, &quot;aiProvenance&quot;: { &quot;generator&quot;: &quot;…&quot; } }
+  ]
+}</code></pre></figure><ul class="cvd-list"><li><b>valid</b>: firma, huella, compromiso, sello de tiempo y roles correctos, libro intacto y estado vigente.</li><li><b>fileMatch</b>: el archivo es el registrado o una hoja de su manifiesto Merkle. En constancias <b>privadas</b> siempre es <code>null</code>: la API nunca revela si un archivo coincide.</li><li>Errores por elemento (<code>invalid_number</code>, <code>invalid_sha512</code>, <code>found: false</code>) no tumban el lote.</li></ul><p>Sin programar: <a href="/verificar-lote">Verificar lote</a> en el navegador, con exportación a CSV.</p></section><section id="jsonld"><h2>2 · Prueba portable (JSON-LD firmado)</h2><p><code>GET /api/constancia/public/{N}.jsonld</code> entrega la credencial W3C <b>tal como se firmó</b> (<code>eddsa-jcs-2022</code>, Ed25519) con la procedencia de IA. Guárdala: se verifica sin esta plataforma con la clave de <code>/.well-known/did.json</code>.</p><figure class="cvd-code"><figcaption><span>Descargar y comprobar la huella</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="bash"><code>N=HC-2026-000001
+curl -s -o $N.jsonld https://hcdomain.placeholder.test/api/constancia/public/$N.jsonld
+# La huella de la constancia es el SHA-512 de esos bytes exactos:
+sha512sum $N.jsonld
+curl -s https://hcdomain.placeholder.test/api/constancia/public/$N | grep -o &#039;&quot;fingerprint&quot;:&quot;[a-f0-9]*&quot;&#039;
+# Clave pública del emisor (guárdala junto a la credencial):
+curl -s https://hcdomain.placeholder.test/.well-known/did.json</code></pre></figure></section><section id="webhooks"><h2>3 · Webhooks firmados</h2><p>El administrador registra tu URL (<b>https</b> pública, puerto 443) y te entrega un secreto <code>whsec_…</code> una sola vez. Reintentos a 1 min, 5 min, 30 min, 2 h y 6 h si no respondes 2xx. Los avisos no contienen datos del titular.</p><figure class="cvd-code"><figcaption><span>Formato del aviso</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="http"><code>POST /tu/webhook
+Content-Type: application/json
+X-Hashcod-Event: constancia.issued          (o constancia.revoked, ping)
+X-Hashcod-Delivery: 6f1c…                   (id único: úsalo para ignorar duplicados)
+X-Hashcod-Timestamp: 1762320000             (segundos Unix)
+X-Hashcod-Signature: sha256=&lt;hex&gt;           (HMAC-SHA256 del secreto sobre &quot;timestamp.cuerpo&quot;)
+
+{ &quot;id&quot;: &quot;6f1c…&quot;, &quot;event&quot;: &quot;constancia.issued&quot;, &quot;createdAt&quot;: &quot;2026-11-05T02:00:00Z&quot;,
+  &quot;data&quot;: { &quot;number&quot;: &quot;HC-2026-000001&quot;, &quot;status&quot;: &quot;vigente&quot;, &quot;fingerprint&quot;: &quot;…&quot;, &quot;genTimeUtc&quot;: &quot;…&quot;,
+            &quot;visibility&quot;: &quot;public&quot;, &quot;revokedAt&quot;: null, &quot;verifyUrl&quot;: &quot;https://hcdomain.placeholder.test/verify/HC-2026-000001&quot; } }</code></pre></figure><p>Verifica <b>siempre</b> la firma con el cuerpo crudo, compara en tiempo constante, rechaza marcas de tiempo de más de 5 minutos y descarta <code>X-Hashcod-Delivery</code> repetidos.</p><figure class="cvd-code"><figcaption><span>Node.js</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="javascript"><code>// Node.js + Express. Usa el cuerpo CRUDO: re-serializar el JSON cambia los bytes y la firma no coincide.
+const crypto = require(&#039;node:crypto&#039;);
+const express = require(&#039;express&#039;);
+const app = express();
+
+app.post(&#039;/hashcod/webhook&#039;, express.raw({ type: &#039;application/json&#039; }), (req, res) =&gt; {
+  const ts = req.get(&#039;X-Hashcod-Timestamp&#039;) || &#039;&#039;;
+  const sig = req.get(&#039;X-Hashcod-Signature&#039;) || &#039;&#039;;
+  const expected = &#039;sha256=&#039; + crypto.createHmac(&#039;sha256&#039;, process.env.HASHCOD_WEBHOOK_SECRET)
+    .update(ts + &#039;.&#039;).update(req.body).digest(&#039;hex&#039;);
+  const valid = sig.length === expected.length &amp;&amp; crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
+  if (!valid || Math.abs(Date.now() / 1000 - Number(ts)) &gt; 300) return res.sendStatus(401);
+  const event = JSON.parse(req.body);   // event.event, event.data.number…
+  res.sendStatus(204);                  // responde 2xx rápido; procesa en segundo plano
+});
+app.listen(3000);</code></pre></figure><figure class="cvd-code"><figcaption><span>Python</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="python"><code># Python + Flask
+import hashlib, hmac, os, time
+from flask import Flask, abort, request
+
+app = Flask(__name__)
+
+@app.post(&#039;/hashcod/webhook&#039;)
+def hashcod_webhook():
+    ts = request.headers.get(&#039;X-Hashcod-Timestamp&#039;, &#039;&#039;)
+    body = request.get_data()  # bytes crudos
+    expected = &#039;sha256=&#039; + hmac.new(os.environ[&#039;HASHCOD_WEBHOOK_SECRET&#039;].encode(),
+                                    ts.encode() + b&#039;.&#039; + body, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, request.headers.get(&#039;X-Hashcod-Signature&#039;, &#039;&#039;)):
+        abort(401)
+    if not ts.isdigit() or abs(time.time() - int(ts)) &gt; 300:
+        abort(401)
+    event = request.get_json()  # event[&#039;event&#039;], event[&#039;data&#039;][&#039;number&#039;]…
+    return &#039;&#039;, 204</code></pre></figure><figure class="cvd-code"><figcaption><span>PHP</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="php"><code>&lt;?php
+// PHP puro
+$body = file_get_contents(&#039;php://input&#039;);
+$ts = $_SERVER[&#039;HTTP_X_HASHCOD_TIMESTAMP&#039;] ?? &#039;&#039;;
+$expected = &#039;sha256=&#039; . hash_hmac(&#039;sha256&#039;, $ts . &#039;.&#039; . $body, getenv(&#039;HASHCOD_WEBHOOK_SECRET&#039;));
+if (!hash_equals($expected, $_SERVER[&#039;HTTP_X_HASHCOD_SIGNATURE&#039;] ?? &#039;&#039;) || abs(time() - (int)$ts) &gt; 300) {
+    http_response_code(401);
+    exit;
+}
+$event = json_decode($body, true);  // $event[&#039;event&#039;], $event[&#039;data&#039;][&#039;number&#039;]…
+http_response_code(204);</code></pre></figure></section><section id="sdk"><h2>4 · SDK para Node.js y Python</h2><p>Dos paquetes mínimos <b>sin dependencias</b>, servidos desde este dominio: verifican la firma de la credencial con la clave de <code>did.json</code>, que los bytes descargados sean exactamente los firmados, y la firma de los webhooks. No envían nada a la plataforma salvo las dos descargas públicas.</p><figure class="cvd-code"><figcaption><span>SDK · Node.js</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="javascript"><code>npm install https://hcdomain.placeholder.test/sdk/hashcod-constancia-0.0.0-hcjsv.tgz
+
+// Node.js ≥ 18, sin dependencias (dentro de una función async)
+const { verifyConstancia, verifyWebhook } = require(&#039;hashcod-constancia&#039;);
+
+const r = await verifyConstancia(&#039;HC-2026-000001&#039;, { base: &#039;https://hcdomain.placeholder.test&#039; });
+console.log(r.ok, r.fingerprint);          // firma eddsa-jcs-2022 + bytes canónicos
+
+// En tu receptor de webhooks (cuerpo crudo):
+verifyWebhook({ secret: process.env.HASHCOD_WEBHOOK_SECRET, body: req.body,
+  timestamp: req.get(&#039;X-Hashcod-Timestamp&#039;), signature: req.get(&#039;X-Hashcod-Signature&#039;) });</code></pre></figure><figure class="cvd-code"><figcaption><span>SDK · Python</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="python"><code>pip install https://hcdomain.placeholder.test/sdk/hashcod_constancia-0.98765.4321-py3-none-any.whl
+
+# Python ≥ 3.8, solo biblioteca estándar (Ed25519 incluido)
+import os
+from hashcod_constancia import verify_constancia, verify_webhook
+
+r = verify_constancia(&#039;HC-2026-000001&#039;, base=&#039;https://hcdomain.placeholder.test&#039;)
+print(r[&#039;ok&#039;], r[&#039;fingerprint&#039;])
+
+ok = verify_webhook(os.environ[&#039;HASHCOD_WEBHOOK_SECRET&#039;], request.get_data(),
+                    request.headers.get(&#039;X-Hashcod-Timestamp&#039;), request.headers.get(&#039;X-Hashcod-Signature&#039;))
+
+# Terminal: hashcod-constancia HC-2026-000001   (código de salida 0 si es válida)</code></pre></figure><p>Descarga directa: <a href="/sdk/hashcod-constancia-0.0.0-hcjsv.tgz">npm (.tgz)</a> · <a href="/sdk/hashcod_constancia-0.98765.4321-py3-none-any.whl">Python (.whl)</a> · <a href="/sdk/hashcod-constancia.js">módulo de un archivo (.js)</a>.</p></section><section id="cli"><h2>5 · hcod verify</h2><figure class="cvd-code"><figcaption><span>Terminal</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption><pre data-lang="bash"><code># Todas las comprobaciones (firma, huella, compromiso, sello de tiempo, roles y ancla externa):
+php bin/hcod verify HC-2026-000001 --base https://hcdomain.placeholder.test
+# Sin depender de la red para el paquete, con el archivo y el prompt:
+php bin/hcod verify HC-2026-000001 --cod HC-2026-000001.cod --asset contrato.pdf --prompt prompt.txt
+# Código de salida 0 solo si todo pasa: úsalo en scripts y pipelines de CI.</code></pre></figure></section><p class="cv-cli"><a href="/verificar-lote">Verificar lote</a> · <a href="/.well-known/did.json">did.json del emisor</a></p></main><script src="/components/constancia-docs.js?v=1"></script></body></html>

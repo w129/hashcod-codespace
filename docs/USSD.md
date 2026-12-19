@@ -22,7 +22,7 @@ inventa ningún código.
 | `platform-ussd-lib.php` | Vincular y desvincular, PIN (HMAC + Argon2id), número único, flujo CON/END, gasto y límite reales, webhook |
 | `platform-ussd-api.php` | `GET /api/ussd/config`, `POST`/`DELETE /api/ussd/vincular` (solo con sesión y del mismo origen) |
 | `router.php` | `/ussd` va antes del candado VPN, porque los agregadores llaman desde centros de datos; también monta `/api/ussd/*` |
-| `first-screen-branched-menu-build/UssdAccess.jsx`, `ussd-access.css` | La tarjeta |
+| `first-screen-branched-menu-build/UssdAccess.tsx`, `ussd-access.css` | La tarjeta |
 | `tests/test_platform_ussd.php`, `tests/e2e/test_ussd_access_browser.js` | Pruebas reales: librería, y router + Chromium + webhook |
 
 ## Datos

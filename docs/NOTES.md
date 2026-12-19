@@ -16,7 +16,7 @@ navegador ──https──► Caddy ──forward_auth──► gateway de Rust
                                                               ├─ hashcod-notes-export (C#, NativeAOT): .zip con Markdown y HTML
                                                               └─ yt-dlp: solo datos de un video (título, canal, miniatura)
 
-Hashcod Send (finish) ──► gateway de Rust ──► PHP ──► respuesta
+Hashcod Send (finish) ──► gateway de Rust ──► ruta de Send en Rust (o PHP) ──► respuesta
                                   └─ con sesión: POST /api/notes/internal/code al motor (TLS mutuo, certificado del gateway)
 ```
 

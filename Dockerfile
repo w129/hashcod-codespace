@@ -70,9 +70,13 @@ RUN go vet ./... && go test ./... && go build -trimpath -ldflags="-s -w" -o /out
 FROM mirror.gcr.io/library/rust:1-alpine AS rust-gateway-builder
 RUN apk add --no-cache musl-dev
 WORKDIR /src
+# Dependencies first, in their own layer: a deploy that only changes the gateway's code reuses them instead of
+# compiling ~100 crates again. The tests (including the parity tests against PHP, which need php) run in GitHub
+# Actions (.github/workflows/rust-gateway.yml) on every PR, so the image only builds the release binary.
+COPY rust-gateway/Cargo.toml rust-gateway/Cargo.lock ./
+RUN mkdir src && echo 'fn main() {}' > src/main.rs && cargo build --release --locked && rm -rf src
 COPY rust-gateway/ ./
-RUN cargo test --release --locked \
-    && cargo build --release --locked \
+RUN touch src/main.rs && cargo build --release --locked \
     && mkdir -p /out && cp target/release/hashcod-gateway /out/hashcod-gateway && test -s /out/hashcod-gateway
 
 # Notas (docs/NOTES.md): cinco programas, cada uno con sus pruebas antes de construirse.
@@ -104,6 +108,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends clang zlib1g-de
 WORKDIR /src
 COPY notes-export/ ./
 RUN dotnet publish -c Release -r linux-x64 -o /out && test -x /out/hashcod-notes-export && rm -f /out/*.dbg
+# Trabajos en segundo plano en C# (hashcod-jobs/, docs/HASHCOD_JOBS.md): un binario nativo (NativeAOT, ~11 MB, sin runtime .NET en la
+# imagen) que el servidor en Rust lanza cuando hay tráfico. El SDK viene del archivo de Ubuntu (dotnet-sdk-8.0); su autoprueba debe pasar.
+FROM mirror.gcr.io/library/ubuntu:24.04 AS hashcod-jobs-builder
+ENV DEBIAN_FRONTEND=noninteractive DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+RUN apt-get update && apt-get install -y --no-install-recommends dotnet-sdk-8.0 clang binutils zlib1g-dev ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY hashcod-jobs/HashcodJobs.csproj ./
+RUN dotnet restore -r linux-x64
+COPY hashcod-jobs/src ./src
+RUN dotnet publish -c Release -r linux-x64 --no-restore -o /out \
+    && /out/hashcod-jobs selftest && test -s /out/hashcod-jobs
 
 FROM mirror.gcr.io/library/golang:1.26-alpine AS opencriptg-builder
 ENV GOTOOLCHAIN=local CGO_ENABLED=0
@@ -211,6 +227,7 @@ RUN chmod 0755 /usr/local/bin/hashcod-notes-engine /usr/local/bin/hashcod-notes-
     && ln -sf /opt/l8-py/bin/yt-dlp /usr/local/bin/yt-dlp \
     && echo '{"query":"a","docs":[]}' | /usr/local/bin/hashcod-notes-index search | grep -qx '\[\]' \
     && /usr/local/bin/hashcod-notes-export < /dev/null > /dev/null 2>&1; test -x /usr/local/bin/yt-dlp && /usr/local/bin/yt-dlp --version
+COPY --from=hashcod-jobs-builder /out/hashcod-jobs /usr/local/bin/hashcod-jobs
 COPY --from=ccs-botica-rust-builder /out-botica-core /usr/local/bin/ccs-botica-core
 COPY --from=ccs-botica-go-builder /out/ccs-botica-server /usr/local/bin/ccs-botica-server
 # «hashcod ver» de Hashcod Command: el conversor a Markdown de OpencriptG como programa aparte (hashcod-file-text.php).
@@ -241,6 +258,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends default-jre-hea
     && test -s /opt/opendataloader/opendataloader-pdf-cli.jar \
     && rm -rf /tmp/odl-pkg /root/.npm /var/lib/apt/lists/*
 ENV OPENDATALOADER_JAR=/opt/opendataloader/opendataloader-pdf-cli.jar
+# Class-data sharing for that jar (rust-gateway/src/routes/pdf_extract.rs runs the engine with OPENDATALOADER_JVM_OPTS): one
+# extraction at build time records the classes it loads, and every later run maps them instead of loading them again, about a
+# third faster per PDF. With this JDK or archive missing, -Xshare:auto just runs without it.
+COPY assets/forms/C35_Declaracion_de_originalidad.pdf /tmp/odl-train/input.pdf
+RUN mkdir -p /tmp/odl-train/out \
+    && (java -Xmx512m -XX:+UseSerialGC -XX:ArchiveClassesAtExit=/opt/opendataloader/odl.jsa -jar /opt/opendataloader/opendataloader-pdf-cli.jar \
+          --format pdf,json,markdown,html,text --output-dir /tmp/odl-train/out --image-output off --quiet /tmp/odl-train/input.pdf \
+        && test -s /tmp/odl-train/out/input.json && test -s /opt/opendataloader/odl.jsa && chmod 644 /opt/opendataloader/odl.jsa \
+        || echo "[odl] class-data sharing archive not created; the engine runs without it") \
+    && rm -rf /tmp/odl-train
+ENV OPENDATALOADER_JVM_OPTS="-XX:SharedArchiveFile=/opt/opendataloader/odl.jsa -Xshare:auto -XX:+UseSerialGC"
 
 # Configurar SSH con validación estricta y host key de GitHub fijada.
 RUN mkdir -p /root/.ssh /home/l8user/.ssh && \

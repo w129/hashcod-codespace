@@ -3,7 +3,7 @@
 > **Área de solicitudes solo en el admin (2026-10-31).** Las cuentas ya no ven el botón «Área de solicitudes ↗»:
 > desde Files solo **envían** la solicitud de tokenización. El área privada (clave, contactos, estados,
 > certificados) vive únicamente en el panel de administración, **Negocio › Solicitudes de tokenización**
-> (`center-empty-state-build/admin/TokenizationRequestsView.jsx`, que monta `TokenizationTool admin` en línea).
+> (`center-empty-state-build/admin/TokenizationRequestsView.tsx`, que monta `TokenizationTool admin` en línea).
 > En el servidor, `/api/hashcod-tokenization` responde 403 `admin_required` a `auth`, `list`, `update` y
 > `logout` sin la credencial de administrador (`adminCredentialAuthorized()`), además de la clave del área.
 > `submit` sigue exigiendo el período de la plataforma y Pro. Pruebas: `test_tokenization_proxy.js`,

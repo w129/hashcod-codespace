@@ -1,0 +1,56 @@
+name: Extractor de PDF en el servidor Rust
+# /api/pdf-extract answered by the Rust gateway (rust-gateway/src/routes/pdf_extract.rs) against pdf-extract.php: the same
+# uploads go to PHP directly and through the gateway, and every answer must be identical (tests/test_pdf_extract_gateway.php).
+# Separate from rust-gateway.yml so its result is its own.
+on:
+  pull_request:
+    paths:
+      - 'rust-gateway/**'
+      - 'pdf-extract.php'
+      - 'security.php'
+      - 'tests/test_pdf_extract_gateway.php'
+      - 'tests/fixtures/pdf-extract/**'
+      - '.github/workflows/pdf-extract-gateway.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'rust-gateway/**'
+      - 'pdf-extract.php'
+      - 'security.php'
+      - 'tests/test_pdf_extract_gateway.php'
+      - 'tests/fixtures/pdf-extract/**'
+      - '.github/workflows/pdf-extract-gateway.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pdf-extract-gateway-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: curl, mbstring, apcu
+          ini-values: apc.enable_cli=1
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-gateway
+      - name: Build the gateway
+        working-directory: rust-gateway
+        run: cargo build --release --locked
+      - name: Unit tests of the route
+        working-directory: rust-gateway
+        run: cargo test --locked pdf_extract
+      - name: Same answers as pdf-extract.php
+        env:
+          HASHCOD_GATEWAY_BIN: rust-gateway/target/release/hashcod-gateway
+        run: php -d apc.enable_cli=1 tests/test_pdf_extract_gateway.php

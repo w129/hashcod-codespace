@@ -1,9 +1,16 @@
 const assert = require('assert');
 const fs = require('fs');
 const vm = require('vm');
-const source = fs.readFileSync('file-vault-totp-build/entry.jsx', 'utf8');
-const core = fs.readFileSync('center-empty-state-build/entry.jsx', 'utf8');
-const section = (from, to) => source.slice(source.indexOf(from), source.indexOf(to));
+// The sources are TypeScript (docs/TYPESCRIPT.md): strip the types from a slice before running it as JavaScript.
+// Node 22.13+ strips types itself (the production image has Node 22); older Node falls back to the front's esbuild.
+const stripTypes = code => {
+  const strip = require('module').stripTypeScriptTypes;
+  if (strip) return strip(code);
+  return require(require('path').resolve(__dirname, '../../center-empty-state-build/node_modules/esbuild')).transformSync(code, { loader: 'ts' }).code;
+};
+const source = fs.readFileSync('file-vault-totp-build/entry.tsx', 'utf8');
+const core = fs.readFileSync('center-empty-state-build/entry.tsx', 'utf8');
+const section = (from, to) => stripTypes(source.slice(source.indexOf(from), source.indexOf(to)));
 
 async function deletion(statuses, answers) {
   const requests = [], dialogs = [];
@@ -57,7 +64,7 @@ async function deletion(statuses, answers) {
   const handler = core.slice(start, core.indexOf('  const modal =', start)).replace('const deleteFile =', 'globalThis.deleteFile =');
   const effects = [], notices = [];
   const context = vm.createContext({ window: {}, refreshSequence: { current: 0 }, setLoadingFiles() {}, setPreview() {}, setNotice: text => notices.push(text), setFiles: () => effects.push('index'), fileVaultDeleteLocal: async () => effects.push('local') });
-  vm.runInContext(handler, context);
+  vm.runInContext(stripTypes(handler), context);
   const file = { id: 'fv_second123', local: true, cloud: true };
   await context.deleteFile(file);
   assert.deepStrictEqual(effects, [], 'missing verification API must not erase local bytes');

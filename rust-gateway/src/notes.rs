@@ -331,7 +331,13 @@ pub struct Notes {
 }
 
 impl Notes {
-    pub fn from_env() -> Self {
+    /// Una sola configuración por proceso (secretos, caché de Supabase, límite por cuenta), leída la primera vez que se usa.
+    pub fn global() -> &'static Notes {
+        static NOTES: std::sync::OnceLock<Notes> = std::sync::OnceLock::new();
+        NOTES.get_or_init(Notes::from_env)
+    }
+
+    fn from_env() -> Self {
         let secrets = Secrets::load(&env_value);
         if let Err(why) = &secrets {
             eprintln!("[gateway] notas cerrado: {why}");
@@ -436,9 +442,9 @@ fn deny(status: StatusCode, error: &str) -> Response<Body> {
 }
 
 /// `GET /api/notes-gate` (forward_auth de Caddy). 200 con `X-Notes-Acct`/`X-Notes-Key`, o la negativa que ve el navegador.
-pub async fn gate(state: &State, req: &Request<Incoming>) -> Response<Body> {
+pub async fn gate(req: &Request<Incoming>) -> Response<Body> {
     let h = req.headers();
-    let notes = &state.notes;
+    let notes = Notes::global();
     if !origin_allowed(h) || !header_is(h, "x-requested-with", "XMLHttpRequest") || header_is(h, "sec-fetch-site", "cross-site") {
         return deny(StatusCode::FORBIDDEN, "Petición de otro sitio.");
     }
@@ -476,7 +482,7 @@ fn boxed(bytes: Bytes) -> Body {
     Full::new(bytes).map_err(|never| match never {}).boxed()
 }
 
-/// Pasa la petición a PHP igual que siempre; si era un `finish` correcto, guarda el código en Notas y lo dice en la respuesta.
+/// Atiende Send igual que siempre (Rust o PHP); si era un `finish` correcto, guarda el código en Notas y lo dice en la respuesta.
 pub async fn send(state: &State, req: Request<Incoming>) -> Response<Body> {
     let (parts, body) = req.into_parts();
     let bytes = match Limited::new(body, SEND_BODY_MAX as usize).collect().await {
@@ -485,7 +491,11 @@ pub async fn send(state: &State, req: Request<Incoming>) -> Response<Body> {
     };
     let finish = serde_json::from_slice::<Value>(&bytes).ok().is_some_and(|v| v.get("action").and_then(Value::as_str) == Some("finish"));
     let headers = parts.headers.clone();
-    let response = crate::forward(state, parts, boxed(bytes)).await;
+    // Send va por las rutas de Rust (routes/hashcod_send.rs) y, si esas lo devuelven, a PHP: la respuesta es la de siempre.
+    let response = match crate::routes::dispatch(state, Request::from_parts(parts, boxed(bytes))).await {
+        Ok(response) => response,
+        Err(req) => crate::proxy(state, req).await,
+    };
     if !finish || response.status() != StatusCode::OK {
         return response;
     }
@@ -498,7 +508,7 @@ pub async fn send(state: &State, req: Request<Incoming>) -> Response<Body> {
         rparts.headers.insert(header::CONTENT_LENGTH, HeaderValue::from(raw.len()));
         return Response::from_parts(rparts, boxed(raw));
     };
-    let (saved, reason) = save_code(&state.notes, &headers, &data["package"]).await;
+    let (saved, reason) = save_code(Notes::global(), &headers, &data["package"]).await;
     data["savedToNotes"] = Value::Bool(saved);
     if let Some(reason) = reason {
         data["notesReason"] = Value::String(reason.to_string());

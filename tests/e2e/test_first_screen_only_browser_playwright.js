@@ -68,7 +68,7 @@ async function waitFor(page,predicate,arg,options){
 
     const state=await page.evaluate(()=>{
       const stage=document.getElementById('d5FirstBranchedMenuStage');
-      // Barra lateral (SideNav.jsx): tarjeta con pestañas, lista con iconos, desplegables, IA y perfil.
+      // Barra lateral (SideNav.tsx): tarjeta con pestañas, lista con iconos, desplegables, IA y perfil.
       const menu=document.querySelector('.hcs');
       const navItems=Array.from(document.querySelectorAll('#hcs-panel-inicio .hcs-item[data-nav]'));
       const active=document.querySelector('.hcs-item[aria-current="page"]');

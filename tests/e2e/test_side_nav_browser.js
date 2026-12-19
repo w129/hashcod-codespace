@@ -1,5 +1,5 @@
 'use strict';
-// Barra lateral de la página de comienzo (first-screen-branched-menu-build/SideNav.jsx), real de punta a punta: router.php por HTTPS
+// Barra lateral de la página de comienzo (first-screen-branched-menu-build/SideNav.tsx), real de punta a punta: router.php por HTTPS
 // (php-cgi, con su CSP) y Chromium. Tarjeta del alto de la ventana con pestañas, desplegables, tarjeta de gasto, las 10 IA (antes en
 // la barra flotante, components/ai-orbit.js) y perfil; la fila de Hashcod Command no queda debajo de la tarjeta; teclado completo.
 // Los SVG de las IA no traen scripts ni enlaces.

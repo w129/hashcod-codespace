@@ -1,0 +1,48 @@
+name: Rust gateway
+
+# Tests of the Rust server in front of PHP (rust-gateway/, docs/RUST_GATEWAY.md), including the parity tests that
+# start the real PHP (php -S router.php) and compare every response with Rust's. They run here, where PHP is
+# installed, instead of inside the Docker build.
+on:
+  pull_request:
+    paths:
+      - 'rust-gateway/**'
+      - '*.php'
+      - '.github/workflows/rust-gateway.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'rust-gateway/**'
+      - '*.php'
+      - '.github/workflows/rust-gateway.yml'
+
+concurrency:
+  group: rust-gateway-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # The parity tests reset their data between cases; APCu would carry PHP's rate counters and caches over from one
+      # case to the next inside the same php -S process. Production PHP has APCu, and Rust keeps the same per-process
+      # counters in memory, so this only makes the comparison deterministic.
+      - name: PHP without APCu and Xdebug (production has neither Xdebug nor shared counters between cases)
+        run: sudo phpdismod -s ALL apcu xdebug || true
+      - name: PHP and Rust versions
+        run: |
+          php -v && php -m | tr '\n' ' ' && cargo --version
+          php -i | grep -iE '^date\.timezone|^error_reporting|^zend.assertions' || true
+          php -r 'try { new DateTimeImmutable("ayer"); echo "parsed\n"; } catch (Throwable $e) { echo get_class($e), "\n"; }'
+          php -r 'var_dump(@iconv("UTF-8", "ASCII//TRANSLIT//IGNORE", "ñandú"));' 
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-gateway
+      - name: cargo test (parity with PHP included)
+        working-directory: rust-gateway
+        run: cargo test --locked
+      - name: cargo build --release
+        working-directory: rust-gateway
+        run: cargo build --release --locked

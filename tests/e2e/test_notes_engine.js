@@ -176,7 +176,7 @@ async function uiPhase({ base, cookies, alice }) {
     const php = start('php', ['-S', `127.0.0.1:${phpPort}`, 'router.php'], { cwd: root, env }, 'php');
 
     // 2b) El gateway de Rust delante de PHP, como en docker-entrypoint.sh: puerta de Notas y aviso de Send → Notas por TLS mutuo.
-    const gateway = start(gatewayBin, [], { env: { PATH: process.env.PATH, ...secrets, HASHCOD_GATEWAY_LISTEN: `127.0.0.1:${gatewayPort}`, HASHCOD_GATEWAY_UPSTREAM: `127.0.0.1:${phpPort}`,
+    const gateway = start(gatewayBin, [], { env: { ...env, HASHCOD_APP_DIR: root, HASHCOD_GATEWAY_LISTEN: `127.0.0.1:${gatewayPort}`, HASHCOD_GATEWAY_UPSTREAM: `127.0.0.1:${phpPort}`,
       HASHCOD_NOTES_ENGINE: `127.0.0.1:${enginePort}`, HASHCOD_NOTES_TLS_DIR: tlsDir } }, 'gateway');
 
     // 3) Caddy por https con los bloques reales de Notas; el resto va al gateway (y de ahí a PHP).

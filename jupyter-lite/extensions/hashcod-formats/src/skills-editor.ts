@@ -1,6 +1,6 @@
 // «MCSI skill-creation» in Jupyter MFA's launcher («Other»): opens the platform's MCSI skill-creation (/skills-editor, the same editor as the
 // main screen, with the same files saved in this browser and its RaaS charge) in a Jupyter tab. The icon is the editor's own HFM logo,
-// exactly as the editor draws it (first-screen-branched-menu-build/code-editor/HfmIcon.jsx: owner-supplied, theme-aware fill).
+// exactly as the editor draws it (first-screen-branched-menu-build/code-editor/HfmIcon.tsx: owner-supplied, theme-aware fill).
 import type { JupyterFrontEnd } from '@jupyterlab/application';
 import { MainAreaWidget } from '@jupyterlab/apputils';
 import { LabIcon } from '@jupyterlab/ui-components';

@@ -2,10 +2,17 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+// The sources are TypeScript (docs/TYPESCRIPT.md): strip the types from a slice before running it as JavaScript.
+// Node 22.13+ strips types itself (the production image has Node 22); older Node falls back to the front's esbuild.
+const stripTypes = code => {
+  const strip = require('module').stripTypeScriptTypes;
+  if (strip) return strip(code);
+  return require(require('path').resolve(__dirname, '../../center-empty-state-build/node_modules/esbuild')).transformSync(code, { loader: 'ts' }).code;
+};
 const root = path.resolve(__dirname, '../..');
-const source = fs.readFileSync(path.join(root, 'file-vault-totp-build/entry.jsx'), 'utf8');
+const source = fs.readFileSync(path.join(root, 'file-vault-totp-build/entry.tsx'), 'utf8');
 
-function functions(from, to) { return source.slice(source.indexOf(from), source.indexOf(to)); }
+function functions(from, to) { return stripTypes(source.slice(source.indexOf(from), source.indexOf(to))); }
 
 async function downloadScenario(statuses, answers) {
   const requests = [], dialogs = [], saves = [];
@@ -77,11 +84,12 @@ async function downloadScenario(statuses, answers) {
   await clickHandler({ target: { closest: () => button }, preventDefault() {}, stopPropagation() {}, stopImmediatePropagation() {} });
   assert.strictEqual(intercepted[0].id, 'fv_second123', 'download interception must use the ID even with a legacy bypass marker');
 
-  const core = fs.readFileSync(path.join(root, 'center-empty-state-build/entry.jsx'), 'utf8');
+  const core = fs.readFileSync(path.join(root, 'center-empty-state-build/entry.tsx'), 'utf8');
   const coreDownload = core.slice(core.indexOf('  const downloadFile = async'), core.indexOf('  const deleteFile = async')).replace('const downloadFile =', 'globalThis.downloadFile =');
+  const coreDownloadJs = stripTypes(coreDownload);
   const notices = [], delegated = [];
   const coreContext = vm.createContext({ window: {}, setNotice: (text) => notices.push(text), fileVaultGetLocalBlob: () => { throw new Error('Unverified local read'); } });
-  vm.runInContext(coreDownload, coreContext);
+  vm.runInContext(coreDownloadJs, coreContext);
   const localFile = { id: 'fv_second123', name: 'same-name.pdf', local: true };
   await coreContext.downloadFile(localFile);
   assert(notices.at(-1).includes('File-code verification is not ready'), 'missing dialog API must fail closed');

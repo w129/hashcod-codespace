@@ -1,18 +1,25 @@
 const assert=require('node:assert/strict');
+// The sources are TypeScript (docs/TYPESCRIPT.md): strip the types from a slice before running it as JavaScript.
+// Node 22.13+ strips types itself (the production image has Node 22); older Node falls back to the front's esbuild.
+const stripTypes = code => {
+  const strip = require('module').stripTypeScriptTypes;
+  if (strip) return strip(code);
+  return require(require('path').resolve(__dirname, '../../center-empty-state-build/node_modules/esbuild')).transformSync(code, { loader: 'ts' }).code;
+};
 const fs=require('node:fs');
 const path=require('node:path');
 const read=p=>fs.readFileSync(path.resolve(__dirname,'../..',p),'utf8');
-const editor=read('first-screen-branched-menu-build/CodeEditor.jsx');
-const bar=read('first-screen-branched-menu-build/code-editor/MarkdownBar.jsx');
-const vault=read('center-empty-state-build/entry.jsx');
-const form=read('center-empty-state-build/TokenizationTool.jsx');
+const editor=read('first-screen-branched-menu-build/CodeEditor.tsx');
+const bar=read('first-screen-branched-menu-build/code-editor/MarkdownBar.tsx');
+const vault=read('center-empty-state-build/entry.tsx');
+const form=read('center-empty-state-build/TokenizationTool.tsx');
 assert.ok(bar.indexOf('data-md="tokenize"')>bar.indexOf('data-md="copy"'));
 assert.ok(editor.includes('new File([source],baseName(current.name)'));
 assert.ok(editor.includes("editor.current?.getDoc()??current.doc"));
 assert.ok(editor.includes("tokenize:true,accepted:false"));
 assert.ok(form.includes("action: 'submit', id: selected.id, privateKey, code"));
 assert.ok(form.includes("useState(preselected ? initialCode : '')"));
-const source=vault.slice(vault.indexOf('  const saveFiles = async (incoming'),vault.indexOf('  latestUpload.current = { saveFiles'));
+const source=stripTypes(vault.slice(vault.indexOf('  const saveFiles = async (incoming'),vault.indexOf('  latestUpload.current = { saveFiles')));
 const make=new Function('window','uploading','uploadInFlight','setUploading','setNotice','setActiveName','setProgress','fileVaultNewId','refresh','inputRef','setEditorTokenization',source+'\nreturn saveFiles;');
 async function run({tokenize=true,setup={code:'HC-TEST-CODE',priceUsdCents:null},result={ok:true,file:{id:'fv_test',cloud:true,name:'a.md'}},fail=false,busy=false}={}){
  const events=[],file={name:'a.md',doc:'live contents'},lock={current:busy};

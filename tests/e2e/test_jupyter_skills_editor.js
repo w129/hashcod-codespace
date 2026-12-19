@@ -1,6 +1,6 @@
 'use strict';
 // Jupyter MFA › Other › «MCSI skill-creation», in Chromium against the real PHP router and a REAL JupyterLite build:
-//  - the launcher's «Other» section has the «MCSI skill-creation» card, with the editor's own HFM logo (the same path as HfmIcon.jsx);
+//  - the launcher's «Other» section has the «MCSI skill-creation» card, with the editor's own HFM logo (the same path as HfmIcon.tsx);
 //  - clicking it opens a Jupyter tab with the platform's MCSI skill-creation (/skills-editor?embed=jupyter): the same editor as the main
 //    screen, loaded and editable (CodeMirror), without the page header; a second click goes back to that tab instead of opening another;
 //  - /skills-editor needs an active platform period, may only be framed by the platform itself, and the editor's files are the same
@@ -24,7 +24,7 @@ const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo m
 const server = spawn('php', ['-S', host, 'router.php'], { cwd: root, stdio: 'ignore', env });
 const uid = crypto.randomUUID();
 const bucket = crypto.createHash('sha256').update('raas-account:' + uid).digest('hex').slice(0, 32);
-const hfmPath = /<path[^>]* d="([^"]+)"/.exec(fs.readFileSync(path.join(root, 'first-screen-branched-menu-build/code-editor/HfmIcon.jsx'), 'utf8'))[1];
+const hfmPath = /<path[^>]* d="([^"]+)"/.exec(fs.readFileSync(path.join(root, 'first-screen-branched-menu-build/code-editor/HfmIcon.tsx'), 'utf8'))[1];
 
 (async () => {
   let browser;
@@ -51,7 +51,7 @@ const hfmPath = /<path[^>]* d="([^"]+)"/.exec(fs.readFileSync(path.join(root, 'f
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'es-ES' });
     await context.addCookies(Object.entries(cookies).map(([name, value]) => ({ name, value, url: target })));
-    // a file the main screen's editor left in this browser (same key, CodeEditor.jsx STORE_KEY): the Jupyter tab must show it
+    // a file the main screen's editor left in this browser (same key, CodeEditor.tsx STORE_KEY): the Jupyter tab must show it
     await context.addInitScript(() => {
       if (location.pathname !== '/skills-editor' || localStorage.getItem('hashcodCodeEditor')) return;
       localStorage.setItem('hashcodCodeEditor', JSON.stringify({ v: 1, active: 'a', files: [{ id: 'a', name: 'skill-desde-inicio.md', doc: '# Skill guardada en la pantalla principal\n', highlighted: [] }] }));

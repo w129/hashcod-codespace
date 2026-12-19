@@ -1,14 +1,14 @@
 'use strict';
-// Notas de punta a punta, todo real (docs/NOTES.md): el bloque /api/notes/* del Caddyfile de producción (solo cambian los
-// puertos) con Caddy real por https, el router PHP real (php -S, como en docker-entrypoint.sh) como puerta forward_auth, y el
-// motor en Go compilado aquí, solo por https con TLS mutuo con los certificados de scripts/notes-tls.sh.
+// Notas de punta a punta, todo real (docs/NOTES.md): los bloques /api/notes/* del Caddyfile de producción (solo cambian los
+// puertos) con Caddy real por https, el gateway de Rust compilado aquí como puerta forward_auth y delante del router PHP real
+// (php -S, como en docker-entrypoint.sh), y el motor en Go, solo por https con TLS mutuo con los certificados de scripts/notes-tls.sh.
 //
 // Comprueba: sin sesión 401; cabeceras X-Notes-* falsas del navegador se borran; con sesión, guardar y leer una página con
 // texto tipado (Span[], nunca HTML); una subida real de Hashcod Send deja su código en Notas › Códigos; al motor no se llega
-// sin certificado de cliente ni por http.
+// sin certificado de cliente ni por http, y la ruta interna no existe desde fuera; si el motor cae, Send lo dice («unavailable»).
 //
 //   node tests/e2e/test_notes_engine.js            (CADDY_BIN=<ruta> si caddy no está en el PATH)
-//   NOTES_TEST_PG=postgres://… node tests/e2e/…    (mismo flujo con PostgreSQL en PHP y en el motor)
+//   NOTES_TEST_PG=postgres://… node tests/e2e/…    (mismo flujo con PostgreSQL en el motor)
 const assert = require('node:assert/strict');
 const { execFileSync, spawn } = require('node:child_process');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
@@ -29,11 +29,15 @@ async function until(fn, ms, what) {
 }
 function which(bin) { try { return execFileSync('sh', ['-c', `command -v "${bin}"`], { encoding: 'utf8' }).trim(); } catch { return ''; } }
 
-/** El bloque «handle /api/notes/* { … }» tal como está en el Caddyfile, con los puertos de esta prueba. */
-function notesBlock(phpPort, enginePort) {
+/** Los bloques «handle /api/notes/internal/* { … }» y «handle /api/notes/* { … }» tal como están en el Caddyfile, con los puertos de esta prueba. */
+function notesBlock(gatewayPort, enginePort) {
+  return caddyBlock('\thandle /api/notes/internal/* {') + '\n' + caddyBlock('\thandle /api/notes/* {')
+    .replace('forward_auth 127.0.0.1:8002', `forward_auth 127.0.0.1:${gatewayPort}`).replace('reverse_proxy 127.0.0.1:8096', `reverse_proxy 127.0.0.1:${enginePort}`);
+}
+function caddyBlock(opening) {
   const src = fs.readFileSync(path.join(root, 'Caddyfile'), 'utf8');
-  const start = src.indexOf('\thandle /api/notes/* {');
-  assert(start > 0, 'el Caddyfile tiene el bloque de Notas');
+  const start = src.indexOf(opening);
+  assert(start > 0, 'el Caddyfile tiene ' + opening.trim());
   let depth = 0, end = start;
   // Los marcadores de Caddy ({$VAR:…}, {http.request…}) abren y cierran su propia llave: contar todas basta.
   for (let i = src.indexOf('{', start); i < src.length; i++) {
@@ -41,8 +45,8 @@ function notesBlock(phpPort, enginePort) {
     else if (src[i] === '}' && --depth === 0) { end = i + 1; break; }
   }
   const block = src.slice(start, end);
-  assert(block.includes('reverse_proxy 127.0.0.1:8096') && block.includes('forward_auth 127.0.0.1:8001'), 'puertos de producción en el bloque');
-  return block.replace('forward_auth 127.0.0.1:8001', `forward_auth 127.0.0.1:${phpPort}`).replace('reverse_proxy 127.0.0.1:8096', `reverse_proxy 127.0.0.1:${enginePort}`);
+  if (opening.includes('/api/notes/* ')) assert(block.includes('reverse_proxy 127.0.0.1:8096') && block.includes('forward_auth 127.0.0.1:8002'), 'puertos de producción en el bloque (puerta = gateway de Rust)');
+  return block;
 }
 
 /** La interfaz de Notas en Chromium con la sesión de Alice: lo que se escribe se guarda como Span[] y se comprueba por la API. */
@@ -136,6 +140,7 @@ async function uiPhase({ base, cookies, alice }) {
   const caddy = process.env.CADDY_BIN || which('caddy');
   assert(caddy && fs.existsSync(caddy), 'falta Caddy: instala caddy o pasa CADDY_BIN (la prueba no simula el proxy)');
   assert(which('go'), 'falta Go para compilar el motor');
+  assert(which('cargo'), 'falta cargo para compilar el gateway de Rust');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'notes-e2e-'));
   const procs = [];
   const start = (cmd, args, opts, name) => {
@@ -152,7 +157,11 @@ async function uiPhase({ base, cookies, alice }) {
     execFileSync('sh', [path.join(root, 'scripts/notes-tls.sh'), tlsDir], { stdio: 'pipe' });
     assert.equal(fs.existsSync(path.join(tlsDir, 'ca.key')), false, 'la clave de la CA se borra: nadie emite otro certificado de cliente');
 
-    const [phpPort, enginePort, caddyPort] = await Promise.all([freePort(), freePort(), freePort()]);
+    const gatewayDir = path.join(root, 'rust-gateway');
+    execFileSync('cargo', ['build', '--release', '--quiet'], { cwd: gatewayDir, stdio: 'pipe' });
+    const gatewayBin = path.join(gatewayDir, 'target/release/hashcod-gateway');
+
+    const [phpPort, enginePort, caddyPort, gatewayPort] = await Promise.all([freePort(), freePort(), freePort(), freePort()]);
     const pg = (process.env.NOTES_TEST_PG || '').trim();
     const shared = { HASHCOD_NOTES_DIR: path.join(tmp, 'notes'), HASHCOD_STATE_DATABASE_URL: pg || 'off' };
     if (pg) execFileSync('psql', [pg, '-qc', 'DROP TABLE IF EXISTS hc_notes_outbox'], { stdio: 'pipe' });
@@ -160,17 +169,23 @@ async function uiPhase({ base, cookies, alice }) {
       { env: { ...process.env, ...shared } }, 'motor');
 
     // 2) PHP como en producción (php -S en loopback, detrás de Caddy).
-    const env = { ...process.env, ...shared, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev',
-      RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40), APP_ENV: 'test', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'), HASHCOD_OTS_CALENDARS: 'off', REDIS_URL: '', HASHCOD_PEAK_OFF: '1' };
+    // Secretos de la plataforma, en variables de entorno como en Railway: PHP sella la cookie y Rust la abre con el mismo secreto.
+    const secrets = { L8_AUTH_PEPPER: 'p'.repeat(40), L8_ACCESS_GATE_COOKIE_SECRET: crypto.randomBytes(24).toString('hex'), L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
+    const env = { ...process.env, ...shared, ...secrets, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev',
+      RENDER: 'true', APP_ENV: 'test', HASHCOD_OTS_CALENDARS: 'off', REDIS_URL: '', HASHCOD_PEAK_OFF: '1' };
     const php = start('php', ['-S', `127.0.0.1:${phpPort}`, 'router.php'], { cwd: root, env }, 'php');
 
-    // 3) Caddy por https con el bloque real de Notas; el resto va a PHP.
+    // 2b) El gateway de Rust delante de PHP, como en docker-entrypoint.sh: puerta de Notas y aviso de Send → Notas por TLS mutuo.
+    const gateway = start(gatewayBin, [], { env: { PATH: process.env.PATH, ...secrets, HASHCOD_GATEWAY_LISTEN: `127.0.0.1:${gatewayPort}`, HASHCOD_GATEWAY_UPSTREAM: `127.0.0.1:${phpPort}`,
+      HASHCOD_NOTES_ENGINE: `127.0.0.1:${enginePort}`, HASHCOD_NOTES_TLS_DIR: tlsDir } }, 'gateway');
+
+    // 3) Caddy por https con los bloques reales de Notas; el resto va al gateway (y de ahí a PHP).
     const caddyfile = path.join(tmp, 'Caddyfile');
-    fs.writeFileSync(caddyfile, `{\n\tadmin off\n\tauto_https off\n\tskip_install_trust\n}\nhttps://127.0.0.1:${caddyPort} {\n\ttls ${path.join(process.env.HASHCOD_TEST_TLS_DIR, 'cert.pem')} ${path.join(process.env.HASHCOD_TEST_TLS_DIR, 'key.pem')}\n${notesBlock(phpPort, enginePort)}\n\thandle {\n\t\treverse_proxy 127.0.0.1:${phpPort}\n\t}\n}\n`);
+    fs.writeFileSync(caddyfile, `{\n\tadmin off\n\tauto_https off\n\tskip_install_trust\n}\nhttps://127.0.0.1:${caddyPort} {\n\ttls ${path.join(process.env.HASHCOD_TEST_TLS_DIR, 'cert.pem')} ${path.join(process.env.HASHCOD_TEST_TLS_DIR, 'key.pem')}\n${notesBlock(gatewayPort, enginePort)}\n\thandle {\n\t\treverse_proxy 127.0.0.1:${gatewayPort}\n\t}\n}\n`);
     start(caddy, ['run', '--config', caddyfile, '--adapter', 'caddyfile'], { env: { ...process.env, HASHCOD_NOTES_TLS_DIR: tlsDir, XDG_DATA_HOME: tmp, XDG_CONFIG_HOME: tmp } }, 'caddy');
 
     const base = `https://127.0.0.1:${caddyPort}`, host = `127.0.0.1:${caddyPort}`;
-    await until(async () => (await fetch(base + '/robots.txt')).status > 0, 20000, 'Caddy y PHP');
+    await until(async () => (await fetch(base + '/robots.txt')).status > 0, 20000, 'Caddy, gateway y PHP');
     const clientCert = { cert: fs.readFileSync(path.join(tlsDir, 'caddy.pem')), key: fs.readFileSync(path.join(tlsDir, 'caddy.key')) };
     const direct = (opts = {}) => new Promise((resolve, reject) => {
       const req = https.request({ host: '127.0.0.1', port: enginePort, path: '/api/notes/healthz', servername: 'hashcod-notes.internal', ca: fs.readFileSync(path.join(tlsDir, 'ca.pem')), ...opts }, res => {
@@ -194,6 +209,9 @@ async function uiPhase({ base, cookies, alice }) {
     let r = await fetch(base + '/api/notes/workspace', { headers: { ...xhr, 'X-Notes-Acct': 'a'.repeat(32), 'X-Notes-Key': forgedKey } });
     assert.equal(r.status, 401, 'sin sesión no se entra con cabeceras falsas');
     assert.match((await r.json()).error, /Inicia sesión/);
+    // La ruta con la que el gateway guarda códigos no existe desde fuera (y el motor además exige el certificado del gateway).
+    r = await fetch(base + '/api/notes/internal/code', { method: 'POST', headers: { ...xhr, 'Content-Type': 'application/json' }, body: '{"code":"K7Q-4MP"}' });
+    assert.equal(r.status, 404, 'la ruta interna no se expone');
 
     // 6) Con sesión de cuenta (cookie sellada como la emite la plataforma).
     const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8', env }).trim();
@@ -242,16 +260,14 @@ async function uiPhase({ base, cookies, alice }) {
     r = await sendPost({ action: 'finish', code: created.code, ownerToken: created.ownerToken });
     const finished = await r.json();
     assert.equal(r.status, 200, 'Send finish: ' + JSON.stringify(finished));
-    assert.equal(finished.savedToNotes, true, 'con sesión, el servidor guarda el código en Notas');
-    r = await fetch(base + '/api/notes/workspace', { headers: alice });
-    const ws1 = await r.json();
-    assert.equal(ws1.newCodes, 1, 'el motor recoge el código de la bandeja de salida al abrir Notas');
+    assert.equal(finished.savedToNotes, true, 'con sesión, el gateway guarda el código en Notas: ' + JSON.stringify(finished));
+    assert.equal(finished.package.code.replace(/[^A-Z0-9]/gi, ''), String(created.code).replace(/[^A-Z0-9]/gi, ''), 'la respuesta de PHP llega intacta');
     r = await fetch(base + '/api/notes/page?id=codes', { headers: alice });
     const codes = (await r.json()).page.codes;
     assert.equal(codes.length, 1);
     assert.equal(codes[0].code.replace(/[^A-Z0-9]/gi, ''), String(created.code).replace(/[^A-Z0-9]/gi, ''), 'el mismo código del paquete');
     assert.deepEqual(codes[0].names, ['hola.txt']);
-    assert.equal((await (await fetch(base + '/api/notes/workspace', { headers: alice })).json()).newCodes, 0, 'no se aplica dos veces');
+    assert.equal((await (await fetch(base + '/api/notes/workspace', { headers: alice })).json()).newCodes, 0, 'ya aplicado al subir: no se aplica dos veces');
     assert.equal((await (await fetch(base + '/api/notes/page?id=codes', { headers: bob })).json()).page, undefined, 'Bob no ve los códigos de Alice');
 
     // Sin sesión, Send sigue funcionando y dice la verdad: no guardó nada en Notas.
@@ -266,14 +282,29 @@ async function uiPhase({ base, cookies, alice }) {
     assert.equal((await fetch(base + '/api/hashcod-send', { method: 'POST', headers: anonHeaders, body: f2 })).status, 200);
     const fin2 = await (await anon({ action: 'finish', code: c2.code, ownerToken: c2.ownerToken })).json();
     assert.equal(fin2.ok, true, 'Send finish sin sesión: ' + JSON.stringify(fin2)); assert.equal(fin2.savedToNotes, false, 'sin sesión no se guarda en Notas');
+    assert.equal(fin2.notesReason, 'signin');
 
     // Hashcod Send guarda en data_storage/hashcod-send: se borran los dos paquetes de prueba.
     for (const c of [created, c2]) assert.equal((await sendPost({ action: 'delete', code: c.code, ownerToken: c.ownerToken })).status, 200);
     // 8) La interfaz real en Chromium, contra esta misma pila (NOTES_E2E_UI=0 la salta; NOTES_SHOTS=<carpeta> guarda capturas).
     const ui = process.env.NOTES_E2E_UI !== '0';
     if (ui) await uiPhase({ base, cookies: cookieFor(aliceUid), alice });
-    console.log(`Notas e2e (${pg ? 'PostgreSQL' : 'carpeta'}): Caddy real con el bloque de producción, puerta PHP, motor por https con TLS mutuo; 401 sin sesión, cabeceras falsas borradas, texto tipado sin HTML, Hashcod Send → Notas › Códigos una vez, cuentas aisladas, motor inaccesible sin certificado o por http${ui ? '; interfaz en Chromium (botón Notas, galería, editor tipado, menú «/», guardado; claro, oscuro y móvil)' : ''}.`);
-    if (engine.exitCode !== null || php.exitCode !== null) throw new Error('un proceso terminó antes de tiempo');
+
+    // 9) Motor caído: Send sigue entregando el código y dice la verdad («unavailable», no «inicia sesión»).
+    engine.kill('SIGTERM');
+    await new Promise(res => engine.once('exit', res));
+    const c3 = await (await sendPost({ action: 'create', note: '', device: 'e2e', files: [{ name: 'b.txt', size: 1, type: 'text/plain', path: '' }] })).json();
+    const f3 = new FormData();
+    for (const [k, v] of Object.entries({ action: 'chunk', code: c3.code, ownerToken: c3.ownerToken, index: '0', offset: '0' })) f3.append(k, v);
+    f3.append('chunk', new Blob([Buffer.from('y')]), 'chunk');
+    assert.equal((await fetch(base + '/api/hashcod-send', { method: 'POST', headers: { ...alice }, body: f3 })).status, 200);
+    const fin3 = await (await sendPost({ action: 'finish', code: c3.code, ownerToken: c3.ownerToken })).json();
+    assert.equal(fin3.ok, true, 'Send termina aunque Notas no esté: ' + JSON.stringify(fin3));
+    assert.equal(fin3.savedToNotes, false);
+    assert.equal(fin3.notesReason, 'unavailable');
+    assert.equal((await sendPost({ action: 'delete', code: c3.code, ownerToken: c3.ownerToken })).status, 200);
+    console.log(`Notas e2e (${pg ? 'PostgreSQL' : 'carpeta'}): Caddy real con el bloque de producción, puerta en el gateway de Rust, motor por https con TLS mutuo; 401 sin sesión, cabeceras falsas borradas, texto tipado sin HTML, Hashcod Send → Notas › Códigos una vez (y «unavailable» con el motor caído), ruta interna oculta, cuentas aisladas, motor inaccesible sin certificado o por http${ui ? '; interfaz en Chromium (botón Notas, galería, editor tipado, menú «/», guardado; claro, oscuro y móvil)' : ''}.`);
+    if (gateway.exitCode !== null || php.exitCode !== null) throw new Error('un proceso terminó antes de tiempo');
   } catch (e) {
     console.error(e);
     for (const p of procs) console.error(`--- ${p.label}\n${p.logText()}`);

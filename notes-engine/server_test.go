@@ -11,6 +11,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"encoding/pem"
+	"fmt"
 	"math/big"
 	"net"
 	"net/http"
@@ -22,7 +23,7 @@ import (
 	"time"
 )
 
-type pki struct{ dir, ca, srvCert, srvKey, cliCert, cliKey string }
+type pki struct{ dir, ca, srvCert, srvKey, cliCert, cliKey, gwCert, gwKey string }
 
 func writePEM(t *testing.T, path, typ string, der []byte) {
 	if err := os.WriteFile(path, pem.EncodeToMemory(&pem.Block{Type: typ, Bytes: der}), 0o600); err != nil {
@@ -34,7 +35,7 @@ func writePEM(t *testing.T, path, typ string, der []byte) {
 func newPKI(t *testing.T) pki {
 	dir := t.TempDir()
 	p := pki{dir: dir, ca: filepath.Join(dir, "ca.pem"), srvCert: filepath.Join(dir, "srv.pem"), srvKey: filepath.Join(dir, "srv.key"),
-		cliCert: filepath.Join(dir, "cli.pem"), cliKey: filepath.Join(dir, "cli.key")}
+		cliCert: filepath.Join(dir, "cli.pem"), cliKey: filepath.Join(dir, "cli.key"), gwCert: filepath.Join(dir, "gw.pem"), gwKey: filepath.Join(dir, "gw.key")}
 	caKey, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	caTpl := &x509.Certificate{SerialNumber: big.NewInt(1), Subject: pkix.Name{CommonName: "hashcod-notes-ca"}, IsCA: true,
 		BasicConstraintsValid: true, KeyUsage: x509.KeyUsageCertSign, NotBefore: time.Now().Add(-time.Hour), NotAfter: time.Now().Add(time.Hour)}
@@ -53,6 +54,7 @@ func newPKI(t *testing.T) pki {
 	}
 	leaf("hashcod-notes.internal", x509.ExtKeyUsageServerAuth, p.srvCert, p.srvKey, 2)
 	leaf("caddy", x509.ExtKeyUsageClientAuth, p.cliCert, p.cliKey, 3)
+	leaf("hashcod-gateway", x509.ExtKeyUsageClientAuth, p.gwCert, p.gwKey, 4)
 	return p
 }
 
@@ -174,6 +176,74 @@ func TestHTTPSMutualTLSAndAPI(t *testing.T) {
 	_, j = do("GET", "/api/notes/workspace", nil)
 	if n := len(j["pages"].([]any)); n != 1 { // queda la de Códigos
 		t.Fatalf("páginas tras purgar: %d", n)
+	}
+}
+
+// El gateway de Rust guarda el código de una subida; Caddy (lo que pide el navegador) no puede llamar a la ruta interna.
+func TestInternalCodeOnlyFromGateway(t *testing.T) {
+	p := newPKI(t)
+	st, _ := NewFileStore(t.TempDir())
+	eng := NewEngine(st, Tools{IndexBin: "/nonexistent", JavaBin: "/nonexistent", ExportBin: "/nonexistent", YtdlpBin: "/nonexistent"})
+	defer eng.bus.Close()
+	cfg, err := TLSConfig(p.srvCert, p.srvKey, p.ca)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewUnstartedServer(eng.Handler())
+	srv.TLS = cfg
+	srv.StartTLS()
+	defer srv.Close()
+	pool := x509.NewCertPool()
+	caPEM, _ := os.ReadFile(p.ca)
+	pool.AppendCertsFromPEM(caPEM)
+	client := func(cert, key string) *http.Client {
+		c, _ := tls.LoadX509KeyPair(cert, key)
+		return &http.Client{Transport: &http.Transport{TLSClientConfig: &tls.Config{RootCAs: pool, Certificates: []tls.Certificate{c}, ServerName: "hashcod-notes.internal"}}}
+	}
+	caddy, gateway := client(p.cliCert, p.cliKey), client(p.gwCert, p.gwKey)
+	key := make([]byte, 32)
+	_, _ = rand.Read(key)
+	do := func(c *http.Client, method, path, body string) (int, map[string]any) {
+		req, _ := http.NewRequest(method, srv.URL+path, strings.NewReader(body))
+		req.Header.Set("X-Notes-Acct", testAcct)
+		req.Header.Set("X-Notes-Key", base64.StdEncoding.EncodeToString(key))
+		req.Header.Set("X-Requested-With", "XMLHttpRequest")
+		res, err := c.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer res.Body.Close()
+		var j map[string]any
+		_ = json.NewDecoder(res.Body).Decode(&j)
+		return res.StatusCode, j
+	}
+	good := `{"code":"K7Q-4MP","names":["plan.pdf"],"count":1,"bytes":2048,"expires":0,"at":1}`
+	if code, j := do(caddy, "POST", "/api/notes/internal/code", good); code != 403 {
+		t.Fatalf("Caddy entró en la ruta interna: %d %v", code, j)
+	}
+	if code, _ := do(gateway, "POST", "/api/notes/internal/code", `{"code":"no vale"}`); code != 400 {
+		t.Fatalf("código inválido: %d", code)
+	}
+	if code, j := do(gateway, "POST", "/api/notes/internal/code", good); code != 200 || j["applied"].(float64) != 1 {
+		t.Fatalf("gateway: %d %v", code, j)
+	}
+	// Ya está en la página de Códigos de la cuenta (y no se vuelve a aplicar al abrir Notas).
+	code, j := do(caddy, "GET", "/api/notes/workspace", "")
+	if code != 200 || j["newCodes"].(float64) != 0 {
+		t.Fatalf("workspace: %d %v", code, j)
+	}
+	found := false
+	for _, pg := range j["pages"].([]any) {
+		if pg.(map[string]any)["id"] == "codes" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("sin página de Códigos: %v", j["pages"])
+	}
+	code, j = do(caddy, "GET", "/api/notes/page?id=codes", "")
+	if code != 200 || !strings.Contains(fmt.Sprint(j["page"]), "K7Q-4MP") {
+		t.Fatalf("el código no está en la página: %d %v", code, j)
 	}
 }
 

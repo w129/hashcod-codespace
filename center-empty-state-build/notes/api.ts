@@ -1,4 +1,4 @@
-// Cliente de /api/notes/* (Caddy → puerta de PHP → motor en Go por https con TLS mutuo). Mismo origen, con la cookie de sesión.
+// Cliente de /api/notes/* (Caddy → puerta en el gateway de Rust → motor en Go por https con TLS mutuo). Mismo origen, con la cookie de sesión.
 import type { AuditReport, DiffLine, Head, Page, SearchHit, Version, VideoMeta, Workspace } from './types';
 
 export class NotesError extends Error {

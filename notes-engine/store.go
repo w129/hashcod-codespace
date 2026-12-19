@@ -18,7 +18,7 @@ import (
 )
 
 // Store guarda objetos inmutables por cuenta (instantáneas, deltas, manifiestos), el puntero HEAD de cada cuenta y la
-// bandeja de salida (outbox) que llena PHP cuando Hashcod Send entrega un código.
+// bandeja de salida (outbox) que llena el gateway cuando Hashcod Send entrega un código.
 type Store interface {
 	Get(ctx context.Context, acct, key string) ([]byte, error)
 	Put(ctx context.Context, acct, key string, val []byte) error
@@ -40,7 +40,7 @@ type Store interface {
 type OutboxItem struct {
 	ID       string
 	Kind     string
-	Payload  string // cifrado por PHP con la clave de la cuenta
+	Payload  string // cifrado con la clave de la cuenta
 	Attempts int
 }
 
@@ -187,7 +187,7 @@ func (f *FileStore) SwapHead(ctx context.Context, acct, old, new string) (bool, 
 	return true, writeAtomic(filepath.Join(f.root, "acct", acct, "HEAD"), []byte(new))
 }
 
-// Bandeja de salida en disco: outbox/<cuenta>/<ms>-<aleatorio>.json (lo escribe PHP). Reservar = renombrar a .claimed
+// Bandeja de salida en disco: outbox/<cuenta>/<ms>-<aleatorio>.json (lo escribe el motor al recibir un código). Reservar = renombrar a .claimed
 // (atómico: entre varios consumidores, solo uno gana el rename).
 func (f *FileStore) outboxDir(acct string) string { return filepath.Join(f.root, "outbox", acct) }
 
@@ -278,7 +278,7 @@ func (f *FileStore) PushOutbox(_ context.Context, acct, kind, payload string) er
 	if !acctRe(acct) {
 		return errors.New("cuenta inválida")
 	}
-	// Orden de llegada: microsegundos con ceros a la izquierda + contador (PHP usa el mismo formato de nombre).
+	// Orden de llegada: microsegundos con ceros a la izquierda + contador.
 	id := fmt.Sprintf("%016d-%06d%s", time.Now().UnixMicro(), outboxSeq.Add(1)%1000000, randID(3))
 	return writeAtomic(filepath.Join(f.outboxDir(acct), id+".json"), []byte(kind+"\n"+payload))
 }

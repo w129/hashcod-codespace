@@ -239,7 +239,7 @@ function SendPanel({ onShowCode, markdownOnly=false, initialFile=null }) {
       let copied = false;
       try { await navigator.clipboard.writeText(result.code); copied = true; } catch { copied = false; }
       if (result.savedToNotes) window.dispatchEvent(new CustomEvent('hashcod:notes-changed'));
-      onShowCode({ ...entry, package: result.package, copied, savedToNotes: result.savedToNotes });
+      onShowCode({ ...entry, package: result.package, copied, savedToNotes: result.savedToNotes, notesReason: result.notesReason });
     } catch (e) {
       if (controller.created) deletePackage(controller.created.code, controller.created.ownerToken).catch(() => {});
       setPhase('pick');
@@ -346,7 +346,9 @@ function AutoSteps({ entry }) {
       <span className="hsd-auto-dot" aria-hidden="true">{entry.savedToNotes ? <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg> : <svg viewBox="0 0 24 24"><path d="M12 7v6m0 4v.01" /></svg>}</span>
       {entry.savedToNotes
         ? <>Guardado en <button type="button" className="hsd-auto-link" onClick={openNotes}>Notas › Códigos</button>, solo lo ve tu cuenta</>
-        : 'No se guardó en Notas: inicia sesión con tu cuenta para guardar tus códigos'}
+        : entry.notesReason === 'signin'
+          ? 'No se guardó en Notas: inicia sesión con tu cuenta para guardar tus códigos'
+          : 'Notas no respondió y no se guardó; tu código sigue aquí, en esta tarjeta'}
     </li>
   </ul>;
 }

@@ -434,10 +434,17 @@ http://:{$PORT:8000} {
 		}
 	}
 
-	# Notas (notes-engine/, docs/NOTES.md). Antes de cada petición, forward_auth le pregunta a PHP (/api/notes-gate) por la sesión;
-	# si hay cuenta, PHP devuelve su id opaco y su clave y Caddy los copia a la petición. Al motor en Go se llega solo por https con
+	# Notas (notes-engine/, docs/NOTES.md). Antes de cada petición, forward_auth le pregunta al gateway de Rust (/api/notes-gate,
+	# rust-gateway/src/notes.rs) por la sesión; si hay cuenta, devuelve su id opaco y su clave y Caddy los copia a la petición. Sin
+	# gateway (HASHCOD_GATEWAY=0 o caído) Notas queda cerrado: no hay vuelta a PHP para esto. Al motor en Go se llega solo por https con
 	# TLS mutuo (scripts/notes-tls.sh crea los certificados en cada arranque). «route» fija el orden: primero se borran las cabeceras
 	# X-Notes-* que mande el navegador, luego la puerta, luego el motor.
+	# La ruta interna solo la usa el gateway, directo al motor con su propio certificado; desde fuera no existe.
+	handle /api/notes/internal/* {
+		header Cache-Control "no-store, private"
+		respond 404
+	}
+
 	handle /api/notes/* {
 		# «>» = se aplica al final y reemplaza: el motor también manda Cache-Control y no debe quedar repetido.
 		header >Cache-Control "no-store, private"
@@ -445,7 +452,7 @@ http://:{$PORT:8000} {
 		route {
 			request_header -X-Notes-Acct
 			request_header -X-Notes-Key
-			forward_auth 127.0.0.1:8001 {
+			forward_auth 127.0.0.1:8002 {
 				uri /api/notes-gate
 				copy_headers X-Notes-Acct X-Notes-Key
 				header_up X-L8-Railway-Proto {http.request.header.X-Forwarded-Proto}

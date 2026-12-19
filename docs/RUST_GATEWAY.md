@@ -17,7 +17,7 @@ Caddy :PORT ──► hashcod-gateway 127.0.0.1:8002 (Rust) ──► php -S 127
 - Lo que no está migrado pasa a PHP sin cambios: método, ruta, consulta, cabeceras (incluido `Host` y las `X-L8-Railway-*` que
   pone Caddy) y cuerpo, en flujo en ambos sentidos. Solo se quitan las cabeceras de un salto (`Connection`, `Transfer-Encoding`…).
 - PHP sigue viendo la conexión desde 127.0.0.1, como antes.
-- `HASHCOD_GATEWAY=0` en Railway lo apaga (todo va a PHP como antes).
+- `HASHCOD_GATEWAY=0` en Railway lo apaga (todo va a PHP como antes, salvo Notas, que queda cerrado).
 
 ## Medido (local)
 
@@ -37,5 +37,10 @@ Caddy :PORT ──► hashcod-gateway 127.0.0.1:8002 (Rust) ──► php -S 127
 |---|---|---|
 | `/api/speedtest` (velocidad de internet) | Cada bajada (hasta 25 MB) o subida (hasta 16 MB) ocupaba el único proceso de PHP mientras duraba. Medido en local: la página de inicio tardó 2,7 s en responder durante una medición de 20 MB. | Los bytes van por Rust; PHP solo responde antes una comprobación (`?ping=1` con la misma petición: origen, cabeceras, bloqueos y el límite de 40 por minuto). Misma medición: la página de inicio responde en 6 ms. |
 
+| `/api/notes-gate` (puerta de Notas, `src/notes.rs`) | `notes-gate.php`: cada petición a Notas ocupaba un proceso de PHP para leer la cookie. | La responde Rust: misma cookie sellada, mismas reglas de Supabase y misma caché; Caddy la llama con `forward_auth 127.0.0.1:8002`. `notes-gate.php` y `notes-lib.php` se borraron. |
+| `/api/hashcod-send` (solo `action: finish` en JSON) | PHP guardaba el código en Notas con `notes-lib.php`. | PHP responde como siempre; Rust lee esa respuesta y, con sesión, guarda el código en el motor por TLS mutuo y añade `savedToNotes` y `notesReason`. El resto de Send pasa sin tocar. |
+
 `speedtest-api.php` sigue siendo quien decide quién puede medir, y sigue atendiendo `?ping=1`, los tamaños no válidos y la
 versión local sin gateway.
+
+Notas no tiene vuelta a PHP: con `HASHCOD_GATEWAY=0` o sin gateway, Notas queda cerrado (ver docs/NOTES.md, «Límites»).

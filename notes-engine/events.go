@@ -1,7 +1,7 @@
 package main
 
 // Estrategias de eventos del motor:
-//   - Bandeja de salida (outbox): PHP deja un evento por cada código de Hashcod Send en la misma base; el motor lo recoge.
+//   - Bandeja de salida (outbox): el gateway de Rust deja un evento por cada código de Hashcod Send (/api/notes/internal/code); el motor lo recoge.
 //   - Pub/Sub con reparto (fan-out): un evento llega a cada suscriptor (escritor de Códigos, estadísticas, índice de búsqueda).
 //   - Consumidores que compiten: cada suscriptor tiene varios trabajadores leyendo la misma cola; cada entrega la toma uno.
 //   - Reintentos con espera exponencial (y algo de azar) y cola de mensajes muertos (DLQ) cuando se agotan.

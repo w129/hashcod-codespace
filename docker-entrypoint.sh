@@ -286,7 +286,8 @@ if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]
 
   # Servidor en Rust delante de PHP (rust-gateway/, docs/RUST_GATEWAY.md) en 127.0.0.1:8002. Caddy le manda las peticiones de la
   # plataforma y, si no responde, vuelve solo a PHP (127.0.0.1:8001), así que nunca deja la plataforma sin servicio.
-  # HASHCOD_GATEWAY=0 lo apaga.
+  # HASHCOD_GATEWAY=0 lo apaga, y con él Notas: la puerta /api/notes-gate y el aviso de Hashcod Send → Notas viven aquí
+  # (rust-gateway/src/notes.rs; usa los certificados de notes-tls/gateway.* que creó el bloque de Notas de arriba).
   if [ -x /usr/local/bin/hashcod-gateway ] && [ "${HASHCOD_GATEWAY:-1}" != "0" ]; then
     if [ "$(id -u)" = "0" ]; then gw_run="gosu l8user"; else gw_run=""; fi
     (

@@ -1,5 +1,5 @@
 // hashcod-notes-engine: el motor de Notas (docs/NOTES.md). Solo https con TLS mutuo en 127.0.0.1; Caddy le pasa
-// /api/notes/* después de preguntarle a PHP por la sesión (forward_auth → /api/notes-gate).
+// /api/notes/* después de preguntarle al gateway de Rust por la sesión (forward_auth → /api/notes-gate).
 package main
 
 import (

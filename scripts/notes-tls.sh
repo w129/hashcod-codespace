@@ -1,8 +1,8 @@
 #!/bin/sh
-# Certificados del enlace interno Caddy ⇄ motor de Notas (docs/NOTES.md): https con TLS mutuo, solo en esta máquina.
+# Certificados del enlace interno Caddy/gateway ⇄ motor de Notas (docs/NOTES.md): https con TLS mutuo, solo en esta máquina.
 #   scripts/notes-tls.sh <carpeta>
-# Crea una CA de un solo uso, el certificado del motor (hashcod-notes.internal, 127.0.0.1) y el de cliente de Caddy, y borra la
-# clave de la CA: nadie puede emitir otro certificado de cliente. Se ejecuta en cada arranque (docker-entrypoint.sh).
+# Crea una CA de un solo uso, el certificado del motor (hashcod-notes.internal, 127.0.0.1), los de cliente de Caddy y del gateway de
+# Rust (solo este puede guardar códigos de Hashcod Send) y borra la clave de la CA: nadie puede emitir otro certificado de cliente. Se ejecuta en cada arranque (docker-entrypoint.sh).
 set -eu
 dir="${1:?uso: notes-tls.sh <carpeta>}"
 umask 077
@@ -19,5 +19,6 @@ leaf() { # nombre CN usos
 }
 leaf server hashcod-notes.internal serverAuth
 leaf caddy hashcod-caddy clientAuth
+leaf gateway hashcod-gateway clientAuth
 rm -f ca.key ./*.csr ./*.ext ./*.srl
-openssl verify -CAfile ca.pem server.pem caddy.pem >/dev/null
+openssl verify -CAfile ca.pem server.pem caddy.pem gateway.pem >/dev/null

@@ -1,6 +1,6 @@
 // Notas de Hashcod: una galería de notas al estilo de Notion, privada para cada cuenta. Pantalla completa, con barra lateral,
 // inicio en galería, páginas con editor de bloques, historial, buscador y la página «Códigos», donde Hashcod Send guarda solo
-// cada código de subida. Todo va por https a /api/notes (Caddy → puerta PHP → motor en Go con TLS mutuo).
+// cada código de subida. Todo va por https a /api/notes (Caddy → puerta en el gateway de Rust → motor en Go con TLS mutuo).
 // Estilo: tokens de Notion (DESIGN.md de awesome-design-md) como tokens hnt propios; patrones de menú y estados de Watermelon UI
 // y Beautiful UI; carga en esqueleto y gráficos al estilo de Bklit UI; animaciones de marked.dev en motion.tsx.
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';

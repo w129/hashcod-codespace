@@ -22,14 +22,17 @@ use tokio::net::TcpListener;
 
 type Body = BoxBody<Bytes, hyper::Error>;
 
+mod https;
+mod notes;
 mod routes;
 
 pub struct State {
     pub upstream: String,
     pub client: Client<HttpConnector, Body>,
+    pub notes: notes::Notes,
 }
 
-fn env_or(name: &str, default: &str) -> String {
+pub fn env_or(name: &str, default: &str) -> String {
     std::env::var(name).ok().filter(|v| !v.trim().is_empty()).unwrap_or_else(|| default.to_string())
 }
 
@@ -68,7 +71,12 @@ pub fn strip_hop_by_hop(headers: &mut HeaderMap) {
 }
 
 async fn proxy(state: &State, req: Request<Incoming>) -> Response<Body> {
-    let (mut parts, body) = req.into_parts();
+    let (parts, body) = req.into_parts();
+    forward(state, parts, body.boxed()).await
+}
+
+/// Pasa a PHP una petición ya separada en partes y cuerpo (también la que una ruta leyó antes, como Send en src/notes.rs).
+pub async fn forward(state: &State, mut parts: hyper::http::request::Parts, body: Body) -> Response<Body> {
     let path_and_query = parts.uri.path_and_query().map(|p| p.as_str()).unwrap_or("/");
     let uri: Uri = match format!("http://{}{}", state.upstream, path_and_query).parse() {
         Ok(uri) => uri,
@@ -76,7 +84,7 @@ async fn proxy(state: &State, req: Request<Incoming>) -> Response<Body> {
     };
     parts.uri = uri;
     strip_hop_by_hop(&mut parts.headers);
-    match state.client.request(Request::from_parts(parts, body.boxed())).await {
+    match state.client.request(Request::from_parts(parts, body)).await {
         Ok(response) => {
             let (mut parts, body) = response.into_parts();
             strip_hop_by_hop(&mut parts.headers);
@@ -103,7 +111,7 @@ async fn serve(listener: TcpListener, upstream: String) {
     let client = Client::builder(TokioExecutor::new())
         .pool_idle_timeout(Duration::from_secs(30))
         .build(connector);
-    let state = Arc::new(State { upstream, client });
+    let state = Arc::new(State { upstream, client, notes: notes::Notes::from_env() });
 
     loop {
         let (stream, _) = match listener.accept().await {

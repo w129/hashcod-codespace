@@ -109,8 +109,11 @@ export async function uploadPackage({ items, note, device, onProgress, controlle
     onProgress({ sent: confirmed, total, index, retrying: false });
   }
   const finished = await postJson({ action: 'finish', code: created.code, ownerToken: created.ownerToken });
-  // savedToNotes: el servidor dejó el código en Notas › Códigos (solo con sesión de cuenta; ver notes-lib.php).
-  return { code: created.code, ownerToken: created.ownerToken, expiresAt: created.expiresAt, package: finished.package, savedToNotes: finished.savedToNotes === true };
+  // savedToNotes: el gateway de Rust dejó el código en Notas › Códigos (solo con sesión de cuenta; rust-gateway/src/notes.rs).
+  // notesReason: «signin» sin sesión de cuenta; «unavailable» si Notas no respondió (o el gateway no está y contestó PHP solo).
+  const savedToNotes = finished.savedToNotes === true;
+  const notesReason = savedToNotes ? '' : finished.notesReason === 'signin' ? 'signin' : 'unavailable';
+  return { code: created.code, ownerToken: created.ownerToken, expiresAt: created.expiresAt, package: finished.package, savedToNotes, notesReason };
 }
 
 export function deletePackage(code, ownerToken) {

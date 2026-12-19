@@ -85,9 +85,9 @@ func fail(w http.ResponseWriter, status int, msg string) {
 	writeJSON(w, status, map[string]any{"ok": false, "error": msg})
 }
 
-// account lee la cuenta y su clave que Caddy copió de la puerta de PHP (/api/notes-gate, forward_auth). Solo Caddy puede
-// llegar aquí: el servidor exige el certificado de cliente de Caddy (TLS mutuo) y Caddy borra esas cabeceras si las manda
-// el navegador.
+// account lee la cuenta y su clave que Caddy copió de la puerta del gateway de Rust (/api/notes-gate, forward_auth). Solo
+// Caddy y el gateway pueden llegar aquí: el servidor exige un certificado de cliente de la CA local (TLS mutuo) y Caddy borra
+// esas cabeceras si las manda el navegador.
 func account(r *http.Request) (*reqCtx, error) {
 	acct := r.Header.Get("X-Notes-Acct")
 	key, err := base64.StdEncoding.DecodeString(r.Header.Get("X-Notes-Key"))
@@ -133,10 +133,44 @@ func (e *Engine) Handler() http.Handler {
 	h("POST /api/notes/export", e.hExport)
 	h("GET /api/notes/embed", e.hEmbed)
 	h("GET /api/notes/events", e.hEvents)
+	h("POST /api/notes/internal/code", e.hInternalCode)
 	mux.HandleFunc("GET /api/notes/healthz", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, 200, map[string]any{"ok": true, "tools": e.toolStatus()})
 	})
 	return mux
+}
+
+// gatewayCN es el nombre del certificado de cliente del gateway de Rust (scripts/notes-tls.sh). El de Caddy es otro, así que una
+// petición del navegador que Caddy pase a /api/notes/internal/* nunca entra aunque lleve la sesión de su cuenta.
+const gatewayCN = "hashcod-gateway"
+
+func fromGateway(r *http.Request) bool {
+	return r.TLS != nil && len(r.TLS.PeerCertificates) > 0 && r.TLS.PeerCertificates[0].Subject.CommonName == gatewayCN
+}
+
+// hInternalCode: al terminar una subida de Hashcod Send, el gateway deja el código aquí (con la cuenta y su clave de esa
+// petición). Pasa por la bandeja de salida como cualquier evento: se cifra, se publica y, si falla, se reintenta al abrir Notas.
+func (e *Engine) hInternalCode(w http.ResponseWriter, r *http.Request, rc *reqCtx) {
+	if !fromGateway(r) {
+		fail(w, http.StatusForbidden, "Solo el gateway puede guardar códigos.")
+		return
+	}
+	var c codeIssued
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64<<10)).Decode(&c); err != nil || !codeRe.MatchString(c.Code) {
+		fail(w, http.StatusBadRequest, "Código inválido.")
+		return
+	}
+	plain, _ := json.Marshal(c)
+	if err := e.store.PushOutbox(r.Context(), rc.acct, "code.issued", rc.seal.sealOutbox(rc.acct, plain)); err != nil {
+		log.Printf("outbox push: %v", err)
+		fail(w, http.StatusServiceUnavailable, "No se pudo guardar el código.")
+		return
+	}
+	n, err := e.Drain(r.Context(), rc.acct, rc.seal)
+	if err != nil {
+		log.Printf("drain: %v", err)
+	}
+	writeJSON(w, 200, map[string]any{"ok": true, "applied": n})
 }
 
 func (e *Engine) toolStatus() map[string]bool {

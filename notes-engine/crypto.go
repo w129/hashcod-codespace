@@ -8,8 +8,8 @@ import (
 	"errors"
 )
 
-// Cada cuenta cifra lo suyo con su propia clave (AES-256-GCM). La clave no vive aquí: la deriva PHP de la clave de datos de
-// la plataforma y nos la pasa en cada petición (puerta /api/notes-gate). Sin una petición de la cuenta, este motor no puede
+// Cada cuenta cifra lo suyo con su propia clave (AES-256-GCM). La clave no vive aquí: la deriva el gateway de Rust de la clave de
+// datos de la plataforma y nos la pasa en cada petición (puerta /api/notes-gate, rust-gateway/src/notes.rs). Sin una petición de la cuenta, este motor no puede
 // leer sus notas ni los códigos que dejó Hashcod Send en la bandeja.
 type sealer struct{ aead cipher.AEAD }
 
@@ -43,11 +43,18 @@ func (s *sealer) open(blob []byte, aad string) ([]byte, error) {
 	return s.aead.Open(nil, blob[:ns], blob[ns:], []byte(aad))
 }
 
-// openOutbox abre un evento que dejó PHP (notes-lib.php: base64(nonce || cifrado || etiqueta), aad fija + cuenta).
+const outboxAAD = "hashcod-notes-outbox|v1|"
+
+// sealOutbox cierra un evento de la bandeja con la clave de la cuenta: base64(nonce || cifrado || etiqueta), aad fija + cuenta.
+func (s *sealer) sealOutbox(acct string, plain []byte) string {
+	return base64.StdEncoding.EncodeToString(s.seal(plain, outboxAAD+acct))
+}
+
+// openOutbox abre un evento de la bandeja (lo deja el gateway de Rust con /api/notes/internal/code, ver server.go).
 func (s *sealer) openOutbox(acct, b64 string) ([]byte, error) {
 	raw, err := base64.StdEncoding.DecodeString(b64)
 	if err != nil {
 		return nil, err
 	}
-	return s.open(raw, "hashcod-notes-outbox|v1|"+acct)
+	return s.open(raw, outboxAAD+acct)
 }

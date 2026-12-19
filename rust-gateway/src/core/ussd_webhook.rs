@@ -161,6 +161,10 @@ fn pin_ok(access_key: &[u8; 32], pin: &str, hash: &str, verify: bool) -> Option<
 /// `ussdRespond($phone, $text)`. `write = false`: a dry run that changes nothing and verifies no PIN (its answer is
 /// meaningless; only `Php` matters).
 pub fn respond(app: &Path, access_key: &[u8; 32], phone: &str, text: &str, now: i64, write: bool) -> Step<Result<String, Unavailable>> {
+    // The dry run creates nothing PHP would not have created yet (the store's directory and file, the journal's).
+    if !write && !app.join("data_storage/platform-ussd/ussd.json").is_file() {
+        return Step::Go(Ok(String::new()));
+    }
     let Some((uid, cfg)) = (match step!(ussd::find_by_phone(app, phone)) {
         Ok(v) => v,
         Err(_) => return Step::Go(Err(Unavailable)),
@@ -177,8 +181,12 @@ pub fn respond(app: &Path, access_key: &[u8; 32], phone: &str, text: &str, now: 
     let Some(ok) = pin_ok(access_key, steps[0], &cfg.pin, write) else { return Step::Php };
     if !write {
         // Everything after the PIN check (the month, an edit) is checked as if the PIN were right.
-        if steps.len() == 2 {
-            step!(month(app, access_key, &uid));
+        let ds = app.join("data_storage");
+        if steps.len() == 2 && ds.join("platform-raas").is_dir() {
+            step!(raas::budget_get(app, &raas::account_bucket(&uid)));
+            if ds.join("platform-journal").is_dir() {
+                step!(month(app, access_key, &uid));
+            }
         }
         return Step::Go(Ok(String::new()));
     }
@@ -376,6 +384,25 @@ mod tests {
         assert_eq!(sms_to_ussd("4826 33"), None);
         assert_eq!(sms_to_ussd("hola"), None);
         assert!(query_unusual("a[]=1") && query_unusual(" x=1") && !query_unusual("phoneNumber=1&text="));
+    }
+
+    #[test]
+    fn sms_gateway_request() {
+        assert_eq!(sms_request("+18095551234", "x"), None, "no credentials: no call");
+        std::env::set_var("SMS_GATEWAY_USER", "u");
+        std::env::set_var("SMS_GATEWAY_PASSWORD", "p");
+        std::env::set_var("SMS_GATEWAY_URL", " https://gw.example/api/// ");
+        let (url, user, pass, body) = sms_request("+18095551234", "Hashcod: a/b\n1").unwrap();
+        assert_eq!((url.as_str(), user.as_str(), pass.as_str()), ("https://gw.example/api/messages", "u", "p"));
+        assert_eq!(String::from_utf8(body).unwrap(), r#"{"textMessage":{"text":"Hashcod: a\/b\n1"},"phoneNumbers":["+18095551234"],"withDeliveryReport":false,"ttl":3600}"#);
+        std::env::set_var("SMS_GATEWAY_URL", "http://gw.example");
+        assert_eq!(sms_request("+1", "x"), None, "HTTPS only");
+        std::env::set_var("SMS_GATEWAY_URL", "0");
+        assert!(sms_request("+1", "x").unwrap().0.starts_with(SMS_DEFAULT_GATEWAY));
+        for k in ["SMS_GATEWAY_USER", "SMS_GATEWAY_PASSWORD", "SMS_GATEWAY_URL"] {
+            std::env::remove_var(k);
+        }
+        assert_eq!(crate::core::http_out::basic_auth("u", "p"), "Basic dTpw");
     }
 
     #[test]

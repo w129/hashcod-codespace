@@ -2,7 +2,7 @@
 
 ## Admin › MRN
 Registro de **todas** las mini redes neuronales creadas en la plataforma, cada una con la cuenta a la que pertenece
-(`center-empty-state-build/admin/MrnView.jsx` → `GET/POST /api/admin/minired` → servicio privado `minired-runtime`,
+(`center-empty-state-build/admin/MrnView.tsx` → `GET/POST /api/admin/minired` → servicio privado `minired-runtime`,
 `/internal/minired/admin/*`).
 
 - **Se guardan solas**: cada MRN que una cuenta sube (`/api/minired/package`) o entrena (`/api/minired/entrenar-mrn-a01`)

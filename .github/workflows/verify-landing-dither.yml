@@ -5,10 +5,10 @@ on:
     branches: [main]
     paths:
       - 'components/platform-intro.js'
-      - 'center-empty-state-build/Landing.jsx'
+      - 'center-empty-state-build/Landing.tsx'
       - 'center-empty-state-build/DitherField.tsx'
       - 'center-empty-state-build/landing.css'
-      - 'center-empty-state-build/AuthScreen.jsx'
+      - 'center-empty-state-build/AuthScreen.tsx'
       - 'tests/e2e/test_landing_browser.js'
       - 'tests/e2e/test_landing_dither_contract.cjs'
       - '.github/workflows/verify-landing-dither.yml'
@@ -16,10 +16,10 @@ on:
     branches: [main]
     paths:
       - 'components/platform-intro.js'
-      - 'center-empty-state-build/Landing.jsx'
+      - 'center-empty-state-build/Landing.tsx'
       - 'center-empty-state-build/DitherField.tsx'
       - 'center-empty-state-build/landing.css'
-      - 'center-empty-state-build/AuthScreen.jsx'
+      - 'center-empty-state-build/AuthScreen.tsx'
       - 'tests/e2e/test_landing_browser.js'
       - 'tests/e2e/test_landing_dither_contract.cjs'
       - '.github/workflows/verify-landing-dither.yml'
@@ -45,7 +45,7 @@ jobs:
       - name: Build the actual production landing bundle
         working-directory: center-empty-state-build
         run: |
-          ./node_modules/.bin/esbuild entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/center-empty-state.bundle.js --define:process.env.NODE_ENV='"production"' --external:/assets/* --external:/components/markdown/*
+          ./node_modules/.bin/esbuild entry.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/center-empty-state.bundle.js --define:process.env.NODE_ENV='"production"' --external:/assets/* --external:/components/markdown/*
           test -s ../components/center-empty-state.bundle.js
           test -s ../components/center-empty-state.bundle.css
           node --check ../components/center-empty-state.bundle.js

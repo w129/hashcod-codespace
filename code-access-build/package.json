@@ -1,7 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "build": "esbuild entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/code-access.bundle.js --loader:.ttf=file --asset-names=monaco-[name]-[hash] --define:process.env.NODE_ENV='\"production\"' && esbuild node_modules/monaco-editor/esm/vs/editor/editor.worker.js --bundle --minify --format=iife --target=es2020 --outfile=../components/monaco-editor.worker.js"
+    "typecheck": "node ../scripts/typecheck-budget.cjs",
+    "build": "esbuild entry.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/code-access.bundle.js --loader:.ttf=file --asset-names=monaco-[name]-[hash] --define:process.env.NODE_ENV='\"production\"' && esbuild node_modules/monaco-editor/esm/vs/editor/editor.worker.js --bundle --minify --format=iife --target=es2020 --outfile=../components/monaco-editor.worker.js"
   },
   "dependencies": {
     "monaco-editor": "0.52.2",
@@ -9,6 +10,9 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
   }
 }

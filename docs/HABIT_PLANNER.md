@@ -1,6 +1,6 @@
 # Tu hora en Hashcod
 
-«Tu hora en Hashcod» sustituye al Mercado en la pantalla principal (`center-empty-state-build/habit/HabitPlanner.jsx`). Es el
+«Tu hora en Hashcod» sustituye al Mercado en la pantalla principal (`center-empty-state-build/habit/HabitPlanner.tsx`). Es el
 planificador de husos horarios de Kokonut UI, el «Timezone Planner» de @dorianbaffier (MIT), adaptado para algo concreto. Cada persona
 elige una hora fija para volver a la plataforma y la tarjeta le ayuda a convertirla en un hábito con datos reales.
 

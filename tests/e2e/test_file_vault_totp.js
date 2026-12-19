@@ -2,7 +2,7 @@ const assert = require('assert');
 const fs = require('fs');
 
 const backend = fs.readFileSync('hashcod-file-vault.php', 'utf8');
-const ui = fs.readFileSync('file-vault-totp-build/entry.jsx', 'utf8');
+const ui = fs.readFileSync('file-vault-totp-build/entry.tsx', 'utf8');
 const css = fs.readFileSync('components/file-vault-totp.css', 'utf8');
 const loader = fs.readFileSync('components/mldsa-access-gate-loader.js', 'utf8');
 const docker = fs.readFileSync('Dockerfile', 'utf8');

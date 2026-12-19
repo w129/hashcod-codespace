@@ -9,7 +9,7 @@ async function main() {
   const react = require(path.join(build, 'node_modules/react'));
   const { renderToStaticMarkup } = require(path.join(build, 'node_modules/react-dom/server'));
   global.window = { location: { href: 'https://hashcod.test/library' } };
-  await esbuild.build({ stdin: { contents: `export {Markdown} from './control-ui/markdown.jsx'; export {splitUnifiedDiff,inlineDiffParts} from './git-split-diff.js'; export {default as remarkMark} from './remark-mark.js';`, resolveDir: build }, outfile: output, format: 'esm', platform: 'node', bundle: true, packages: 'external', loader: { '.css': 'empty' }, logLevel: 'silent' });
+  await esbuild.build({ stdin: { contents: `export {Markdown} from './control-ui/markdown.tsx'; export {splitUnifiedDiff,inlineDiffParts} from './git-split-diff.js'; export {default as remarkMark} from './remark-mark.js';`, resolveDir: build }, outfile: output, format: 'esm', platform: 'node', bundle: true, packages: 'external', loader: { '.css': 'empty' }, logLevel: 'silent' });
   try {
     const { Markdown, splitUnifiedDiff, inlineDiffParts, remarkMark } = await import(pathToFileURL(output));
     const render = content => renderToStaticMarkup(react.createElement(Markdown, { content }));

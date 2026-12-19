@@ -138,7 +138,7 @@ async function insidePlatform(browser, options) {
     if (shots) await desk.page.screenshot({ path: path.join(shots, '3-send-code.png') });
 
     // Package note: the sender edits it after the upload (the creation message is revision 1).
-    const noteIconD = fs.readFileSync(path.join(root, 'center-empty-state-build/hashcod-send/icons.jsx'), 'utf8').match(/NoteIcon[\s\S]*?<path d="([^"]+)"/)[1];
+    const noteIconD = fs.readFileSync(path.join(root, 'center-empty-state-build/hashcod-send/icons.tsx'), 'utf8').match(/NoteIcon[\s\S]*?<path d="([^"]+)"/)[1];
     const editNote = dialog.getByRole('button', { name: 'Editar nota' });
     assert.equal(await editNote.locator('svg path').first().getAttribute('d'), noteIconD, 'note button uses the supplied editar icon');
     await editNote.click();
@@ -193,7 +193,7 @@ async function insidePlatform(browser, options) {
 
     // Code viewer through the supplied icon button.
     const codeButton = recv.getByRole('button', { name: 'Ver código de config.json' });
-    assert.equal(await codeButton.locator('svg path').getAttribute('d'), fs.readFileSync(path.join(root, 'center-empty-state-build/hashcod-send/icons.jsx'), 'utf8').match(/CodeViewIcon[\s\S]*?<path d="([^"]+)"/)[1]);
+    assert.equal(await codeButton.locator('svg path').getAttribute('d'), fs.readFileSync(path.join(root, 'center-empty-state-build/hashcod-send/icons.tsx'), 'utf8').match(/CodeViewIcon[\s\S]*?<path d="([^"]+)"/)[1]);
     await codeButton.click();
     const codeViewer = phone.page.getByRole('dialog', { name: 'Visor de código: config.json' });
     await codeViewer.waitFor();
@@ -216,7 +216,7 @@ async function insidePlatform(browser, options) {
 
     // PDF viewer through the supplied icon button.
     const pdfButton = recv.getByRole('button', { name: 'Ver PDF informe.pdf' });
-    assert.equal(await pdfButton.locator('svg path').getAttribute('d'), fs.readFileSync(path.join(root, 'center-empty-state-build/hashcod-send/icons.jsx'), 'utf8').match(/PdfViewIcon[\s\S]*?<path d="([^"]+)"/)[1]);
+    assert.equal(await pdfButton.locator('svg path').getAttribute('d'), fs.readFileSync(path.join(root, 'center-empty-state-build/hashcod-send/icons.tsx'), 'utf8').match(/PdfViewIcon[\s\S]*?<path d="([^"]+)"/)[1]);
     await pdfButton.click();
     const pdfViewer = phone.page.getByRole('dialog', { name: 'Visor de PDF: informe.pdf' });
     await pdfViewer.getByText('2 páginas').waitFor({ timeout: 30000 });

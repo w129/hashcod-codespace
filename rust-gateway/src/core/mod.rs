@@ -64,6 +64,8 @@ pub mod gotrue;
 pub mod turnstile;
 pub mod policy_text;
 pub mod pqa_crypto;
+pub mod supabase_rest;
+pub mod file_vault;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

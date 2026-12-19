@@ -19,6 +19,8 @@ use crate::{Body, Peer, State};
 mod speedtest;
 mod pdf_extract;
 mod legacy_auth;
+mod file_vault;
+mod file_text;
 mod constancia;
 mod constancia_public;
 mod public_paths;
@@ -83,6 +85,8 @@ pub struct Route {
 /// The table of ported routes, by exact path. Route modules register themselves here.
 fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = public_paths::route_for(path) { return Some(r); }
+    if let Some(r) = file_vault::route_for(path) { return Some(r); }
+    if let Some(r) = file_text::route_for(path) { return Some(r); }
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
     if let Some(r) = constancia::route_for(path) { return Some(r); }
     if let Some(r) = constancia_public::route_for(path) { return Some(r); }
@@ -152,6 +156,8 @@ fn self_prelude(path: &str) -> bool {
     if browser_apps::self_prelude(path) { return true; }
     if jupyter::self_prelude(path) { return true; }
     if legacy_auth::self_prelude(path) { return true; }
+    if file_vault::self_prelude(path) { return true; }
+    if file_text::self_prelude(path) { return true; }
     false
 }
 

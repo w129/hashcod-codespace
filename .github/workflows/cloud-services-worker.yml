@@ -3,15 +3,11 @@ on:
   pull_request:
     paths:
       - 'services/floci-console/**'
-      - 'floci-console-*.php'
-      - 'tests/security/test_floci_console.php'
       - '.github/workflows/cloud-services-worker.yml'
   push:
     branches: [main, codex/hashcod-cloud-services-floci]
     paths:
       - 'services/floci-console/**'
-      - 'floci-console-*.php'
-      - 'tests/security/test_floci_console.php'
       - '.github/workflows/cloud-services-worker.yml'
 permissions:
   contents: read
@@ -24,8 +20,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: php -l floci-console-lib.php && php -l floci-console-api.php
-      - run: php tests/security/test_floci_console.php
       - run: node --experimental-strip-types --test services/floci-console/test-workspace.mjs services/floci-console/test-kornia-preview.mjs
   worker:
     runs-on: ubuntu-latest

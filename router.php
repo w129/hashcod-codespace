@@ -121,22 +121,11 @@ if (in_array($bootstrapSyncPath, ['/api/minired/status', '/api/minired/package',
     miniredApiServe($bootstrapSyncPath);
     exit;
 }
-// Magpie's opaque frame uses short-lived capabilities instead of Hashcod cookies.
 // The original OpenDesign runs on each user's separate instance origin.
 if ($bootstrapSyncPath === '/api/open-design' || $bootstrapSyncPath === '/apps/open-design/' || $bootstrapSyncPath === '/apps/open-design') {
     require_once __DIR__ . '/open-design-app.php';
     if ($bootstrapSyncPath === '/api/open-design') openDesignApiServe();
     else openDesignAppServe();
-    exit;
-}
-// Its controller applies its own sandbox/CORS headers; the issuer uses normal Pro/account guards.
-if ($bootstrapSyncPath === '/api/magpie' || strpos($bootstrapSyncPath, '/apps/magpie/') === 0) {
-    require_once __DIR__ . '/magpie-app.php';
-    if ($bootstrapSyncPath === '/api/magpie') magpieApiServe();
-    else {
-        $magpieQuery = parse_url($bootstrapRequestUri, PHP_URL_QUERY);
-        magpieAppServe($bootstrapSyncPath . (is_string($magpieQuery) && $magpieQuery !== '' ? '?' . $magpieQuery : ''));
-    }
     exit;
 }
 // Only certificate verification/revocation listing are public read-only routes.
@@ -288,10 +277,6 @@ if ($bootstrapSyncPath === '/api/pdf-launch') {
     require __DIR__ . '/pdf-launch-api.php';
     exit;
 }
-if ($bootstrapSyncPath === '/api/floci-console' || $bootstrapSyncPath === '/cloud-services' || str_starts_with($bootstrapSyncPath, '/cloud-services/')) {
-    require __DIR__ . '/floci-console-api.php';
-    exit;
-}
 if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     // Hashcod Cloud: browsing/opening the tool is free (reachable before any period exists); only
     // ?action=upload requires real Hashcod Pro, checked inside via platformPaidGuard().
@@ -363,15 +348,6 @@ if (str_starts_with($bootstrapSyncPath, '/api/skill-chat/')) {
 } elseif ($bootstrapSyncPath === '/api/inbox') {
     // Buzón: solo el de la cuenta con sesión iniciada (inbox-api.php, docs/INBOX.md).
     $bootstrapController = __DIR__ . '/inbox-api.php';
-} elseif ($bootstrapSyncPath === '/api/sherlock') {
-    // Sherlock: usernames across social networks, the original CLI in a background job (sherlock-lib.php).
-    $bootstrapController = __DIR__ . '/sherlock-api.php';
-} elseif ($bootstrapSyncPath === '/api/mailflare') {
-    // Mailflare: the platform's mail (the unmodified upstream app runs as its own service; mailflare-lib.php).
-    $bootstrapController = __DIR__ . '/mailflare-api.php';
-} elseif ($bootstrapSyncPath === '/api/cloudroom') {
-    // Cloudroom: the account's own Cloudroom core, relayed safely (cloudroom-lib.php).
-    $bootstrapController = __DIR__ . '/cloudroom-api.php';
 } elseif (in_array($bootstrapSyncPath, ['/hashcod-sync.php', '/api/hashcod-sync'], true)) {
     $bootstrapController = __DIR__ . '/hashcod-sync.php';
 } elseif (in_array($bootstrapSyncPath, ['/toolbox-secure.php', '/api/toolbox-secure'], true)) {
@@ -556,12 +532,6 @@ if ($uri === '/json/opencriptg') {
 if ($uri === '/jupyter' || strpos($uri, '/jupyter/') === 0) {
     require_once __DIR__ . '/jupyter-app.php';
     if (jupyterAppServe($uri)) exit;
-}
-
-// Hashcod · Ubuntu (real Ubuntu Server VM on the user's own computer via Multipass + the local agent) app files (see ubuntu-app.php).
-if ($uri === '/apps/ubuntu' || strpos($uri, '/apps/ubuntu/') === 0) {
-    require_once __DIR__ . '/ubuntu-app.php';
-    if (ubuntuAppServe($uri)) exit;
 }
 
 // PdfCraft (PDF reader/editor with signing, compiled to WebAssembly), behind any active platform period (see pdfcraft-app.php).

@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.79.2",
+  "version": "200.79.3",
   "channel": "stable",
-  "publishedAt": "2026-12-19T00:28:12Z",
+  "publishedAt": "2026-12-19T01:50:59Z",
   "history": [
+    {
+      "version": "200.79.3",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T01:50:59Z",
+      "title": "Limpieza de herramientas sin uso",
+      "changes": [
+        "Se quitaron del código Cloudroom, Ubuntu, Mailflare, Sherlock, Cloud Services y Magpie, que ya no tenían botón.",
+        "Se quitaron partes retiradas (Career4, NabyScape, ventana del Mercado) y páginas PHP viejas; la plataforma se ve igual."
+      ]
+    },
     {
       "version": "200.79.2",
       "channel": "stable",
@@ -480,15 +490,6 @@
       "title": "Logos de plataformas en /ninjatrader8",
       "changes": [
         "La cabecera de /ninjatrader8 muestra los logos de NinjaTrader 8 + TradingView + MetaTrader 5 + Forex en lugar de los botones duplicados."
-      ]
-    },
-    {
-      "version": "200.57.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T14:56:00Z",
-      "title": "Cabecera Scriptscode> en NinjaTrader 8",
-      "changes": [
-        "La cabecera de /ninjatrader8 muestra el título Scriptscode> junto al icono SVG en negro sin fondo."
       ]
     }
   ]

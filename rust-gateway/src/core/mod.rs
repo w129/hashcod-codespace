@@ -19,6 +19,17 @@ pub mod security;
 pub mod gates;
 pub mod auth;
 pub mod hcs;
+pub mod phpjson;
+pub mod secrets_data;
+pub mod supabase_cfg;
+pub mod vpn_verdict;
+pub mod same_origin;
+pub mod pqa_permit;
+pub mod state_files;
+pub mod inbox;
+pub mod neural;
+#[cfg(test)]
+pub mod r5_harness;
 
 pub use reply::Reply;
 

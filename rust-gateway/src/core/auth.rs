@@ -259,6 +259,11 @@ fn php_parse_url(s0: &[u8]) -> Option<PhpUrl> {
     Some(ret)
 }
 
+/// `parse_url($url)`'s scheme, host and port (`None` where `parse_url` returns false), for other modules.
+pub fn parse_url_parts(url: &[u8]) -> Option<(Option<Vec<u8>>, Option<Vec<u8>>, Option<u16>)> {
+    php_parse_url(url).map(|u| (u.scheme, u.host, u.port))
+}
+
 /// C's `strtol(buf, &end, 10)` on a short buffer: `None` when no digit was read (`end == buf`).
 fn c_strtol(buf: &[u8]) -> Option<i64> {
     let mut i = 0;

@@ -17,6 +17,11 @@ use crate::core::{self, Ctx, Reply, Step};
 use crate::{Body, Peer, State};
 
 mod speedtest;
+mod device_usage;
+mod text_editor;
+mod inbox;
+mod neural;
+mod vpn_gate;
 
 pub type Fut<'a> = Pin<Box<dyn Future<Output = Step<Reply>> + Send + 'a>>;
 
@@ -27,7 +32,12 @@ pub struct Route {
 }
 
 /// The table of ported routes, by exact path. Route modules register themselves here.
-fn route_for(_path: &str) -> Option<Route> {
+fn route_for(path: &str) -> Option<Route> {
+    if let Some(r) = device_usage::route_for(path) { return Some(r); }
+    if let Some(r) = text_editor::route_for(path) { return Some(r); }
+    if let Some(r) = inbox::route_for(path) { return Some(r); }
+    if let Some(r) = neural::route_for(path) { return Some(r); }
+    if let Some(r) = vpn_gate::route_for(path) { return Some(r); }
     None
 }
 

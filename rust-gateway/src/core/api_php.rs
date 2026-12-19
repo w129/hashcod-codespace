@@ -216,6 +216,54 @@ fn write_items<'a>(items: impl Iterator<Item = (Option<&'a str>, &'a Value)>, em
     out.push(if object { b'}' } else { b']' });
 }
 
+/// `$_GET` with its values as bytes (PHP keeps them unconverted). `None` where PHP's parsing is not reproduced here:
+/// array syntax in a name, a name that starts with a space or holds a NUL byte, more than `max_input_vars` pairs.
+pub fn query_bytes(query: &str) -> Option<std::collections::HashMap<String, Vec<u8>>> {
+    let mut out = std::collections::HashMap::new();
+    let pairs: Vec<&str> = query.split('&').filter(|p| !p.is_empty()).collect();
+    if pairs.len() > 1000 {
+        return None;
+    }
+    for pair in pairs {
+        let (k, v) = pair.split_once('=').unwrap_or((pair, ""));
+        let key = url_decode_bytes(k);
+        if key.is_empty() {
+            continue;
+        }
+        if key.contains(&b'[') || key.contains(&0) || key[0] == b' ' {
+            return None;
+        }
+        let key = String::from_utf8(key).ok()?.replace(['.', ' '], "_");
+        out.insert(key, url_decode_bytes(v));
+    }
+    Some(out)
+}
+
+/// `urldecode()` on bytes: `+` is a space, `%XX` a byte.
+pub fn url_decode_bytes(s: &str) -> Vec<u8> {
+    let bytes = s.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'+' => out.push(b' '),
+            b'%' if i + 2 < bytes.len() => {
+                let hex = |b: u8| (b as char).to_digit(16);
+                match (hex(bytes[i + 1]), hex(bytes[i + 2])) {
+                    (Some(a), Some(b)) => {
+                        out.push((a * 16 + b) as u8);
+                        i += 2;
+                    }
+                    _ => out.push(b'%'),
+                }
+            }
+            b => out.push(b),
+        }
+        i += 1;
+    }
+    out
+}
+
 /// Test support: the body as the client reads it after undoing `Content-Encoding`.
 #[cfg(test)]
 pub fn decoded(headers: &[(String, String)], body: &[u8]) -> Vec<u8> {

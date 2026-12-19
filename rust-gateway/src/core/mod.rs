@@ -44,6 +44,7 @@ pub mod state_files;
 pub mod inbox;
 pub mod neural;
 pub mod api_php;
+pub mod php_text;
 #[cfg(test)]
 pub mod r5_harness;
 

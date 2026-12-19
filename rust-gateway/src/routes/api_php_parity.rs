@@ -630,3 +630,27 @@ fn parity_repo_tree_file() {
     assert!(t.is_php("GET", "/api/repo/tree?repo=missing&clone=owner/missing", &[], b""));
     assert!(t.is_php("GET", "/api/repo/file?repo=plain&path=a%00b", &[], b""));
 }
+
+/// Every path these routes take runs only the gates in the pipeline (their handlers run router.php's later steps), and
+/// the neighbouring api.php paths stay with PHP.
+#[test]
+fn routes_and_router_steps_agree() {
+    use crate::core::api_php::runs_router_steps;
+    let taken = [
+        "/api/agents", "/api/agents/get", "/api/agents/x/y", "/api/platform/state", "/api/session/state", "/api/repo/tree", "/api/repo/file", "/api/file/get/abc",
+        "/api/prs/session", "/api/prs/paste/PRS-1", "/api/forms-library/A01", "/api/backend-runtime/status", "/api/backend-runtime/run",
+        "/api/drawdb-share/gists", "/api/drawdb-share/gists/abc/def", "/api/hashcod-craft", "/api/tokens/status",
+    ];
+    for p in taken {
+        assert!(super::route_for(p).is_some(), "{p} is ported");
+        assert!(runs_router_steps(p), "{p} runs the router steps itself");
+    }
+    let left = [
+        "/api/agentsx", "/api/agent-browser/status", "/api/platform/statex", "/api/repo/clone", "/api/repo", "/api/file/upload", "/api/file/get", "/api/prs",
+        "/api/forms-library", "/api/backend-runtime", "/api/drawdb-share/x", "/api/hashcod-craft/x", "/api/grid/x", "/api/command", "/l8/api/agents",
+    ];
+    for p in left {
+        assert!(super::route_for(p).is_none(), "{p} stays with PHP");
+        assert!(!runs_router_steps(p), "{p}");
+    }
+}

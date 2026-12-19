@@ -70,9 +70,13 @@ RUN go vet ./... && go test ./... && go build -trimpath -ldflags="-s -w" -o /out
 FROM mirror.gcr.io/library/rust:1-alpine AS rust-gateway-builder
 RUN apk add --no-cache musl-dev
 WORKDIR /src
+# Dependencies first, in their own layer: a deploy that only changes the gateway's code reuses them instead of
+# compiling ~100 crates again. The tests (including the parity tests against PHP, which need php) run in GitHub
+# Actions (.github/workflows/rust-gateway.yml) on every PR, so the image only builds the release binary.
+COPY rust-gateway/Cargo.toml rust-gateway/Cargo.lock ./
+RUN mkdir src && echo 'fn main() {}' > src/main.rs && cargo build --release --locked && rm -rf src
 COPY rust-gateway/ ./
-RUN cargo test --release --locked \
-    && cargo build --release --locked \
+RUN touch src/main.rs && cargo build --release --locked \
     && mkdir -p /out && cp target/release/hashcod-gateway /out/hashcod-gateway && test -s /out/hashcod-gateway
 
 FROM mirror.gcr.io/library/golang:1.26-alpine AS opencriptg-builder

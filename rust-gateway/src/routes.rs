@@ -17,6 +17,11 @@ use crate::core::{self, Ctx, Reply, Step};
 use crate::{Body, Peer, State};
 
 mod speedtest;
+mod pq_access;
+mod pqc_actions;
+mod hin;
+#[cfg(test)]
+mod f1_parity;
 mod constancia;
 mod constancia_public;
 mod public_paths;
@@ -127,6 +132,9 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = admin_device_status::route_for(path) { return Some(r); }
     if let Some(r) = markdown_tools::route_for(path) { return Some(r); }
     if let Some(r) = turnstile_config::route_for(path) { return Some(r); }
+    if let Some(r) = pq_access::route_for(path) { return Some(r); }
+    if let Some(r) = pqc_actions::route_for(path) { return Some(r); }
+    if let Some(r) = hin::route_for(path) { return Some(r); }
     None
 }
 

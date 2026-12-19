@@ -92,6 +92,7 @@ pub fn sign(secret_key: &[u8], message: &[u8]) -> Option<Vec<u8>> {
     Some(sig.encode().to_vec())
 }
 
+#[cfg_attr(not(test), allow(dead_code))] // the platform's keypairs are generated once, by PHP, which stores them
 /// The script's `keygen-json`: `(public_key_b64, secret_key_b64)`.
 pub fn keygen_b64() -> Option<(String, String)> {
     let key = SigningKey::<MlDsa87>::try_generate().ok()?;

@@ -61,6 +61,8 @@ pub mod constancia_public_db;
 pub mod file_body;
 pub mod app_files;
 pub mod mldsa;
+pub mod hin;
+pub mod pqc_actions;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

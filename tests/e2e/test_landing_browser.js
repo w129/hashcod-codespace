@@ -76,7 +76,7 @@ const title = 'Ensure quality & tokenization in what you create with AI.';
     await context.close();
 
     // Regression: when the first-page welcome (#hashcodPlatformIntro) is active on entry or reload,
-    // Landing.jsx (.hlp.hdf-landing) must NOT appear until #hashcodPlatformIntroEnter is pressed,
+    // Landing.tsx (.hlp.hdf-landing) must NOT appear until #hashcodPlatformIntroEnter is pressed,
     // and once pressed its mobile buttons must remain touchable (never inert).
     for (const [name, mode] of [['Sign in', 'login'], ['Create account', 'signup']]) {
       ({ context, page, errors } = await visit({ width: 390, height: 844, forceIntro: true }));

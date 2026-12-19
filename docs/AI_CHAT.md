@@ -1,6 +1,6 @@
 # Chat de IA de la página de comienzo
 
-Al tocar una de las IA de la barra lateral (sección «Inteligencias artificiales» de `first-screen-branched-menu-build/SideNav.jsx`;
+Al tocar una de las IA de la barra lateral (sección «Inteligencias artificiales» de `first-screen-branched-menu-build/SideNav.tsx`;
 antes, la barra vertical flotante `components/ai-orbit.js`, que ya no se carga) se abre su
 chat: una pantalla con la forma de la vista amplia del editor de código y el color característico de esa IA (sacado de su logo).
 
@@ -45,7 +45,7 @@ AI Context Meter, AI State Loading y AI Tool Calls (pasos), AI Tool Approval + A
 | --- | --- |
 | Relevo (Go) | `ai-relay/main.go`, `providers.go`, `stream.go`; pruebas `relay_test.go` |
 | Puerta de sesión | `ai-chat-gate.php` (ruta en `router.php`) |
-| Pantalla | `first-screen-branched-menu-build/ai-chat/AiChat.jsx`, `ai-chat.css` |
+| Pantalla | `first-screen-branched-menu-build/ai-chat/AiChat.tsx`, `ai-chat.css` |
 | Agente, cliente, diferencias | `ai-chat/agent.js`, `relay.js`, `diff.js`, `editor-bridge.js`, `providers.js` |
 | Producción | `Dockerfile` (etapa `ai-relay-builder`), `docker-entrypoint.sh`, `Caddyfile` (`handle /api/ai-chat/*`) |
 

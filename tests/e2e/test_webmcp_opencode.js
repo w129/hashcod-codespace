@@ -51,7 +51,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const openControl = view.controls.find(c => /^Abrir OpenCode$/.test(c.label || ''));
     assert.ok(openControl, 'hashcod_get_view finds the OpenCode Toolbook slot as a labelled, clickable control');
     assert.equal((await exec('hashcod_click', { ref: openControl.ref })).ok, true);
-    // OpenCodeTool.jsx only renders the <iframe> once its own HEAD probe to /apps/opencode/ resolves, and the
+    // OpenCodeTool.tsx only renders the <iframe> once its own HEAD probe to /apps/opencode/ resolves, and the
     // iframe itself then needs a moment to finish its own navigation before webmcp can read into it.
     await page.waitForSelector('#d5OpenCodeTool iframe', { timeout: 10000 });
     await page.waitForFunction(() => {

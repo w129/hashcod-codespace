@@ -13,7 +13,7 @@ pasan de un ticket a otro. Los pasos del registro van en tinta, el último relle
 
 Cada vez que una cuenta **envía un archivo a tokenizar** (`/api/tokenization`, acción `submit`), el **servidor** emite y sella un
 ticket para esa solicitud. El navegador no crea nada: solo lo lee. El ticket se ve con el estilo del «Boarding Pass» de
-[Kokonut UI](https://kokonutui.com) (MIT, @dorianbaffier), adaptado en `center-empty-state-build/IssueTicketPass.jsx`.
+[Kokonut UI](https://kokonutui.com) (MIT, @dorianbaffier), adaptado en `center-empty-state-build/IssueTicketPass.tsx`.
 
 ## Qué guarda
 

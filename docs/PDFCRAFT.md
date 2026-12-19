@@ -35,7 +35,7 @@ cuenta con la plataforma activa (Pro o mes de prueba). La página 2 abre Hashcod
 
 - `pdfcraft-app.php` sirve `/apps/pdfcraft/` desde `apps/pdfcraft` (el Dockerfile lo copia de `opencriptg-web/web/pdfcraft` y
   descomprime el `.wasm.gz`) detrás de `platformPeriodGuard`: sin sesión responde 403 y, si faltan los archivos, 503.
-- La ventana (`center-empty-state-build/PdfcraftTool.jsx`) es un iframe con sandbox. **Ctrl+O** abre un PDF del equipo
+- La ventana (`center-empty-state-build/PdfcraftTool.tsx`) es un iframe con sandbox. **Ctrl+O** abre un PDF del equipo
   y **Ctrl+S** lo descarga; los botones del lienzo hacen lo mismo con el ratón.
 - Prueba: `node tests/e2e/test_pager_craft_tools_browser.js` abre un PDF real, lo guarda y comprueba la descarga.
 

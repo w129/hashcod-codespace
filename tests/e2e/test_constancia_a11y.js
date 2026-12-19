@@ -220,7 +220,7 @@ async function keyboard(page, scope = null) {
     // the administrator's side of Constancias (admin dashboard): Emitir, Emitidas, Solicitudes, Integraciones, Resumen.
     // admin-dashboard.bundle.* is generated (never committed): build it here when it is missing.
     if (!fs.existsSync(path.join(root, 'components/admin-dashboard.bundle.js'))) {
-      execFileSync('npx', ['esbuild', 'admin-entry.jsx', '--bundle', '--minify', '--format=iife', '--target=es2020', '--jsx=automatic', '--outfile=../components/admin-dashboard.bundle.js',
+      execFileSync('npx', ['esbuild', 'admin-entry.tsx', '--bundle', '--minify', '--format=iife', '--target=es2020', '--jsx=automatic', '--outfile=../components/admin-dashboard.bundle.js',
         "--define:process.env.NODE_ENV='\"production\"'".replace(/'/g, ''), '--external:/assets/*', '--external:/components/markdown/*'], { cwd: path.join(root, 'center-empty-state-build'), stdio: 'pipe' });
     }
     const pending = await (await fetch(base + '/api/constancia/mine/requests', { method: 'POST', headers: { Cookie: accountCookie, Origin: base, 'Content-Type': 'application/json' },

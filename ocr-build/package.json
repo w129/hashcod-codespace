@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "typecheck": "node ../scripts/typecheck-budget.cjs",
     "build": "node build.mjs"
   },
   "dependencies": {
@@ -31,6 +32,9 @@
     "tesseract.js-core": "7.0.0"
   },
   "devDependencies": {
-    "esbuild": "0.25.5"
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "0.25.5",
+    "typescript": "^5.9.3"
   }
 }

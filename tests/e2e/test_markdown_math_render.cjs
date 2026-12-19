@@ -14,7 +14,7 @@ async function main() {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'hashcod-math-'));
   let server, browser;
   try {
-    await esbuild.build({ stdin: { contents: "export { Markdown } from './control-ui/markdown.jsx'; export { MathFormula } from './MarkdownMath.jsx'; export * from './math-safe.js'; export * from './wiris-mathml.js';", resolveDir: build }, bundle: true, packages: 'external', platform: 'node', format: 'esm', outfile: target, loader: { '.css': 'empty' }, logLevel: 'silent' });
+    await esbuild.build({ stdin: { contents: "export { Markdown } from './control-ui/markdown.tsx'; export { MathFormula } from './MarkdownMath.tsx'; export * from './math-safe.js'; export * from './wiris-mathml.js';", resolveDir: build }, bundle: true, packages: 'external', platform: 'node', format: 'esm', outfile: target, loader: { '.css': 'empty' }, logLevel: 'silent' });
     const module = await import(pathToFileURL(target));
     const render = content => renderToStaticMarkup(React.createElement(module.Markdown, { content }));
     const source = 'Inline $x^2+y^2=z^2$.\n\n$$\n\\frac{1}{2}+\\sqrt{x}\n$$\n\n`$literal$`\n\n==Importante==';

@@ -144,7 +144,7 @@ Alternativa de aislamiento máximo, con coste: un dominio propio solo para proye
 ## «Publicar proyecto» en «Mis constancias» (paso 4)
 
 - Cada constancia vigente de la cuenta tiene un botón **«Publicar como proyecto»**. Si ya tiene proyecto, el botón
-  dice «Proyecto · publicado» o «Proyecto · borrador». Abre el panel `center-empty-state-build/SealProject.jsx`.
+  dice «Proyecto · publicado» o «Proyecto · borrador». Abre el panel `center-empty-state-build/SealProject.tsx`.
 - **Dirección:** se propone a partir del nombre de la obra (sin tildes ni espacios). Se valida mientras se escribe con
   las mismas reglas que el servidor (longitud, guiones, nombres reservados) y muestra la vista previa
   `https://<slug>.p.<dominio>`.

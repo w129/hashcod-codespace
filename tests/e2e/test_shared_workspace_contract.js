@@ -7,13 +7,13 @@ const facade = fs.readFileSync(path.join(root, 'hashcod-shared-cloud.php'), 'utf
 const router = fs.readFileSync(path.join(root, 'router.php'), 'utf8');
 const state = fs.readFileSync(path.join(root, 'components/universal-cloud-persistence.js'), 'utf8');
 const fast = fs.readFileSync(path.join(root, 'components/file-vault-fast-upload-v5.js'), 'utf8');
-const explorer = fs.readFileSync(path.join(root, 'file-vault-totp-build/entry.jsx'), 'utf8');
+const explorer = fs.readFileSync(path.join(root, 'file-vault-totp-build/entry.tsx'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'mldsa-access.php'), 'utf8');
 const edge = fs.readFileSync(path.join(root, 'supabase/functions/hashcod-shared-cloud/index.ts'), 'utf8');
 const files = fs.readFileSync(path.join(root, 'supabase/functions/hashcod-shared-cloud/files.ts'), 'utf8');
 const migration = fs.readFileSync(path.join(root, 'supabase/migrations/20261006141143_shared_workspace_cloud.sql'), 'utf8');
 const core = fs.readFileSync(path.join(root, 'supabase/functions/hashcod-shared-cloud/core.ts'), 'utf8');
-const visibleExplorer = fs.readFileSync(path.join(root, 'center-empty-state-build/entry.jsx'), 'utf8');
+const visibleExplorer = fs.readFileSync(path.join(root, 'center-empty-state-build/entry.tsx'), 'utf8');
 
 for (const route of ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor']) {
   assert(router.includes(route), `router must expose ${route}`);

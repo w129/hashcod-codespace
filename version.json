@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.80.0",
+  "version": "200.80.1",
   "channel": "stable",
-  "publishedAt": "2026-12-19T02:40:37Z",
+  "publishedAt": "2026-12-19T03:23:35Z",
   "history": [
+    {
+      "version": "200.80.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T03:23:35Z",
+      "title": "Despliegue del servidor en Rust",
+      "changes": [
+        "La imagen de Railway ya no corre dentro de la construcción las pruebas que necesitan PHP; corren en GitHub Actions. Las dependencias de Rust quedan en su propia capa."
+      ]
+    },
     {
       "version": "200.80.0",
       "channel": "stable",
@@ -482,15 +491,6 @@
       "title": "Manual interactivo de instalación en /ninjatrader8",
       "changes": [
         "Añadido botón con icono de manual (Vadivam) y guía paso a paso en /ninjatrader8 sobre cómo pegar, compilar (F5) y activar los scripts en Indicators de NinjaTrader 8."
-      ]
-    },
-    {
-      "version": "200.58.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T15:55:00Z",
-      "title": "Renombrado el indicador principal a shadowristcontrol",
-      "changes": [
-        "La tarjeta principal de /ninjatrader8 y el nombre mostrado del indicador pasan a llamarse shadowristcontrol."
       ]
     }
   ]

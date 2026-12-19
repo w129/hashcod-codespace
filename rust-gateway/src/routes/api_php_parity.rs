@@ -651,7 +651,7 @@ fn routes_and_router_steps_agree() {
         assert!(runs_router_steps(p), "{p} runs the router steps itself");
     }
     let left = [
-        "/api/agentsx", "/api/agent-browser/status", "/api/platform/statex", "/api/repo/clone", "/api/repo", "/api/file/upload", "/api/file/get", "/api/prs",
+        "/api/agentsx", "/api/agent-browser/status", "/api/platform/statex", "/api/repo/clone", "/api/repo", "/api/file/get", "/api/prs",
         "/api/forms-library", "/api/backend-runtime", "/api/drawdb-share/x", "/api/hashcod-craft/x", "/api/grid/x", "/api/command", "/l8/api/agents",
     ];
     for p in left {

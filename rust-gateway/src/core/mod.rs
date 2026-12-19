@@ -75,6 +75,7 @@ pub mod http_out;
 pub mod cedula;
 pub mod issue_ticket;
 pub mod consigna;
+pub mod supabase_local;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

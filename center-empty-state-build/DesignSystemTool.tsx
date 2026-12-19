@@ -67,7 +67,7 @@ export default function DesignSystemTool({ onClose }) {
   const [variant, setVariant] = useState('primary');
   const [size, setSize] = useState('medium');
 
-  const copyToken = async (name, label) => {
+  const copyToken: ((name: string, label?: string) => Promise<void>) & { _t?: number } = async (name, label) => {
     const value = readVar(name);
     try {
       await navigator.clipboard.writeText(`${name}: ${value};`);

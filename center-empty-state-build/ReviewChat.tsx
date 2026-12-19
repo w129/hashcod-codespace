@@ -14,13 +14,13 @@ export default function ReviewChat({onClose}) {
   const [tab,setTab]=useState('Chat'),[busy,setBusy]=useState(true),[error,setError]=useState(''),[result,setResult]=useState(''),[certificate,setCertificate]=useState(null),[reserved,setReserved]=useState(0);
   const root=useRef(null),thread=useRef(null),csrf=useRef(''),pending=useRef(false),alive=useRef(true),abort=useRef(null);
   useLayoutEffect(()=>{
-    const previous=document.activeElement,targets=[...document.querySelectorAll('body > main,body > footer')],states=targets.map(n=>n.inert),overflow=document.body.style.overflow;
+    const previous=document.activeElement as HTMLElement,targets=[...document.querySelectorAll<HTMLElement>('body > main,body > footer')],states=targets.map(n=>n.inert),overflow=document.body.style.overflow;
     targets.forEach(n=>{n.inert=true;});document.body.style.overflow='hidden';root.current?.querySelector('button')?.focus();
     return ()=>{targets.forEach((n,i)=>{n.inert=document.body.classList.contains('hpa-locked')?true:states[i];});document.body.style.overflow=overflow;previous?.focus?.();};
   },[]);
   useEffect(()=>{refresh().catch(e=>alive.current&&setError(e.message)).finally(()=>alive.current&&setBusy(false));return()=>{alive.current=false;abort.current?.abort();};},[]);
   useEffect(()=>{thread.current?.scrollTo({top:thread.current.scrollHeight,behavior:'auto'});},[messages,busy]);
-  async function request(body,url='/api/hashcod-review') {
+  async function request(body?: any,url='/api/hashcod-review') {
     const controller=new AbortController();abort.current=controller;const timer=setTimeout(()=>controller.abort(),150000);
     try{
       const response=await fetch(url,{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',signal:controller.signal,

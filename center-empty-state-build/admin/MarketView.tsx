@@ -160,7 +160,7 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
       provider: feed ? `${FEEDS[feed.source]} · ${feed.product}` : (previous.feed ? '' : previous.provider) }));
     setPreset(templatePreset(template));
   }
-  function changeFeed(source, product) {
+  function changeFeed(source: string, product?: string) {
     const feed = source ? { source, product: (product ?? draft.feed?.product ?? 'BTC-USD').toUpperCase() } : null;
     onChange(previous => ({ ...previous, feed, provider: feed ? `${FEEDS[feed.source]} · ${feed.product}` : (previous.feed ? '' : previous.provider) }));
   }
@@ -316,7 +316,7 @@ export default function MarketView() {
   const [refresh, setRefresh] = useState(0);
   const [loadError, setLoadError] = useState('');
   const [selected, setSelected] = useState('');
-  const [draft, setDraft] = useState(EMPTY);
+  const [draft, setDraft] = useState<typeof EMPTY & { logo?: string | null; savedRecipeMode?: string }>(EMPTY);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -362,7 +362,7 @@ export default function MarketView() {
     }
     setBusy(true);
     try {
-      const file = new FormData(event.currentTarget).get('recipe');
+      const file = new FormData(event.currentTarget).get('recipe') as File | null;
       if (file?.name && !/\.py$/i.test(file.name)) throw new Error('Selecciona un archivo .py.');
       const recipe = file?.name ? await file.text() : undefined;
       if (file?.name && !recipe?.trim()) throw new Error('El archivo .py no contiene una regla.');

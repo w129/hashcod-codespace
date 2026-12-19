@@ -75,17 +75,17 @@ export function Sidebar() {
   const onMenuKeyDown = event => {
     if (event.key === 'Escape') { event.preventDefault(); closeMenus(); return; }
     if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-    const items = Array.from(event.currentTarget.querySelectorAll('[role="menuitem"]:not(:disabled), [role="menuitemradio"]:not(:disabled), [role="menuitemcheckbox"]:not(:disabled)'));
+    const items = Array.from((event.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role="menuitem"]:not(:disabled), [role="menuitemradio"]:not(:disabled), [role="menuitemcheckbox"]:not(:disabled)'));
     if (!items.length) return;
     event.preventDefault();
-    const current = items.indexOf(document.activeElement);
+    const current = items.indexOf(document.activeElement as HTMLElement);
     const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
     items[next]?.focus();
   };
 
   const taskTitle = useCallback(title => (isDefaultTitle(title) ? t('chat.untitledTask') : (title || '').trim()), [t]);
   const reportError = error => toast(error instanceof Error ? error.message : String(error), 'error');
-  const focusComposer = () => requestAnimationFrame(() => document.querySelector('.composer-input')?.focus());
+  const focusComposer = () => requestAnimationFrame(() => document.querySelector<HTMLElement>('.composer-input')?.focus());
   const selectSession = id => { actions.selectSession(id); focusComposer(); };
 
   const compare = useCallback((a, b) => {
@@ -126,8 +126,8 @@ export function Sidebar() {
   const toggleSessionPin = session => {
     actions.toggleSessionPin(session.id); closeMenus(false);
     requestAnimationFrame(() => {
-      const row = document.querySelector(`[data-sidebar-session-row="${CSS.escape(session.id)}"] [data-action="session-menu"]`);
-      (row || document.querySelector('[data-action="session-sort"]'))?.focus();
+      const row = document.querySelector<HTMLElement>(`[data-sidebar-session-row="${CSS.escape(session.id)}"] [data-action="session-menu"]`);
+      (row || document.querySelector<HTMLElement>('[data-action="session-sort"]'))?.focus();
     });
   };
   const deleteSession = session => { closeMenus(); actions.removeSession(session.id).catch(reportError); };
@@ -138,7 +138,7 @@ export function Sidebar() {
   const createProjectSession = entry => { actions.createSession({ projectId: entry.id }).then(focusComposer).catch(reportError); };
   const setSort = value => { setSortValue(value); closeMenus(); };
 
-  const renderSessionRows = (items, options = {}) => items.map(session => {
+  const renderSessionRows = (items, options: { temporary?: boolean; global?: boolean } = {}) => items.map(session => {
     const temporary = options.temporary ?? !session.projectId;
     const active = page === 'chat' && activeSessionId === session.id;
     const status = sessionStatus(session);
@@ -147,7 +147,7 @@ export function Sidebar() {
         key={session.id}
         className={`thread-item ${active ? 'active' : ''}`}
         data-sidebar-session-row={session.id}
-        onClick={event => { if (event.target?.closest('button, [data-action]')) return; selectSession(session.id); }}
+        onClick={event => { if ((event.target as Element)?.closest('button, [data-action]')) return; selectSession(session.id); }}
         onContextMenu={event => { event.preventDefault(); event.stopPropagation(); placeMenuAtPoint(event.clientX, event.clientY); openSessionRowMenu(session.id, event.currentTarget.querySelector('[data-action="session-menu"]')); }}
       >
         {status ? renderSessionStatus(status) : null}
@@ -194,7 +194,7 @@ export function Sidebar() {
       <section key={entry.id} className="sidebar-session-group project-group" aria-labelledby={projectId} data-sidebar-project-group={entry.id} data-current-workspace={entry.active ? 'true' : undefined}>
         <div
           className="sidebar-session-group-header"
-          onClick={event => { if (event.target?.closest('button, [data-action]')) return; void toggleProject(entry); }}
+          onClick={event => { if ((event.target as Element)?.closest('button, [data-action]')) return; void toggleProject(entry); }}
           onContextMenu={event => { event.preventDefault(); event.stopPropagation(); placeMenuAtPoint(event.clientX, event.clientY); openProjectRowMenu(entry.id, event.currentTarget.querySelector('.project-more')); }}
         >
           <TooltipButton
@@ -350,7 +350,7 @@ export function Sidebar() {
           <div
             className="sidebar-session-group-body standalone"
             onScroll={() => { if (anyMenu) closeMenus(false); }}
-            onContextMenu={event => { if (event.target.closest?.('[data-sidebar-session-row]')) return; event.preventDefault(); event.stopPropagation(); openSectionMenu('sessions', event.clientX, event.clientY); }}
+            onContextMenu={event => { if ((event.target as Element).closest?.('[data-sidebar-session-row]')) return; event.preventDefault(); event.stopPropagation(); openSectionMenu('sessions', event.clientX, event.clientY); }}
           >
             {temporaryHistory.length > 0 ? renderSessionRows(temporaryHistory, { temporary: true }) : temporarySessions.length === 0 ? <div className="sidebar-session-empty">{t('nav.noTemporarySessions')}</div> : null}
           </div>
@@ -370,7 +370,7 @@ export function Sidebar() {
         <div
           className="sidebar-session-groups min-h-0 flex-1 overflow-auto px-0.5"
           onScroll={() => { if (anyMenu) closeMenus(false); }}
-          onContextMenu={event => { if (event.target.closest?.('[data-sidebar-session-row], [data-sidebar-project-group]')) return; event.preventDefault(); event.stopPropagation(); openSectionMenu('projects', event.clientX, event.clientY); }}
+          onContextMenu={event => { if ((event.target as Element).closest?.('[data-sidebar-session-row], [data-sidebar-project-group]')) return; event.preventDefault(); event.stopPropagation(); openSectionMenu('projects', event.clientX, event.clientY); }}
         >
           {projectEntries.length > 0 ? projectEntries.map(renderProjectGroup) : (
             <section className="sidebar-session-group" aria-labelledby="sidebar-project-group-label">

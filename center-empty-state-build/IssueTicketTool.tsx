@@ -23,7 +23,7 @@ const WIDE = '(min-width: 760px)';
 async function ticketCall(body) {
   const response = await fetch(API, { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify(body) });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data.ok) { const e = new Error(data.error || 'No se pudieron abrir los tickets.'); e.code = data.code || (response.status === 401 ? 'signin_required' : ''); throw e; }
+  if (!response.ok || !data.ok) { const e: Error & { code?: string } = new Error(data.error || 'No se pudieron abrir los tickets.'); e.code = data.code || (response.status === 401 ? 'signin_required' : ''); throw e; }
   return data;
 }
 

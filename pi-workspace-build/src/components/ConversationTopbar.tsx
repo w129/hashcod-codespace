@@ -33,7 +33,7 @@ export function ConversationTopbar() {
       </div>
       <div className="ct-right">
         <div className="ct-actions">
-          <TooltipButton type="button" className="ct-icon-btn" tooltip={t('nav.newTask')} ariaLabel={t('nav.newTask')} onClick={() => { actions.createSession({ projectId: activeSession?.projectId ?? activeProjectId }).then(() => requestAnimationFrame(() => document.querySelector('.composer-input')?.focus())); }}>
+          <TooltipButton type="button" className="ct-icon-btn" tooltip={t('nav.newTask')} ariaLabel={t('nav.newTask')} onClick={() => { actions.createSession({ projectId: activeSession?.projectId ?? activeProjectId }).then(() => requestAnimationFrame(() => document.querySelector<HTMLElement>('.composer-input')?.focus())); }}>
             <IconNewSession size={15} />
           </TooltipButton>
           <TooltipButton type="button" className="ct-icon-btn" tooltip={withShortcut(t('nav.search'), 'K')} ariaLabel={t('nav.search')} onClick={() => actions.setSearchOpen(true)}>

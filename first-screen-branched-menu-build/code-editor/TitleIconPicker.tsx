@@ -47,21 +47,21 @@ export default function TitleIconPicker({ anchorEl, current, dark, onPick, onRem
       <span className="hce-ti-size-label">Tamaño</span>
       <button type="button" className="hce-ti-size-step" aria-label="Más pequeño" disabled={size <= TITLE_ICON_SIZE.min} onClick={() => changeSize(size - TITLE_ICON_SIZE.step)}>−</button>
       <input type="range" min={TITLE_ICON_SIZE.min} max={TITLE_ICON_SIZE.max} step={TITLE_ICON_SIZE.step} value={size} aria-label="Tamaño del icono" aria-valuetext={`${size} píxeles`}
-        onChange={e => changeSize(e.target.value)} style={{ '--p': `${((size - TITLE_ICON_SIZE.min) / (TITLE_ICON_SIZE.max - TITLE_ICON_SIZE.min)) * 100}%` }} />
+        onChange={e => changeSize(e.target.value)} style={{ '--p': `${((size - TITLE_ICON_SIZE.min) / (TITLE_ICON_SIZE.max - TITLE_ICON_SIZE.min)) * 100}%` } as React.CSSProperties} />
       <button type="button" className="hce-ti-size-step" aria-label="Más grande" disabled={size >= TITLE_ICON_SIZE.max} onClick={() => changeSize(size + TITLE_ICON_SIZE.step)}>+</button>
       <output className="hce-ti-size-value" aria-live="polite">{size} px</output>
-      <span className="hce-ti-size-preview" aria-hidden="true" style={color ? { color } : undefined}>{shown && <HugeiconsIcon icon={shown.icon} size={size} strokeWidth={1.6} />}</span>
+      <span className="hce-ti-size-preview" aria-hidden="true" style={color ? { color } : undefined}>{shown && <HugeiconsIcon icon={shown.icon as any} size={size} strokeWidth={1.6} />}</span>
     </div>
     <div className="hce-ti-colors" role="radiogroup" aria-label="Color del icono">
       {TITLE_ICON_COLORS.map(c => <button key={c.id} type="button" role="radio" aria-checked={c.value === color} aria-label={c.name} title={c.name}
-        className="hce-ti-swatch" data-color={c.id} style={{ '--sw': c.swatch || c.value }} onClick={() => pickColor(c)} />)}
+        className="hce-ti-swatch" data-color={c.id} style={{ '--sw': c.swatch || c.value } as React.CSSProperties} onClick={() => pickColor(c)} />)}
     </div>
     <div ref={grid} className={`hce-ti-grid${color ? '' : ' is-default'}`} style={color ? { color } : undefined} onKeyDown={onGridKey}>
       {total === 0 && <p className="hce-ti-empty">Ningún icono coincide con «{query}».</p>}
       {groups.map(g => <section key={g.name} aria-label={g.name}>
         <p className="hce-ti-group">{g.name}</p>
         <div className="hce-ti-row">
-          {g.icons.map(([id, name, icon]) => <button key={id} type="button" className={`hce-ti-cell${current?.icon === id ? ' is-current' : ''}`} data-icon={id}
+          {g.icons.map(([id, name, icon]: any[]) => <button key={id} type="button" className={`hce-ti-cell${current?.icon === id ? ' is-current' : ''}`} data-icon={id}
             aria-label={name} title={name} aria-pressed={current?.icon === id} onClick={() => onPick(id, color, size, true)}>
             <HugeiconsIcon icon={icon} size={18} strokeWidth={1.6} aria-hidden="true" />
           </button>)}

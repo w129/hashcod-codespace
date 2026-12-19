@@ -12,7 +12,7 @@ import './admin-key-dialog.css';
 // which hands this window `api.challenge()` and `api.submit(token, signature)`; without this bundle admin-device.js shows its own plain window.
 
 function Chip({ children }) { return <span className="hak-chip">{children}</span>; }
-function Pill({ tone, children }) { return <span className={`hak-pill${tone ? ` hak-pill--${tone}` : ''}`}>{children}</span>; }
+function Pill({ tone, children }: { tone?: string; children?: React.ReactNode }) { return <span className={`hak-pill${tone ? ` hak-pill--${tone}` : ''}`}>{children}</span>; }
 function Button({ variant = 'secondary', ...props }) { return <button type="button" className={`hak-button hak-button--${variant}`} {...props} />; }
 
 function KeyGlyph() {
@@ -66,7 +66,7 @@ export function AdminKeyDialog({ api, onDone, onCancel }) {
 
   async function copy() {
     try { await navigator.clipboard.writeText(challenge.message); setCopied(true); setError(''); }
-    catch { document.getElementById('hashcodAdminChallenge')?.select(); }
+    catch { (document.getElementById('hashcodAdminChallenge') as HTMLTextAreaElement | null)?.select(); }
   }
 
   async function submit(event) {

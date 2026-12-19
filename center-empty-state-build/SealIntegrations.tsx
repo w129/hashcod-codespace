@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 const EVENTS = { 'constancia.issued': 'Constancia emitida', 'constancia.revoked': 'Constancia revocada' };
 const STATES = { delivered: 'Entregado', pending: 'Reintentando', failed: 'Fallido', cancelled: 'Cancelado' };
 
-async function call(options) {
+async function call(options?: Record<string, any>) {
   const response = await fetch('/api/constancia/webhooks', { credentials: 'same-origin', cache: 'no-store', ...options,
     headers: options?.body ? { 'Content-Type': 'application/json' } : undefined });
   const data = await response.json().catch(() => ({}));
@@ -15,9 +15,9 @@ const when = seconds => seconds ? new Date(seconds * 1000).toLocaleString('es', 
 
 // Integrator API keys for the batch verification API: shown once, stored as a hash, own per-minute quota.
 function ApiKeys() {
-  const [keys, setKeys] = useState(null), [name, setName] = useState(''), [rate, setRate] = useState(60);
+  const [keys, setKeys] = useState(null), [name, setName] = useState(''), [rate, setRate] = useState<number | string>(60);
   const [secret, setSecret] = useState(null), [error, setError] = useState(''), [busy, setBusy] = useState(false), [note, setNote] = useState('');
-  const req = async body => {
+  const req = async (body?: Record<string, any>) => {
     const response = await fetch('/api/constancia/apikeys', { credentials: 'same-origin', cache: 'no-store', ...(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) }).catch(() => null);
     return response ? response.json().catch(() => ({})) : {};
   };

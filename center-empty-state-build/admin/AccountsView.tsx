@@ -30,7 +30,7 @@ function useAccounts() {
     } catch (e) { setState(s => ({ ...s, status: 'error', error: e?.message || 'No se pudieron leer las cuentas.' })); }
   }, []);
   useEffect(() => { load(); }, [load]);
-  return [state, load];
+  return [state, load] as const;
 }
 
 // Plain accessible modal (role=dialog, Esc, focus kept inside, focus restored). Radix's Dialog injects an inline <style> for its scroll lock, which the page's strict
@@ -41,7 +41,7 @@ function DeleteDialog({ account, onClose, onDeleted }) {
   const box = React.useRef(null);
   const [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState('');
   useEffect(() => {
-    const before = document.activeElement;
+    const before = document.activeElement as HTMLElement;
     box.current?.querySelector('button, input')?.focus();
     const onKey = event => {
       if (event.key === 'Escape' && !busy) { onClose(); return; }

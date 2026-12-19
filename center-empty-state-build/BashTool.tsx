@@ -11,7 +11,7 @@ const APP = '/apps/bash/';
 let warmed = false, warmAbort = null;
 export function warmBash() {
   if (warmed) return;
-  const link = navigator.connection;
+  const link = (navigator as any).connection;
   if (link && (link.saveData || /(^|-)2g$|^3g$/.test(link.effectiveType || ''))) return;
   warmed = true; warmAbort = new AbortController();
   const signal = warmAbort.signal;

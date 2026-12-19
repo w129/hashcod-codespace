@@ -25,7 +25,7 @@ function Face({ name, uid }) {
 
 /** El formulario: 'persona' pide nombre, teléfono y cédula; 'empresa' además razón social y RNC. Devuelve { campo: mensaje }. */
 function check(f, files) {
-  const e = {};
+  const e: Record<string, string> = {};
   if (f.name.trim().length < 2) e.name = 'Escribe tu nombre completo.';
   const d = f.phone.replace(/\D/g, '');
   if (!/^\+?[0-9 ().-]{7,32}$/.test(f.phone.trim()) || d.length < 7 || d.length > 15) e.phone = 'Escribe un teléfono válido, con código de país si es posible.';
@@ -51,7 +51,7 @@ const fmtCedula = v => { const d = v.replace(/\D/g, '').slice(0, 11); return d.l
 
 // Solo sale lo cifrado: el sobre (JSON sin nada en claro) y el cifrado de cada archivo, con nombres neutros.
 function send(envelope, cts, turnstileToken, onProgress) {
-  return new Promise(resolve => {
+  return new Promise<{ status: number; data: any }>(resolve => {
     const fd = new FormData();
     fd.append('envelope', JSON.stringify({ ...envelope, ...(turnstileToken ? { turnstileToken } : {}) }));
     cts.forEach((ct, n) => fd.append('files[]', new Blob([ct], { type: 'application/octet-stream' }), `${n}.bin`));
@@ -65,14 +65,14 @@ function send(envelope, cts, turnstileToken, onProgress) {
   });
 }
 
-function Field({ id, label, error, hint, children }) {
+function Field({ id, label, error, hint, children }: { id: string; label: React.ReactNode; error?: React.ReactNode; hint?: React.ReactNode; children?: React.ReactNode }) {
   return <div className={`hin-field${error ? ' is-bad' : ''}`}><label htmlFor={id}>{label}</label>{children}
     {error ? <em id={`${id}-err`} role="alert">{error}</em> : hint ? <small>{hint}</small> : null}</div>;
 }
 
 export default function IntakeWindow({ onContinue, turnstile, loadTurnstile }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const [f, setF] = useState(EMPTY), [files, setFiles] = useState([]), [errors, setErrors] = useState({}), [error, setError] = useState('');
+  const [f, setF] = useState(EMPTY), [files, setFiles] = useState([]), [errors, setErrors] = useState<Record<string, string>>({}), [error, setError] = useState('');
   const [busy, setBusy] = useState(false), [progress, setProgress] = useState(0), [receipt, setReceipt] = useState(null), [drag, setDrag] = useState(false);
   const root = useRef(null), picker = useRef(null), first = useRef(null);
   const errorRef = useRef(null);

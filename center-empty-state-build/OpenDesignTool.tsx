@@ -7,8 +7,8 @@ import './open-design-tool.css';
 
 export default function OpenDesignTool({ onClose }) {
   const id = useId();
-  const opener = useRef(document.activeElement);
-  const pending = useRef(new Set());
+  const opener = useRef(document.activeElement as HTMLElement | null);
+  const pending = useRef(new Set<AbortController>());
   const alive = useRef(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -17,7 +17,7 @@ export default function OpenDesignTool({ onClose }) {
   const [session, setSession] = useState(null);
   const [error, setError] = useState('');
 
-  async function api(body) {
+  async function api(body?: any) {
     const controller = new AbortController();
     pending.current.add(controller);
     const timeout = setTimeout(() => controller.abort(), 20000);
@@ -90,7 +90,7 @@ export default function OpenDesignTool({ onClose }) {
     <Dialog.Portal>
       <Dialog.Overlay className="hod-overlay" />
       <Dialog.Content className={`hod-shell${session ? ' hod-shell--connected' : ''}`} onPointerDownOutside={event => event.preventDefault()}
-        onCloseAutoFocus={event => { event.preventDefault(); requestAnimationFrame(() => (opener.current?.isConnected ? opener.current : document.querySelector('[data-slot="4-1"]'))?.focus()); }}>
+        onCloseAutoFocus={event => { event.preventDefault(); requestAnimationFrame(() => (opener.current?.isConnected ? opener.current : document.querySelector<HTMLElement>('[data-slot="4-1"]'))?.focus()); }}>
         <header className="hod-header">
           <div className="hod-brand"><OpenDesignIcon width={28} height={28} /><div><Dialog.Title>OpenDesign</Dialog.Title><span>Aplicación original</span></div></div>
           <div className="hod-actions">

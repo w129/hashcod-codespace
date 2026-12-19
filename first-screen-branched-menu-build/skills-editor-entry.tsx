@@ -9,7 +9,7 @@ import HfmIcon from './code-editor/HfmIcon';
 import './BranchedMenu.css';
 import './skills-editor-page.css';
 
-class Boundary extends React.Component {
+class Boundary extends React.Component<{ children?: React.ReactNode }, { failed: boolean }> {
   constructor(props) { super(props); this.state = { failed: false }; }
   static getDerivedStateFromError() { return { failed: true }; }
   render() {

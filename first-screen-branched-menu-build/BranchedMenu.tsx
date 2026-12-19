@@ -1,6 +1,7 @@
 'use client';
 
 import { isValidElement, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   CursorPointer01Icon,
@@ -14,7 +15,15 @@ import {
 } from '@hugeicons/core-free-icons';
 import './BranchedMenu.css';
 
-const DEFAULT_ITEMS = [
+interface BranchedMenuItem {
+  label: string;
+  value?: string;
+  icon?: any;
+  badge?: ReactNode;
+  children?: BranchedMenuItem[];
+}
+
+const DEFAULT_ITEMS: BranchedMenuItem[] = [
   {
     label: 'Inicio',
     children: [
@@ -69,7 +78,7 @@ export default function BranchedMenu({
   const navRef = useRef(null);
   const heads = useRef([]);
   const markerRef = useRef(null);
-  const latest = useRef({});
+  const latest = useRef<any>({});
   latest.current = { onSelect, onToggle };
 
   const activeSection = items.findIndex(it => it.children?.some(kid => kid.value === active));
@@ -138,7 +147,7 @@ export default function BranchedMenu({
         '--bm-line-w': lineWidth,
         '--bm-draw': `${drawDuration}ms`,
         '--bm-fold': `${foldDuration}ms`
-      }}
+      } as CSSProperties}
     >
       <span ref={markerRef} className="branched-menu__marker" aria-hidden="true" />
       {items.map((item, i) => {

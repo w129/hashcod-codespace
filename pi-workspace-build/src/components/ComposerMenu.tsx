@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 
 const MARGIN = 8, GAP = 6;
 
-export function AnchoredMenu({ open, onClose, trigger, anchorRef, children, menuClassName, label, role = 'listbox', className, align = 'start', initialFocus = 'selected', side = 'bottom', onMenuKeyDown, restoreFocus = true }) {
+export function AnchoredMenu({ open, onClose, trigger, anchorRef, children, menuClassName, label, role = 'listbox', className, align = 'start', initialFocus = 'selected', side = 'bottom', onMenuKeyDown, restoreFocus = true }: { open: boolean; onClose: (...args: any[]) => void; trigger?: any; anchorRef?: any; children?: any; menuClassName?: string; label?: string; role?: string; className?: string; align?: string; initialFocus?: string; side?: string; onMenuKeyDown?: (e: any) => void; restoreFocus?: boolean }) {
   const rootRef = useRef(null), triggerRef = useRef(null), menuRef = useRef(null);
   const [position, setPosition] = useState(null);
 

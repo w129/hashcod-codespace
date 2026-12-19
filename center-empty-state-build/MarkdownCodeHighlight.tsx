@@ -16,7 +16,7 @@ const theme = { plain: { color: '#24292f', backgroundColor: 'transparent' }, sty
 ] };
 function DiffParts({ parts, fallback }) { return parts ? parts.map((part, index) => part.changed ? <strong key={index} className="hmdc-word-change">{part.text}</strong> : <React.Fragment key={index}>{part.text}</React.Fragment>) : fallback; }
 function DiffView({ value }) {
-  const rows = splitUnifiedDiff(value);
+  const rows: any[] = splitUnifiedDiff(value);
   if (!rows) return <><p className="hmdc-limit">Diff grande: vista unificada para mantener la edición fluida.</p><pre className="hmdc-unified"><code>{value}</code></pre></>;
   return <div className="hmdc-diff-scroll"><table className="hmdc-diff" aria-label="Cambios lado a lado"><colgroup><col className="hmdc-number-column" /><col /><col className="hmdc-number-column" /><col /></colgroup><thead><tr><th colSpan={2}>Anterior −</th><th colSpan={2}>Actual +</th></tr></thead><tbody>{rows.map((row, index) => row.type === 'meta' ? <tr key={index} className="hmdc-meta"><td colSpan={4}>{row.text}</td></tr> : <tr key={index}><td className="hmdc-number">{row.beforeNumber}</td><td className={row.type === 'change' ? 'hmdc-removed' : ''}><code><DiffParts parts={row.inline?.before} fallback={row.before ?? ''} /></code></td><td className="hmdc-number">{row.afterNumber}</td><td className={row.type === 'change' ? 'hmdc-added' : ''}><code><DiffParts parts={row.inline?.after} fallback={row.after ?? ''} /></code></td></tr>)}</tbody></table></div>;
 }

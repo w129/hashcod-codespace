@@ -29,7 +29,7 @@ function readCachedPair() {
 }
 function writeCachedPair(data) { try { sessionStorage.setItem(PAIR_CACHE_KEY, JSON.stringify(data)); } catch { /* storage unavailable */ } }
 
-async function call(url, options) {
+async function call(url: string, options?: RequestInit): Promise<any> {
   const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', ...options });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudo conectar con la plataforma.');

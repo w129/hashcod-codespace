@@ -1,9 +1,18 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.85.0",
+  "version": "200.85.1",
   "channel": "stable",
-  "publishedAt": "2026-12-19T04:43:33Z",
+  "publishedAt": "2026-12-19T04:58:05Z",
   "history": [
+    {
+      "version": "200.85.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T04:58:05Z",
+      "title": "Front en TypeScript: tipos",
+      "changes": [
+        "Las vistas del front tienen sus tipos: quedan 1 de 1.020 errores, sin cambios visibles"
+      ]
+    },
     {
       "version": "200.85.0",
       "channel": "stable",
@@ -481,16 +490,6 @@
       "changes": [
         "Añadido botón de candado (Charm Icons) en la esquina derecha de la fila de 9 barras de ShadowRiskControl con icono oficial de WhatsApp a su izquierda enlazado al número de la plataforma (18294721257).",
         "Protegida en servidor la descarga (.cs), copia (/ninjatrader8/script) y vista de las 9 barras de RiskControlCash.cs mediante verificación con hash SHA-256 salado, rate-limit, validación same-origin y cookie firmada HttpOnly (POST /ninjatrader8/unlock y /ninjatrader8/lock)."
-      ]
-    },
-    {
-      "version": "200.62.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T23:50:00Z",
-      "title": "Edición directa de números y listas desplegables en ShadowRiskControl (NT8)",
-      "changes": [
-        "Corregida la escritura directa de números dentro del panel WPF en NinjaTrader 8 manejando dígitos (fila superior y NumPad), decimales, ':' en hora de reinicio, borrado y cursor en PreviewKeyDown con recálculo inmediato en TextChanged, sin disparar el buscador de instrumentos ('Press esc to cancel').",
-        "Añadidas listas desplegables (▾) con valores rápidos clicables inmunes al tema oscuro junto a los 15 campos numéricos de ShadowRiskControl."
       ]
     }
   ]

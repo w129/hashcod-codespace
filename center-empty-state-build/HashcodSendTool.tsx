@@ -82,11 +82,11 @@ function shareLink(code) {
   return `${window.location.origin}/#${SEND_LINK_PARAM}=${cleanCode(code)}`;
 }
 
-async function api(url, options) {
+async function api(url: string, options?: RequestInit) {
   const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', ...options });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.ok) {
-    const error = new Error(data.error || 'No se pudo conectar con la plataforma.');
+    const error: Error & { status?: number; code?: any } = new Error(data.error || 'No se pudo conectar con la plataforma.');
     error.status = response.status;
     error.code = data.code;
     throw error;
@@ -212,7 +212,7 @@ function SendPanel({ onShowCode, markdownOnly=false, initialFile=null }) {
   async function send() {
     if (!files.length || controllerRef.current) return;
     if(markdownOnly&&!files.every(f=>isMarkdownName(f.file.name))){setError('Solo se admiten documentos Markdown.');return;}
-    const controller = {};
+    const controller: Record<string, any> = {};
     controllerRef.current = controller;
     samples.current = [];
     setError(''); setPhase('uploading');
@@ -271,7 +271,7 @@ function SendPanel({ onShowCode, markdownOnly=false, initialFile=null }) {
   return <div className="hsd-pane">
     <div className="hsd-drop" data-dragging={dragging} data-compact={files.length > 0}
       onDragEnter={e => { e.preventDefault(); setDragging(true); }} onDragOver={e => { e.preventDefault(); setDragging(true); }}
-      onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDragging(false); }}
+      onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragging(false); }}
       onDrop={async e => { e.preventDefault(); setDragging(false); addItems(await filesFromDrop(e.dataTransfer)); }}>
       <span className="hsd-drop-icon" aria-hidden="true"><HashcodSendIcon /></span>
       <span className="hsd-drop-text">

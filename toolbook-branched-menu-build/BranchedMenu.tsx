@@ -1,6 +1,7 @@
 'use client';
 
 import { isValidElement, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   CursorPointer01Icon,
@@ -14,7 +15,35 @@ import {
 } from '@hugeicons/core-free-icons';
 import './BranchedMenu.css';
 
-const DEFAULT_ITEMS = [
+export interface BranchedMenuItem {
+  value?: string;
+  label: string;
+  icon?: any;
+  children?: BranchedMenuItem[];
+}
+
+export interface BranchedMenuProps {
+  items?: BranchedMenuItem[];
+  defaultOpen?: number | number[];
+  defaultActive?: string;
+  onSelect?: (value: string, item: BranchedMenuItem) => void;
+  onToggle?: (index: number, open: boolean) => void;
+  color?: string;
+  accentColor?: string;
+  lineColor?: string;
+  width?: number;
+  rowHeight?: number;
+  indent?: number;
+  trunk?: number;
+  radius?: number;
+  lineWidth?: number;
+  fontSize?: number;
+  drawDuration?: number;
+  foldDuration?: number;
+  className?: string;
+}
+
+const DEFAULT_ITEMS: BranchedMenuItem[] = [
   {
     label: 'Getting started',
     children: [
@@ -37,8 +66,8 @@ const DEFAULT_ITEMS = [
 const PAD = 6;
 const MARK = 16;
 
-const renderIcon = icon => (isValidElement(icon) ? icon : <HugeiconsIcon icon={icon} size={16} strokeWidth={1.8} />);
-const toSet = open => new Set(Array.isArray(open) ? open : open >= 0 ? [open] : []);
+const renderIcon = (icon: any): ReactNode => (isValidElement(icon) ? icon : <HugeiconsIcon icon={icon} size={16} strokeWidth={1.8} />);
+const toSet = (open: number | number[]) => new Set<number>(Array.isArray(open) ? open : open >= 0 ? [open] : []);
 
 export default function BranchedMenu({
   items = DEFAULT_ITEMS,
@@ -59,7 +88,7 @@ export default function BranchedMenu({
   drawDuration = 400,
   foldDuration = 300,
   className = ''
-}) {
+}: BranchedMenuProps) {
   const [open, setOpen] = useState(() => toSet(defaultOpen));
   const [active, setActive] = useState(() => {
     if (defaultActive) return defaultActive;
@@ -69,7 +98,7 @@ export default function BranchedMenu({
   const navRef = useRef(null);
   const heads = useRef([]);
   const markerRef = useRef(null);
-  const latest = useRef({});
+  const latest = useRef<Pick<BranchedMenuProps, 'onSelect' | 'onToggle'>>({});
   latest.current = { onSelect, onToggle };
 
   const activeSection = items.findIndex(it => it.children?.some(kid => kid.value === active));
@@ -138,7 +167,7 @@ export default function BranchedMenu({
         '--bm-line-w': lineWidth,
         '--bm-draw': `${drawDuration}ms`,
         '--bm-fold': `${foldDuration}ms`
-      }}
+      } as CSSProperties}
     >
       <span ref={markerRef} className="branched-menu__marker" aria-hidden="true" />
       {items.map((item, i) => {

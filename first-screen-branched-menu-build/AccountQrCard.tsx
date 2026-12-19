@@ -12,7 +12,7 @@ const get = url => fetch(url, { credentials: 'same-origin', cache: 'no-store', h
 const pad = n => String(n).padStart(2, '0');
 
 function useAccountQr() {
-  const [state, setState] = React.useState({ status: 'loading' });
+  const [state, setState] = React.useState<any>({ status: 'loading' });
   const [now, setNow] = React.useState(() => Date.now());
   const skew = React.useRef(0), timer = React.useRef(0);
   const load = React.useCallback(async () => {
@@ -60,7 +60,7 @@ function Countdown({ left, step }) {
 function Enlarged({ state, left, onClose }) {
   const close = React.useRef(null);
   React.useEffect(() => {
-    const previous = document.activeElement;
+    const previous = document.activeElement as HTMLElement | null;
     close.current?.focus();
     const key = event => { if (event.key === 'Escape') { event.preventDefault(); onClose(); } };
     window.addEventListener('keydown', key);

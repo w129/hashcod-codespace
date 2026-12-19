@@ -32,12 +32,12 @@ export default function MiniredCloud() {
   const [correctRole, setCorrectRole] = useState('');
   const [feedbackMode, setFeedbackMode] = useState('prediction');
   const [connection, setConnection] = useState(null);
-  const [busy, setBusy] = useState({});
-  const [messages, setMessages] = useState({});
+  const [busy, setBusy] = useState<Record<string, any>>({});
+  const [messages, setMessages] = useState<Record<string, any>>({});
   const [trainRoles, setTrainRoles] = useState([emptyRole(), emptyRole()]);
   const [trainResult, setTrainResult] = useState(null);
   const alive = useRef(true);
-  const controllers = useRef(new Set());
+  const controllers = useRef(new Set<AbortController>());
 
   useEffect(() => { alive.current = true; return () => { alive.current = false; controllers.current.forEach(controller => controller.abort()); }; }, []);
   useEffect(() => {

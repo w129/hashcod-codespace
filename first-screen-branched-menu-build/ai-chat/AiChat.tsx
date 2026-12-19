@@ -92,7 +92,7 @@ function ModelPill({ p, model, models, loading, error, onPick }) {
 function ContextMeter({ model, usage, estimate, onNew }) {
   const ref = React.useRef(null);
   const [open, setOpen] = React.useState(false);
-  const limit = contextLimit(model), used = usage ? usage.input + usage.output : estimate, pct = Math.min(1, used / limit);
+  const limit = contextLimit(model) as number, used = usage ? usage.input + usage.output : estimate, pct = Math.min(1, used / limit);
   const tone = pct > 0.9 ? 'is-full' : pct > 0.7 ? 'is-high' : '';
   const R = 7, C = 2 * Math.PI * R;
   return <>
@@ -115,7 +115,7 @@ function ContextMeter({ model, usage, estimate, onNew }) {
 
 // ── Pasos del agente y aprobación de cambios (AI Tool Calls / AI Tool Approval / AI Diff Review) ──────────────────────────────────
 function stepLabel(call, change) {
-  let args = {};
+  let args: any = {};
   try { args = JSON.parse(call.arguments || '{}'); } catch { /* argumentos rotos: el paso lo dice */ }
   const name = change?.name || args.name;
   return { list_files: 'Mirando los archivos del editor', read_file: `Leyendo «${name}»`, write_file: change?.created ? `Crear «${name}»` : `Reescribir «${name}»`, edit_file: `Editar «${name}»` }[call.name] || call.name;
@@ -338,7 +338,7 @@ function ChatScreen({ p, onClose }) {
     : ['Explícame un concepto paso a paso', 'Ayúdame a escribir un correo', 'Resume un texto largo'];
   const needKey = !key || editingKey;
 
-  return <div className="hai" role="dialog" aria-modal="true" aria-label={`Chat con ${p.name}`} style={{ '--ai': p.color, '--ai-on': p.on, '--ai-grad': p.gradient || p.color }} data-ai={p.id}>
+  return <div className="hai" role="dialog" aria-modal="true" aria-label={`Chat con ${p.name}`} style={{ '--ai': p.color, '--ai-on': p.on, '--ai-grad': p.gradient || p.color } as React.CSSProperties} data-ai={p.id}>
     <header className="hai-head">
       <span className="hai-brand"><span className="hai-brand-logo"><img src={logoUrl(p.id)} alt="" width="22" height="22" /></span><span className="hai-brand-text"><b>{p.name}</b><small>{p.by}</small></span></span>
       {!needKey && <div className="hai-head-tools">

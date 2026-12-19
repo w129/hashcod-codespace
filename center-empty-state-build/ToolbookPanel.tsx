@@ -30,7 +30,7 @@ import './toolbook-panel.css';
 // RaaS: cada herramienta abierta de verdad se cobra con su precio (raas-client.js → platform-raas-lib.php). Solo cuando el clic
 // abre la herramienta (`toolsActive`): un clic que solo muestra «Pro required» nunca cuenta.
 // Las herramientas del botón «Herramientas» de la dock: cada una abre con su `event` (el id «fila-columna» es el de la antigua cuadrícula).
-export const TOOLS = {
+export const TOOLS: Record<string, { label: string; Icon: React.ComponentType<any>; event: string; warm?: () => void; addon?: string }> = {
   '1-1': { label: 'Cuaderno de IA', Icon: NotebookIcon, event: 'hashcod:notebook-open' },
   '1-2': { label: 'Diagramas', Icon: DiagramIcon, event: 'hashcod:diagrams-open' },
   '1-3': { label: 'Backend', Icon: BackendIcon, event: 'hashcod:backend-open' },

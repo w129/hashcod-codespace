@@ -4,7 +4,7 @@ import Popover from './Popover';
 import MarkdownQRIcon from './MarkdownQRIcon';
 
 function QrPanel({snapshot}){
- const [state,setState]=React.useState({status:'loading'}),[remaining,setRemaining]=React.useState(20),[attempt,setAttempt]=React.useState(0);
+ const [state,setState]=React.useState<any>({status:'loading'}),[remaining,setRemaining]=React.useState(20),[attempt,setAttempt]=React.useState(0);
  React.useEffect(()=>{
   let live=true;const abort=new AbortController();let ticker,renew;
   const start=performance.now();

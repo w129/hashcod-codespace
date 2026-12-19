@@ -4,6 +4,7 @@ import { ArrowLeft, CheckCheck, Download, FileText, Inbox, LogIn, RefreshCw, Shi
 import { Dialog, DialogContent } from './arc/dialog/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './arc/tabs/tabs';
 import { Badge } from './arc/badge/badge';
+import type { BadgeColor } from './arc/badge/badge';
 import { Button } from './arc/button/button';
 import { EmptyState } from './arc/empty-state/empty-state';
 import { Tooltip } from './arc/tooltip/tooltip';
@@ -16,17 +17,17 @@ import './inbox-tool.css';
 // Componentes de UI Arc (https://uiarc.dev, MIT): Dialog, Tabs, Badge, Button, EmptyState y Tooltip, en arc/ con sus tokens claros.
 const API = '/api/inbox';
 
-export async function inboxCall(body) {
+export async function inboxCall(body?: Record<string, any>) {
   const response = await fetch(API, body
     ? { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify(body) }
     : { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data.ok) { const e = new Error(data.error || 'No se pudo abrir el buzón.'); e.code = data.code || (response.status === 401 ? 'signin_required' : ''); throw e; }
+  if (!response.ok || !data.ok) { const e: Error & { code?: string } = new Error(data.error || 'No se pudo abrir el buzón.'); e.code = data.code || (response.status === 401 ? 'signin_required' : ''); throw e; }
   return data;
 }
 
-const fileUrl = (id, view) => `${API}?file=${encodeURIComponent(id)}${view ? '&view=1' : ''}`;
-const TOOL_COLORS = ['sky', 'violet', 'teal', 'orchid', 'amber', 'rose'];
+const fileUrl = (id: string, view?: boolean) => `${API}?file=${encodeURIComponent(id)}${view ? '&view=1' : ''}`;
+const TOOL_COLORS: BadgeColor[] = ['sky', 'violet', 'teal', 'orchid', 'amber', 'rose'];
 const toolColor = tool => { let h = 0; for (const ch of String(tool)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return TOOL_COLORS[h % TOOL_COLORS.length]; };
 const ext = name => (String(name).split('.').pop() || '').slice(0, 4).toUpperCase();
 function size(n) { return n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} KB` : `${(n / 1048576).toFixed(1)} MB`; }
@@ -40,7 +41,7 @@ function when(t) {
   return new Date(t * 1000).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-function Thumb({ it, large }) {
+function Thumb({ it, large }: { it: Record<string, any>; large?: boolean }) {
   if (it.preview === 'image') return <img className={large ? 'ibx-preview-img' : 'ibx-thumb'} src={fileUrl(it.id, true)} alt={large ? it.title : ''} loading="lazy" decoding="async" />;
   return <span className="ibx-thumb ibx-thumb--file" aria-hidden="true">{it.preview === 'text' ? <FileText size={18} strokeWidth={1.6} /> : null}<b>{ext(it.name)}</b></span>;
 }

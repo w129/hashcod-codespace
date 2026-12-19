@@ -19,7 +19,7 @@ const BADGES = {
 };
 const extOf = name => { const n = name.split('/').pop(); if (/^\.[^.]+$/.test(n)) return n.slice(1).toLowerCase(); return n.includes('.') ? n.split('.').pop().toLowerCase() : ''; };
 
-export function FolderIcon({ open }) {
+export function FolderIcon({ open }: { open?: boolean }) {
   return <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style={{ color: '#54aeff', flex: 'none' }}>
     {open
       ? <><path d="M1.75 3.5A1.25 1.25 0 0 1 3 2.25h3.1l1.4 1.5h5.5A1.25 1.25 0 0 1 14.25 5v.5H1.75z" fill="currentColor" opacity="0.15" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />

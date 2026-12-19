@@ -11,7 +11,7 @@ import './forms-tool.css';
 
 // Library of the Hashcod PSOT fillable forms: browse by category, preview the real PDF, download it.
 // The PDFs are served by forms-library.php (Pro period required, like every /api route).
-const url = (code, download) => `/api/forms-library/${code}${download ? '?download=1' : ''}`;
+const url = (code, download?) => `/api/forms-library/${code}${download ? '?download=1' : ''}`;
 const norm = text => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const ALL = FORM_CATEGORIES.flatMap(category => category.forms.map(([code, title]) => ({ code, title, category: category.title })));
 
@@ -69,8 +69,8 @@ export default function FormsTool({ onClose }) {
 
   // While searching, every matching category is open so results are visible at once.
   const accordionProps = needle
-    ? { type: 'multiple', value: groups.map(group => group.id) }
-    : { type: 'single', collapsible: true, value: openCategory, onValueChange: setOpenCategory };
+    ? { type: 'multiple' as const, value: groups.map(group => group.id) }
+    : { type: 'single' as const, collapsible: true, value: openCategory, onValueChange: setOpenCategory };
 
   return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.section ref={dialog} id="d5FormsTool" className="htk-shell htk-shell--wide hpx hfm" role="dialog" aria-modal="true" aria-labelledby="hfm-title"

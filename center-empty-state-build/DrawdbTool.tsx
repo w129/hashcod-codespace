@@ -11,9 +11,9 @@ const BACKUP = 'hashcod-drawdb-backup';
 
 // The diagrams live in this browser's IndexedDB ("drawDB"). Because the frame shares the platform origin, the Toolbook can copy them to
 // Files (which follow the account between the web and the desktop edition) and put them back: the way to move diagrams between editions.
-const idb = request => new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
-async function openDb() { return idb(indexedDB.open('drawDB')); }
-const allOf = (db, store) => idb(db.transaction(store, 'readonly').objectStore(store).getAll());
+const idb = (request: IDBRequest): Promise<any> => new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+async function openDb(): Promise<IDBDatabase> { return idb(indexedDB.open('drawDB')); }
+const allOf = (db: IDBDatabase, store: string): Promise<any[]> => idb(db.transaction(store, 'readonly').objectStore(store).getAll());
 
 async function readBackup() {
   const db = await openDb();
@@ -24,11 +24,11 @@ async function readBackup() {
   } finally { db.close(); }
 }
 
-async function writeBackup(data) {
+async function writeBackup(data: any) {
   if (!data || data.format !== BACKUP || !Array.isArray(data.diagrams) || !Array.isArray(data.templates)) throw new Error('El archivo no es una copia de drawDB de Hashcod.');
   const db = await openDb();
   try {
-    const put = async (store, rows, key) => {
+    const put = async (store: string, rows: any[], key: string) => {
       const objectStore = () => db.transaction(store, 'readwrite').objectStore(store);
       let count = 0;
       for (const row of rows) {
@@ -48,7 +48,7 @@ export default function DrawdbTool({ onClose, onPublish }) {
   const [state, setState] = useState('loading');            // loading | ready | blocked
   const [notice, setNotice] = useState({ kind: '', text: '' });
   const [frameKey, setFrameKey] = useState(0);
-  const picker = useRef(null);
+  const picker = useRef<HTMLInputElement>(null);
   const reduce = useReducedMotion();
   const alive = useRef(true);
 

@@ -32,11 +32,19 @@ function Meter({ signal, tone }) {
   </span>;
 }
 
-export default function RecommendationCard({ options = DEFAULT_OPTIONS, labels, onAccept, activeDays, locked = false } = {}) {
+export interface RecommendationCardProps {
+  options?: typeof DEFAULT_OPTIONS;
+  labels?: Partial<typeof DEFAULT_LABELS>;
+  onAccept?: (option: (typeof DEFAULT_OPTIONS)[number]) => unknown;
+  activeDays?: number | string;
+  locked?: boolean;
+}
+
+export default function RecommendationCard({ options = DEFAULT_OPTIONS, labels, onAccept, activeDays, locked = false }: RecommendationCardProps = {}) {
   const t = { ...DEFAULT_LABELS, ...labels };
-  const [selectedKey, setSelectedKey] = useState(null);
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
-  const [acceptedKey, setAcceptedKey] = useState(null);
+  const [acceptedKey, setAcceptedKey] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => { if (activeDays) { setSelectedKey(String(activeDays)); setAcceptedKey(String(activeDays)); setOpen(false); } }, [activeDays]);

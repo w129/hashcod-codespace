@@ -43,7 +43,7 @@ function candlesChart(host, candles, digits, indicators, interval) {
 
 function lineChart(host, candles, digits, indicators) {
   const chart = echartsInit(host, null, { renderer: 'canvas' });
-  const line = (name, data, color, areaStyle) => ({ name, type: 'line', data, showSymbol: false, lineStyle: { color, width: 2 }, areaStyle });
+  const line = (name: string, data: any[], color: string, areaStyle?: Record<string, any>) => ({ name, type: 'line', data, showSymbol: false, lineStyle: { color, width: 2 }, areaStyle });
   const series = [line('Cierre', candles.map(row => [row.time * 1000, row.close]), UP, { color: '#087e6517' })];
   if (indicators) series.push(line('SMA 20', sma(candles, 20).map(row => [row.time * 1000, row.value]), BLUE));
   chart.setOption({

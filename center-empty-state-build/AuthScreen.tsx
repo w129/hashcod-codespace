@@ -43,7 +43,7 @@ const rentalWhatsAppUrl = plan => `https://wa.me/${WHATSAPP_PHONE}?text=` + enco
 let turnstileEngine = null;
 function loadTurnstileEngine() {
   if (window.turnstile) return Promise.resolve();
-  turnstileEngine ||= new Promise((resolve, reject) => {
+  turnstileEngine ||= new Promise<void>((resolve, reject) => {
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
     script.async = true; script.defer = true;
@@ -58,7 +58,7 @@ function loadTurnstileEngine() {
 let adminEngine = null;
 function loadAdminEngine() {
   if (window.HashcodAdmin) return Promise.resolve();
-  adminEngine ||= new Promise((resolve, reject) => {
+  adminEngine ||= new Promise<void>((resolve, reject) => {
     const script = document.createElement('script');
     script.src = '/components/admin-device.js?v=20261111-dual3';
     script.onload = () => (window.HashcodAdmin ? resolve() : reject(new Error('El acceso de administrador no está disponible.')));
@@ -205,8 +205,8 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   const useKey = mode === 'login' && loginMethod === 'key';
 
   useLayoutEffect(() => {
-    const oldFocus = document.activeElement;
-    const targets = [...document.querySelectorAll('body > main, body > footer, .code-access-root')];
+    const oldFocus = document.activeElement as HTMLElement;
+    const targets = [...document.querySelectorAll<HTMLElement>('body > main, body > footer, .code-access-root')];
     const prior = targets.map(n => n.inert);
     targets.forEach(n => { n.inert = true; });
     document.body.classList.add('hau-open'); first.current?.focus();

@@ -45,7 +45,7 @@ function buildTree(panes) {
   return tree;
 }
 
-export default function HatchShareDialog({ openId, onClose, stackMode = false }) {
+export default function HatchShareDialog({ openId, onClose, stackMode = false }: { openId?: any; onClose: () => void; stackMode?: boolean }) {
   const [stack, setStack] = useState(stackMode);
   return stack ? <TustShareDialog onClose={onClose} /> : <SingleHatchShareDialog openId={openId} onClose={onClose} onStack={() => setStack(true)} />;
 }
@@ -53,7 +53,7 @@ export default function HatchShareDialog({ openId, onClose, stackMode = false })
 function SingleHatchShareDialog({ openId, onClose, onStack }) {
   const tust = useTust();
   const [panes, setPanes] = useState(() => getPanes());
-  useEffect(() => subscribePanes(() => setPanes(getPanes())), []);
+  useEffect(() => subscribePanes(() => setPanes(getPanes())) as () => void, []);
   const tree = useMemo(() => buildTree(panes), [panes]);
 
   const [selectedId, setSelectedId] = useState(openId);

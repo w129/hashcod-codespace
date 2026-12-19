@@ -71,7 +71,7 @@ function iconKey(icon) {
   const type = icon.type;
   return typeof type === "string"
     ? type
-    : type.displayName ?? type.name ?? "icon";
+    : (type as any).displayName ?? type.name ?? "icon";
 }
 
 function HeightFrame({ reduce, morphKey, children }) {
@@ -156,7 +156,7 @@ export function EmptyState({
   icon,
   className,
   label,
-}) {
+}: { title?: any; description?: any; action?: any; icon?: any; className?: string; label?: string }) {
   const reduce = useReducedMotion();
   const enter = reduce
     ? { duration: motionTokens.duration.instant }

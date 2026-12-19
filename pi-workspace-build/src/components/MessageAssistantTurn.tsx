@@ -87,7 +87,7 @@ function TurnProcess({ turn, process, isActive }) {
   );
 }
 
-export const AssistantTurn = memo(function AssistantTurn({ turn, isActive }) {
+export const AssistantTurn = memo(function AssistantTurn({ turn, isActive }: { turn: any; isActive?: boolean }) {
   const { t } = useTranslation();
   const { process, responses } = projectTurn(turn);
   const answer = responses.map(r => r.text).join('\n\n');

@@ -2,15 +2,16 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { Dialog, Tabs } from 'radix-ui';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, BookOpen, Check, ImagePlus, Search, Send, X } from 'lucide-react';
+import type { Transition } from 'motion/react';
 import AnalysisIcon, { AnalysisCreateIcon } from './AnalysisIcon';
 import { LIMITS, listAnalyses, saveAnalysis } from './analysis-store';
 import './analysis-library.css';
 
 const blank = () => ({ title: '', summary: '', description: '', image: '' });
-const spring = { type: 'spring', stiffness: 200, damping: 24 };
+const spring: Transition = { type: 'spring', stiffness: 200, damping: 24 };
 const normalizeSearch = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-function Cover({ image, title, layoutId, large = false }) {
+function Cover({ image, title, layoutId, large = false }: { image: string; title: string; layoutId?: string; large?: boolean }) {
   return <motion.div layoutId={layoutId} className={`hal-cover${large ? ' hal-cover--large' : ''}`}>
     {image ? <img src={image} alt={`Imagen de ${title || 'la ficha'}`} /> : <AnalysisIcon width={large ? 56 : 23} height={large ? 56 : 23} />}
   </motion.div>;
@@ -54,10 +55,10 @@ export default function AnalysisLibrary({ onClose }) {
   const reading = useRef(null);
   const titleInput = useRef(null);
   const libraryTab = useRef(null);
-  const opener = useRef(document.activeElement);
+  const opener = useRef<HTMLElement>(document.activeElement as HTMLElement);
   const detailOpener = useRef(null);
   const busy = saving || uploading;
-  const transition = reduce ? { duration: 0 } : spring;
+  const transition: Transition = reduce ? { duration: 0 } : spring;
 
   async function load() {
     setLoading(true); setLoadError('');

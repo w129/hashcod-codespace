@@ -98,7 +98,7 @@ function useOnline() {
 
 // Gasto RaaS del mes frente al límite que la cuenta puso en «Tu límite» (AmountPad.jsx avisa cada vez que lee o guarda).
 function useBudget() {
-  const [state, setState] = React.useState({ loading: true });
+  const [state, setState] = React.useState<any>({ loading: true });
   React.useEffect(() => {
     let live = true;
     const apply = data => {
@@ -176,7 +176,7 @@ function useRowClearance() {
 }
 
 // ——— acciones de la página ———
-const visible = node => node instanceof HTMLElement && !node.disabled && node.getClientRects().length > 0;
+const visible = node => node instanceof HTMLElement && !(node as HTMLButtonElement).disabled && node.getClientRects().length > 0;
 function clickTarget(selector) {
   const node = document.querySelector(selector);
   if (!visible(node)) return false;
@@ -186,7 +186,7 @@ const openAi = ai => { try { window.dispatchEvent(new CustomEvent('hashcod:ai-or
 const money = n => `US$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 // ——— piezas ———
-function Fold({ id, title, count, open, onToggle, children, action }) {
+function Fold({ id, title, count, open, onToggle, children, action }: { id: string; title: React.ReactNode; count?: number; open: boolean; onToggle: (id: string) => void; children?: React.ReactNode; action?: React.ReactNode }) {
   return <section className="hcs-fold" data-fold={id} data-open={open ? '' : undefined}>
     <div className="hcs-fold__head">
       <button type="button" className="hcs-fold__toggle" aria-expanded={open} aria-controls={`hcs-fold-${id}`} onClick={() => onToggle(id)}>
@@ -202,7 +202,7 @@ function Fold({ id, title, count, open, onToggle, children, action }) {
   </section>;
 }
 
-function NavItem({ icon, label, meta, active, onClick, id, branch = false }) {
+function NavItem({ icon, label, meta, active, onClick, id, branch = false }: { icon: any; label: React.ReactNode; meta?: React.ReactNode; active?: boolean; onClick?: () => void; id: string; branch?: boolean }) {
   return <button type="button" className={`hcs-item${branch ? ' hcs-item--branch' : ''}`} data-nav={id} aria-current={active ? 'page' : undefined} onClick={onClick}>
     <span className="hcs-item__icon">{typeof icon === 'string' ? <Icon name={icon} /> : icon}</span>
     <span className="hcs-item__label">{label}</span>

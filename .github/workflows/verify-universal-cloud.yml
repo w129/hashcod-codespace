@@ -159,6 +159,10 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
+      # The File Vault tests strip TypeScript types from the .tsx sources with Node's own module.stripTypeScriptTypes (Node 22.13+).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
       - name: PHP syntax
         run: |

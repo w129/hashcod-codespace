@@ -59,8 +59,8 @@ export default function SkillChat({ onClose }) {
     active = files.find((f) => f.path === state?.activeFile),
     ready = !!state && !busy;
   useLayoutEffect(() => {
-    const previous = document.activeElement,
-      targets = [...document.querySelectorAll("body > main,body > footer")],
+    const previous = document.activeElement as HTMLElement,
+      targets = [...document.querySelectorAll<HTMLElement>("body > main,body > footer")],
       inert = targets.map((n) => n.inert),
       overflow = document.body.style.overflow;
     targets.forEach((n) => {

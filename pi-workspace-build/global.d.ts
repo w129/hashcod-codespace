@@ -7,6 +7,12 @@ declare module '*.module.css' {
 }
 declare module '*.css';
 
+// Imágenes importadas por esbuild (loader file): la URL del archivo.
+declare module '*.png' { const url: string; export default url; }
+declare module '*.gif' { const url: string; export default url; }
+declare module '*.svg' { const url: string; export default url; }
+declare module '*.webp' { const url: string; export default url; }
+
 // JSON importado tal cual por esbuild.
 declare module '*.json' {
   const value: any;

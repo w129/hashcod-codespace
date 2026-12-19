@@ -28,12 +28,12 @@ export default function App() {
   const [tab, setTab] = useState('add'), [rtab, setRtab] = useState('content'), [zoom, setZoom] = useState('fit'), [dims, setDims] = useState({ width: 1280, scale: 1 }), [query, setQuery] = useState(''), [live, setLive] = useState(false), [comments, setComments] = useState([]), [shares, setShares] = useState([]), [save, setSave] = useState('saved'), [dialog, setDialog] = useState(null), [busy, setBusy] = useState(false);
   const [storage, setStorage] = useState(null), [toast, setToast] = useState(''), [focusText, setFocusText] = useState(0), [versions, setVersions] = useState(null);
   const [exportOpen, setExportOpen] = useState(false), [, tick] = useState(0);
-  const ref = useRef({ site: null, meta: null, undo: [], redo: [], dirty: false, saving: false, timer: 0, lastKey: '', lastAt: 0 });
+  const ref = useRef<{ site: any; meta: any; undo: any[]; redo: any[]; dirty: boolean; saving: boolean; timer: any; lastKey: string; lastAt: number; flush?: () => any }>({ site: null, meta: null, undo: [], redo: [], dirty: false, saving: false, timer: 0, lastKey: '', lastAt: 0 });
   const r = ref.current;
   const saveRef = useRef('saved');
   const schedule = useCallback((delay = SAVE_DELAY) => { clearTimeout(r.timer); r.timer = setTimeout(() => r.flush?.(), delay); }, []);   // eslint-disable-line
   saveRef.current = save;
-  const notify = useCallback(text => { setToast(text); clearTimeout(notify.t); notify.t = setTimeout(() => setToast(''), 5000); }, []);
+  const notify = useCallback(text => { setToast(text); clearTimeout((notify as any).t); (notify as any).t = setTimeout(() => setToast(''), 5000); }, []);
 
   /* ---------- state & history ---------- */
   const set = useCallback((next, { key = '' } = {}) => {
@@ -47,7 +47,7 @@ export default function App() {
   }, [schedule]);   // eslint-disable-line
   const page = useMemo(() => site?.pages.find(p => p.id === pageId) ?? site?.pages[0] ?? null, [site, pageId]);
   const pageRef = useRef(null); pageRef.current = page;
-  const edit = useCallback((fn, opts) => {                            // applies fn(root) to the current page
+  const edit = useCallback((fn, opts?: { key?: string }) => {                            // applies fn(root) to the current page
     const p = pageRef.current; if (!p) return;
     const root = fn(p.root); if (root === p.root) return;
     set({ ...r.site, pages: r.site.pages.map(q => (q.id === p.id ? { ...q, root } : q)) }, opts);
@@ -237,7 +237,7 @@ export default function App() {
   const tiles = (list, section = false, wide = false) => shown(list).map(item => <button key={item.key} type="button" className="hbd-item" data-wide={wide ? 'true' : undefined} draggable
     onDragStart={e => { drag.current = { make: item.make }; e.dataTransfer.effectAllowed = 'copy'; e.dataTransfer.setData('text/plain', item.name); }} onDragEnd={() => { drag.current = null; }}
     onClick={() => insertNode(item.make(), section)}><Icon name={ICON[item.key] ?? item.key} size={22} /><span>{item.name}</span></button>);
-  const unpublished = !meta.publishedAt || r.dirty || save === 'dirty' || (meta.updatedAt && new Date(meta.updatedAt) - new Date(meta.publishedAt) > 2500);
+  const unpublished = !meta.publishedAt || r.dirty || save === 'dirty' || (meta.updatedAt && (new Date(meta.updatedAt) as unknown as number) - (new Date(meta.publishedAt) as unknown as number) > 2500);
   const subtitle = !meta.publishedAt ? 'aún sin publicar' : unpublished ? 'cambios sin publicar' : 'sin cambios frente a lo publicado';
   const elementTiles = tiles(ELEMENTS.filter(e => ['section', 'container', 'columns2', 'columns3', 'grid4', 'carousel', 'tabs'].includes(e.key)));
   const contentTiles = tiles(ELEMENTS.filter(e => !['section', 'container', 'columns2', 'columns3', 'grid4', 'carousel', 'tabs'].includes(e.key)));

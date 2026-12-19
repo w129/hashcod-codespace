@@ -15,7 +15,7 @@ export function refusalText(code, tool) {
 
 // onOpened: called once, only when the server lets the account open PdfCraft (the RaaS charge, entry.jsx). A refusal never calls it.
 export default function PdfcraftTool({ onClose, onOpened }) {
-  const [state, setState] = useState({ kind: 'loading' });   // loading | ready | refused | blocked
+  const [state, setState] = useState<{ kind: string; text?: string }>({ kind: 'loading' });   // loading | ready | refused | blocked
   useEffect(() => {
     let alive = true;
     fetch(APP, { credentials: 'same-origin', cache: 'no-store' }).then(async response => {

@@ -1,14 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import type { Transition } from 'motion/react';
 import { Accordion } from 'radix-ui';
 import { AlertCircle, Check, ChevronDown, Copy, Loader2 } from 'lucide-react';
 
-const COPY_EASE = [0.23, 1, 0.32, 1];
-const TAP_SPRING = { type: 'spring', stiffness: 550, damping: 30 };
-const PILL_SPRING = { type: 'spring', stiffness: 360, damping: 32 };
-const UNFOLD_TRANSITION = { duration: 0.28, ease: [0.23, 1, 0.32, 1] };
+const COPY_EASE = [0.23, 1, 0.32, 1] as [number, number, number, number];
+const TAP_SPRING: Transition = { type: 'spring', stiffness: 550, damping: 30 };
+const PILL_SPRING: Transition = { type: 'spring', stiffness: 360, damping: 32 };
+const UNFOLD_TRANSITION: Transition = { duration: 0.28, ease: [0.23, 1, 0.32, 1] };
 
-async function writeClipboard(text) {
+async function writeClipboard(text: string) {
   if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
     await navigator.clipboard.writeText(text);
     return;
@@ -47,6 +48,20 @@ export function CopyButton({
   className = '',
   ariaLabel,
   onCopied,
+}: {
+  text?: string;
+  fetchUrl?: string;
+  fetchJsonUrl?: string;
+  label?: string;
+  copiedLabel?: string;
+  errorLabel?: string;
+  variant?: string;
+  size?: string;
+  delay?: number;
+  id?: string;
+  className?: string;
+  ariaLabel?: string;
+  onCopied?: (...args: any[]) => void;
 }) {
   const reduced = useReducedMotion();
   const [status, setStatus] = useState('idle'); // idle | loading | copied | error
@@ -169,6 +184,14 @@ export function AnimatedSegmentedControl({
   ariaLabel,
   buttonDataAttr,
   className = '',
+}: {
+  options: any[];
+  value: any;
+  onChange: (value: any) => void;
+  layoutId: string;
+  ariaLabel?: string;
+  buttonDataAttr?: string;
+  className?: string;
 }) {
   const reduced = useReducedMotion();
   const listRef = useRef(null);
@@ -322,7 +345,7 @@ export function AnimatedCodeAccordion({ items, openValues, onValueChange }) {
 /**
  * Animated value readout (Animate UI sliding/blur number feedback)
  */
-export function AnimatedValue({ value, className = '', id }) {
+export function AnimatedValue({ value, className = '', id }: { value: React.ReactNode; className?: string; id?: string }) {
   const reduced = useReducedMotion();
   return (
     <span id={id} className={`nt8-anim-val ${className}`.trim()}>

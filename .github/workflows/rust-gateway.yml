@@ -1,0 +1,39 @@
+name: Rust gateway
+
+# Tests of the Rust server in front of PHP (rust-gateway/, docs/RUST_GATEWAY.md), including the parity tests that
+# start the real PHP (php -S router.php) and compare every response with Rust's. They run here, where PHP is
+# installed, instead of inside the Docker build.
+on:
+  pull_request:
+    paths:
+      - 'rust-gateway/**'
+      - '*.php'
+      - '.github/workflows/rust-gateway.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'rust-gateway/**'
+      - '*.php'
+      - '.github/workflows/rust-gateway.yml'
+
+concurrency:
+  group: rust-gateway-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP and Rust versions
+        run: php -v && php -m | grep -iE 'sodium|openssl|json|mbstring' && cargo --version
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-gateway
+      - name: cargo test (parity with PHP included)
+        working-directory: rust-gateway
+        run: cargo test --locked
+      - name: cargo build --release
+        working-directory: rust-gateway
+        run: cargo build --release --locked

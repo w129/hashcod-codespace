@@ -115,7 +115,8 @@ public static class Exporter
     public static string ToMarkdown(Page p, Dictionary<string, string> names)
     {
         var sb = new StringBuilder();
-        sb.Append("# ").Append(string.IsNullOrEmpty(p.Icon) ? "" : p.Icon + " ").Append(Inline.EscapeMd(Title(p))).Append("\n\n");
+        var emoji = EmojiIcon(p.Icon);
+        sb.Append("# ").Append(emoji.Length == 0 ? "" : emoji + " ").Append(Inline.EscapeMd(Title(p))).Append("\n\n");
         int n = 0;
         var inList = false;
         foreach (var b in p.Blocks)
@@ -149,7 +150,7 @@ public static class Exporter
                 case "todo": sb.Append(pad).Append(b.Checked ? "- [x] " : "- [ ] ").Append(t).Append('\n'); break;
                 case "toggle": sb.Append(pad).Append("- ▸ ").Append(t).Append('\n'); break;
                 case "quote": sb.Append("> ").Append(t.Replace("\n", "\n> ")).Append("\n\n"); break;
-                case "callout": sb.Append("> ").Append(b.Icon ?? "💡").Append(' ').Append(t).Append("\n\n"); break;
+                case "callout": sb.Append("> ").Append(EmojiIcon(b.Icon, "💡")).Append(' ').Append(t).Append("\n\n"); break;
                 case "divider": sb.Append("---\n\n"); break;
                 case "code":
                     var code = b.Text ?? "";
@@ -178,6 +179,24 @@ public static class Exporter
                   .Append(Size(c.Bytes)).Append(" | ").Append(Date(c.Created)).Append(" |\n");
         }
         return sb.ToString();
+    }
+
+    // Iconos: emoji (texto), «icon:<nombre>:<color>» (set de Lucide) o imagen subida (data URL). En Markdown solo cabe el emoji;
+    // en HTML la imagen va como <img> y el icono de Lucide como su nombre.
+    static string EmojiIcon(string? icon, string fallback = "") =>
+        string.IsNullOrEmpty(icon) ? fallback : icon.StartsWith("data:") || icon.StartsWith("icon:") ? fallback : icon;
+
+    // solo imágenes de mapa de bits (nunca SVG, que puede llevar código): la misma regla que el motor aplica al guardar
+    static bool RasterIcon(string icon) =>
+        icon.StartsWith("data:image/png;base64,") || icon.StartsWith("data:image/jpeg;base64,") || icon.StartsWith("data:image/webp;base64,") || icon.StartsWith("data:image/gif;base64,");
+
+    static string IconHtml(string? icon, string fallback = "")
+    {
+        if (string.IsNullOrEmpty(icon)) return WebUtility.HtmlEncode(fallback);
+        if (RasterIcon(icon)) return "<img src=\"" + WebUtility.HtmlEncode(icon) + "\" alt=\"\" width=\"28\" height=\"28\">";
+        if (icon.StartsWith("data:")) return WebUtility.HtmlEncode(fallback);
+        if (icon.StartsWith("icon:")) return "<small>" + WebUtility.HtmlEncode(icon.Split(':')[1]) + "</small>";
+        return WebUtility.HtmlEncode(icon);
     }
 
     static string Cell(string c) => c.Replace("\\", "\\\\").Replace("|", "\\|").Replace("\n", "<br>");
@@ -212,7 +231,7 @@ public static class Exporter
     public static string ToHtml(Page p, Dictionary<string, string> names)
     {
         var body = new StringBuilder();
-        body.Append("<header><span class=\"icon\">").Append(WebUtility.HtmlEncode(p.Icon ?? "")).Append("</span><h1>")
+        body.Append("<header><span class=\"icon\">").Append(IconHtml(p.Icon)).Append("</span><h1>")
             .Append(WebUtility.HtmlEncode(Title(p))).Append("</h1></header>");
         string? list = null;
         int n = 0;
@@ -248,7 +267,7 @@ public static class Exporter
                 case "toggle": body.Append("<li class=\"toggle\"").Append(style).Append("><details><summary>").Append(t).Append("</summary></details></li>"); break;
                 case "todo": body.Append("<li class=\"todo\"").Append(style).Append("><input type=\"checkbox\" disabled").Append(b.Checked ? " checked" : "").Append("> <span").Append(b.Checked ? " class=\"done\"" : "").Append('>').Append(t).Append("</span></li>"); break;
                 case "quote": body.Append("<blockquote>").Append(t).Append("</blockquote>"); break;
-                case "callout": body.Append("<aside class=\"callout\"><span>").Append(WebUtility.HtmlEncode(b.Icon ?? "💡")).Append("</span><div>").Append(t).Append("</div></aside>"); break;
+                case "callout": body.Append("<aside class=\"callout\"><span>").Append(IconHtml(b.Icon, "💡")).Append("</span><div>").Append(t).Append("</div></aside>"); break;
                 case "divider": body.Append("<hr>"); break;
                 case "code": body.Append("<pre><code>").Append(WebUtility.HtmlEncode(b.Text ?? "")).Append("</code></pre>"); break;
                 case "equation": body.Append("<pre class=\"eq\">").Append(WebUtility.HtmlEncode(b.Text ?? "")).Append("</pre>"); break;
@@ -281,7 +300,7 @@ public static class Exporter
 
     static string Shell(string title, string body, string nav) =>
         "<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
-        "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src https:; style-src 'unsafe-inline'\">" +
+        "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src https: data:; style-src 'unsafe-inline'\">" +
         "<title>" + WebUtility.HtmlEncode(title) + "</title><style>" + Css + "</style></head><body><main>" + nav + body + "</main></body></html>";
 
     // Estética de página de Notion: columna de 720 px, tinta #37352f, filetes #e9e9e7, Inter/sistema.

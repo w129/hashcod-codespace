@@ -8,6 +8,7 @@ import {
 } from './icons';
 import { dataUrlBytes, dataUrlToBlob, ImageError, MAX_ATTACH_BYTES, readAttachment } from './media';
 import type { Block, Summary } from './types';
+import { Glyph } from './glyph';
 
 type Patch = (id: string, patch: Partial<Block>) => void;
 
@@ -124,8 +125,8 @@ export function BreadcrumbBlock({ pageId, pages, onOpen }: { pageId: string; pag
       {chain.map((p, i) => (
         <span key={p.id} className="hnt-crumbblock-item">
           {i ? <span className="hnt-crumbblock-sep" aria-hidden="true">/</span> : null}
-          {i === chain.length - 1 ? <span aria-current="page"><span aria-hidden="true">{p.icon || ''}</span> {p.title || 'Sin título'}</span>
-            : <button type="button" onClick={() => onOpen(p.id)}><span aria-hidden="true">{p.icon || ''}</span> {p.title || 'Sin título'}</button>}
+          {i === chain.length - 1 ? <span aria-current="page"><span aria-hidden="true"><Glyph icon={p.icon} /></span> {p.title || 'Sin título'}</span>
+            : <button type="button" onClick={() => onOpen(p.id)}><span aria-hidden="true"><Glyph icon={p.icon} /></span> {p.title || 'Sin título'}</button>}
         </span>
       ))}
     </nav>
@@ -149,7 +150,7 @@ export function LinkToPageBlock({ block, pageId, pages, readOnly, onPatch, onOpe
   if (block.page && target && !target.trashed) {
     return (
       <button type="button" className="hnt-pagelink is-link" onClick={() => onOpen(target.id)}>
-        <span className="hnt-pagelink-icon" aria-hidden="true">{target.icon || <PageIcon />}</span>
+        <span className="hnt-pagelink-icon" aria-hidden="true"><Glyph icon={target.icon} fallback={<PageIcon />} /></span>
         <span className="hnt-pagelink-title">{target.title || 'Sin título'}</span>
         <PageLinkIcon className="hnt-pagelink-arrow" />
       </button>
@@ -168,7 +169,7 @@ export function LinkToPageBlock({ block, pageId, pages, readOnly, onPatch, onOpe
           {options.map(p => (
             <li key={p.id}>
               <button type="button" onClick={() => onPatch(block.id, { page: p.id })}>
-                <span className="hnt-linkpick-icon" aria-hidden="true">{p.icon || <PageIcon />}</span>
+                <span className="hnt-linkpick-icon" aria-hidden="true"><Glyph icon={p.icon} fallback={<PageIcon />} /></span>
                 <span className="hnt-linkpick-title">{p.title || 'Sin título'}</span>
               </button>
             </li>

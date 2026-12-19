@@ -99,3 +99,15 @@ export const BoldIcon = icon('bold');
 export const ItalicIcon = icon('italic');
 export const UnderlineIcon = icon('underline');
 export const StrikeIcon = icon('strikethrough');
+
+// Selector de iconos
+export const ShuffleIcon = icon('shuffle');
+export const ImageUpIcon = icon('image-up');
+export const CatPeopleIcon = icon('smile');
+export const CatNatureIcon = icon('leaf');
+export const CatFoodIcon = icon('apple');
+export const CatActivityIcon = icon('bike');
+export const CatTravelIcon = icon('car');
+export const CatObjectsIcon = icon('lamp');
+export const CatSymbolsIcon = icon('heart');
+export const CatFlagsIcon = icon('flag');

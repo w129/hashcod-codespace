@@ -5,7 +5,9 @@ import { block, COVERS, coverClass } from './blocks';
 import { Codes } from './Codes';
 import { Editor } from './Editor';
 import { ImageIcon, LockIcon, SmileIcon, StarIcon, UnlockIcon } from './icons';
-import { anchorOf, EmojiPicker, Popover, type Anchor } from './Popover';
+import { anchorOf, Popover, type Anchor } from './Popover';
+import { Glyph } from './glyph';
+import { IconPicker } from './IconPicker';
 import type { Page, Summary } from './types';
 
 const COVER_LABEL: Record<string, string> = {
@@ -62,7 +64,7 @@ export function PageView({ page, pages, videoTool, container, onChange, onOpenPa
       <div className={`hnt-page-inner ${page.cover ? 'has-cover' : ''}`}>
         {page.icon ? (
           <button type="button" className="hnt-page-icon" aria-label="Cambiar icono" disabled={isCodes || locked}
-            onClick={e => { const a = anchorOf(e.currentTarget); if (a) setPick({ what: 'icon', anchor: a }); }}>{page.icon}</button>
+            onClick={e => { const a = anchorOf(e.currentTarget); if (a) setPick({ what: 'icon', anchor: a }); }}><Glyph icon={page.icon} /></button>
         ) : null}
         {locked ? (
           <div className="hnt-locked" role="status">
@@ -94,9 +96,9 @@ export function PageView({ page, pages, videoTool, container, onChange, onOpenPa
           videoTool={videoTool} container={container} onNotice={onNotice} />
       </div>
       {pick ? (
-        <Popover anchor={pick.anchor} onClose={() => setPick(null)} label={pick.what === 'icon' ? 'Icono de la página' : 'Portada de la página'} container={container}>
+        <Popover anchor={pick.anchor} onClose={() => setPick(null)} label={pick.what === 'icon' ? 'Icono de la página' : 'Portada de la página'} className={pick.what === 'icon' ? 'hnt-pop--ipick' : ''} container={container}>
           {pick.what === 'icon' ? (
-            <EmojiPicker value={page.icon} onPick={ic => { set({ icon: ic }); setPick(null); }} onRemove={page.icon ? () => { set({ icon: '' }); setPick(null); } : undefined} />
+            <IconPicker value={page.icon} onPick={ic => { set({ icon: ic }); setPick(null); }} onRemove={page.icon ? () => { set({ icon: '' }); setPick(null); } : undefined} />
           ) : (
             <div className="hnt-cover-pick">
               <div className="hnt-pop-head"><span>Portada</span></div>

@@ -6,6 +6,7 @@ import { notesApi } from './api';
 import { relTime } from './blocks';
 import { PageIcon, SearchIcon } from './icons';
 import type { SearchHit, Summary } from './types';
+import { Glyph } from './glyph';
 
 const fold = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -75,7 +76,7 @@ export function SearchPalette({ pages, container, onOpen, onClose }: { pages: re
           {results.length === 0 ? <li className="hnt-palette-empty">Nada coincide con «{q.trim()}».</li> : results.map((r, i) => (
             <li key={r.page.id} id={`hnt-res-${r.page.id}`} role="option" aria-selected={i === index}>
               <button type="button" className={i === index ? 'is-active' : ''} onMouseEnter={() => setIndex(i)} onClick={() => go(r.page.id)}>
-                <span className="hnt-palette-icon" aria-hidden="true">{r.page.icon || <PageIcon />}</span>
+                <span className="hnt-palette-icon" aria-hidden="true"><Glyph icon={r.page.icon} fallback={<PageIcon />} /></span>
                 <span className="hnt-palette-text">
                   <strong>{r.page.title || 'Sin título'}</strong>
                   {r.snippet ? <small>{r.snippet}</small> : null}

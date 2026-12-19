@@ -13,7 +13,9 @@ import { ChevronIcon, GripIcon, PlusIcon } from './icons';
 import { AudioBlock, BreadcrumbBlock, FileBlock, LinkToPageBlock, TableBlock, TocBlock } from './NotionBlocks';
 import { compressImage, ImageError } from './media';
 import { BlockMenu, InlineToolbar, SlashMenu, type BlockAction, type ToolbarState } from './Menus';
-import { anchorOf, EmojiPicker, Popover, type Anchor } from './Popover';
+import { anchorOf, Popover, type Anchor } from './Popover';
+import { Glyph } from './glyph';
+import { IconPicker } from './IconPicker';
 import { concat, formatOf, insertText, length, plain, removeRange, safeUrl, setColor, setLink, slice, split, toggleMark, type Mark, type Span } from './rich';
 import type { Block, BlockType, Summary } from './types';
 
@@ -552,8 +554,8 @@ export function Editor({ blocks, onChange, readOnly = false, pageId, pages, onOp
       ) : null}
       {menu && menuBlock ? <BlockMenu block={menuBlock} anchor={menu.anchor} container={container} onAction={a => act(menu.id, a)} onClose={() => setMenu(null)} /> : null}
       {emoji && emojiBlock ? (
-        <Popover anchor={emoji.anchor} onClose={() => setEmoji(null)} label="Icono del destacado" container={container}>
-          <EmojiPicker value={emojiBlock.icon} onPick={ic => { patch(emoji.id, { icon: ic }); setEmoji(null); }} />
+        <Popover anchor={emoji.anchor} onClose={() => setEmoji(null)} label="Icono del destacado" className="hnt-pop--ipick" container={container}>
+          <IconPicker value={emojiBlock.icon} onPick={ic => { patch(emoji.id, { icon: ic }); setEmoji(null); }} />
         </Popover>
       ) : null}
       {toolbar && !readOnly ? (
@@ -625,7 +627,7 @@ const BlockRow = memo(function BlockRow(p: RowProps) {
     case 'callout':
       body = (
         <div className="hnt-callout">
-          <button type="button" className="hnt-callout-icon" disabled={readOnly} aria-label="Cambiar icono" onClick={e => p.onEmoji(b.id, e.currentTarget)}>{b.icon || '💡'}</button>
+          <button type="button" className="hnt-callout-icon" disabled={readOnly} aria-label="Cambiar icono" onClick={e => p.onEmoji(b.id, e.currentTarget)}><Glyph icon={b.icon || '💡'} /></button>
           {editable()}
         </div>
       );

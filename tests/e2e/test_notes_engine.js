@@ -155,6 +155,57 @@ async function uiPhase({ base, cookies, alice }) {
     assert.equal(await editable.locator('b, strong').count(), 1);
     if (shots) await page.screenshot({ path: path.join(shots, 'notas-pagina.png') });
 
+    // Icono de la página en sus tres formatos, con el selector de pestañas: emoji buscado en español, icono de Lucide con color
+    // e imagen subida (se guarda reducida a WebP). Cada uno llega tipado al motor y se pinta en la barra lateral.
+    const iconOf = async () => (await (await fetch(base + '/api/notes/page?id=' + encodeURIComponent(sum.id), { headers: alice })).json()).page.icon;
+    const savedIcon = async (want, what) => {
+      await page.waitForFunction(() => /^Guardado/.test(document.querySelector('#d5NotesTool .hnt-save')?.textContent || ''), null, { timeout: 15000 });
+      await until(async () => want(await iconOf()), 10000, what);
+    };
+    await tool.locator('.hnt-title').hover();
+    await tool.getByRole('button', { name: 'Añadir icono' }).click();
+    const picker = page.locator('.hnt-ipick');
+    await picker.waitFor();
+    await picker.getByRole('textbox', { name: 'Buscar emoji…' }).fill('cohete');
+    await picker.locator('.hnt-ipick-grid button').first().waitFor();
+    assert.equal((await picker.locator('.hnt-ipick-grid button').first().textContent()), '🚀', 'el primer resultado de «cohete» es 🚀');
+    assert(await picker.locator('.hnt-ipick-grid button').count() < 20, 'la búsqueda filtra');
+    await picker.getByRole('textbox', { name: 'Buscar emoji…' }).fill('');
+    await page.waitForFunction(() => document.querySelectorAll('.hnt-ipick-section').length >= 8, null, { timeout: 5000 });
+    if (shots) await page.screenshot({ path: path.join(shots, 'notas-icono-emoji.png') });
+    await picker.getByRole('textbox', { name: 'Buscar emoji…' }).fill('cohete');
+    await picker.getByRole('button', { name: /cohete/i }).first().click();
+    await savedIcon(v => v === '🚀', 'icono emoji guardado');
+    assert.equal(await tool.locator('.hnt-page-icon .hnt-glyph').textContent(), '🚀');
+
+    await tool.getByRole('button', { name: 'Cambiar icono' }).click();
+    await picker.getByRole('tab', { name: 'Iconos' }).click();
+    await picker.locator('.hnt-ipick-grid.is-icons button svg').first().waitFor({ timeout: 15000 });
+    assert(await picker.locator('.hnt-ipick-grid.is-icons button').count() >= 200, 'el set de iconos se pinta por tandas');
+    await picker.getByRole('button', { name: /^Color:/ }).click();
+    await picker.getByRole('radio', { name: 'Azul' }).click();
+    await picker.getByRole('textbox', { name: /Buscar icono/ }).fill('casa');
+    if (shots) await page.screenshot({ path: path.join(shots, 'notas-icono-lucide.png') });
+    await picker.getByRole('button', { name: 'house', exact: true }).click();
+    await savedIcon(v => v === 'icon:house:blue', 'icono de Lucide guardado');
+    assert.equal(await tool.locator('.hnt-page-icon .hnt-glyph-icon.hnt-ic-blue svg').count(), 1, 'el icono se pinta como svg azul');
+    await tool.locator('.hnt-side-row .hnt-glyph-icon.hnt-ic-blue svg').first().waitFor({ timeout: 10000 }); // la barra lateral también
+
+    await tool.getByRole('button', { name: 'Cambiar icono' }).click();
+    await picker.getByRole('tab', { name: 'Subir' }).click();
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64');
+    await picker.locator('input[type="file"]').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: png });
+    await savedIcon(v => /^data:image\/(webp|png);base64,/.test(v || ''), 'imagen de icono guardada');
+    assert.equal(await tool.locator('.hnt-page-icon img.hnt-glyph-img').count(), 1, 'la imagen subida se pinta');
+    await tool.getByRole('button', { name: 'Cambiar icono' }).click();
+    await picker.getByRole('button', { name: 'Quitar' }).click();
+    await savedIcon(v => !v, 'icono quitado');
+    await tool.locator('.hnt-title').hover();
+    await tool.getByRole('button', { name: 'Añadir icono' }).click();
+    await picker.getByRole('textbox', { name: 'Buscar emoji…' }).fill('cohete');
+    await page.keyboard.press('Enter');
+    await savedIcon(v => v === '🚀', 'Intro elige el primer emoji');
+
     // Herramientas de Notion: tabla, título desplegable, tabla de contenido, archivo y audio, por el menú «/».
     const slash = async (q, label) => {
       await tool.locator('.hnt-editor-end').click();
@@ -226,6 +277,14 @@ async function uiPhase({ base, cookies, alice }) {
       assert(overflow <= 1, `${name}: sin desborde horizontal (${overflow}px)`);
       await checkButtons(v.page, name);
       if (shots) await v.page.screenshot({ path: path.join(shots, `notas-${name}.png`) });
+      // el selector de iconos también cabe y se lee en oscuro y en móvil
+      await v.tool.locator('.hnt-card', { hasText: 'Diario' }).first().click();
+      await v.tool.getByRole('button', { name: 'Cambiar icono' }).click();
+      await v.page.locator('.hnt-ipick-grid button').first().waitFor({ timeout: 15000 });
+      const box = await v.page.locator('.hnt-pop--ipick').boundingBox();
+      assert(box.x >= 0 && box.x + box.width <= viewport.width + 1 && box.y + box.height <= viewport.height + 1, `${name}: el selector cabe en pantalla ${JSON.stringify(box)}`);
+      await checkButtons(v.page, `${name} · selector de iconos`);
+      if (shots) await v.page.screenshot({ path: path.join(shots, `notas-icono-${name}.png`) });
       assert.deepEqual(v.errors, [], `${name}: sin errores en la página`);
       await v.ctx.close();
     }

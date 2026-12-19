@@ -7,6 +7,7 @@ import { Editor } from './Editor';
 import { CloseIcon, RestoreIcon } from './icons';
 import { Skeleton } from './motion';
 import type { DiffLine, Page, Summary, Version } from './types';
+import { Glyph } from './glyph';
 
 const NOTE: Record<Version['note'], string> = { edit: 'Edición', code: 'Código nuevo', restore: 'Restauración', rollback: 'Vuelta atrás', compact: 'Compactación' };
 
@@ -79,7 +80,7 @@ export function History({ page, pages, container, onClose, onRestored, onRolledB
               <div className="hnt-history-pane" role="tabpanel">
                 {tab === 'preview' ? (snap ? (
                   <div className="hnt-history-preview">
-                    <h3>{snap.icon ? `${snap.icon} ` : ''}{snap.title || 'Sin título'}</h3>
+                    <h3>{snap.icon ? <><Glyph icon={snap.icon} />{' '}</> : null}{snap.title || 'Sin título'}</h3>
                     <Editor blocks={snap.blocks} onChange={() => {}} readOnly pageId={snap.id} pages={pages} onOpenPage={() => {}} onCreateSubpage={async () => null} videoTool={false} container={container} onNotice={() => {}} />
                   </div>
                 ) : <Skeleton lines={6} />) : (diff ? (

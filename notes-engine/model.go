@@ -192,6 +192,34 @@ func normalizeTable(rows [][]string) ([][]string, error) {
 	return out, nil
 }
 
+// Iconos de página y de destacado, en tres formatos como en Notion:
+//   - un emoji (texto corto, hasta 16 runas, sin caracteres de marcado);
+//   - un icono del set de Lucide con su color: "icon:<nombre>:<color>";
+//   - una imagen subida, reducida en el navegador: data URL de imagen de hasta maxIconData caracteres.
+var iconRe = regexp.MustCompile(`^icon:[a-z0-9]+(-[a-z0-9]+)*:(default|gray|brown|orange|yellow|green|blue|purple|pink|red)$`)
+
+const maxIconData = 16000
+
+func cleanIcon(v string) string {
+	switch {
+	case strings.HasPrefix(v, "data:"):
+		if len(v) <= maxIconData && imageDataRe.MatchString(v) {
+			return v
+		}
+		return ""
+	case strings.HasPrefix(v, "icon:"):
+		if len(v) <= 64 && iconRe.MatchString(v) {
+			return v
+		}
+		return ""
+	}
+	v = clipRunes(v, 16)
+	if strings.ContainsAny(v, "<>\"'&") {
+		return ""
+	}
+	return v
+}
+
 func clipRunes(s string, n int) string {
 	if utf8.RuneCountInString(s) <= n {
 		return s
@@ -215,10 +243,7 @@ func normalizePage(p *Page, prev *Page, now int64) error {
 		p.Parent = ""
 	}
 	p.Title = clipRunes(strings.TrimSpace(strings.ReplaceAll(p.Title, "\n", " ")), maxTitleRunes)
-	p.Icon = clipRunes(p.Icon, 16)
-	if strings.ContainsAny(p.Icon, "<>\"'&") {
-		p.Icon = ""
-	}
+	p.Icon = cleanIcon(p.Icon)
 	if p.Cover != "" && !coverRe.MatchString(p.Cover) {
 		p.Cover = ""
 	}
@@ -280,10 +305,7 @@ func normalizePage(p *Page, prev *Page, now int64) error {
 		} else {
 			bl.Rows, bl.Header = nil, false
 		}
-		bl.Icon = clipRunes(bl.Icon, 16)
-		if strings.ContainsAny(bl.Icon, "<>\"'&") {
-			bl.Icon = ""
-		}
+		bl.Icon = cleanIcon(bl.Icon)
 		bl.Caption = cleanText(clipRunes(bl.Caption, 500))
 		bl.Title = cleanText(clipRunes(bl.Title, 300))
 		if bl.Page != "" && !idRe.MatchString(bl.Page) {

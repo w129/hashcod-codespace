@@ -104,3 +104,28 @@ export function dataUrlBytes(url: string): number {
   const b64 = url.length - i - 1;
   return Math.max(0, Math.floor(b64 / 4) * 3 - (url.endsWith('==') ? 2 : url.endsWith('=') ? 1 : 0));
 }
+
+// ---------------------------------------------------------------- icono subido (pestaña «Subir» del selector)
+
+/** El motor guarda el icono subido dentro de la página y en el índice de páginas: hasta 16 000 caracteres de data URL. */
+export const MAX_ICON_DATA = 16000;
+
+/** Reduce una imagen a un icono cuadrado de 160 px (recorte centrado, WebP) que el motor acepta. */
+export async function compressIcon(file: File): Promise<string> {
+  if (!ACCEPT.test(file.type)) throw new ImageError('Formato no admitido: usa PNG, JPG, WebP o GIF.');
+  if (file.size > 10 * 1024 * 1024) throw new ImageError('La imagen pesa más de 10 MB.');
+  const img = await load(file);
+  const side = Math.min(img.naturalWidth, img.naturalHeight);
+  if (!side) throw new ImageError('No se pudo leer la imagen.');
+  for (const [size, quality] of [[160, 0.85], [128, 0.8], [96, 0.75], [64, 0.7]] as const) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) break;
+    ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+    let data = canvas.toDataURL('image/webp', quality);
+    if (!data.startsWith('data:image/webp')) data = canvas.toDataURL('image/png');
+    if (data.length <= MAX_ICON_DATA) return data;
+  }
+  throw new ImageError('La imagen no cabe como icono ni reducida. Prueba con otra más simple.');
+}

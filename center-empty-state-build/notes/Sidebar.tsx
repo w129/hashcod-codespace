@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { tree, type TreeNode } from './blocks';
 import { ChevronIcon, GalleryIcon, KeyIcon, LockIcon, PageIcon, PlusIcon, SearchIcon, SidebarIcon, StarIcon, TrashIcon } from './icons';
 import type { Summary } from './types';
+import { Glyph } from './glyph';
 
 export type View = { kind: 'home' } | { kind: 'page'; id: string } | { kind: 'trash' };
 
@@ -26,7 +27,7 @@ export function Sidebar({ pages, trashCount, view, open, onClose, onOpen, onHome
           <button type="button" className={`hnt-side-twist ${isOpen ? 'is-open' : ''}`} aria-label={isOpen ? `Cerrar ${p.title || 'Sin título'}` : `Abrir ${p.title || 'Sin título'}`}
             aria-expanded={isOpen} onClick={() => setExpanded(e => ({ ...e, [p.id]: !isOpen }))}><ChevronIcon /></button>
           <button type="button" className="hnt-side-link" aria-current={current === p.id ? 'page' : undefined} onClick={() => onOpen(p.id)}>
-            <span className="hnt-side-icon" aria-hidden="true">{p.icon || <PageIcon />}</span>
+            <span className="hnt-side-icon" aria-hidden="true"><Glyph icon={p.icon} fallback={<PageIcon />} /></span>
             <span className="hnt-side-title">{p.title || 'Sin título'}</span>
           </button>
           <button type="button" className="hnt-side-add" aria-label={`Nueva página dentro de ${p.title || 'Sin título'}`} title="Nueva página dentro"
@@ -65,7 +66,7 @@ export function Sidebar({ pages, trashCount, view, open, onClose, onOpen, onHome
                 <li key={p.id}><div className={`hnt-side-row ${current === p.id ? 'is-current' : ''}`}>
                   <span className="hnt-side-twist is-blank" aria-hidden="true"><StarIcon filled /></span>
                   <button type="button" className="hnt-side-link" onClick={() => onOpen(p.id)}>
-                    <span className="hnt-side-icon" aria-hidden="true">{p.icon || <PageIcon />}</span><span className="hnt-side-title">{p.title || 'Sin título'}</span>
+                    <span className="hnt-side-icon" aria-hidden="true"><Glyph icon={p.icon} fallback={<PageIcon />} /></span><span className="hnt-side-title">{p.title || 'Sin título'}</span>
                   </button>
                 </div></li>
               ))}</ul>

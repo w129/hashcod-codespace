@@ -1,15 +1,17 @@
 # Genera center-empty-state-build/notes/iconData.ts desde los icons.json de Iconify (los datos de Icônes): Lucide (ISC) y el logo
 # de Notion de Simple Icons (CC0). Solo lee JSON; no ejecuta nada de los paquetes. Uso:
 #   npm pack @iconify-json/lucide @iconify-json/simple-icons   (y descomprimirlos en carpetas propias)
-#   python3 -I scripts/notes-icons.py <lucide>/icons.json <simple-icons>/icons.json center-empty-state-build/notes/iconData.ts "nombre,nombre,…"
-# La lista de nombres es la de los iconos que importa notes/icons.tsx.
+#   python3 -I scripts/notes-icons.py <lucide>/icons.json <simple-icons>/icons.json center-empty-state-build/notes/iconData.ts
+# Los nombres se leen de icons.tsx (junto al archivo de salida): cada icon('nombre') y LUCIDE.nombre.
 import json, sys, re
 import xml.etree.ElementTree as ET
 lucide_path, simple_path, out_path = sys.argv[1:4]
+import os
 L = json.load(open(lucide_path)); S = json.load(open(simple_path))
 L_INFO = json.load(open(lucide_path.replace('icons.json', 'info.json')))
 S_INFO = json.load(open(simple_path.replace('icons.json', 'info.json')))
-NAMES = sorted(set(sys.argv[4].split(',')))
+SRC = open(os.path.join(os.path.dirname(out_path), 'icons.tsx'), encoding='utf-8').read()
+NAMES = sorted(set(re.findall(r"icon\('([a-z0-9-]+)'\)", SRC)) | set(re.findall(r'LUCIDE\.([a-z0-9]+)', SRC)))
 TAGS = {'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse'}
 DEFAULTS = {('fill', 'none'), ('stroke', 'currentColor'), ('stroke-linecap', 'round'), ('stroke-linejoin', 'round'), ('stroke-width', '2')}
 ALLOWED = {'d', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'width', 'height', 'x1', 'x2', 'y1', 'y2', 'points', 'fill', 'fill-rule', 'clip-rule', 'transform'}

@@ -19,6 +19,9 @@ pub mod security;
 pub mod gates;
 pub mod auth;
 pub mod hcs;
+pub mod vpn_gate;
+pub mod raas_debt;
+pub mod peak;
 
 pub use reply::Reply;
 

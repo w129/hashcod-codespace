@@ -133,6 +133,16 @@ struct PhpUrl {
     port: Option<u16>,
 }
 
+/// `parse_url($s, PHP_URL_HOST)`: `None` when PHP gives null (no host) or false (unparsable).
+pub fn parse_url_host(s: &[u8]) -> Option<Vec<u8>> {
+    php_parse_url(s).and_then(|u| u.host)
+}
+
+/// `mldsaOpen($raw)` for any signed cookie: `None` when it does not open; `Php` when the platform secret is not readable here.
+pub fn open_signed(env: &Env, raw: &str) -> Step<Option<Value>> {
+    open(env, raw)
+}
+
 /// A port of `php_url_parse_ex2` (ext/standard/url.c, PHP 8.3), up to the host; the path, query and fragment that
 /// follow never make it fail.
 fn php_parse_url(s0: &[u8]) -> Option<PhpUrl> {

@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.88.0",
+  "version": "200.88.1",
   "channel": "stable",
-  "publishedAt": "2026-12-19T13:47:27Z",
+  "publishedAt": "2026-12-19T14:04:57Z",
   "history": [
+    {
+      "version": "200.88.1",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T14:04:57Z",
+      "title": "Despliegue de Notas",
+      "changes": [
+        "La construcción de la imagen crea certificados temporales de Notas para validar Caddy",
+        "Los certificados de Notas se crean siempre al arrancar, para que Caddy nunca falte"
+      ]
+    },
     {
       "version": "200.88.0",
       "channel": "stable",
@@ -480,16 +490,6 @@
         "Corregida la modificación real de órdenes Stop en NinjaTrader 8 usando stop.StopPriceChanged y stop.QuantityChanged antes de account.Change(), permitiendo que Break Even automático, Trailing automático y el botón «A entrada» muevan realmente la orden en el gráfico (incluyendo stops existentes y creación automática si faltaba stop).",
         "Añadida vigilancia reactiva por tick (OnBarUpdate + timer 250ms), reinicio automático del estado por cuenta al cerrar/cambiar posición (PositionUpdate), estado en vivo dentro de «Gestión automática del stop» y líneas visuales en el gráfico (BE, Trailing y Stop activo).",
         "Eliminados los textos/atajos F9/F10/F11/F12 de cabecera y estado y retirada la sección inferior de teoría («Guía: qué poner y qué esperar») del panel de ShadowRiskControl."
-      ]
-    },
-    {
-      "version": "200.66.0",
-      "channel": "stable",
-      "publishedAt": "2026-12-15T14:05:00Z",
-      "title": "PropGuardShield (4 escudos Prop Firm) con bloqueo TOTP y WhatsApp en /ninjatrader8",
-      "changes": [
-        "Creado el indicador completo PropGuardShield.cs para NinjaTrader 8 (compilado C# 7.3 con 0 errores) en 9 barras: licencia HWID + HMAC-SHA256, panel WPF flotante inmune al tema oscuro con edición directa en PreviewKeyDown, botones -/+ y desplegables ▾, Trailing Drawdown Live/EOD, límite diario y racha anti-revenge con Cooldown, regla de consistencia Prop Firm, ventana horaria + filtro de noticias económicas CSV, auto-cancel/auto-flatten, persistencia INI por instrumento y exportación de auditoría CSV.",
-        "Integrado PropGuardShield en el catálogo Serde (205 scripts) con el mismo bloqueo en servidor (candado Charm Icons + WhatsApp oficial 18294721257 + cookie firmada HttpOnly) y selector de 9 barras entre ShadowRiskControl y PropGuardShield en modo claro y oscuro."
       ]
     }
   ]

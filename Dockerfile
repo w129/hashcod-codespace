@@ -413,7 +413,10 @@ RUN python3 -m venv /opt/jupyterlite-py \
 COPY --from=godev-builder --chown=l8user:l8group /out /var/www/html/jupyter/godev
 COPY --from=cns-builder --chown=l8user:l8group /out /var/www/html/jupyter/cns
 # An invalid Caddyfile must fail the build (the running deployment stays up) instead of failing at start.
-RUN caddy validate --config /var/www/html/Caddyfile --adapter caddyfile
+# Notas: Caddy carga sus certificados de cliente al validar; se crean unos de un solo uso (como en cada arranque) y se borran.
+RUN sh /var/www/html/scripts/notes-tls.sh /tmp/notes-tls-validate \
+    && HASHCOD_NOTES_TLS_DIR=/tmp/notes-tls-validate caddy validate --config /var/www/html/Caddyfile --adapter caddyfile \
+    && rm -rf /tmp/notes-tls-validate
 
 # Go coordinates the original Ruby, Python and Rust tools on temporary documents.
 COPY --from=markdown-tools-builder /out/hashcod-markdown /var/www/html/tools/markdown-edit/bin/hashcod-markdown

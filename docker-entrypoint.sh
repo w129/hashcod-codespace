@@ -125,10 +125,22 @@ fi
 # Notas (notes-engine/, docs/NOTES.md): motor en Go solo en 127.0.0.1:8096 y solo por https con TLS mutuo (Caddy presenta su
 # certificado de cliente). Los certificados se crean en cada arranque y la clave de la CA se borra. Las notas van a PostgreSQL
 # (HASHCOD_STATE_DATABASE_URL) o, sin base de datos, a data_storage/notes.
-if [ -x /usr/local/bin/hashcod-notes-engine ]; then
-  ntls=/var/www/html/data_storage/security/notes-tls
+# Caddy carga estos certificados al arrancar: deben existir siempre, aunque el motor no esté, o Caddy (y toda la plataforma)
+# no arrancaría. Si la carpeta de datos no deja escribir, se usan en /tmp y se avisa a Caddy y al gateway con la variable.
+ntls=/var/www/html/data_storage/security/notes-tls
+if ! sh /var/www/html/scripts/notes-tls.sh "$ntls"; then
+  ntls=/tmp/l8-notes-tls
   if sh /var/www/html/scripts/notes-tls.sh "$ntls"; then
-    if [ "$(id -u)" = "0" ]; then chown -R l8user:l8group "$ntls"; notes_run="gosu l8user"; else notes_run=""; fi
+    echo "[l8] AVISO: certificados de Notas en $ntls (data_storage no dejó escribir)." >&2
+  else
+    echo "[l8] ERROR: no se pudieron crear los certificados de Notas (¿falta openssl?)." >&2
+  fi
+fi
+export HASHCOD_NOTES_TLS_DIR="$ntls"
+if [ "$(id -u)" = "0" ] && [ -d "$ntls" ]; then chown -R l8user:l8group "$ntls"; fi
+if [ -x /usr/local/bin/hashcod-notes-engine ]; then
+  if [ -s "$ntls/server.pem" ]; then
+    if [ "$(id -u)" = "0" ]; then notes_run="gosu l8user"; else notes_run=""; fi
     mkdir -p /var/www/html/data_storage/notes
     if [ "$(id -u)" = "0" ]; then chown l8user:l8group /var/www/html/data_storage/notes; chmod 700 /var/www/html/data_storage/notes; fi
     (

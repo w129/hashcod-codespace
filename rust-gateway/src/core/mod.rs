@@ -58,6 +58,7 @@ pub mod constancia;
 pub mod constancia_db;
 pub mod constancia_lib;
 pub mod constancia_public_db;
+pub mod file_body;
 #[cfg(test)]
 pub mod r5_harness;
 #[cfg(test)]

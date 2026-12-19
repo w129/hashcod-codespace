@@ -199,6 +199,12 @@ pub fn poll(app: &Path, code: &str, role: &str, since: i64) -> R<Vec<Value>> {
     Ok(out)
 }
 
+/// `twindeskPairRead($code) !== null` (local file): whether a pairing record is there and fresh. `unlink: false` only
+/// looks (an expired record is left for the call that counts); `Err` where PHP would read the record its own way.
+pub fn pair_valid(app: &Path, code: &str, unlink: bool) -> R<bool> {
+    read(&pair_file(app, code), unlink).map(|r| r.is_some())
+}
+
 /// Whether every record this request may read can be read here as PHP reads it (decided before anything is written).
 pub fn readable(app: &Path, code: &str) -> bool {
     let pair = read(&pair_file(app, code), false);

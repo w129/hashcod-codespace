@@ -4,9 +4,9 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 
 const pkg=fs.readFileSync('toolbook-branched-menu-build/package.json','utf8');
-const component=fs.readFileSync('toolbook-branched-menu-build/BranchedMenu.jsx','utf8');
+const component=fs.readFileSync('toolbook-branched-menu-build/BranchedMenu.tsx','utf8');
 const componentCss=fs.readFileSync('toolbook-branched-menu-build/BranchedMenu.css','utf8');
-const entry=fs.readFileSync('toolbook-branched-menu-build/entry.jsx','utf8');
+const entry=fs.readFileSync('toolbook-branched-menu-build/entry.tsx','utf8');
 const fallbackCss=fs.readFileSync('components/toolbook-page-blank.css','utf8');
 const blankJs=fs.readFileSync('components/toolbook-page-blank.js','utf8');
 const hosted=fs.readFileSync('l8-html.php','utf8');

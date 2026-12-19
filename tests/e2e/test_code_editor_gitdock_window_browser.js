@@ -1,4 +1,4 @@
-// GitDock completo dentro del MCSI (code-editor/gitdock/GitDockWindow.jsx, docs/GITDOCK.md), real de punta a punta y solo HTTPS:
+// GitDock completo dentro del MCSI (code-editor/gitdock/GitDockWindow.tsx, docs/GITDOCK.md), real de punta a punta y solo HTTPS:
 // router.php por php-cgi detrás de un frente TLS, Chromium de verdad, sin simulaciones del servidor.
 //   · el botón abre directo la ventana; su título es solo el icono (sin nombre a la vista);
 //   · biblioteca inicial (17) → lector con el Markdown pintado y saneado;

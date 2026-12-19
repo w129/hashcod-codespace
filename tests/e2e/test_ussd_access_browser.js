@@ -61,7 +61,7 @@ const shots = process.env.USSD_SHOTS;
       page.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.push(m.text()); });
       await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp, trial: { active: true } }, days: 10, expiresAt: exp, serverNow: now } }));
       await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-      // El acceso USSD vive en la pestaña «Cuenta» de la barra lateral (SideNav.jsx), en su propio desplegable
+      // El acceso USSD vive en la pestaña «Cuenta» de la barra lateral (SideNav.tsx), en su propio desplegable
       await page.locator('#hcs-tab-cuenta').click();
       const fold = page.locator('[data-fold="ussd"] .hcs-fold__toggle');
       if (await fold.getAttribute('aria-expanded') !== 'true') await fold.click();

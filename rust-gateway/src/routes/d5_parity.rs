@@ -429,3 +429,81 @@ fn parity_durable_objects() {
     assert!(t.is_php("GET", "/api/do/state?id[]=1", &[], b""));
     assert!(super::route_for("/api/download").is_none());
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// /api/upload, /api/file/upload, /api/gateway/*
+
+#[test]
+fn parity_upload_gateway_unsigned() {
+    need_php!();
+    let _g = guard();
+    let app = app();
+    let mut t = Pair::new(&app, &[]);
+    let m = |s: &str| mask(s);
+    let multipart = "--XyZ\r\nContent-Disposition: form-data; name=\"file\"; filename=\"a.txt\"\r\nContent-Type: text/plain\r\n\r\nhola\r\n--XyZ--\r\n";
+    for target in ["/api/upload", "/api/file/upload", "/api/gateway/send", "/api/gateway/share"] {
+        same_with(&mut t, target, "POST", target, &[("Content-Type", "application/json")], br#"{"kind":"platform","content":"x"}"#, &m);
+        same_with(&mut t, target, "POST", target, &[("Content-Type", "multipart/form-data; boundary=XyZ"), ("Accept-Encoding", "gzip")], multipart.as_bytes(), &m);
+        same_with(&mut t, target, "POST", target, &[("Authorization", "Bearer short")], b"", &m);
+        assert!(t.is_php("POST", target, &[("Authorization", "Bearer 0123456789abcdef0123")], b"{}"));
+        assert!(t.is_php("GET", target, &[], b""));
+    }
+    assert!(!app.app.join("data_storage/gateway").exists());
+}
+
+#[test]
+fn parity_gateway_claim_download() {
+    need_php!();
+    let _g = guard();
+    let app = app();
+    let mut t = Pair::new(&app, &[]);
+    let m = |s: &str| mask_hex_after(&mask_hex_after(&mask(s), "act_", 16), "mut_<U>_", 12);
+    let j: &[(&str, &str)] = &[("Content-Type", "application/json")];
+    // Before anything is stored.
+    same_with(&mut t, "no code", "GET", "/api/gateway/claim", &[], b"", &m);
+    same_with(&mut t, "bad code", "POST", "/api/gateway/claim", j, br#"{"code":12345678}"#, &m);
+    assert!(!app.app.join("data_storage/gateway").exists());
+    same_with(&mut t, "unknown code", "GET", "/api/gateway/claim?code=abcd-efgh", &[("Accept-Encoding", "gzip")], b"", &m);
+    assert!(app.app.join("data_storage/gateway/packs").is_dir());
+    same_with(&mut t, "unknown download", "GET", "/api/gateway/download/ZZZZ-ZZZZ", &[], b"", &m);
+
+    let seed = |app: &App| {
+        let g = app.app.join("data_storage/gateway");
+        std::fs::create_dir_all(g.join("packs")).unwrap();
+        std::fs::write(g.join("codes.json"), r#"{"QWER-TYUP":{"code":"QWER-TYUP","transfer_id":"t1","status":"ready"},"ASDF-GHJK":"odd"}"#).unwrap();
+        std::fs::write(g.join("transfers.json"), r#"{"t1":{"id":"t1","code":"QWER-TYUP","repo_name":"demo","user_repo":"owner/demo ñ","zip_name":"demo-QWERTYUP.zip","claim_count":2,"status":"ready","created_at":"2026-01-01T00:00:00+00:00"},"t2":{"id":"t2","code":"ASDF-GHJK","repo_name":"bundle","zip_name":"missing.zip"},"t3":{"code":"ZXCV-BNMM","repo_name":"noid"}}"#).unwrap();
+        std::fs::write(g.join("packs/demo-QWERTYUP.zip"), b"PK\x05\x06zip-bytes\x00\x01").unwrap();
+    };
+    let steps: Vec<(&str, &str, &[(&str, &str)], &[u8])> = vec![
+        ("GET", "/api/gateway/claim?code=qwer+tyup", &[], b""),
+        ("POST", "/api/gateway/claim", j, br#"{"code":"asdf-ghjk"}"#),
+        ("POST", "/api/gateway/claim?code=ZXCVBNMM", j, b"[]"),
+        ("GET", "/api/gateway/download/QWER-TYUP", &[], b""),
+        ("GET", "/api/gateway/download/t1", &[("Accept-Encoding", "gzip")], b""),
+        ("GET", "/api/gateway/download/%51WER%2DTYUP", &[], b""),
+        ("GET", "/api/gateway/download/t2", &[], b""),
+        ("GET", "/api/gateway/download/nothing/here", &[], b""),
+    ];
+    let dirs = ["data_storage/activity_logs", "data_storage/sync_queue"];
+    let gdir = app.app.join("data_storage/gateway");
+    reset(&gdir);
+    seed(&app);
+    let (pa, pf) = run_side(&mut t, false, &steps, &app, &dirs, &m);
+    let pg = tree(&gdir, &m);
+    reset(&gdir);
+    seed(&app);
+    let (ra, rf) = run_side(&mut t, true, &steps, &app, &dirs, &m);
+    for (i, (p, r)) in pa.iter().zip(ra.iter()).enumerate() {
+        assert_eq!(r, p, "{} {}", steps[i].0, steps[i].1);
+    }
+    assert_eq!(rf, pf);
+    assert_eq!(tree(&gdir, &m), pg);
+    assert!(pf[0].len() == 1 && pf[1].len() == 6, "{:?}", pf.iter().map(Vec::len).collect::<Vec<_>>());
+    // PHP's cases.
+    assert!(t.is_php("GET", "/api/gateway/claim?code[]=x", &[], b""));
+    assert!(t.is_php("POST", "/api/gateway/claim", &[("Content-Type", "application/x-www-form-urlencoded")], b"code=QWERTYUP"));
+    assert!(t.is_php("POST", "/api/gateway/claim", j, br#"{"code":["QWERTYUP"]}"#));
+    assert!(t.is_php("GET", "/api/gateway/claim?code=QWERTYUP", &[("Authorization", "Bearer 0123456789abcdef0123")], b""));
+    assert!(t.is_php("HEAD", "/api/gateway/download/t1", &[], b""));
+    assert!(t.is_php("PUT", "/api/gateway/claim", &[], b""));
+}

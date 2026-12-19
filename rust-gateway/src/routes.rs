@@ -41,6 +41,7 @@ mod neural;
 mod vpn_gate;
 mod api_agents;
 mod forms_library;
+mod drawdb_share;
 #[cfg(test)]
 mod api_php_parity;
 
@@ -76,6 +77,7 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = vpn_gate::route_for(path) { return Some(r); }
     if let Some(r) = api_agents::route_for(path) { return Some(r); }
     if let Some(r) = forms_library::route_for(path) { return Some(r); }
+    if let Some(r) = drawdb_share::route_for(path) { return Some(r); }
     None
 }
 

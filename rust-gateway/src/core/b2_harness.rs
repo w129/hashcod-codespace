@@ -150,15 +150,26 @@ pub fn both(app: &App, php: &Php, subs: &[&str], names: bool, label: &str, metho
     for (i, sub) in subs.iter().enumerate() {
         app.snapshot(sub, &format!("before{i}"), false);
     }
+    align_second();
     let p = php.req(method, target, headers, body);
     let php_files = all(app);
     for (i, sub) in subs.iter().enumerate() {
         app.snapshot(sub, &format!("before{i}"), true);
     }
+    align_second();
     let r = app.rust(method, target, headers, body, f).unwrap_or_else(|| panic!("{label}: Rust handed it to PHP ({} {})", p.status, p.text()));
     assert_same(label, &p, &r, mask);
     assert_eq!(php_files, all(app), "{label}: files");
     p
+}
+
+/// Waits for the next second when this one is nearly over, so the timestamps one request writes (several
+/// resources at once, then sorted by them) fall within one second on both sides.
+fn align_second() {
+    let sub = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().subsec_millis();
+    if sub > 750 {
+        std::thread::sleep(std::time::Duration::from_millis(u64::from(1000 - sub) + 5));
+    }
 }
 
 /// Blocks on an async handler (the harness calls handlers synchronously).

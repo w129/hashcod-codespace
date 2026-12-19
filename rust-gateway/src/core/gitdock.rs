@@ -1122,7 +1122,8 @@ pub fn upsert(app: &Path, owner: &str, p: Map<String, Value>, create: bool, via:
         if let Some(base) = base_sha {
             let cur = old.as_ref().and_then(|o| o.get("sha256")).and_then(Value::as_str).unwrap_or("");
             if cur != base {
-                return gd("stale", format!("«{id}» cambió en la bóveda desde que lo abriste."), 409);
+                // PHP reads "$id»" as one variable name (bytes past 0x7f are identifier characters): it is undefined, so empty
+                return gd("stale", "« cambió en la bóveda desde que lo abriste.", 409);
             }
         }
         let mut p = p;

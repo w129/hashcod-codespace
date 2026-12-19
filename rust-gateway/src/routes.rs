@@ -42,6 +42,7 @@ mod vpn_gate;
 mod api_agents;
 mod forms_library;
 mod drawdb_share;
+mod hashcod_craft;
 #[cfg(test)]
 mod api_php_parity;
 
@@ -78,6 +79,7 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = api_agents::route_for(path) { return Some(r); }
     if let Some(r) = forms_library::route_for(path) { return Some(r); }
     if let Some(r) = drawdb_share::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_craft::route_for(path) { return Some(r); }
     None
 }
 

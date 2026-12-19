@@ -327,3 +327,129 @@ fn parity_drawdb_share() {
     assert!(t.is_php("GET", &g("/file-versions/versionned.json?limit=1e30"), &[], b""));
     assert!(t.is_php("GET", &g("?limit[]=1"), &[], b""));
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// /api/hashcod-craft
+
+fn craft_key(token: &str) -> String {
+    use sha2::Digest;
+    let h: String = sha2::Sha256::digest(format!("hashcod-craft:v1:{token}").as_bytes()).iter().map(|b| format!("{b:02x}")).collect();
+    h[..40].to_string()
+}
+
+/// The cookies of a signed-in account with an active period (`pro`: a paid Pro period, which brings Hashcod Craft).
+fn craft_cookies(token: &str, pro: bool, session: bool) -> String {
+    let now = crate::core::auth::now();
+    let mut period = serde_json::json!({"kind": "platform-period-v1", "host": HOST, "state": "active", "days": 30, "expiresAt": now + 86400, "token": token});
+    if pro {
+        period["proExpiresAt"] = serde_json::json!(now + 86400);
+    }
+    let mut c = format!("hashcod_platform_period_v1={}", sealed(period));
+    if session {
+        let auth = serde_json::json!({"kind": "auth-v1", "host": HOST, "exp": now + 3600, "uid": "0b6f1c2e-3a4d-4e5f-8a9b-0c1d2e3f4a5b", "email": "a@b.test"});
+        c.push_str(&format!("; hashcod_auth_v1={}", sealed(auth)));
+    }
+    c
+}
+
+fn seed_craft(dir: &Path) {
+    std::fs::create_dir_all(dir).unwrap();
+    let idx = serde_json::json!({"docs": {
+        "0123456789abcdef": {"name": "Uno.docx", "size": 6, "updatedAt": 1797000000, "autosave": true, "state": "{\"p\":1}"},
+        "fedcba9876543210": {"name": "Dos / ñ.docx", "size": 4, "updatedAt": 1797000500, "autosave": false, "state": ""},
+        "1234567890123456": {"name": "Tres.docx", "size": 5, "updatedAt": 1797000500, "autosave": true, "state": ""}
+    }});
+    std::fs::write(dir.join("index.json"), crate::core::phpjson::encode(&idx, crate::core::phpjson::UNICODE_SLASHES)).unwrap();
+    std::fs::write(dir.join("0123456789abcdef.docx"), b"PK\x03\x04ab").unwrap();
+    std::fs::write(dir.join("fedcba9876543210.docx"), b"PKzz").unwrap();
+}
+
+#[test]
+fn parity_hashcod_craft() {
+    need_php!();
+    let _g = guard();
+    let app = App::new();
+    let mut t = Pair::new(&app, &[]);
+    let root = app.app.join("data_storage/craft");
+    let anon = craft_cookies("tok-anon", true, false);
+    let free = craft_cookies("tok-free", false, true);
+    t.same("no account: add-on required", "GET", "/api/hashcod-craft", &[("Cookie", &anon)], b"");
+    t.same("not Pro: add-on required", "GET", "/api/hashcod-craft", &[("Cookie", &free), ("Accept-Encoding", "gzip")], b"");
+    let (ta, tb) = ("token-php-side", "token-rust-side");
+    let (ka, kb) = (craft_key(ta), craft_key(tb));
+    let (ca, cb) = (craft_cookies(ta, true, true), craft_cookies(tb, true, true));
+    t.same("PUT", "PUT", "/api/hashcod-craft", &[("Cookie", &ca)], b"");
+    let p = t.same("empty list", "GET", "/api/hashcod-craft", &[("Cookie", &ca)], b"");
+    assert_eq!(p.status, 200);
+    assert!(root.join(&ka).is_dir());
+    seed_craft(&root.join(&ka));
+    seed_craft(&root.join(&kb));
+    for target in [
+        "/api/hashcod-craft", "/api/hashcod-craft?id=0123456789abcdef", "/api/hashcod-craft?id=1234567890123456", "/api/hashcod-craft?id=zz",
+        "/api/hashcod-craft?id=", "/api/hashcod-craft?id=0123456789abcdef%0A", "/api/hashcod-craft?x=1",
+    ] {
+        for coding in ["", "gzip"] {
+            let mut h = vec![("Cookie", ca.as_str())];
+            if !coding.is_empty() {
+                h.push(("Accept-Encoding", coding));
+            }
+            t.same(target, "GET", target, &h, b"");
+        }
+    }
+    // Writes: PHP changes session A, Rust session B, both seeded alike; answers and files must match.
+    let o = "http://app.test";
+    let write = |t: &mut Pair, label: &str, ctype: &str, origin: &str, body: &[u8]| {
+        let ip = t.ip();
+        let ha = Pair::headers(&ip, &[("Cookie", ca.as_str()), ("Content-Type", ctype), ("Origin", origin)]);
+        let hb = Pair::headers(&ip, &[("Cookie", cb.as_str()), ("Content-Type", ctype), ("Origin", origin)]);
+        let mut p = t.php.send("POST", "/api/hashcod-craft", &ha, body);
+        let mut r = rust(&t.st, "POST", "/api/hashcod-craft", &hb, body).reply();
+        p.body = crate::core::api_php::decoded(&p.headers, &p.body);
+        r.body = crate::core::api_php::decoded(&r.headers, &r.body);
+        assert_same(label, &p, &r);
+        assert_eq!(files_under(&root.join(&ka)), files_under(&root.join(&kb)), "{label}: files");
+        p
+    };
+    write(&mut t, "cross-site", "application/json", "https://evil.test", br#"{"action":"clear"}"#);
+    write(&mut t, "form", "text/plain", o, br#"{"action":"clear"}"#);
+    write(&mut t, "invalid JSON", "application/json", o, b"{");
+    write(&mut t, "unknown action", "application/json; charset=utf-8", o, br#"{"action":"nope"}"#);
+    write(&mut t, "delete bad id", "application/json", o, br#"{"action":"delete","id":"x"}"#);
+    write(&mut t, "delete", "application/json", o, br#"{"action":"delete","id":"0123456789abcdef"}"#);
+    write(&mut t, "delete missing", "application/json", o, br#"{"action":"delete","id":"0000000000000000"}"#);
+    write(&mut t, "recovery short code", "application/json", o, br#"{"action":"recovery.use","code":"abc"}"#);
+    write(&mut t, "recovery unknown code", "application/json", o, br#"{"action":"recovery.use","code":"AAAAA-BBBBB-CCCCC-DDDDD"}"#);
+    // A recovery code pointing at a third session with documents.
+    let src = craft_key("token-source");
+    seed_craft(&root.join(&src));
+    std::fs::write(root.join(&src).join("aaaaaaaaaaaaaaaa.docx"), b"PK-new").unwrap();
+    let mut idx: serde_json::Value = serde_json::from_slice(&std::fs::read(root.join(&src).join("index.json")).unwrap()).unwrap();
+    idx["docs"]["aaaaaaaaaaaaaaaa"] = serde_json::json!({"name": "Nuevo.docx", "size": 6, "updatedAt": 1797001000, "autosave": false, "state": ""});
+    std::fs::write(root.join(&src).join("index.json"), idx.to_string()).unwrap();
+    let code = "QRSTU23456VWXYZ78ABC";
+    use sha2::Digest;
+    let h: String = sha2::Sha256::digest(code.as_bytes()).iter().map(|b| format!("{b:02x}")).collect();
+    std::fs::create_dir_all(root.join("_codes")).unwrap();
+    std::fs::write(root.join("_codes").join(format!("{h}.json")), format!("{{\"key\":\"{src}\",\"created\":1797000000}}")).unwrap();
+    let p = write(&mut t, "recovery use", "application/json", o, br#"{"action":"recovery.use","code":"qrstu-23456-vwxyz-78abc"}"#);
+    assert_eq!(p.json()["copied"], serde_json::json!(2));
+    write(&mut t, "clear", "application/json", o, br#"{"action":"clear"}"#);
+    // recovery.create: a random code, the same shape on both sides.
+    let codes_before = files_under(&root.join("_codes")).len();
+    let ip = t.ip();
+    let ha = Pair::headers(&ip, &[("Cookie", ca.as_str()), ("Content-Type", "application/json"), ("Origin", o)]);
+    let p = t.php.send("POST", "/api/hashcod-craft", &ha, br#"{"action":"recovery.create"}"#);
+    let r = rust(&t.st, "POST", "/api/hashcod-craft", &ha, br#"{"action":"recovery.create"}"#).reply();
+    assert_eq!((p.status, normalized(&p)), (r.status, normalized(&r)));
+    let (pc, rc) = (p.json()["code"].as_str().unwrap().to_string(), r.json()["code"].as_str().unwrap().to_string());
+    assert!(pc.len() == 23 && rc.len() == 23 && rc.split('-').all(|g| g.len() == 5 && g.bytes().all(|b| b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789".contains(&b))));
+    let codes = files_under(&root.join("_codes"));
+    assert_eq!(codes.len(), codes_before + 2);
+    let hr: String = sha2::Sha256::digest(rc.replace('-', "").as_bytes()).iter().map(|b| format!("{b:02x}")).collect();
+    let stored: serde_json::Value = serde_json::from_slice(&codes.iter().find(|(n, _)| n == &format!("{hr}.json")).unwrap().1).unwrap();
+    assert_eq!(stored["key"], serde_json::json!(ka));
+    // What stays with PHP.
+    assert!(t.is_php("POST", "/api/hashcod-craft", &[("Cookie", &ca), ("Content-Type", "multipart/form-data; boundary=x"), ("Origin", o)], b""));
+    std::fs::write(root.join(&ka).join("index.json"), br#"{"docs":{"0123456789abcdef":{"name":5}}}"#).unwrap();
+    assert!(t.is_php("GET", "/api/hashcod-craft", &[("Cookie", &ca)], b""));
+}

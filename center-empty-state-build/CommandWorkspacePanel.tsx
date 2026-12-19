@@ -6,14 +6,14 @@ import WorkspaceArchiveControls from './WorkspaceArchiveControls';
 
 export default function CommandWorkspacePanel({ codeAccess, onCodeAccess, onRestore, commandBusy }) {
   const [panes, setPanes] = useState(getPanes), [query, setQuery] = useState('');
-  useEffect(() => subscribePanes(() => setPanes(getPanes())), []);
+  useEffect(() => subscribePanes(() => setPanes(getPanes())) as () => void, []);
   const rows = describeWorkspace(panes), search = query.trim().toLocaleLowerCase();
   const filtered = rows.filter(row => `${row.id} ${row.label} ${row.filename}`.toLocaleLowerCase().includes(search));
   function focusBlock(id) {
     // Un bloque oculto se muestra primero (Hashcod Command no enseña los bloques al abrir) y se enfoca en el siguiente fotograma.
     window.dispatchEvent(new CustomEvent('hashcod:reveal-block', { detail: { id } }));
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const node = [...document.querySelectorAll('[data-code-pane]')].find(pane => pane.dataset.codePane === id);
+      const node = [...document.querySelectorAll<HTMLElement>('[data-code-pane]')].find(pane => pane.dataset.codePane === id);
       node?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       node?.querySelector('textarea')?.focus({ preventScroll: true });
     }));

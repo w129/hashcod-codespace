@@ -4,8 +4,8 @@ import { signHscTransfer } from './hsc-wallet.mjs';
 const validNumber = /^HC-\d{4}-\d{6}$/;
 const validAddress = /^hsc1-[a-f0-9]{64}$/;
 
-async function ownershipRequest(number, body) {
-  const options = body ? {
+async function ownershipRequest(number: string, body?: Record<string, any>) {
+  const options: RequestInit = body ? {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
     body: JSON.stringify(body)
@@ -18,9 +18,9 @@ async function ownershipRequest(number, body) {
 
 export default function HscOwnership({ wallet }) {
   const [number, setNumber] = useState('');
-  const [record, setRecord] = useState(null);
+  const [record, setRecord] = useState<any>(null);
   const [recipient, setRecipient] = useState('');
-  const [file, setFile] = useState(null);
+  const [file, setFile] = useState<File | null>(null);
   const [phrase, setPhrase] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
@@ -48,7 +48,7 @@ export default function HscOwnership({ wallet }) {
     setNotice('');
     const transfer = Boolean(record.ownership);
     try {
-      const body = { action: transfer ? 'transfer' : 'assign', to: recipient };
+      const body: Record<string, any> = { action: transfer ? 'transfer' : 'assign', to: recipient };
       if (transfer) {
         if (file && file.size > 4096) throw new Error('El archivo de respaldo supera el tamaño permitido.');
         const backup = file ? JSON.parse(await file.text()) : wallet?.backup;

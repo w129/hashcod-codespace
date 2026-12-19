@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import type { Transition } from 'motion/react';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './animate-ui/accordion-radix';
 import { Progress } from './animate-ui/progress-radix';
 import ManualIcon from './ManualIcon';
@@ -183,7 +184,7 @@ function Tour({ start = 0, onExit, onManual }) {
     else if (rect.left - gap - card.w > margin) { left = rect.left - gap - card.w; top = clampTop(rect.top + rect.height / 2 - card.h / 2); }                          // left of it
     else top = Math.max(margin, view.h - card.h - margin);                                                        // phone: bottom of the screen
   } else { left = (view.w - card.w) / 2; top = Math.max(margin, (view.h - card.h) / 2); }
-  const spring = reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 30 };
+  const spring: Transition = reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 30 };
   const openTarget = () => { const el = target.current; finish(); setTimeout(() => el?.click(), 0); };
   const pct = Math.round(((index + 1) / total) * 100);
 

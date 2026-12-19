@@ -11,7 +11,7 @@ const EVENTS = { entry: 'Entrada', 'key-accepted': 'Clave aceptada (falta la lla
   'action-proved': 'Acción confirmada con la llave', 'action-refused': 'Acción sin confirmar', 'action-passkey-refused': 'Llave rechazada para una acción', 'codekey-refused': 'CodeKey rechazada' };
 
 export default function SecurityView() {
-  const [state, setState] = useState({ status: 'loading' });
+  const [state, setState] = useState<Record<string, any>>({ status: 'loading' });
   const [audit, setAudit] = useState(null);
   const [label, setLabel] = useState(''), [busy, setBusy] = useState(''), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const load = useCallback(async () => {

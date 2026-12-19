@@ -124,7 +124,7 @@ function FileItem({
   ...props
 }: FileItemProps) {
   return (
-    <FileHighlightPrimitive as="button" type="button" className="hfv-explorer-file" {...props}>
+    <FileHighlightPrimitive as={'button' as any} type="button" className="hfv-explorer-file" {...(props as any)}>
       <FilePrimitive
         className={cn(
           'flex items-center justify-between gap-2 p-2 pointer-events-none',

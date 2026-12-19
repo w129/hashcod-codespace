@@ -67,21 +67,21 @@ export default function LocationTool({ onClose }) {
   const [shot, setShot] = useState(null);             // { file, url }
   const [handoffError, setHandoffError] = useState('');
   const [attempt, setAttempt] = useState(0);
-  const dialog = useRef(null), mapBox = useRef(null), engine = useRef(null), watch = useRef(null);
+  const dialog = useRef<HTMLElement>(null), mapBox = useRef(null), engine = useRef(null), watch = useRef(null);
   const best = useRef(null), firstFixAt = useRef(0), captured = useRef(false), alive = useRef(true), settleTimer = useRef(0), handoffTimer = useRef(0);
 
   const stopWatching = () => { if (watch.current !== null) { navigator.geolocation?.clearWatch(watch.current); watch.current = null; } clearTimeout(settleTimer.current); };
 
   // Modal behaviour shared with the other platform tools: the page behind is inert, focus returns on close.
   useLayoutEffect(() => {
-    const previousFocus = document.activeElement;
-    const targets = Array.from(document.querySelectorAll('body > main, body > footer'));
+    const previousFocus = document.activeElement as HTMLElement;
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('body > main, body > footer'));
     const states = targets.map(n => n.inert), overflow = document.body.style.overflow;
     targets.forEach(n => { n.inert = true; }); document.body.style.overflow = 'hidden';
     return () => { targets.forEach((n, i) => { n.inert = states[i]; }); document.body.style.overflow = overflow; previousFocus?.focus?.(); };
   }, []);
   useEffect(() => () => { alive.current = false; stopWatching(); clearTimeout(handoffTimer.current); engine.current?.destroy(); }, []);
-  useEffect(() => { dialog.current?.querySelector('[data-autofocus]')?.focus(); }, [phase]);
+  useEffect(() => { dialog.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus(); }, [phase]);
   useEffect(() => () => { if (shot?.url) URL.revokeObjectURL(shot.url); }, [shot]);
 
   const fail = useCallback(kind => { if (!alive.current) return; stopWatching(); setProblem(kind); setPhase('problem'); }, []);
@@ -184,7 +184,7 @@ export default function LocationTool({ onClose }) {
       onKeyDown={event => {
         if (event.key === 'Escape') { event.preventDefault(); close(); }
         if (event.key !== 'Tab') return;
-        const nodes = Array.from(dialog.current.querySelectorAll('button:not([disabled]),a[href]'));
+        const nodes = Array.from(dialog.current.querySelectorAll<HTMLElement>('button:not([disabled]),a[href]'));
         if (!nodes.length) return;
         if (event.shiftKey && document.activeElement === nodes[0]) { event.preventDefault(); nodes.at(-1).focus(); }
         else if (!event.shiftKey && document.activeElement === nodes.at(-1)) { event.preventDefault(); nodes[0].focus(); }

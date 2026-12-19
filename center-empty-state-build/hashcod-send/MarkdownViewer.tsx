@@ -11,7 +11,7 @@ async function renderDocument(text){
  return core.tools.renderMarkdown(text,{readOnly:true});
 }
 
-export default function MarkdownViewer({file,src,sourceFile,downloadHref,onClose}){
+export default function MarkdownViewer({file,src,sourceFile,downloadHref,onClose}:{file:any;src?:string;sourceFile?:any;downloadHref?:string;onClose:()=>void}){
  const [state,setState]=useState({status:'loading',html:'',error:''});
  const [dark,setDark]=useState(false);
  const container=useRef(null);

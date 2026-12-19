@@ -32,8 +32,10 @@ const MailIcon = () => <svg width="13" height="13" viewBox="0 0 24 24" fill="non
 const PhoneIcon = () => <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" /></svg>;
 const EyeIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>;
 
-function useDocuments() {
-  const [state, setState] = useState({ status: 'loading', data: null, error: '' });
+interface DocumentsState { status: string; data: any; error: string }
+
+function useDocuments(): [DocumentsState, () => Promise<void>] {
+  const [state, setState] = useState<DocumentsState>({ status: 'loading', data: null, error: '' });
   const load = useCallback(async () => {
     setState(s => ({ ...s, status: s.data ? 'refreshing' : 'loading', error: '' }));
     try {

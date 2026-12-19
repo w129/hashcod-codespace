@@ -30,7 +30,7 @@ const PROVIDERS = {
   openrouter: { label: 'OpenRouter (cientos de modelos)', model: 'anthropic/claude-sonnet-5-5', hint: 'sk-or-…' },
 };
 
-async function api(path, options = {}) {
+async function api(path: string, options: Record<string, any> = {}) {
   const response = await fetch(path, {
     credentials: 'same-origin', ...options,
     headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers },
@@ -184,7 +184,7 @@ function Generator({ configured, onConfigured }) {
     {error && <p className="htk-error" role="alert">{error}</p>}
     {figure && <figure className="an-figure">
       <div className="an-figure-stage iso" data-theme="light" dangerouslySetInnerHTML={{ __html: figure.svg }}
-        onMouseOver={event => { const g = event.target.closest('.anatomy-module'); if (g) setActive(Number(g.dataset.index)); }}
+        onMouseOver={event => { const g = (event.target as HTMLElement).closest<HTMLElement>('.anatomy-module'); if (g) setActive(Number(g.dataset.index)); }}
         onMouseLeave={() => setActive(null)} />
       <figcaption>
         <h4>{scene.title}</h4>

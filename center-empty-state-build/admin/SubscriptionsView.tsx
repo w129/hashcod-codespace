@@ -30,7 +30,7 @@ async function post(url, body, extra = {}) {
   const data = await response.json().catch(() => ({}));
   if (response.ok && data.ok) return data;
   const platform = response.status === 403 && /^platform_period/.test(data.code || '');
-  const error = new Error(platform ? NEEDS_PLATFORM : data.error || 'No se pudo completar la operación.');
+  const error: Error & { status?: number; platform?: boolean } = new Error(platform ? NEEDS_PLATFORM : data.error || 'No se pudo completar la operación.');
   error.status = response.status; error.platform = platform;
   throw error;
 }
@@ -48,7 +48,7 @@ function useAccounts() {
     } catch (e) { setState(s => ({ ...s, status: 'error', error: e?.message || 'No se pudieron leer las cuentas.' })); }
   }, []);
   useEffect(() => { load(); }, [load]);
-  return [state, load];
+  return [state, load] as const;
 }
 
 function ProTab() {
@@ -138,7 +138,7 @@ const ADDON_PRICE = { psot: p => `${p['psot-cert'] ? priceText(p['psot-cert'].pr
 const ADDONS = [...SEPARATE_EXTRAS.filter(x => x.key === 'psot'), { key: 'craft', label: 'Hashcod Craft' }]
   .map(x => ({ ...x, Icon: ADDON_ICON[x.key], days: ADDON_DAYS[x.key], span: ADDON_SPAN[x.key] }));
 const addonLabel = key => [...ADDONS, ...SEPARATE_EXTRAS].find(a => a.key === key)?.label || key;   // Jupyter: old assignments still listed
-const addonsOf = account => Object.entries(account.addons || {}).filter(([key, until]) => ADDON_DAYS[key] && until > 0);
+const addonsOf = (account): [string, number][] => (Object.entries(account.addons || {}) as [string, number][]).filter(([key, until]) => ADDON_DAYS[key] && until > 0);
 
 function AddonsTab() {
   const prices = useRaasPrices();

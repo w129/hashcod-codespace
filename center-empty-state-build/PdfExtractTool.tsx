@@ -102,7 +102,7 @@ export default function PdfExtractTool({ onPublish, onClose }) {
     request.onerror = () => fail('No se pudo contactar con el servidor.');
     request.ontimeout = () => fail('El análisis tardó demasiado. Intenta con menos páginas.');
     request.onload = () => {
-      let data = {};
+      let data: Record<string, any> = {};
       try { data = JSON.parse(request.responseText || '{}'); } catch { data = {}; }
       if (request.status < 200 || request.status >= 300 || !data.ok) {
         fail(data.error || ERRORS[request.status] || 'No se pudo analizar este PDF.');

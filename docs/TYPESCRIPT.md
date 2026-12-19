@@ -17,9 +17,16 @@ Cada proyecto tiene sus propios `tsconfig.json`, `global.d.ts` y `typecheck-budg
 - `global.d.ts`: tipos de las hojas de estilo, del JSON importado y de las propiedades compartidas en `window`.
 - `npm run typecheck` (`scripts/typecheck-budget.cjs`): corre `tsc` con un presupuesto de errores por archivo (`typecheck-budget.json`). Falla si un
   archivo tiene más errores que su presupuesto; cuando bajan, `npm run typecheck -- --update` guarda el nuevo número.
-  El objetivo es dejar el presupuesto vacío y pasar a `strict`.
+  Desde la versión 200.83.0 los presupuestos están vacíos (solo queda 1 error en un archivo de terceros de
+  `pi-workspace-build/vendor/`), así que cualquier error de tipos nuevo hace fallar la comprobación. El siguiente
+  paso posible es `strict`.
 - El workflow `Front TypeScript` corre la comprobación de tipos y el build de cada proyecto en cada PR que lo toca
   (la primera pantalla solo comprueba tipos: su build descarga el modelo del traductor y ya lo construye la imagen).
 
 Para añadir tipos a una vista basta con anotar props, estados y referencias: los tipos se borran al compilar y el
 bundle no cambia.
+
+Algunas pruebas recortan funciones de un `.tsx` y las ejecutan como JavaScript (`new Function`, `vm`). Antes de
+ejecutarlas les quitan los tipos con `module.stripTypeScriptTypes` de Node 22.13+ (o con esbuild si no está). Los tipos
+cambian los nombres cortos que elige el minificador de esbuild, así que el bundle minificado no sale idéntico byte a byte
+aunque el código sea el mismo: para comprobar que nada cambió se compara la salida sin minificar.

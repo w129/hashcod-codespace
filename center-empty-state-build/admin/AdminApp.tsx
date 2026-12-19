@@ -83,10 +83,10 @@ function useStats() {
     } catch (e) { setState(s => ({ ...s, status: 'error', error: e?.message || 'No se pudieron leer las estadísticas.' })); }
   }, []);
   useEffect(() => { load(); }, [load]);
-  return [state, load];
+  return [state, load] as const;
 }
 
-function Card({ title, actions, className = '', children, ...rest }) {
+function Card({ title, actions, className = '', children, ...rest }: { title?: React.ReactNode; actions?: React.ReactNode; className?: string; children?: React.ReactNode; [key: string]: any }) {
   return <section className={`hadm-card ${className}`} {...rest}>
     {(title || actions) && <header className="hadm-card-head"><h2>{title}</h2>{actions}</header>}
     {children}
@@ -200,7 +200,7 @@ function ChartsCard({ stats }) {
 }
 
 function MethodsCard({ stats }) {
-  const entries = Object.entries(stats.providers);
+  const entries = Object.entries(stats.providers as Record<string, number>);
   return <Card title="Cuentas por método de acceso" className="hadm-country">
     <div className="hadm-country-list">
       <h3>{nf.format(stats.total)} cuentas</h3>

@@ -10,7 +10,7 @@ export function pdfEngine() {
   engineRequest = new Promise((resolve, reject) => {
     const script = document.createElement('script');
     const timer = window.setTimeout(() => finish(new Error('PDF viewer unavailable.')), 20000);
-    function finish(error) {
+    function finish(error?: any) {
       window.clearTimeout(timer);
       if (error || !window.HashcodFileVaultPdf) { script.remove(); engineRequest = null; reject(error || new Error('PDF viewer unavailable.')); }
       else resolve(window.HashcodFileVaultPdf);
@@ -86,7 +86,7 @@ export default function FilePreview({ file, blob, onClose, onDownload, onDelete 
   const [url, setUrl] = useState('');
   const [text, setText] = useState('');
   const [failed, setFailed] = useState(false);
-  const dialog = useRef(null);
+  const dialog = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   useEffect(() => {
     let active = true, objectUrl;
@@ -95,13 +95,13 @@ export default function FilePreview({ file, blob, onClose, onDownload, onDelete 
     return () => { active = false; if (objectUrl) URL.revokeObjectURL(objectUrl); };
   }, [blob, kind]);
   useEffect(() => {
-    const previous = document.activeElement;
+    const previous = document.activeElement as HTMLElement | null;
     dialog.current?.focus();
     const onKey = event => {
       if (document.querySelector('form.hfv-totp-dialog')) return;
       if (event.key === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); onClose(); }
       if (event.key === 'Tab') {
-        const items = Array.from(dialog.current?.querySelectorAll('button:not([disabled]), [controls]') || []);
+        const items = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not([disabled]), [controls]') || []);
         const first = items[0], last = items.at(-1);
         if (first && (!dialog.current?.contains(document.activeElement) || (!event.shiftKey && document.activeElement === last) || (event.shiftKey && document.activeElement === first))) {
           event.preventDefault(); (event.shiftKey ? last : first).focus();

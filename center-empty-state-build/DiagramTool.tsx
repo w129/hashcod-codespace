@@ -25,7 +25,7 @@ const PROVIDERS = {
 const STAGES = { queued: 'En cola…', draw: 'Dibujando el diagrama con la skill…', check: 'Comprobando accesibilidad, seguridad y geometría…', repair: 'Corrigiendo lo que marcaron las comprobaciones…' };
 const FORM = { type: 'architecture', variant: 'light', size: 'doc-inline', detail: 'balanced', audience: 'mixed', prompt: '', importFormat: 'mermaid', importText: '', paper: '', ink: '', accent: '', brand: '' };
 
-async function api(path, options = {}) {
+async function api(path: string, options: Record<string, any> = {}) {
   const response = await fetch(path.startsWith('/') ? path : API + '/' + path, {
     credentials: 'same-origin', ...options,
     headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers },
@@ -282,7 +282,7 @@ export default function DiagramTool({ onPublish, onClose }) {
 
         <section className="hdg-view" aria-label="Vista del diagrama">
           <div className="hdg-view-head">{tab === 'gallery' ? <span className="htk-muted">Ejemplo de la skill</span> : <span className="htk-muted">{hasDoc ? 'Vista previa' : 'Aquí aparecerá el diagrama'}</span>}
-            <div className="hdg-zoom" role="group" aria-label="Zoom">{[[1, '100 %'], [0.75, '75 %'], [0.5, '50 %']].map(([value, label]) => <button key={value} type="button" aria-pressed={zoom === value} onClick={() => setZoom(value)}>{label}</button>)}</div>
+            <div className="hdg-zoom" role="group" aria-label="Zoom">{([[1, '100 %'], [0.75, '75 %'], [0.5, '50 %']] as [number, string][]).map(([value, label]) => <button key={value} type="button" aria-pressed={zoom === value} onClick={() => setZoom(value)}>{label}</button>)}</div>
             {tab === 'build' && <button type="button" className="htk-button" aria-pressed={fidelity} onClick={() => setFidelity(value => !value)}>{fidelity ? 'Vista rápida' : 'Vista fiel (fuentes)'}</button>}
             {tab !== 'gallery' && tools}</div>
           {buildWarnings.length > 0 && <details className="hdg-issues" open><summary>{buildWarnings.length} aviso(s) de diseño de la skill</summary><ul>{buildWarnings.map((issue, index) => <li key={index}>{issue}</li>)}</ul></details>}

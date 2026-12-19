@@ -39,7 +39,7 @@ function DefaultIcon({ svg, muted }) {
   );
 }
 
-export function CodeBlockCommand({ pnpm, yarn, npm, bun, shadcn, run, hashcod, icons = {}, iconStyle = 'colored', show, colorTheme, className, forceActive, forceActiveToken, ...props }) {
+export function CodeBlockCommand({ pnpm, yarn, npm, bun, shadcn, run, hashcod, icons = {}, iconStyle = 'colored', show, colorTheme, className, forceActive, forceActiveToken, ...props }: { [key: string]: any }) {
   const commands = useMemo(() => ({
     ...(pnpm && { pnpm }),
     ...(yarn && { yarn }),

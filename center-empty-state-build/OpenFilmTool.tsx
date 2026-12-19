@@ -24,7 +24,7 @@ const PROVIDERS = {
   openrouter: { label: 'OpenRouter (cientos de modelos)', model: 'anthropic/claude-sonnet-5-5', models: ['anthropic/claude-sonnet-5-5', 'openai/gpt-4o'], hint: 'sk-or-…' },
 };
 
-async function api(path, options = {}) {
+async function api(path: string, options: Record<string, any> = {}) {
   const response = await fetch(path, {
     credentials: 'same-origin', ...options,
     headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers },
@@ -56,7 +56,7 @@ export default function OpenFilmTool({ onClose }) {
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [durations, setDurations] = useState({});
-  const [assetUrls, setAssetUrls] = useState({});
+  const [assetUrls, setAssetUrls] = useState<Record<string, string>>({});
   const [pageSources, setPageSources] = useState({});
   const [scale, setScale] = useState(0.2);
 
@@ -151,7 +151,7 @@ export default function OpenFilmTool({ onClose }) {
     openFile(path);
   }
 
-  async function uploadAssets(fileList) {
+  async function uploadAssets(fileList: FileList | File[] | null) {
     for (const f of Array.from(fileList || [])) {
       await storage.putAsset(project.id, `assets/${f.name}`, f);
     }
@@ -273,7 +273,7 @@ export default function OpenFilmTool({ onClose }) {
       onStatus: status => setChatStatus(status || ''),
       onToolCall: call => setMessages(current => [...current, { role: 'tool', text: `→ ${call.name}(${JSON.stringify(call.input).slice(0, 140)})` }]),
       onToolResult: (call, result) => setMessages(current => [...current, { role: result.isError ? 'tool-error' : 'tool-result', text: result.content.slice(0, 400) }]),
-    });
+    } as Parameters<typeof makeAgent>[0]);
     agentRef.current = agent;
     return agent;
   }

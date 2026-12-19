@@ -211,7 +211,7 @@ export default function CodeEditor() {
   const [files, setFiles] = React.useState(initial.files);
   const [active, setActive] = React.useState(initial.files.some(f => f.id === initial.active) ? initial.active : initial.files[0].id);
   const [wrap, setWrap] = React.useState(initial.wrap);
-  const [folders, setFolders] = React.useState(initial.folders);
+  const [folders, setFolders] = React.useState<string[]>(initial.folders as string[]);
   const [newFolder, setNewFolder] = React.useState(null); // null | {parent} mientras se escribe el nombre de una carpeta nueva
   const [createOpen, setCreateOpen] = React.useState(false);
   const [titleIconAt, setTitleIconAt] = React.useState(null); // botón (o icono) junto al que se abre la ventanita de iconos del título
@@ -228,7 +228,7 @@ export default function CodeEditor() {
   const exportInFlight=React.useRef(false);
   const [tokenizing,setTokenizing]=React.useState(false);
   const tokenizingRef=React.useRef(false);
-  const [diskSaves, setDiskSaves] = React.useState({});
+  const [diskSaves, setDiskSaves] = React.useState<any>({});
   const diskHandles = React.useRef(new Map()), diskPending = React.useRef(new Set());
   const [syncFolder,setSyncFolder]=React.useState(null),[syncReady,setSyncReady]=React.useState(false);
   const [syncBusy,setSyncBusy]=React.useState(false),[syncPersistent,setSyncPersistent]=React.useState(true);
@@ -242,7 +242,7 @@ export default function CodeEditor() {
   },[syncSupported]);
   const [saved, setSaved] = React.useState('saved'); // saved | pending | full
   const [toast, setToast] = React.useState(null);
-  const [renaming, setRenaming] = React.useState(false);
+  const [renaming, setRenaming] = React.useState<boolean | string>(false);
   const [prefs, setPrefs] = React.useState(readPrefs);
   const [consoleOpen, setConsoleOpen] = React.useState(false);
   const [consoleLines, setConsoleLines] = React.useState([]);
@@ -257,7 +257,7 @@ export default function CodeEditor() {
   const [ghLinked, setGhLinked] = React.useState(() => Boolean(readToken()));
   const card = React.useRef(null), slotInline = React.useRef(null), slotWide = React.useRef(null), host = React.useRef(null);
   const createBtn = React.useRef(null), createBtnWide = React.useRef(null);
-  const editor = React.useRef(null), fileInput = React.useRef(null), filesRef = React.useRef(files), activeRef = React.useRef(active), actions = React.useRef({});
+  const editor = React.useRef(null), fileInput = React.useRef(null), filesRef = React.useRef(files), activeRef = React.useRef(active), actions = React.useRef<any>({});
   const prefsRef = React.useRef(null);
   filesRef.current = files; activeRef.current = active;
   const file = files.find(f => f.id === active) || files[0];
@@ -490,7 +490,7 @@ export default function CodeEditor() {
     const source=editor.current?.getDoc()??current.doc;
     const snapshot=new File([source],baseName(current.name),{type:'text/plain;charset=utf-8'});
     tokenizingRef.current=true;setTokenizing(true);
-    const detail={file:snapshot,tokenize:true,accepted:false,done:()=>{tokenizingRef.current=false;setTokenizing(false);}};
+    const detail: { file: File; tokenize: boolean; accepted: boolean; done: () => void; reason?: string }={file:snapshot,tokenize:true,accepted:false,done:()=>{tokenizingRef.current=false;setTokenizing(false);}};
     window.dispatchEvent(new CustomEvent('hashcod:files-upload',{detail}));
     if(!detail.accepted){detail.done();setToast({text:detail.reason||'Tokenización requiere Files y una cuenta con acceso Premium+. Abre la plataforma con tu cuenta.'});return;}
     setExpanded(false);
@@ -508,7 +508,7 @@ export default function CodeEditor() {
     if(!current||!(/\.(md|markdown)$/i.test(current.name)))return;
     if(current.trace?.length){setToast({text:'Convierte primero los bloques Trace antiguos a Markdown.'});return;}
     const snapshot=new File([editor.current?.getDoc()??current.doc],baseName(current.name),{type:'text/markdown'});
-    const detail={markdownOnly:true,file:snapshot,accepted:false};
+    const detail: { markdownOnly: boolean; file: File; accepted: boolean; reason?: string }={markdownOnly:true,file:snapshot,accepted:false};
     window.dispatchEvent(new CustomEvent('hashcod:send-open',{detail}));
     if(!detail.accepted){setToast({text:detail.reason||'Enviar Markdown requiere acceso a Toolbook.'});return;}
     setExpanded(false);
@@ -613,7 +613,7 @@ export default function CodeEditor() {
     return bindKeyboardLayout(editor.current.view, prefs.keyboardLayout);
   }, [prefs.keyboardLayout, status]);
   // Barra de Markdown: los mandos los hace el núcleo sobre la selección del editor.
-  const mdCmd = (name, arg) => {
+  const mdCmd = (name, arg?) => {
     if (!editor.current) { start(); setToast({ text: 'El editor se está cargando: inténtalo en un momento.' }); return; }
     const ok = editor.current.markdown(name, arg);
     if(name==='diagram-block'){if(ok){if(!expanded)setMdPreview(false);}else setToast({text:'Inserta el diagrama fuera de un bloque de código.'});}
@@ -668,7 +668,7 @@ export default function CodeEditor() {
     return Boolean(ok);
   };
   const closeDiagram = focus => {setDiagramPanel(null);if(focus&&diagramAnchor.current?.isConnected)diagramAnchor.current.focus();};
-  const openDiagram = (target,action,nodeId) => {
+  const openDiagram = (target: any,action: any,nodeId?: any) => {
     const ctx=diagramContext(target);
     if(!ctx){setToast({text:'Actualiza la vista previa antes de editar el diagrama.'});return;}
     const shape=DIAGRAM_SHAPES.includes(action)?action:null;
@@ -849,12 +849,12 @@ export default function CodeEditor() {
   }, [expanded]);
 
   const lines = file.doc.split('\n');
-  const tool = (id, icon, label, onClick, o = {}) => <button key={id} type="button" className={`hce-tool${o.accent ? ' hce-tool--accent' : ''}${o.done ? ' is-done' : ''}`} data-tool={id}
+  const tool = (id, icon, label, onClick, o: any = {}) => <button key={id} type="button" className={`hce-tool${o.accent ? ' hce-tool--accent' : ''}${o.done ? ' is-done' : ''}`} data-tool={id}
     aria-label={label} title={`${label}${o.keys ? ` (${o.keys})` : ''}`} aria-pressed={o.pressed} disabled={o.disabled} onClick={onClick}>
     {icon}<span className="hce-tool-label">{o.short || label}</span>{o.dot && <i className="hce-tool-dot" aria-hidden="true" />}</button>;
   const sep = k => <span key={k} className="hce-tool-sep" aria-hidden="true" />;
   // La barra se pinta en la tarjeta y en la vista amplia: cada una con su botón (+), para que el menú se abra debajo del que se tocó.
-  const syncProps={folder:syncFolder,ready:syncReady,busy:syncBusy||Object.values(diskSaves).some(s=>s.busy),persistent:syncPersistent,supported:syncSupported,dark:prefs.dark,onChoose:chooseSyncFolder,onUnlink:unlinkSyncFolder};
+  const syncProps={folder:syncFolder,ready:syncReady,busy:syncBusy||Object.values<any>(diskSaves).some(s=>s.busy),persistent:syncPersistent,supported:syncSupported,dark:prefs.dark,onChoose:chooseSyncFolder,onUnlink:unlinkSyncFolder};
   const toolbarFor = wide => <div ref={watchToolbarFit} className="hce-toolbar" role="toolbar" aria-label="Herramientas del editor" onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'p') { e.preventDefault(); setPanel('palette'); } }}>
     <span className="hce-hfm-brand" title="Hashcod Flavored Markdown (HFM)" role="img" aria-label="Hashcod Flavored Markdown (HFM)"><HfmIcon/></span>
     {sep('hfm-brand')}
@@ -1003,7 +1003,7 @@ export default function CodeEditor() {
       <span className="v-calendar-example__eyebrow">MCSI skill-creation</span>
       <span className="hce-hint"><Icon icon={Search01Icon} size={11} />Ctrl+F busca · clic en un número resalta la línea</span>
     </div>
-    <div className={`hce-block${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} data-status={status} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
+    <div className={`hce-block${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} data-status={status} style={{ '--hce-font-size': `${prefs.fontSize}px` } as React.CSSProperties}>
       {toolbarFor(false)}
       {tabsFor(false)}
       {mdBar}
@@ -1022,7 +1022,7 @@ export default function CodeEditor() {
       {footer}
     </div>
     {expanded && createPortal(<div className="hce-wide-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setExpanded(false); }}>
-      <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`MCSI skill-creation: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
+      <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`MCSI skill-creation: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` } as React.CSSProperties}>
         {toolbarFor(true)}
         {tabsFor(true)}
         {mdBar}

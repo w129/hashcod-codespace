@@ -2,8 +2,9 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import type { CSSProperties } from 'react';
 
-const styles = {
+const styles: Record<string, CSSProperties> = {
   wrapper: {
     display: 'inline-block',
     whiteSpace: 'pre-wrap'
@@ -135,7 +136,7 @@ export default function DecryptedText({
   const heatRef = useRef([]);
   const warmRef = useRef(false);
   const pointerRef = useRef(null);
-  const runRef = useRef(null);
+  const runRef = useRef<any>(null);
   const timerRef = useRef(null);
   const holdRef = useRef(null);
   const pendingRef = useRef(null);
@@ -179,7 +180,7 @@ export default function DecryptedText({
     const mask = maskRef.current;
     const heat = heatRef.current;
     const run = runRef.current;
-    const ranks = run?.forward && sequential ? new Map(run.queue.map((index, rank) => [index, rank])) : null;
+    const ranks = run?.forward && sequential ? new Map<number, number>(run.queue.map((index, rank) => [index, rank])) : null;
     const ramp = run?.forward && !sequential ? Math.min(1, run.iteration / Math.max(1, maxIterations)) : 0;
     const next = { shown: [], revealed: [], tint: [], dim: [], squeeze: [] };
 
@@ -245,7 +246,7 @@ export default function DecryptedText({
     }, delay);
   };
 
-  const startRun = (forward, { from, cycle = false, lead = 0 } = {}) => {
+  const startRun = (forward: boolean, { from, cycle = false, lead = 0 }: { from?: boolean[]; cycle?: boolean; lead?: number } = {}) => {
     stopRun();
     targetRef.current = forward;
     if (from) maskRef.current = from;
@@ -536,7 +537,7 @@ export default function DecryptedText({
   };
 
   const cellStyle = (index, revealed) => {
-    const style = revealed && !flipping ? {} : { ...styles.cell };
+    const style: CSSProperties = revealed && !flipping ? {} : { ...styles.cell };
     if (settles) style.transition = revealed ? SETTLE : `color 0.12s linear, opacity ${step}ms linear`;
     if (tinted && !revealed) {
       const amount = Math.round((frame.tint[index] ?? 1) * 100);

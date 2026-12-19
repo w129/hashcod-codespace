@@ -17,7 +17,7 @@ function hscAmount(units) {
   return padded.slice(0, -6) + (fraction ? '.' + fraction : '');
 }
 
-async function request(path, body) {
+async function request(path: string, body?: Record<string, any>) {
   const response = await fetch(endpoint + path, body ? {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
@@ -42,7 +42,7 @@ export default function HscCoin({ wallet }) {
   const [voteFiles, setVoteFiles] = useState([]);
   const units = toUnits(amount);
 
-  async function publish(body, votes) {
+  async function publish(body: Record<string, any>, votes?: any) {
     const result = await request('', votes ? { ...body, votes } : body);
     if (result.proposal) {
       setPending({ body, proposal: result.proposal, threshold: result.threshold, set: result.set });

@@ -10,9 +10,9 @@ import { toast } from '../store';
 
 export function useCopy() {
   const [copied, setCopied] = useState(false);
-  const timer = useRef();
+  const timer = (useRef as (initial?: number) => { current: number })();
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  const copy = useCallback(text => {
+  const copy = useCallback((text: string) => {
     Promise.resolve(navigator.clipboard?.writeText(text)).then(() => { setCopied(true); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), 1500); }).catch(() => {});
   }, []);
   return { copied, copy };
@@ -21,7 +21,7 @@ export function useCopy() {
 function extractCode(children) {
   const element = Array.isArray(children) ? children.find(child => isValidElement(child)) : children;
   if (!isValidElement(element)) return null;
-  const { className = '', children: raw } = element.props;
+  const { className = '', children: raw } = element.props as { className?: string; children?: any };
   const lang = /language-(\S+)/.exec(typeof className === 'string' ? className : '')?.[1] || '';
   const code = typeof raw === 'string' ? raw : Array.isArray(raw) && raw.every(p => typeof p === 'string') ? raw.join('') : null;
   return code === null ? null : { code: code.replace(/\n$/, ''), lang };
@@ -79,6 +79,6 @@ const components = {
 };
 const plugins = [remarkGfm];
 
-export const Markdown = memo(function Markdown({ source }) {
+export const Markdown = memo(function Markdown({ source }: { source: string }) {
   return <ReactMarkdown remarkPlugins={plugins} components={components}>{source}</ReactMarkdown>;
 });

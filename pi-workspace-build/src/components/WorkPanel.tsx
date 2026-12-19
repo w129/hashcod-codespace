@@ -50,7 +50,7 @@ export function WorkPanel() {
   const tabId = id => `work-panel-tab-${id}`;
 
   return (
-    <aside className="work-panel" style={{ '--work-panel-width': '420px' }} data-testid="work-panel">
+    <aside className="work-panel" style={{ '--work-panel-width': '420px' } as React.CSSProperties} data-testid="work-panel">
       <div className="work-panel-main">
         <header className="work-panel-header">
           <div className="work-panel-tab-strip-wrap">

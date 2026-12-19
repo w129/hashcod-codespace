@@ -11,12 +11,12 @@ import './ussd-access.css';
 const API = '/api/ussd';
 const HEADERS = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
 
-async function call(path, method = 'GET', body) {
+async function call(path: string, method = 'GET', body?: any) {
   const r = await fetch(API + path, { method, credentials: 'same-origin', cache: 'no-store',
     headers: body ? { ...HEADERS, 'Content-Type': 'application/json' } : HEADERS, body: body ? JSON.stringify(body) : undefined });
   const data = await r.json().catch(() => null);
   if (!r.ok || !data?.ok) {
-    const err = new Error(data?.error || 'El acceso USSD no respondió. Intenta de nuevo.');
+    const err: any = new Error(data?.error || 'El acceso USSD no respondió. Intenta de nuevo.');
     err.code = data?.code || ''; err.shortcode = data?.shortcode ?? null; err.sms = data?.sms ?? null;
     throw err;
   }
@@ -38,7 +38,7 @@ function SignalIcon() {
 }
 
 export default function UssdAccess() {
-  const [state, setState] = React.useState({ phase: 'loading' });   // loading | session | error | ready
+  const [state, setState] = React.useState<any>({ phase: 'loading' });   // loading | session | error | ready
   const [cfg, setCfg] = React.useState(null);
   const [mode, setMode] = React.useState('view');                  // view | pin | confirm
   const [phone, setPhone] = React.useState('');

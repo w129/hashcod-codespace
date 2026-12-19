@@ -92,7 +92,7 @@ export function SearchDialog({ open, onClose }) {
   useEffect(() => { if (open) document.getElementById(`global-search-option-${active}`)?.scrollIntoView({ block: 'nearest' }); }, [active, open]);
   if (!open) return null;
 
-  const finish = () => { onClose(); requestAnimationFrame(() => document.querySelector('.composer-input')?.focus({ preventScroll: true })); };
+  const finish = () => { onClose(); requestAnimationFrame(() => document.querySelector<HTMLElement>('.composer-input')?.focus({ preventScroll: true })); };
   const run = async row => {
     try { if (row) actions.selectSession(row.session.id); else await actions.createSession(); finish(); } catch (error) { onClose(); }
   };

@@ -18,7 +18,7 @@ export function PermissionCard({ call }) {
     if (resolving) return;
     setResolving(true);
     actions.resolvePermission(allow);
-    window.requestAnimationFrame(() => document.querySelector('.composer-input')?.focus());
+    window.requestAnimationFrame(() => document.querySelector<HTMLElement>('.composer-input')?.focus());
   };
   return (
     <section className={`permission-card risk-${risk}`} role="region" aria-label={t('permission.title')}>

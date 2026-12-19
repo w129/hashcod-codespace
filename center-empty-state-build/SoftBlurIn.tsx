@@ -3,11 +3,20 @@ import { motion, useReducedMotion } from 'motion/react';
 
 // SoftBlurIn — per-character text reveal: each letter fades in with a soft blur and a gentle
 // upward motion, Apple-keynote-style (educalvolpz/SmoothUI "Soft Blur In", MIT, 21st.dev).
-export function SoftBlurIn({ text, blur = 12, fontSize = 72, color = '#171717', fontWeight = '600', speed = 1 }) {
+export interface SoftBlurInProps {
+  text: string;
+  blur?: number;
+  fontSize?: number | string;
+  color?: string;
+  fontWeight?: string | number;
+  speed?: number;
+}
+
+export function SoftBlurIn({ text, blur = 12, fontSize = 72, color = '#171717', fontWeight = '600', speed = 1 }: SoftBlurInProps) {
   // This reveal is the content, not decorative chrome, so it always plays the blur dissolve;
   // prefers-reduced-motion only drops the extra upward travel, not the effect itself.
   const reduce = useReducedMotion();
-  const characters = useMemo(() => Array.from(text), [text]);
+  const characters = useMemo<string[]>(() => Array.from(text), [text]);
   const stagger = 0.03 / speed;
   const duration = 0.8 / speed;
 

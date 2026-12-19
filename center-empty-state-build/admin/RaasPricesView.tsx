@@ -46,7 +46,7 @@ function usePrices() {
   }, []);
   useEffect(() => { load(); }, [load]);
   const replace = useCallback(data => setState({ status: 'ok', data, error: '' }), []);
-  return [state, load, replace];
+  return [state, load, replace] as const;
 }
 
 function PriceRow({ t, max, index, onSaved }) {

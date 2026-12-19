@@ -62,7 +62,7 @@ export function CodeView({ item, onEdit, onRemove }) {
   );
 }
 
-export function CodeEditor({ item, langs, maxBytes, onSave, onCancel }) {
+export function CodeEditor({ item, langs, maxBytes, onSave, onCancel }: { item?: any; langs: any; maxBytes: any; onSave: (v: any) => any; onCancel: () => void }) {
   const [title, setTitle] = useState(item?.title || '');
   const [lang, setLang] = useState(item?.lang || 'typescript');
   const [code, setCode] = useState(item?.code || '');

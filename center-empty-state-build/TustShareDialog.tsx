@@ -19,7 +19,7 @@ export default function TustShareDialog({ onClose }) {
   const [copied, setCopied] = useState(false);
   const [snapshot, setSnapshot] = useState(null);
   const rootRef = useRef(null), request = useRef(null), busy = useRef(false), alive = useRef(true), copyTimer = useRef(null);
-  useEffect(() => subscribePanes(() => setPanes(getPanes())), []);
+  useEffect(() => subscribePanes(() => setPanes(getPanes())) as () => void, []);
   useShareDialogFocus(rootRef, onClose, busy);
   useEffect(() => { alive.current = true; return () => { alive.current = false; request.current?.abort(); clearTimeout(copyTimer.current); tust.setBusy(false); }; }, []);
 

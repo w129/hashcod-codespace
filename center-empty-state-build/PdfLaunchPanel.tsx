@@ -22,7 +22,7 @@ export function pdfLaunchUrl(publication) {
   } catch { return ''; }
 }
 
-async function callPdfLaunch(body, signal) {
+async function callPdfLaunch(body: FormData | null, signal?: AbortSignal) {
   const response = await fetch(API, {
     method: body ? 'POST' : 'GET', body, signal, credentials: 'same-origin', cache: 'no-store',
     headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' },

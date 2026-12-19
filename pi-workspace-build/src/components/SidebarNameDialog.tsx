@@ -9,7 +9,7 @@ export function SidebarNameDialog({ value = '', title, description, label, hint 
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false), inputRef = useRef(null), dialogRef = useRef(null);
   useEffect(() => {
-    const previouslyFocused = document.activeElement, previousOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement as HTMLElement | null, previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     requestAnimationFrame(() => { inputRef.current?.focus(); inputRef.current?.select(); });
     const onKeyDown = event => {

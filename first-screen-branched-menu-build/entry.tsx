@@ -319,7 +319,7 @@ function InviteSection() {
 }
 
 /** Keeps one failing panel (calendar, activity, invite) from emptying the whole first-screen menu. */
-class PanelBoundary extends React.Component {
+class PanelBoundary extends React.Component<{ children?: React.ReactNode }, { failed: boolean }> {
   constructor(props) { super(props); this.state = { failed: false }; }
   static getDerivedStateFromError() { return { failed: true }; }
   componentDidCatch(error) { try { console.warn('[first-screen] panel failed:', error?.message || error); } catch { /* ignore */ } }

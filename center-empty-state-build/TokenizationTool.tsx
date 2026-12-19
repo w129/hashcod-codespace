@@ -31,7 +31,7 @@ function bytes(size) { return size < 1048576 ? `${(size / 1024).toFixed(1)} KB` 
 // (Negocio > Solicitudes de tokenización), it opens the requests area by itself — the server unlocks it with the
 // area key kept in Railway (action `open`), so the administrator never types it; the server also refuses
 // auth/list/update to anyone without the administrator credential (hashcod-tokenization.php).
-export default function TokenizationTool({ files = [], loading = false, onRefresh, onClose, admin = false, initialFile = null, initialCode = '', onInitialCodeUsed }) {
+export default function TokenizationTool({ files = [], loading = false, onRefresh, onClose, admin = false, initialFile = null, initialCode = '', onInitialCodeUsed }: { files?: any[]; loading?: boolean; onRefresh?: () => any; onClose?: () => void; admin?: boolean; initialFile?: any; initialCode?: string; onInitialCodeUsed?: () => void }) {
   const preselected = !admin && initialFile?.cloud === true ? initialFile : null;
   const [view, setView] = useState(admin ? 'opening' : preselected ? 'contact' : 'files'), [closedReason, setClosedReason] = useState(''), [selected, setSelected] = useState(preselected);
   const [dniFile, setDniFile] = useState(null);
@@ -44,18 +44,18 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
   const [issuedCert, setIssuedCert] = useState(null);
   const [ai, setAi] = useState(NO_AI);
   const [revokeId,setRevokeId]=useState(''),[revokeReason,setRevokeReason]=useState('');
-  const dialog = useRef(null), lastOpen = useRef(0), pending = useRef(false), controller = useRef(null), alive = useRef(true), expiry = useRef(null);
+  const dialog = useRef<HTMLElement>(null), lastOpen = useRef(0), pending = useRef(false), controller = useRef(null), alive = useRef(true), expiry = useRef(null);
   const reduce = useReducedMotion();
   useEffect(() => () => { alive.current = false; controller.current?.abort(); clearTimeout(expiry.current); }, []);
   useLayoutEffect(() => {
     if (admin) return undefined;
-    const previousFocus = document.activeElement;
-    const targets = Array.from(document.querySelectorAll('body > main, body > footer'));
+    const previousFocus = document.activeElement as HTMLElement;
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('body > main, body > footer'));
     const states = targets.map(n => n.inert), overflow = document.body.style.overflow;
     targets.forEach(n => { n.inert = true; }); document.body.style.overflow = 'hidden';
     return () => { targets.forEach((n, i) => { n.inert = document.body.classList.contains('hpa-locked') ? true : states[i]; }); document.body.style.overflow = overflow; previousFocus?.focus?.(); };
   }, []);
-  useLayoutEffect(() => { if (admin && view === 'requests') return; (dialog.current?.querySelector('[data-autofocus]') || dialog.current?.querySelector('button'))?.focus(); }, [view]);
+  useLayoutEffect(() => { if (admin && view === 'requests') return; (dialog.current?.querySelector<HTMLElement>('[data-autofocus]') || dialog.current?.querySelector('button'))?.focus(); }, [view]);
   const reset = () => { setError(''); setCode(''); setKey(''); setDniFile(null); };
   async function request(body) {
     controller.current = new AbortController();
@@ -130,7 +130,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
         if (admin) return;
         if (event.key === 'Escape') { event.preventDefault(); if (emitModal) setEmitModal(null); else if (!busy) onClose(); }
         if (event.key !== 'Tab') return;
-        const nodes = Array.from(dialog.current.querySelectorAll('button,input,select')).filter(n => !n.disabled);
+        const nodes = Array.from(dialog.current.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('button,input,select')).filter(n => !n.disabled);
         if (event.shiftKey && document.activeElement === nodes[0]) { event.preventDefault(); nodes.at(-1)?.focus(); }
         else if (!event.shiftKey && document.activeElement === nodes.at(-1)) { event.preventDefault(); nodes[0]?.focus(); }
       }}>

@@ -161,7 +161,7 @@ export default function Composer({
                 <div className="hsc-menu-group">{row.group}</div>
               )}
               <button
-                ref={(n) => (options.current[i] = n)}
+                ref={(n) => (options.current[i] = n) as unknown as void}
                 id={"hsc-option-" + i}
                 role="option"
                 aria-selected={i === active}

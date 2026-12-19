@@ -10,7 +10,7 @@ export function SidebarProjectDeleteDialog({ project, onClose, onConfirm, onErro
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false), dialogRef = useRef(null);
   useEffect(() => {
-    const previouslyFocused = document.activeElement, previousOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement as HTMLElement | null, previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     requestAnimationFrame(() => dialogRef.current?.focus());
     const onKeyDown = event => {

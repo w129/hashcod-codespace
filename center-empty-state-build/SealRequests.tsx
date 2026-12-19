@@ -17,7 +17,7 @@ const STATE_CLASS = { pending: 'pending', issued: 'delivered', rejected: 'failed
 const size = n => (n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`);
 const when = s => new Date(s * 1000).toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' });
 
-async function call(path, options = {}) {
+async function call(path, options: Record<string, any> = {}) {
   const response = await fetch('/api/constancia' + path, { credentials: 'same-origin', cache: 'no-store', ...options,
     headers: options.body ? { 'Content-Type': 'application/json' } : undefined }).catch(() => null);
   const data = response ? await response.json().catch(() => ({})) : {};
@@ -27,18 +27,18 @@ async function call(path, options = {}) {
 export function SealSelfRequest({ onCancel, onSent }) {
   const [form, setForm] = useState({ holderType: 'persona_fisica', holderName: '', assetName: '', assetType: 'output', version: '1', description: '', license: '',
     aiUse: 'generated', aiGenerator: '', aiHuman: '', aiPrompt: '', visibility: 'public', declaration: false });
-  const [files, setFiles] = useState([]), [hashing, setHashing] = useState(null), [errors, setErrors] = useState({}), [error, setError] = useState(''), [busy, setBusy] = useState(false);
-  const [aiFiles, setAiFiles] = useState({}), [dragging, setDragging] = useState(false), [notice, setNotice] = useState('');
+  const [files, setFiles] = useState([]), [hashing, setHashing] = useState(null), [errors, setErrors] = useState<Record<string, any>>({}), [error, setError] = useState(''), [busy, setBusy] = useState(false);
+  const [aiFiles, setAiFiles] = useState<Record<string, any>>({}), [dragging, setDragging] = useState(false), [notice, setNotice] = useState('');
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);
   const set = (key, value) => { setForm(f => ({ ...f, [key]: value })); setErrors(e => ({ ...e, [key]: undefined })); };
-  const addFiles = async list => {
+  const addFiles = async (list: FileList | null) => {
     const all = Array.from(list || []), room = Math.max(0, MAX_FILES - files.length), picked = all.slice(0, room);
     setNotice(all.length > room ? (room ? `Un lote admite hasta ${MAX_FILES} archivos: se añadieron ${room} de ${all.length}.` : `El lote ya tiene ${MAX_FILES} archivos, el máximo por solicitud.`) : '');
     if (!picked.length) return;
     const total = picked.reduce((a, f) => a + f.size, 0); let base = 0; const added = [];
     for (const file of picked) {
-      const sha = await sha512File(file, bytes => alive.current && setHashing({ done: base + bytes, total }));
+      const sha = await (sha512File as (file: File, onProgress?: (bytes: number) => void) => Promise<string>)(file, bytes => alive.current && setHashing({ done: base + bytes, total }));
       base += file.size; added.push({ path: file.webkitRelativePath || file.name, size: file.size, sha512: sha, file });
     }
     if (!alive.current) return;
@@ -49,7 +49,7 @@ export function SealSelfRequest({ onCancel, onSent }) {
 
   const submit = async event => {
     event.preventDefault();
-    const local = {};
+    const local: Record<string, string> = {};
     if (form.holderName.trim().length < 2) local.holderName = FIELD_TEXT.holderName;
     if (!form.assetName.trim()) local.assetName = FIELD_TEXT.assetName;
     if (!form.version.trim()) local.version = FIELD_TEXT.version;
@@ -75,7 +75,7 @@ export function SealSelfRequest({ onCancel, onSent }) {
     setError(status === 403 ? (data.error || 'Esta función requiere Premium+.') : data.error || 'No se pudo enviar la solicitud.');
   };
 
-  const field = (label, key, input, hint) => <label className={`hst-field${['description'].includes(key) ? ' hst-field--wide' : ''}`}><span>{label}</span>{input}{hint && <small>{hint}</small>}{errors[key] && <em role="alert">{errors[key]}</em>}</label>;
+  const field = (label, key, input, hint?) => <label className={`hst-field${['description'].includes(key) ? ' hst-field--wide' : ''}`}><span>{label}</span>{input}{hint && <small>{hint}</small>}{errors[key] && <em role="alert">{errors[key]}</em>}</label>;
   return <form className="hst-body hst-self" onSubmit={submit} noValidate>
     <p className="htk-muted">Envía tu obra para que el administrador emita su constancia. <b>Tu archivo no se sube</b>: su huella SHA-512 se calcula aquí y la constancia se emite sobre ella.</p>
     <fieldset className="hst-grid" disabled={busy || !!hashing}><legend>Archivo(s)</legend>

@@ -32,7 +32,7 @@ function useSessions() {
     } catch (e) { setState(s => ({ ...s, status: 'error', error: e?.message || 'No se pudieron leer las sesiones.' })); }
   }, []);
   useEffect(() => { load(); }, [load]);
-  return [state, load];
+  return [state, load] as const;
 }
 
 function Summary({ summary }) {

@@ -189,7 +189,7 @@ function TechniqueSegment({ value, onChange }) {
   </div>;
 }
 
-function LossPill({ label, value, tone }) {
+function LossPill({ label, value, tone }: { label: string; value: any; tone?: string }) {
   return <div className={`hhf-loss-pill${tone ? ` hhf-loss-pill--${tone}` : ''}`}>
     <span className="hhf-loss-pill-label">{label}</span>
     <span className="hhf-loss-pill-val">{value.toFixed(3)}</span>

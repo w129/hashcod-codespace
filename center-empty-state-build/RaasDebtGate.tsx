@@ -75,7 +75,7 @@ export default function RaasDebtGate() {
   const dialog = useRef(null);
   useEffect(() => {
     if (state !== 'blocked') return undefined;
-    const others = new Set();
+    const others = new Set<Element>();
     const lock = n => { if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && !n.contains(dialog.current) && !n.hasAttribute('inert')) { n.setAttribute('inert', ''); others.add(n); } };
     [...document.body.children].forEach(lock);
     // lo que otra parte de la plataforma abra después (un aviso, otra ventana) también queda detrás del bloqueo

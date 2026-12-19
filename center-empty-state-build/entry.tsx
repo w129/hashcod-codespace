@@ -298,7 +298,7 @@ function CssIcon() {
         fontFamily="none"
         fontWeight="none"
         fontSize="none"
-        textAnchor="none"
+        textAnchor={"none" as any}
         style={{ mixBlendMode: "normal" }}
       >
         <g transform="scale(10.66667,10.66667)">
@@ -544,7 +544,7 @@ function usePersistentCode(storageKey, initialValue) {
   return [code, update];
 }
 
-function usePersistentBoolean(storageKey, initialValue = false) {
+function usePersistentBoolean(storageKey: string, initialValue = false): [boolean, (nextValue: boolean | ((value: boolean) => boolean)) => void] {
   const [value, setValue] = useState(() => {
     try {
       const saved = window.localStorage.getItem(storageKey);
@@ -554,7 +554,7 @@ function usePersistentBoolean(storageKey, initialValue = false) {
     }
   });
 
-  const update = (nextValue) => {
+  const update = (nextValue: boolean | ((value: boolean) => boolean)) => {
     const resolved =
       typeof nextValue === "function" ? nextValue(value) : Boolean(nextValue);
     setValue(resolved);
@@ -569,7 +569,7 @@ function usePersistentBoolean(storageKey, initialValue = false) {
 }
 
 function attachCssToHtml(html, css) {
-  const nonce = document.querySelector('script[nonce]')?.nonce || '';
+  const nonce = document.querySelector<HTMLScriptElement>('script[nonce]')?.nonce || '';
   const safeCss = css.replace(/<\/style/gi, '<\\/style');
   const styleTag = `<style nonce="${nonce}" data-hashcod-hatch-css>\n${safeCss}\n</style>`;
   if (/<\/head\s*>/i.test(html)) {
@@ -706,6 +706,27 @@ function CodePane({
   showAlternate = false,
   onFilesAccepted,
   hidden = false,
+}: {
+  inputId: string;
+  copyId: string;
+  paneKey: string;
+  filename: string;
+  icon: React.ReactNode;
+  code: string;
+  originalCode: string;
+  setCode: (code: string) => void;
+  tokenize: (code: string) => any[];
+  inputLabel: string;
+  autoFocus?: boolean;
+  preview?: boolean;
+  previewButtonId?: string;
+  previewFrameId?: string;
+  previewSource?: string;
+  beforeCopyAction?: React.ReactNode;
+  alternateView?: React.ReactNode;
+  showAlternate?: boolean;
+  onFilesAccepted?: (...args: any[]) => any;
+  hidden?: boolean;
 }) {
   const textareaRef = useRef(null);
   const highlightRef = useRef(null);
@@ -926,7 +947,7 @@ function HatchCodeEditor({ open, onClose }) {
   const [pythonOutput, setPythonOutput] = useState([]);
   const pythonRunRef = useRef(null);
   const modernDrafts = useModernLanguageDrafts(open);
-  const codeImport = useConDatImport({
+  const codeImport: ReturnType<typeof useConDatImport> & { epochs: Record<string, number> } = useConDatImport({
     open,
     editors: {
       ...Object.fromEntries(MODERN_LANGUAGES.map(item => [item.id, { value: modernDrafts.values[item.id], set: value => modernDrafts.set(item.id, value), ready: modernDrafts.ready, original: item.code, inputId: `hatch-modern-${item.id}` }])),
@@ -961,7 +982,7 @@ function HatchCodeEditor({ open, onClose }) {
   useEffect(() => subscribeRun(() => {
     setRunEntry(getRunCommand());
     setRunToken(getRunToken());
-  }), []);
+  }) as () => void, []);
 
   const htmlPreviewSource = useMemo(
     () => (cssLinkedToHtml ? attachCssToHtml(htmlCode, cssCode) : htmlCode),
@@ -1024,7 +1045,7 @@ function HatchCodeEditor({ open, onClose }) {
   const navigateCommand = action => {
     const target = commandNavigationTarget(action);
     if (!target) throw new Error('Esta herramienta no está disponible.');
-    const button = target.slot ? document.querySelector(`button[data-slot="${target.slot}"]`) : null;
+    const button = target.slot ? document.querySelector<HTMLButtonElement>(`button[data-slot="${target.slot}"]`) : null;
     if (target.slot && (!(button instanceof HTMLButtonElement) || button.disabled)) throw new Error('Abre el Toolbook antes de ejecutar este comando.');
     onClose();
     requestAnimationFrame(() => {
@@ -1389,7 +1410,7 @@ function ExpandingButtonGroup({
   };
 
   const handleKeyDown = (event) => {
-    const buttons = Array.from(
+    const buttons = Array.from<HTMLElement>(
       rootRef.current?.querySelectorAll("[data-ebg-item]") ?? [],
     );
     const index = buttons.findIndex(
@@ -1520,7 +1541,7 @@ const FILE_VAULT_BLOB_STORE = "blobs";
 const FILE_VAULT_SHARED = typeof document !== "undefined" && document.body?.dataset?.hashcodSharedWorkspace === "1";
 const FILE_VAULT_ENDPOINT = FILE_VAULT_SHARED ? "/api/hashcod-shared-files" : "/api/hashcod-file-vault";
 
-function fileVaultOpenDb() {
+function fileVaultOpenDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (!window.indexedDB) {
       reject(new Error("IndexedDB is unavailable."));
@@ -1724,7 +1745,7 @@ function fileVaultCloudUpload(file, id, onProgress) {
     };
     xhr.onerror = () => reject(new Error("Cloud upload unavailable."));
     xhr.onload = () => {
-      let payload = {};
+      let payload: Record<string, any> = {};
       try {
         payload = JSON.parse(xhr.responseText || "{}");
       } catch {
@@ -1735,7 +1756,7 @@ function fileVaultCloudUpload(file, id, onProgress) {
         resolve(payload.file ?? {});
         return;
       }
-      const error = new Error(payload.error || "Cloud upload unavailable.");
+      const error: Error & { status?: number } = new Error(payload.error || "Cloud upload unavailable.");
       error.status = xhr.status;
       reject(error);
     };
@@ -2016,7 +2037,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, uploading]);
 
-  const saveFiles = async (incoming, tokenize = false) => {
+  const saveFiles = async (incoming: FileList | File[] | null, tokenize = false) => {
     const queue = Array.from(incoming || []).filter(file => file && typeof file.name === "string");
     if (!queue.length || uploading || uploadInFlight.current) return false;
     const api = window.HashcodFileVaultTotp;
@@ -2201,7 +2222,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
                 }
               }}
               onDragLeave={(event) => {
-                if (event.currentTarget.contains(event.relatedTarget)) return;
+                if (event.currentTarget.contains(event.relatedTarget as Node)) return;
                 setDragging(false);
               }}
               onDrop={(event) => {

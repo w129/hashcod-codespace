@@ -64,7 +64,7 @@ const ShinyText = ({
   disabled = false,
   className = '',
   style
-}) => {
+}: { text?: string; children?: any; [key: string]: any }) => {
   const rootRef = useRef(null);
   const glowRef = useRef(null);
   const settingsRef = useRef(null);

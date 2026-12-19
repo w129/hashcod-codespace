@@ -66,7 +66,7 @@ function getZonedParts(date, timeZone) {
       hourCycle: 'h23',
     });
     const parts = formatter.formatToParts(date);
-    const map = {};
+    const map: Record<string, string> = {};
     for (const part of parts) {
       map[part.type] = part.value;
     }

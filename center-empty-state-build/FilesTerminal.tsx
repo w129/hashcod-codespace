@@ -7,7 +7,7 @@ import { Check, Copy, KeyRound, Link2, ShieldCheck, Terminal, Trash2, X } from '
 import './files-terminal.css';
 
 const NPM_PATH = 'M0 256V0h256v256H0zm26-230v204h102V52h51v178h51V26H26z';   // icono de npm de NpmBadge (jalco-ui)
-const call = (method, body) => fetch('/api/files-cli' + (method === 'GET' ? '?action=status' : ''), {
+const call = (method: string, body?: Record<string, any>): Promise<{ status: number; data: any }> => fetch('/api/files-cli' + (method === 'GET' ? '?action=status' : ''), {
   method, credentials: 'same-origin', cache: 'no-store',
   headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
   body: body ? JSON.stringify(body) : undefined,
@@ -21,7 +21,7 @@ function CopyLine({ value, label }) {
 }
 
 export default function FilesTerminal() {
-  const [state, setState] = useState({ status: 'loading' });
+  const [state, setState] = useState<Record<string, any>>({ status: 'loading' });
   const [open, setOpen] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState(''), [fresh, setFresh] = useState(null);
   const load = useCallback(async () => {
     try {

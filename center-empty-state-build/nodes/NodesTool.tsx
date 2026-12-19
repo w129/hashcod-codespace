@@ -10,7 +10,7 @@ import './nodes.css';
 const API = '/api/nodes';
 const PLATFORM = typeof window !== 'undefined' ? window.location.origin : 'https://hashcodcodespace.dev';
 
-async function api(method, body) {
+async function api(method: string, body?: any) {
   const response = await fetch(API, {
     method, credentials: 'same-origin', cache: 'no-store',
     headers: body ? { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' } : {},
@@ -196,8 +196,8 @@ export default function NodesTool({ onClose }) {
   }, []);
 
   useLayoutEffect(() => {
-    const previousFocus = document.activeElement;
-    const targets = Array.from(document.querySelectorAll('body > main, body > footer'));
+    const previousFocus = document.activeElement as HTMLElement;
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('body > main, body > footer'));
     const states = targets.map(n => n.inert), overflow = document.body.style.overflow;
     targets.forEach(n => { n.inert = true; }); document.body.style.overflow = 'hidden';
     return () => { targets.forEach((n, i) => { n.inert = states[i]; }); document.body.style.overflow = overflow; previousFocus?.focus?.(); };
@@ -258,7 +258,7 @@ export default function NodesTool({ onClose }) {
       onKeyDown={event => {
         if (event.key === 'Escape') { event.preventDefault(); onClose(); }
         if (event.key !== 'Tab') return;
-        const nodes = Array.from(dialog.current.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled])'));
+        const nodes = Array.from(dialog.current.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled])') as NodeListOf<HTMLElement>);
         if (!nodes.length) return;
         if (event.shiftKey && document.activeElement === nodes[0]) { event.preventDefault(); nodes.at(-1).focus(); }
         else if (!event.shiftKey && document.activeElement === nodes.at(-1)) { event.preventDefault(); nodes[0].focus(); }

@@ -19,7 +19,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ShieldAlert, ShieldCheck } from 'lucide-react';
 import IssueTicketIcon from './IssueTicketIcon.tsx';
 
-const EASE_OUT = [0.23, 1, 0.32, 1];
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 /** Radio de las muescas a cada lado de la línea de corte, en px. */
 const NOTCH = 10;
 
@@ -92,7 +92,7 @@ function Barcode({ seed }) {
 }
 
 /** El ticket sellado de una solicitud de tokenización, con el estilo del pase de embarque. */
-export default function IssueTicketPass({ ticket, className }) {
+export default function IssueTicketPass({ ticket, className }: { ticket: any; className?: string }) {
   const reduceMotion = Boolean(useReducedMotion());
   const cardRef = useRef(null);
   const tearRef = useRef(null);

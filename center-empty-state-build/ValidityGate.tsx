@@ -13,7 +13,7 @@ export default function ValidityGate({ onDone }) {
   const audioRef = useRef(null);
 
   useLayoutEffect(() => {
-    const targets = [...document.querySelectorAll('body > main, body > footer, .code-access-root')];
+    const targets = [...document.querySelectorAll<HTMLElement>('body > main, body > footer, .code-access-root')];
     const prior = targets.map(n => n.inert);
     targets.forEach(n => { n.inert = true; });
     document.body.classList.add('hau-open');

@@ -2,7 +2,7 @@ import React from 'react';
 
 // The Aleph logo (github.com/Belluxx/Aleph, MIT: resources/logo.svg) — the same world disc, contour lines and river,
 // drawn in one ink (currentColor, black on the platform). Strokes are thickened so the lines survive at 14 px.
-export default function AlephIcon({ className = 'hloc-aleph-icon', title }) {
+export default function AlephIcon({ className = 'hloc-aleph-icon', title }: { className?: string; title?: string }) {
   const clip = React.useId().replace(/:/g, '');
   return <svg className={className} viewBox="4 4 88 88" aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined} focusable="false">
     {title && <title>{title}</title>}

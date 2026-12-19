@@ -19,7 +19,7 @@ export function ago(iso) {
   const t = Date.parse(iso || '');
   if (!Number.isFinite(t)) return '';
   const s = (t - Date.now()) / 1000;
-  const steps = [[60, 'second'], [3600, 'minute'], [86400, 'hour'], [2592000, 'day'], [31536000, 'month'], [Infinity, 'year']];
+  const steps: [number, Intl.RelativeTimeFormatUnit][] = [[60, 'second'], [3600, 'minute'], [86400, 'hour'], [2592000, 'day'], [31536000, 'month'], [Infinity, 'year']];
   const div = { second: 1, minute: 60, hour: 3600, day: 86400, month: 2592000, year: 31536000 };
   const [, unit] = steps.find(([lim]) => Math.abs(s) < lim);
   return rtf ? rtf.format(Math.round(s / div[unit]), unit) : new Date(t).toLocaleDateString('es');

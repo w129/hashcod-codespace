@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import './tool-icon-pager.css';
 import PdfcraftIcon from './PdfcraftIcon';
@@ -9,7 +10,18 @@ import NinjaTraderIcon from './NinjaTraderIcon';
 // Páginas (decisión del dueño, 2026-12-18): 1 CRSM (página de la plataforma en /CRSM/ipv6/…), 2 NinjaTrader 8 y 3 Hashcod Craft
 // (antes en la 2). PdfCraft, que era la 1, pasa a la 4 para no quitar la herramienta. `href` abre una página del sitio; `open` es la
 // prop que abre un diálogo; `pending` deja una página sin herramienta.
-const tools = [
+interface PagerTool {
+  name: string;
+  id: string;
+  Icon: React.ComponentType;
+  href?: string;
+  open?: string;
+  expanded?: string;
+  pending?: boolean;
+  path?: string;
+}
+
+const tools: PagerTool[] = [
   { name: 'CRSM', id: 'd5CrsmPagerLink', href: '/CRSM/ipv6/fddd:e905:1a9c:93c4:a952:a7e:cfa0:5c5b', Icon: CrsmIcon },
   { name: 'NinjaTrader 8', id: 'd5NinjaTraderPagerLink', href: '/ninjatrader8', Icon: NinjaTraderIcon },
   { name: 'Hashcod Craft', id: 'd5CraftPagerTrigger', open: 'onOpenCraft', expanded: 'craftOpen', Icon: WordcraftIcon },
@@ -30,7 +42,7 @@ function Arrow({ next = false }) {
   );
 }
 
-export default function ToolIconPager(props) {
+export default function ToolIconPager(props: Record<string, any>) {
   const [{ page, direction }, setSelection] = useState({ page: 1, direction: 1 });
   const reduce = useReducedMotion();
   const tool = tools[page - 1];

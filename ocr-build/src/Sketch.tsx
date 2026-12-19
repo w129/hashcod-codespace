@@ -49,7 +49,7 @@ export function circlePath(cx, cy, rad, seed, passes = 2) {
   }
   return out;
 }
-export function useSize() {
+export function useSize(): [React.RefObject<any>, { w: number; h: number }] {
   const ref = useRef(null), [size, setSize] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
     const el = ref.current; if (!el) return undefined;
@@ -60,7 +60,7 @@ export function useSize() {
 }
 
 /** A hand-drawn frame behind its children. ink: pen | pencil | marker. fill: none | paper | solid | scribble. A new sketch is drawn on hover/focus ("boil"). */
-export function Sketch({ as: Tag = 'div', ink = 'pen', fill = 'none', dashed = false, seed, className = '', children, boil = true, ...rest }) {
+export function Sketch({ as: Tag = 'div', ink = 'pen', fill = 'none', dashed = false, seed, className = '', children, boil = true, ...rest }: { as?: any; ink?: string; fill?: string; dashed?: boolean; seed?: number; className?: string; children?: React.ReactNode; boil?: boolean; [key: string]: any }) {
   const id = useId(), base = useMemo(() => seed ?? hash(id), [seed, id]);
   const [ref, { w, h }] = useSize(), [roll, setRoll] = useState(0);
   const s = base + roll * 977, draw = w > 8 && h > 8;
@@ -79,7 +79,7 @@ export function Sketch({ as: Tag = 'div', ink = 'pen', fill = 'none', dashed = f
 export const SketchButton = ({ variant = 'solid', className = '', children, ...props }) => (
   <Sketch as="button" type="button" fill={variant === 'solid' ? 'solid' : variant === 'scribble' ? 'scribble' : 'none'} ink={variant === 'ghost' ? 'pencil' : 'pen'} className={`sk-btn sk-btn-${variant} ${className}`} {...props}><span className="sk-btn-label">{children}</span></Sketch>
 );
-export const SketchCard = ({ className = '', children, dashed, ...props }) => <Sketch fill="paper" dashed={dashed} className={`sk-card ${className}`} {...props}>{children}</Sketch>;
+export const SketchCard = ({ className = '', children, dashed, ...props }: { className?: string; children?: React.ReactNode; dashed?: boolean; [key: string]: any }) => <Sketch fill="paper" dashed={dashed} className={`sk-card ${className}`} {...props}>{children}</Sketch>;
 export const SketchBadge = ({ children, className = '' }) => <Sketch as="span" ink="pencil" className={`sk-badge ${className}`}>{children}</Sketch>;
 export const SketchKbd = ({ children }) => <Sketch as="kbd" className="sk-kbd">{children}</Sketch>;
 

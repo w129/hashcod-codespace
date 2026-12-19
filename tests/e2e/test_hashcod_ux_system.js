@@ -7,7 +7,6 @@ const path = require('node:path');
 const repoDir = path.resolve(__dirname, '../..');
 const js = fs.readFileSync(path.join(repoDir, 'components/hashcod-ux-system.js'), 'utf8');
 const css = fs.readFileSync(path.join(repoDir, 'components/hashcod-ux-system.css'), 'utf8');
-const loader = fs.readFileSync(path.join(repoDir, 'components/platform-entry-capability-footer-fix.js'), 'utf8');
 const notFound = fs.readFileSync(path.join(repoDir, 'not-found.php'), 'utf8');
 const router = fs.readFileSync(path.join(repoDir, 'router.php'), 'utf8');
 
@@ -45,11 +44,8 @@ assert(css.includes('.hashcod-ux-skeleton'), 'skeleton styling missing');
 assert(css.includes('.hashcod-ux-reveal'), 'scroll reveal styling missing');
 assert(css.includes('@media (prefers-reduced-motion: reduce)'), 'reduced-motion accessibility missing');
 
-assert(/hashcod-ux-system\.css\?v=[A-Za-z0-9._-]+/.test(loader), 'shared platform loader must load versioned UX CSS');
-assert(/hashcod-ux-system\.js\?v=[A-Za-z0-9._-]+/.test(loader), 'shared platform loader must load versioned UX runtime');
 assert(js.includes('isBrowserExtensionError'), 'browser-extension error filter missing');
 assert(js.includes('chrome|moz|safari-web|edge'), 'browser-extension URL schemes must be filtered');
-assert(loader.includes('data-hashcod-ux-system') || loader.includes('dataset.hashcodUxSystem'), 'shared UX script marker missing');
 
 assert(notFound.includes('HTTP 404 · NOT FOUND'), 'custom branded 404 page missing');
 assert(notFound.includes('hashcod-ux-system.js'), '404 page must inherit Hashcod UX system');

@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.79.3",
+  "version": "200.79.4",
   "channel": "stable",
-  "publishedAt": "2026-12-19T01:50:59Z",
+  "publishedAt": "2026-12-19T02:24:00Z",
   "history": [
+    {
+      "version": "200.79.4",
+      "channel": "stable",
+      "publishedAt": "2026-12-19T02:24:00Z",
+      "title": "Limpieza de la plataforma antigua",
+      "changes": [
+        "Se quitó del código la plataforma antigua (index.php, index.html, 404.html) y unos 150 archivos que solo ella usaba.",
+        "La pantalla de inicio no cambia."
+      ]
+    },
     {
       "version": "200.79.3",
       "channel": "stable",
@@ -481,15 +491,6 @@
       "title": "+200 scripts de trading en /ninjatrader8 con catálogo Serde",
       "changes": [
         "Añadidos 200 indicadores C# funcionales para NinjaTrader 8 en 10 categorías (204 en total), validados y serializados con Rust + serde-rs/serde, con buscador, categorías, paginación y vista previa en tarjetas RepoCard."
-      ]
-    },
-    {
-      "version": "200.57.2",
-      "channel": "stable",
-      "publishedAt": "2026-12-14T15:06:00Z",
-      "title": "Logos de plataformas en /ninjatrader8",
-      "changes": [
-        "La cabecera de /ninjatrader8 muestra los logos de NinjaTrader 8 + TradingView + MetaTrader 5 + Forex en lugar de los botones duplicados."
       ]
     }
   ]

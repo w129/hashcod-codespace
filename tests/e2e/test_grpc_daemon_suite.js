@@ -694,24 +694,6 @@ async function executeSuite() {
         assert(fs.existsSync(noJekyll), '.nojekyll must exist in repository root');
     });
 
-    runTest('Tier 1', 'F09-DualWorkspace', 'Static entry points index.html and 404.html integrity', () => {
-        const indexHtml = path.join(workspaceRoot, 'index.html');
-        const notFoundHtml = path.join(workspaceRoot, '404.html');
-        assert(fs.existsSync(indexHtml), 'index.html must exist');
-        assert(fs.existsSync(notFoundHtml), '404.html must exist');
-        const indexStat = fs.statSync(indexHtml);
-        const notFoundStat = fs.statSync(notFoundHtml);
-        assert(indexStat.size > 50000, 'index.html must be fully rendered (>50KB)');
-        assert(notFoundStat.size > 50000, '404.html must be fully rendered (>50KB)');
-    });
-
-    runTest('Tier 1', 'F09-DualWorkspace', 'Zero-build ES6 browser compatibility in components', () => {
-        const secMonitor = path.join(workspaceRoot, 'components/codespace-security-monitor.js');
-        assert(fs.existsSync(secMonitor), 'codespace-security-monitor.js must exist');
-        const content = fs.readFileSync(secMonitor, 'utf8');
-        assert(!content.includes('require('), 'Browser client must not use unbundled CommonJS require');
-    });
-
     runTest('Tier 1', 'F09-DualWorkspace', 'Workspace path symmetry verification', () => {
         const currentPath = workspaceRoot.toLowerCase();
         assert(currentPath.includes('hashcod-codespace'), 'Workspace root must be hashcod-codespace');
@@ -1191,20 +1173,6 @@ async function executeSuite() {
         const buf = fs.readFileSync(specFile);
         const hasBom = buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF;
         assert.strictEqual(hasBom, false, 'No UTF-8 BOM in test_grpc_e2e_spec.js');
-    });
-
-    runTest('Tier 2', 'B09-WorkspaceBoundaries', 'HTML tag balance audit on index.html and 404.html', () => {
-        const indexHtml = path.join(workspaceRoot, 'index.html');
-        const notFoundHtml = path.join(workspaceRoot, '404.html');
-        for (const file of [indexHtml, notFoundHtml]) {
-            const content = fs.readFileSync(file, 'utf8');
-            const clean = content.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gis, '')
-                                 .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gis, '');
-            const htmlOpen = (clean.match(/<html\b/gi) || []).length;
-            const htmlClose = (clean.match(/<\/html>/gi) || []).length;
-            assert.strictEqual(htmlOpen, 1, `1 <html> in ${path.basename(file)}`);
-            assert.strictEqual(htmlClose, 1, `1 </html> in ${path.basename(file)}`);
-        }
     });
 
     runTest('Tier 2', 'B09-WorkspaceBoundaries', 'Static pages offline simulation fallback engaged cleanly', () => {

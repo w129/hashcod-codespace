@@ -10,7 +10,7 @@ export const options = {
 };
 
 export default function () {
-  for (const path of ['/', '/components/platform-tools.js', '/api/constancia/ledger-head']) {
+  for (const path of ['/', '/components/platform-intro.js', '/api/constancia/ledger-head']) {
     const res = http.get(BASE + path, { redirects: 0 });
     check(res, { [path + ' < 500']: (r) => r.status < 500 });
   }

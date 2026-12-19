@@ -103,6 +103,17 @@ impl Edge {
         Edge::build(CONNECT_TIMEOUT, TOTAL_TIMEOUT)
     }
 
+    /// A client with this module's TLS setup for other outbound calls (core::supabase_rest), its connect phase (DNS,
+    /// TCP, TLS) bounded by `connect_timeout`; the caller bounds the whole exchange.
+    pub fn outbound(connect_timeout: Duration) -> Edge {
+        Edge::build(connect_timeout, TOTAL_TIMEOUT)
+    }
+
+    /// Sends `request` exactly as built (none of the edge call's headers are added).
+    pub async fn send(&self, request: Request<Full<Bytes>>) -> Result<hyper::Response<hyper::body::Incoming>, hyper_util::client::legacy::Error> {
+        self.client.request(request).await
+    }
+
     fn build(connect_timeout: Duration, total_timeout: Duration) -> Edge {
         let mut http = HttpConnector::new();
         // ring builds anywhere (musl included) without a C toolchain beyond cc; it has no post-quantum key exchange,

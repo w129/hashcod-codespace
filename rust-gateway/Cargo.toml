@@ -33,6 +33,8 @@ libc = "0.2"
 rusqlite = { version = "0.37", features = ["bundled"] }
 # Ed25519 for the constancia credentials (eddsa-jcs-2022): already in the tree through rustls.
 ring = "0.17"
+# bcrypt for the File Vault access codes (core/file_vault.rs): the same $2y$ hashes PHP's password_hash(PASSWORD_BCRYPT) writes.
+bcrypt = { version = "0.15", default-features = false, features = ["std"] }
 
 [profile.release]
 opt-level = 3
@@ -48,4 +50,9 @@ tempfile = "3"
 [profile.dev.package.argon2]
 opt-level = 3
 [profile.dev.package.blake2]
+opt-level = 3
+# bcrypt at cost 12 (the File Vault access codes) is far too slow unoptimized.
+[profile.dev.package.blowfish]
+opt-level = 3
+[profile.dev.package.bcrypt]
 opt-level = 3

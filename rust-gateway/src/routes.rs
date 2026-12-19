@@ -18,6 +18,30 @@ use crate::{Body, Peer, State};
 
 mod speedtest;
 mod pdf_extract;
+mod legacy_auth;
+mod file_vault;
+mod file_text;
+mod hashcod_send;
+mod pdf_launch;
+mod hashcod_cloud;
+mod hashcod_sync;
+mod hashcod_comments;
+#[cfg(test)]
+mod d3_parity;
+mod ussd_webhook;
+mod pro_cedula;
+mod nodes_install;
+mod consigna;
+mod issue_tickets;
+#[cfg(test)]
+mod d4_parity;
+mod opencrypt;
+mod cloudflare;
+mod durable_objects;
+mod gateway;
+mod upload;
+mod admin_dashboard;
+mod admin_ops;
 mod constancia;
 mod constancia_public;
 mod public_paths;
@@ -70,6 +94,8 @@ mod api_file_get;
 mod api_repo;
 #[cfg(test)]
 mod api_php_parity;
+#[cfg(test)]
+mod d5_parity;
 
 pub type Fut<'a> = Pin<Box<dyn Future<Output = Step<Reply>> + Send + 'a>>;
 
@@ -82,6 +108,20 @@ pub struct Route {
 /// The table of ported routes, by exact path. Route modules register themselves here.
 fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = public_paths::route_for(path) { return Some(r); }
+    if let Some(r) = file_vault::route_for(path) { return Some(r); }
+    if let Some(r) = file_text::route_for(path) { return Some(r); }
+    if let Some(r) = ussd_webhook::route_for(path) { return Some(r); }
+    if let Some(r) = pro_cedula::route_for(path) { return Some(r); }
+    if let Some(r) = nodes_install::route_for(path) { return Some(r); }
+    if let Some(r) = consigna::route_for(path) { return Some(r); }
+    if let Some(r) = issue_tickets::route_for(path) { return Some(r); }
+    if let Some(r) = opencrypt::route_for(path) { return Some(r); }
+    if let Some(r) = cloudflare::route_for(path) { return Some(r); }
+    if let Some(r) = durable_objects::route_for(path) { return Some(r); }
+    if let Some(r) = gateway::route_for(path) { return Some(r); }
+    if let Some(r) = upload::route_for(path) { return Some(r); }
+    if let Some(r) = admin_dashboard::route_for(path) { return Some(r); }
+    if let Some(r) = admin_ops::route_for(path) { return Some(r); }
     if let Some(r) = platform_activity::route_for(path) { return Some(r); }
     if let Some(r) = constancia::route_for(path) { return Some(r); }
     if let Some(r) = constancia_public::route_for(path) { return Some(r); }
@@ -128,6 +168,12 @@ fn route_for(path: &str) -> Option<Route> {
     if let Some(r) = admin_device_status::route_for(path) { return Some(r); }
     if let Some(r) = markdown_tools::route_for(path) { return Some(r); }
     if let Some(r) = turnstile_config::route_for(path) { return Some(r); }
+    if let Some(r) = legacy_auth::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_send::route_for(path) { return Some(r); }
+    if let Some(r) = pdf_launch::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_cloud::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_sync::route_for(path) { return Some(r); }
+    if let Some(r) = hashcod_comments::route_for(path) { return Some(r); }
     None
 }
 
@@ -149,6 +195,19 @@ fn self_prelude(path: &str) -> bool {
     let _ = path;
     if browser_apps::self_prelude(path) { return true; }
     if jupyter::self_prelude(path) { return true; }
+    if legacy_auth::self_prelude(path) { return true; }
+    if file_vault::self_prelude(path) { return true; }
+    if file_text::self_prelude(path) { return true; }
+    if ussd_webhook::self_prelude(path) { return true; }
+    if nodes_install::self_prelude(path) { return true; }
+    if consigna::self_prelude(path) { return true; }
+    if opencrypt::self_prelude(path) { return true; }
+    if cloudflare::self_prelude(path) { return true; }
+    if durable_objects::self_prelude(path) { return true; }
+    if gateway::self_prelude(path) { return true; }
+    if upload::self_prelude(path) { return true; }
+    if admin_dashboard::self_prelude(path) { return true; }
+    if admin_ops::self_prelude(path) { return true; }
     false
 }
 

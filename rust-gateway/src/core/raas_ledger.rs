@@ -81,6 +81,11 @@ fn journal_sign(key: &[u8; 32], entry: &Value, prev: &str) -> Step<Option<String
     Step::Go(Some(php::hex(&php::hmac_sha256(&journal_mac_key(key), parts.join("\x1f").as_bytes()))))
 }
 
+/// `pjSign($e, $prev)` for callers outside this module (`None` where a field is not reproduced).
+pub fn journal_signature(access_key: &[u8; 32], entry: &Value, prev: &str) -> Step<Option<String>> {
+    journal_sign(access_key, entry, prev)
+}
+
 /// The next record of an owner's chain, held under the journal file's lock: `pjAppend($owner, $kind, $label, $usd)`
 /// without `$once`, in the file store, split in two so that everything that could send the request to PHP is decided
 /// (`prepare`) before the charge it records is written elsewhere, and the record itself (`append`) cannot fail.

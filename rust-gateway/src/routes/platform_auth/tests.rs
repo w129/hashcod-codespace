@@ -112,8 +112,11 @@ async fn parity_other_actions() {
         pair.both(handle, case, "POST", PATH, &refs(&post("10.33.1.7", Some(consent.clone()))), body.as_bytes(), &mut out).await;
     }
     pair.both(handle, "login, no consent", "POST", PATH, &refs(&post("10.33.1.7", None)), br#"{"action":"login","email":"ana@example.com","password":"12345678"}"#, &mut out).await;
-    assert!(pair.rust(handle, "POST", PATH, &refs(&post("10.33.1.7", Some(consent.clone()))), br#"{"action":"login","email":"ana@example.com","password":"12345678"}"#).await.is_none(), "a valid login goes to GoTrue: PHP");
-    for action in ["recover", "confirm-recovery", "pq-invite", "pq-signup", "pq-login"] {
+    pair.both(handle, "login, no account service configured", "POST", PATH, &refs(&post("10.33.1.7", Some(consent.clone()))), br#"{"action":"login","email":"ana@example.com","password":"12345678"}"#, &mut out).await;
+    pair.both(handle, "confirm-recovery, no pending step", "POST", PATH, &refs(&post("10.33.1.7", Some(consent.clone()))), br#"{"action":"confirm-recovery"}"#, &mut out).await;
+    pair.both(handle, "confirm-recovery, no consent", "POST", PATH, &refs(&post("10.33.1.7", None)), br#"{"action":"confirm-recovery"}"#, &mut out).await;
+    pair.both(handle, "recover, no service key", "POST", PATH, &refs(&post("10.33.1.8", Some(consent.clone()))), br#"{"action":"recover"}"#, &mut out).await;
+    for action in ["pq-invite", "pq-signup", "pq-login"] {
         let body = format!(r#"{{"action":"{action}"}}"#);
         assert!(pair.rust(handle, "POST", PATH, &refs(&post("10.33.1.8", Some(consent.clone()))), body.as_bytes()).await.is_none(), "{action}");
     }
@@ -134,7 +137,8 @@ async fn parity_guest_with_service_key() {
         v
     };
     pair.both(handle, "guest, turnstile on, no token", "POST", PATH, &refs(&post(consent.clone())), br#"{"action":"guest"}"#, &mut out).await;
-    assert!(pair.rust(handle, "POST", PATH, &refs(&post(consent.clone())), br#"{"action":"guest","turnstileToken":"t"}"#).await.is_none(), "Cloudflare: PHP");
+    pair.both(handle, "guest, turnstile refuses", "POST", PATH, &refs(&post(consent.clone())), br#"{"action":"guest","turnstileToken":"2x00000000000000000000AB"}"#, &mut out).await;
+    pair.both(handle, "guest, turnstile passes, no account service", "POST", PATH, &refs(&post(consent.clone())), br#"{"action":"guest","turnstileToken":"1x00000000000000000000AA"}"#, &mut out).await;
     guard.finish(out);
 
     let Some(guard) = quiet_env().await else { return };
@@ -154,7 +158,10 @@ async fn parity_guest_with_service_key() {
     pair.both(handle, "guest, pass of another host", "POST", PATH, &refs(&p(pass(json!({"kind": "guest-account-pass-v1", "host": "evil.example", "uid": UID, "until": now + 99})))), br#"{"action":"guest"}"#, &mut out).await;
     pair.both(handle, "guest, pass expired", "POST", PATH, &refs(&p(pass(json!({"kind": "guest-account-pass-v1", "host": HOST, "uid": UID, "until": now - 5})))), br#"{"action":"guest"}"#, &mut out).await;
     pair.both(handle, "guest, pass with a float until", "POST", PATH, &refs(&p(pass(json!({"kind": "guest-account-pass-v1", "host": HOST, "uid": UID, "until": 1.5})))), br#"{"action":"guest"}"#, &mut out).await;
-    assert!(pair.rust(handle, "POST", PATH, &refs(&p(pass(json!({"kind": "guest-account-pass-v1", "host": HOST, "uid": UID, "until": now + 99})))), br#"{"action":"guest"}"#).await.is_none(), "a valid pass: the account service, PHP");
-    assert!(pair.rust(handle, "POST", PATH, &refs(&p(consent.clone())), br#"{"action":"guest"}"#).await.is_none(), "a new guest: PHP");
+    pair.both(handle, "guest, valid pass, account service unreachable", "POST", PATH, &refs(&p(pass(json!({"kind": "guest-account-pass-v1", "host": HOST, "uid": UID, "until": now + 99})))), br#"{"action":"guest"}"#, &mut out).await;
+    pair.both(handle, "guest, new, account service unreachable", "POST", PATH, &refs(&p(consent.clone())), br#"{"action":"guest"}"#, &mut out).await;
     guard.finish(out);
 }
+
+mod service;
+mod recovery;
